@@ -716,7 +716,7 @@ const NEWGEN_NATIONALITIES=["España","Francia","Portugal","Argentina","Brasil",
 function pickCareer(list){return list[Math.floor(Math.random()*list.length)]}
 async function advanceSeasonIfComplete(){
  const save=currentCareer.save,settings=save.settings||{},horizon=Math.min(30,Math.max(20,Number(settings.career_horizon_years)||30));
- const {data:pending,error:pendingError}=await db.from("career_save_fixtures").select("id").eq("save_id",save.id).eq("status","scheduled").limit(1);
+ const {data:pending,error:pendingError}=await db.from("career_save_fixtures").select("id").eq("save_id",save.id).in("status",["scheduled","live","postponed"]).limit(1);
  if(pendingError)throw new Error("No se pudo comprobar el cierre de temporada: "+pendingError.message);
  if(pending?.length)return null;
  if(settings.last_transition_from===save.current_season)return null;
@@ -726,46 +726,86 @@ async function advanceSeasonIfComplete(){
  if(completed>=horizon){
   const {error}=await db.from("career_saves").update({status:"archived",settings:{...settings,last_transition_from:save.current_season,career_completed:true}}).eq("id",save.id);
   if(error)throw new Error("No se pudo cerrar la carrera: "+error.message);
-  save.status="archived";return {completed:true,horizon};
+  save.status="archived";save.settings={...settings,last_transition_from:save.current_season,career_completed:true};
+  return {completed:true,horizon};
  }
+ if(!settings.competition_slug)throw new Error("La partida no tiene una competición asociada para crear la siguiente temporada.");
  const nextYear=currentYear+1,nextSeason=nextYear+"/"+String(nextYear+1).slice(-2);
- const updatedPlayers=[];
- const newgenRows=[];
- for(const player of currentCareer.players){
+ const {data:dbPlayers,error:playersError}=await db.from("career_save_players").select("*").eq("save_id",save.id);
+ if(playersError)throw new Error("No se pudo cargar la plantilla para preparar la nueva temporada: "+playersError.message);
+ const updatedPlayers=(dbPlayers||[]).map(player=>{
   const development={...(player.development||{})};
-  if(development.retired){updatedPlayers.push(player);continue;}
+  if(development.retired||development.last_age_advanced_season===save.current_season)return player;
   const age=player.age==null?null:Number(player.age)+1;
   const retirementAge=player.is_user_created?40:38;
-  if(age!=null&&age>=retirementAge)updatedPlayers.push({...player,age,club_id:null,development:{...development,retired:true,retired_age:age,retired_season:save.current_season}});
-  else updatedPlayers.push({...player,age});
- }
- for(const club of currentCareer.clubs){
-  for(let n=0;n<2;n++){
-   const position=pickCareer(["POR","DFC","MC","DC"]),overall=55+Math.floor(Math.random()*14);
-   const potential=Math.min(92,overall+12+Math.floor(Math.random()*16));
-   newgenRows.push({save_id:save.id,club_id:club.id,player_name:pickCareer(NEWGEN_FIRST_NAMES)+" "+pickCareer(NEWGEN_LAST_NAMES),
-    nationality:pickCareer(NEWGEN_NATIONALITIES),position,secondary_positions:[],photo_url:null,age:16+Math.floor(Math.random()*3),
-    base_overall:overall,current_overall:overall,potential,market_value:0,weekly_wage:250+Math.floor(Math.random()*1250),
-    is_user_created:false,development:{origin:"newgen",generation:nextSeason,progress_points:0,training_focus:"balanced",generated_face:false}});
+  if(age!=null&&age>=retirementAge){
+   return {...player,age,club_id:null,photo_url:null,development:{...development,retired:true,retired_age:age,retired_season:save.current_season,last_age_advanced_season:save.current_season}};
   }
- }
+  return {...player,age,development:{...development,last_age_advanced_season:save.current_season}};
+ });
  for(let i=0;i<updatedPlayers.length;i+=100){
   const {error}=await db.from("career_save_players").upsert(updatedPlayers.slice(i,i+100),{onConflict:"id"});
   if(error)throw new Error("No se pudo actualizar la edad o retirada de la plantilla: "+error.message);
  }
- await insertBatches("career_save_players",newgenRows,100);
+ const existingByClub=new Map();
+ for(const player of updatedPlayers){
+  const dev=player.development||{};
+  if(dev.origin==="newgen"&&dev.generation===nextSeason&&player.club_id){
+   existingByClub.set(player.club_id,(existingByClub.get(player.club_id)||0)+1);
+  }
+ }
+ const usedNames=new Set(updatedPlayers.map(p=>p.player_name));
+ const newgenRows=[];
+ for(const club of currentCareer.clubs){
+  const already=existingByClub.get(club.id)||0;
+  for(let n=already;n<2;n++){
+   const position=pickCareer(["POR","DFC","MC","DC"]),overall=55+Math.floor(Math.random()*14);
+   const potential=Math.min(92,overall+12+Math.floor(Math.random()*16));
+   let playerName=pickCareer(NEWGEN_FIRST_NAMES)+" "+pickCareer(NEWGEN_LAST_NAMES);
+   let attempts=0;
+   while(usedNames.has(playerName)&&attempts<20){playerName=pickCareer(NEWGEN_FIRST_NAMES)+" "+pickCareer(NEWGEN_LAST_NAMES);attempts++;}
+   if(usedNames.has(playerName))playerName+=" "+(usedNames.size+1);
+   usedNames.add(playerName);
+   newgenRows.push({save_id:save.id,club_id:club.id,player_name:playerName,
+    nationality:pickCareer(NEWGEN_NATIONALITIES),position,secondary_positions:[],photo_url:null,age:16+Math.floor(Math.random()*3),
+    base_overall:overall,current_overall:overall,potential,market_value:Math.round(Math.pow(Math.max(1,overall-40),2)*850),
+    weekly_wage:250+Math.floor(Math.random()*1250),is_user_created:false,
+    development:{origin:"newgen",generation:nextSeason,progress_points:0,training_focus:"balanced",generated_face:false}});
+  }
+ }
+ const createdNewgens=[];
+ for(let i=0;i<newgenRows.length;i+=100){
+  const {data,error}=await db.from("career_save_players").insert(newgenRows.slice(i,i+100)).select("*");
+  if(error)throw new Error("No se pudieron incorporar las nuevas generaciones: "+error.message);
+  createdNewgens.push(...(data||[]));
+ }
  for(const club of currentCareer.clubs){
   const {error}=await db.from("career_save_clubs").update({points:0,played:0,wins:0,draws:0,losses:0,goals_for:0,goals_against:0}).eq("id",club.id);
   if(error)throw new Error("No se pudo reiniciar la clasificación: "+error.message);
+  Object.assign(club,{points:0,played:0,wins:0,draws:0,losses:0,goals_for:0,goals_against:0});
  }
- const competition={competition_type:settings.calendar_model==="league_phase_simulation"?"continental":"league"};
- const fixtures=makeCareerFixtures(currentCareer.clubs.map(club=>club.id),competition,nextSeason).map(f=>({...f,competition_slug:settings.competition_slug,season:nextSeason}));
- await insertBatches("career_save_fixtures",fixtures,100);
+ const competition={slug:settings.competition_slug,competition_type:settings.calendar_model==="league_phase_simulation"?"continental":"league"};
+ const fixtures=makeCareerFixtures(currentCareer.clubs.map(club=>club.id),competition,nextSeason).map(f=>({...f,save_id:save.id,competition_slug:settings.competition_slug,season:nextSeason}));
+ if(!fixtures.length)throw new Error("No se pudo construir el calendario de la siguiente temporada.");
+ let {data:seasonFixtures,error:fixtureReadError}=await db.from("career_save_fixtures").select("*").eq("save_id",save.id).eq("season",nextSeason);
+ if(fixtureReadError)throw new Error("No se pudo comprobar el calendario de la nueva temporada: "+fixtureReadError.message);
+ if((seasonFixtures||[]).length!==fixtures.length){
+  if((seasonFixtures||[]).length){
+   const {error:deleteError}=await db.from("career_save_fixtures").delete().eq("save_id",save.id).eq("season",nextSeason);
+   if(deleteError)throw new Error("No se pudo reparar un calendario parcial: "+deleteError.message);
+  }
+  await insertBatches("career_save_fixtures",fixtures,100);
+  const refreshed=await db.from("career_save_fixtures").select("*").eq("save_id",save.id).eq("season",nextSeason);
+  if(refreshed.error)throw new Error("No se pudo verificar el calendario creado: "+refreshed.error.message);
+  seasonFixtures=refreshed.data||[];
+ }
  const nextSettings={...settings,last_transition_from:save.current_season,last_generated_season:nextSeason,career_horizon_years:horizon};
  const {error:saveError}=await db.from("career_saves").update({current_season:nextSeason,game_date:nextYear+"-07-01",settings:nextSettings}).eq("id",save.id);
- if(saveError)throw new Error("Se ha generado la nueva temporada, pero no se pudo guardar el calendario: "+saveError.message);
+ if(saveError)throw new Error("La nueva temporada está preparada, pero no se pudo actualizar la partida: "+saveError.message);
  save.current_season=nextSeason;save.game_date=nextYear+"-07-01";save.settings=nextSettings;
- return {advanced:true,season:nextSeason,newgens:newgenRows.length};
+ currentCareer.players=updatedPlayers.concat(createdNewgens);
+ currentCareer.fixtures=(currentCareer.fixtures||[]).filter(f=>f.season!==nextSeason).concat(seasonFixtures||[]);
+ return {advanced:true,season:nextSeason,newgens:createdNewgens.length,retirements:updatedPlayers.filter(p=>p.development?.retired&&p.development?.retired_season===save.current_season).length};
 }
 
 async function finishInteractiveMatch(){
