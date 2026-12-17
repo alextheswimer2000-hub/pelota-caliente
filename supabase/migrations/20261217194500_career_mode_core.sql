@@ -21,7 +21,7 @@ create table if not exists public.career_players (
  name text not null, birth_date date, nationality text,
  position text check(position in ('POR','DFC','LI','LD','MCD','MC','MCO','MI','MD','EI','ED','DC')),
  secondary_positions text[] not null default '{}', preferred_foot text check(preferred_foot in ('left','right','both')),
- height_cm smallint, photo_url text, current_club_id uuid references public.career_clubs(id) on delete set null,
+ height_cm smallint, photo_url text, photo_source text, photo_license text, photo_rights_status text not null default 'unknown' check(photo_rights_status in ('unknown','pending','licensed','permission','public_domain')), current_club_id uuid references public.career_clubs(id) on delete set null,
  active boolean not null default true, metadata jsonb not null default '{}'::jsonb, source_updated_at timestamptz,
  unique(provider,provider_player_id)
 );
@@ -33,7 +33,7 @@ create table if not exists public.career_player_ratings (
  passing smallint check(passing between 1 and 99), dribbling smallint check(dribbling between 1 and 99),
  defending smallint check(defending between 1 and 99), physicality smallint check(physicality between 1 and 99),
  goalkeeping smallint check(goalkeeping between 1 and 99), attributes jsonb not null default '{}'::jsonb,
- is_verified boolean not null default false, unique(player_id,game_edition,source_name)
+ is_verified boolean not null default false, rights_status text not null default 'pending' check(rights_status in ('pending','licensed','permission','public_domain','restricted')), unique(player_id,game_edition,source_name)
 );
 create table if not exists public.career_saves (
  id uuid primary key default gen_random_uuid(), user_id uuid not null references auth.users(id) on delete cascade,
