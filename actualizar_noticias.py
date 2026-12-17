@@ -3,7 +3,6 @@ import feedparser
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 
-FUENTES = [
 
 FUENTES = [
     ("Marca España", "https://e00-marca.uecdn.es/rss/futbol/primera-division.xml"),
