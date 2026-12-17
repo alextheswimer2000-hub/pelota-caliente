@@ -22,17 +22,17 @@ Esta carpeta contiene el esquema de base de datos del Fantasy. El esquema ya est
 
 ## Paso 2 — Proveedor de datos
 
-La primera integración utiliza API-Football (API-Sports): https://www.api-football.com/
+La integración en preparación utiliza PitchAPI: https://pitchapi.dev/
 
-Su plan gratuito publica 100 solicitudes diarias y acceso a los endpoints de jugadores, estadísticas, partidos y eventos, con limitaciones de temporadas. El script consulta un máximo de tres páginas por competición (hasta nueve solicitudes diarias para sincronizar las tres listas).
+La documentación del proveedor anuncia un plan gratuito con 15.000 solicitudes al día, las 77 competiciones y acceso a la temporada actual y la anterior. Incluye catálogo de ligas, partidos, alineaciones, perfiles de jugadores y estadísticas por partido. La integración usa el catálogo para resolver los IDs y la temporada real de LaLiga, Premier League y Champions League; no presupone IDs numéricos ni una temporada fija.
 
-Crear una cuenta y guardar la clave de API. Antes de abrir el juego al público o monetizarlo, revisar las condiciones de licencia y reutilización comercial del proveedor.
+Crear una cuenta gratuita en https://pitchapi.dev/ y generar una API key. El proveedor indica que la clave se muestra una sola vez, empieza por `pk_live_` y debe enviarse en la cabecera `X-API-KEY`. Mantenerla solo en GitHub Actions. Antes de abrir el juego al público o monetizarlo, revisar las condiciones y la cobertura real de cada competición.
 
 ## Paso 3 — Secretos de GitHub
 
 En el repositorio, abrir **Settings → Secrets and variables → Actions → New repository secret** y crear:
 
-- `API_FOOTBALL_KEY`: clave privada de API-Football.
+- `PITCHAPI_API_KEY`: clave privada de PitchAPI (prefijo `pk_live_`).
 - `SUPABASE_URL`: URL del proyecto Supabase.
 - `SUPABASE_SERVICE_ROLE_KEY`: introduce aquí la **Secret API key** moderna de Supabase, la que empieza por `sb_secret_`. Se encuentra en Project Settings → API Keys → Secret keys. No uses la Publishable key (`sb_publishable_...`). El sincronizador ya admite la clave moderna. Si solo tienes la antigua `service_role` JWT, también es compatible.
 
@@ -40,13 +40,13 @@ No escribir estas claves en el código ni en el chat.
 
 ## Paso 4 — Actualización diaria
 
-El workflow `.github/workflows/actualizar-fantasy.yml` está preparado para ejecutarse cada día a las 00:15 UTC y también manualmente. Si faltan secretos, el trabajo se omite. Ejecuta `actualizar_fantasy.py`, que sincroniza jugadores y crea diez ofertas por competición para el día.
+El workflow `.github/workflows/actualizar-fantasy.yml` está preparado para ejecutarse cada día a las 00:15 UTC y también manualmente. Si faltan secretos, el trabajo falla indicando qué secreto falta. Ejecuta `actualizar_fantasy_pitchapi.py`, que consulta la temporada actual de las tres competiciones, importa jugadores y estadísticas de temporada y crea hasta diez ofertas compartidas por competición y día.
 
 ## Límites actuales
 
 - La página `fantasy.html` ya está conectada a Supabase Auth y a la base de datos: permite registro/inicio de sesión, crear un equipo por competición, consultar el mercado compartido y comprar/vender mediante funciones protegidas. Las fotografías se muestran desde `photo_url` cuando se sincronizan los jugadores.
-- El sincronizador prepara fichas de jugadores (edad, nacionalidad, club, posición, foto y disponibilidad cuando el proveedor lo facilita), estadísticas acumuladas de temporada (partidos, titularidades, minutos, valoración, goles, asistencias y tarjetas) y mercado en Supabase cuando se configuren los secretos.
-- Falta configurar los secretos `SUPABASE_URL` y `SUPABASE_SERVICE_ROLE_KEY` en GitHub Actions para que comience la sincronización automática. Después habrá que incorporar estadísticas individuales por partido para calcular puntos definitivos, probar el ciclo de compra/venta con usuarios reales y validar la cobertura de las tres competiciones. Las estadísticas de temporada importadas no sustituyen todavía al cálculo de puntos fantasy por jornada.
+- El sincronizador prepara fichas de jugadores (club, posición, fotografía y nacionalidad cuando el proveedor lo facilita), estadísticas acumuladas de la temporada actual (apariciones, minutos, valoración, goles, asistencias y tarjetas) y mercado en Supabase cuando se configure la clave de PitchAPI. Los datos no disponibles se dejan vacíos; no se inventan fotografías ni estadísticas.
+- Falta configurar `PITCHAPI_API_KEY` en GitHub Actions y ejecutar una primera sincronización real. La integración aún debe validarse con la respuesta real de la API antes de considerar operativa la cobertura completa. Después habrá que calcular y probar los puntos por partido, probar el ciclo de compra/venta con usuarios reales y validar las tres competiciones. Las estadísticas de temporada importadas no sustituyen todavía al cálculo de puntos fantasy por jornada.
 - Los precios iniciales son una valoración interna del juego basada en datos disponibles; no son cotizaciones oficiales.
 - No se deben publicar puntuaciones hasta contrastar que los eventos y estadísticas están disponibles para la competición y temporada elegidas.
 
