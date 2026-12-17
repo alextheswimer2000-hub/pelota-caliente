@@ -446,6 +446,9 @@ def main() -> None:
                     "shirt_number":pick(profile,"shirt_number","number") or player["metadata"].get("shirt_number"),
                     "provider_position_id":pick(profile,"position_id"),
                     "profile_position_raw":pick(profile,"position","position_name","position_code","position_id"),
+                    "age":pick(profile,"age") or player["metadata"].get("age"),
+                    "height_cm":pick(profile,"height_cm","height") or player["metadata"].get("height_cm"),
+                    "preferred_foot":pick(profile,"preferred_foot","foot") or player["metadata"].get("preferred_foot"),
                     "profile_checked":True,
                 })
         except Exception as exc:
