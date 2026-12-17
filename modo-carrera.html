@@ -345,41 +345,124 @@ async function loadClubPreview(){
  wrap.append(list);const footer=document.createElement("p");footer.className="catalog-note";footer.textContent="Se muestran hasta 8 jugadores. Los retratos están pendientes de revisión de derechos.";wrap.append(footer);
  $("clubPreview").replaceChildren(wrap);
 }
+function buildRoundRobin(clubIds){
+ let ids=[...clubIds];if(ids.length%2)ids.push(null);
+ const n=ids.length,rotation=ids.slice(1),rounds=[];
+ for(let round=0;round<n-1;round++){
+  const line=[ids[0],...rotation],games=[];
+  for(let i=0;i<n/2;i++){
+   let home=line[i],away=line[n-1-i];if(!home||!away)continue;
+   if((round+i)%2===1)[home,away]=[away,home];
+   games.push({home,away,round:round+1});
+  }
+  rounds.push(games);
+  rotation.unshift(rotation.pop());
+ }
+ return rounds;
+}
+function makeCareerFixtures(clubIds,competition,season){
+ const rounds=buildRoundRobin(clubIds);if(!rounds.length)return [];
+ const year=Number((season.match(/20\d{2}/)||[])[0]||"2026");
+ const selectedRounds=competition.competition_type==="continental"?rounds.slice(0,8):rounds.concat(rounds.map((games)=>games.map(g=>({home:g.away,away:g.home,round:g.round+rounds.length}))));
+ const fixtures=[];
+ selectedRounds.forEach((games,index)=>{
+  const date=new Date(Date.UTC(year,7,15+index*7,18,0,0));
+  games.forEach(game=>fixtures.push({
+   competition_slug:competition.slug,season:season,round_label:"Jornada "+(index+1),
+   kickoff_at:date.toISOString(),home_club_id:game.home,away_club_id:game.away,status:"scheduled"
+  }));
+ });
+ return fixtures;
+}
+async function insertBatches(table,rows,size=100){
+ for(let i=0;i<rows.length;i+=size){
+  const {error}=await db.from(table).insert(rows.slice(i,i+size));
+  if(error)throw new Error(error.message);
+ }
+}
 async function createCareer(){
  if(!session){$("saveMsg").textContent="Inicia sesión antes de crear una partida.";return}
  const name=$("saveName").value.trim(),mode=document.querySelector('input[name="mode"]:checked').value,difficulty=$("difficulty").value;
  if(name.length<2){$("saveMsg").textContent="El nombre debe tener al menos 2 caracteres.";return}
  if(!selectedCompetition||!selectedClub||!selectedSeason){$("saveMsg").textContent="Selecciona primero una competición y un club.";return}
  if(!selectedPlayers.length){$("saveMsg").textContent="Este club todavía no tiene una plantilla importada suficiente.";return}
+ if(availableClubs.length<2){$("saveMsg").textContent="Todavía no hay suficientes clubes para crear la competición.";return}
  const customName=$("createdPlayerName").value.trim(),customAge=Number($("createdPlayerAge").value);
  if(mode==="player"&&(!customName||customAge<16||customAge>40)){$("saveMsg").textContent="Completa el nombre y una edad entre 16 y 40 años para tu futbolista.";return}
- const button=$("createSave");button.disabled=true;button.textContent="PREPARANDO PARTIDA…";$("saveMsg").textContent="";
+ const button=$("createSave");button.disabled=true;button.textContent="CREANDO TU UNIVERSO…";$("saveMsg").textContent="";
  const year=(selectedSeason.match(/20\d{2}/)||[])[0]||"2026";
  const gameSeason=selectedSeason.replace(/(20\d{2})\/(20\d{2})/,(m,a,b)=>a+"/"+b.slice(-2));
- const {data:save,error}=await db.from("career_saves").insert({
-  user_id:session.user.id,save_name:name,mode,start_season:gameSeason,current_season:gameSeason,
-  game_date:year+"-07-01",difficulty,settings:{competition_slug:selectedCompetition.slug,source_season:selectedSeason,starting_club_id:selectedClub.id}
- }).select("id").single();
- if(error){button.disabled=false;button.textContent="CREAR PARTIDA ↗";$("saveMsg").textContent="No se pudo crear la partida: "+error.message;return}
- const {data:saveClub,error:clubError}=await db.from("career_save_clubs").insert({
-  save_id:save.id,source_club_id:selectedClub.id,competition_slug:selectedCompetition.slug,club_name:selectedClub.name,
-  short_name:selectedClub.short_name,logo_url:["licensed","permission","public_domain"].includes(selectedClub.logo_rights_status)?selectedClub.logo_url:null
- }).select("id").single();
- if(clubError){await db.from("career_saves").delete().eq("id",save.id);button.disabled=false;button.textContent="CREAR PARTIDA ↗";$("saveMsg").textContent="No se pudo preparar el club: "+clubError.message;return}
- const roster=selectedPlayers.map(p=>{
-  const rating=selectedRatings[p.id];
-  return {save_id:save.id,source_player_id:p.id,club_id:saveClub.id,player_name:p.name,birth_date:p.birth_date,nationality:p.nationality,
-   position:p.position,secondary_positions:p.secondary_positions||[],photo_url:["licensed","permission","public_domain"].includes(p.photo_rights_status)?p.photo_url:null,
-   age:playerAge(p.birth_date),base_overall:rating?.overall??null,current_overall:rating?.overall??null,potential:rating?.potential??null,
-   market_value:0,weekly_wage:0,is_user_created:false};
- });
- if(mode==="player")roster.push({save_id:save.id,club_id:saveClub.id,player_name:customName,position:$("createdPlayerPosition").value,age:customAge,
-  base_overall:60,current_overall:60,potential:85,market_value:0,weekly_wage:0,is_user_created:true});
- const {error:rosterError}=await db.from("career_save_players").insert(roster);
- if(rosterError){await db.from("career_saves").delete().eq("id",save.id);button.disabled=false;button.textContent="CREAR PARTIDA ↗";$("saveMsg").textContent="No se pudo copiar la plantilla: "+rosterError.message;return}
- button.disabled=false;button.textContent="CREAR PARTIDA ↗";$("saveName").value="";
- $("saveMsg").textContent="¡Carrera creada! "+roster.length+" futbolistas incorporados a "+selectedClub.name+". Las medias oficiales aún están pendientes de verificación.";
- await loadSaves();
+ let saveId=null;
+ try{
+  const {data:save,error}=await db.from("career_saves").insert({
+   user_id:session.user.id,save_name:name,mode,start_season:gameSeason,current_season:gameSeason,
+   game_date:year+"-07-01",difficulty,
+   settings:{competition_slug:selectedCompetition.slug,source_season:selectedSeason,starting_club_id:selectedClub.id,
+    finance_model:"Pelota Caliente Simulation v1",calendar_model:selectedCompetition.competition_type==="continental"?"league_phase_simulation":"double_round_robin"}
+  }).select("id").single();
+  if(error)throw new Error("No se pudo crear la partida: "+error.message);
+  saveId=save.id;
+  const tier=Number(selectedCompetition.tier||1);
+  const isContinental=selectedCompetition.competition_type==="continental";
+  const gameBudget=isContinental?25000000:tier===1?15000000:tier===2?5000000:2000000;
+  const wageBudget=isContinental?350000:tier===1?250000:tier===2?100000:45000;
+  const clubRows=availableClubs.map(club=>({
+   save_id:saveId,source_club_id:club.id,competition_slug:selectedCompetition.slug,
+   club_name:club.name,short_name:club.short_name,
+   logo_url:["licensed","permission","public_domain"].includes(club.logo_rights_status)?club.logo_url:null,
+   budget:gameBudget,wage_budget:wageBudget,reputation:isContinental?65:tier===1?58:tier===2?48:38
+  }));
+  const {data:saveClubs,error:clubError}=await db.from("career_save_clubs").insert(clubRows).select("id,source_club_id,club_name");
+  if(clubError)throw new Error("No se pudieron crear los clubes de la competición: "+clubError.message);
+  const saveClubMap=new Map((saveClubs||[]).map(x=>[x.source_club_id,x]));
+  const managerClub=saveClubMap.get(selectedClub.id);
+  if(!managerClub)throw new Error("No se ha podido identificar tu club dentro de la partida.");
+  const sourceIds=availableClubs.map(x=>x.id);
+  const {data:catalogPlayers,error:playersError}=await db.from("career_players")
+   .select("id,name,position,nationality,birth_date,photo_url,photo_rights_status,secondary_positions,current_club_id")
+   .in("current_club_id",sourceIds).eq("active",true).not("position","is",null).order("name");
+  if(playersError)throw new Error("No se pudieron cargar las plantillas: "+playersError.message);
+  const usablePlayers=(catalogPlayers||[]).filter(p=>saveClubMap.has(p.current_club_id));
+  if(!usablePlayers.length)throw new Error("No hay futbolistas importados para esta competición todavía.");
+  const playerIds=usablePlayers.map(p=>p.id),ratingsByPlayer={};
+  for(let i=0;i<playerIds.length;i+=200){
+   const {data:ratings,error:ratingError}=await db.from("career_player_ratings")
+    .select("player_id,overall,potential,game_edition,rights_status,is_verified")
+    .in("player_id",playerIds.slice(i,i+200)).eq("is_verified",true)
+    .in("rights_status",["licensed","permission","public_domain"]);
+   if(ratingError)throw new Error("No se pudieron cargar las valoraciones verificadas: "+ratingError.message);
+   (ratings||[]).forEach(r=>{ratingsByPlayer[r.player_id]=r});
+  }
+  const roster=usablePlayers.map(p=>{
+   const rating=ratingsByPlayer[p.id],club=saveClubMap.get(p.current_club_id);
+   return {save_id:saveId,source_player_id:p.id,club_id:club.id,player_name:p.name,birth_date:p.birth_date,
+    nationality:p.nationality,position:p.position,secondary_positions:p.secondary_positions||[],
+    photo_url:["licensed","permission","public_domain"].includes(p.photo_rights_status)?p.photo_url:null,
+    age:playerAge(p.birth_date),base_overall:rating?.overall??null,current_overall:rating?.overall??null,
+    potential:rating?.potential??null,market_value:0,weekly_wage:0,is_user_created:false};
+  });
+  if(mode==="player")roster.push({save_id:saveId,club_id:managerClub.id,player_name:customName,
+   position:$("createdPlayerPosition").value,age:customAge,base_overall:60,current_overall:60,potential:85,
+   market_value:0,weekly_wage:0,is_user_created:true});
+  await insertBatches("career_save_players",roster,100);
+  const fixtures=makeCareerFixtures((saveClubs||[]).map(x=>x.id),selectedCompetition,gameSeason);
+  await insertBatches("career_save_fixtures",fixtures,100);
+  const {error:tacticError}=await db.from("career_save_tactics").insert({
+   save_id:saveId,club_id:managerClub.id,tactic_name:"Táctica principal",formation:"4-3-3",
+   mentality:"balanced",build_up:"balanced",pressing:"medium",defensive_line:"standard",
+   lineup:{shape:"4-3-3",slots:[]},instructions:{width:"standard",tempo:"balanced",counter_press:false}
+  });
+  if(tacticError)throw new Error("No se pudo guardar la táctica inicial: "+tacticError.message);
+  $("saveName").value="";
+  $("saveMsg").textContent="Universo creado: "+saveClubs.length+" clubes, "+roster.length+" futbolistas y "+fixtures.length+" partidos programados. Los presupuestos son valores de simulación, no cifras oficiales.";
+  await loadSaves();
+  await openCareer(saveId);
+ }catch(error){
+  if(saveId)await db.from("career_saves").delete().eq("id",saveId);
+  $("saveMsg").textContent=error.message||"Ha ocurrido un error al crear la partida.";
+ }finally{
+  button.disabled=false;button.textContent="CREAR PARTIDA ↗";
+ }
 }
 $("createSave").addEventListener("click",createCareer);
 </script>
