@@ -614,14 +614,19 @@ function addMatchEvent(type,minute,clubId,text){
  liveMatch.events.push({type,minute,clubId,text});
  if(type==="goal"){if(clubId===liveMatch.home.id)liveMatch.homeGoals++;else liveMatch.awayGoals++;}
 }
-function matchStrength(clubId){return positionalStrength(clubId);}
+function matchStrength(clubId,isHome=false){
+ const base=positionalStrength(clubId);
+ if(!isHome||clubId!==currentCareer.managerClub.id)return base;
+ const stadiumLevel=Number(getClubInfrastructure(clubId).stadium||0);
+ return base+stadiumLevel*.45;
+}
 async function simulateNextMatch(){
  if(!currentCareer)return;
  const fixture=nextUserFixture();if(!fixture)return;
  const home=currentCareer.clubs.find(x=>x.id===fixture.home_club_id),away=currentCareer.clubs.find(x=>x.id===fixture.away_club_id);
  const userClub=currentCareer.managerClub;
  liveMatch={fixture,home,away,userClub,minute:0,homeGoals:0,awayGoals:0,
-  homeStrength:matchStrength(home.id),awayStrength:matchStrength(away.id),
+  homeStrength:matchStrength(home.id,true),awayStrength:matchStrength(away.id,false),
   momentum:0,tactics:currentCareer.tactics.find(t=>t.club_id===userClub.id)||{},events:[],decisions:[],pending:null,finished:false,
   decisionMinutes:[20,45,65,80]};
  addMatchEvent("chance",0,null,"El árbitro señala el inicio. ¡Comienza el partido!");
@@ -710,11 +715,17 @@ async function finishInteractiveMatch(){
  if(fixtureError){alert("No se pudo guardar el resultado: "+fixtureError.message);return;}
  const updateClub=async(team,scored,conceded)=>{
   const win=scored>conceded,draw=scored===conceded;
+  const isUserHome=team.id===m.userClub.id&&m.home.id===team.id;
+  const infrastructure=getClubInfrastructure(currentCareer.managerClub.id);
+  const gateRevenue=isUserHome?Math.round(stadiumCapacity(infrastructure.stadium)*0.58*18):0;
+  const nextBudget=Number(team.budget||0)+gateRevenue;
   const {error}=await db.from("career_save_clubs").update({
    played:(team.played||0)+1,wins:(team.wins||0)+(win?1:0),draws:(team.draws||0)+(draw?1:0),
    losses:(team.losses||0)+(!win&&!draw?1:0),goals_for:(team.goals_for||0)+scored,
-   goals_against:(team.goals_against||0)+conceded,points:(team.points||0)+(win?3:draw?1:0)
+   goals_against:(team.goals_against||0)+conceded,points:(team.points||0)+(win?3:draw?1:0),
+   ...(isUserHome?{budget:nextBudget}:{})
   }).eq("id",team.id);
+  if(!error&&isUserHome){team.budget=nextBudget;currentCareer.managerClub.budget=nextBudget;}
   if(error)throw new Error(error.message);
  };
  try{
@@ -726,7 +737,8 @@ async function finishInteractiveMatch(){
    const batch=userPlayers.slice(i,i+100);
    for(const p of batch){
     const played=(m.tactics?.lineup?.slots||[]).some(s=>s.player_id===p.id);
-    const fitness=Math.max(35,Math.min(100,Number(p.fitness??100)-(played?7:2)));
+    const medicalRecovery=Number(getClubInfrastructure(currentCareer.managerClub.id).medical||0)*2;
+    const fitness=Math.max(35,Math.min(100,Number(p.fitness??100)-(played?7:2)+medicalRecovery));
     const morale=Math.max(20,Math.min(100,Number(p.morale??75)+(won?4:drawn?1:-4)+(played?1:0)));
     const update={fitness,morale};
     if(Number(p.age)>0&&Number(p.age)<=23&&Number(p.current_overall)>0&&Number(p.potential)>Number(p.current_overall)){
