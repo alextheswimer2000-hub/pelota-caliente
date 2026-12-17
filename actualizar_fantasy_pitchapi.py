@@ -443,11 +443,8 @@ def main() -> None:
             except RuntimeError as exc:
                 print(f"Aviso: estadísticas no disponibles para {match_id}: {exc}")
                 continue
-            team_names = match_team_names(match)
             for item in collect_player_stats(match_stats):
                 pid = item["provider_player_id"]
-                if not item.get("club_name") and item.get("team_id"):
-                    item["club_name"] = team_names.get(str(item["team_id"]))
                 target = player_pool.setdefault(pid, item.copy())
                 if item.get("club_name"):
                     target["club_name"] = item["club_name"]
@@ -545,13 +542,17 @@ def main() -> None:
             if isinstance(photo, dict):
                 photo = photo.get("url") or photo.get("src")
             nationality = profile.get("country") or profile.get("nationality")
-            player_rows.append({
+            player_row = {
                 "provider": "pitchapi", "provider_player_id": pid,
                 "name": name, "position": position,
-                "club_name": item.get("club_name"),
                 "photo_url": photo, "nationality": text_value(nationality) or None,
                 "active": True, "updated_at": datetime.now(timezone.utc).isoformat(),
-            })
+            }
+            # Solo publicar club cuando viene explícitamente en la ficha del partido.
+            # No inferirlo con IDs no documentados: evita asociar jugadores al club equivocado.
+            if item.get("club_name"):
+                player_row["club_name"] = item["club_name"]
+            player_rows.append(player_row)
             competition_rows.append({"competition_slug": slug, "provider_player_id": pid})
             total = season_totals.get(pid)
             if total:
