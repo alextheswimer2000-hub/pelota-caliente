@@ -18,9 +18,9 @@ import requests
 
 PITCH_BASE = "https://api.pitchapi.dev/v1"
 COMPETITIONS = {
-    "laliga": {"names": ("laliga", "primera division", "la liga"), "country": ("spain", "españa")},
-    "premier": {"names": ("premier league",), "country": ("england", "inglaterra")},
-    "champions": {"names": ("uefa champions league", "champions league"), "country": ("uefa", "europe", "")},
+    "laliga": {"names": ("laliga", "primera division", "la liga"), "country": ("spain", "españa"), "country_codes": ("ESP", "ES")},
+    "premier": {"names": ("premier league",), "country": ("england", "inglaterra"), "country_codes": ("ENG", "GB")},
+    "champions": {"names": ("uefa champions league", "champions league"), "country": ("uefa", "europe", ""), "country_codes": ("UEFA", "")},
 }
 POSITIONS = {
     "goalkeeper": "POR", "keeper": "POR", "goalie": "POR", "gk": "POR",
@@ -98,17 +98,35 @@ def season_start(value: Any) -> int:
 
 def resolve_competition(catalogue: list[dict[str, Any]], slug: str) -> dict[str, Any]:
     config = COMPETITIONS[slug]
+    candidates = []
     for league in catalogue:
-        name = text_value(league.get("name")).casefold()
-        country = text_value(league.get("country")).casefold()
+        name = text_value(league.get("name")).casefold().strip()
+        country = text_value(league.get("country") or league.get("country_code")).casefold().strip()
+        country_code = text_value(league.get("country_code")).upper().strip()
         if not any(term in name for term in config["names"]):
             continue
+        candidates.append(league)
         if slug == "champions":
-            if "champions" in name and ("uefa" in name or country in ("uefa", "europe", "")):
+            if "champions" in name and (
+                "uefa" in name or country in ("uefa", "europe", "") or
+                country_code in config["country_codes"]
+            ):
                 return league
-        elif any(term in country for term in config["country"]):
+        elif (
+            any(term in country for term in config["country"]) or
+            country_code in config["country_codes"]
+        ):
             return league
-    raise RuntimeError(f"PitchAPI no devolvió la competición esperada: {slug}")
+    if slug != "champions" and len(candidates) == 1:
+        return candidates[0]
+    available = ", ".join(
+        f"{text_value(x.get('name'))} [{text_value(x.get('country_code') or x.get('country'))}]"
+        for x in candidates
+    ) or "ninguna coincidencia por nombre"
+    raise RuntimeError(
+        f"PitchAPI no devolvió la competición esperada: {slug}. "
+        f"Candidatas del catálogo: {available}"
+    )
 
 
 def supabase_request(table: str, method: str = "GET", params: dict[str, str] | None = None,
@@ -267,11 +285,24 @@ def main() -> None:
     for slug in COMPETITIONS:
         league = resolve_competition(catalogue, slug)
         league_id = league.get("id")
-        season_value = league.get("current_season") or league.get("season")
-        season = season_start(season_value)
-        print(f"{slug}: {text_value(league.get('name'))} · temporada {season_value} · id {league_id}")
         if not league_id:
             raise RuntimeError(f"PitchAPI no devolvió id para {slug}")
+        # El catálogo publica country_code y seasons[]; la ficha individual
+        # de la competición aporta la temporada actual en el campo season.
+        league_detail = pitch_get(f"/leagues/{league_id}")
+        if isinstance(league_detail, dict) and isinstance(league_detail.get("league"), dict):
+            league_detail = league_detail["league"]
+        season_value = (
+            league_detail.get("current_season") or league_detail.get("season") or
+            league.get("current_season") or league.get("season")
+        ) if isinstance(league_detail, dict) else None
+        if not season_value:
+            seasons = league.get("seasons") or []
+            season_value = seasons[0] if seasons else None
+        if not season_value:
+            raise RuntimeError(f"PitchAPI no devolvió temporada actual para {slug}")
+        season_start(season_value)
+        print(f"{slug}: {text_value(league.get('name'))} · temporada {season_value} · id {league_id}")
         matches_data = pitch_get(f"/leagues/{league_id}/matches", {"season": str(season_value), "status": "all"})
         matches = rows(matches_data, ("matches", "fixtures", "items", "results"))
         if not matches:
