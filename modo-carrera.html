@@ -829,13 +829,14 @@ async function advanceSeasonIfComplete(){
   if(refreshed.error)throw new Error("No se pudo verificar el calendario creado: "+refreshed.error.message);
   seasonFixtures=refreshed.data||[];
  }
- const nextSettings={...settings,last_transition_from:save.current_season,last_generated_season:nextSeason,career_horizon_years:horizon};
+ const challengeResult=await advanceChallengeSeason();
+ const nextSettings={...settings,last_transition_from:save.current_season,last_generated_season:nextSeason,career_horizon_years:horizon,challenge:challengeResult?.challenge||settings.challenge};
  const {error:saveError}=await db.from("career_saves").update({current_season:nextSeason,game_date:nextYear+"-07-01",settings:nextSettings}).eq("id",save.id);
  if(saveError)throw new Error("La nueva temporada está preparada, pero no se pudo actualizar la partida: "+saveError.message);
  save.current_season=nextSeason;save.game_date=nextYear+"-07-01";save.settings=nextSettings;
  currentCareer.players=updatedPlayers.concat(createdNewgens);
  currentCareer.fixtures=(currentCareer.fixtures||[]).filter(f=>f.season!==nextSeason).concat(seasonFixtures||[]);
- return {advanced:true,season:nextSeason,newgens:createdNewgens.length,retirements:updatedPlayers.filter(p=>p.development?.retired&&p.development?.retired_season===completedSeason).length};
+ return {advanced:true,season:nextSeason,newgens:createdNewgens.length,challenge:challengeResult,retirements:updatedPlayers.filter(p=>p.development?.retired&&p.development?.retired_season===completedSeason).length};
 }
 
 async function finishInteractiveMatch(){
