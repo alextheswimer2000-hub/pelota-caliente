@@ -206,6 +206,7 @@ def main() -> None:
     all_clubs: dict[str,dict[str,Any]]={}
     all_players: dict[str,dict[str,Any]]={}
     player_competitions: set[tuple[str,str,str]] = set()
+    club_competitions: set[tuple[str,str,str]] = set()
     for comp in competitions:
         if comp.get("provider")!="pitchapi":
             continue
@@ -242,11 +243,11 @@ def main() -> None:
                 club=all_clubs.setdefault(club_key,{
                     "provider":"pitchapi","provider_club_id":club_key,"name":team_name,
                     "short_name":pick(team,"short_name"),"country_code":comp["country"],
-                    "logo_url":pick(team,"image_url","logo_url"),"active":True,
+                    "logo_url":pick(team,"image_url","logo_url"),"logo_source":"PitchAPI","logo_rights_status":"pending","active":True,
                     "source_updated_at":now_iso()
                 })
                 club["name"]=team_name
-                club["country_code"]=comp["country"]
+                club["country_code"]=pick(team,"country_code") or (None if comp["country"].startswith("INT") else comp["country"])
                 if pick(team,"image_url","logo_url"):
                     club["logo_url"]=pick(team,"image_url","logo_url")
                 for person in lineup_players(side_data):
@@ -266,6 +267,7 @@ def main() -> None:
                     player["current_club_provider_id"]=club_key
                     player["metadata"].update({"shirt_number":person["shirt_number"],"competition_slug":slug})
                     player_competitions.add((pid,slug,comp["season"]))
+                club_competitions.add((club_key,slug,comp["season"]))
             if index % 20 == 0:
                 print(f"  {comp['name']}: {index}/{len(selected)} partidos revisados; {len(all_players)} jugadores únicos.")
         time.sleep(0.08)
@@ -285,15 +287,33 @@ def main() -> None:
     if len(club_map)<len(all_clubs):
         raise RuntimeError(f"Solo se resolvieron {len(club_map)}/{len(all_clubs)} clubes internos.")
     club_links=[]
-    for comp in competitions:
-        if comp.get("provider")!="pitchapi":
-            continue
-        for key in all_clubs:
-            club_links.append({"club_id":club_map[key],"competition_slug":comp["slug"],"season":comp["season"]})
+    for key,slug,season in club_competitions:
+        if key in club_map:
+            club_links.append({"club_id":club_map[key],"competition_slug":slug,"season":season})
     for batch in chunks(club_links):
         sb_request("career_club_competitions","POST",{"on_conflict":"club_id,competition_slug,season"},batch,
             "resolution=merge-duplicates,return=minimal")
 
+    # Completar fichas individuales con posición, país y retrato de la fuente.
+    for index,(pid,player) in enumerate(all_players.items(),1):
+        try:
+            profile=get_pitch(f"/players/{pid}")
+            if isinstance(profile,dict) and isinstance(profile.get("player"),dict):
+                profile=profile["player"]
+            if isinstance(profile,dict):
+                player["name"]=text(pick(profile,"name","short_name") or player["name"])
+                player["position"]=position(pick(profile,"position","position_name","position_code","position_id")) or player["position"]
+                player["photo_url"]=pick(profile,"image_url","photo_url","image") or player["photo_url"]
+                player["nationality"]=text(pick(profile,"country","nationality","country_code")) or None
+                player["birth_date"]=parse_date(pick(profile,"birth_date","date_of_birth","dob"))
+                player["metadata"].update({
+                    "shirt_number":pick(profile,"shirt_number","number") or player["metadata"].get("shirt_number"),
+                    "provider_position_id":pick(profile,"position_id"),
+                })
+        except Exception as exc:
+            print(f"Aviso: ficha individual no disponible {pid}: {exc}")
+        if index % 100 == 0:
+            print(f"  Fichas individuales: {index}/{len(all_players)}")
     player_rows=[]
     for player in all_players.values():
         club_id=club_map.get(player.pop("current_club_provider_id",None))
