@@ -5,36 +5,7 @@
 <meta name="theme-color" content="#0b1017">
 <title>Modo Carrera | Pelota Caliente</title>
 <meta name="description" content="Construye tu carrera como entrenador o futbolista en Pelota Caliente.">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
-function challengeRulesFor(ch){
- const stage=Math.max(1,Math.min(4,Number(ch.stage)||1));
- const base={easy:{count:7,media:78,targets:[14,11,8,5]},hard:{count:5,media:74,targets:[17,13,9,6]},extreme:{count:4,media:70,targets:[18,15,11,8]}}[ch.difficulty]||{count:5,media:74,targets:[17,13,9,6]};
- return {stage,maxTransfers:base.count+Math.floor((stage-1)*1.3),maxOverall:stage===1?base.media:stage===2?base.media+6:stage===3?base.media+12:99,objectivePosition:base.targets[stage-1],reward:[0,1500000,3500000,7000000][stage-1]};
-}
-async function advanceChallengeSeason(){
- const ch=currentCareer.save.settings.challenge;if(!ch||!ch.active)return null;
- const r=challengeRulesFor(ch),pos=standings().findIndex(x=>x.id===currentCareer.managerClub.id)+1,ok=pos>0&&pos<=r.objectivePosition;
- const next={...ch,season_number:Number(ch.season_number||1)+1,transfers_this_season:0,last_result:{season:currentCareer.save.current_season,position:pos,objective_position:r.objectivePosition,success:ok},history:[...(ch.history||[]),{season:currentCareer.save.current_season,position:pos,objective_position:r.objectivePosition,success:ok}].slice(-30)};
- if(ok&&Number(ch.stage)<4)next.stage=Number(ch.stage)+1;
- const reward=ok?r.reward:0;
- if(reward){const club=currentCareer.managerClub,budget=Number(club.budget||0)+reward;const {error}=await db.from("career_save_clubs").update({budget}).eq("id",club.id);if(error)throw new Error(error.message);club.budget=budget;}
- return {challenge:next,success:ok,position:pos,objective:r.objectivePosition,reward};
-}
-
-
-const _renderWorkspaceTabChallenge=renderWorkspaceTab;
-renderWorkspaceTab=function(tab){
- if(tab!=="challenge"){_renderWorkspaceTabChallenge(tab);return;}
- if(!currentCareer)return;
- activeWorkspaceTab=tab;
- document.querySelectorAll("#workspaceTabs button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
- const ch=currentCareer.save.settings.challenge,box=$("workspaceContent");
- if(!ch||!ch.active){box.innerHTML="<div class='panel'><h2>DESAFÍO NO ACTIVADO</h2><p class='workspace-note'>Esta partida es clásica. Crea una nueva y elige Fácil, Difícil o Extremo para jugar con objetivos dinámicos.</p></div>";return;}
- const r=challengeRulesFor(ch),last=ch.last_result,names=["Reconstrucción","Consolidación","Aspirante","Élite"];
- box.innerHTML="<div class='panel-head'><h2>MODO DESAFÍO · "+ch.difficulty.toUpperCase()+"</h2><span class='panel-kicker'>ETAPA "+r.stage+" / 4 · TEMPORADA "+(ch.season_number||1)+"</span></div><div class='workspace-kpis'><div class='workspace-kpi'><small>ETAPA</small><b>"+names[r.stage-1]+"</b></div><div class='workspace-kpi'><small>FICHAJES DISPONIBLES</small><b>"+Math.max(0,r.maxTransfers-Number(ch.transfers_this_season||0))+" / "+r.maxTransfers+"</b></div><div class='workspace-kpi'><small>MEDIA MÁXIMA</small><b>"+(r.maxOverall===99?"LIBRE":r.maxOverall)+"</b></div><div class='workspace-kpi'><small>RECOMPENSA</small><b>"+formatMoney(r.reward)+"</b></div></div><div class='panel'><h3>OBJETIVO DE TEMPORADA</h3><p>Terminar entre los <b>"+r.objectivePosition+" primeros</b>. Si lo consigues, desbloqueas la siguiente etapa, más libertad en el mercado y una recompensa económica.</p><p class='workspace-note'>Normas: máximo "+r.maxTransfers+" fichajes aceptados; media máxima "+(r.maxOverall===99?"sin límite":r.maxOverall)+". Las restricciones se relajan con el progreso.</p>"+(last?"<p class='workspace-note'>Última temporada: puesto "+last.position+" · objetivo top "+last.objective_position+" · "+(last.success?"SUPERADO":"NO SUPERADO")+"</p>":"<p class='workspace-note'>Completa la temporada para evaluar tu progreso.</p>")+"</div>"+(ch.history&&ch.history.length?"<div class='panel'><h3>HISTORIAL</h3>"+ch.history.slice().reverse().map(h=>"<p class='workspace-note'>"+h.season+" · puesto "+h.position+" · "+(h.success?"Objetivo cumplido":"Objetivo pendiente")+"</p>").join("")+"</div>":"");
-};
-
-</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Barlow+Condensed:wght@500;600;700;800;900&display=swap');
 :root{color-scheme:dark;--bg:#0b1017;--panel:#121a24;--panel2:#172230;--line:#293646;--red:#ed394c;--gold:#e4b96c;--muted:#91a0b2;--white:#f5f7fa;--green:#60d4a0}
@@ -1107,5 +1078,33 @@ async function makeTransferOffer(playerId){
  alert("¡FICHAJE CERRADO! "+player.player_name+" se incorpora a "+buyer.club_name+". Coste: "+formatMoney(fee)+". Salario: "+formatMoney(weeklyWage)+"/semana.");
 }
 $("createSave").addEventListener("click",createCareer);
+
+function challengeRulesFor(ch){
+ const stage=Math.max(1,Math.min(4,Number(ch.stage)||1));
+ const base={easy:{count:7,media:78,targets:[14,11,8,5]},hard:{count:5,media:74,targets:[17,13,9,6]},extreme:{count:4,media:70,targets:[18,15,11,8]}}[ch.difficulty]||{count:5,media:74,targets:[17,13,9,6]};
+ return {stage,maxTransfers:base.count+Math.floor((stage-1)*1.3),maxOverall:stage===1?base.media:stage===2?base.media+6:stage===3?base.media+12:99,objectivePosition:base.targets[stage-1],reward:[0,1500000,3500000,7000000][stage-1]};
+}
+async function advanceChallengeSeason(){
+ const ch=currentCareer.save.settings.challenge;if(!ch||!ch.active)return null;
+ const r=challengeRulesFor(ch),pos=standings().findIndex(x=>x.id===currentCareer.managerClub.id)+1,ok=pos>0&&pos<=r.objectivePosition;
+ const next={...ch,season_number:Number(ch.season_number||1)+1,transfers_this_season:0,last_result:{season:currentCareer.save.current_season,position:pos,objective_position:r.objectivePosition,success:ok},history:[...(ch.history||[]),{season:currentCareer.save.current_season,position:pos,objective_position:r.objectivePosition,success:ok}].slice(-30)};
+ if(ok&&Number(ch.stage)<4)next.stage=Number(ch.stage)+1;
+ const reward=ok?r.reward:0;
+ if(reward){const club=currentCareer.managerClub,budget=Number(club.budget||0)+reward;const {error}=await db.from("career_save_clubs").update({budget}).eq("id",club.id);if(error)throw new Error(error.message);club.budget=budget;}
+ return {challenge:next,success:ok,position:pos,objective:r.objectivePosition,reward};
+}
+
+
+const _renderWorkspaceTabChallenge=renderWorkspaceTab;
+renderWorkspaceTab=function(tab){
+ if(tab!=="challenge"){_renderWorkspaceTabChallenge(tab);return;}
+ if(!currentCareer)return;
+ activeWorkspaceTab=tab;
+ document.querySelectorAll("#workspaceTabs button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
+ const ch=currentCareer.save.settings.challenge,box=$("workspaceContent");
+ if(!ch||!ch.active){box.innerHTML="<div class='panel'><h2>DESAFÍO NO ACTIVADO</h2><p class='workspace-note'>Esta partida es clásica. Crea una nueva y elige Fácil, Difícil o Extremo para jugar con objetivos dinámicos.</p></div>";return;}
+ const r=challengeRulesFor(ch),last=ch.last_result,names=["Reconstrucción","Consolidación","Aspirante","Élite"];
+ box.innerHTML="<div class='panel-head'><h2>MODO DESAFÍO · "+ch.difficulty.toUpperCase()+"</h2><span class='panel-kicker'>ETAPA "+r.stage+" / 4 · TEMPORADA "+(ch.season_number||1)+"</span></div><div class='workspace-kpis'><div class='workspace-kpi'><small>ETAPA</small><b>"+names[r.stage-1]+"</b></div><div class='workspace-kpi'><small>FICHAJES DISPONIBLES</small><b>"+Math.max(0,r.maxTransfers-Number(ch.transfers_this_season||0))+" / "+r.maxTransfers+"</b></div><div class='workspace-kpi'><small>MEDIA MÁXIMA</small><b>"+(r.maxOverall===99?"LIBRE":r.maxOverall)+"</b></div><div class='workspace-kpi'><small>RECOMPENSA</small><b>"+formatMoney(r.reward)+"</b></div></div><div class='panel'><h3>OBJETIVO DE TEMPORADA</h3><p>Terminar entre los <b>"+r.objectivePosition+" primeros</b>. Si lo consigues, desbloqueas la siguiente etapa, más libertad en el mercado y una recompensa económica.</p><p class='workspace-note'>Normas: máximo "+r.maxTransfers+" fichajes aceptados; media máxima "+(r.maxOverall===99?"sin límite":r.maxOverall)+". Las restricciones se relajan con el progreso.</p>"+(last?"<p class='workspace-note'>Última temporada: puesto "+last.position+" · objetivo top "+last.objective_position+" · "+(last.success?"SUPERADO":"NO SUPERADO")+"</p>":"<p class='workspace-note'>Completa la temporada para evaluar tu progreso.</p>")+"</div>"+(ch.history&&ch.history.length?"<div class='panel'><h3>HISTORIAL</h3>"+ch.history.slice().reverse().map(h=>"<p class='workspace-note'>"+h.season+" · puesto "+h.position+" · "+(h.success?"Objetivo cumplido":"Objetivo pendiente")+"</p>").join("")+"</div>":"");
+};
 </script>
 </body></html>
