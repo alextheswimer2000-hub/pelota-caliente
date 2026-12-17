@@ -657,7 +657,7 @@ async function createCareer(){
   const managerClub=saveClubMap.get(selectedClub.id);
   if(!managerClub)throw new Error("No se ha podido identificar tu club dentro de la partida.");
   if(challengeProfile){const pressure={easy:.9,hard:.72,extreme:.58}[challengeMode]||.72;const wageBase=isContinental?350000:tier===1?250000:tier===2?100000:45000;const {error:budgetError}=await db.from("career_save_clubs").update({budget:challengeProfile.starting_budget,wage_budget:Math.round(wageBase*pressure)}).eq("id",managerClub.id).eq("save_id",saveId);if(budgetError)throw new Error("No se pudo aplicar el presupuesto del desafío: "+budgetError.message);managerClub.budget=challengeProfile.starting_budget;}
-  const sourceIds=availableClubs.map(x=>x.id);
+  const sourceIds=careerClubsForSave.map(x=>x.club.id);
   const {data:catalogPlayers,error:playersError}=await db.from("career_players")
    .select("id,name,position,nationality,birth_date,photo_url,photo_rights_status,secondary_positions,metadata,current_club_id")
    .in("current_club_id",sourceIds).eq("active",true).not("position","is",null).order("name");
@@ -745,7 +745,19 @@ async function openCareer(saveId){
  ]);
  const failed=[clubsResult,playersResult,fixturesResult,tacticsResult,offersResult,statsResult].find(x=>x.error);
  if(failed){$("workspaceContent").textContent="No se pudo cargar el despacho: "+failed.error.message;return}
- currentCareer={save,clubs:clubsResult.data||[],players:playersResult.data||[],fixtures:fixturesResult.data||[],tactics:tacticsResult.data||[],offers:offersResult.data||[],stats:statsResult.data||[]};
+ let loadedFixtures=fixturesResult.data||[];
+ // Reparación automática de partidas antiguas que se guardaron sin jornadas.
+ if(!loadedFixtures.length&&(clubsResult.data||[]).length>=2){
+  const slug=save.settings?.competition_slug||"laliga";
+  const comp={slug,name:competitionLabel(slug),competition_type:slug==="champions"?"continental":"league"};
+  const generated=makeCareerFixtures((clubsResult.data||[]).map(x=>x.id),comp,save.current_season)
+   .map(x=>({...x,save_id:saveId,competition_slug:slug,season:save.current_season}));
+  if(generated.length){
+   const {error:repairError}=await insertBatches("career_save_fixtures",generated,100).then(()=>({error:null})).catch(error=>({error}));
+   if(!repairError)loadedFixtures=generated;
+  }
+ }
+ currentCareer={save,clubs:clubsResult.data||[],players:playersResult.data||[],fixtures:loadedFixtures,tactics:tacticsResult.data||[],offers:offersResult.data||[],stats:statsResult.data||[]};
  const sourceClubId=save.settings?.starting_club_id;
  currentCareer.managerClub=currentCareer.clubs.find(x=>x.source_club_id===sourceClubId)||currentCareer.clubs[0];
  syncCareerClubHeader();
