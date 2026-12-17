@@ -237,6 +237,8 @@ def collect_lineup_players(payload: Any) -> list[dict[str, Any]]:
 def player_profile(player_id: str) -> dict[str, Any]:
     try:
         data = pitch_get(f"/players/{player_id}")
+        if isinstance(data, dict) and isinstance(data.get("player"), dict):
+            return data["player"]
         return data if isinstance(data, dict) else {}
     except RuntimeError as exc:
         print(f"Aviso: no se pudo recuperar ficha {player_id}: {exc}")
@@ -361,6 +363,8 @@ def main() -> None:
                 continue
             name = text_value(profile.get("name")) or item["name"]
             photo = profile.get("image_url") or profile.get("photo_url") or profile.get("image")
+            if isinstance(photo, dict):
+                photo = photo.get("url") or photo.get("src")
             nationality = profile.get("country") or profile.get("nationality")
             player_rows.append({
                 "provider": "pitchapi", "provider_player_id": pid,
