@@ -195,7 +195,7 @@ async function runGlobalSearch(){
   const players=catalog.players.filter(p=>normalizeTeamText(p.name).includes(normalized)).slice(0,8);
   const clubsById={};catalog.teams.forEach(t=>clubsById[t.id]=t.name);
   const teamItems=teams.map(t=>({title:t.name,detail:[t.short_name,t.country_code].filter(Boolean).join(" · "),href:"./equipos.html?buscar="+encodeURIComponent(t.name)}));
-  const playerItems=players.map(p=>({title:p.name,detail:[p.position,clubsById[p.current_club_id],p.nationality].filter(Boolean).join(" · ")}));
+  const playerItems=players.map(p=>({title:p.name,detail:[p.position,clubsById[p.current_club_id],p.nationality].filter(Boolean).join(" · "),href:"./jugador.html?id="+encodeURIComponent(p.id)}));
   globalSearchGroup(root,"Noticias",news,"Noticias");
   globalSearchGroup(root,"Equipos",teamItems,"Equipos");
   globalSearchGroup(root,"Jugadores",playerItems,"Jugadores");
