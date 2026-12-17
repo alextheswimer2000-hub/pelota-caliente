@@ -1,6 +1,11 @@
 name: Actualizar mercado Fantasy
 
 on:
+  push:
+    paths:
+      - "actualizar_fantasy.py"
+      - "supabase/schema.sql"
+      - ".github/workflows/actualizar-fantasy.yml"
   schedule:
     - cron: "15 0 * * *"
   workflow_dispatch:
