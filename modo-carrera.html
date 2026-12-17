@@ -560,7 +560,7 @@ function renderWorkspaceTab(tab){
    '<div class="panel"><div class="panel-head"><h2>PLAN DE DESARROLLO</h2><span class="panel-kicker">JUGADORES SUB-24</span></div>'+
    '<div class="auth-grid"><div class="field"><label for="academyFocus">ENFOQUE DE ENTRENAMIENTO</label><select id="academyFocus"><option value="balanced">Equilibrado</option><option value="technical">Técnica y regate</option><option value="physical">Preparación física</option><option value="tactical">Defensa y táctica</option><option value="goalkeeping">Porteros</option></select></div><div class="field"><label>JUGADORES EN DESARROLLO</label><input disabled value="'+young.length+' futbolistas con potencial registrado"></div></div>'+
    '<div class="workspace-actions"><button class="btn" id="saveAcademyPlan">GUARDAR PLAN DE ENTRENAMIENTO</button><button class="btn secondary" id="generateYouth" '+(youth.length>=12?'disabled':'')+'>GENERAR NUEVA HORNADA</button></div><p class="workspace-note">La cantera genera futbolistas ficticios del universo de tu partida. Sus medias y potencial son valores del simulador, nunca valoraciones oficiales de EA FC 26. Los jóvenes progresan tras disputar jornadas, según su potencial y plan de entrenamiento.</p></div>'+
-   (youth.length?'<div class="workspace-scroll"><table class="workspace-table"><thead><tr><th>JUGADOR</th><th>EDAD</th><th>POS.</th><th>MEDIA</th><th>POT.</th><th>PROGRESO</th><th>ENFOQUE</th></tr></thead><tbody>'+youth.map(p=>'<tr><td>'+playerAvatar(p)+'<b>'+escapeHtml(p.player_name)+'</b></td><td>'+(p.age??'—')+'</td><td>'+escapeHtml(p.position||'—')+'</td><td class="rating">'+(p.current_overall??'—')+'</td><td>'+(p.potential??'—')+'</td><td>'+Math.min(100,Number(p.development?.progress_points||0))+'%</td><td>'+escapeHtml(({balanced:'Equilibrado',technical:'Técnica',physical:'Físico',tactical:'Táctica',goalkeeping:'Porteros'})[p.development?.training_focus]||'Equilibrado')+'</td></tr>').join('')+'</tbody></table></div>':'<p class="workspace-note">Todavía no tienes canteranos. Genera tu primera hornada para incorporar promesas ficticias a tu plantilla.</p>');
+   (youth.length?'<div class="workspace-scroll"><table class="workspace-table"><thead><tr><th>JUGADOR</th><th>EDAD</th><th>POS.</th><th>MEDIA</th><th>POT.</th><th>PROGRESO</th><th>ENFOQUE</th></tr></thead><tbody>'+youth.map(p=>'<tr><td>'+playerAvatar(p)+'<b>'+escapeHtml(p.player_name)+'</b>'+(p.development?.legacy_inspiration?'<small> · LEGADO DE '+escapeHtml(p.development.legacy_inspiration.former_player)+'</small>':'')+'</td><td>'+(p.age??'—')+'</td><td>'+escapeHtml(p.position||'—')+'</td><td class="rating">'+(p.current_overall??'—')+'</td><td>'+(p.potential??'—')+'</td><td>'+Math.min(100,Number(p.development?.progress_points||0))+'%</td><td>'+escapeHtml(({balanced:'Equilibrado',technical:'Técnica',physical:'Físico',tactical:'Táctica',goalkeeping:'Porteros'})[p.development?.training_focus]||'Equilibrado')+'</td></tr>').join('')+'</tbody></table></div>':'<p class="workspace-note">Todavía no tienes canteranos. Genera tu primera hornada para incorporar promesas ficticias a tu plantilla.</p>');
   $("saveAcademyPlan").addEventListener("click",saveAcademyPlan);
   $("generateYouth").addEventListener("click",generateYouthIntake);
  }else if(tab==="facilities"){
@@ -770,22 +770,40 @@ async function advanceSeasonIfComplete(){
   }
  }
  const usedNames=new Set(updatedPlayers.map(p=>p.player_name));
+ const retiredStars=(dbPlayers||[]).filter(oldPlayer=>{
+  const updated=updatedPlayers.find(p=>p.id===oldPlayer.id);
+  return updated?.development?.retired&&updated.development.retired_season===completedSeason&&Number(oldPlayer.current_overall)>=85;
+ }).sort((a,b)=>Number(b.current_overall)-Number(a.current_overall));
+ const legacySource=retiredStars[0]||null;
+ const legacyClubId=legacySource&&currentCareer.clubs.some(c=>c.id===legacySource.club_id)?legacySource.club_id:currentCareer.clubs[0]?.id;
+ let legacyAssigned=false;
+ const generationOffset=stableSeed(save.id+"|"+nextSeason)%40;
  const newgenRows=[];
  for(const club of currentCareer.clubs){
   const already=existingByClub.get(club.id)||0;
   for(let n=already;n<2;n++){
-   const position=pickCareer(["POR","DFC","MC","DC"]),overall=55+Math.floor(Math.random()*14);
-   const potential=Math.min(92,overall+12+Math.floor(Math.random()*16));
+   const slot=(newgenRows.length+generationOffset)%40;
+   let talentTier=slot===0?"world_class":slot<=3?"elite":slot<=11?"high":"standard";
+   let isLegacySuccessor=false;
+   if(legacySource){
+    if(slot===0)talentTier="high";
+    if(!legacyAssigned&&club.id===legacyClubId){talentTier="world_class";legacyAssigned=true;isLegacySuccessor=true;}
+   }
+   const ranges={world_class:{base:[63,68],potential:[94,97]},elite:{base:[61,67],potential:[88,93]},high:{base:[59,66],potential:[82,87]},standard:{base:[55,64],potential:[70,81]}}[talentTier];
+   const position=pickCareer(["POR","DFC","MC","DC"]);
+   const overall=ranges.base[0]+Math.floor(Math.random()*(ranges.base[1]-ranges.base[0]+1));
+   const potential=Math.max(overall+6,ranges.potential[0]+Math.floor(Math.random()*(ranges.potential[1]-ranges.potential[0]+1)));
    let playerName=pickCareer(NEWGEN_FIRST_NAMES)+" "+pickCareer(NEWGEN_LAST_NAMES);
    let attempts=0;
    while(usedNames.has(playerName)&&attempts<20){playerName=pickCareer(NEWGEN_FIRST_NAMES)+" "+pickCareer(NEWGEN_LAST_NAMES);attempts++;}
    if(usedNames.has(playerName))playerName+=" "+(usedNames.size+1);
    usedNames.add(playerName);
+   const development={origin:"newgen",generation:nextSeason,progress_points:0,training_focus:"balanced",generated_face:false,talent_tier:talentTier};
+   if(isLegacySuccessor)development.legacy_inspiration={former_player:legacySource.player_name,former_position:legacySource.position,retired_season:completedSeason};
    newgenRows.push({save_id:save.id,club_id:club.id,player_name:playerName,
     nationality:pickCareer(NEWGEN_NATIONALITIES),position,secondary_positions:[],photo_url:null,age:16+Math.floor(Math.random()*3),
     base_overall:overall,current_overall:overall,potential,market_value:Math.round(Math.pow(Math.max(1,overall-40),2)*850),
-    weekly_wage:250+Math.floor(Math.random()*1250),is_user_created:false,
-    development:{origin:"newgen",generation:nextSeason,progress_points:0,training_focus:"balanced",generated_face:false}});
+    weekly_wage:250+Math.floor(Math.random()*1250),is_user_created:false,development});
   }
  }
  const createdNewgens=[];
