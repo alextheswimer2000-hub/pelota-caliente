@@ -19,10 +19,10 @@ def get(path):
         raise RuntimeError(str(payload["error"]))
     return payload.get("data",payload) if isinstance(payload,dict) else payload
 
-def rows(obj):
+def rows(obj, keys=("leagues","matches","fixtures","items","results","data")):
     if isinstance(obj,list): return [x for x in obj if isinstance(x,dict)]
     if isinstance(obj,dict):
-        for k in ("leagues","matches","fixtures","items","results","data"):
+        for k in keys:
             if isinstance(obj.get(k),list): return [x for x in obj[k] if isinstance(x,dict)]
     return []
 
