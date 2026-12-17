@@ -140,6 +140,10 @@ body{background:#10171b;color:#e8eeeb;font-family:'DM Sans',sans-serif}
 @media(max-width:390px){.module-grid{grid-template-columns:1fr}}
 
 .match-scoreboard{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;padding:18px;border:1px solid #40574a;background:linear-gradient(100deg,#1b2c25,#17252a);border-radius:5px}.match-team{font:800 19px 'Barlow Condensed';text-transform:uppercase}.match-team.away{text-align:right}.match-result{font:900 34px 'Barlow Condensed';color:#e6d7a2;white-space:nowrap}.match-clock{color:#9bcba0;font:800 12px 'Barlow Condensed';letter-spacing:1px}.match-feed{display:grid;gap:5px;max-height:230px;overflow:auto}.match-event{display:grid;grid-template-columns:36px 1fr;gap:8px;align-items:center;padding:8px;border-bottom:1px solid #33433c;font-size:9px}.match-event b{color:#a7d7a9;font:800 13px 'Barlow Condensed'}.match-event.goal{background:#8fc89510}.match-decision{border:1px solid #8a7847;background:#d4bd7810;border-radius:5px;padding:13px}.match-decision h3{margin:0 0 7px;font:800 18px 'Barlow Condensed'}.match-choice{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:10px}.match-choice button{border:1px solid #536b57;background:#20372a;color:#e3f0e5;border-radius:4px;padding:10px 7px;font-size:8px;font-weight:900}.match-choice button:hover{border-color:#a4d5a5;background:#2c4b35}.match-controls{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.match-controls .workspace-note{max-width:65%}@media(max-width:680px){.match-scoreboard{gap:5px;padding:12px}.match-team{font-size:14px}.match-result{font-size:28px}.match-choice{grid-template-columns:1fr}.match-controls .workspace-note{max-width:none}}
+<style>
+.career-season-chip{border:1px solid #587b60;background:#203528;color:#b9dfbd;border-radius:4px;padding:8px 10px;font-size:8px;font-weight:900;letter-spacing:.7px;white-space:nowrap}
+@media(orientation:landscape) and (max-height:520px){.sidebar{width:160px;padding:10px 8px}.main{margin-left:160px;padding-top:10px}.brand{padding-bottom:10px}.nav a{padding:7px 8px}.hero{padding:14px 18px}.hero h1{font-size:32px}.workspace-tabs{padding-top:5px;padding-bottom:6px}.panel{padding:10px}.match-scoreboard{padding:10px}}
+@media(max-width:680px){.career-season-chip{display:none}}
 </style>
 </head>
 <body>
@@ -160,7 +164,7 @@ body{background:#10171b;color:#e8eeeb;font-family:'DM Sans',sans-serif}
  <div class="side-foot"><b>EL FÚTBOL LO DECIDES TÚ</b><p>Construye un proyecto, toma decisiones y escribe tu propia historia temporada tras temporada.</p></div>
 </aside>
 <main class="main" id="inicio">
- <div class="topbar"><div class="topbrand">PELOTA <b>CALIENTE</b> <span style="color:#718297">/ CAREER HUB</span></div><div class="top-actions"><a href="./index.html">← Periódico</a><span class="user-pill" id="userLabel">Sin iniciar sesión</span></div></div>
+ <div class="topbar"><div class="topbrand">PELOTA <b>CALIENTE</b> <span style="color:#718297">/ CAREER HUB</span></div><div class="top-actions"><span class="career-season-chip">UNIVERSO VIVO · HASTA 30 TEMPORADAS</span><a href="./index.html">← Periódico</a><span class="user-pill" id="userLabel">Sin iniciar sesión</span></div></div>
  <section class="hero">
   <div class="eyebrow">CENTRO DE MANDO · TEMPORADA 2026/27</div>
   <h1>El fútbol se dirige<br><em>desde el banquillo.</em></h1>
@@ -403,7 +407,7 @@ async function createCareer(){
    user_id:session.user.id,save_name:name,mode,start_season:gameSeason,current_season:gameSeason,
    game_date:year+"-07-01",difficulty,
    settings:{competition_slug:selectedCompetition.slug,source_season:selectedSeason,starting_club_id:selectedClub.id,
-    finance_model:"Pelota Caliente Simulation v1",calendar_model:selectedCompetition.competition_type==="continental"?"league_phase_simulation":"double_round_robin"}
+    finance_model:"Pelota Caliente Simulation v1",calendar_model:selectedCompetition.competition_type==="continental"?"league_phase_simulation":"double_round_robin",career_horizon_years:30,player_generation_system:"living_newgens",future_player_portraits:false}
   }).select("id").single();
   if(error)throw new Error("No se pudo crear la partida: "+error.message);
   saveId=save.id;
@@ -494,7 +498,8 @@ async function openCareer(saveId){
  const sourceClubId=save.settings?.starting_club_id;
  currentCareer.managerClub=currentCareer.clubs.find(x=>x.source_club_id===sourceClubId)||currentCareer.clubs[0];
  $("workspaceTitle").textContent=(currentCareer.managerClub?.club_name||save.save_name).toUpperCase();
- $("workspaceSubtitle").textContent=(save.mode==="manager"?"MODO MANAGER":"MODO JUGADOR")+" · "+save.current_season+" · "+currentCareer.clubs.length+" CLUBES";
+ const careerStartYear=Number((save.start_season.match(/20\d{2}/)||[])[0]||2026),careerCurrentYear=Number((save.current_season.match(/20\d{2}/)||[])[0]||careerStartYear),careerSeasonNumber=Math.max(1,careerCurrentYear-careerStartYear+1),careerHorizon=Math.min(30,Math.max(20,Number(save.settings?.career_horizon_years)||30));
+ $("workspaceSubtitle").textContent=(save.mode==="manager"?"MODO MANAGER":"MODO JUGADOR")+" · "+save.current_season+" · TEMPORADA "+careerSeasonNumber+"/"+careerHorizon+" · "+currentCareer.clubs.length+" CLUBES";
  renderWorkspaceTab("overview");
  $("careerWorkspace").scrollIntoView({behavior:"smooth",block:"start"});
 }
@@ -704,6 +709,64 @@ async function simulateOtherMatchesInRound(userFixture,updateClub){
  }
  return count;
 }
+
+const NEWGEN_FIRST_NAMES=["Adrián","Hugo","Leo","Martín","Enzo","Nico","Iker","Dylan","Bruno","Álex","Thiago","Mateo","Gael","Pablo","Sergio","Iván","Noah","Daniel","Luca","Mario","Eric","Samuel","David","Rayan","Joel","Álvaro","Jaime","Unai","Lucas","Marc"];
+const NEWGEN_LAST_NAMES=["Serrano","Navarro","Molina","Vega","Campos","Santos","Ortega","Cabrera","Iglesias","Romero","Delgado","Fuentes","Marín","Pascual","Herrera","Cortés","Ramos","Méndez","Soler","Gil","Paredes","Lorenzo","Castro","Benítez","Prieto","Rey","Arias","León","Vidal","Cano"];
+const NEWGEN_NATIONALITIES=["España","Francia","Portugal","Argentina","Brasil","Marruecos","Países Bajos","Alemania","Italia","Uruguay","Colombia","Senegal","Nigeria","Inglaterra"];
+function pickCareer(list){return list[Math.floor(Math.random()*list.length)]}
+async function advanceSeasonIfComplete(){
+ const save=currentCareer.save,settings=save.settings||{},horizon=Math.min(30,Math.max(20,Number(settings.career_horizon_years)||30));
+ const {data:pending,error:pendingError}=await db.from("career_save_fixtures").select("id").eq("save_id",save.id).eq("status","scheduled").limit(1);
+ if(pendingError)throw new Error("No se pudo comprobar el cierre de temporada: "+pendingError.message);
+ if(pending?.length)return null;
+ if(settings.last_transition_from===save.current_season)return null;
+ const startYear=Number((save.start_season.match(/20\d{2}/)||[])[0]||2026);
+ const currentYear=Number((save.current_season.match(/20\d{2}/)||[])[0]||startYear);
+ const completed=currentYear-startYear+1;
+ if(completed>=horizon){
+  const {error}=await db.from("career_saves").update({status:"completed",settings:{...settings,last_transition_from:save.current_season,career_completed:true}}).eq("id",save.id);
+  if(error)throw new Error("No se pudo cerrar la carrera: "+error.message);
+  save.status="completed";return {completed:true,horizon};
+ }
+ const nextYear=currentYear+1,nextSeason=nextYear+"/"+String(nextYear+1).slice(-2);
+ const updatedPlayers=[];
+ const newgenRows=[];
+ for(const player of currentCareer.players){
+  const age=Number(player.age||0)+1;
+  const development={...(player.development||{})};
+  const retirementAge=player.is_user_created?40:38;
+  if(age>=retirementAge)updatedPlayers.push({...player,age,club_id:null,development:{...development,retired:true,retired_age:age,retired_season:save.current_season}});
+  else updatedPlayers.push({...player,age});
+ }
+ for(const club of currentCareer.clubs){
+  for(let n=0;n<2;n++){
+   const position=pickCareer(["POR","DFC","MC","DC"]),overall=55+Math.floor(Math.random()*14);
+   const potential=Math.min(92,overall+12+Math.floor(Math.random()*16));
+   newgenRows.push({save_id:save.id,club_id:club.id,player_name:pickCareer(NEWGEN_FIRST_NAMES)+" "+pickCareer(NEWGEN_LAST_NAMES),
+    nationality:pickCareer(NEWGEN_NATIONALITIES),position,secondary_positions:[],photo_url:null,age:16+Math.floor(Math.random()*3),
+    base_overall:overall,current_overall:overall,potential,market_value:0,weekly_wage:250+Math.floor(Math.random()*1250),
+    is_user_created:false,development:{origin:"newgen",generation:nextSeason,progress_points:0,training_focus:"balanced",generated_face:false}});
+  }
+ }
+ for(let i=0;i<updatedPlayers.length;i+=100){
+  const {error}=await db.from("career_save_players").upsert(updatedPlayers.slice(i,i+100),{onConflict:"id"});
+  if(error)throw new Error("No se pudo actualizar la edad o retirada de la plantilla: "+error.message);
+ }
+ await insertBatches("career_save_players",newgenRows,100);
+ for(const club of currentCareer.clubs){
+  const {error}=await db.from("career_save_clubs").update({points:0,played:0,wins:0,draws:0,losses:0,goals_for:0,goals_against:0}).eq("id",club.id);
+  if(error)throw new Error("No se pudo reiniciar la clasificación: "+error.message);
+ }
+ const competition={competition_type:settings.calendar_model==="league_phase_simulation"?"continental":"league"};
+ const fixtures=makeCareerFixtures(currentCareer.clubs.map(club=>club.id),competition,nextSeason).map(f=>({...f,competition_slug:settings.competition_slug,season:nextSeason}));
+ await insertBatches("career_save_fixtures",fixtures,100);
+ const nextSettings={...settings,last_transition_from:save.current_season,last_generated_season:nextSeason,career_horizon_years:horizon};
+ const {error:saveError}=await db.from("career_saves").update({current_season:nextSeason,game_date:nextYear+"-07-01",settings:nextSettings}).eq("id",save.id);
+ if(saveError)throw new Error("Se ha generado la nueva temporada, pero no se pudo guardar el calendario: "+saveError.message);
+ save.current_season=nextSeason;save.game_date=nextYear+"-07-01";save.settings=nextSettings;
+ return {advanced:true,season:nextSeason,newgens:newgenRows.length};
+}
+
 async function finishInteractiveMatch(){
  const m=liveMatch;if(!m||m.finished)return;
  m.finished=true;addMatchEvent("full_time",90,null,"🏁 Final del encuentro. "+m.home.club_name+" "+m.homeGoals+" - "+m.awayGoals+" "+m.away.club_name+".");
@@ -762,8 +825,10 @@ async function finishInteractiveMatch(){
    }
   }
   const simulated=await simulateOtherMatchesInRound(m.fixture,updateClub);
+  const seasonTransition=await advanceSeasonIfComplete();
   await db.from("career_saves").update({game_date:m.fixture.kickoff_at.slice(0,10)}).eq("id",currentCareer.save.id);
-  alert("Final: "+m.home.club_name+" "+m.homeGoals+" - "+m.awayGoals+" "+m.away.club_name+". También se han simulado "+simulated+" partidos de la jornada y actualizado la clasificación.");
+  const transitionText=seasonTransition?.completed?" La carrera ha completado sus "+seasonTransition.horizon+" temporadas.":seasonTransition?.advanced?" Comienza "+seasonTransition.season+": han llegado nuevas generaciones de futbolistas y se han actualizado las plantillas.":"";
+  alert("Final: "+m.home.club_name+" "+m.homeGoals+" - "+m.awayGoals+" "+m.away.club_name+". También se han simulado "+simulated+" partidos de la jornada y actualizado la clasificación."+transitionText);
   liveMatch=null;await openCareer(currentCareer.save.id);
  }catch(error){alert("El resultado se ha guardado, pero hubo un problema actualizando la clasificación: "+error.message);}
 }
