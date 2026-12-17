@@ -373,9 +373,12 @@ def main() -> None:
         player_pool: dict[str, dict[str, Any]] = {}
         season_totals: dict[str, dict[str, Any]] = {}
 
-        # Se recorren todos los partidos disputados de la temporada actual para
-        # no presentar estadísticas parciales como si fueran totales de temporada.
-        for match in finished:
+        # Beta: se usa una muestra reciente y transparente para construir el pool
+        # sin consumir cientos de llamadas. Estos acumulados son de los últimos
+        # partidos disponibles, no estadísticas completas de temporada.
+        recent_matches = finished[:8]
+        print(f"{slug}: analizando {len(recent_matches)} partidos recientes de {len(finished)} disputados.")
+        for match in recent_matches:
             match_id = match.get("id")
             if not match_id:
                 continue
@@ -435,7 +438,7 @@ def main() -> None:
 
         # Mantener una selección amplia de futbolistas con participación real,
         # evitando cientos de consultas de ficha innecesarias por competición.
-        max_players = 60
+        max_players = 50
         if len(player_pool) > max_players:
             ranked_pool = sorted(
                 player_pool.items(),
@@ -497,7 +500,7 @@ def main() -> None:
                     "rating": round(sum(rating_values) / len(rating_values), 3) if rating_values else None,
                     "goals": total["goals"], "assists": total["assists"],
                     "yellow_cards": total["yellow_cards"], "red_cards": total["red_cards"],
-                    "raw_stats": total["raw_stats"],
+                    "raw_stats": {**total["raw_stats"], "sample_matches": len(recent_matches), "sample_scope": "ultimos_partidos_disponibles"},
                 })
         if len(player_rows) < 10:
             raise RuntimeError(f"Solo se han podido validar {len(player_rows)} jugadores de {slug}; no se publicará un mercado incompleto.")
