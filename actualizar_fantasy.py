@@ -42,10 +42,13 @@ def api_get(path, params, api_key):
 def supabase_request(url, service_key, method="GET", payload=None, params=None):
     headers = {
         "apikey": service_key,
-        "Authorization": f"Bearer {service_key}",
         "Content-Type": "application/json",
         "Prefer": "resolution=merge-duplicates,return=representation",
     }
+    # Las claves secret modernas (sb_secret_...) autentican por apikey y no son JWT.
+    # La cabecera Bearer se conserva únicamente para la antigua service_role JWT.
+    if not service_key.startswith("sb_secret_"):
+        headers["Authorization"] = f"Bearer {service_key}"
     response = requests.request(
         method,
         url,
