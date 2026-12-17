@@ -220,6 +220,7 @@ def main()->None:
   for start in range(0,len(clubs),100):
    sb("career_clubs","POST",{"on_conflict":"provider,provider_club_id"},clubs[start:start+100],"resolution=merge-duplicates,return=minimal")
  print("CLASIFICACIONES PUBLICADAS:",len(all_rows),"equipos; clubes del buscador sincronizados:",len(club_catalog))
- publish_rfef_groups()\n print("Primera RFEF: se intenta sincronizar directamente desde las tablas oficiales de la RFEF, por grupos.")
+  publish_rfef_groups()
+  print("Primera RFEF: sincronización oficial por grupos desde la RFEF.")
 
 if __name__=="__main__": main()
