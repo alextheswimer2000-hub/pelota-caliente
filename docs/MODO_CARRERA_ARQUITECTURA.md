@@ -59,3 +59,35 @@ Simulador de gestión futbolística que combina la profundidad de gestión de Fo
 - Simulación 3D de partidos.
 - Copia de interfaz, logos o assets de EA Sports / Football Manager.
 - Automatizar una importación de datos sin revisar cobertura, exactitud y licencias.
+
+
+## Estado funcional ampliado (17-12-2026)
+
+### Catálogo importado
+Primera sincronización real de PitchAPI completada correctamente:
+- 6 competiciones registradas: LaLiga, LaLiga 2, Premier League, Championship, Champions League y Primera RFEF (esta última queda inactiva/pending en PitchAPI).
+- 112 clubes y 2.799 futbolistas únicos.
+- 3.041 relaciones futbolista/competición/temporada.
+- La extracción de plantillas parte de alineaciones de 50 partidos finalizados por competición; por tanto, son jugadores detectados en alineaciones, no una garantía de que se haya importado cada suplente no utilizado, juvenil o futbolista sin minutos.
+- Una sincronización ampliada a 120 partidos por competición está programada para mejorar la cobertura.
+
+### Universo de una partida
+Al crear una carrera, el frontend copia a la partida todos los clubes disponibles en la competición elegida, sus futbolistas importados y genera un calendario propio:
+- Ligas domésticas: doble vuelta todos contra todos.
+- Competición continental: fase de liga simulada de ocho jornadas.
+- Los presupuestos iniciales son parámetros internos del simulador, no datos financieros oficiales.
+- Se crea una táctica principal 4-3-3 editable.
+
+### Centro de gestión
+Cada partida puede abrirse en el despacho de gestión:
+- Resumen y próximo partido.
+- Plantilla con posición, edad, media y potencial; los datos desconocidos aparecen como «—».
+- Calendario y resultados.
+- Edición y guardado de formación, mentalidad, salida de balón, presión y altura defensiva.
+- Clasificación actualizada al simular partidos.
+- Mercado con registro de ofertas de fichaje pendientes.
+
+El motor de partidos actual es una primera simulación probabilística interna; no representa todavía una simulación táctica avanzada de Football Manager. Las negociaciones automáticas, desarrollo individual, lesiones, contratos, economía completa y motor de partido profundo siguen en el roadmap.
+
+### Primera RFEF
+Existe un adaptador separado para API-Football, pero la última ejecución no encontró el secreto `API_FOOTBALL_API_KEY`; por ello no consumió llamadas ni importó equipos. Primera RFEF permanece desactivada hasta configurar una clave del proveedor y validar cobertura/condiciones. No se contrata ningún servicio de pago.
