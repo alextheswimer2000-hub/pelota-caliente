@@ -74,30 +74,13 @@ footer{border-top:1px solid var(--line);padding:28px 20px;text-align:center;colo
 @media(max-width:620px){.fantasy-feature{grid-template-columns:1fr auto;gap:12px;padding:19px 16px}.fantasy-emblem{width:72px;height:72px;border-radius:19px;font-size:33px}.fantasy-feature h2{font-size:21px}.fantasy-feature p{font-size:11px}.fantasy-cta{font-size:9px;padding:10px 11px}}
 @media(prefers-reduced-motion:reduce){.nav a.fantasy-nav{animation:none}.fantasy-feature{transition:none}}
 
-</style></head>
+.games-feature{display:flex;align-items:center;gap:14px;margin:0 0 25px;padding:15px 19px;border:1px solid #3c594c;border-radius:13px;background:linear-gradient(100deg,#15271f,#151923 72%);transition:.2s}.games-feature:hover{border-color:#50d6a0;transform:translateY(-2px)}.games-feature>span{font-size:27px}.games-feature div{display:grid;gap:4px;margin-right:auto}.games-feature strong{font-size:14px}.games-feature small{font-size:10px;color:#a2aaba}.games-feature>b{font-size:10px;color:#50d6a0;letter-spacing:.7px}@media(max-width:560px){.games-feature{gap:10px;padding:13px}.games-feature>b{font-size:8px}.games-feature small{font-size:9px}}\n</style></head>
 <body>
 <header><div class="top"><div class="brand">PELOTA <b>CALIENTE</b></div><div class="live">● PASIÓN POR EL DEPORTE</div></div>
 <nav><div class="nav"><a href="#ultimas">ÚLTIMA HORA</a><a href="#mercado">MERCADO DE FICHAJES</a><a href="#futbol">FÚTBOL</a><a href="#baloncesto">BALONCESTO</a><a href="#nba">NBA</a><a href="#deportes">MÁS DEPORTES</a><a href="#clasificaciones">CLASIFICACIONES</a><a href="#pronosticos">PRONÓSTICOS</a><a href="#estadisticas">ESTADÍSTICAS</a><a href="#debate">LA PORRA</a><a href="./juegos.html">🎮 JUEGOS</a><a class="career-nav" href="./modo-carrera.html">⚽ MODO CARRERA</a><a class="fantasy-nav" href="./fantasy.html" aria-label="Entrar a Pelota Caliente Fantasy">🃏 FANTASY <span aria-hidden="true">↗</span></a></div></nav></header>
 <main>
 <section class="hero"><div class="eyebrow">EL DEPORTE, SIN FILTROS</div><h1>Donde cada partido cuenta.</h1><p>Actualidad, análisis y debate. Sigue el fútbol español y europeo y el mejor baloncesto, con datos para entender cada partido y una comunidad que también juega.</p><div class="sports"><span class="pill">⚽ FÚTBOL</span><span class="pill">🏀 BALONCESTO</span><span class="pill">📊 DATOS Y ANÁLISIS</span></div></section>
-<a class="career-feature" href="./modo-carrera.html" aria-label="Entrar al Modo Carrera de Pelota Caliente">
-  <div class="career-feature-copy">
-    <div class="career-kicker">⚽ NUEVO PROYECTO · CONSTRUYE TU HISTORIA</div>
-    <h2>Tu club. Tus decisiones. Tu historia.</h2>
-    <p>Elige Modo Manager o Modo Jugador. Plantillas, medias numéricas inspiradas en EA FC 26, mercado de fichajes y partidos con decisiones tácticas interactivas.</p>
-    <span class="career-cta">ENTRAR AL MODO CARRERA <span aria-hidden="true">→</span></span>
-  </div>
-  <div class="career-emblem" aria-hidden="true">♜</div>
-</a>
-<a class="fantasy-feature" href="./fantasy.html" aria-label="Entrar a Pelota Caliente Fantasy, crear tu equipo y fichar jugadores">
-  <div class="fantasy-feature-copy">
-    <div class="fantasy-kicker">🃏 NUEVO · JUEGA EN PELOTA CALIENTE</div>
-    <h2>Tu equipo. Tus fichajes. Tu campeonato.</h2>
-    <p>Crea tu plantilla con 100 millones, ficha jugadores y entra en la Liga Global para competir contra toda la comunidad. También puedes crear ligas privadas en LaLiga, Premier y Champions.</p>
-    <span class="fantasy-cta">JUGAR EN LA LIGA GLOBAL <span aria-hidden="true">→</span></span>
-  </div>
-  <div class="fantasy-emblem" aria-hidden="true">⚽</div>
-</a>
+<a class="games-feature" href="./juegos.html"><span>🎮</span><div><strong>Zona de juegos</strong><small>Modo Carrera · Fantasy · Basket Challenge</small></div><b>EXPLORAR JUEGOS →</b></a>
 <section class="section" id="ultimas"><div class="sectionhead"><h2>Última hora</h2><span>ACTUALIDAD</span></div><div id="status" class="status">Conectando con las noticias…</div><div class="searchbar"><span>⌕</span><input id="buscador" type="search" placeholder="Buscar equipos, jugadores o noticias…" aria-label="Buscar noticias"><button id="limpiar-busqueda" type="button">Limpiar</button></div><div id="resultado-busqueda" class="grid"></div><div id="destacada"></div><div id="noticias" class="grid"></div></section>
 <section class="section" id="mercado"><div class="sectionhead"><h2>🚨 Mercado de fichajes · Fabrizio Romano</h2><span>RUMORES Y MOVIMIENTOS</span></div><p class="muted">Publicaciones recientes de Fabrizio Romano. Los rumores se identifican como información pendiente de confirmación y enlazan a la fuente original.</p><div id="noticias-mercado" class="grid"></div></section>
 <section class="section" id="futbol"><div class="sectionhead"><h2>⚽ Fútbol</h2><span>ESPAÑA Y EUROPA</span></div><div id="noticias-futbol" class="grid"></div></section>
