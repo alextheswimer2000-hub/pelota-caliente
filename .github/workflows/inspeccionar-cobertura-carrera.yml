@@ -30,4 +30,5 @@ jobs:
       - name: Consultar catálogo de ligas
         env:
           PITCHAPI_API_KEY: ${{ secrets.PITCHAPI_API_KEY }}
+          API_FOOTBALL_API_KEY: ${{ secrets.API_FOOTBALL_API_KEY }}
         run: python inspeccionar_cobertura_carrera.py
