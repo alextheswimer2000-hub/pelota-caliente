@@ -17,7 +17,10 @@ FUENTES = [
     {"medio":"Marca Internacional","url":"https://e00-us-marca.uecdn.es/rss/soccer/premier-league.xml","categoria":"premier"},
     {"medio":"Olé","url":"https://www.ole.com.ar/rss/ultimas-noticias/","categoria":"argentina"},
     {"medio":"Liga MX","url":"https://e00-us-marca.uecdn.es/rss/soccer/liga-mx.xml","categoria":"ligamx"},
-    {"medio":"ESPN NBA","url":"https://www.espn.com/espn/rss/nba/news","categoria":"baloncesto"},
+    {"medio":"ESPN NBA","url":"https://www.espn.com/espn/rss/nba/news","categoria":"nba"},
+    {"medio":"ESPN Deportes","url":"https://www.espn.com/espn/rss/news","categoria":"deportes"},
+    {"medio":"BBC Sport · Deportes","url":"https://feeds.bbci.co.uk/sport/rss.xml","categoria":"deportes"},
+    {"medio":"BBC Sport · Baloncesto","url":"https://feeds.bbci.co.uk/sport/basketball/rss.xml","categoria":"baloncesto"},
     {"medio":"Eurohoops","url":"https://www.eurohoops.net/en/feed/","categoria":"baloncesto"},
     {"medio":"Fabrizio Romano (YouTube)","url":"https://www.youtube.com/feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng","categoria":"fichajes"},
     {"medio":"Fabrizio Romano (Telegram)","url":"https://rsshub.app/telegram/channel/fabrizioromanotg","categoria":"fichajes"},
@@ -139,7 +142,7 @@ def extraer_imagen(entrada, base_url):
 def clasificar(medio, titulo, enlace, categoria_base):
     texto = (medio + " " + titulo + " " + enlace).lower()
 
-    if categoria_base in ("premier", "argentina", "ligamx", "baloncesto", "fichajes"):
+    if categoria_base in ("premier", "argentina", "ligamx", "baloncesto", "nba", "deportes", "fichajes"):
         return categoria_base
 
     reglas = [
@@ -221,7 +224,7 @@ for fuente in FUENTES:
                     enlace,
                     fuente["categoria"]
                 ),
-                "deporte": "baloncesto" if fuente["categoria"] == "baloncesto" else "futbol",
+                "deporte": ("nba" if fuente["categoria"] == "nba" else "baloncesto" if fuente["categoria"] == "baloncesto" else "deportes" if fuente["categoria"] == "deportes" else "futbol"),
                 "tipo_contenido": "mercado_fichajes" if fuente["categoria"] == "fichajes" else "noticia"
             })
 
