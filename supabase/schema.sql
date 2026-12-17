@@ -715,3 +715,6 @@ grant select on public.career_player_competitions to authenticated;
 -- El catálogo puede carecer de edad o media verificada; no rellenar esos datos con valores ficticios.
 alter table public.career_save_players alter column age drop not null;
 alter table public.career_save_players alter column current_overall drop not null;
+
+-- Algunas alineaciones no identifican la posición de los suplentes; conservar el dato desconocido.
+alter table public.career_save_players alter column position drop not null;
