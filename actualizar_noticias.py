@@ -14,7 +14,7 @@ FUENTES = [
     },
     {
         "medio": "AS",
-        "url": "https://feeds.as.com/mrss-s/pages/as/site/as.com/section/futbol/",
+        "url": https://feeds.as.com/mrss-s/pages/as/site/as.com/section/futbol/portada/,
         "categoria": "general"
     },
     {
@@ -39,7 +39,7 @@ FUENTES = [
     },
     {
         "medio": "Liga Argentina",
-        "url": "https://e00-us-marca.uecdn.es/rss/soccer/argentina.xml",
+        "url": https://www.ole.com.ar/rss/ultimas-noticias/,
         "categoria": "argentina"
     },
     {
