@@ -67,32 +67,72 @@ function drawCourt(ts=performance.now()){
  hoopX=665+Math.sin(t*speed)*diffAmp;
  hoopY=206+Math.sin(t*speed*.67)*({easy:3,medium:9,hard:16}[difficulty]);
  ctx.clearRect(0,0,w,h);
- // dark arena and stadium lights
- const bg=ctx.createLinearGradient(0,0,0,h);bg.addColorStop(0,'#172d49');bg.addColorStop(.48,'#101d31');bg.addColorStop(1,'#080e18');ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
- for(let i=0;i<15;i++){const x=i*68;ctx.fillStyle=i%2?'#e7f2ff0a':'#7bc6ff0b';ctx.fillRect(x,0,42,90);}
- const glow=ctx.createRadialGradient(hoopX,hoopY,20,hoopX,hoopY,260);glow.addColorStop(0,'#ffd77c20');glow.addColorStop(1,'#ffd77c00');ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
- // crowd silhouettes
- for(let row=0;row<3;row++)for(let i=0;i<70;i++){const x=i*15+(row%2)*7,y=105+row*24;ctx.fillStyle=['#a9c5e51c','#ffcc6215','#ed8c8018','#b6d7f315'][i%4];ctx.beginPath();ctx.arc(x,y,3.2,0,Math.PI*2);ctx.fill();}
- // wood court perspective
- const floor=ctx.createLinearGradient(0,310,0,h);floor.addColorStop(0,'#b36b3c');floor.addColorStop(.4,'#a85d32');floor.addColorStop(1,'#623a2a');ctx.fillStyle=floor;ctx.beginPath();ctx.moveTo(0,315);ctx.lineTo(w,315);ctx.lineTo(w,h);ctx.lineTo(0,h);ctx.closePath();ctx.fill();
- for(let i=0;i<16;i++){const y=318+i*18;ctx.strokeStyle='#f6c18a18';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();}
- for(let i=0;i<12;i++){const x=i*85;ctx.strokeStyle='#512d241b';ctx.beginPath();ctx.moveTo(x,315);ctx.lineTo(x-25,h);ctx.stroke();}
- ctx.strokeStyle='#f6dfbd9c';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(0,337);ctx.lineTo(w,337);ctx.stroke();ctx.beginPath();ctx.ellipse(480,514,235,65,0,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.moveTo(480,337);ctx.lineTo(480,560);ctx.stroke();
- // backboard pole, board, rim and net
- ctx.save();ctx.shadowColor='#0009';ctx.shadowBlur=15;ctx.fillStyle='#192737';ctx.fillRect(hoopX+52,hoopY-118,12,120);ctx.fillStyle='#d9e7f6';ctx.fillRect(hoopX+30,hoopY-118,9,119);ctx.restore();
- ctx.fillStyle='#dbe8f5';ctx.fillRect(hoopX-42,hoopY-102,112,76);ctx.fillStyle='#9fb7cd';ctx.fillRect(hoopX-36,hoopY-96,100,64);ctx.fillStyle='#14263a';ctx.fillRect(hoopX-29,hoopY-89,86,50);ctx.strokeStyle='#f1f5fa';ctx.lineWidth=4;ctx.strokeRect(hoopX-10,hoopY-42,48,32);
- ctx.save();ctx.shadowColor='#ff894b';ctx.shadowBlur=18;ctx.strokeStyle='#ff8b4e';ctx.lineWidth=8;ctx.beginPath();ctx.ellipse(hoopX+12,hoopY,hoopW/2,13,0,0,Math.PI*2);ctx.stroke();ctx.restore();
- ctx.strokeStyle='#f4f4edb8';ctx.lineWidth=2;for(let i=0;i<=8;i++){const xx=hoopX-hoopW/2+i*hoopW/8;ctx.beginPath();ctx.moveTo(xx,hoopY+5);ctx.lineTo(hoopX+12+(i-4)*5,hoopY+57);ctx.stroke();}ctx.beginPath();ctx.moveTo(hoopX-hoopW/2,hoopY+5);ctx.lineTo(hoopX+hoopW/2,hoopY+5);ctx.moveTo(hoopX-hoopW/2+12,hoopY+30);ctx.lineTo(hoopX+hoopW/2-12,hoopY+30);ctx.stroke();
- // player silhouette and launch platform
- ctx.fillStyle='#111b2b';ctx.beginPath();ctx.ellipse(startX,startY+26,45,11,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#d4a47b';ctx.beginPath();ctx.arc(startX,startY-45,17,0,Math.PI*2);ctx.fill();ctx.fillStyle='#e7eaf0';ctx.beginPath();ctx.roundRect(startX-24,startY-27,48,55,10);ctx.fill();ctx.fillStyle='#e14e40';ctx.fillRect(startX-24,startY-5,48,13);
- // shot trail, particles
+ // Gradas profundas, techo y focos de pabellón.
+ const bg=ctx.createLinearGradient(0,0,0,h);
+ bg.addColorStop(0,'#07101d');bg.addColorStop(.38,'#14283c');bg.addColorStop(.62,'#1b2630');bg.addColorStop(1,'#080d13');
+ ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+ ctx.fillStyle='#050a11';ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(w,0);ctx.lineTo(w,76);ctx.quadraticCurveTo(480,25,0,76);ctx.closePath();ctx.fill();
+ for(let i=0;i<5;i++){const x=75+i*205;const light=ctx.createRadialGradient(x,58,4,x,58,185);light.addColorStop(0,'#f4f7ff2d');light.addColorStop(.22,'#d7eaff14');light.addColorStop(1,'#d7eaff00');ctx.fillStyle=light;ctx.fillRect(x-185,0,370,270);ctx.fillStyle='#f8fbff';ctx.shadowColor='#d7eaff';ctx.shadowBlur=16;ctx.fillRect(x-26,36,52,5);ctx.shadowBlur=0;}
+ // Estructura de gradas y público.
+ for(let row=0;row<5;row++){
+  const y=95+row*34;
+  ctx.fillStyle=row%2?'#111d2a':'#182737';ctx.fillRect(0,y,w,30);
+  ctx.strokeStyle='#8296aa22';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,y+29);ctx.lineTo(w,y+29);ctx.stroke();
+  for(let i=0;i<110;i++){const x=i*9+(row%2)*4;const colors=['#d8e5f31f','#f3b86a2a','#e66b6b28','#6ab9d52b','#f4f4f41c'];ctx.fillStyle=colors[(i*7+row*3)%colors.length];ctx.beginPath();ctx.arc(x,y+9+(i%3),2.6+(i%4)*.35,0,Math.PI*2);ctx.fill();ctx.fillStyle='#050a10';ctx.fillRect(x-2,y+13,5,9);}
+ }
+ // Marcador LED del pabellón.
+ const led=ctx.createLinearGradient(0,0,w,0);led.addColorStop(0,'#b52f45');led.addColorStop(.5,'#253c52');led.addColorStop(1,'#b52f45');ctx.fillStyle=led;ctx.fillRect(0,265,w,12);
+ ctx.fillStyle='#f7e7c2';ctx.font='900 9px DM Sans';ctx.textAlign='center';ctx.fillText('PELOTA CALIENTE  ·  BASKET ARENA',480,274);
+ // Bruma de luz y reflejo del foco sobre la pista.
+ const glow=ctx.createRadialGradient(hoopX+10,hoopY+45,10,hoopX+10,hoopY+45,280);glow.addColorStop(0,'#ffd58b28');glow.addColorStop(1,'#ffd58b00');ctx.fillStyle=glow;ctx.fillRect(0,270,w,h-270);
+ // Suelo de madera en perspectiva.
+ const floor=ctx.createLinearGradient(0,295,0,h);floor.addColorStop(0,'#c17b48');floor.addColorStop(.3,'#b46c3d');floor.addColorStop(.72,'#98552f');floor.addColorStop(1,'#603625');
+ ctx.fillStyle=floor;ctx.beginPath();ctx.moveTo(0,296);ctx.lineTo(w,296);ctx.lineTo(w,h);ctx.lineTo(0,h);ctx.closePath();ctx.fill();
+ // Tablones de parquet, vetas y barniz.
+ for(let row=0;row<14;row++){
+  const y=298+row*20,shade=row%2?'#f2bb7b12':'#512b2015';ctx.fillStyle=shade;ctx.fillRect(0,y,w,20);
+  ctx.strokeStyle='#f4c38b38';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();
+  const plank=120+(row%3)*20;for(let x=(row%2)*55;x<w;x+=plank){ctx.strokeStyle='#512d242d';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,y+20);ctx.stroke();}
+  for(let g=0;g<5;g++){const x=(g*211+row*37)%w;ctx.strokeStyle='#ffe0b01b';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,y+5);ctx.quadraticCurveTo(x+35,y+2,x+74,y+7);ctx.stroke();}
+ }
+ const shine=ctx.createLinearGradient(0,300,0,h);shine.addColorStop(0,'#fff4d51a');shine.addColorStop(.45,'#fff4d50a');shine.addColorStop(1,'#fff4d500');ctx.fillStyle=shine;ctx.fillRect(0,296,w,h-296);
+ // Líneas de pista en perspectiva.
+ ctx.strokeStyle='#fff0d6b0';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(0,325);ctx.lineTo(w,325);ctx.stroke();
+ ctx.lineWidth=2.5;ctx.beginPath();ctx.ellipse(480,520,235,65,0,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.moveTo(480,325);ctx.lineTo(480,560);ctx.stroke();
+ ctx.beginPath();ctx.moveTo(0,560);ctx.lineTo(0,416);ctx.quadraticCurveTo(480,350,960,416);ctx.lineTo(960,560);ctx.stroke();
+ // Zona de sombra bajo el soporte y base metálica.
+ ctx.fillStyle='#0007';ctx.beginPath();ctx.ellipse(hoopX+60,hoopY+90,85,18,0,0,Math.PI*2);ctx.fill();
+ ctx.save();ctx.shadowColor='#000b';ctx.shadowBlur=18;const pole=ctx.createLinearGradient(hoopX+45,0,hoopX+72,0);pole.addColorStop(0,'#0b1118');pole.addColorStop(.45,'#667789');pole.addColorStop(1,'#111923');ctx.fillStyle=pole;ctx.fillRect(hoopX+52,hoopY-120,15,200);ctx.fillStyle='#1c2936';ctx.fillRect(hoopX+38,hoopY+72,44,12);ctx.restore();
+ // Tablero de cristal con marco, reflejos y cuadro reglamentario.
+ ctx.save();ctx.shadowColor='#000b';ctx.shadowBlur=16;ctx.shadowOffsetY=7;
+ const glass=ctx.createLinearGradient(hoopX-42,hoopY-110,hoopX+70,hoopY-20);glass.addColorStop(0,'#f7fbff');glass.addColorStop(.22,'#dceaf5');glass.addColorStop(.58,'#9fb8cb');glass.addColorStop(1,'#edf5fb');
+ ctx.fillStyle=glass;ctx.fillRect(hoopX-47,hoopY-112,122,82);ctx.restore();
+ ctx.strokeStyle='#f8fbff';ctx.lineWidth=5;ctx.strokeRect(hoopX-47,hoopY-112,122,82);
+ ctx.fillStyle='#aec2d2';ctx.fillRect(hoopX-41,hoopY-106,110,70);
+ ctx.save();ctx.globalAlpha=.38;ctx.fillStyle='#ffffff';ctx.beginPath();ctx.moveTo(hoopX-38,hoopY-103);ctx.lineTo(hoopX-4,hoopY-103);ctx.lineTo(hoopX+28,hoopY-38);ctx.lineTo(hoopX+10,hoopY-38);ctx.closePath();ctx.fill();ctx.restore();
+ ctx.strokeStyle='#f7f9fb';ctx.lineWidth=4;ctx.strokeRect(hoopX-12,hoopY-52,49,35);
+ // Aro: elipse con grosor y sombra, unido al tablero.
+ ctx.save();ctx.shadowColor='#ff894b';ctx.shadowBlur=17;ctx.strokeStyle='#7d351f';ctx.lineWidth=13;ctx.beginPath();ctx.ellipse(hoopX+12,hoopY+2,hoopW/2,13,0,0,Math.PI*2);ctx.stroke();ctx.strokeStyle='#ff8b4e';ctx.lineWidth=8;ctx.beginPath();ctx.ellipse(hoopX+12,hoopY,hoopW/2,12,0,0,Math.PI*2);ctx.stroke();ctx.restore();
+ // Red de nylon trenzada con malla romboidal.
+ ctx.strokeStyle='#f8f6edcc';ctx.lineWidth=1.7;
+ for(let i=0;i<=10;i++){const x=hoopX-hoopW/2+i*hoopW/10;const end=hoopX+12+(i-5)*4.5;ctx.beginPath();ctx.moveTo(x,hoopY+5);ctx.bezierCurveTo(x+2,hoopY+22,end-10,hoopY+42,end,hoopY+58);ctx.stroke();}
+ for(let j=0;j<4;j++){const y=hoopY+15+j*11;ctx.beginPath();ctx.moveTo(hoopX-hoopW/2+8+j*4,y);ctx.quadraticCurveTo(hoopX+12,y+5,hoopX+hoopW/2-8-j*4,y);ctx.stroke();}
+ // Jugador a escala, con camiseta, brazos, pantalón y sombra de contacto.
+ ctx.fillStyle='#05090d88';ctx.beginPath();ctx.ellipse(startX,startY+32,52,12,0,0,Math.PI*2);ctx.fill();
+ ctx.strokeStyle='#d5a47d';ctx.lineWidth=11;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(startX-17,startY-22);ctx.lineTo(startX-31,startY-2);ctx.moveTo(startX+17,startY-22);ctx.lineTo(startX+31,startY-2);ctx.stroke();
+ ctx.fillStyle='#d5a47d';ctx.beginPath();ctx.arc(startX,startY-49,16,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#101923';ctx.beginPath();ctx.arc(startX,startY-55,17,Math.PI,Math.PI*2);ctx.fill();
+ const jersey=ctx.createLinearGradient(startX-25,startY-30,startX+25,startY+18);jersey.addColorStop(0,'#f1f3f5');jersey.addColorStop(.5,'#c9d4df');jersey.addColorStop(1,'#74889b');ctx.fillStyle=jersey;ctx.beginPath();ctx.roundRect(startX-24,startY-31,48,54,10);ctx.fill();
+ ctx.fillStyle='#e14e40';ctx.fillRect(startX-24,startY-7,48,12);ctx.fillStyle='#263a4d';ctx.font='900 12px DM Sans';ctx.textAlign='center';ctx.fillText('PC',startX,startY+14);
+ ctx.fillStyle='#202b36';ctx.fillRect(startX-20,startY+22,17,18);ctx.fillRect(startX+3,startY+22,17,18);
+ // Partículas de canasta y estela de tiro.
  particles.forEach(p=>{ctx.globalAlpha=Math.max(0,p.life);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.r*p.life,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;});
- if(ball){ctx.save();ctx.globalAlpha=.18;ctx.fillStyle='#000';ctx.beginPath();ctx.ellipse(ball.x+10,Math.min(h-8,ball.y+30),ball.r*1.2,ball.r*.42,0,0,Math.PI*2);ctx.fill();ctx.restore();drawBall(ball.x,ball.y,ball.r,ball.rot);}
+ if(ball){ctx.save();ctx.globalAlpha=.24;ctx.fillStyle='#000';ctx.beginPath();ctx.ellipse(ball.x+12,Math.min(h-8,ball.y+31),ball.r*1.35,ball.r*.43,0,0,Math.PI*2);ctx.fill();ctx.restore();drawBall(ball.x,ball.y,ball.r,ball.rot);}
  else drawBall(startX,startY,25,0);
  if(drag){ctx.strokeStyle='#73f0be';ctx.lineWidth=5;ctx.setLineDash([10,8]);ctx.beginPath();ctx.moveTo(startX,startY);ctx.lineTo(drag.x,drag.y);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#73f0be';ctx.beginPath();ctx.arc(drag.x,drag.y,8,0,Math.PI*2);ctx.fill();}
- // HUD labels
- ctx.fillStyle='#ffffffb8';ctx.font='800 16px DM Sans';ctx.textAlign='left';ctx.fillText('BASKET ARENA',28,38);ctx.fillStyle='#ffcf70';ctx.font='800 13px DM Sans';ctx.fillText(labels[difficulty]+' · '+mode+' SEG',28,60);
- if(!running&&!ball){ctx.textAlign='center';ctx.fillStyle='#ffffff8a';ctx.font='800 16px DM Sans';ctx.fillText('APUNTA A LA CANASTA EN MOVIMIENTO',480,100);}
+ // HUD integrado en la retransmisión.
+ ctx.fillStyle='#ffffffd9';ctx.font='900 16px DM Sans';ctx.textAlign='left';ctx.shadowColor='#000';ctx.shadowBlur=5;ctx.fillText('BASKET ARENA',28,38);ctx.fillStyle='#ffcf70';ctx.font='800 13px DM Sans';ctx.fillText(labels[difficulty]+' · '+mode+' SEG',28,60);ctx.shadowBlur=0;
+ if(!running&&!ball){ctx.textAlign='center';ctx.fillStyle='#ffffffc9';ctx.font='900 16px DM Sans';ctx.fillText('APUNTA A LA CANASTA EN MOVIMIENTO',480,100);}
 }
 function coords(e){const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height};}
 canvas.addEventListener('pointerdown',e=>{if(!running||ball)return;const p=coords(e);if(p.y>startY-95){drag=p;canvas.setPointerCapture(e.pointerId);drawCourt();}});
