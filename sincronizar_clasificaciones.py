@@ -106,6 +106,11 @@ def scrape_rfef_group(group_id:str,slug:str,label:str)->list[dict[str,Any]]:
  response.raise_for_status()
  soup=BeautifulSoup(response.text,"html.parser")
  print(f"DEBUG RFEF {label}: HTTP {response.status_code}; HTML {len(response.text)} chars; tablas {len(soup.select('table'))}; título {soup.title.get_text(strip=True) if soup.title else 'sin título'}")
+ print("DEBUG RFEF SCRIPTS",[x.get("src") for x in soup.find_all("script",src=True)][-18:])
+ print("DEBUG RFEF FORMS",[(x.get("id"),x.get("action"),x.get("class")) for x in soup.find_all("form")])
+ for term in ("views/ajax","ajaxPageState","view-content","data-drupal-selector","api/"):
+  pos=response.text.casefold().find(term.casefold())
+  if pos>=0: print("DEBUG RFEF HTML",term,response.text[max(0,pos-180):pos+700].replace("\\n"," ")[:850])
  for term in ("CD Lugo","33836089","Clasificación","standings","dataLayer"):
   pos=response.text.casefold().find(term.casefold())
   if pos>=0: print("DEBUG RFEF CONTEXTO",term,response.text[max(0,pos-250):pos+700].replace("\\n"," ")[:950])
