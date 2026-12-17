@@ -1,60 +1,289 @@
+
 import json
+import re
 import feedparser
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
+from urllib.parse import urljoin, urlparse
 
 
 FUENTES = [
-    ("Marca España", "https://e00-marca.uecdn.es/rss/futbol/primera-division.xml"),
-    ("AS", "https://feeds.as.com/mrss-s/pages/as/site/as.com/section/futbol/"),
-    ("Mundo Deportivo", "https://www.mundodeportivo.com/rss/futbol.xml"),
-
-    ("Premier League - BBC", "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml"),
-    ("Premier League - Sky", "https://www.skysports.com/rss/11661"),
-    ("Premier League - Marca", "https://e00-us-marca.uecdn.es/rss/soccer/premier-league.xml"),
-
-    ("Liga Argentina", "https://e00-us-marca.uecdn.es/rss/soccer/argentina.xml"),
-    ("Liga MX", "https://e00-us-marca.uecdn.es/rss/soccer/liga-mx.xml"),
+    {
+        "medio": "Marca",
+        "url": "https://e00-marca.uecdn.es/rss/futbol/primera-division.xml",
+        "categoria": "laliga"
+    },
+    {
+        "medio": "AS",
+        "url": "https://feeds.as.com/mrss-s/pages/as/site/as.com/section/futbol/",
+        "categoria": "general"
+    },
+    {
+        "medio": "Mundo Deportivo",
+        "url": "https://www.mundodeportivo.com/rss/futbol.xml",
+        "categoria": "general"
+    },
+    {
+        "medio": "BBC Sport",
+        "url": "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml",
+        "categoria": "premier"
+    },
+    {
+        "medio": "Sky Sports",
+        "url": "https://www.skysports.com/rss/11661",
+        "categoria": "premier"
+    },
+    {
+        "medio": "Marca Internacional",
+        "url": "https://e00-us-marca.uecdn.es/rss/soccer/premier-league.xml",
+        "categoria": "premier"
+    },
+    {
+        "medio": "Liga Argentina",
+        "url": "https://e00-us-marca.uecdn.es/rss/soccer/argentina.xml",
+        "categoria": "argentina"
+    },
+    {
+        "medio": "Liga MX",
+        "url": "https://e00-us-marca.uecdn.es/rss/soccer/liga-mx.xml",
+        "categoria": "ligamx"
+    }
 ]
+
+
+def fecha_noticia(entrada):
+    for campo in ("published", "updated", "created"):
+        valor = entrada.get(campo)
+
+        if valor:
+            try:
+                fecha = parsedate_to_datetime(valor)
+
+                if fecha.tzinfo is None:
+                    fecha = fecha.replace(tzinfo=timezone.utc)
+
+                return fecha.astimezone(timezone.utc).isoformat()
+            except Exception:
+                pass
+
+    for campo in ("published_parsed", "updated_parsed"):
+        valor = entrada.get(campo)
+
+        if valor:
+            try:
+                from calendar import timegm
+                return datetime.fromtimestamp(
+                    timegm(valor), timezone.utc
+                ).isoformat()
+            except Exception:
+                pass
+
+    return datetime.now(timezone.utc).isoformat()
+
+
+def url_imagen_valida(url):
+    if not url:
+        return None
+
+    url = url.strip()
+
+    if url.startswith("//"):
+        url = "https:" + url
+
+    if not url.startswith(("https://", "http://")):
+        return None
+
+    return url
+
+
+def extraer_imagen(entrada, base_url):
+    candidatos = []
+
+    for campo in ("media_content", "media_thumbnail"):
+        elementos = entrada.get(campo, [])
+
+        if isinstance(elementos, dict):
+            elementos = [elementos]
+
+        for elemento in elementos:
+            if isinstance(elemento, dict):
+                candidatos.append(elemento.get("url"))
+
+    for elemento in entrada.get("enclosures", []):
+        if isinstance(elemento, dict):
+            tipo = elemento.get("type", "")
+
+            if tipo.startswith("image/") or not tipo:
+                candidatos.append(elemento.get("href"))
+                candidatos.append(elemento.get("url"))
+
+    for elemento in entrada.get("links", []):
+        if isinstance(elemento, dict):
+            if elemento.get("type", "").startswith("image/"):
+                candidatos.append(elemento.get("href"))
+
+    for campo in ("image", "thumbnail"):
+        valor = entrada.get(campo)
+
+        if isinstance(valor, dict):
+            candidatos.append(valor.get("href"))
+            candidatos.append(valor.get("url"))
+        elif isinstance(valor, str):
+            candidatos.append(valor)
+
+    bloques = []
+
+    for campo in ("summary", "description", "content"):
+        valor = entrada.get(campo, "")
+
+        if isinstance(valor, list):
+            bloques.extend(
+                elemento.get("value", "")
+                for elemento in valor
+                if isinstance(elemento, dict)
+            )
+        elif isinstance(valor, str):
+            bloques.append(valor)
+
+    for bloque in bloques:
+        encontrados = re.findall(
+            r'<img[^>]+(?:src|data-src|data-original)=["\']([^"\']+)',
+            bloque,
+            re.IGNORECASE
+        )
+        candidatos.extend(encontrados)
+
+    for candidato in candidatos:
+        imagen = url_imagen_valida(candidato)
+
+        if imagen:
+            return urljoin(base_url, imagen)
+
+    return None
+
+
+def clasificar(medio, titulo, enlace, categoria_base):
+    texto = (medio + " " + titulo + " " + enlace).lower()
+
+    if categoria_base in ("premier", "argentina", "ligamx"):
+        return categoria_base
+
+    reglas = [
+        ("champions", ["champions league", "liga de campeones", "uefa champions"]),
+        ("premier", ["premier league", "manchester city", "manchester united",
+                     "liverpool", "arsenal", "chelsea", "tottenham"]),
+        ("laliga", ["laliga", "la liga", "real madrid", "barcelona",
+                    "barça", "atlético de madrid", "atletico de madrid",
+                    "sevilla fc", "valencia cf", "real betis"]),
+        ("seriea", ["serie a", "inter de milan", "juventus", "ac milan",
+                    "napoles", "nápoles", "roma"]),
+        ("bundesliga", ["bundesliga", "bayern", "borussia dortmund",
+                        "bayer leverkusen"]),
+        ("ligue1", ["ligue 1", "paris saint-germain", "psg", "olympique"]),
+        ("argentina", ["liga argentina", "boca juniors", "river plate",
+                       "racing club", "independiente"]),
+        ("ligamx", ["liga mx", "club américa", "club america",
+                    "chivas", "tigres uanl", "monterrey"])
+    ]
+
+    for categoria, palabras in reglas:
+        if any(palabra in texto for palabra in palabras):
+            return categoria
+
+    if "internacional" in texto or "mundial" in texto:
+        return "internacional"
+
+    return "general"
 
 
 noticias = []
 vistos = set()
+estadisticas = []
 
-for medio, url in FUENTES:
-    feed = feedparser.parse(url)
+for fuente in FUENTES:
+    medio = fuente["medio"]
+    url = fuente["url"]
 
-    for entrada in feed.entries[:15]:
-        titulo = entrada.get("title", "").strip()
-        enlace = entrada.get("link", "").strip()
+    try:
+        feed = feedparser.parse(url)
 
-        if not titulo or not enlace or enlace in vistos:
+        if not feed.entries:
+            print(f"Sin noticias: {medio}")
+            estadisticas.append({
+                "medio": medio,
+                "noticias": 0,
+                "estado": "Sin noticias o RSS no disponible"
+            })
             continue
 
-        vistos.add(enlace)
+        contador = 0
 
-        fecha = entrada.get("published", "")
-        try:
-            fecha = parsedate_to_datetime(fecha).astimezone(timezone.utc).isoformat()
-        except Exception:
-            fecha = datetime.now(timezone.utc).isoformat()
+        for entrada in feed.entries[:15]:
+            titulo = entrada.get("title", "").strip()
+            enlace = entrada.get("link", "").strip()
 
-        noticias.append({
-            "titulo": titulo,
+            if not titulo or not enlace:
+                continue
+
+            if enlace in vistos:
+                continue
+
+            vistos.add(enlace)
+
+            imagen = extraer_imagen(entrada, url)
+
+            noticias.append({
+                "titulo": titulo,
+                "medio": medio,
+                "enlace": enlace,
+                "fecha": fecha_noticia(entrada),
+                "imagen": imagen,
+                "competicion": clasificar(
+                    medio,
+                    titulo,
+                    enlace,
+                    fuente["categoria"]
+                )
+            })
+
+            contador += 1
+
+        estadisticas.append({
             "medio": medio,
-            "enlace": enlace,
-            "fecha": fecha
+            "noticias": contador,
+            "estado": "Correcto"
         })
 
-noticias.sort(key=lambda x: x["fecha"], reverse=True)
+        print(f"{medio}: {contador} noticias")
+
+    except Exception as error:
+        print(f"Error en {medio}: {error}")
+
+        estadisticas.append({
+            "medio": medio,
+            "noticias": 0,
+            "estado": "Error"
+        })
+
+
+noticias.sort(key=lambda noticia: noticia["fecha"], reverse=True)
+
+noticias = noticias[:100]
 
 datos = {
     "ultima_actualizacion": datetime.now(timezone.utc).isoformat(),
-    "noticias": noticias[:40]
+    "total_noticias": len(noticias),
+    "total_con_imagen": sum(
+        1 for noticia in noticias if noticia["imagen"]
+    ),
+    "fuentes": estadisticas,
+    "noticias": noticias
 }
 
 with open("noticias.json", "w", encoding="utf-8") as archivo:
     json.dump(datos, archivo, ensure_ascii=False, indent=2)
 
-print(f"Se han recopilado {len(noticias[:40])} noticias.")
-print(print(f"Noticias con fotografía: {sum(1 for n in noticias[:40] if n['imagen'])}")
+print("--------------------------------")
+print(f"Total de noticias: {len(noticias)}")
+print(f"Noticias con fotografía: {datos['total_con_imagen']}")
+print("--------------------------------")
