@@ -34,7 +34,8 @@ alter table public.basketball_runs enable row level security;
 
 drop policy if exists "Users can submit their own basketball scores" on public.basketball_scores;
 
-create or replace view public.basketball_leaderboard
+drop view if exists public.basketball_leaderboard;
+create view public.basketball_leaderboard
 with (security_invoker = true)
 as
 select distinct on (user_id, mode_seconds, difficulty)
