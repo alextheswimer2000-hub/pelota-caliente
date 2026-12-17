@@ -31,6 +31,9 @@ create table if not exists public.basketball_runs (
   stage_cleared boolean
 );
 alter table public.basketball_runs enable row level security;
+create index if not exists basketball_runs_user_started_idx on public.basketball_runs(user_id,started_at desc);
+create index if not exists basketball_scores_user_leaderboard_idx on public.basketball_scores(user_id,mode_seconds,difficulty,score desc,created_at asc);
+
 
 drop policy if exists "Users can submit their own basketball scores" on public.basketball_scores;
 
