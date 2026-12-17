@@ -673,14 +673,23 @@ create policy "career saves update own" on public.career_saves for update to aut
 drop policy if exists "career saves delete own" on public.career_saves;
 create policy "career saves delete own" on public.career_saves for delete to authenticated using((select auth.uid())=user_id);
 
-do $$
-declare t text;
+do $
+declare r record;
 begin
- foreach t in array array['career_save_clubs','career_save_players','career_save_fixtures','career_save_tactics','career_save_transfer_offers','career_save_match_events','career_save_match_decisions','career_save_season_history'] loop
-  execute format('drop policy if exists %I on public.%I',t||' owner all',t);
-  execute format('create policy %I on public.%I for all to authenticated using (exists(select 1 from public.career_saves s where s.id=save_id and s.user_id=(select auth.uid()))) with check (exists(select 1 from public.career_saves s where s.id=save_id and s.user_id=(select auth.uid())))',t||' owner all',t);
+ for r in select * from (values
+  ('career_save_clubs','career save clubs own'),
+  ('career_save_players','career save players own'),
+  ('career_save_fixtures','career save fixtures own'),
+  ('career_save_tactics','career save tactics own'),
+  ('career_save_transfer_offers','career save transfers own'),
+  ('career_save_match_events','career save events own'),
+  ('career_save_match_decisions','career save decisions own'),
+  ('career_save_season_history','career save history own')
+ ) as policies(table_name,policy_name) loop
+  execute format('drop policy if exists %I on public.%I',r.policy_name,r.table_name);
+  execute format('create policy %I on public.%I for all to authenticated using (exists(select 1 from public.career_saves s where s.id=save_id and s.user_id=(select auth.uid()))) with check (exists(select 1 from public.career_saves s where s.id=save_id and s.user_id=(select auth.uid())))',r.policy_name,r.table_name);
  end loop;
-end $$;
+end $;
 
 grant select on public.career_competitions,public.career_clubs,public.career_club_competitions,public.career_players,public.career_player_ratings to authenticated;
 grant select,insert,update,delete on public.career_saves,public.career_save_clubs,public.career_save_players,public.career_save_fixtures,public.career_save_tactics,public.career_save_transfer_offers,public.career_save_match_events,public.career_save_match_decisions,public.career_save_season_history to authenticated;
