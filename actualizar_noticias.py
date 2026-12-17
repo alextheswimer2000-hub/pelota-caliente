@@ -175,7 +175,9 @@ for fuente in FUENTES:
     url = fuente["url"]
 
     try:
-        feed = feedparser.parse(url)
+        respuesta = requests.get(url, timeout=20, headers={"User-Agent": "PelotaCalienteBot/1.0 (+https://github.com/alextheswimer2000-hub/pelota-caliente)"})
+        respuesta.raise_for_status()
+        feed = feedparser.parse(respuesta.content)
 
         if not feed.entries:
             print(f"Sin noticias: {medio}")
@@ -213,7 +215,8 @@ for fuente in FUENTES:
                     titulo,
                     enlace,
                     fuente["categoria"]
-                )
+                ),
+                "deporte": "baloncesto" if fuente["categoria"] == "baloncesto" else "futbol"
             })
 
             contador += 1
