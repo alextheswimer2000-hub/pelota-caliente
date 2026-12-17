@@ -20,7 +20,7 @@ Simulador de gestión futbolística que combina la profundidad de gestión de Fo
 6. **Persistencia y seguridad**: Supabase Auth + PostgreSQL. RLS separa todas las partidas por propietario; claves de servicio nunca se incluyen en el navegador.
 
 ### Modelo de datos inicial
-- Catálogo: `career_competitions`, `career_clubs`, `career_club_competitions`, `career_players`, `career_player_ratings`.
+- Catálogo: `career_competitions`, `career_clubs`, `career_club_competitions`, `career_players`, `career_player_competitions`, `career_player_ratings`, `career_player_season_stats`.
 - Partidas: `career_saves`, `career_save_clubs`, `career_save_players`.
 - Gestión: `career_save_tactics`, `career_save_transfer_offers`.
 - Temporada y partidos: `career_save_fixtures`, `career_save_match_events`, `career_save_match_decisions`, `career_save_season_history`.
@@ -91,3 +91,5 @@ El motor de partidos actual es una primera simulación probabilística interna; 
 
 ### Primera RFEF
 Existe un adaptador separado para API-Football, pero la última ejecución no encontró el secreto `API_FOOTBALL_API_KEY`; por ello no consumió llamadas ni importó equipos. Primera RFEF permanece desactivada hasta configurar una clave del proveedor y validar cobertura/condiciones. No se contrata ningún servicio de pago.
+
+Estadísticas agregadas por temporada: `career_player_season_stats` conserva apariciones, minutos, goles, asistencias, xG, xA, nota media y métricas originales por jugador/competición/temporada. El frontend muestra la nota media como rendimiento observado y reserva la media global 1–99 para valoraciones con fuente autorizada.
