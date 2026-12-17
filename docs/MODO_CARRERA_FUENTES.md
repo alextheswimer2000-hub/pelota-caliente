@@ -22,3 +22,26 @@ Prioridad: URLs de imágenes proporcionadas por el proveedor con permiso de reut
 
 ## Contrato de cada adaptador
 Cada proveedor debe poder entregar, cuando exista: competition id, season id, club id, player id, nombre, posición, fecha de nacimiento/edad, nacionalidad, fotografía y plantillas de una temporada. El adaptador debe tolerar campos ausentes, registrar cobertura y no escribir datos no verificados.
+
+
+## Verificación operativa del catálogo (17-12-2026)
+
+La clave PitchAPI ya configurada en GitHub Actions se ha probado desde el workflow de diagnóstico. El catálogo real devuelve 77 competiciones y confirma:
+- España: LaLiga y LaLiga2.
+- Inglaterra: Premier League y Championship.
+- UEFA: Champions League.
+- No aparece Primera RFEF / Primera Federación en el catálogo actual de PitchAPI.
+
+El plan gratuito publicado por PitchAPI incluye las 77 ligas y endpoints, temporada actual y anterior, con 15.000 peticiones diarias. Sus términos permiten uso comercial y redistribución de los datos devueltos, pero advierten que no reclaman propiedad sobre datos de terceros. Por eso se guardan las URLs de retratos y escudos con estado de derechos pendiente y no se muestran como imágenes autorizadas hasta completar la revisión.
+
+La importación inicial se realiza a partir de alineaciones de partidos finalizados y fichas individuales. Esto proporciona futbolistas que han aparecido en alineaciones, no una garantía de plantilla federativa completa: jugadores sin minutos, juveniles o suplentes nunca convocados pueden faltar. La interfaz debe mostrar la cobertura real y no presentar la muestra como plantilla oficial completa.
+
+API-Football no tiene una clave configurada actualmente en GitHub Secrets, por lo que no puede utilizarse todavía como segunda fuente gratuita para Primera RFEF. BDFutbol API v3 sí publica el endpoint de plantillas por temporada y competición, pero su plan Basic cuesta 10 €/mes por 500 peticiones diarias. No se contrata sin autorización del propietario.
+
+## Importador implementado
+- Script: `sincronizar_catalogo_carrera.py`.
+- Workflow: `.github/workflows/sincronizar-catalogo-carrera.yml`.
+- Lee solo `PITCHAPI_API_KEY`, `SUPABASE_URL` y `SUPABASE_SERVICE_ROLE_KEY` desde secretos de GitHub Actions.
+- Importa clubes, jugadores, relaciones jugador/competición y temporada. No crea valoraciones EA FC.
+- Registra Primera RFEF como competición inactiva hasta encontrar una fuente compatible.
+- El workflow se ejecuta al actualizar el importador, manualmente o cada día a las 02:45 UTC.
