@@ -29,7 +29,6 @@ TARGETS=[
  {"slug":"primeiraliga","name":"Primeira Liga","country":"POR","countries":["POR","PRT"],"tier":1,"terms":["primeira liga","liga portugal"]},
  {"slug":"eredivisie","name":"Eredivisie","country":"NED","countries":["NED","NLD"],"tier":1,"terms":["eredivisie"]},
 ]
-UNAVAILABLE=
 def unwrap(x:Any)->Any:
  if isinstance(x,dict):
   if x.get("error"): raise RuntimeError(str(x["error"]))
