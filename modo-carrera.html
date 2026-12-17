@@ -235,7 +235,7 @@ const SUPABASE_KEY="sb_publishable_s1ArZIg0iegOt8P9fMtosQ_6mXC48ls";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
 let session=null;
-let careerCompetitions=[],selectedCompetition=null,selectedClub=null,selectedSeason=null,selectedPlayers=[],selectedRatings={};
+let careerCompetitions=[],selectedCompetition=null,selectedClub=null,selectedSeason=null,selectedPlayers=[],selectedRatings={},availableClubs=[],currentCareer=null;
 function authMessage(t){$("authMsg").textContent=t}
 async function authAction(kind){
  const email=$("email").value.trim(),password=$("password").value;
@@ -272,7 +272,8 @@ async function loadSaves(){
   const right=document.createElement("div");right.style.textAlign="right";
   const status=document.createElement("div");status.className="save-status";status.textContent=s.status==="active"?"PARTIDA GUARDADA":"ARCHIVADA";
   const date=document.createElement("small");date.textContent=new Date(s.updated_at).toLocaleDateString("es-ES");
-  right.append(status,date);row.append(left,right);$("saveList").append(row);
+  const open=document.createElement("button");open.className="btn secondary";open.textContent="ABRIR DESPACHO";open.style.marginTop="6px";open.addEventListener("click",()=>openCareer(s.id));
+  right.append(status,date,open);row.append(left,right);$("saveList").append(row);
  });
 }
 function escapeHtml(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
@@ -302,9 +303,10 @@ async function loadClubs(){
  if(!links.length){$("careerClub").replaceChildren(new Option("Todavía no hay clubes importados",""));$("clubPreview").textContent="Estamos preparando los clubes de esta competición.";return}
  selectedSeason=links[0].season;
  const unique=new Map();links.filter(x=>x.season===selectedSeason).forEach(x=>unique.set(x.club.id,x.club));
+ availableClubs=[...unique.values()].sort((a,b)=>a.name.localeCompare(b.name,"es"));
  $("careerClub").replaceChildren(new Option("Selecciona tu club",""));
- [...unique.values()].sort((a,b)=>a.name.localeCompare(b.name,"es")).forEach(club=>$("careerClub").add(new Option(club.name,club.id)));
- $("careerClub").disabled=false;$("catalogMsg").textContent="Temporada de datos: "+selectedSeason+".";
+ availableClubs.forEach(club=>$("careerClub").add(new Option(club.name,club.id)));
+ $("careerClub").disabled=false;$("catalogMsg").textContent="Temporada de datos: "+selectedSeason+". "+availableClubs.length+" clubes disponibles.";
 }
 function initials(name){return String(name||"?").split(/\s+/).slice(0,2).map(x=>x[0]||"").join("").toUpperCase()}
 function playerAge(birthDate){
