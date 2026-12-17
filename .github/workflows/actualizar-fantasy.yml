@@ -1,13 +1,8 @@
 name: Actualizar mercado Fantasy
 
+# La sincronización automática se reactivará cuando esté configurado el proveedor
+# con acceso a la temporada actual. Mientras tanto, solo se puede lanzar manualmente.
 on:
-  push:
-    paths:
-      - "actualizar_fantasy.py"
-      - "supabase/schema.sql"
-      - ".github/workflows/actualizar-fantasy.yml"
-  schedule:
-    - cron: "15 0 * * *"
   workflow_dispatch:
 
 permissions:
