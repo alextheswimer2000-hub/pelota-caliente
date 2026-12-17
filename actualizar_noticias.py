@@ -44,8 +44,8 @@ def limpiar_resumen(entrada):
 
     for bloque in bloques:
         texto = re.sub(r"<[^>]+>", " ", bloque)
-        texto = re.sub(r"https?://\S+, "", texto)
-        texto = re.sub(r"\s+, " ", texto)
+        texto = re.sub(r"https?://\S+", "", texto)
+        texto = re.sub(r"\s+", " ", texto)
         texto = __import__("html").unescape(texto).strip(" -|·")
         if len(texto) >= 55:
             if len(texto) > 520:
