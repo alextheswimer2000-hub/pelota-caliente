@@ -304,6 +304,15 @@ body{background:#10171b;color:#e8eeeb;font-family:'DM Sans',sans-serif}
 .player-attributes-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px 18px}.player-attribute>div{display:flex;align-items:center;justify-content:space-between;gap:8px}.player-attribute span{font-size:9px;color:#aab9ae;letter-spacing:.5px}.player-attribute b{font:800 17px 'Barlow Condensed';color:#e4d18e}.player-attribute i{display:block;height:6px;border-radius:8px;background:#34443d;margin-top:6px;overflow:hidden}.player-attribute i span{display:block;height:100%;background:linear-gradient(90deg,#528b69,#a6d18b)}.player-attributes-note{font-size:9px;color:#81958a;margin:12px 0 0}
 @media(max-width:560px){.player-attributes-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 </style>
+<style>
+.table-club-cell{display:flex;align-items:center;gap:9px;min-width:150px}
+.table-club-crest,.table-club-crest-fallback{width:29px;height:34px;object-fit:contain;flex:0 0 29px}
+.table-club-crest-fallback{display:grid;place-items:center;clip-path:polygon(50% 0,95% 12%,90% 68%,50% 100%,10% 68%,5% 12%);background:linear-gradient(145deg,#d9e3dc,#7f9b88);color:#15251c;font-size:10px;font-weight:900}
+.fixture-row{display:grid;grid-template-columns:minmax(0,1fr) 115px minmax(0,1fr);align-items:center;gap:10px;padding:12px 9px;border-bottom:1px solid var(--line,rgba(255,255,255,.09))}
+.fixture-team{display:flex;align-items:center;gap:8px;min-width:0}.fixture-team b{overflow-wrap:anywhere}.fixture-team.away{justify-content:flex-end;text-align:right}
+.fixture-middle{text-align:center}.fixture-middle small{display:block;color:var(--muted,#9ba99f);font-size:10px}.fixture-middle .score{font-weight:900;font-size:17px}
+@media(max-width:540px){.fixture-row{grid-template-columns:minmax(0,1fr) 82px minmax(0,1fr);gap:4px;padding:10px 2px}.fixture-team{gap:4px;font-size:11px}.table-club-cell{gap:6px}.table-club-crest,.table-club-crest-fallback{width:24px;height:29px;flex-basis:24px}}
+</style>
 </head>
 <body>
 <aside class="sidebar">
@@ -604,12 +613,44 @@ async function createCareer(){
   const isContinental=selectedCompetition.competition_type==="continental";
   const gameBudget=isContinental?25000000:tier===1?15000000:tier===2?5000000:2000000;
   const wageBudget=isContinental?350000:tier===1?250000:tier===2?100000:45000;
-  const clubRows=availableClubs.map(club=>({
-   save_id:saveId,source_club_id:club.id,competition_slug:selectedCompetition.slug,
-   club_name:club.name,short_name:club.short_name,
-   logo_url:["licensed","permission","public_domain"].includes(club.logo_rights_status)?club.logo_url:null,
-   budget:gameBudget,wage_budget:wageBudget,reputation:isContinental?65:tier===1?58:tier===2?48:38
-  }));
+  // Importamos los clubes de todas las competiciones principales que tienen calendario y equipos cargados.
+  const {data:allLinks,error:linksError}=await db.from("career_club_competitions")
+   .select("season,competition_slug,club:career_clubs(id,name,short_name,logo_url,logo_rights_status)")
+   .order("season",{ascending:false});
+  if(linksError)throw new Error("No se pudieron cargar las competiciones adicionales: "+linksError.message);
+  const linksByCompetition=new Map();
+  (allLinks||[]).filter(x=>x.club).forEach(link=>{
+   const arr=linksByCompetition.get(link.competition_slug)||[];
+   arr.push(link);linksByCompetition.set(link.competition_slug,arr);
+  });
+  const selectedCompClubIds=new Set(availableClubs.map(x=>x.id));
+  const scheduleCompetitions=[];
+  const clubSourceMap=new Map(availableClubs.map(club=>[club.id,{club,competition_slug:selectedCompetition.slug}]));
+  for(const comp of careerCompetitions.filter(x=>x.active)){
+   const links=linksByCompetition.get(comp.slug)||[];
+   const latestSeason=links[0]?.season;
+   const compLinks=links.filter(x=>x.season===latestSeason);
+   const compClubs=[...new Map(compLinks.map(x=>[x.club.id,x.club])).values()];
+   if(compClubs.length<2)continue;
+   if(comp.slug!==selectedCompetition.slug){
+    compClubs.forEach(club=>{if(!clubSourceMap.has(club.id))clubSourceMap.set(club.id,{club,competition_slug:comp.slug});});
+   }
+   scheduleCompetitions.push({competition:comp,season:latestSeason,sourceClubIds:compClubs.map(x=>x.id)});
+  }
+  if(!scheduleCompetitions.some(x=>x.competition.slug===selectedCompetition.slug)){
+   scheduleCompetitions.unshift({competition:selectedCompetition,season:selectedSeason,sourceClubIds:availableClubs.map(x=>x.id)});
+  }
+  const careerClubsForSave=[...clubSourceMap.values()];
+  const clubRows=careerClubsForSave.map(({club,competition_slug})=>{
+   const comp=careerCompetitions.find(x=>x.slug===competition_slug)||selectedCompetition;
+   const compTier=Number(comp.tier||1),compContinental=comp.competition_type==="continental";
+   return {save_id:saveId,source_club_id:club.id,competition_slug,
+    club_name:club.name,short_name:club.short_name,
+    logo_url:["licensed","permission","public_domain"].includes(club.logo_rights_status)?club.logo_url:null,
+    budget:compContinental?25000000:compTier===1?15000000:compTier===2?5000000:2000000,
+    wage_budget:compContinental?350000:compTier===1?250000:compTier===2?100000:45000,
+    reputation:compContinental?65:compTier===1?58:compTier===2?48:38};
+  });
   const {data:saveClubs,error:clubError}=await db.from("career_save_clubs").insert(clubRows).select("id,source_club_id,club_name");
   if(clubError)throw new Error("No se pudieron crear los clubes de la competición: "+clubError.message);
   const saveClubMap=new Map((saveClubs||[]).map(x=>[x.source_club_id,x]));
@@ -644,7 +685,15 @@ async function createCareer(){
    position:$("createdPlayerPosition").value,age:customAge,base_overall:60,current_overall:60,potential:85,
    market_value:0,weekly_wage:0,is_user_created:true});
   await insertBatches("career_save_players",roster,100);
-  const fixtures=makeCareerFixtures((saveClubs||[]).map(x=>x.id),selectedCompetition,gameSeason).map(f=>({...f,save_id:saveId}));
+  const saveClubBySource=new Map((saveClubs||[]).map(x=>[x.source_club_id,x]));
+  const fixtures=[];
+  for(const entry of scheduleCompetitions){
+   const ids=entry.sourceClubIds.map(sourceId=>saveClubBySource.get(sourceId)?.id).filter(Boolean);
+   if(ids.length<2)continue;
+   const compFixtures=makeCareerFixtures(ids,entry.competition,gameSeason)
+    .map(f=>({...f,save_id:saveId,competition_slug:entry.competition.slug,season:gameSeason}));
+   fixtures.push(...compFixtures);
+  }
   await insertBatches("career_save_fixtures",fixtures,100);
   const {error:tacticError}=await db.from("career_save_tactics").insert({
    save_id:saveId,club_id:managerClub.id,tactic_name:"Táctica principal",formation:"4-3-3",
@@ -708,7 +757,17 @@ async function openCareer(saveId){
 }
 function goalsFor(club){return (club.goals_for||0)-(club.goals_against||0)}
 function standings(){
- return [...(currentCareer?.clubs||[])].sort((a,b)=>(b.points||0)-(a.points||0)||goalsFor(b)-goalsFor(a)||(b.goals_for||0)-(a.goals_for||0)||a.club_name.localeCompare(b.club_name,"es"));
+ const slug=currentCareer?.save?.settings?.competition_slug;
+ return [...(currentCareer?.clubs||[])].filter(x=>!slug||x.competition_slug===slug)
+  .sort((a,b)=>(b.points||0)-(a.points||0)||goalsFor(b)-goalsFor(a)||(b.goals_for||0)-(a.goals_for||0)||a.club_name.localeCompare(b.club_name,"es"));
+}
+function clubCrestMarkup(club){
+ const initials=String(club?.short_name||club?.club_name||"PC").split(/\\s+/).filter(Boolean).slice(0,2).map(x=>x[0]).join("").toUpperCase();
+ const logo=club?.logo_url;
+ return logo?'<img class="table-club-crest" src="'+escapeHtml(logo)+'" alt="Escudo de '+escapeHtml(club.club_name)+'" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\'"><span class="table-club-crest-fallback" style="display:none">'+escapeHtml(initials)+'</span>':'<span class="table-club-crest-fallback">'+escapeHtml(initials)+'</span>';
+}
+function competitionLabel(slug){
+ return ({laliga:"LaLiga",laliga2:"LaLiga Hypermotion",premier:"Premier League",championship:"Championship",champions:"Champions League",bundesliga:"Bundesliga",seriea:"Serie A",ligue1:"Ligue 1",eredivisie:"Eredivisie",primeiraliga:"Primeira Liga","primera-rfef":"Primera RFEF"})[slug]||slug||"Competición";
 }
 function nextUserFixture(){
  const club=currentCareer?.managerClub;
@@ -868,12 +927,18 @@ function renderWorkspaceTab(tab){
    '</tbody></table></div><p class="workspace-note">Las renovaciones extienden el contrato y ajustan la masa salarial disponible. Las fechas avanzan con el calendario de la partida.</p>';
   content.querySelectorAll("[data-renew]").forEach(button=>button.addEventListener("click",()=>renewPlayerContract(button.dataset.renew)));
  }else if(tab==="calendar"){
+  const slugs=[...new Set(c.fixtures.map(f=>f.competition_slug).filter(Boolean))];
   const sorted=[...c.fixtures].sort((a,b)=>a.kickoff_at.localeCompare(b.kickoff_at));
-  content.innerHTML='<div class="panel-head"><h2>CALENDARIO DE TEMPORADA</h2><span class="panel-kicker">'+sorted.length+' PARTIDOS</span></div>'+
-   sorted.slice(0,120).map(f=>{
-    const home=clubById.get(f.home_club_id)?.club_name||"Local",away=clubById.get(f.away_club_id)?.club_name||"Visitante";
-    return '<div class="fixture-row"><div><b>'+escapeHtml(home)+'</b><small> · '+new Date(f.kickoff_at).toLocaleDateString("es-ES")+'</small></div><div class="score">'+(f.status==="finished"?f.home_score+" - "+f.away_score:"VS")+'</div><div class="away"><b>'+escapeHtml(away)+'</b></div></div>';
-   }).join("")+'<p class="workspace-note">Calendario generado por el simulador para esta partida; no es una reproducción del calendario oficial.</p>';
+  const selected=window.__pcCalendarCompetition||"all";
+  const shown=selected==="all"?sorted:sorted.filter(f=>f.competition_slug===selected);
+  content.innerHTML='<div class="panel-head"><div><h2>CALENDARIO DE COMPETICIONES</h2><span class="panel-kicker">'+slugs.length+' COMPETICIONES · '+shown.length+' PARTIDOS</span></div><div class="field" style="min-width:210px"><label for="calendarCompetition">FILTRAR COMPETICIÓN</label><select id="calendarCompetition"><option value="all">Todas las competiciones</option>'+slugs.map(s=>'<option value="'+escapeHtml(s)+'" '+(selected===s?"selected":"")+'>'+escapeHtml(competitionLabel(s))+'</option>').join("")+'</select></div></div>'+
+   (shown.length?shown.map(f=>{
+    const homeClub=clubById.get(f.home_club_id),awayClub=clubById.get(f.away_club_id);
+    const home=homeClub?.club_name||"Local",away=awayClub?.club_name||"Visitante";
+    return '<div class="fixture-row"><div class="fixture-team">'+clubCrestMarkup(homeClub)+'<b>'+escapeHtml(home)+'</b></div><div class="fixture-middle"><small>'+escapeHtml(competitionLabel(f.competition_slug))+' · '+escapeHtml(f.round_label||"Jornada")+'</small><div class="score">'+(f.status==="finished"?f.home_score+" - "+f.away_score:"VS")+'</div><small>'+new Date(f.kickoff_at).toLocaleDateString("es-ES",{day:"2-digit",month:"short",year:"numeric"})+'</small></div><div class="fixture-team away"><b>'+escapeHtml(away)+'</b>'+clubCrestMarkup(awayClub)+'</div></div>';
+   }).join(""):'<div class="empty">Este calendario todavía no tiene partidos. Si la partida es antigua, vuelve a abrirla para intentar regenerar las jornadas.</div>')+
+   '<p class="workspace-note">Calendarios simulados de las competiciones con clubes cargados en la base de datos. No son horarios oficiales de las federaciones.</p>';
+  $("calendarCompetition").addEventListener("change",e=>{window.__pcCalendarCompetition=e.target.value;renderWorkspaceTab("calendar")});
  }else if(tab==="tactics"){
   const tactic=c.tactics.find(t=>t.club_id===club.id)||{};
   content.innerHTML='<div class="panel-head"><h2>PREPARACIÓN TÁCTICA</h2><span class="panel-kicker">SISTEMA Y ONCE INICIAL</span></div>'+
@@ -900,9 +965,9 @@ function renderWorkspaceTab(tab){
   content.querySelectorAll("[data-offer]").forEach(button=>button.addEventListener("click",()=>makeTransferOffer(button.dataset.offer)));
  }else if(tab==="league"){
   const rows=standings();
-  content.innerHTML='<div class="panel-head"><h2>CLASIFICACIÓN</h2><span class="panel-kicker">TEMPORADA '+escapeHtml(c.save.current_season)+'</span></div>'+
+  content.innerHTML='<div class="panel-head"><h2>CLASIFICACIÓN</h2><span class="panel-kicker">'+escapeHtml(competitionLabel(c.save.settings?.competition_slug))+' · '+escapeHtml(c.save.current_season)+'</span></div>'+
    '<div class="workspace-scroll"><table class="workspace-table"><thead><tr><th>#</th><th>CLUB</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th>GF</th><th>GC</th><th>DG</th><th>PTS</th></tr></thead><tbody>'+
-   rows.map((r,i)=>'<tr><td>'+(i+1)+'</td><td><b>'+escapeHtml(r.club_name)+'</b>'+(r.id===club.id?' · TÚ':'')+'</td><td>'+(r.played||0)+'</td><td>'+(r.wins||0)+'</td><td>'+(r.draws||0)+'</td><td>'+(r.losses||0)+'</td><td>'+(r.goals_for||0)+'</td><td>'+(r.goals_against||0)+'</td><td>'+goalsFor(r)+'</td><td class="rating">'+(r.points||0)+'</td></tr>').join("")+
+   rows.map((r,i)=>'<tr><td>'+(i+1)+'</td><td><div class="table-club-cell">'+clubCrestMarkup(r)+'<b>'+escapeHtml(r.club_name)+'</b>'+(r.id===club.id?' · TÚ':'')+'</div></td><td>'+(r.played||0)+'</td><td>'+(r.wins||0)+'</td><td>'+(r.draws||0)+'</td><td>'+(r.losses||0)+'</td><td>'+(r.goals_for||0)+'</td><td>'+(r.goals_against||0)+'</td><td>'+goalsFor(r)+'</td><td class="rating">'+(r.points||0)+'</td></tr>').join("")+
    '</tbody></table></div>';
  }
 }
