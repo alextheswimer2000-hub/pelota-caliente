@@ -9,6 +9,7 @@ import os, re, time
 from datetime import datetime, timezone
 from typing import Any
 import requests
+from bs4 import BeautifulSoup
 
 BASE="https://api.pitchapi.dev/v1"
 KEY=os.environ["PITCHAPI_API_KEY"].strip()
@@ -98,6 +99,59 @@ def sb(table:str,method:str="GET",params:dict[str,str]|None=None,body:Any=None,p
  if not r.ok: raise RuntimeError(f"Supabase {r.status_code} {table}: {r.text[:700]}")
  return r.json() if r.text.strip() else None
 
+def scrape_rfef_group(group_id:str,slug:str,label:str)->list[dict[str,Any]]:
+ url="https://rfef.es/es/clasificacion"
+ params={"competition":"33836088","group":group_id,"journey":"_none","season":"22"}
+ response=requests.get(url,params=params,headers={"User-Agent":"Mozilla/5.0 PelotaCaliente/1.0 (+https://github.com/alextheswimer2000-hub/pelota-caliente)"},timeout=TIMEOUT)
+ response.raise_for_status()
+ soup=BeautifulSoup(response.text,"html.parser")
+ found=[]
+ for tr in soup.select("table tr"):
+  cells=tr.find_all("td")
+  if len(cells)<10: continue
+  values=[cell.get_text(" ",strip=True) for cell in cells]
+  if not values[0].strip().isdigit(): continue
+  # Tabla oficial RFEF: posición, escudo, equipo, puntos, PJ, G, E, P, GF, GC.
+  name=values[2].strip() if len(values)>2 else ""
+  nums=values[3:10]
+  if not name or len(nums)<7: continue
+  try:
+   position,points,played,won,drawn,lost,gf,ga=(int(values[i].replace(".","")) for i in (0,3,4,5,6,7,8,9))
+  except (ValueError,IndexError):
+   continue
+  found.append({"competition_slug":slug,"competition_name":label,"season":"2026/2027","position":position,
+   "provider_club_id":None,"club_name":name,"club_short_name":None,"logo_url":None,
+   "played":played,"won":won,"drawn":drawn,"lost":lost,"goals_for":gf,"goals_against":ga,
+   "goal_difference":gf-ga,"points":points,"form":None,"source":"RFEF · clasificación oficial",
+   "updated_at":datetime.now(timezone.utc).isoformat()})
+ if len(found)<18:
+  raise RuntimeError(f"RFEF {label}: solo se han podido leer {len(found)} filas; no se publicará una tabla incompleta.")
+ return found
+
+def publish_rfef_groups()->None:
+ groups=[("33836089","primera-rfef-g1","Primera RFEF · Grupo 1"),("33836090","primera-rfef-g2","Primera RFEF · Grupo 2")]
+ comp_rows=[]
+ club_rows={}
+ for group_id,slug,label in groups:
+  try:
+   rows_rfef=scrape_rfef_group(group_id,slug,label)
+  except Exception as exc:
+   print("AVISO RFEF:",label,exc)
+   continue
+  sb("football_standings","DELETE",{"competition_slug":f"eq.{slug}","season":"eq.2026/2027"})
+  sb("football_standings","POST",{"on_conflict":"competition_slug,season,club_name"},rows_rfef,"return=minimal")
+  comp_rows.append({"slug":slug,"name":label,"country_code":"ESP","tier":3,"competition_type":"league","active":True,"provider":"rfef","provider_competition_id":group_id})
+  for row in rows_rfef:
+   cid=re.sub(r"[^a-z0-9]+","-",row["club_name"].casefold()).strip("-")
+   club_rows[cid]={"provider":"rfef","provider_club_id":cid,"name":row["club_name"],"short_name":None,"country_code":"ESP","logo_url":None,"active":True,"source_updated_at":datetime.now(timezone.utc).isoformat()}
+  print(f"{label}: {len(rows_rfef)} equipos leídos de la RFEF.")
+ if comp_rows:
+  sb("career_competitions","POST",{"on_conflict":"slug"},comp_rows,"resolution=merge-duplicates,return=minimal")
+ if club_rows:
+  clubs=list(club_rows.values())
+  for start in range(0,len(clubs),100):
+   sb("career_clubs","POST",{"on_conflict":"provider,provider_club_id"},clubs[start:start+100],"resolution=merge-duplicates,return=minimal")
+
 def main()->None:
  catalogue=rows(pitch("/leagues"),("leagues","items","results"))
  if not catalogue: raise RuntimeError("PitchAPI devolvió un catálogo vacío.")
@@ -166,6 +220,6 @@ def main()->None:
   for start in range(0,len(clubs),100):
    sb("career_clubs","POST",{"on_conflict":"provider,provider_club_id"},clubs[start:start+100],"resolution=merge-duplicates,return=minimal")
  print("CLASIFICACIONES PUBLICADAS:",len(all_rows),"equipos; clubes del buscador sincronizados:",len(club_catalog))
- print("Primera RFEF sigue identificada como pendiente: no aparece en el catálogo PitchAPI actual.")
+ publish_rfef_groups()\n print("Primera RFEF: se intenta sincronizar directamente desde las tablas oficiales de la RFEF, por grupos.")
 
 if __name__=="__main__": main()
