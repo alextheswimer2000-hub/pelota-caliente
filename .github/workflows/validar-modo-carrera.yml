@@ -1,0 +1,67 @@
+name: Validar Modo Carrera
+on:
+  push:
+    paths:
+      - "modo-carrera.html"
+      - "index.html"
+      - "supabase/migrations/**"
+      - ".github/workflows/validar-modo-carrera.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validar-interfaz:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extraer y comprobar HTML y JavaScript
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          import re
+
+          class Checker(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.ids = set()
+                  self.duplicates = []
+                  self.scripts = []
+                  self.in_script = False
+                  self.script_type = ""
+                  self.buffer = []
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  element_id = attrs.get("id")
+                  if element_id:
+                      if element_id in self.ids:
+                          self.duplicates.append(element_id)
+                      self.ids.add(element_id)
+                  if tag == "script":
+                      self.in_script = True
+                      self.script_type = attrs.get("type", "").lower()
+                      self.buffer = []
+              def handle_data(self, data):
+                  if self.in_script and self.script_type not in ("application/ld+json", "application/json"):
+                      self.buffer.append(data)
+              def handle_endtag(self, tag):
+                  if tag == "script" and self.in_script:
+                      if "".join(self.buffer).strip():
+                          self.scripts.append("".join(self.buffer))
+                      self.in_script = False
+                      self.script_type = ""
+
+          for filename in ("modo-carrera.html",):
+              parser = Checker()
+              parser.feed(Path(filename).read_text(encoding="utf-8"))
+              if parser.duplicates:
+                  raise SystemExit(f"{filename}: IDs duplicados: {parser.duplicates}")
+              if not parser.scripts:
+                  raise SystemExit(f"{filename}: no se encontró JavaScript inline")
+              Path("/tmp/career-inline.js").write_text("\n".join(parser.scripts), encoding="utf-8")
+              print(f"{filename}: {len(parser.ids)} IDs únicos; JavaScript extraído.")
+          PY
+      - name: Comprobar sintaxis JavaScript
+        run: node --check /tmp/career-inline.js
