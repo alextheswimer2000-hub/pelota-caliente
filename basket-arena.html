@@ -66,6 +66,26 @@ function levelRank(x){return levels.indexOf(x)+1;}
 function playSound(type){if(!soundEnabled||!audioContext)return;const now=audioContext.currentTime;const presets={shot:[190,105,.13,"sawtooth"],score:[660,990,.32,"sine"],miss:[220,115,.22,"triangle"],streak:[520,1180,.42,"sine"]};const p=presets[type]||presets.shot;const osc=audioContext.createOscillator(),gain=audioContext.createGain();osc.type=p[3];osc.frequency.setValueAtTime(p[0],now);osc.frequency.exponentialRampToValueAtTime(p[1],now+p[2]);gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(type==="score"||type==="streak"?.12:.055,now+.018);gain.gain.exponentialRampToValueAtTime(.0001,now+p[2]);osc.connect(gain);gain.connect(audioContext.destination);osc.start(now);osc.stop(now+p[2]+.03);if(type==="score"||type==="streak"){const second=audioContext.createOscillator(),g2=audioContext.createGain();second.type="sine";second.frequency.setValueAtTime(p[1]*1.25,now+.08);g2.gain.setValueAtTime(.0001,now+.08);g2.gain.linearRampToValueAtTime(.075,now+.11);g2.gain.exponentialRampToValueAtTime(.0001,now+.42);second.connect(g2);g2.connect(audioContext.destination);second.start(now+.08);second.stop(now+.44);}}
 function showStatus(msg,kind=''){const e=$('gameStatus');e.textContent=msg;e.className='status '+kind;}
 function drawBall(x,y,r,rot=0,id=selectedBall){const spec=balls[id]||balls.classic;ctx.save();ctx.translate(x,y);ctx.rotate(rot);const g=ctx.createRadialGradient(-r*.38,-r*.45,r*.08,0,0,r*1.25);g.addColorStop(0,'#fff9');g.addColorStop(.18,spec.color);g.addColorStop(1,'#291b1b');ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);ctx.fill();ctx.strokeStyle=id==='neon'?'#102f3b':'#39241a';ctx.lineWidth=Math.max(2,r*.095);ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);ctx.moveTo(-r*.95,0);ctx.quadraticCurveTo(0,-r*.42,r*.95,0);ctx.moveTo(0,-r*.95);ctx.quadraticCurveTo(-r*.45,0,0,r*.95);ctx.moveTo(-r*.68,-r*.7);ctx.quadraticCurveTo(r*.2,0,-r*.68,r*.7);ctx.stroke();ctx.restore();}
+function drawGripHands(x,y,r,t,active){
+ const skin='#d7a17b',shadow='#8f5a43';
+ ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+ // Palmas abrazando los laterales del balón.
+ for(const side of [-1,1]){
+  const hx=x+side*(r*.72),hy=y+5+Math.sin(t*2.2)*1.5;
+  ctx.fillStyle=shadow;ctx.beginPath();ctx.ellipse(hx,hy,14,18,side*.18,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle=skin;ctx.beginPath();ctx.ellipse(hx-side*2,hy-2,12,16,side*.18,0,Math.PI*2);ctx.fill();
+  // Dedos curvados sobre el cuero, visibles alrededor del balón.
+  ctx.strokeStyle=skin;ctx.lineWidth=6;
+  for(let f=0;f<3;f++){
+   const sy=hy-10+f*9,ex=x+side*(r*.93),ey=sy+3;
+   ctx.beginPath();ctx.moveTo(hx-side*4,sy);ctx.quadraticCurveTo(x+side*(r*1.04),sy-2,ex,ey);ctx.stroke();
+  }
+  ctx.strokeStyle='#f0c3a2';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(hx-side*3,hy-10);ctx.lineTo(hx-side*7,hy+7);ctx.stroke();
+ }
+ // Pequeño brillo de contacto que refuerza la sensación de balón sujeto.
+ if(active){ctx.strokeStyle='#ffe2a0';ctx.lineWidth=2;ctx.globalAlpha=.8;ctx.beginPath();ctx.arc(x,y,r+8,-.9,.9);ctx.stroke();}
+ ctx.restore();
+}
 function shotPreview(){if(!drag)return;const dy=Math.max(80,startY-drag.y),vy=-Math.max(800,Math.min(1080,790+dy*.58)),disc=vy*vy-2*gravity*(startY-hoopY),flight=(-vy+Math.sqrt(Math.max(100,disc)))/gravity,aimX=Math.max(100,Math.min(860,drag.x)),vx=(aimX-startX)/Math.max(.35,flight);ctx.save();ctx.setLineDash([5,9]);ctx.lineWidth=3;ctx.strokeStyle="#77efbdcc";ctx.beginPath();for(let i=0;i<=24;i++){const t=flight*i/24,x=startX+vx*t,y=startY+vy*t+.5*gravity*t*t;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);}ctx.stroke();ctx.setLineDash([]);ctx.fillStyle="#77efbd";ctx.beginPath();ctx.arc(aimX,hoopY,5,0,Math.PI*2);ctx.fill();ctx.restore();}
 function drawCourt(ts=performance.now()){
  const w=canvas.width,h=canvas.height,t=ts/1000;
@@ -123,18 +143,20 @@ function drawCourt(ts=performance.now()){
  ctx.strokeStyle='#f8f6edcc';ctx.lineWidth=1.7;
  for(let i=0;i<=10;i++){const x=hoopX-hoopW/2+i*hoopW/10;const end=hoopX+12+(i-5)*4.5;ctx.beginPath();ctx.moveTo(x,hoopY+5);ctx.bezierCurveTo(x+2,hoopY+22,end-10,hoopY+42,end,hoopY+58);ctx.stroke();}
  for(let j=0;j<4;j++){const y=hoopY+15+j*11;ctx.beginPath();ctx.moveTo(hoopX-hoopW/2+8+j*4,y);ctx.quadraticCurveTo(hoopX+12,y+5,hoopX+hoopW/2-8-j*4,y);ctx.stroke();}
- // Jugador a escala, con camiseta, brazos, pantalón y sombra de contacto.
- ctx.fillStyle='#05090d88';ctx.beginPath();ctx.ellipse(startX,startY+32,52,12,0,0,Math.PI*2);ctx.fill();
- ctx.strokeStyle='#d5a47d';ctx.lineWidth=11;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(startX-17,startY-22);ctx.lineTo(startX-31,startY-2);ctx.moveTo(startX+17,startY-22);ctx.lineTo(startX+31,startY-2);ctx.stroke();
- ctx.fillStyle='#d5a47d';ctx.beginPath();ctx.arc(startX,startY-49,16,0,Math.PI*2);ctx.fill();
- ctx.fillStyle='#101923';ctx.beginPath();ctx.arc(startX,startY-55,17,Math.PI,Math.PI*2);ctx.fill();
- const jersey=ctx.createLinearGradient(startX-25,startY-30,startX+25,startY+18);jersey.addColorStop(0,'#f1f3f5');jersey.addColorStop(.5,'#c9d4df');jersey.addColorStop(1,'#74889b');ctx.fillStyle=jersey;ctx.beginPath();ctx.roundRect(startX-24,startY-31,48,54,10);ctx.fill();
- ctx.fillStyle='#e14e40';ctx.fillRect(startX-24,startY-7,48,12);ctx.fillStyle='#263a4d';ctx.font='900 12px DM Sans';ctx.textAlign='center';ctx.fillText('PC',startX,startY+14);
- ctx.fillStyle='#202b36';ctx.fillRect(startX-20,startY+22,17,18);ctx.fillRect(startX+3,startY+22,17,18);
+ // Cámara cercana: el jugador ocupa el primer plano y prepara el balón con ambas manos.
+ ctx.fillStyle='#05090d99';ctx.beginPath();ctx.ellipse(startX,startY+55,105,19,0,0,Math.PI*2);ctx.fill();
+ // Brazos extendidos hacia el balón; las manos se dibujan por delante para dar sensación de agarre.
+ const skin=ctx.createLinearGradient(startX-75,startY-35,startX+75,startY+5);skin.addColorStop(0,'#9b6248');skin.addColorStop(.45,'#e0ad87');skin.addColorStop(1,'#8e5944');
+ ctx.strokeStyle=skin;ctx.lineWidth=27;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(startX-37,startY-42);ctx.quadraticCurveTo(startX-72,startY-24,startX-39,startY+1);ctx.moveTo(startX+37,startY-42);ctx.quadraticCurveTo(startX+72,startY-24,startX+39,startY+1);ctx.stroke();
+ ctx.fillStyle='#d5a47d';ctx.beginPath();ctx.arc(startX,startY-130,24,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#101923';ctx.beginPath();ctx.arc(startX,startY-140,25,Math.PI,Math.PI*2);ctx.fill();
+ const jersey=ctx.createLinearGradient(startX-58,startY-92,startX+58,startY+42);jersey.addColorStop(0,'#f8fafc');jersey.addColorStop(.48,'#cbd6e1');jersey.addColorStop(1,'#657c91');ctx.fillStyle=jersey;ctx.beginPath();ctx.roundRect(startX-58,startY-94,116,137,19);ctx.fill();
+ ctx.fillStyle='#e14e40';ctx.fillRect(startX-58,startY-25,116,18);ctx.fillStyle='#263a4d';ctx.font='900 22px DM Sans';ctx.textAlign='center';ctx.fillText('PC',startX,startY+24);
+ ctx.fillStyle='#202b36';ctx.fillRect(startX-45,startY+42,37,35);ctx.fillRect(startX+8,startY+42,37,35);
  // Partículas de canasta y estela de tiro.
  particles.forEach(p=>{ctx.globalAlpha=Math.max(0,p.life);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.r*p.life,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;});
  if(ball){ctx.save();ctx.globalAlpha=.24;ctx.fillStyle='#000';ctx.beginPath();ctx.ellipse(ball.x+12,Math.min(h-8,ball.y+31),ball.r*1.35,ball.r*.43,0,0,Math.PI*2);ctx.fill();ctx.restore();drawBall(ball.x,ball.y,ball.r,ball.rot);}
- else drawBall(startX,startY,25,0);
+ else {drawBall(startX,startY,38,Math.sin(t*2)*.035);drawGripHands(startX,startY,38,t,!!drag);}
  if(drag){ctx.strokeStyle='#73f0be';ctx.lineWidth=4;ctx.setLineDash([8,7]);ctx.beginPath();ctx.moveTo(startX,startY);ctx.lineTo(drag.x,drag.y);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#73f0be';ctx.beginPath();ctx.arc(drag.x,drag.y,7,0,Math.PI*2);ctx.fill();shotPreview();}
  // HUD integrado en la retransmisión.
  ctx.fillStyle='#ffffffd9';ctx.font='900 16px DM Sans';ctx.textAlign='left';ctx.shadowColor='#000';ctx.shadowBlur=5;ctx.fillText('BASKET ARENA',28,38);ctx.fillStyle='#ffcf70';ctx.font='800 13px DM Sans';ctx.fillText(labels[difficulty]+' · '+mode+' SEG',28,60);ctx.shadowBlur=0;
