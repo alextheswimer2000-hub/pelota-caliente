@@ -73,6 +73,41 @@ def normalize_position(value):
     return None
 
 
+def aggregate_season_stats(stats_list):
+    """Unifica estadísticas de un jugador si ha pasado por más de un club."""
+    groups = {
+        "games": ["appearences", "lineups", "minutes"],
+        "goals": ["total", "assists"],
+        "cards": ["yellow", "red"],
+    }
+    result = {}
+    for group, fields in groups.items():
+        result[group] = {}
+        for field in fields:
+            result[group][field] = sum(
+                int(((entry.get(group) or {}).get(field)) or 0)
+                for entry in stats_list
+            )
+
+    weighted_rating = []
+    for entry in stats_list:
+        games = entry.get("games") or {}
+        try:
+            rating = float(games.get("rating"))
+        except (TypeError, ValueError):
+            continue
+        weight = int(games.get("minutes") or games.get("appearences") or 1)
+        if weight > 0:
+            weighted_rating.append((rating, weight))
+    total_weight = sum(weight for _, weight in weighted_rating)
+    result["rating"] = (
+        round(sum(rating * weight for rating, weight in weighted_rating) / total_weight, 3)
+        if total_weight else None
+    )
+    result["raw_stats"] = stats_list
+    return result
+
+
 def estimated_game_price(player, statistics):
     """Precio de juego inicial, no valor de mercado oficial."""
     stats = statistics or {}
@@ -114,6 +149,7 @@ def collect_competition_players(competition_id, api_key):
 def sync_competition(slug, config, api_key, supabase_url, service_key, market_day):
     rows = collect_competition_players(config["id"], api_key)
     normalized = []
+    stats_by_provider_id = {}
     for row in rows:
         player = row.get("player") or {}
         stats_list = row.get("statistics") or []
@@ -124,13 +160,20 @@ def sync_competition(slug, config, api_key, supabase_url, service_key, market_da
         if not provider_id or not name or not position:
             continue
         team = stats.get("team") or {}
+        provider_id = str(provider_id)
+        stats_by_provider_id[provider_id] = stats_list
         normalized.append({
             "provider": "api-football",
-            "provider_player_id": str(provider_id),
+            "provider_player_id": provider_id,
             "name": name,
             "position": position,
             "club_name": team.get("name"),
             "photo_url": player.get("photo"),
+            "age": player.get("age"),
+            "nationality": player.get("nationality"),
+            "height": player.get("height"),
+            "weight": player.get("weight"),
+            "injured": player.get("injured"),
             "active": True,
             "updated_at": datetime.now(ZoneInfo("Europe/Madrid")).isoformat(),
         })
@@ -162,6 +205,41 @@ def sync_competition(slug, config, api_key, supabase_url, service_key, market_da
             params={"on_conflict": "competition_slug,player_id"},
         )
 
+    # Guardar estadísticas de temporada, además de la ficha básica del futbolista.
+    season_stats = []
+    for provider_id, stats_list in stats_by_provider_id.items():
+        player_id = player_map.get(provider_id)
+        if not player_id or not stats_list:
+            continue
+        aggregated = aggregate_season_stats(stats_list)
+        games = aggregated["games"]
+        goals = aggregated["goals"]
+        cards = aggregated["cards"]
+        season_stats.append({
+            "competition_slug": slug,
+            "player_id": player_id,
+            "season": SEASON,
+            "appearances": games["appearences"],
+            "lineups": games["lineups"],
+            "minutes": games["minutes"],
+            "rating": aggregated["rating"],
+            "goals": goals["total"],
+            "assists": goals["assists"],
+            "yellow_cards": cards["yellow"],
+            "red_cards": cards["red"],
+            "raw_stats": aggregated["raw_stats"],
+            "updated_at": datetime.now(ZoneInfo("Europe/Madrid")).isoformat(),
+        })
+    if season_stats:
+        supabase_request(
+            f"{supabase_url}/rest/v1/player_season_stats",
+            service_key,
+            method="POST",
+            payload=season_stats,
+            params={"on_conflict": "competition_slug,player_id,season"},
+        )
+    print(f"[{slug}] Estadísticas de temporada actualizadas para {len(season_stats)} jugadores.")
+
     # No se repone un mercado ya creado ese día: evita duplicados en reintentos.
     existing = supabase_request(
         f"{supabase_url}/rest/v1/market_listings",
@@ -181,11 +259,7 @@ def sync_competition(slug, config, api_key, supabase_url, service_key, market_da
         pid = player_map.get(str(row["provider_player_id"]))
         if not pid:
             continue
-        stats_list = next(
-            (x.get("statistics") or [] for x in rows
-             if str((x.get("player") or {}).get("id")) == str(row["provider_player_id"])),
-            [],
-        )
+        stats_list = stats_by_provider_id.get(str(row["provider_player_id"]), [])
         candidates.append({
             "competition_slug": slug,
             "player_id": pid,
