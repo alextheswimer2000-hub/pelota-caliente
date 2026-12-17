@@ -98,7 +98,8 @@ async function loadStandings(leagueId,leagueName){
  if(!data?.length){box.append(node("div","empty","Esta liga todavía no tiene participantes."));return}
  data.forEach((entry,index)=>{const row=node("div","rank-row");row.append(node("span","",(index+1)+". "+entry.team_name),node("strong","",Number(entry.total_points||0).toLocaleString("es-ES")+" puntos"));box.append(row)});
 }
-\nasync function buyPlayer(row){if(!team)return;message("Tramitando fichaje…");const {data,error}=await db.rpc("buy_market_player",{p_team_id:team.id,p_listing_id:row.id});if(error){message(error.message);return}message("¡Fichaje realizado!");await loadCompetition()}
+
+async function buyPlayer(row){if(!team)return;message("Tramitando fichaje…");const {data,error}=await db.rpc("buy_market_player",{p_team_id:team.id,p_listing_id:row.id});if(error){message(error.message);return}message("¡Fichaje realizado!");await loadCompetition()}
 async function sellPlayer(playerId){if(!team)return;if(!confirm("¿Quieres vender a este futbolista? Recuperarás su precio de compra."))return;message("Tramitando venta…");const {data,error}=await db.rpc("sell_fantasy_player",{p_team_id:team.id,p_player_id:playerId});if(error){message(error.message);return}message("Jugador vendido. Presupuesto actualizado.");await loadCompetition()}
 $("marketSearch").addEventListener("input",renderMarket);$("positionFilter").addEventListener("change",renderMarket);$("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-league]");if(!b)return;competition=b.dataset.league;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));team=null;marketRows=[];rosterRows=[];renderAll();if(session)loadCompetition()});
 (async()=>{const {data}=await db.auth.getSession();session=data.session;renderAuth();if(session)await loadCompetition();else renderAll()})();
