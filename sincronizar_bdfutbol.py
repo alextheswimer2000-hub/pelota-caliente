@@ -14,7 +14,7 @@ import requests
 
 KEY = os.environ.get("BDFUTBOL_RAPIDAPI_KEY", "").strip()
 HOST = os.environ.get("BDFUTBOL_RAPIDAPI_HOST", "bdfutbol.p.rapidapi.com").strip()
-BASE = f"https://{HOST}/v3"
+BASE = f"https://{HOST}"
 SEASON = os.environ.get("BDFUTBOL_SEASON", "2026-27")
 MAX_CALLS = 25
 LIMIT = 50
