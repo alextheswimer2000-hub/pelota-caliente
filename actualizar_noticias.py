@@ -48,3 +48,4 @@ with open("noticias.json", "w", encoding="utf-8") as archivo:
     json.dump(datos, archivo, ensure_ascii=False, indent=2)
 
 print(f"Se han recopilado {len(noticias[:40])} noticias.")
+print(print(f"Noticias con fotografía: {sum(1 for n in noticias[:40] if n['imagen'])}")
