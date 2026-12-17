@@ -211,7 +211,7 @@ body{background:#10171b;color:#e8eeeb;font-family:'DM Sans',sans-serif}
   <section class="panel span-12 hidden" id="careerWorkspace">
   <div class="panel-head"><div><h2 id="workspaceTitle">DESPACHO DEL CLUB</h2><span class="panel-kicker" id="workspaceSubtitle">TU PROYECTO DEPORTIVO</span></div><button class="btn secondary" id="closeWorkspace">CERRAR</button></div>
   <div class="workspace-tabs" id="workspaceTabs">
-   <button class="active" data-tab="overview">RESUMEN</button><button data-tab="squad">PLANTILLA</button><button data-tab="calendar">CALENDARIO</button><button data-tab="tactics">TÁCTICAS</button><button data-tab="league">CLASIFICACIÓN</button>
+   <button class="active" data-tab="overview">RESUMEN</button><button data-tab="squad">PLANTILLA</button><button data-tab="calendar">CALENDARIO</button><button data-tab="tactics">TÁCTICAS</button><button data-tab="market">MERCADO</button><button data-tab="league">CLASIFICACIÓN</button>
   </div>
   <div id="workspaceContent" class="management-workspace"></div>
  </section>
@@ -463,6 +463,164 @@ async function createCareer(){
  }finally{
   button.disabled=false;button.textContent="CREAR PARTIDA ↗";
  }
+}
+let activeWorkspaceTab="overview";
+$("closeWorkspace").addEventListener("click",()=>{$("careerWorkspace").classList.add("hidden");currentCareer=null});
+$("workspaceTabs").addEventListener("click",event=>{
+ const button=event.target.closest("button[data-tab]");if(!button)return;
+ renderWorkspaceTab(button.dataset.tab);
+});
+async function openCareer(saveId){
+ $("careerWorkspace").classList.remove("hidden");
+ $("workspaceContent").innerHTML='<div class="empty">Abriendo el despacho y cargando los datos del club…</div>';
+ const {data:save,error:saveError}=await db.from("career_saves").select("*").eq("id",saveId).single();
+ if(saveError){$("workspaceContent").textContent="No se pudo abrir la carrera: "+saveError.message;return}
+ const [clubsResult,playersResult,fixturesResult,tacticsResult,offersResult]=await Promise.all([
+  db.from("career_save_clubs").select("*").eq("save_id",saveId),
+  db.from("career_save_players").select("*").eq("save_id",saveId).order("player_name"),
+  db.from("career_save_fixtures").select("*").eq("save_id",saveId).order("kickoff_at"),
+  db.from("career_save_tactics").select("*").eq("save_id",saveId),
+  db.from("career_save_transfer_offers").select("*").eq("save_id",saveId).order("created_at",{ascending:false})
+ ]);
+ const failed=[clubsResult,playersResult,fixturesResult,tacticsResult,offersResult].find(x=>x.error);
+ if(failed){$("workspaceContent").textContent="No se pudo cargar el despacho: "+failed.error.message;return}
+ currentCareer={save,clubs:clubsResult.data||[],players:playersResult.data||[],fixtures:fixturesResult.data||[],tactics:tacticsResult.data||[],offers:offersResult.data||[]};
+ const sourceClubId=save.settings?.starting_club_id;
+ currentCareer.managerClub=currentCareer.clubs.find(x=>x.source_club_id===sourceClubId)||currentCareer.clubs[0];
+ $("workspaceTitle").textContent=(currentCareer.managerClub?.club_name||save.save_name).toUpperCase();
+ $("workspaceSubtitle").textContent=(save.mode==="manager"?"MODO MANAGER":"MODO JUGADOR")+" · "+save.current_season+" · "+currentCareer.clubs.length+" CLUBES";
+ renderWorkspaceTab("overview");
+ $("careerWorkspace").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function goalsFor(club){return (club.goals_for||0)-(club.goals_against||0)}
+function standings(){
+ return [...(currentCareer?.clubs||[])].sort((a,b)=>(b.points||0)-(a.points||0)||goalsFor(b)-goalsFor(a)||(b.goals_for||0)-(a.goals_for||0)||a.club_name.localeCompare(b.club_name,"es"));
+}
+function nextUserFixture(){
+ const club=currentCareer?.managerClub;
+ return (currentCareer?.fixtures||[]).filter(f=>f.status==="scheduled"&&(f.home_club_id===club?.id||f.away_club_id===club?.id)).sort((a,b)=>a.kickoff_at.localeCompare(b.kickoff_at))[0]||null;
+}
+function renderWorkspaceTab(tab){
+ if(!currentCareer)return;activeWorkspaceTab=tab;
+ document.querySelectorAll("#workspaceTabs button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
+ const c=currentCareer,club=c.managerClub,players=c.players.filter(p=>p.club_id===club?.id);
+ const next=nextUserFixture(),clubById=new Map(c.clubs.map(x=>[x.id,x]));
+ const content=$("workspaceContent");
+ if(tab==="overview"){
+  const opponent=next?clubById.get(next.home_club_id===club.id?next.away_club_id:next.home_club_id):null;
+  content.innerHTML='<div class="workspace-kpis">'+
+   '<div class="workspace-kpi"><small>JUGADORES</small><b>'+players.length+'</b></div>'+
+   '<div class="workspace-kpi"><small>PUNTOS</small><b>'+(club.points||0)+'</b></div>'+
+   '<div class="workspace-kpi"><small>PARTIDOS JUGADOS</small><b>'+(club.played||0)+'</b></div>'+
+   '<div class="workspace-kpi"><small>PRESUPUESTO DEL JUEGO</small><b>'+formatMoney(club.budget)+'</b></div></div>'+
+   '<div class="panel"><div class="panel-head"><h2>PRÓXIMO COMPROMISO</h2><span class="panel-kicker">'+(next?new Date(next.kickoff_at).toLocaleDateString("es-ES"):"TEMPORADA")+'</span></div>'+
+   (next?'<div class="fixture-row"><b class="home">'+escapeHtml(clubById.get(next.home_club_id)?.club_name||"Local")+'</b><div class="score">VS</div><b class="away">'+escapeHtml(clubById.get(next.away_club_id)?.club_name||"Visitante")+'</b></div>':'<p class="workspace-note">No quedan partidos programados para tu club.</p>')+
+   '<div class="workspace-actions"><button class="btn" id="playNext" '+(next?"":"disabled")+'>'+(next?"JUGAR SIGUIENTE PARTIDO":"SIN PARTIDOS PENDIENTES")+'</button><button class="btn secondary" data-go-tab="squad">VER PLANTILLA</button></div></div>'+
+   '<div class="panel"><div class="panel-head"><h2>ESTADO DE LA PLANTILLA</h2><span class="panel-kicker">PRIMER EQUIPO</span></div>'+
+   '<p class="workspace-note">Los jugadores proceden de alineaciones reales disponibles del proveedor. Las medias no verificadas se mantienen vacías: el simulador utiliza una fuerza neutral interna hasta disponer de atributos contrastados.</p>'+
+   '<div class="workspace-actions"><button class="btn secondary" data-go-tab="tactics">PREPARAR TÁCTICA</button><button class="btn secondary" data-go-tab="market">ABRIR MERCADO</button></div></div>';
+  $("playNext")?.addEventListener("click",simulateNextMatch);
+  content.querySelectorAll("[data-go-tab]").forEach(b=>b.addEventListener("click",()=>renderWorkspaceTab(b.dataset.goTab)));
+ }else if(tab==="squad"){
+  const sorted=[...players].sort((a,b)=>(b.current_overall??0)-(a.current_overall??0)||a.player_name.localeCompare(b.player_name,"es"));
+  content.innerHTML='<div class="panel-head"><h2>PRIMER EQUIPO</h2><span class="panel-kicker">'+players.length+' FUTBOLISTAS</span></div>'+
+   '<div class="workspace-scroll"><table class="workspace-table"><thead><tr><th>JUGADOR</th><th>POS.</th><th>EDAD</th><th>MEDIA</th><th>POT.</th><th>ESTADO</th></tr></thead><tbody>'+
+   sorted.map(p=>'<tr><td><b>'+escapeHtml(p.player_name)+'</b>'+(p.is_user_created?'<small> · TU FUTBOLISTA</small>':'')+'</td><td>'+escapeHtml(p.position||"—")+'</td><td>'+(p.age??"—")+'</td><td class="rating">'+(p.current_overall??"—")+'</td><td>'+(p.potential??"—")+'</td><td>'+escapeHtml(p.injury_status||"fit")+'</td></tr>').join("")+
+   '</tbody></table></div><p class="workspace-note">— = dato todavía no verificado. No se inventan medias oficiales ni edades desconocidas.</p>';
+ }else if(tab==="calendar"){
+  const sorted=[...c.fixtures].sort((a,b)=>a.kickoff_at.localeCompare(b.kickoff_at));
+  content.innerHTML='<div class="panel-head"><h2>CALENDARIO DE TEMPORADA</h2><span class="panel-kicker">'+sorted.length+' PARTIDOS</span></div>'+
+   sorted.slice(0,120).map(f=>{
+    const home=clubById.get(f.home_club_id)?.club_name||"Local",away=clubById.get(f.away_club_id)?.club_name||"Visitante";
+    return '<div class="fixture-row"><div><b>'+escapeHtml(home)+'</b><small> · '+new Date(f.kickoff_at).toLocaleDateString("es-ES")+'</small></div><div class="score">'+(f.status==="finished"?f.home_score+" - "+f.away_score:"VS")+'</div><div class="away"><b>'+escapeHtml(away)+'</b></div></div>';
+   }).join("")+'<p class="workspace-note">Calendario generado por el simulador para esta partida; no es una reproducción del calendario oficial.</p>';
+ }else if(tab==="tactics"){
+  const tactic=c.tactics.find(t=>t.club_id===club.id)||{};
+  content.innerHTML='<div class="panel-head"><h2>PREPARACIÓN TÁCTICA</h2><span class="panel-kicker">TÁCTICA PRINCIPAL</span></div>'+
+   '<div class="auth-grid">'+
+   '<div class="field"><label for="tFormation">FORMACIÓN</label><select id="tFormation">'+["4-3-3","4-2-3-1","4-4-2","3-5-2","3-4-3","5-3-2","4-1-4-1"].map(v=>'<option '+((tactic.formation||"4-3-3")===v?"selected":"")+'>'+v+'</option>').join("")+'</select></div>'+
+   '<div class="field"><label for="tMentality">MENTALIDAD</label><select id="tMentality">'+["very_defensive","defensive","balanced","positive","attacking"].map(v=>'<option value="'+v+'" '+((tactic.mentality||"balanced")===v?"selected":"")+'>'+({very_defensive:"Muy defensiva",defensive:"Defensiva",balanced:"Equilibrada",positive:"Positiva",attacking:"Ofensiva"}[v])+'</option>').join("")+'</select></div>'+
+   '<div class="field"><label for="tBuildUp">SALIDA DE BALÓN</label><select id="tBuildUp">'+["short","balanced","direct"].map(v=>'<option value="'+v+'" '+((tactic.build_up||"balanced")===v?"selected":"")+'>'+({short:"En corto",balanced:"Equilibrada",direct:"Directa"}[v])+'</option>').join("")+'</select></div>'+
+   '<div class="field"><label for="tPressing">PRESIÓN</label><select id="tPressing">'+["low","medium","high"].map(v=>'<option value="'+v+'" '+((tactic.pressing||"medium")===v?"selected":"")+'>'+({low:"Baja",medium:"Media",high:"Alta"}[v])+'</option>').join("")+'</select></div>'+
+   '<div class="field"><label for="tLine">ALTURA DEFENSIVA</label><select id="tLine">'+["low","standard","high"].map(v=>'<option value="'+v+'" '+((tactic.defensive_line||"standard")===v?"selected":"")+'>'+({low:"Baja",standard:"Estándar",high:"Alta"}[v])+'</option>').join("")+'</select></div></div>'+
+   '<div class="workspace-actions"><button class="btn" id="saveTactics">GUARDAR TÁCTICA</button></div><p class="workspace-note">Las instrucciones se aplican al motor de simulación de los partidos de esta carrera.</p>';
+  $("saveTactics").addEventListener("click",saveCareerTactics);
+ }else if(tab==="market"){
+  const candidates=c.players.filter(p=>p.club_id!==club.id).slice(0,40);
+  content.innerHTML='<div class="panel-head"><h2>MERCADO DE JUGADORES</h2><span class="panel-kicker">'+candidates.length+' JUGADORES DISPONIBLES EN EL UNIVERSO</span></div>'+
+   '<div class="workspace-scroll"><table class="workspace-table"><thead><tr><th>JUGADOR</th><th>CLUB</th><th>POS.</th><th>EDAD</th><th>MEDIA</th><th>ACCIÓN</th></tr></thead><tbody>'+
+   candidates.map(p=>'<tr><td>'+escapeHtml(p.player_name)+'</td><td>'+escapeHtml(clubById.get(p.club_id)?.club_name||"—")+'</td><td>'+escapeHtml(p.position||"—")+'</td><td>'+(p.age??"—")+'</td><td class="rating">'+(p.current_overall??"—")+'</td><td><button class="btn secondary" data-offer="'+p.id+'">OFERTAR</button></td></tr>').join("")+
+   '</tbody></table></div><p class="workspace-note">Las ofertas quedan registradas en tu partida. Los valores de mercado y las negociaciones automáticas están pendientes de completar.</p>'+
+   (c.offers.length?'<h3>OFERTAS ENVIADAS</h3>'+c.offers.map(o=>'<p class="workspace-note">Oferta de '+formatMoney(o.fee)+' · '+escapeHtml(o.status)+'</p>').join(""):"");
+  content.querySelectorAll("[data-offer]").forEach(button=>button.addEventListener("click",()=>makeTransferOffer(button.dataset.offer)));
+ }else if(tab==="league"){
+  const rows=standings();
+  content.innerHTML='<div class="panel-head"><h2>CLASIFICACIÓN</h2><span class="panel-kicker">TEMPORADA '+escapeHtml(c.save.current_season)+'</span></div>'+
+   '<div class="workspace-scroll"><table class="workspace-table"><thead><tr><th>#</th><th>CLUB</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th>GF</th><th>GC</th><th>DG</th><th>PTS</th></tr></thead><tbody>'+
+   rows.map((r,i)=>'<tr><td>'+(i+1)+'</td><td><b>'+escapeHtml(r.club_name)+'</b>'+(r.id===club.id?' · TÚ':'')+'</td><td>'+(r.played||0)+'</td><td>'+(r.wins||0)+'</td><td>'+(r.draws||0)+'</td><td>'+(r.losses||0)+'</td><td>'+(r.goals_for||0)+'</td><td>'+(r.goals_against||0)+'</td><td>'+goalsFor(r)+'</td><td class="rating">'+(r.points||0)+'</td></tr>').join("")+
+   '</tbody></table></div>';
+ }
+}
+function formatMoney(value){
+ const n=Number(value||0);return n>=1000000?(n/1000000).toFixed(n%1000000===0?0:1)+" M€":n>=1000?Math.round(n/1000)+" mil €":n+" €";
+}
+function poisson(lambda){
+ const limit=Math.exp(-lambda);let k=0,p=1;do{k++;p*=Math.random()}while(p>limit&&k<10);return k-1;
+}
+async function simulateNextMatch(){
+ if(!currentCareer)return;
+ const fixture=nextUserFixture();if(!fixture)return;
+ const home=currentCareer.clubs.find(x=>x.id===fixture.home_club_id),away=currentCareer.clubs.find(x=>x.id===fixture.away_club_id);
+ const average=clubId=>{
+  const list=currentCareer.players.filter(p=>p.club_id===clubId&&p.current_overall);
+  return list.length?list.reduce((sum,p)=>sum+p.current_overall,0)/list.length:60;
+ };
+ const homeStrength=average(home.id),awayStrength=average(away.id);
+ const homeGoals=poisson(Math.max(.25,Math.min(3.2,1.35+(homeStrength-awayStrength)/22+.18)));
+ const awayGoals=poisson(Math.max(.25,Math.min(3.2,1.15+(awayStrength-homeStrength)/22)));
+ const {error}=await db.from("career_save_fixtures").update({status:"finished",home_score:homeGoals,away_score:awayGoals,match_state:{engine:"pelota-caliente-sim-1",home_strength:homeStrength,away_strength:awayStrength}}).eq("id",fixture.id);
+ if(error){alert("No se pudo simular el partido: "+error.message);return}
+ const updateClub=async(team,scored,conceded)=>{
+  const win=scored>conceded,draw=scored===conceded;
+  const {error:e}=await db.from("career_save_clubs").update({
+   played:(team.played||0)+1,wins:(team.wins||0)+(win?1:0),draws:(team.draws||0)+(draw?1:0),
+   losses:(team.losses||0)+(!win&&!draw?1:0),goals_for:(team.goals_for||0)+scored,
+   goals_against:(team.goals_against||0)+conceded,points:(team.points||0)+(win?3:draw?1:0)
+  }).eq("id",team.id);
+  if(e)throw new Error(e.message);
+ };
+ try{
+  await updateClub(home,homeGoals,awayGoals);await updateClub(away,awayGoals,homeGoals);
+  await db.from("career_saves").update({game_date:fixture.kickoff_at.slice(0,10)}).eq("id",currentCareer.save.id);
+  await openCareer(currentCareer.save.id);
+  alert(home.club_name+" "+homeGoals+" - "+awayGoals+" "+away.club_name);
+ }catch(e){alert("El resultado se ha guardado, pero no se pudo actualizar la clasificación: "+e.message)}
+}
+async function saveCareerTactics(){
+ const club=currentCareer.managerClub;
+ const row={save_id:currentCareer.save.id,club_id:club.id,tactic_name:"Táctica principal",
+  formation:$("tFormation").value,mentality:$("tMentality").value,build_up:$("tBuildUp").value,
+  pressing:$("tPressing").value,defensive_line:$("tLine").value,
+  lineup:{formation:$("tFormation").value,slots:[]},
+  instructions:{tempo:"balanced",width:"standard",counter_press:$("tPressing").value==="high"}};
+ const {error}=await db.from("career_save_tactics").upsert(row,{onConflict:"save_id,club_id,tactic_name"});
+ if(error){alert("No se pudo guardar la táctica: "+error.message);return}
+ const {data}=await db.from("career_save_tactics").select("*").eq("save_id",currentCareer.save.id).eq("club_id",club.id);
+ currentCareer.tactics=data||[];alert("Táctica guardada correctamente.");
+}
+async function makeTransferOffer(playerId){
+ const player=currentCareer.players.find(p=>p.id===playerId);if(!player)return;
+ const raw=window.prompt("Importe de la oferta en euros para "+player.player_name,"1000000");
+ if(raw===null)return;
+ const fee=Number(raw);if(!Number.isFinite(fee)||fee<0){alert("Introduce una cantidad válida.");return}
+ const {error}=await db.from("career_save_transfer_offers").insert({
+  save_id:currentCareer.save.id,player_id:player.id,selling_club_id:player.club_id,
+  buying_club_id:currentCareer.managerClub.id,offer_type:"transfer",fee,weekly_wage:0,contract_years:3,
+  status:"pending",terms:{source:"user_offer"}
+ });
+ if(error){alert("No se pudo enviar la oferta: "+error.message);return}
+ await openCareer(currentCareer.save.id);renderWorkspaceTab("market");
+ alert("Oferta enviada. La respuesta del club se incorporará en la siguiente fase de negociación.");
 }
 $("createSave").addEventListener("click",createCareer);
 </script>
