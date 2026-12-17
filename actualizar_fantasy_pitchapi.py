@@ -386,9 +386,22 @@ def main() -> None:
         player_rows = []
         competition_rows = []
         stats_rows = []
-        for pid, item in player_pool.items():
+        for profile_index, (pid, item) in enumerate(player_pool.items()):
             profile = player_profile(pid)
-            position = item.get("position") or normalize_position(profile.get("position"))
+            raw_position = (
+                profile.get("position") or profile.get("position_name") or
+                profile.get("position_code") or profile.get("role") or
+                item.get("position") or item.get("position_id")
+            )
+            position = item.get("position") or normalize_position(raw_position)
+            if profile_index < 4:
+                print(
+                    "Diagnóstico de ficha:",
+                    {"player": item.get("name"), "profile_keys": sorted(profile.keys()),
+                     "profile_position": profile.get("position"),
+                     "item_position": item.get("position"),
+                     "item_position_id": item.get("position_id")}
+                )
             if not position:
                 print(f"Aviso: se omite {item['name']} porque PitchAPI no identifica su posición.")
                 continue
