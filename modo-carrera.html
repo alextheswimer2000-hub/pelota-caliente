@@ -552,6 +552,39 @@ function nextUserFixture(){
  const club=currentCareer?.managerClub;
  return (currentCareer?.fixtures||[]).filter(f=>f.status==="scheduled"&&(f.home_club_id===club?.id||f.away_club_id===club?.id)).sort((a,b)=>a.kickoff_at.localeCompare(b.kickoff_at))[0]||null;
 }
+
+async function sellChallengeStar(){
+ const c=currentCareer,ch=c?.save?.settings?.challenge,seller=c?.managerClub;
+ if(!ch?.active||!ch.star_sale_required||ch.star_sale_completed||!seller)return;
+ const player=c.players.find(p=>p.source_player_id===ch.star_player_source_id&&p.club_id===seller.id);
+ if(!player){alert("El jugador señalado ya no está en tu plantilla.");return;}
+ const buyers=c.clubs.filter(x=>x.id!==seller.id&&Number(x.budget||0)>0).sort((a,b)=>Number(b.budget||0)-Number(a.budget||0));
+ if(!buyers.length){alert("No hay clubes con presupuesto disponible para negociar.");return;}
+ const list=buyers.map((x,i)=>(i+1)+". "+x.club_name+" · "+formatMoney(x.budget)).join("\n");
+ const choice=Number(window.prompt("Elige el club comprador escribiendo su número:\n"+list,"1"));
+ if(!Number.isInteger(choice)||choice<1||choice>buyers.length)return;
+ const buyer=buyers[choice-1],value=estimatedPlayerValue(player),suggested=Math.round(value/50000)*50000;
+ const raw=window.prompt("Precio de venta por "+player.player_name+". Valor estimado: "+formatMoney(value),String(suggested));
+ if(raw===null)return;
+ const fee=Number(raw);
+ if(!Number.isFinite(fee)||fee<=0||fee>Number(buyer.budget)){alert("El precio debe ser válido y no superar el presupuesto del comprador.");return;}
+ if(!confirm("Vender a "+player.player_name+" al "+buyer.club_name+" por "+formatMoney(fee)+"?"))return;
+ const oldSeller={budget:Number(seller.budget||0),wage_budget:Number(seller.wage_budget||0)};
+ const oldBuyer={budget:Number(buyer.budget||0),wage_budget:Number(buyer.wage_budget||0)};
+ const wage=Number(player.weekly_wage)||0,newSeller={budget:oldSeller.budget+fee,wage_budget:oldSeller.wage_budget+wage},newBuyer={budget:oldBuyer.budget-fee,wage_budget:Math.max(0,oldBuyer.wage_budget-wage)};
+ const {error:playerError}=await db.from("career_save_players").update({club_id:buyer.id}).eq("id",player.id).eq("save_id",c.save.id);
+ if(playerError){alert("No se pudo completar la venta: "+playerError.message);return;}
+ const {error:sellerError}=await db.from("career_save_clubs").update(newSeller).eq("id",seller.id).eq("save_id",c.save.id);
+ if(sellerError){await db.from("career_save_players").update({club_id:seller.id}).eq("id",player.id).eq("save_id",c.save.id);alert("No se pudo actualizar tu presupuesto: "+sellerError.message);return;}
+ const {error:buyerError}=await db.from("career_save_clubs").update(newBuyer).eq("id",buyer.id).eq("save_id",c.save.id);
+ if(buyerError){await db.from("career_save_players").update({club_id:seller.id}).eq("id",player.id).eq("save_id",c.save.id);await db.from("career_save_clubs").update(oldSeller).eq("id",seller.id).eq("save_id",c.save.id);alert("No se pudo actualizar el club comprador: "+buyerError.message);return;}
+ const nextChallenge={...ch,star_sale_completed:true,star_sale_fee:fee,star_sale_buyer:buyer.club_name,star_sale_season:c.save.current_season},nextSettings={...c.save.settings,challenge:nextChallenge};
+ const {error:settingsError}=await db.from("career_saves").update({settings:nextSettings}).eq("id",c.save.id);
+ if(settingsError){await db.from("career_save_players").update({club_id:seller.id}).eq("id",player.id).eq("save_id",c.save.id);await db.from("career_save_clubs").update(oldSeller).eq("id",seller.id).eq("save_id",c.save.id);await db.from("career_save_clubs").update(oldBuyer).eq("id",buyer.id).eq("save_id",c.save.id);alert("No se pudo guardar el objetivo. La operación se ha revertido: "+settingsError.message);return;}
+ seller.budget=newSeller.budget;seller.wage_budget=newSeller.wage_budget;buyer.budget=newBuyer.budget;buyer.wage_budget=newBuyer.wage_budget;player.club_id=buyer.id;c.save.settings=nextSettings;
+ await openCareer(c.save.id);renderWorkspaceTab("challenge");alert("Venta completada. Has ingresado "+formatMoney(fee)+" y cumplido la misión especial.");
+}
+
 function renderWorkspaceTab(tab){
  if(!currentCareer)return;activeWorkspaceTab=tab;
  document.querySelectorAll("#workspaceTabs button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
@@ -577,8 +610,9 @@ function renderWorkspaceTab(tab){
   const sorted=[...players].sort((a,b)=>(b.current_overall??0)-(a.current_overall??0)||a.player_name.localeCompare(b.player_name,"es"));
   content.innerHTML='<div class="panel-head"><h2>PRIMER EQUIPO</h2><span class="panel-kicker">'+players.length+' FUTBOLISTAS</span></div>'+
    '<div class="workspace-scroll"><table class="workspace-table"><thead><tr><th>JUGADOR</th><th>POS.</th><th>EDAD</th><th>MEDIA</th><th>POT.</th><th>FÍS.</th><th>MOR.</th><th>PJ</th><th>G</th><th>A</th><th>NOTA</th></tr></thead><tbody>'+
-   sorted.map(p=>{const stat=c.stats.find(x=>x.player_id===p.source_player_id);return '<tr><td>'+playerAvatar(p)+'<b>'+escapeHtml(p.player_name)+'</b>'+(p.is_user_created?'<small> · TU FUTBOLISTA</small>':'')+'</td><td>'+escapeHtml(p.position||"—")+'</td><td>'+(p.age??"—")+'</td><td class="rating">'+(p.current_overall??"—")+'</td><td>'+(p.potential??"—")+'</td><td>'+(p.fitness??100)+'</td><td>'+(p.morale??75)+'</td><td>'+(stat?.appearances??"—")+'</td><td>'+(stat?.goals??"—")+'</td><td>'+(stat?.assists??"—")+'</td><td class="rating">'+(stat?.average_rating??"—")+'</td></tr>'}).join("")+
+   sorted.map(p=>{const stat=c.stats.find(x=>x.player_id===p.source_player_id);return '<tr><td>'+playerAvatar(p)+'<b>'+escapeHtml(p.player_name)+'</b>'+(c.save.settings?.challenge?.active&&c.save.settings.challenge.star_sale_required&&!c.save.settings.challenge.star_sale_completed&&p.source_player_id===c.save.settings.challenge.star_player_source_id?'<div><button class="btn secondary" data-sell-challenge-star>VENDER POR EL RETO</button></div>':'')+(p.is_user_created?'<small> · TU FUTBOLISTA</small>':'')+'</td><td>'+escapeHtml(p.position||"—")+'</td><td>'+(p.age??"—")+'</td><td class="rating">'+(p.current_overall??"—")+'</td><td>'+(p.potential??"—")+'</td><td>'+(p.fitness??100)+'</td><td>'+(p.morale??75)+'</td><td>'+(stat?.appearances??"—")+'</td><td>'+(stat?.goals??"—")+'</td><td>'+(stat?.assists??"—")+'</td><td class="rating">'+(stat?.average_rating??"—")+'</td></tr>'}).join("")+
    '</tbody></table></div><p class="workspace-note">Media y potencial son valoraciones 1–99 verificadas solo si existe fuente autorizada. PJ, goles, asistencias y nota proceden de estadísticas reales del proveedor cuando están disponibles.</p>';
+   const sellStarButton=content.querySelector("[data-sell-challenge-star]");if(sellStarButton)sellStarButton.addEventListener("click",sellChallengeStar);
  }else if(tab==="academy"){
   const youth=players.filter(p=>["academy","newgen"].includes(p.development?.origin)).sort((a,b)=>(b.potential??0)-(a.potential??0));
   const young=players.filter(p=>(Number(p.age)||99)<=23&&p.potential!=null);
