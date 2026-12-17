@@ -117,7 +117,7 @@ body{background:#10171b;color:#e8eeeb;font-family:'DM Sans',sans-serif}
 .workspace-tabs{display:flex;gap:5px;flex-wrap:wrap;border-bottom:1px solid #35443f;padding-bottom:9px}
 .workspace-tabs button{border:1px solid #40504a;background:#202c30;color:#c3d0c8;padding:8px 11px;border-radius:4px;font-size:8px;font-weight:800;letter-spacing:.6px}
 .workspace-tabs button.active{background:#35563c;border-color:#78a87e;color:#f1fff2}
-.workspace-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.lineup-builder{margin:14px 0;padding:13px;border:1px solid #40564a;background:#14221c;border-radius:5px}.lineup-builder h3{margin:0 0 9px;font:700 16px 'Barlow Condensed';letter-spacing:.7px}.lineup-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.lineup-slot{display:grid;grid-template-columns:34px 1fr;gap:7px;align-items:center}.lineup-slot b{font:800 12px 'Barlow Condensed';color:#b9d5b9}.lineup-slot select{min-width:0;width:100%;padding:8px;background:#0d1712;border:1px solid #40564a;color:#e8eeeb;border-radius:3px;font-size:9px}.lineup-pitch{padding:10px;border:1px solid #49634f;background:linear-gradient(90deg,#1d3428,#203a2b);border-radius:4px;margin-bottom:10px}.lineup-pitch small{color:#aac5ad;font-size:8px;letter-spacing:1px}.lineup-rating{font-size:9px;color:#d4bd78;margin-top:8px}.round-summary{padding:10px 12px;border:1px solid #40564a;background:#1a2a22;border-radius:4px;margin:10px 0;color:#c5d6c8;font-size:9px;line-height:1.6}@media(max-width:680px){.lineup-grid{grid-template-columns:1fr}}.workspace-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
 .workspace-kpi{padding:10px;background:#202d31;border:1px solid #3a4b45;border-radius:4px}
 .workspace-kpi small{display:block;color:#9cad9f;font-size:7px;text-transform:uppercase}
 .workspace-kpi b{display:block;font:700 23px 'Barlow Condensed';margin-top:4px}
@@ -539,14 +539,17 @@ function renderWorkspaceTab(tab){
    }).join("")+'<p class="workspace-note">Calendario generado por el simulador para esta partida; no es una reproducción del calendario oficial.</p>';
  }else if(tab==="tactics"){
   const tactic=c.tactics.find(t=>t.club_id===club.id)||{};
-  content.innerHTML='<div class="panel-head"><h2>PREPARACIÓN TÁCTICA</h2><span class="panel-kicker">TÁCTICA PRINCIPAL</span></div>'+
+  content.innerHTML='<div class="panel-head"><h2>PREPARACIÓN TÁCTICA</h2><span class="panel-kicker">SISTEMA Y ONCE INICIAL</span></div>'+
    '<div class="auth-grid">'+
    '<div class="field"><label for="tFormation">FORMACIÓN</label><select id="tFormation">'+["4-3-3","4-2-3-1","4-4-2","3-5-2","3-4-3","5-3-2","4-1-4-1"].map(v=>'<option '+((tactic.formation||"4-3-3")===v?"selected":"")+'>'+v+'</option>').join("")+'</select></div>'+
    '<div class="field"><label for="tMentality">MENTALIDAD</label><select id="tMentality">'+["very_defensive","defensive","balanced","positive","attacking"].map(v=>'<option value="'+v+'" '+((tactic.mentality||"balanced")===v?"selected":"")+'>'+({very_defensive:"Muy defensiva",defensive:"Defensiva",balanced:"Equilibrada",positive:"Positiva",attacking:"Ofensiva"}[v])+'</option>').join("")+'</select></div>'+
    '<div class="field"><label for="tBuildUp">SALIDA DE BALÓN</label><select id="tBuildUp">'+["short","balanced","direct"].map(v=>'<option value="'+v+'" '+((tactic.build_up||"balanced")===v?"selected":"")+'>'+({short:"En corto",balanced:"Equilibrada",direct:"Directa"}[v])+'</option>').join("")+'</select></div>'+
    '<div class="field"><label for="tPressing">PRESIÓN</label><select id="tPressing">'+["low","medium","high"].map(v=>'<option value="'+v+'" '+((tactic.pressing||"medium")===v?"selected":"")+'>'+({low:"Baja",medium:"Media",high:"Alta"}[v])+'</option>').join("")+'</select></div>'+
    '<div class="field"><label for="tLine">ALTURA DEFENSIVA</label><select id="tLine">'+["low","standard","high"].map(v=>'<option value="'+v+'" '+((tactic.defensive_line||"standard")===v?"selected":"")+'>'+({low:"Baja",standard:"Estándar",high:"Alta"}[v])+'</option>').join("")+'</select></div></div>'+
-   '<div class="workspace-actions"><button class="btn" id="saveTactics">GUARDAR TÁCTICA</button></div><p class="workspace-note">Las instrucciones se aplican al motor de simulación de los partidos de esta carrera.</p>';
+   '<div class="lineup-builder"><h3>ONCE TITULAR · GESTIÓN DE ALINEACIÓN</h3><div class="lineup-pitch"><small>CAMPO · 11 JUGADORES</small><div class="lineup-rating" id="lineupRating">Calculando fuerza del once…</div></div><div class="lineup-grid" id="lineupSlots"></div><p class="workspace-note">Selecciona un jugador por puesto. No se puede repetir futbolista. Las medias EA FC 26 solo se usan si están verificadas; si no, el motor emplea una valoración neutral.</p></div>'+
+   '<div class="workspace-actions"><button class="btn" id="saveTactics">GUARDAR TÁCTICA Y ALINEACIÓN</button></div><p class="workspace-note">La formación, el once, la mentalidad, la presión y la salida de balón influyen en la simulación.</p>';
+  renderLineupBuilder(tactic,players);
+  $("tFormation").addEventListener("change",()=>renderLineupBuilder(tactic,players));
   $("saveTactics").addEventListener("click",saveCareerTactics);
  }else if(tab==="market"){
   const candidates=c.players.filter(p=>p.club_id!==club.id).slice(0,40);
@@ -575,10 +578,7 @@ function addMatchEvent(type,minute,clubId,text){
  liveMatch.events.push({type,minute,clubId,text});
  if(type==="goal"){if(clubId===liveMatch.home.id)liveMatch.homeGoals++;else liveMatch.awayGoals++;}
 }
-function matchStrength(clubId){
- const list=currentCareer.players.filter(p=>p.club_id===clubId&&Number.isFinite(p.current_overall));
- return list.length?list.reduce((sum,p)=>sum+p.current_overall,0)/list.length:60;
-}
+function matchStrength(clubId){return positionalStrength(clubId);}
 async function simulateNextMatch(){
  if(!currentCareer)return;
  const fixture=nextUserFixture();if(!fixture)return;
@@ -647,6 +647,19 @@ async function advanceMatch(){
  if(m.minute>=90&&!m.pending){await finishInteractiveMatch();return;}
  await renderLiveMatch();
 }
+async function simulateOtherMatchesInRound(userFixture,updateClub){
+ const round=currentCareer.fixtures.filter(f=>f.id!==userFixture.id&&f.status==="scheduled"&&f.round_label===userFixture.round_label&&f.competition_slug===userFixture.competition_slug);
+ let count=0;const byId=new Map(currentCareer.clubs.map(x=>[x.id,x]));
+ for(const fixture of round){
+  const home=byId.get(fixture.home_club_id),away=byId.get(fixture.away_club_id);if(!home||!away)continue;
+  const hs=positionalStrength(home.id),as=positionalStrength(away.id),homeXg=Math.max(.35,Math.min(3.2,1.35+(hs-as)*.025+.18)),awayXg=Math.max(.25,Math.min(3,1.12+(as-hs)*.025));
+  const hg=poisson(homeXg),ag=poisson(awayXg);
+  const {error}=await db.from("career_save_fixtures").update({status:"finished",home_score:hg,away_score:ag,match_state:{engine:"pc-round-sim-1.0",home_strength:hs,away_strength:as}}).eq("id",fixture.id);
+  if(error)throw new Error("No se pudo simular un partido de la jornada: "+error.message);
+  await updateClub(home,hg,ag);await updateClub(away,ag,hg);fixture.status="finished";fixture.home_score=hg;fixture.away_score=ag;count++;
+ }
+ return count;
+}
 async function finishInteractiveMatch(){
  const m=liveMatch;if(!m||m.finished)return;
  m.finished=true;addMatchEvent("full_time",90,null,"🏁 Final del encuentro. "+m.home.club_name+" "+m.homeGoals+" - "+m.awayGoals+" "+m.away.club_name+".");
@@ -670,17 +683,34 @@ async function finishInteractiveMatch(){
  };
  try{
   await updateClub(m.home,m.homeGoals,m.awayGoals);await updateClub(m.away,m.awayGoals,m.homeGoals);
+  const simulated=await simulateOtherMatchesInRound(m.fixture,updateClub);
   await db.from("career_saves").update({game_date:m.fixture.kickoff_at.slice(0,10)}).eq("id",currentCareer.save.id);
-  alert("Final: "+m.home.club_name+" "+m.homeGoals+" - "+m.awayGoals+" "+m.away.club_name+". La clasificación se ha actualizado.");
+  alert("Final: "+m.home.club_name+" "+m.homeGoals+" - "+m.awayGoals+" "+m.away.club_name+". También se han simulado "+simulated+" partidos de la jornada y actualizado la clasificación.");
   liveMatch=null;await openCareer(currentCareer.save.id);
  }catch(error){alert("El resultado se ha guardado, pero hubo un problema actualizando la clasificación: "+error.message);}
+}
+const FORMATION_SLOTS={"4-3-3":["POR","DFC","DFC","DFC","DFC","MC","MC","MC","DC","DC","DC"],"4-2-3-1":["POR","DFC","DFC","DFC","DFC","MC","MC","MC","MC","MC","DC"],"4-4-2":["POR","DFC","DFC","DFC","DFC","MC","MC","MC","MC","DC","DC"],"3-5-2":["POR","DFC","DFC","DFC","MC","MC","MC","MC","MC","DC","DC"],"3-4-3":["POR","DFC","DFC","DFC","MC","MC","MC","MC","DC","DC","DC"],"5-3-2":["POR","DFC","DFC","DFC","DFC","DFC","MC","MC","MC","DC","DC"],"4-1-4-1":["POR","DFC","DFC","DFC","DFC","MC","MC","MC","MC","MC","DC"]};
+function renderLineupBuilder(tactic,players){
+ const formation=$("tFormation")?.value||tactic.formation||"4-3-3",slots=FORMATION_SLOTS[formation]||FORMATION_SLOTS["4-3-3"],saved=tactic.lineup?.slots||[];
+ const used=new Set(),container=$("lineupSlots");if(!container)return;
+ container.innerHTML=slots.map((pos,i)=>{const eligible=players.filter(p=>p.position===pos||p.secondary_positions?.includes(pos)).sort((a,b)=>(b.current_overall??0)-(a.current_overall??0)||a.player_name.localeCompare(b.player_name,"es"));let chosen=saved.find(s=>s.slot===i)?.player_id; if(!chosen||!eligible.some(p=>p.id===chosen)||used.has(chosen))chosen=eligible.find(p=>!used.has(p.id))?.id||"";if(chosen)used.add(chosen);return '<label class="lineup-slot"><b>'+(i+1)+'. '+pos+'</b><select data-lineup-slot="'+i+'"><option value="">— Sin asignar —</option>'+eligible.map(p=>'<option value="'+p.id+'" '+(p.id===chosen?"selected":"")+'>'+escapeHtml(p.player_name)+' · '+(p.current_overall??"—")+'</option>').join("")+'</select></label>';}).join("");
+ container.querySelectorAll("select").forEach(s=>s.addEventListener("change",()=>{const selected=[...container.querySelectorAll("select")].map(x=>x.value).filter(Boolean);if(new Set(selected).size!==selected.length){alert("No puedes alinear al mismo jugador dos veces.");s.value="";}updateLineupRating();}));
+ updateLineupRating();
+}
+function getSelectedLineup(){return [...document.querySelectorAll("#lineupSlots select")].map((s,i)=>({slot:i,position:FORMATION_SLOTS[$("tFormation")?.value||"4-3-3"][i],player_id:s.value||null})).filter(x=>x.player_id);}
+function updateLineupRating(){const ids=getSelectedLineup().map(x=>x.player_id),list=currentCareer.players.filter(p=>ids.includes(p.id)),known=list.filter(p=>Number.isFinite(p.current_overall));$("lineupRating").textContent="Once asignado: "+ids.length+"/11 · Media conocida: "+(known.length?(known.reduce((n,p)=>n+p.current_overall,0)/known.length).toFixed(1):"—")+" · "+known.length+" medias verificadas";}
+function positionalStrength(clubId){
+ const squad=currentCareer.players.filter(p=>p.club_id===clubId);if(!squad.length)return 60;
+ if(clubId===currentCareer.managerClub.id){const tactic=currentCareer.tactics.find(t=>t.club_id===clubId),ids=(tactic?.lineup?.slots||[]).map(s=>s.player_id).filter(Boolean),selected=squad.filter(p=>ids.includes(p.id));if(selected.length>=7)return selected.reduce((n,p)=>n+(p.current_overall??60),0)/selected.length;}
+ const top=squad.slice().sort((a,b)=>(b.current_overall??60)-(a.current_overall??60)).slice(0,11);
+ return top.reduce((n,p)=>n+(p.current_overall??60),0)/Math.max(1,top.length);
 }
 async function saveCareerTactics(){
  const club=currentCareer.managerClub;
  const row={save_id:currentCareer.save.id,club_id:club.id,tactic_name:"Táctica principal",
   formation:$("tFormation").value,mentality:$("tMentality").value,build_up:$("tBuildUp").value,
   pressing:$("tPressing").value,defensive_line:$("tLine").value,
-  lineup:{formation:$("tFormation").value,slots:[]},
+  lineup:{formation:$("tFormation").value,slots:getSelectedLineup()},
   instructions:{tempo:"balanced",width:"standard",counter_press:$("tPressing").value==="high"}};
  const {error}=await db.from("career_save_tactics").upsert(row,{onConflict:"save_id,club_id,tactic_name"});
  if(error){alert("No se pudo guardar la táctica: "+error.message);return}
