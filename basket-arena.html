@@ -143,7 +143,7 @@ canvas.addEventListener('pointerup',e=>{if(!drag||!running)return;const p=coords
 function tick(ts){if(!running)return;const dt=Math.min((ts-last)/1000,.032);last=ts;elapsed+=dt;
  if(ball){const prevY=ball.y;ball.x+=ball.vx*dt;ball.y+=ball.vy*dt;ball.vy+=gravity*dt;ball.rot+=dt*5;ball.age+=dt;
   if(!ball.checked&&prevY<hoopY&&ball.y>=hoopY&&ball.vy>0){ball.checked=true;if(Math.abs(ball.x-(hoopX+12))<hoopW*.43){score++;streak++;bestStreak=Math.max(bestStreak,streak);$('score').textContent=score;updateShotUI();const n=targetFor();$('progressValue').textContent=score+' / '+n;$('progressBar').style.width=Math.min(100,score/n*100)+'%';$('tip').textContent='¡CANASTA! +1 · ¡SIGUE ASÍ!';for(let i=0;i<22;i++)particles.push({x:hoopX+12,y:hoopY+8,vx:(Math.random()-.5)*190,vy:-Math.random()*180,life:1,r:2+Math.random()*3,color:['#ffcf70','#fff','#62e1ac'][i%3]});}else{misses++;streak=0;updateShotUI();$('tip').textContent=Math.abs(ball.x-(hoopX+12))<hoopW*.7?'¡Rozando el aro! Ajusta un poco la dirección.':'¡Se escapó! Ajusta tu puntería.';}}
-  if(ball.age>1.8||ball.y>590||ball.x<-70||ball.x>1030)ball=null;
+  if(ball.age>1.8||ball.y>590||ball.x<-70||ball.x>1030){if(!ball.checked){misses++;streak=0;updateShotUI();}ball=null;}
  }
  particles.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=180*dt;p.life-=dt*1.2;});particles=particles.filter(p=>p.life>0);
  drawCourt(ts);raf=requestAnimationFrame(tick);}
