@@ -93,3 +93,12 @@ El motor de partidos actual es una primera simulación probabilística interna; 
 Existe un adaptador separado para API-Football, pero la última ejecución no encontró el secreto `API_FOOTBALL_API_KEY`; por ello no consumió llamadas ni importó equipos. Primera RFEF permanece desactivada hasta configurar una clave del proveedor y validar cobertura/condiciones. No se contrata ningún servicio de pago.
 
 Estadísticas agregadas por temporada: `career_player_season_stats` conserva apariciones, minutos, goles, asistencias, xG, xA, nota media y métricas originales por jugador/competición/temporada. El frontend muestra la nota media como rendimiento observado y reserva la media global 1–99 para valoraciones con fuente autorizada.
+
+
+## Avance del motor interactivo (17-12-2026)
+- El siguiente partido ya no se resuelve de golpe: se disputa en tramos de cinco minutos hasta el 90'.
+- Se generan ocasiones, goles, tarjetas y eventos de descanso/final que quedan guardados en la partida.
+- En los minutos 20, 45, 65 y 80 el usuario elige entre adelantar líneas, mantener el equilibrio o proteger el resultado. La decisión modifica el impulso ofensivo/defensivo de su equipo y se persiste en `career_save_match_decisions`.
+- El resultado final actualiza el calendario y la clasificación; los eventos quedan en `career_save_match_events`.
+- El simulador sigue siendo probabilístico y no una simulación táctica avanzada. Quedan por completar: negociaciones con respuesta de clubes, contratos y salarios, progresión individual, lesiones, sustituciones, temporadas y ascensos/descensos.
+- La importación de valoraciones de plantilla filtra expresamente EA FC 26 y exige verificación y derechos válidos. La base actual todavía no contiene valoraciones EA FC 26 verificadas; por ello se conservan medias vacías en lugar de inventarlas.
