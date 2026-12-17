@@ -1,0 +1,51 @@
+name: Validar interfaz Fantasy
+
+on:
+  push:
+    paths:
+      - "fantasy.html"
+      - ".github/workflows/validar-fantasy.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validar-interfaz:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+      - name: Comprobar HTML e identificadores
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          import re
+
+          source = Path("fantasy.html").read_text(encoding="utf-8")
+          class IdChecker(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.ids = set()
+                  self.duplicates = []
+              def handle_starttag(self, tag, attrs):
+                  for key, value in attrs:
+                      if key == "id" and value:
+                          if value in self.ids:
+                              self.duplicates.append(value)
+                          self.ids.add(value)
+
+          checker = IdChecker()
+          checker.feed(source)
+          if checker.duplicates:
+              raise SystemExit("IDs HTML duplicados: " + ", ".join(checker.duplicates))
+
+          scripts = re.findall(r"<script(?![^>]*\\bsrc=)[^>]*>(.*?)</script>", source, re.I | re.S)
+          if not scripts:
+              raise SystemExit("No se encontró el JavaScript de la aplicación")
+          Path("/tmp/fantasy-inline.js").write_text("\\n".join(scripts), encoding="utf-8")
+          print(f"HTML revisado: {len(checker.ids)} IDs únicos.")
+          PY
+      - name: Comprobar sintaxis JavaScript
+        run: node --check /tmp/fantasy-inline.js
