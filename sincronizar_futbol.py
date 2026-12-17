@@ -50,8 +50,8 @@ def api(path, params=None):
 
 def main():
     now = datetime.now(timezone.utc)
-    date_from = (now - timedelta(days=7)).date().isoformat()
-    date_to = (now + timedelta(days=21)).date().isoformat()
+    date_from = (now - timedelta(days=35)).date().isoformat()
+    date_to = (now + timedelta(days=90)).date().isoformat()
     matches, tables, available = [], [], []
     errors = []
 
