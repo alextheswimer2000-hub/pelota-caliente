@@ -24,20 +24,38 @@ COMPETITIONS = {
 }
 POSITIONS = {
     "goalkeeper": "POR", "goal keeper": "POR", "keeper": "POR", "goalie": "POR",
-    "gk": "POR", "portero": "POR", "portera": "POR", "g": "POR", "0": "POR",
+    "gk": "POR", "portero": "POR", "portera": "POR", "g": "POR",
     "defender": "DEF", "defence": "DEF", "defense": "DEF", "def": "DEF", "df": "DEF",
     "centre-back": "DEF", "center-back": "DEF", "centre back": "DEF", "center back": "DEF",
     "full-back": "DEF", "fullback": "DEF", "left-back": "DEF", "right-back": "DEF",
     "wing-back": "DEF", "wingback": "DEF", "cb": "DEF", "lb": "DEF", "rb": "DEF",
-    "lwb": "DEF", "rwb": "DEF", "d": "DEF", "1": "DEF",
+    "lwb": "DEF", "rwb": "DEF", "d": "DEF",
     "midfielder": "MED", "midfield": "MED", "mid": "MED", "central midfield": "MED",
     "defensive midfield": "MED", "attacking midfield": "MED", "cm": "MED", "dm": "MED",
-    "am": "MED", "lm": "MED", "rm": "MED", "m": "MED", "2": "MED",
+    "am": "MED", "lm": "MED", "rm": "MED", "m": "MED",
     "attacker": "DEL", "forward": "DEL", "striker": "DEL", "centre-forward": "DEL",
     "center-forward": "DEL", "second striker": "DEL", "winger": "DEL",
     "left wing": "DEL", "right wing": "DEL", "cf": "DEL", "st": "DEL",
-    "fw": "DEL", "f": "DEL", "3": "DEL",
+    "fw": "DEL", "f": "DEL",
 }
+# PitchAPI player profiles use a separate 1-4 position taxonomy.
+# The lineup endpoint uses 0-3 only for substitutes; starter IDs are formation slots.
+PROFILE_POSITION_IDS = {1: "POR", 2: "DEF", 3: "MED", 4: "DEL"}
+BENCH_POSITION_IDS = {0: "POR", 1: "DEF", 2: "MED", 3: "DEL"}
+
+
+def normalize_profile_position(value: Any) -> str | None:
+    if isinstance(value, int) or (isinstance(value, str) and value.strip().isdigit()):
+        return PROFILE_POSITION_IDS.get(int(value))
+    return normalize_position(value)
+
+
+def normalize_bench_position(value: Any) -> str | None:
+    if isinstance(value, int) or (isinstance(value, str) and value.strip().lstrip("-").isdigit()):
+        return BENCH_POSITION_IDS.get(int(value))
+    return normalize_position(value)
+
+
 SESSION = requests.Session()
 SESSION.headers.update({"User-Agent": "PelotaCalienteFantasy/1.0"})
 
@@ -207,7 +225,7 @@ def collect_player_stats(payload: Any) -> list[dict[str, Any]]:
                 "provider_player_id": player_id,
                 "name": player_name,
                 "club_name": local_team,
-                "position": normalize_position(player.get("position")),
+                "position": normalize_profile_position(player.get("position") or player.get("position_id")),
                 "raw_stats": {},
             })
             if local_team:
@@ -260,7 +278,10 @@ def collect_lineup_players(payload: Any) -> list[dict[str, Any]]:
                 found[player_id] = {
                     "provider_player_id": player_id, "name": name,
                     "club_name": team_name,
-                    "position": normalize_position(player.get("position") or item.get("position")),
+                    "position": (
+                        normalize_profile_position(player.get("position") or player.get("position_id") or item.get("position"))
+                        or (normalize_bench_position(item.get("position_id")) if group == "bench" else None)
+                    ),
                     "raw_stats": {},
                 }
     return list(found.values())
@@ -315,7 +336,7 @@ def main() -> None:
             season_value = seasons[0] if seasons else None
         if not season_value:
             raise RuntimeError(f"PitchAPI no devolvió temporada actual para {slug}")
-        season_start(season_value)
+        season = season_start(season_value)
         print(f"{slug}: {text_value(league.get('name'))} · temporada {season_value} · id {league_id}")
         matches_data = pitch_get(f"/leagues/{league_id}/matches", {"season": str(season_value), "status": "all"})
         matches = rows(matches_data, ("matches", "fixtures", "items", "results"))
@@ -405,14 +426,15 @@ def main() -> None:
             raw_position = (
                 profile.get("position") or profile.get("position_name") or
                 profile.get("position_code") or profile.get("role") or
-                item.get("position") or item.get("position_id")
+                profile.get("position_id") or item.get("position")
             )
-            position = item.get("position") or normalize_position(raw_position)
+            position = item.get("position") or normalize_profile_position(raw_position)
             if profile_index < 4:
                 print(
                     "Diagnóstico de ficha:",
                     {"player": item.get("name"), "profile_keys": sorted(profile.keys()),
                      "profile_position": profile.get("position"),
+                     "profile_position_id": profile.get("position_id"),
                      "item_position": item.get("position"),
                      "item_position_id": item.get("position_id")}
                 )
