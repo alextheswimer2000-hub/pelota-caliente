@@ -34,3 +34,10 @@ Se está construyendo el Modo Carrera de Pelota Caliente en `modo-carrera.html`.
 
 ### Catálogo de Modo Carrera
 El catálogo se sincroniza mediante `sincronizar_catalogo_carrera.py` y el workflow `sincronizar-catalogo-carrera.yml`. La cobertura activa confirmada en PitchAPI es LaLiga, LaLiga 2, Premier League, Championship y Champions League. Primera RFEF figura como pendiente porque no está en ese catálogo. No se inventan medias EA FC 26, edades ni fotografías autorizadas; los datos no verificados se dejan vacíos.
+
+
+## Juegos arcade
+- La sección independiente está en `juegos.html` y se enlaza desde la navegación de portada.
+- Basket Challenge incluye partidas de 30, 60 y 90 segundos, con clasificación global por modalidad.
+- Las puntuaciones se guardan en `public.basketball_scores` en Supabase. Se requiere iniciar sesión para publicar una marca; la clasificación es pública.
+- La migración está en `supabase/migrations/20261217223000_basketball_scores.sql`.
