@@ -21,6 +21,19 @@ async function advanceChallengeSeason(){
  return {challenge:next,success:ok,position:pos,objective:r.objectivePosition,reward};
 }
 
+
+const _renderWorkspaceTabChallenge=renderWorkspaceTab;
+renderWorkspaceTab=function(tab){
+ if(tab!=="challenge"){_renderWorkspaceTabChallenge(tab);return;}
+ if(!currentCareer)return;
+ activeWorkspaceTab=tab;
+ document.querySelectorAll("#workspaceTabs button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
+ const ch=currentCareer.save.settings.challenge,box=$("workspaceContent");
+ if(!ch||!ch.active){box.innerHTML="<div class='panel'><h2>DESAFÍO NO ACTIVADO</h2><p class='workspace-note'>Esta partida es clásica. Crea una nueva y elige Fácil, Difícil o Extremo para jugar con objetivos dinámicos.</p></div>";return;}
+ const r=challengeRulesFor(ch),last=ch.last_result,names=["Reconstrucción","Consolidación","Aspirante","Élite"];
+ box.innerHTML="<div class='panel-head'><h2>MODO DESAFÍO · "+ch.difficulty.toUpperCase()+"</h2><span class='panel-kicker'>ETAPA "+r.stage+" / 4 · TEMPORADA "+(ch.season_number||1)+"</span></div><div class='workspace-kpis'><div class='workspace-kpi'><small>ETAPA</small><b>"+names[r.stage-1]+"</b></div><div class='workspace-kpi'><small>FICHAJES DISPONIBLES</small><b>"+Math.max(0,r.maxTransfers-Number(ch.transfers_this_season||0))+" / "+r.maxTransfers+"</b></div><div class='workspace-kpi'><small>MEDIA MÁXIMA</small><b>"+(r.maxOverall===99?"LIBRE":r.maxOverall)+"</b></div><div class='workspace-kpi'><small>RECOMPENSA</small><b>"+formatMoney(r.reward)+"</b></div></div><div class='panel'><h3>OBJETIVO DE TEMPORADA</h3><p>Terminar entre los <b>"+r.objectivePosition+" primeros</b>. Si lo consigues, desbloqueas la siguiente etapa, más libertad en el mercado y una recompensa económica.</p><p class='workspace-note'>Normas: máximo "+r.maxTransfers+" fichajes aceptados; media máxima "+(r.maxOverall===99?"sin límite":r.maxOverall)+". Las restricciones se relajan con el progreso.</p>"+(last?"<p class='workspace-note'>Última temporada: puesto "+last.position+" · objetivo top "+last.objective_position+" · "+(last.success?"SUPERADO":"NO SUPERADO")+"</p>":"<p class='workspace-note'>Completa la temporada para evaluar tu progreso.</p>")+"</div>"+(ch.history&&ch.history.length?"<div class='panel'><h3>HISTORIAL</h3>"+ch.history.slice().reverse().map(h=>"<p class='workspace-note'>"+h.season+" · puesto "+h.position+" · "+(h.success?"Objetivo cumplido":"Objetivo pendiente")+"</p>").join("")+"</div>":"");
+};
+
 </script>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Barlow+Condensed:wght@500;600;700;800;900&display=swap');
