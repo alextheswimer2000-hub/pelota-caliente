@@ -5,6 +5,8 @@ on:
       - "modo-carrera.html"
       - "index.html"
       - "supabase/migrations/**"
+      - "sincronizar_catalogo_carrera.py"
+      - "sincronizar_primera_rfef.py"
       - ".github/workflows/validar-modo-carrera.yml"
   workflow_dispatch:
 
@@ -16,6 +18,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Comprobar sintaxis de importadores Python
+        run: python -m py_compile sincronizar_catalogo_carrera.py sincronizar_primera_rfef.py
       - name: Extraer y comprobar HTML y JavaScript
         run: |
           python - <<'PY'
