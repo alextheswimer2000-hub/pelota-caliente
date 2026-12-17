@@ -782,8 +782,8 @@ function competitionLabel(slug){
  return ({laliga:"LaLiga",laliga2:"LaLiga Hypermotion",premier:"Premier League",championship:"Championship",champions:"Champions League",bundesliga:"Bundesliga",seriea:"Serie A",ligue1:"Ligue 1",eredivisie:"Eredivisie",primeiraliga:"Primeira Liga","primera-rfef":"Primera RFEF"})[slug]||slug||"Competición";
 }
 function nextUserFixture(){
- const club=currentCareer?.managerClub;
- return (currentCareer?.fixtures||[]).filter(f=>f.status==="scheduled"&&(f.home_club_id===club?.id||f.away_club_id===club?.id)).sort((a,b)=>a.kickoff_at.localeCompare(b.kickoff_at))[0]||null;
+ const club=currentCareer?.managerClub,mainCompetition=currentCareer?.save?.settings?.competition_slug;
+ return (currentCareer?.fixtures||[]).filter(f=>f.status==="scheduled"&&(!mainCompetition||f.competition_slug===mainCompetition)&&(f.home_club_id===club?.id||f.away_club_id===club?.id)).sort((a,b)=>a.kickoff_at.localeCompare(b.kickoff_at))[0]||null;
 }
 
 function syncCareerClubHeader(){
