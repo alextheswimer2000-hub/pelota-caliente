@@ -58,6 +58,40 @@ def main():
                 print(f"DETAIL_ERROR {name}: {type(e).__name__}: {e}")
         season=val(detail.get("current_season") or detail.get("season") or season)
         print(f"LEAGUE | id={lid} | name={name} | country={country} | code={code} | season={season}")
+    targets = [
+        ("LaLiga", "ESP", ("laliga",)),
+        ("LaLiga2", "ESP", ("laliga2",)),
+        ("Premier League", "ENG", ("premier league",)),
+        ("Championship", "ENG", ("championship",)),
+        ("Champions League", "INT-2", ("champions league",)),
+    ]
+    for label, code, name_terms in targets:
+        league=next((x for x in catalogue
+            if str(val(x.get("country_code"))).upper()==code
+            and any(term in str(val(x.get("name"))).casefold() for term in name_terms)),None)
+        if not league:
+            print(f"FIXTURE_SAMPLE | {label} | NO_EN_CATALOGO")
+            continue
+        lid=league.get("id")
+        season=str(val(league.get("current_season") or league.get("season") or (league.get("seasons") or [""])[0]))
+        try:
+            payload=get(f"/leagues/{lid}/matches?season={season}&status=all")
+            matches=rows(payload)
+            print(f"FIXTURE_SAMPLE | {label} | total={len(matches)} | season={season}")
+            sample=next((m for m in matches if str(m.get("status","")).casefold() in ("finished","ft","played","after_extra_time","after_penalties")),None)
+            if sample:
+                mid=sample.get("id")
+                print(f"MATCH_SHAPE | {label} | keys={sorted(sample.keys())} | id={mid} | status={sample.get('status')}")
+                lineups=get(f"/matches/{mid}/lineups")
+                for side in ("home","away"):
+                    side_data=lineups.get(side,{}) if isinstance(lineups,dict) else {}
+                    team=side_data.get("team",{}) if isinstance(side_data,dict) else {}
+                    starters=rows(side_data.get("starters"),("players","items")) if isinstance(side_data,dict) else []
+                    bench=rows(side_data.get("subs") or side_data.get("bench"),("players","items")) if isinstance(side_data,dict) else []
+                    print(f"LINEUP_SHAPE | {label} | side={side} | team={team} | confirmed={side_data.get('confirmed') if isinstance(side_data,dict) else None} | starters={len(starters)} | bench={len(bench)} | starter_sample={starters[:2]}")
+                break
+        except Exception as e:
+            print(f"FIXTURE_ERROR | {label} | {type(e).__name__}: {e}")
     if API_FOOTBALL_KEY:
         print("API_FOOTBALL_KEY=CONFIGURADA")
         api_session=requests.Session()
