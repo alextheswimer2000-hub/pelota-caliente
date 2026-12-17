@@ -201,7 +201,7 @@ body{background:#10171b;color:#e8eeeb;font-family:'DM Sans',sans-serif}
     <label class="mode"><input type="radio" name="mode" value="manager" checked><strong>♜ Manager</strong><small>Elige club, dirige la plantilla, ficha y compite por títulos.</small></label>
     <label class="mode"><input type="radio" name="mode" value="player"><strong>⚡ Jugador</strong><small>Crea tu futbolista, entrena, progresa y lucha por un puesto.</small></label>
    </div>
-   <div class="field"><label for="difficulty">DIFICULTAD</label><select id="difficulty"><option value="normal">Normal</option><option value="easy">Fácil</option><option value="hard">Difícil</option></select></div>
+   <div class="field"><label for="difficulty">DIFICULTAD GENERAL</label><select id="difficulty"><option value="normal">Normal</option><option value="easy">Fácil</option><option value="hard">Difícil</option></select></div><div class="field"><label for="challengeMode">TIPO DE CARRERA</label><select id="challengeMode"><option value="off">Carrera clásica</option><option value="easy">Desafío · Fácil</option><option value="hard">Desafío · Difícil</option><option value="extreme">Desafío · Extremo</option></select><small class="workspace-note">Los objetivos y las normas evolucionan al superar temporadas.</small></div>
    <div class="career-select">
     <div class="field"><label for="careerCompetition">COMPETICIÓN</label><select id="careerCompetition" disabled><option value="">Inicia sesión para cargar las competiciones</option></select></div>
     <div class="field"><label for="careerClub">ELIGE TU CLUB</label><select id="careerClub" disabled><option value="">Primero selecciona una competición</option></select></div>
@@ -220,7 +220,7 @@ body{background:#10171b;color:#e8eeeb;font-family:'DM Sans',sans-serif}
   <section class="panel span-12 hidden" id="careerWorkspace">
   <div class="panel-head"><div><h2 id="workspaceTitle">DESPACHO DEL CLUB</h2><span class="panel-kicker" id="workspaceSubtitle">TU PROYECTO DEPORTIVO</span></div><button class="btn secondary" id="closeWorkspace">CERRAR</button></div>
   <div class="workspace-tabs" id="workspaceTabs">
-   <button class="active" data-tab="overview">RESUMEN</button><button data-tab="squad">PLANTILLA</button><button data-tab="academy">CANTERA</button><button data-tab="facilities">INSTALACIONES</button><button data-tab="contracts">CONTRATOS</button><button data-tab="calendar">CALENDARIO</button><button data-tab="tactics">TÁCTICAS</button><button data-tab="market">MERCADO</button><button data-tab="league">CLASIFICACIÓN</button>
+   <button class="active" data-tab="overview">RESUMEN</button><button data-tab="squad">PLANTILLA</button><button data-tab="academy">CANTERA</button><button data-tab="facilities">INSTALACIONES</button><button data-tab="contracts">CONTRATOS</button><button data-tab="calendar">CALENDARIO</button><button data-tab="tactics">TÁCTICAS</button><button data-tab="market">MERCADO</button><button data-tab="league">CLASIFICACIÓN</button><button data-tab="challenge">DESAFÍO</button>
   </div>
   <div id="workspaceContent" class="management-workspace"></div>
  </section>
@@ -407,13 +407,14 @@ async function createCareer(){
    user_id:session.user.id,save_name:name,mode,start_season:gameSeason,current_season:gameSeason,
    game_date:year+"-07-01",difficulty,
    settings:{competition_slug:selectedCompetition.slug,source_season:selectedSeason,starting_club_id:selectedClub.id,
-    finance_model:"Pelota Caliente Simulation v1",calendar_model:selectedCompetition.competition_type==="continental"?"league_phase_simulation":"double_round_robin",career_horizon_years:30,player_generation_system:"living_newgens",future_player_portraits:false}
+    finance_model:"Pelota Caliente Simulation v1",calendar_model:selectedCompetition.competition_type==="continental"?"league_phase_simulation":"double_round_robin",career_horizon_years:30,player_generation_system:"living_newgens",future_player_portraits:"procedural",challenge:$("challengeMode").value==="off"?{active:false}:{active:true,difficulty:$("challengeMode").value,stage:1,season_number:1,transfers_this_season:0,history:[]}}
   }).select("id").single();
   if(error)throw new Error("No se pudo crear la partida: "+error.message);
   saveId=save.id;
   const tier=Number(selectedCompetition.tier||1);
   const isContinental=selectedCompetition.competition_type==="continental";
-  const gameBudget=isContinental?25000000:tier===1?15000000:tier===2?5000000:2000000;
+  const challengeDifficulty=$("challengeMode").value;
+  const gameBudget=challengeDifficulty==="extreme"?3000000:challengeDifficulty==="hard"?7000000:challengeDifficulty==="easy"?12000000:(isContinental?25000000:tier===1?15000000:tier===2?5000000:2000000);
   const wageBudget=isContinental?350000:tier===1?250000:tier===2?100000:45000;
   const clubRows=availableClubs.map(club=>({
    save_id:saveId,source_club_id:club.id,competition_slug:selectedCompetition.slug,
