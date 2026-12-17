@@ -62,7 +62,7 @@ begin
   insert into public.basketball_profiles(user_id) values (v_user) on conflict (user_id) do nothing;
   select unlocked_difficulty into v_unlocked from public.basketball_profiles where user_id=v_user for update;
   v_rank := case p_difficulty when 'easy' then 1 when 'medium' then 2 else 3 end;
-  if v_rank > case v_unlocked when 'easy' then 1 when 'medium' then 2 else 3 end then
+  if v_rank > (case v_unlocked when 'easy' then 1 when 'medium' then 2 else 3 end) then
     raise exception 'Supera el nivel anterior para desbloquear esta dificultad.';
   end if;
   insert into public.basketball_runs(user_id,mode_seconds,difficulty)
