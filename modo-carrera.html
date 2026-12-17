@@ -1101,8 +1101,9 @@ $("createSave").addEventListener("click",createCareer);
 
 function challengeRulesFor(ch){
  const stage=Math.max(1,Math.min(4,Number(ch.stage)||1));
- const base={easy:{count:7,media:78,targets:[14,11,8,5]},hard:{count:5,media:74,targets:[17,13,9,6]},extreme:{count:4,media:70,targets:[18,15,11,8]}}[ch.difficulty]||{count:5,media:74,targets:[17,13,9,6]};
- return {stage,maxTransfers:base.count+Math.floor((stage-1)*1.3),maxOverall:stage===1?base.media:stage===2?base.media+6:stage===3?base.media+12:99,objectivePosition:base.targets[stage-1],reward:[0,1500000,3500000,7000000][stage-1]};
+ const base={easy:{count:7,media:78,targets:[17,13,8,4]},hard:{count:5,media:74,targets:[15,10,6,3]},extreme:{count:4,media:70,targets:[13,8,4,2]}}[ch.difficulty]||{count:5,media:74,targets:[15,10,6,3]};
+ const clubCount=Math.max(1,currentCareer?.clubs?.length||20);
+ return {stage,maxTransfers:base.count+Math.floor((stage-1)*1.3),maxOverall:stage===1?base.media:stage===2?base.media+6:stage===3?base.media+12:99,objectivePosition:Math.max(1,Math.min(clubCount,Math.ceil(base.targets[stage-1]*clubCount/20))),reward:[0,1500000,3500000,7000000][stage-1]};
 }
 async function advanceChallengeSeason(){
  const ch=currentCareer.save.settings.challenge;if(!ch||!ch.active)return null;
