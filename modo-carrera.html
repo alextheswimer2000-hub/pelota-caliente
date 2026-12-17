@@ -1168,8 +1168,8 @@ function challengeRulesFor(ch){
 }
 async function advanceChallengeSeason(){
  const ch=currentCareer.save.settings.challenge;if(!ch||!ch.active)return null;
- const r=challengeRulesFor(ch),pos=standings().findIndex(x=>x.id===currentCareer.managerClub.id)+1,ok=pos>0&&pos<=r.objectivePosition;
- const next={...ch,season_number:Number(ch.season_number||1)+1,transfers_this_season:0,last_result:{season:currentCareer.save.current_season,position:pos,objective_position:r.objectivePosition,success:ok},history:[...(ch.history||[]),{season:currentCareer.save.current_season,position:pos,objective_position:r.objectivePosition,success:ok}].slice(-30)};
+ const r=challengeRulesFor(ch),pos=standings().findIndex(x=>x.id===currentCareer.managerClub.id)+1,saleOk=!ch.star_sale_required||ch.star_sale_completed,ok=pos>0&&pos<=r.objectivePosition&&saleOk;
+ const next={...ch,season_number:Number(ch.season_number||1)+1,transfers_this_season:0,last_result:{season:currentCareer.save.current_season,position:pos,objective_position:r.objectivePosition,star_sale_completed:saleOk,success:ok},history:[...(ch.history||[]),{season:currentCareer.save.current_season,position:pos,objective_position:r.objectivePosition,star_sale_completed:saleOk,success:ok}].slice(-30)};
  if(ok&&Number(ch.stage)<4)next.stage=Number(ch.stage)+1;
  const reward=ok?r.reward:0;
  if(reward){const club=currentCareer.managerClub,budget=Number(club.budget||0)+reward;const {error}=await db.from("career_save_clubs").update({budget}).eq("id",club.id);if(error)throw new Error(error.message);club.budget=budget;}
