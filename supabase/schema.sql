@@ -743,3 +743,5 @@ drop policy if exists "career player season stats read" on public.career_player_
 create policy "career player season stats read"
   on public.career_player_season_stats for select to authenticated using (true);
 grant select on public.career_player_season_stats to authenticated;
+
+alter table public.career_save_clubs add column if not exists group_name text;
