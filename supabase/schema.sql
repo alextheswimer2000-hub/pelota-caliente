@@ -225,3 +225,45 @@ create policy "read league membership" on public.league_members for select using
 );
 
 grant execute on function public.buy_market_player(uuid,uuid) to authenticated;
+
+-- Endurecer permisos: el presupuesto y los puntos solo los modifica el backend.
+revoke update on public.fantasy_teams from authenticated;
+grant update(team_name) on public.fantasy_teams to authenticated;
+drop policy if exists "create own teams" on public.fantasy_teams;
+create policy "create own teams" on public.fantasy_teams for insert with check (
+  auth.uid()=user_id and budget=100.00 and total_points=0
+);
+
+-- Unirse a una liga mediante invitación; comprueba que el equipo pertenece al usuario
+-- y que compite en la misma competición.
+create or replace function public.join_fantasy_league(p_invite_code text,p_team_id uuid)
+returns jsonb language plpgsql security definer set search_path=public
+as $$
+declare t public.fantasy_teams%rowtype;
+declare l public.fantasy_leagues%rowtype;
+begin
+  select * into t from public.fantasy_teams
+   where id=p_team_id and user_id=auth.uid();
+  if not found then raise exception 'Ese equipo no es tuyo'; end if;
+
+  select * into l from public.fantasy_leagues
+   where invite_code=upper(trim(p_invite_code));
+  if not found then raise exception 'Código de invitación no válido'; end if;
+  if l.competition_slug<>t.competition_slug then
+    raise exception 'El equipo pertenece a otra competición';
+  end if;
+
+  insert into public.league_members(league_id,team_id)
+  values(l.id,t.id) on conflict do nothing;
+  return jsonb_build_object('success',true,'league_id',l.id,'league_name',l.name);
+end;
+$$;
+grant execute on function public.join_fantasy_league(text,uuid) to authenticated;
+
+-- Vista limitada para mostrar clasificaciones sin exponer correos ni datos privados.
+create or replace view public.fantasy_league_standings as
+select lm.league_id,t.id as team_id,t.team_name,t.total_points,l.competition_slug
+from public.league_members lm
+join public.fantasy_teams t on t.id=lm.team_id
+join public.fantasy_leagues l on l.id=lm.league_id;
+grant select on public.fantasy_league_standings to anon,authenticated;
