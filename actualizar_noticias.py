@@ -1,5 +1,6 @@
 import json
 import re
+import requests
 import feedparser
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
@@ -17,7 +18,8 @@ FUENTES = [
     {"medio":"Olé","url":"https://www.ole.com.ar/rss/ultimas-noticias/","categoria":"argentina"},
     {"medio":"Liga MX","url":"https://e00-us-marca.uecdn.es/rss/soccer/liga-mx.xml","categoria":"ligamx"},
     {"medio":"ESPN NBA","url":"https://www.espn.com/espn/rss/nba/news","categoria":"baloncesto"},
-    {"medio":"Eurohoops","url":"https://www.eurohoops.net/en/feed/","categoria":"baloncesto"}
+    {"medio":"Eurohoops","url":"https://www.eurohoops.net/en/feed/","categoria":"baloncesto"},
+    {"medio":"Fabrizio Romano (YouTube)","url":"https://www.youtube.com/feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng","categoria":"fichajes"}
 ]
 
 
@@ -135,10 +137,11 @@ def extraer_imagen(entrada, base_url):
 def clasificar(medio, titulo, enlace, categoria_base):
     texto = (medio + " " + titulo + " " + enlace).lower()
 
-    if categoria_base in ("premier", "argentina", "ligamx", "baloncesto"):
+    if categoria_base in ("premier", "argentina", "ligamx", "baloncesto", "fichajes"):
         return categoria_base
 
     reglas = [
+        ("fichajes", ["fichaje", "fichajes", "here we go", "transfer", "mercato"]),
         ("champions", ["champions league", "liga de campeones", "uefa champions"]),
         ("premier", ["premier league", "manchester city", "manchester united",
                      "liverpool", "arsenal", "chelsea", "tottenham"]),
