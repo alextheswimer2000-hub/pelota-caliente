@@ -248,11 +248,15 @@ async function loadLeagues(){
  if(!leagues.length){box.append(node("div","empty","Todavía no perteneces a ninguna liga privada de "+competitions[competition]+". ¡Crea la primera e invita a tus amigos!"));return}
  leagues.forEach(l=>{
   const row=node("div","league-row"),left=node("div","");
-  left.append(node("strong","",l.name),node("div","league-code","CÓDIGO: "+l.invite_code));
-  const actions=node("div","league-actions"),copy=node("button","remove","Copiar código"),view=node("button","buy","Clasificación");
-  copy.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(l.invite_code);$("leagueMsg").textContent="Código copiado."}catch(e){$("leagueMsg").textContent="Código: "+l.invite_code}});
+  left.append(node("strong","",l.name),node("div","league-code",l.is_public?"LIGA ABIERTA · TODA LA COMUNIDAD":"CÓDIGO: "+l.invite_code));
+  const actions=node("div","league-actions"),view=node("button","buy","Clasificación");
+  if(!l.is_public){
+   const copy=node("button","remove","Copiar código");
+   copy.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(l.invite_code);$("leagueMsg").textContent="Código copiado."}catch(e){$("leagueMsg").textContent="Código: "+l.invite_code}});
+   actions.append(copy);
+  }
   view.addEventListener("click",()=>loadStandings(l.id,l.name));
-  actions.append(copy,view);row.append(left,actions);box.append(row);
+  actions.append(view);row.append(left,actions);box.append(row);
  });
 }
 async function joinPublicLeague(){
