@@ -7,46 +7,15 @@ from urllib.parse import urljoin, urlparse
 
 
 FUENTES = [
-    {
-        "medio": "Marca",
-        "url": "https://e00-marca.uecdn.es/rss/futbol/primera-division.xml",
-        "categoria": "laliga"
-    },
-    {
-        "medio": "AS",
-        "url": https://feeds.as.com/mrss-s/pages/as/site/as.com/section/futbol/portada/,
-        "categoria": "general"
-    },
-    {
-        "medio": "Mundo Deportivo",
-        "url": "https://www.mundodeportivo.com/rss/futbol.xml",
-        "categoria": "general"
-    },
-    {
-        "medio": "BBC Sport",
-        "url": "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml",
-        "categoria": "premier"
-    },
-    {
-        "medio": "Sky Sports",
-        "url": "https://www.skysports.com/rss/11661",
-        "categoria": "premier"
-    },
-    {
-        "medio": "Marca Internacional",
-        "url": "https://e00-us-marca.uecdn.es/rss/soccer/premier-league.xml",
-        "categoria": "premier"
-    },
-    {
-        "medio": "Liga Argentina",
-        "url": https://www.ole.com.ar/rss/ultimas-noticias/,
-        "categoria": "argentina"
-    },
-    {
-        "medio": "Liga MX",
-        "url": "https://e00-us-marca.uecdn.es/rss/soccer/liga-mx.xml",
-        "categoria": "ligamx"
-    }
+    {"medio":"Marca","url":"https://e00-marca.uecdn.es/rss/futbol/primera-division.xml","categoria":"laliga"},
+    {"medio":"AS","url":"https://feeds.as.com/mrss-s/pages/as/site/as.com/section/futbol/portada/","categoria":"general"},
+    {"medio":"SPORT","url":"https://www.sport.es/es/rss/last-news/news.xml","categoria":"general"},
+    {"medio":"Mundo Deportivo","url":"https://www.mundodeportivo.com/rss/futbol.xml","categoria":"general"},
+    {"medio":"BBC Sport","url":"https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml","categoria":"premier"},
+    {"medio":"Sky Sports","url":"https://www.skysports.com/rss/11661","categoria":"premier"},
+    {"medio":"Marca Internacional","url":"https://e00-us-marca.uecdn.es/rss/soccer/premier-league.xml","categoria":"premier"},
+    {"medio":"Olé","url":"https://www.ole.com.ar/rss/ultimas-noticias/","categoria":"argentina"},
+    {"medio":"Liga MX","url":"https://e00-us-marca.uecdn.es/rss/soccer/liga-mx.xml","categoria":"ligamx"}
 ]
 
 
