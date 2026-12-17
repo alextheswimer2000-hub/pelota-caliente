@@ -41,10 +41,10 @@ jobs:
           if checker.duplicates:
               raise SystemExit("IDs HTML duplicados: " + ", ".join(checker.duplicates))
 
-          scripts = re.findall(r"<script(?![^>]*\\bsrc=)[^>]*>(.*?)</script>", source, re.I | re.S)
+          scripts = re.findall(r"<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>", source, re.I | re.S)
           if not scripts:
               raise SystemExit("No se encontró el JavaScript de la aplicación")
-          Path("/tmp/fantasy-inline.js").write_text("\\n".join(scripts), encoding="utf-8")
+          Path("/tmp/fantasy-inline.js").write_text("\n".join(scripts), encoding="utf-8")
           print(f"HTML revisado: {len(checker.ids)} IDs únicos.")
           PY
       - name: Comprobar sintaxis JavaScript
