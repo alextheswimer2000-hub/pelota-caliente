@@ -552,12 +552,14 @@ function renderWorkspaceTab(tab){
   $("tFormation").addEventListener("change",()=>renderLineupBuilder(tactic,players));
   $("saveTactics").addEventListener("click",saveCareerTactics);
  }else if(tab==="market"){
-  const candidates=c.players.filter(p=>p.club_id!==club.id).slice(0,40);
-  content.innerHTML='<div class="panel-head"><h2>MERCADO DE JUGADORES</h2><span class="panel-kicker">'+candidates.length+' JUGADORES DISPONIBLES EN EL UNIVERSO</span></div>'+
-   '<div class="workspace-scroll"><table class="workspace-table"><thead><tr><th>JUGADOR</th><th>CLUB</th><th>POS.</th><th>EDAD</th><th>MEDIA</th><th>ACCIÓN</th></tr></thead><tbody>'+
-   candidates.map(p=>'<tr><td>'+escapeHtml(p.player_name)+'</td><td>'+escapeHtml(clubById.get(p.club_id)?.club_name||"—")+'</td><td>'+escapeHtml(p.position||"—")+'</td><td>'+(p.age??"—")+'</td><td class="rating">'+(p.current_overall??"—")+'</td><td><button class="btn secondary" data-offer="'+p.id+'">OFERTAR</button></td></tr>').join("")+
-   '</tbody></table></div><p class="workspace-note">Las ofertas quedan registradas en tu partida. Los valores de mercado y las negociaciones automáticas están pendientes de completar.</p>'+
-   (c.offers.length?'<h3>OFERTAS ENVIADAS</h3>'+c.offers.map(o=>'<p class="workspace-note">Oferta de '+formatMoney(o.fee)+' · '+escapeHtml(o.status)+'</p>').join(""):"");
+  const candidates=c.players.filter(p=>p.club_id!==club.id).sort((a,b)=>(b.current_overall??0)-(a.current_overall??0));
+  content.innerHTML='<div class="panel-head"><h2>MERCADO DE JUGADORES</h2><span class="panel-kicker">'+candidates.length+' JUGADORES</span></div>'+
+   '<div class="workspace-kpis"><div class="workspace-kpi"><small>PRESUPUESTO</small><b>'+formatMoney(club.budget)+'</b></div><div class="workspace-kpi"><small>LÍMITE SALARIAL</small><b>'+formatMoney(club.wage_budget)+'/sem.</b></div><div class="workspace-kpi"><small>PLANTILLA</small><b>'+c.players.filter(p=>p.club_id===club.id).length+'</b></div></div>'+
+   '<p class="workspace-note">Valor orientativo generado por el simulador cuando no existe tasación importada. La aceptación depende de la oferta, el presupuesto y la reputación de los clubes.</p>'+
+   '<div class="workspace-scroll"><table class="workspace-table"><thead><tr><th>JUGADOR</th><th>CLUB</th><th>POS.</th><th>EDAD</th><th>MEDIA</th><th>VALOR SIM.</th><th>ACCIÓN</th></tr></thead><tbody>'+
+   candidates.map(p=>'<tr><td><b>'+escapeHtml(p.player_name)+'</b></td><td>'+escapeHtml(clubById.get(p.club_id)?.club_name||"—")+'</td><td>'+escapeHtml(p.position||"—")+'</td><td>'+(p.age??"—")+'</td><td class="rating">'+(p.current_overall??"—")+'</td><td>'+formatMoney(estimatedPlayerValue(p))+'</td><td><button class="btn secondary" data-offer="'+p.id+'">NEGOCIAR</button></td></tr>').join("")+
+   '</tbody></table></div>'+
+   (c.offers.length?'<h3>HISTORIAL DE NEGOCIACIONES</h3>'+c.offers.map(o=>'<p class="workspace-note">'+escapeHtml(c.players.find(p=>p.id===o.player_id)?.player_name||"Jugador")+' · '+formatMoney(o.fee)+' · '+escapeHtml(o.status.toUpperCase())+'</p>').join(""):"");
   content.querySelectorAll("[data-offer]").forEach(button=>button.addEventListener("click",()=>makeTransferOffer(button.dataset.offer)));
  }else if(tab==="league"){
   const rows=standings();
@@ -683,6 +685,20 @@ async function finishInteractiveMatch(){
  };
  try{
   await updateClub(m.home,m.homeGoals,m.awayGoals);await updateClub(m.away,m.awayGoals,m.homeGoals);
+  const userPlayers=currentCareer.players.filter(p=>p.club_id===m.userClub.id);
+  const won=(m.home.id===m.userClub.id?m.homeGoals>m.awayGoals:m.awayGoals>m.homeGoals);
+  const drawn=m.homeGoals===m.awayGoals;
+  for(let i=0;i<userPlayers.length;i+=100){
+   const batch=userPlayers.slice(i,i+100);
+   for(const p of batch){
+    const played=(m.tactics?.lineup?.slots||[]).some(s=>s.player_id===p.id);
+    const fitness=Math.max(35,Math.min(100,Number(p.fitness??100)-(played?7:2)));
+    const morale=Math.max(20,Math.min(100,Number(p.morale??75)+(won?4:drawn?1:-4)+(played?1:0)));
+    const {error}=await db.from("career_save_players").update({fitness,morale}).eq("id",p.id);
+    if(error)throw new Error("No se pudo actualizar la forma física y moral: "+error.message);
+    p.fitness=fitness;p.morale=morale;
+   }
+  }
   const simulated=await simulateOtherMatchesInRound(m.fixture,updateClub);
   await db.from("career_saves").update({game_date:m.fixture.kickoff_at.slice(0,10)}).eq("id",currentCareer.save.id);
   alert("Final: "+m.home.club_name+" "+m.homeGoals+" - "+m.awayGoals+" "+m.away.club_name+". También se han simulado "+simulated+" partidos de la jornada y actualizado la clasificación.");
@@ -699,11 +715,17 @@ function renderLineupBuilder(tactic,players){
 }
 function getSelectedLineup(){return [...document.querySelectorAll("#lineupSlots select")].map((s,i)=>({slot:i,position:FORMATION_SLOTS[$("tFormation")?.value||"4-3-3"][i],player_id:s.value||null})).filter(x=>x.player_id);}
 function updateLineupRating(){const ids=getSelectedLineup().map(x=>x.player_id),list=currentCareer.players.filter(p=>ids.includes(p.id)),known=list.filter(p=>Number.isFinite(p.current_overall));$("lineupRating").textContent="Once asignado: "+ids.length+"/11 · Media conocida: "+(known.length?(known.reduce((n,p)=>n+p.current_overall,0)/known.length).toFixed(1):"—")+" · "+known.length+" medias verificadas";}
+function playerMatchStrength(player){
+ const rating=Number(player.current_overall)||60;
+ const fitness=Math.max(0,Math.min(100,Number(player.fitness??100)));
+ const morale=Math.max(0,Math.min(100,Number(player.morale??75)));
+ return rating+(fitness-75)*.035+(morale-70)*.018;
+}
 function positionalStrength(clubId){
  const squad=currentCareer.players.filter(p=>p.club_id===clubId);if(!squad.length)return 60;
- if(clubId===currentCareer.managerClub.id){const tactic=currentCareer.tactics.find(t=>t.club_id===clubId),ids=(tactic?.lineup?.slots||[]).map(s=>s.player_id).filter(Boolean),selected=squad.filter(p=>ids.includes(p.id));if(selected.length>=7)return selected.reduce((n,p)=>n+(p.current_overall??60),0)/selected.length;}
- const top=squad.slice().sort((a,b)=>(b.current_overall??60)-(a.current_overall??60)).slice(0,11);
- return top.reduce((n,p)=>n+(p.current_overall??60),0)/Math.max(1,top.length);
+ if(clubId===currentCareer.managerClub.id){const tactic=currentCareer.tactics.find(t=>t.club_id===clubId),ids=(tactic?.lineup?.slots||[]).map(s=>s.player_id).filter(Boolean),selected=squad.filter(p=>ids.includes(p.id));if(selected.length>=7)return selected.reduce((n,p)=>n+playerMatchStrength(p),0)/selected.length;}
+ const top=squad.slice().sort((a,b)=>playerMatchStrength(b)-playerMatchStrength(a)).slice(0,11);
+ return top.reduce((n,p)=>n+playerMatchStrength(p),0)/Math.max(1,top.length);
 }
 async function saveCareerTactics(){
  const club=currentCareer.managerClub;
@@ -717,19 +739,57 @@ async function saveCareerTactics(){
  const {data}=await db.from("career_save_tactics").select("*").eq("save_id",currentCareer.save.id).eq("club_id",club.id);
  currentCareer.tactics=data||[];alert("Táctica guardada correctamente.");
 }
+function estimatedPlayerValue(player){
+ if(Number(player.market_value)>0)return Number(player.market_value);
+ const overall=Number(player.current_overall)||60,age=Number(player.age)||24;
+ const quality=Math.pow(Math.max(.45,(overall-42)/28),2);
+ const ageFactor=age<21?1.35:age<25?1.2:age<29?1:age<32?.72:.48;
+ return Math.max(75000,Math.round(250000+quality*5200000*ageFactor));
+}
 async function makeTransferOffer(playerId){
- const player=currentCareer.players.find(p=>p.id===playerId);if(!player)return;
- const raw=window.prompt("Importe de la oferta en euros para "+player.player_name,"1000000");
+ const player=currentCareer.players.find(p=>p.id===playerId),buyer=currentCareer.managerClub;
+ if(!player||!buyer||player.club_id===buyer.id)return;
+ const sellingClub=currentCareer.clubs.find(x=>x.id===player.club_id);
+ if(!sellingClub)return;
+ const value=estimatedPlayerValue(player),suggested=Math.round(value*1.1/50000)*50000;
+ const raw=window.prompt("Oferta de traspaso por "+player.player_name+" (valor simulado: "+formatMoney(value)+"). Presupuesto: "+formatMoney(buyer.budget),String(suggested));
  if(raw===null)return;
- const fee=Number(raw);if(!Number.isFinite(fee)||fee<0){alert("Introduce una cantidad válida.");return}
- const {error}=await db.from("career_save_transfer_offers").insert({
-  save_id:currentCareer.save.id,player_id:player.id,selling_club_id:player.club_id,
-  buying_club_id:currentCareer.managerClub.id,offer_type:"transfer",fee,weekly_wage:0,contract_years:3,
-  status:"pending",terms:{source:"user_offer"}
- });
- if(error){alert("No se pudo enviar la oferta: "+error.message);return}
+ const fee=Number(raw);
+ if(!Number.isFinite(fee)||fee<0||fee>Number(buyer.budget)){alert("La oferta debe ser válida y no superar tu presupuesto disponible.");return}
+ const wageRaw=window.prompt("Salario semanal que ofreces a "+player.player_name+" (límite salarial: "+formatMoney(buyer.wage_budget)+")",""+Math.min(Number(buyer.wage_budget)||0,Math.max(500,Math.round((Number(player.weekly_wage)||1200)*1.25/100)*100)));
+ if(wageRaw===null)return;
+ const weeklyWage=Number(wageRaw);
+ if(!Number.isFinite(weeklyWage)||weeklyWage<0||weeklyWage>Number(buyer.wage_budget)){alert("El salario supera el límite salarial disponible o no es válido.");return}
+ const yearsRaw=window.prompt("Duración del contrato en años (1–5)","3");
+ if(yearsRaw===null)return;
+ const years=Number(yearsRaw);
+ if(!Number.isInteger(years)||years<1||years>5){alert("El contrato debe durar entre 1 y 5 años.");return}
+ const acceptance=fee>=value*(.82+(Number(sellingClub.reputation||1)-Number(buyer.reputation||1))*.004);
+ const accepted=acceptance&&weeklyWage<=Number(buyer.wage_budget);
+ const status=accepted?"accepted":"rejected";
+ const {data:offer,error}=await db.from("career_save_transfer_offers").insert({
+  save_id:currentCareer.save.id,player_id:player.id,selling_club_id:sellingClub.id,
+  buying_club_id:buyer.id,offer_type:"transfer",fee,weekly_wage:weeklyWage,contract_years:years,
+  status,terms:{source:"career_market_simulation",estimated_value:value,decision_reason:accepted?"fee_and_wage_accepted":"selling_club_rejected"}
+ }).select("*").single();
+ if(error){alert("No se pudo registrar la negociación: "+error.message);return}
+ if(!accepted){
+  await openCareer(currentCareer.save.id);renderWorkspaceTab("market");
+  alert("El "+sellingClub.club_name+" ha rechazado la oferta. Prueba con una cantidad más cercana a su valoración simulada.");
+  return;
+ }
+ const contractUntil=new Date();contractUntil.setFullYear(contractUntil.getFullYear()+years);
+ const {error:playerError}=await db.from("career_save_players").update({club_id:buyer.id,weekly_wage:weeklyWage,contract_until:contractUntil.toISOString().slice(0,10)}).eq("id",player.id).eq("save_id",currentCareer.save.id);
+ if(playerError){
+  await db.from("career_save_transfer_offers").update({status:"pending",terms:{source:"career_market_simulation",estimated_value:value,decision_reason:"pending_player_update"}}).eq("id",offer.id);
+  alert("El club aceptó, pero no se pudo completar el cambio de plantilla: "+playerError.message);return;
+ }
+ const {error:buyerError}=await db.from("career_save_clubs").update({budget:Number(buyer.budget)-fee,wage_budget:Math.max(0,Number(buyer.wage_budget)-weeklyWage)}).eq("id",buyer.id);
+ if(buyerError){alert("Traspaso realizado, pero no se pudo actualizar el presupuesto: "+buyerError.message);}
+ buyer.budget=Number(buyer.budget)-fee;buyer.wage_budget=Math.max(0,Number(buyer.wage_budget)-weeklyWage);
+ player.club_id=buyer.id;player.weekly_wage=weeklyWage;player.contract_until=contractUntil.toISOString().slice(0,10);
  await openCareer(currentCareer.save.id);renderWorkspaceTab("market");
- alert("Oferta enviada. La respuesta del club se incorporará en la siguiente fase de negociación.");
+ alert("¡FICHAJE CERRADO! "+player.player_name+" se incorpora a "+buyer.club_name+". Coste: "+formatMoney(fee)+". Salario: "+formatMoney(weeklyWage)+"/semana.");
 }
 $("createSave").addEventListener("click",createCareer);
 </script>
