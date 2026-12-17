@@ -611,7 +611,7 @@ async function renderLiveMatch(){
 function generateMatchInterval(minute){
  const m=liveMatch,homeUser=m.home.id===m.userClub.id;
  const homeTactic=m.tactics||{},mentality=homeTactic.mentality||"balanced",pressing=homeTactic.pressing||"medium";
- const tacticalBoost=(mentality==="attacking"||mentality==="positive"?.014:0)+(pressing==="high"?.006:0);
+ const tacticalBoost=((mentality==="attacking" || mentality==="positive") ? 0.014 : 0) + (pressing==="high" ? 0.006 : 0);
  const homeMomentum=(homeUser?m.momentum:-m.momentum);
  const homeChance=Math.max(.018,Math.min(.13,.055+(m.homeStrength-m.awayStrength)*.0012+homeMomentum*.018+(homeUser?tacticalBoost:0)));
  const awayChance=Math.max(.018,Math.min(.13,.052+(m.awayStrength-m.homeStrength)*.0012-homeMomentum*.012+(!homeUser?tacticalBoost:0)));
