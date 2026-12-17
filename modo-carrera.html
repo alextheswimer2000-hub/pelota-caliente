@@ -313,6 +313,12 @@ body{background:#10171b;color:#e8eeeb;font-family:'DM Sans',sans-serif}
 .fixture-middle{text-align:center}.fixture-middle small{display:block;color:var(--muted,#9ba99f);font-size:10px}.fixture-middle .score{font-weight:900;font-size:17px}
 @media(max-width:540px){.fixture-row{grid-template-columns:minmax(0,1fr) 82px minmax(0,1fr);gap:4px;padding:10px 2px}.fixture-team{gap:4px;font-size:11px}.table-club-cell{gap:6px}.table-club-crest,.table-club-crest-fallback{width:24px;height:29px;flex-basis:24px}}
 </style>
+<style>
+.calendar-scope-switch{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 16px}
+.calendar-scope-switch button{border:1px solid var(--line,rgba(255,255,255,.15));background:transparent;color:inherit;border-radius:9px;padding:10px 13px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.calendar-scope-switch button.active{background:var(--accent,rgba(120,170,130,.2));border-color:var(--accent,#79a985)}
+.calendar-scope-switch button:disabled{opacity:.45;cursor:not-allowed}
+</style>
 </head>
 <body>
 <aside class="sidebar">
@@ -942,15 +948,21 @@ function renderWorkspaceTab(tab){
   const slugs=[...new Set(c.fixtures.map(f=>f.competition_slug).filter(Boolean))];
   const sorted=[...c.fixtures].sort((a,b)=>a.kickoff_at.localeCompare(b.kickoff_at));
   const selected=window.__pcCalendarCompetition||"all";
-  const shown=selected==="all"?sorted:sorted.filter(f=>f.competition_slug===selected);
-  content.innerHTML='<div class="panel-head"><div><h2>CALENDARIO DE COMPETICIONES</h2><span class="panel-kicker">'+slugs.length+' COMPETICIONES · '+shown.length+' PARTIDOS</span></div><div class="field" style="min-width:210px"><label for="calendarCompetition">FILTRAR COMPETICIÓN</label><select id="calendarCompetition"><option value="all">Todas las competiciones</option>'+slugs.map(s=>'<option value="'+escapeHtml(s)+'" '+(selected===s?"selected":"")+'>'+escapeHtml(competitionLabel(s))+'</option>').join("")+'</select></div></div>'+
+  const scope=window.__pcCalendarScope||"all";
+  const favoriteClub=c.managerClub;
+  const scoped=scope==="favorite"&&favoriteClub?sorted.filter(f=>f.home_club_id===favoriteClub.id||f.away_club_id===favoriteClub.id):sorted;
+  const shown=selected==="all"?scoped:scoped.filter(f=>f.competition_slug===selected);
+  content.innerHTML='<div class="panel-head"><div><h2>CALENDARIO DE COMPETICIONES</h2><span class="panel-kicker">'+(scope==="favorite"?"PARTIDOS DE "+escapeHtml(favoriteClub?.club_name||"TU EQUIPO"):"TODAS LAS COMPETICIONES")+' · '+shown.length+' PARTIDOS</span></div><div class="field" style="min-width:210px"><label for="calendarCompetition">FILTRAR COMPETICIÓN</label><select id="calendarCompetition"><option value="all">Todas las competiciones</option>'+slugs.map(s=>'<option value="'+escapeHtml(s)+'" '+(selected===s?"selected":"")+'>'+escapeHtml(competitionLabel(s))+'</option>').join("")+'</select></div></div>'+
+   '<div class="calendar-scope-switch" role="group" aria-label="Equipos del calendario"><button type="button" class="'+(scope==="all"?"active":"")+'" data-calendar-scope="all">Todas las competiciones y equipos</button><button type="button" class="'+(scope==="favorite"?"active":"")+'" data-calendar-scope="favorite" '+(!favoriteClub?'disabled':'')+'>⭐ Mi equipo favorito · '+escapeHtml(favoriteClub?.club_name||"Sin equipo")+'</button></div>'+
    (shown.length?shown.map(f=>{
     const homeClub=clubById.get(f.home_club_id),awayClub=clubById.get(f.away_club_id);
     const home=homeClub?.club_name||"Local",away=awayClub?.club_name||"Visitante";
+    const isFavorite=favoriteClub&&(f.home_club_id===favoriteClub.id||f.away_club_id===favoriteClub.id);
     return '<div class="fixture-row"><div class="fixture-team">'+clubCrestMarkup(homeClub)+'<b>'+escapeHtml(home)+'</b></div><div class="fixture-middle"><small>'+escapeHtml(competitionLabel(f.competition_slug))+' · '+escapeHtml(f.round_label||"Jornada")+'</small><div class="score">'+(f.status==="finished"?f.home_score+" - "+f.away_score:"VS")+'</div><small>'+new Date(f.kickoff_at).toLocaleDateString("es-ES",{day:"2-digit",month:"short",year:"numeric"})+'</small></div><div class="fixture-team away"><b>'+escapeHtml(away)+'</b>'+clubCrestMarkup(awayClub)+'</div></div>';
-   }).join(""):'<div class="empty">Este calendario todavía no tiene partidos. Si la partida es antigua, vuelve a abrirla para intentar regenerar las jornadas.</div>')+
+   }).join(""):'<div class="empty">'+(scope==="favorite"?"Tu equipo todavía no tiene partidos en el calendario.":"Este calendario todavía no tiene partidos. Si la partida es antigua, vuelve a abrirla para intentar regenerar las jornadas.")+'</div>')+
    '<p class="workspace-note">Calendarios simulados de las competiciones con clubes cargados en la base de datos. No son horarios oficiales de las federaciones.</p>';
   $("calendarCompetition").addEventListener("change",e=>{window.__pcCalendarCompetition=e.target.value;renderWorkspaceTab("calendar")});
+  content.querySelectorAll("[data-calendar-scope]").forEach(button=>button.addEventListener("click",()=>{window.__pcCalendarScope=button.dataset.calendarScope;renderWorkspaceTab("calendar")}));
  }else if(tab==="tactics"){
   const tactic=c.tactics.find(t=>t.club_id===club.id)||{};
   content.innerHTML='<div class="panel-head"><h2>PREPARACIÓN TÁCTICA</h2><span class="panel-kicker">SISTEMA Y ONCE INICIAL</span></div>'+
