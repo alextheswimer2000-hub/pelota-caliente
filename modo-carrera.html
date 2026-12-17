@@ -539,7 +539,7 @@ function renderWorkspaceTab(tab){
    sorted.map(p=>{const stat=c.stats.find(x=>x.player_id===p.source_player_id);return '<tr><td><b>'+escapeHtml(p.player_name)+'</b>'+(p.is_user_created?'<small> · TU FUTBOLISTA</small>':'')+'</td><td>'+escapeHtml(p.position||"—")+'</td><td>'+(p.age??"—")+'</td><td class="rating">'+(p.current_overall??"—")+'</td><td>'+(p.potential??"—")+'</td><td>'+(p.fitness??100)+'</td><td>'+(p.morale??75)+'</td><td>'+(stat?.appearances??"—")+'</td><td>'+(stat?.goals??"—")+'</td><td>'+(stat?.assists??"—")+'</td><td class="rating">'+(stat?.average_rating??"—")+'</td></tr>'}).join("")+
    '</tbody></table></div><p class="workspace-note">Media y potencial son valoraciones 1–99 verificadas solo si existe fuente autorizada. PJ, goles, asistencias y nota proceden de estadísticas reales del proveedor cuando están disponibles.</p>';
  }else if(tab==="academy"){
-  const youth=players.filter(p=>p.development?.origin==="academy").sort((a,b)=>(b.potential??0)-(a.potential??0));
+  const youth=players.filter(p=>["academy","newgen"].includes(p.development?.origin)).sort((a,b)=>(b.potential??0)-(a.potential??0));
   const young=players.filter(p=>(Number(p.age)||99)<=23&&p.potential!=null);
   content.innerHTML='<div class="panel-head"><h2>ACADEMIA Y CANTERA</h2><span class="panel-kicker">'+youth.length+' CANTERANOS · '+young.length+' JÓVENES EN PLANTILLA</span></div>'+
    '<div class="workspace-kpis"><div class="workspace-kpi"><small>JUGADORES DE CANTERA</small><b>'+youth.length+'</b></div><div class="workspace-kpi"><small>MEDIA CANTERA</small><b>'+(youth.length?(youth.reduce((n,p)=>n+(p.current_overall||0),0)/youth.length).toFixed(1):'—')+'</b></div><div class="workspace-kpi"><small>POTENCIAL MEDIO</small><b>'+(youth.length?(youth.reduce((n,p)=>n+(p.potential||0),0)/youth.length).toFixed(1):'—')+'</b></div><div class="workspace-kpi"><small>PROGRESIÓN</small><b>ACTIVA</b></div></div>'+
@@ -732,10 +732,11 @@ async function advanceSeasonIfComplete(){
  const updatedPlayers=[];
  const newgenRows=[];
  for(const player of currentCareer.players){
-  const age=Number(player.age||0)+1;
   const development={...(player.development||{})};
+  if(development.retired){updatedPlayers.push(player);continue;}
+  const age=player.age==null?null:Number(player.age)+1;
   const retirementAge=player.is_user_created?40:38;
-  if(age>=retirementAge)updatedPlayers.push({...player,age,club_id:null,development:{...development,retired:true,retired_age:age,retired_season:save.current_season}});
+  if(age!=null&&age>=retirementAge)updatedPlayers.push({...player,age,club_id:null,development:{...development,retired:true,retired_age:age,retired_season:save.current_season}});
   else updatedPlayers.push({...player,age});
  }
  for(const club of currentCareer.clubs){
@@ -826,7 +827,7 @@ async function finishInteractiveMatch(){
   }
   const simulated=await simulateOtherMatchesInRound(m.fixture,updateClub);
   const seasonTransition=await advanceSeasonIfComplete();
-  await db.from("career_saves").update({game_date:m.fixture.kickoff_at.slice(0,10)}).eq("id",currentCareer.save.id);
+  if(!seasonTransition?.advanced&&!seasonTransition?.completed)await db.from("career_saves").update({game_date:m.fixture.kickoff_at.slice(0,10)}).eq("id",currentCareer.save.id);
   const transitionText=seasonTransition?.completed?" La carrera ha completado sus "+seasonTransition.horizon+" temporadas.":seasonTransition?.advanced?" Comienza "+seasonTransition.season+": han llegado nuevas generaciones de futbolistas y se han actualizado las plantillas.":"";
   alert("Final: "+m.home.club_name+" "+m.homeGoals+" - "+m.awayGoals+" "+m.away.club_name+". También se han simulado "+simulated+" partidos de la jornada y actualizado la clasificación."+transitionText);
   liveMatch=null;await openCareer(currentCareer.save.id);
