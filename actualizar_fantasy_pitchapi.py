@@ -577,7 +577,7 @@ def main() -> None:
         }, {"status": "expired"}, "return=minimal")
         existing = supabase_request("market_listings", "GET", {
             "select": "player_id,status", "competition_slug": f"eq.{slug}",
-            "market_day": f"eq.{today}",
+            "market_day": f"eq.{today}", "status": "eq.sold",
         }) or []
         already_listed = {x["player_id"] for x in existing}
         available = []
