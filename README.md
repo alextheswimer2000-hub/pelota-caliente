@@ -56,7 +56,7 @@ El catálogo se sincroniza mediante `sincronizar_catalogo_carrera.py` y el workf
 - La sincronización se ejecuta cada cuatro horas mediante `sincronizar_clasificaciones.py` y `.github/workflows/actualizar-clasificaciones.yml`.
 - Competiciones objetivo: LaLiga, Segunda, Premier League, Championship, Serie A, Bundesliga, Ligue 1, Primeira Liga y Eredivisie, siempre que estén presentes en el catálogo del proveedor.
 - PitchAPI publica partidos y resultados, no una tabla de posiciones lista; Pelota Caliente calcula PJ, G/E/P, goles, diferencia, puntos y forma a partir de los encuentros finalizados.
-- Primera RFEF aparece en el selector, pero sigue pendiente de una fuente que cubra sus grupos 1 y 2. No se muestran posiciones ficticias.
+- Primera RFEF incorpora Grupo 1 y Grupo 2 mediante lectura de las tablas oficiales publicadas por la RFEF; la sincronización valida que haya al menos 18 filas antes de sustituir los datos publicados.
 - `equipos.html` permite buscar clubes y elegir equipo favorito. La selección se guarda en `profiles.favorite_team_id` para usuarios registrados y localmente para visitantes.
 - El catálogo público de clubes se amplía con los equipos recuperados durante la sincronización de clasificaciones.
 
