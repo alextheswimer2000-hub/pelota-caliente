@@ -27,6 +27,11 @@ create table if not exists public.players (
   position text not null check (position in ('POR','DEF','MED','DEL')),
   club_name text,
   photo_url text,
+  age integer,
+  nationality text,
+  height text,
+  weight text,
+  injured boolean,
   active boolean not null default true,
   updated_at timestamptz not null default now(),
   unique(provider, provider_player_id)
@@ -37,6 +42,25 @@ create table if not exists public.competition_players (
   player_id uuid not null references public.players(id) on delete cascade,
   active boolean not null default true,
   primary key (competition_slug, player_id)
+);
+
+-- Estadísticas acumuladas de cada jugador por competición y temporada.
+create table if not exists public.player_season_stats (
+  id uuid primary key default gen_random_uuid(),
+  competition_slug text not null references public.competitions(slug) on delete cascade,
+  player_id uuid not null references public.players(id) on delete cascade,
+  season integer not null,
+  appearances integer not null default 0,
+  lineups integer not null default 0,
+  minutes integer not null default 0,
+  rating numeric(5,3),
+  goals integer not null default 0,
+  assists integer not null default 0,
+  yellow_cards integer not null default 0,
+  red_cards integer not null default 0,
+  raw_stats jsonb not null default '{}'::jsonb,
+  updated_at timestamptz not null default now(),
+  unique(competition_slug, player_id, season)
 );
 
 create table if not exists public.fantasy_teams (
@@ -181,6 +205,7 @@ alter table public.profiles enable row level security;
 alter table public.competitions enable row level security;
 alter table public.players enable row level security;
 alter table public.competition_players enable row level security;
+alter table public.player_season_stats enable row level security;
 alter table public.fantasy_teams enable row level security;
 alter table public.team_players enable row level security;
 alter table public.market_listings enable row level security;
@@ -194,6 +219,7 @@ alter table public.fantasy_rounds enable row level security;
 create policy "public read competitions" on public.competitions for select using (true);
 create policy "public read players" on public.players for select using (true);
 create policy "public read competition players" on public.competition_players for select using (true);
+create policy "public read player season stats" on public.player_season_stats for select using (true);
 create policy "public read market" on public.market_listings for select using (true);
 create policy "public read player points" on public.player_match_points for select using (true);
 create policy "public read rounds" on public.fantasy_rounds for select using (true);
