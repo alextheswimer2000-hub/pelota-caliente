@@ -86,7 +86,7 @@ def resolve(catalogue:list[dict[str,Any]],target:dict[str,Any])->dict[str,Any]|N
  for item in catalogue:
   nm=name_of(item.get("name")).casefold().strip()
   country=str(pick(item,"country_code","country") or "").upper()
-  if country==target["country"] and any(term in nm for term in target["terms"]):
+  if country in target.get("countries",[target["country"]]) and any(term in nm for term in target["terms"]):
    return item
  return None
 
@@ -102,6 +102,8 @@ def main()->None:
  catalogue=rows(pitch("/leagues"),("leagues","items","results"))
  if not catalogue: raise RuntimeError("PitchAPI devolvió un catálogo vacío.")
  all_rows=[]
+ club_catalog={}
+ competition_catalog=[]
  for target in TARGETS:
   league=resolve(catalogue,target)
   if not league:
@@ -116,7 +118,8 @@ def main()->None:
    season=season_of(seasons[0]) if seasons else ""
   if not season:
    print("TEMPORADA NO DISPONIBLE:",target["name"]); continue
-  competition_catalog.append({"slug":target["slug"],"name":target["name"],"country_code":target["country"],"tier":target.get("tier",1),"competition_type":"league","active":True,"provider":"pitchapi","provider_competition_id":str(lid)})\n  payload=pitch(f"/leagues/{lid}/matches",{"season":season,"status":"all"})
+  competition_catalog.append({"slug":target["slug"],"name":target["name"],"country_code":target["country"],"tier":target.get("tier",1),"competition_type":"league","active":True,"provider":"pitchapi","provider_competition_id":str(lid)})\n  competition_catalog.append({"slug":target["slug"],"name":target["name"],"country_code":target["country"],"tier":target.get("tier",1),"competition_type":"league","active":True,"provider":"pitchapi","provider_competition_id":str(lid)})
+  payload=pitch(f"/leagues/{lid}/matches",{"season":season,"status":"all"})
   matches=rows(payload,("matches","fixtures","items","results"))
   table={}
   for match in matches:
@@ -128,7 +131,10 @@ def main()->None:
    for side,other in (("home","away"),("away","home")):
     team=teams[side]; opponent=teams[other]
     nm=name_of(team)
-    row=table.setdefault(nm,{"club_name":nm,"club_short_name":pick(team,"short_name"),"provider_club_id":pick(team,"id","team_id"),"logo_url":pick(team,"image_url","logo_url"),"played":0,"won":0,"drawn":0,"lost":0,"goals_for":0,"goals_against":0,"form_items":[]})
+    raw_team_id=pick(team,"id","team_id")
+    provider_team_id=str(raw_team_id) if raw_team_id is not None else re.sub(r"[^a-z0-9]+","-",nm.casefold()).strip("-")
+    club_catalog[provider_team_id]={"provider":"pitchapi","provider_club_id":provider_team_id,"name":nm,"short_name":pick(team,"short_name"),"country_code":target["country"],"logo_url":pick(team,"image_url","logo_url"),"active":True,"source_updated_at":datetime.now(timezone.utc).isoformat()}
+    row=table.setdefault(nm,{"club_name":nm,"club_short_name":pick(team,"short_name"),"provider_club_id":provider_team_id,"logo_url":pick(team,"image_url","logo_url"),"played":0,"won":0,"drawn":0,"lost":0,"goals_for":0,"goals_against":0,"form_items":[]})
     gf,ga=(hg,ag) if side=="home" else (ag,hg)
     row["played"]+=1; row["goals_for"]+=gf; row["goals_against"]+=ga
     if gf>ga: row["won"]+=1; row["form_items"].append((pick(match,"time_utc","date") or "", "W"))
@@ -153,7 +159,13 @@ def main()->None:
   sb("football_standings","DELETE",{"competition_slug":f"eq.{slug}","season":f"eq.{season}"})
   for start in range(0,len(items),100):
    sb("football_standings","POST",{"on_conflict":"competition_slug,season,club_name"},items[start:start+100],"return=minimal")
- print("CLASIFICACIONES PUBLICADAS:",len(all_rows),"equipos.")
+ if competition_catalog:
+  sb("career_competitions","POST",{"on_conflict":"slug"},competition_catalog,"resolution=merge-duplicates,return=minimal")
+ if club_catalog:
+  clubs=list(club_catalog.values())
+  for start in range(0,len(clubs),100):
+   sb("career_clubs","POST",{"on_conflict":"provider,provider_club_id"},clubs[start:start+100],"resolution=merge-duplicates,return=minimal")
+ print("CLASIFICACIONES PUBLICADAS:",len(all_rows),"equipos; clubes del buscador sincronizados:",len(club_catalog))
  print("Primera RFEF sigue identificada como pendiente: no aparece en el catálogo PitchAPI actual.")
 
 if __name__=="__main__": main()
