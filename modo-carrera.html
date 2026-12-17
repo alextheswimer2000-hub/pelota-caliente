@@ -192,6 +192,24 @@ body{background:#10171b;color:#e8eeeb;font-family:'DM Sans',sans-serif}
 }
 @media(prefers-reduced-motion:reduce){.career-club-header *{scroll-behavior:auto!important}}
 
+
+/* Campo táctico interactivo: once visual y distribución por líneas */
+.tactical-pitch{position:relative;width:100%;height:390px;margin:10px 0 2px;overflow:hidden;border:1px solid #a1c29b88;border-radius:4px;background:repeating-linear-gradient(0deg,#28613d 0,#28613d 48px,#2d6a43 48px,#2d6a43 96px)}
+.tactical-pitch:before{content:"";position:absolute;inset:8px;border:1px solid #d5ebd477;border-radius:2px;pointer-events:none}
+.tactical-pitch:after{content:"";position:absolute;left:8px;right:8px;top:50%;border-top:1px solid #d5ebd477;pointer-events:none}
+.pitch-center-circle{position:absolute;width:82px;height:82px;left:50%;top:50%;transform:translate(-50%,-50%);border:1px solid #d5ebd477;border-radius:50%}
+.pitch-center-dot{position:absolute;left:50%;top:50%;width:4px;height:4px;transform:translate(-50%,-50%);border-radius:50%;background:#e5f2df}
+.pitch-box{position:absolute;left:27%;right:27%;height:14%;border:1px solid #d5ebd477}
+.pitch-box.top{top:8px;border-top:0}.pitch-box.bottom{bottom:8px;border-bottom:0}
+.pitch-goal{position:absolute;left:41%;width:18%;height:4%;border:1px solid #d5ebd477}
+.pitch-goal.top{top:8px;border-top:0}.pitch-goal.bottom{bottom:8px;border-bottom:0}
+.pitch-player{position:absolute;z-index:2;transform:translate(-50%,-50%);width:76px;max-width:18%;text-align:center;color:#fff;text-shadow:0 1px 3px #102015;pointer-events:none}
+.pitch-shirt{width:28px;height:28px;margin:0 auto 2px;display:grid;place-items:center;border:2px solid #e8f4e8;border-radius:9px 9px 7px 7px;background:linear-gradient(145deg,#d9e8d4,#739b73);color:#183322;font:900 10px 'Barlow Condensed';box-shadow:0 2px 6px #10201599}
+.pitch-player small{display:block;font-size:7px;line-height:1.2;font-weight:900;letter-spacing:.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pitch-player em{display:inline-block;margin-top:1px;padding:1px 4px;border-radius:8px;background:#10251cdd;color:#e3edce;font-size:7px;font-style:normal;font-weight:900}
+.pitch-player.empty .pitch-shirt{background:#1b3329aa;border:1px dashed #d6e8d288;color:#e3eadc}
+@media(max-width:680px){.tactical-pitch{height:330px}.pitch-center-circle{width:62px;height:62px}.pitch-player{width:62px;max-width:19%}.pitch-shirt{width:24px;height:24px;font-size:9px}.pitch-player small{font-size:6px}.pitch-player em{font-size:6px}.lineup-grid{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -760,7 +778,7 @@ function renderWorkspaceTab(tab){
    '<div class="field"><label for="tBuildUp">SALIDA DE BALÓN</label><select id="tBuildUp">'+["short","balanced","direct"].map(v=>'<option value="'+v+'" '+((tactic.build_up||"balanced")===v?"selected":"")+'>'+({short:"En corto",balanced:"Equilibrada",direct:"Directa"}[v])+'</option>').join("")+'</select></div>'+
    '<div class="field"><label for="tPressing">PRESIÓN</label><select id="tPressing">'+["low","medium","high"].map(v=>'<option value="'+v+'" '+((tactic.pressing||"medium")===v?"selected":"")+'>'+({low:"Baja",medium:"Media",high:"Alta"}[v])+'</option>').join("")+'</select></div>'+
    '<div class="field"><label for="tLine">ALTURA DEFENSIVA</label><select id="tLine">'+["low","standard","high"].map(v=>'<option value="'+v+'" '+((tactic.defensive_line||"standard")===v?"selected":"")+'>'+({low:"Baja",standard:"Estándar",high:"Alta"}[v])+'</option>').join("")+'</select></div></div>'+
-   '<div class="lineup-builder"><h3>ONCE TITULAR · GESTIÓN DE ALINEACIÓN</h3><div class="lineup-pitch"><small>CAMPO · 11 JUGADORES</small><div class="lineup-rating" id="lineupRating">Calculando fuerza del once…</div></div><div class="lineup-grid" id="lineupSlots"></div><p class="workspace-note">Selecciona un jugador por puesto. No se puede repetir futbolista. Las medias EA FC 26 solo se usan si están verificadas; si no, el motor emplea una valoración neutral.</p></div>'+
+   '<div class="lineup-builder"><h3>ONCE TITULAR · GESTIÓN DE ALINEACIÓN</h3><div class="lineup-pitch"><small>VISTA TÁCTICA · DISTRIBUCIÓN EN EL CAMPO</small><div class="tactical-pitch" id="tacticalPitch" aria-label="Representación visual de la alineación"></div><div class="lineup-rating" id="lineupRating">Calculando fuerza del once…</div></div><div class="lineup-grid" id="lineupSlots"></div><p class="workspace-note">Selecciona un jugador por puesto. No se puede repetir futbolista. Las medias EA FC 26 solo se usan si están verificadas; si no, el motor emplea una valoración neutral.</p></div>'+
    '<div class="workspace-actions"><button class="btn" id="saveTactics">GUARDAR TÁCTICA Y ALINEACIÓN</button></div><p class="workspace-note">La formación, el once, la mentalidad, la presión y la salida de balón influyen en la simulación.</p>';
   renderLineupBuilder(tactic,players);
   $("tFormation").addEventListener("change",()=>renderLineupBuilder(tactic,players));
@@ -1069,12 +1087,29 @@ const FORMATION_SLOTS={"4-3-3":["POR","DFC","DFC","DFC","DFC","MC","MC","MC","DC
 function renderLineupBuilder(tactic,players){
  const formation=$("tFormation")?.value||tactic.formation||"4-3-3",slots=FORMATION_SLOTS[formation]||FORMATION_SLOTS["4-3-3"],saved=tactic.lineup?.slots||[];
  const used=new Set(),container=$("lineupSlots");if(!container)return;
- container.innerHTML=slots.map((pos,i)=>{const eligible=players.filter(p=>p.position===pos||p.secondary_positions?.includes(pos)).sort((a,b)=>(b.current_overall??0)-(a.current_overall??0)||a.player_name.localeCompare(b.player_name,"es"));let chosen=saved.find(s=>s.slot===i)?.player_id; if(!chosen||!eligible.some(p=>p.id===chosen)||used.has(chosen))chosen=eligible.find(p=>!used.has(p.id))?.id||"";if(chosen)used.add(chosen);return '<label class="lineup-slot"><b>'+(i+1)+'. '+pos+'</b><select data-lineup-slot="'+i+'"><option value="">— Sin asignar —</option>'+eligible.map(p=>'<option value="'+p.id+'" '+(p.id===chosen?"selected":"")+'>'+escapeHtml(p.player_name)+' · '+(p.current_overall??"—")+'</option>').join("")+'</select></label>';}).join("");
- container.querySelectorAll("select").forEach(s=>s.addEventListener("change",()=>{const selected=[...container.querySelectorAll("select")].map(x=>x.value).filter(Boolean);if(new Set(selected).size!==selected.length){alert("No puedes alinear al mismo jugador dos veces.");s.value="";}updateLineupRating();}));
+ container.innerHTML=slots.map((pos,i)=>{const eligible=players.filter(p=>p.position===pos||p.secondary_positions?.includes(pos)).sort((a,b)=>(b.current_overall??0)-(a.current_overall??0)||a.player_name.localeCompare(b.player_name,"es"));let chosen=saved.find(s=>s.slot===i)?.player_id;if(!chosen||!eligible.some(p=>p.id===chosen)||used.has(chosen))chosen=eligible.find(p=>!used.has(p.id))?.id||"";if(chosen)used.add(chosen);return '<label class="lineup-slot"><b>'+(i+1)+'. '+pos+'</b><select data-lineup-slot="'+i+'"><option value="">— Sin asignar —</option>'+eligible.map(p=>'<option value="'+p.id+'" '+(p.id===chosen?"selected":"")+'>'+escapeHtml(p.player_name)+' · '+(p.current_overall??"—")+'</option>').join("")+'</select></label>';}).join("");
+ container.querySelectorAll("select").forEach(select=>select.addEventListener("change",()=>{const selected=[...container.querySelectorAll("select")].map(x=>x.value).filter(Boolean);if(new Set(selected).size!==selected.length){alert("No puedes alinear al mismo jugador dos veces.");select.value="";}updateLineupRating();}));
  updateLineupRating();
 }
+function renderTacticalPitch(){
+ const host=$("tacticalPitch");if(!host||!currentCareer)return;
+ const formation=$("tFormation")?.value||"4-3-3",slots=FORMATION_SLOTS[formation]||FORMATION_SLOTS["4-3-3"];
+ const yByPosition={POR:88,DFC:68,MC:43,DC:17},counts={POR:0,DFC:0,MC:0,DC:0};
+ const groups={POR:[],DFC:[],MC:[],DC:[]};
+ slots.forEach((position,index)=>groups[position].push(index));
+ const selectBySlot=new Map([...document.querySelectorAll("#lineupSlots select")].map(select=>[Number(select.dataset.lineupSlot),select.value]));
+ const items=slots.map((position,index)=>{
+  const group=groups[position],place=group.indexOf(index),count=group.length;
+  const x=count===1?50:12+(place*(76/(count-1)));
+  const player=currentCareer.players.find(p=>p.id===selectBySlot.get(index));
+  const initials=player?String(player.player_name||"").split(/\\s+/).slice(0,2).map(part=>part[0]||"").join("").toUpperCase():"?";
+  const rating=player?.current_overall!=null?player.current_overall:"—";
+  return '<div class="pitch-player '+(player?"":"empty")+'" style="left:'+x+'%;top:'+yByPosition[position]+'%"><div class="pitch-shirt">'+escapeHtml(initials)+'</div><small>'+escapeHtml(player?.player_name||"Sin asignar")+'</small><em>'+escapeHtml(position)+' · '+rating+'</em></div>';
+ }).join("");
+ host.innerHTML='<div class="pitch-center-circle"></div><div class="pitch-center-dot"></div><div class="pitch-box top"></div><div class="pitch-box bottom"></div><div class="pitch-goal top"></div><div class="pitch-goal bottom"></div>'+items;
+}
 function getSelectedLineup(){return [...document.querySelectorAll("#lineupSlots select")].map((s,i)=>({slot:i,position:FORMATION_SLOTS[$("tFormation")?.value||"4-3-3"][i],player_id:s.value||null})).filter(x=>x.player_id);}
-function updateLineupRating(){const ids=getSelectedLineup().map(x=>x.player_id),list=currentCareer.players.filter(p=>ids.includes(p.id)),known=list.filter(p=>Number.isFinite(p.current_overall));$("lineupRating").textContent="Once asignado: "+ids.length+"/11 · Media conocida: "+(known.length?(known.reduce((n,p)=>n+p.current_overall,0)/known.length).toFixed(1):"—")+" · "+known.length+" medias verificadas";}
+function updateLineupRating(){const ids=getSelectedLineup().map(x=>x.player_id),list=currentCareer.players.filter(p=>ids.includes(p.id)),known=list.filter(p=>Number.isFinite(p.current_overall));$("lineupRating").textContent="Once asignado: "+ids.length+"/11 · Media conocida: "+(known.length?(known.reduce((n,p)=>n+p.current_overall,0)/known.length).toFixed(1):"—")+" · "+known.length+" medias verificadas";renderTacticalPitch();}
 function playerMatchStrength(player){
  const rating=Number(player.current_overall)||60;
  const fitness=Math.max(0,Math.min(100,Number(player.fitness??100)));
