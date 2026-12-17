@@ -483,7 +483,7 @@ async function loadAllCareerRows(table,saveId,orderColumn){
  const rows=[],pageSize=500;
  for(let offset=0;;offset+=pageSize){
   let query=db.from(table).select("*").eq("save_id",saveId);
-  if(orderColumn)query=query.order(orderColumn,{ascending:true});
+  if(orderColumn)query=query.order(orderColumn,{ascending:true}).order("id",{ascending:true});
   const {data,error}=await query.range(offset,offset+pageSize-1);
   if(error)return {data:null,error};
   rows.push(...(data||[]));
@@ -728,7 +728,7 @@ const NEWGEN_NATIONALITIES=["España","Francia","Portugal","Argentina","Brasil",
 function pickCareer(list){return list[Math.floor(Math.random()*list.length)]}
 async function advanceSeasonIfComplete(){
  const save=currentCareer.save,settings=save.settings||{},horizon=Math.min(30,Math.max(20,Number(settings.career_horizon_years)||30));
- const {data:pending,error:pendingError}=await db.from("career_save_fixtures").select("id").eq("save_id",save.id).in("status",["scheduled","live","postponed"]).limit(1);
+ const {data:pending,error:pendingError}=await db.from("career_save_fixtures").select("id").eq("save_id",save.id).eq("season",save.current_season).in("status",["scheduled","live","postponed"]).limit(1);
  if(pendingError)throw new Error("No se pudo comprobar el cierre de temporada: "+pendingError.message);
  if(pending?.length)return null;
  if(settings.last_transition_from===save.current_season)return null;
@@ -742,6 +742,7 @@ async function advanceSeasonIfComplete(){
   return {completed:true,horizon};
  }
  if(!settings.competition_slug)throw new Error("La partida no tiene una competición asociada para crear la siguiente temporada.");
+ const completedSeason=save.current_season;
  const nextYear=currentYear+1,nextSeason=nextYear+"/"+String(nextYear+1).slice(-2);
  const {data:dbPlayers,error:playersError}=await loadAllCareerRows("career_save_players",save.id,"player_name");
  if(playersError)throw new Error("No se pudo cargar la plantilla para preparar la nueva temporada: "+playersError.message);
@@ -817,7 +818,7 @@ async function advanceSeasonIfComplete(){
  save.current_season=nextSeason;save.game_date=nextYear+"-07-01";save.settings=nextSettings;
  currentCareer.players=updatedPlayers.concat(createdNewgens);
  currentCareer.fixtures=(currentCareer.fixtures||[]).filter(f=>f.season!==nextSeason).concat(seasonFixtures||[]);
- return {advanced:true,season:nextSeason,newgens:createdNewgens.length,retirements:updatedPlayers.filter(p=>p.development?.retired&&p.development?.retired_season===save.current_season).length};
+ return {advanced:true,season:nextSeason,newgens:createdNewgens.length,retirements:updatedPlayers.filter(p=>p.development?.retired&&p.development?.retired_season===completedSeason).length};
 }
 
 async function finishInteractiveMatch(){
