@@ -19,15 +19,15 @@ SESSION.headers.update({"X-API-KEY":KEY,"User-Agent":"PelotaCalienteStandings/1.
 TIMEOUT=35
 
 TARGETS=[
- {"slug":"laliga","name":"LaLiga","country":"ESP","terms":["laliga","la liga"]},
- {"slug":"laliga2","name":"LaLiga Hypermotion","country":"ESP","terms":["laliga2","laliga 2","segunda division","segunda división"]},
- {"slug":"premier","name":"Premier League","country":"ENG","terms":["premier league"]},
- {"slug":"championship","name":"Championship","country":"ENG","terms":["championship"]},
- {"slug":"seriea","name":"Serie A","country":"ITA","terms":["serie a"]},
- {"slug":"bundesliga","name":"Bundesliga","country":"GER","terms":["bundesliga"]},
- {"slug":"ligue1","name":"Ligue 1","country":"FRA","terms":["ligue 1"]},
- {"slug":"primeiraliga","name":"Primeira Liga","country":"POR","terms":["primeira liga","liga portugal"]},
- {"slug":"eredivisie","name":"Eredivisie","country":"NED","terms":["eredivisie"]},
+ {"slug":"laliga","name":"LaLiga","country":"ESP","countries":["ESP"],"tier":1,"terms":["laliga","la liga"]},
+ {"slug":"laliga2","name":"LaLiga Hypermotion","country":"ESP","countries":["ESP"],"tier":2,"terms":["laliga2","laliga 2","segunda division","segunda división"]},
+ {"slug":"premier","name":"Premier League","country":"ENG","countries":["ENG"],"tier":1,"terms":["premier league"]},
+ {"slug":"championship","name":"Championship","country":"ENG","countries":["ENG"],"tier":2,"terms":["championship"]},
+ {"slug":"seriea","name":"Serie A","country":"ITA","countries":["ITA"],"tier":1,"terms":["serie a"]},
+ {"slug":"bundesliga","name":"Bundesliga","country":"GER","countries":["GER","DEU"],"tier":1,"terms":["bundesliga"]},
+ {"slug":"ligue1","name":"Ligue 1","country":"FRA","countries":["FRA"],"tier":1,"terms":["ligue 1"]},
+ {"slug":"primeiraliga","name":"Primeira Liga","country":"POR","countries":["POR","PRT"],"tier":1,"terms":["primeira liga","liga portugal"]},
+ {"slug":"eredivisie","name":"Eredivisie","country":"NED","countries":["NED","NLD"],"tier":1,"terms":["eredivisie"]},
 ]
 UNAVAILABLE={"slug":"primera-rfef","name":"Primera RFEF","country":"ESP","terms":[]}
 
@@ -116,7 +116,7 @@ def main()->None:
    season=season_of(seasons[0]) if seasons else ""
   if not season:
    print("TEMPORADA NO DISPONIBLE:",target["name"]); continue
-  payload=pitch(f"/leagues/{lid}/matches",{"season":season,"status":"all"})
+  competition_catalog.append({"slug":target["slug"],"name":target["name"],"country_code":target["country"],"tier":target.get("tier",1),"competition_type":"league","active":True,"provider":"pitchapi","provider_competition_id":str(lid)})\n  payload=pitch(f"/leagues/{lid}/matches",{"season":season,"status":"all"})
   matches=rows(payload,("matches","fixtures","items","results"))
   table={}
   for match in matches:
