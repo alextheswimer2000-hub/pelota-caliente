@@ -27,3 +27,6 @@ Se muestran titulares enlazados a las fuentes originales. No se copian artículo
 
 ## Pronósticos
 Las probabilidades y marcadores previstos deben etiquetarse como estimaciones, explicar su metodología y nunca presentarse como certezas ni recomendaciones de apuesta.
+
+## Modo Carrera
+Se está construyendo el Modo Carrera de Pelota Caliente en `modo-carrera.html`. La arquitectura y las fases están documentadas en `docs/MODO_CARRERA_ARQUITECTURA.md`. El núcleo de tablas está en `supabase/migrations/20261217194500_career_mode_core.sql`; no se importan plantillas ni medias sin una fuente verificada.
