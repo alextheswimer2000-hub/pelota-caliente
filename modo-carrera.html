@@ -724,9 +724,9 @@ async function advanceSeasonIfComplete(){
  const currentYear=Number((save.current_season.match(/20\d{2}/)||[])[0]||startYear);
  const completed=currentYear-startYear+1;
  if(completed>=horizon){
-  const {error}=await db.from("career_saves").update({status:"completed",settings:{...settings,last_transition_from:save.current_season,career_completed:true}}).eq("id",save.id);
+  const {error}=await db.from("career_saves").update({status:"archived",settings:{...settings,last_transition_from:save.current_season,career_completed:true}}).eq("id",save.id);
   if(error)throw new Error("No se pudo cerrar la carrera: "+error.message);
-  save.status="completed";return {completed:true,horizon};
+  save.status="archived";return {completed:true,horizon};
  }
  const nextYear=currentYear+1,nextSeason=nextYear+"/"+String(nextYear+1).slice(-2);
  const updatedPlayers=[];
