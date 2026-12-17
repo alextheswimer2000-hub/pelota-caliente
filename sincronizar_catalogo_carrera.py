@@ -249,7 +249,7 @@ def main() -> None:
                 side_data=lineups.get(side,{}) if isinstance(lineups,dict) else {}
                 if not isinstance(side_data,dict):
                     continue
-                team=side_data.get("team") if isinstance(side_data.get("team"),dict) else team_from_match(match,side)
+                team=(side_data.get("team") if isinstance(side_data.get("team"),dict) else None) or team_from_match(match,side)
                 team_id=pick(team,"id","team_id")
                 team_name=text(pick(team,"name","short_name"))
                 if not team_id or not team_name:
