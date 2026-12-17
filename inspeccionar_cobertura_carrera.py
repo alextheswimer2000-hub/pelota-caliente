@@ -79,7 +79,12 @@ def main():
             season=str(val(detail.get("season") or detail.get("current_season") or league.get("current_season") or league.get("season") or ""))
             payload=get(f"/leagues/{lid}/matches?season={season}&status=all")
             matches=rows(payload)
-            print(f"FIXTURE_SAMPLE | {label} | total={len(matches)} | season={season}")
+            print(f"FIXTURE_SAMPLE | {label} | total={len(matches)} | season={season} | payload_type={type(payload).__name__} | payload_keys={list(payload.keys()) if isinstance(payload,dict) else 'list'} | sample={str(payload)[:1200]}")
+            if not matches:
+                for query in ("", "?status=all", "?status=played", "?status=upcoming"):
+                    alt=get(f"/leagues/{lid}/matches{query}")
+                    alt_rows=rows(alt)
+                    print(f"FIXTURE_ALT | {label} | query={query or 'default'} | rows={len(alt_rows)} | payload={str(alt)[:500]}")
             sample=next((m for m in matches if str(m.get("status","")).casefold() in ("finished","ft","played","after_extra_time","after_penalties")),None)
             if sample:
                 mid=sample.get("id")
