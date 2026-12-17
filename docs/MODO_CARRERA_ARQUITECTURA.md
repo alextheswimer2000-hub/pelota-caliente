@@ -66,10 +66,10 @@ Simulador de gestión futbolística que combina la profundidad de gestión de Fo
 ### Catálogo importado
 Primera sincronización real de PitchAPI completada correctamente:
 - 6 competiciones registradas: LaLiga, LaLiga 2, Premier League, Championship, Champions League y Primera RFEF (esta última queda inactiva/pending en PitchAPI).
-- 112 clubes y 2.799 futbolistas únicos.
-- 3.041 relaciones futbolista/competición/temporada.
-- La extracción de plantillas parte de alineaciones de 50 partidos finalizados por competición; por tanto, son jugadores detectados en alineaciones, no una garantía de que se haya importado cada suplente no utilizado, juvenil o futbolista sin minutos.
-- Una sincronización ampliada a 120 partidos por competición está programada para mejorar la cobertura.
+- 112 clubes y 3.082 futbolistas únicos.
+- 3.350 relaciones futbolista/competición/temporada.
+- La extracción de plantillas parte de alineaciones de hasta 120 partidos finalizados por competición (108 en Champions League en la muestra disponible); por tanto, son jugadores detectados en alineaciones, no una garantía de que se haya importado cada suplente no utilizado, juvenil o futbolista sin minutos.
+- La sincronización ampliada a 120 partidos por competición ya se completó para el catálogo base.
 
 ### Universo de una partida
 Al crear una carrera, el frontend copia a la partida todos los clubes disponibles en la competición elegida, sus futbolistas importados y genera un calendario propio:
