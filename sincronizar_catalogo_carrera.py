@@ -160,26 +160,24 @@ def lineup_players(side_data: dict[str,Any]) -> list[dict[str,Any]]:
             name=text(pick(player,"name","short_name") or item.get("name"))
             if not pid or not name:
                 continue
-            raw_pos=pick(player,"position","position_name","position_id")
+            raw_pos=pick(player,"position","position_name")
             if raw_pos is None:
                 raw_pos=pick(item,"position","position_name")
-            if raw_pos is None and group in ("subs","bench"):
-                raw_pos=item.get("position_id")
             pos=position(raw_pos)
-            # Las coordenadas de formación solo describen a los titulares.
-            # No inferir la posición de un suplente a partir de position_id 0-3:
-            # ese campo no distingue de forma fiable a todos los suplentes.
             if group=="starters" and not pos:
+                # En titulares, position_id es una casilla de la formación, no una demarcación.
                 try:
-                    px=float(item.get("pitch_x"));py=float(item.get("pitch_y"))
+                    px=float(item.get("pitch_x"))
                     if px<=0.18: pos="POR"
-                    elif px<=0.43: pos="LI" if py>=0.78 else "LD" if py<=0.22 else "DFC"
-                    elif px<=0.68: pos="MI" if py>=0.78 else "MD" if py<=0.22 else "MC"
-                    else: pos="EI" if py>=0.78 else "ED" if py<=0.22 else "DC"
+                    elif px<=0.43: pos="DFC"
+                    elif px<=0.68: pos="MC"
+                    else: pos="DC"
                 except (TypeError,ValueError):
                     pos=None
-            if group in ("subs","bench") and str(raw_pos or "").isdigit() and int(raw_pos) in (0,1,2,3):
-                pos=None
+            elif group in ("subs","bench") and not pos:
+                # Para suplentes, PitchAPI define position_id: 0 portero, 1 defensa,
+                # 2 centrocampista, 3 atacante. Las coordenadas de suplentes son cero.
+                pos={0:"POR",1:"DFC",2:"MC",3:"DC"}.get(item.get("position_id"))
             photo=pick(player,"image_url","photo_url","image")
             if isinstance(photo,dict):
                 photo=pick(photo,"url","src")
