@@ -46,10 +46,13 @@ Simulador de gestión futbolística que combina la profundidad de gestión de Fo
 ### Estado actual
 - Esquema inicial de 14 tablas creado en el proyecto Supabase y con RLS habilitado.
 - Integridad compuesta para impedir que jugadores, clubes, partidos y ofertas de una partida se crucen con otra.
-- Página `modo-carrera.html` creada con acceso de cuenta, selector de modo y creación/listado de partidas.
+- Página `modo-carrera.html` con acceso de cuenta, selector de Modo Manager/Jugador, competición y club, vista previa de plantilla y creación de partidas.
+- En Modo Jugador se puede crear un personaje propio con media inicial 60 y potencial 85, valores internos de juego, no ratings oficiales de EA.
 - Acceso al Modo Carrera añadido a la portada del periódico.
-- **Todavía no hay catálogo maestro cargado**: no se puede elegir club ni jugar partidos hasta verificar e importar los datos.
-- La pantalla de creación guarda la partida en Supabase; no simula todavía una carrera completa.
+- Catálogo activo de PitchAPI confirmado para LaLiga, LaLiga 2, Premier League, Championship y Champions League; Primera RFEF queda desactivada hasta conseguir otra fuente.
+- El importador obtiene clubes y futbolistas a partir de alineaciones de partidos finalizados; la cobertura de plantilla es parcial, no equivale a una lista oficial completa.
+- Las medias EA FC 26 no se importan hasta disponer de una vía autorizada. Las imágenes se guardan con derechos pendientes y no se muestran como autorizadas.
+- La pantalla puede clonar los futbolistas disponibles a una partida; todavía no simula partidos, mercado ni temporadas completas.
 
 ### Fuera de alcance de esta primera fase
 - Multiplayer online en tiempo real.
