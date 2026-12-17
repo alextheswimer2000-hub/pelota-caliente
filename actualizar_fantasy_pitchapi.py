@@ -1,0 +1,447 @@
+#!/usr/bin/env python3
+"""Sincroniza el Fantasy de Pelota Caliente con PitchAPI.
+
+La clave de PitchAPI y la clave de servidor de Supabase solo se leen desde
+variables de entorno de GitHub Actions. Nunca se escriben en el repositorio.
+"""
+from __future__ import annotations
+
+import os
+import random
+import re
+import sys
+import time
+from datetime import datetime, timezone
+from typing import Any
+
+import requests
+
+PITCH_BASE = "https://api.pitchapi.dev/v1"
+COMPETITIONS = {
+    "laliga": {"names": ("laliga", "primera division", "la liga"), "country": ("spain", "españa")},
+    "premier": {"names": ("premier league",), "country": ("england", "inglaterra")},
+    "champions": {"names": ("uefa champions league", "champions league"), "country": ("uefa", "europe", "")},
+}
+POSITIONS = {
+    "goalkeeper": "POR", "keeper": "POR", "goalie": "POR", "gk": "POR",
+    "defender": "DEF", "defence": "DEF", "defense": "DEF", "df": "DEF",
+    "midfielder": "MED", "midfield": "MED", "mid": "MED",
+    "attacker": "DEL", "forward": "DEL", "striker": "DEL", "fw": "DEL",
+}
+SESSION = requests.Session()
+SESSION.headers.update({"User-Agent": "PelotaCalienteFantasy/1.0"})
+
+
+def require_env(name: str) -> str:
+    value = os.getenv(name, "").strip()
+    if not value:
+        raise RuntimeError(f"Falta la variable de entorno {name}")
+    return value
+
+
+PITCH_KEY = require_env("PITCHAPI_API_KEY")
+SUPABASE_URL = require_env("SUPABASE_URL").rstrip("/")
+SUPABASE_KEY = require_env("SUPABASE_SERVICE_ROLE_KEY")
+
+
+def pitch_get(path: str, params: dict[str, Any] | None = None) -> Any:
+    response = SESSION.get(
+        f"{PITCH_BASE}{path}",
+        headers={"X-API-KEY": PITCH_KEY},
+        params=params,
+        timeout=35,
+    )
+    if response.status_code == 429:
+        wait = int(response.headers.get("Retry-After", "5"))
+        print(f"PitchAPI limita temporalmente las peticiones; espero {wait}s.")
+        time.sleep(min(wait, 60))
+        response = SESSION.get(
+            f"{PITCH_BASE}{path}", headers={"X-API-KEY": PITCH_KEY},
+            params=params, timeout=35,
+        )
+    if not response.ok:
+        detail = response.text[:500]
+        raise RuntimeError(f"PitchAPI {response.status_code} en {path}: {detail}")
+    payload = response.json()
+    if isinstance(payload, dict) and payload.get("error"):
+        raise RuntimeError(f"PitchAPI devolvió error en {path}: {payload['error']}")
+    return payload.get("data", payload) if isinstance(payload, dict) else payload
+
+
+def rows(value: Any, keys: tuple[str, ...]) -> list[dict[str, Any]]:
+    if isinstance(value, list):
+        return [x for x in value if isinstance(x, dict)]
+    if isinstance(value, dict):
+        for key in keys:
+            candidate = value.get(key)
+            if isinstance(candidate, list):
+                return [x for x in candidate if isinstance(x, dict)]
+    return []
+
+
+def text_value(value: Any) -> str:
+    if isinstance(value, dict):
+        for key in ("name", "label", "value", "display_name"):
+            if value.get(key) is not None:
+                return str(value[key])
+    return str(value or "")
+
+
+def season_start(value: Any) -> int:
+    if isinstance(value, dict):
+        value = value.get("name") or value.get("label") or value.get("season") or value.get("start")
+    match = re.search(r"(20\d{2})", str(value or ""))
+    if not match:
+        raise RuntimeError(f"No se pudo interpretar la temporada actual: {value!r}")
+    return int(match.group(1))
+
+
+def resolve_competition(catalogue: list[dict[str, Any]], slug: str) -> dict[str, Any]:
+    config = COMPETITIONS[slug]
+    for league in catalogue:
+        name = text_value(league.get("name")).casefold()
+        country = text_value(league.get("country")).casefold()
+        if not any(term in name for term in config["names"]):
+            continue
+        if slug == "champions":
+            if "champions" in name and ("uefa" in name or country in ("uefa", "europe", "")):
+                return league
+        elif any(term in country for term in config["country"]):
+            return league
+    raise RuntimeError(f"PitchAPI no devolvió la competición esperada: {slug}")
+
+
+def supabase_request(table: str, method: str = "GET", params: dict[str, str] | None = None,
+                     body: Any = None, prefer: str | None = None) -> Any:
+    headers = {
+        "apikey": SUPABASE_KEY,
+        "Content-Type": "application/json",
+    }
+    if not SUPABASE_KEY.startswith("sb_secret_"):
+        headers["Authorization"] = f"Bearer {SUPABASE_KEY}"
+    if prefer:
+        headers["Prefer"] = prefer
+    response = SESSION.request(
+        method, f"{SUPABASE_URL}/rest/v1/{table}",
+        headers=headers, params=params, json=body, timeout=45,
+    )
+    if not response.ok:
+        raise RuntimeError(f"Supabase {response.status_code} en {table}: {response.text[:700]}")
+    if not response.text.strip():
+        return None
+    return response.json()
+
+
+def normalize_position(value: Any) -> str | None:
+    raw = text_value(value).strip().casefold()
+    if not raw:
+        return None
+    for term, short in POSITIONS.items():
+        if term in raw:
+            return short
+    return None
+
+
+def number(value: Any) -> float:
+    if isinstance(value, dict):
+        value = value.get("value")
+    if isinstance(value, (int, float)):
+        return float(value)
+    try:
+        return float(str(value).replace(",", "."))
+    except (TypeError, ValueError):
+        return 0.0
+
+
+def collect_player_stats(payload: Any) -> list[dict[str, Any]]:
+    found: dict[str, dict[str, Any]] = {}
+
+    def walk(obj: Any, team_name: str | None = None) -> None:
+        if isinstance(obj, list):
+            for child in obj:
+                walk(child, team_name)
+            return
+        if not isinstance(obj, dict):
+            return
+        local_team = team_name
+        team = obj.get("team")
+        if isinstance(team, dict):
+            local_team = text_value(team.get("name")) or local_team
+        player = obj.get("player") if isinstance(obj.get("player"), dict) else obj
+        player_id = player.get("id")
+        player_name = text_value(player.get("name"))
+        if isinstance(player_id, str) and player_id.startswith("p_") and player_name:
+            entry = found.setdefault(player_id, {
+                "provider_player_id": player_id,
+                "name": player_name,
+                "club_name": local_team,
+                "position": normalize_position(player.get("position")),
+                "raw_stats": {},
+            })
+            if local_team:
+                entry["club_name"] = local_team
+            groups = obj.get("stats") or obj.get("statistics") or []
+            if isinstance(groups, list):
+                for group in groups:
+                    if not isinstance(group, dict):
+                        continue
+                    group_stats = group.get("stats") or group.get("statistics") or []
+                    if isinstance(group_stats, list):
+                        for stat in group_stats:
+                            if isinstance(stat, dict):
+                                key = str(stat.get("key") or stat.get("name") or "").casefold()
+                                if key:
+                                    entry["raw_stats"][key] = stat.get("value")
+        for key, child in obj.items():
+            if key in ("home", "away") and isinstance(child, dict):
+                side_team = child.get("team")
+                side_name = text_value(side_team.get("name")) if isinstance(side_team, dict) else local_team
+                walk(child, side_name or local_team)
+            elif isinstance(child, (dict, list)) and key not in ("stats", "statistics"):
+                walk(child, local_team)
+
+    walk(payload)
+    return list(found.values())
+
+
+def collect_lineup_players(payload: Any) -> list[dict[str, Any]]:
+    found: dict[str, dict[str, Any]] = {}
+    if not isinstance(payload, dict):
+        return []
+    for side in ("home", "away"):
+        data = payload.get(side)
+        if not isinstance(data, dict):
+            continue
+        team_obj = data.get("team")
+        team_name = text_value(team_obj.get("name")) if isinstance(team_obj, dict) else ""
+        for group in ("starters", "bench"):
+            for item in rows(data.get(group), ("players", "items")):
+                player = item.get("player") if isinstance(item.get("player"), dict) else item
+                player_id = player.get("id")
+                name = text_value(player.get("name"))
+                if not isinstance(player_id, str) or not player_id.startswith("p_") or not name:
+                    continue
+                found[player_id] = {
+                    "provider_player_id": player_id, "name": name,
+                    "club_name": team_name,
+                    "position": normalize_position(player.get("position") or item.get("position")),
+                    "raw_stats": {},
+                }
+    return list(found.values())
+
+
+def player_profile(player_id: str) -> dict[str, Any]:
+    try:
+        data = pitch_get(f"/players/{player_id}")
+        return data if isinstance(data, dict) else {}
+    except RuntimeError as exc:
+        print(f"Aviso: no se pudo recuperar ficha {player_id}: {exc}")
+        return {}
+
+
+def player_price(position: str, stats: dict[str, Any]) -> float:
+    base = {"POR": 3.0, "DEF": 4.0, "MED": 5.5, "DEL": 6.5}.get(position, 4.0)
+    appearances = number(stats.get("appearances"))
+    goals = number(stats.get("goals"))
+    assists = number(stats.get("assists"))
+    rating = number(stats.get("rating"))
+    rating_bonus = max(-1.0, min(2.5, (rating - 6.5) * 0.7)) if rating else 0
+    value = base + min(3.0, appearances * 0.035) + min(5.0, goals * 0.28) + min(2.5, assists * 0.18) + rating_bonus
+    return round(max(1.0, min(20.0, value)), 2)
+
+
+def main() -> None:
+    catalogue_data = pitch_get("/leagues")
+    catalogue = rows(catalogue_data, ("leagues", "items", "results"))
+    if not catalogue:
+        raise RuntimeError("PitchAPI devolvió un catálogo vacío o con un formato no reconocido.")
+    today = datetime.now(timezone.utc).date().isoformat()
+    all_market_players: dict[str, dict[str, dict[str, Any]]] = {}
+
+    for slug in COMPETITIONS:
+        league = resolve_competition(catalogue, slug)
+        league_id = league.get("id")
+        season_value = league.get("current_season") or league.get("season")
+        season = season_start(season_value)
+        print(f"{slug}: {text_value(league.get('name'))} · temporada {season_value} · id {league_id}")
+        if not league_id:
+            raise RuntimeError(f"PitchAPI no devolvió id para {slug}")
+        matches_data = pitch_get(f"/leagues/{league_id}/matches", {"season": str(season_value), "status": "all"})
+        matches = rows(matches_data, ("matches", "fixtures", "items", "results"))
+        if not matches:
+            print(f"Aviso: no hay partidos publicados para {slug}.")
+            continue
+
+        finished = []
+        upcoming = []
+        for match in matches:
+            status = str(match.get("status") or "").casefold()
+            if status in ("finished", "ft", "played", "after_extra_time", "after_penalties"):
+                finished.append(match)
+            elif status in ("not_started", "scheduled", "upcoming"):
+                upcoming.append(match)
+        finished.sort(key=lambda m: str(m.get("time_utc") or m.get("date") or ""), reverse=True)
+        upcoming.sort(key=lambda m: str(m.get("time_utc") or m.get("date") or ""))
+        player_pool: dict[str, dict[str, Any]] = {}
+        season_totals: dict[str, dict[str, Any]] = {}
+
+        # Se recorren todos los partidos disputados de la temporada actual para
+        # no presentar estadísticas parciales como si fueran totales de temporada.
+        for match in finished:
+            match_id = match.get("id")
+            if not match_id:
+                continue
+            try:
+                match_stats = pitch_get(f"/matches/{match_id}/players")
+            except RuntimeError as exc:
+                print(f"Aviso: estadísticas no disponibles para {match_id}: {exc}")
+                continue
+            for item in collect_player_stats(match_stats):
+                pid = item["provider_player_id"]
+                target = player_pool.setdefault(pid, item.copy())
+                if item.get("club_name"):
+                    target["club_name"] = item["club_name"]
+                if item.get("position"):
+                    target["position"] = item["position"]
+                totals = season_totals.setdefault(pid, {
+                    "appearances": 0, "lineups": 0, "minutes": 0,
+                    "goals": 0, "assists": 0, "yellow_cards": 0,
+                    "red_cards": 0, "rating_values": [], "raw_stats": {},
+                })
+                raw = item.get("raw_stats", {})
+                for field, aliases in {
+                    "minutes": ("minutes", "minutes_played", "playing_time"),
+                    "goals": ("goals", "total_goals"),
+                    "assists": ("assists", "goal_assist"),
+                    "yellow_cards": ("yellow_cards", "yellow_card"),
+                    "red_cards": ("red_cards", "red_card"),
+                    "rating": ("rating", "player_rating"),
+                }.items():
+                    val = next((raw[k] for k in aliases if k in raw), None)
+                    if val is not None:
+                        if field == "rating":
+                            rating = number(val)
+                            if rating:
+                                totals["rating_values"].append(rating)
+                        else:
+                            totals[field] += int(number(val))
+                totals["appearances"] += 1
+                totals["raw_stats"].update(raw)
+
+        # Las alineaciones de los próximos encuentros amplían el mercado con
+        # futbolistas de la competición que todavía no han disputado minutos.
+        for match in upcoming[:3]:
+            match_id = match.get("id")
+            if not match_id:
+                continue
+            try:
+                lineups = pitch_get(f"/matches/{match_id}/lineups")
+            except RuntimeError as exc:
+                print(f"Aviso: alineación aún no publicada para {match_id}: {exc}")
+                continue
+            for item in collect_lineup_players(lineups):
+                player_pool.setdefault(item["provider_player_id"], item)
+
+        if not player_pool:
+            raise RuntimeError(f"No se han encontrado futbolistas reales en {slug}; se cancela para no publicar un mercado vacío.")
+
+        # Completar perfiles, posición y fotografía mediante los IDs estables de PitchAPI.
+        player_rows = []
+        competition_rows = []
+        stats_rows = []
+        for pid, item in player_pool.items():
+            profile = player_profile(pid)
+            position = item.get("position") or normalize_position(profile.get("position"))
+            if not position:
+                print(f"Aviso: se omite {item['name']} porque PitchAPI no identifica su posición.")
+                continue
+            name = text_value(profile.get("name")) or item["name"]
+            photo = profile.get("image_url") or profile.get("photo_url") or profile.get("image")
+            nationality = profile.get("country") or profile.get("nationality")
+            player_rows.append({
+                "provider": "pitchapi", "provider_player_id": pid,
+                "name": name, "position": position,
+                "club_name": item.get("club_name"),
+                "photo_url": photo, "nationality": text_value(nationality) or None,
+                "active": True, "updated_at": datetime.now(timezone.utc).isoformat(),
+            })
+            competition_rows.append({"competition_slug": slug, "provider_player_id": pid})
+            total = season_totals.get(pid)
+            if total:
+                rating_values = total.pop("rating_values", [])
+                stats_rows.append({
+                    "competition_slug": slug, "provider_player_id": pid,
+                    "season": season, "appearances": total["appearances"],
+                    "lineups": total["lineups"], "minutes": total["minutes"],
+                    "rating": round(sum(rating_values) / len(rating_values), 3) if rating_values else None,
+                    "goals": total["goals"], "assists": total["assists"],
+                    "yellow_cards": total["yellow_cards"], "red_cards": total["red_cards"],
+                    "raw_stats": total["raw_stats"],
+                })
+        if len(player_rows) < 10:
+            raise RuntimeError(f"Solo se han podido validar {len(player_rows)} jugadores de {slug}; no se publicará un mercado incompleto.")
+
+        # Primero upsert de jugadores y después resolvemos sus UUID internos.
+        for start in range(0, len(player_rows), 100):
+            supabase_request("players", "POST", {"on_conflict": "provider,provider_player_id"},
+                             player_rows[start:start + 100], "resolution=merge-duplicates,return=minimal")
+        ids = supabase_request("players", "GET", {
+            "select": "id,provider_player_id", "provider": "eq.pitchapi",
+            "provider_player_id": "in.(" + ",".join(p["provider_player_id"] for p in player_rows) + ")",
+        }) or []
+        id_map = {p["provider_player_id"]: p["id"] for p in ids}
+        competition_rows = [
+            {"competition_slug": slug, "player_id": id_map[p["provider_player_id"]]}
+            for p in player_rows if p["provider_player_id"] in id_map
+        ]
+        for start in range(0, len(competition_rows), 100):
+            supabase_request("competition_players", "POST", {"on_conflict": "competition_slug,player_id"},
+                             competition_rows[start:start + 100], "resolution=merge-duplicates,return=minimal")
+
+        resolved_stats = []
+        for stat in stats_rows:
+            player_id = id_map.get(stat.pop("provider_player_id", ""))
+            if player_id:
+                resolved_stats.append({**stat, "player_id": player_id})
+        for start in range(0, len(resolved_stats), 100):
+            supabase_request("player_season_stats", "POST", {"on_conflict": "competition_slug,player_id,season"},
+                             resolved_stats[start:start + 100], "resolution=merge-duplicates,return=minimal")
+
+        # Mercado global compartido: diez futbolistas aleatorios y precios internos
+        # calculados con datos reales de temporada. Las ofertas vendidas no se reabren.
+        existing = supabase_request("market_listings", "GET", {
+            "select": "player_id,status", "competition_slug": f"eq.{slug}",
+            "market_day": f"eq.{today}",
+        }) or []
+        already_listed = {x["player_id"] for x in existing}
+        available = []
+        for p in player_rows:
+            player_id = id_map.get(p["provider_player_id"])
+            if not player_id or player_id in already_listed:
+                continue
+            stat = next((x for x in resolved_stats if x["player_id"] == player_id), {})
+            price = player_price(p["position"], stat)
+            available.append({"player_id": player_id, "listed_price": price})
+        seed = int(today.replace("-", "")) + sum(ord(ch) for ch in slug)
+        random.Random(seed).shuffle(available)
+        offers = available[:max(0, 10 - len(existing))]
+        if offers:
+            listings = [{
+                "competition_slug": slug, "player_id": x["player_id"],
+                "listed_price": x["listed_price"], "market_day": today,
+                "status": "available",
+            } for x in offers]
+            supabase_request("market_listings", "POST",
+                             {"on_conflict": "competition_slug,market_day,player_id"},
+                             listings, "resolution=ignore-duplicates,return=minimal")
+        print(f"{slug}: {len(player_rows)} futbolistas, {len(resolved_stats)} fichas de temporada, {len(offers)} nuevas ofertas.")
+
+    print("Sincronización PitchAPI finalizada. No se han calculado puntos Fantasy: falta validar las claves de estadísticas del proveedor con datos reales.")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        raise
