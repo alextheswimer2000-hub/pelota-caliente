@@ -527,8 +527,8 @@ function renderWorkspaceTab(tab){
  }else if(tab==="squad"){
   const sorted=[...players].sort((a,b)=>(b.current_overall??0)-(a.current_overall??0)||a.player_name.localeCompare(b.player_name,"es"));
   content.innerHTML='<div class="panel-head"><h2>PRIMER EQUIPO</h2><span class="panel-kicker">'+players.length+' FUTBOLISTAS</span></div>'+
-   '<div class="workspace-scroll"><table class="workspace-table"><thead><tr><th>JUGADOR</th><th>POS.</th><th>EDAD</th><th>MEDIA</th><th>POT.</th><th>PJ</th><th>G</th><th>A</th><th>NOTA</th></tr></thead><tbody>'+
-   sorted.map(p=>{const stat=c.stats.find(x=>x.player_id===p.source_player_id);return '<tr><td><b>'+escapeHtml(p.player_name)+'</b>'+(p.is_user_created?'<small> · TU FUTBOLISTA</small>':'')+'</td><td>'+escapeHtml(p.position||"—")+'</td><td>'+(p.age??"—")+'</td><td class="rating">'+(p.current_overall??"—")+'</td><td>'+(p.potential??"—")+'</td><td>'+(stat?.appearances??"—")+'</td><td>'+(stat?.goals??"—")+'</td><td>'+(stat?.assists??"—")+'</td><td class="rating">'+(stat?.average_rating??"—")+'</td></tr>'}).join("")+
+   '<div class="workspace-scroll"><table class="workspace-table"><thead><tr><th>JUGADOR</th><th>POS.</th><th>EDAD</th><th>MEDIA</th><th>POT.</th><th>FÍS.</th><th>MOR.</th><th>PJ</th><th>G</th><th>A</th><th>NOTA</th></tr></thead><tbody>'+
+   sorted.map(p=>{const stat=c.stats.find(x=>x.player_id===p.source_player_id);return '<tr><td><b>'+escapeHtml(p.player_name)+'</b>'+(p.is_user_created?'<small> · TU FUTBOLISTA</small>':'')+'</td><td>'+escapeHtml(p.position||"—")+'</td><td>'+(p.age??"—")+'</td><td class="rating">'+(p.current_overall??"—")+'</td><td>'+(p.potential??"—")+'</td><td>'+(p.fitness??100)+'</td><td>'+(p.morale??75)+'</td><td>'+(stat?.appearances??"—")+'</td><td>'+(stat?.goals??"—")+'</td><td>'+(stat?.assists??"—")+'</td><td class="rating">'+(stat?.average_rating??"—")+'</td></tr>'}).join("")+
    '</tbody></table></div><p class="workspace-note">Media y potencial son valoraciones 1–99 verificadas solo si existe fuente autorizada. PJ, goles, asistencias y nota proceden de estadísticas reales del proveedor cuando están disponibles.</p>';
  }else if(tab==="calendar"){
   const sorted=[...c.fixtures].sort((a,b)=>a.kickoff_at.localeCompare(b.kickoff_at));
@@ -786,6 +786,11 @@ async function makeTransferOffer(playerId){
  }
  const {error:buyerError}=await db.from("career_save_clubs").update({budget:Number(buyer.budget)-fee,wage_budget:Math.max(0,Number(buyer.wage_budget)-weeklyWage)}).eq("id",buyer.id);
  if(buyerError){alert("Traspaso realizado, pero no se pudo actualizar el presupuesto: "+buyerError.message);}
+ const sellerOldWage=Number(player.weekly_wage)||0;
+ const {error:sellerError}=await db.from("career_save_clubs").update({budget:Number(sellingClub.budget||0)+fee,wage_budget:Number(sellingClub.wage_budget||0)+sellerOldWage}).eq("id",sellingClub.id);
+ if(sellerError){alert("El fichaje se ha completado, pero no se pudo actualizar el presupuesto del club vendedor: "+sellerError.message);}
+ sellingClub.budget=Number(sellingClub.budget||0)+fee;
+ sellingClub.wage_budget=Number(sellingClub.wage_budget||0)+sellerOldWage;
  buyer.budget=Number(buyer.budget)-fee;buyer.wage_budget=Math.max(0,Number(buyer.wage_budget)-weeklyWage);
  player.club_id=buyer.id;player.weekly_wage=weeklyWage;player.contract_until=contractUntil.toISOString().slice(0,10);
  await openCareer(currentCareer.save.id);renderWorkspaceTab("market");
