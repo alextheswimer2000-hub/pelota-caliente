@@ -41,3 +41,11 @@ El catálogo se sincroniza mediante `sincronizar_catalogo_carrera.py` y el workf
 - Basket Challenge incluye partidas de 30, 60 y 90 segundos, con clasificación global por modalidad.
 - Las puntuaciones se guardan en `public.basketball_scores` en Supabase. Se requiere iniciar sesión para publicar una marca; la clasificación es pública.
 - La migración está en `supabase/migrations/20261217223000_basketball_scores.sql`.
+
+
+## Basket Arena
+- Juego independiente en `basket-arena.html`, enlazado desde la zona de Juegos.
+- Canasta animada con movimiento según dificultad, lanzamiento por arrastre, modos de 30/60/90 segundos y niveles Fácil/Medio/Difícil.
+- Progresión persistente en Supabase: monedas por canasta, bonus por superar objetivo, desbloqueo progresivo y tienda de balones cosméticos.
+- Clasificación global separada por dificultad y duración. Las marcas se registran mediante RPC autenticadas; no se permite insertar puntuaciones directamente desde el navegador.
+- Esquema y funciones: `basketball_profiles`, `basketball_runs`, `basketball_scores` y RPC de inicio/finalización/compra/equipamiento.
