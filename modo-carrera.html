@@ -430,7 +430,7 @@ async function createCareer(){
   for(let i=0;i<playerIds.length;i+=200){
    const {data:ratings,error:ratingError}=await db.from("career_player_ratings")
     .select("player_id,overall,potential,game_edition,rights_status,is_verified")
-    .in("player_id",playerIds.slice(i,i+200)).eq("is_verified",true)
+    .in("player_id",playerIds.slice(i,i+200)).eq("game_edition","EA FC 26").eq("is_verified",true)
     .in("rights_status",["licensed","permission","public_domain"]);
    if(ratingError)throw new Error("No se pudieron cargar las valoraciones verificadas: "+ratingError.message);
    (ratings||[]).forEach(r=>{ratingsByPlayer[r.player_id]=r});
@@ -586,7 +586,7 @@ async function simulateNextMatch(){
  const userClub=currentCareer.managerClub;
  liveMatch={fixture,home,away,userClub,minute:0,homeGoals:0,awayGoals:0,
   homeStrength:matchStrength(home.id),awayStrength:matchStrength(away.id),
-  momentum:0,events:[],decisions:[],pending:null,finished:false,
+  momentum:0,tactics:currentCareer.tactics.find(t=>t.club_id===userClub.id)||{},events:[],decisions:[],pending:null,finished:false,
   decisionMinutes:[20,45,65,80]};
  addMatchEvent("chance",0,null,"El árbitro señala el inicio. ¡Comienza el partido!");
  await renderLiveMatch();
@@ -611,10 +611,10 @@ async function renderLiveMatch(){
 function generateMatchInterval(minute){
  const m=liveMatch,homeUser=m.home.id===m.userClub.id;
  const homeTactic=m.tactics||{},mentality=homeTactic.mentality||"balanced",pressing=homeTactic.pressing||"medium";
- const tacticalBoost=homeUser?(mentality==="attacking"||mentality==="positive"?.014:0)+(pressing==="high"?.006:0):0;
+ const tacticalBoost=(mentality==="attacking"||mentality==="positive"?.014:0)+(pressing==="high"?.006:0);
  const homeMomentum=(homeUser?m.momentum:-m.momentum);
- const homeChance=Math.max(.018,Math.min(.13,.055+(m.homeStrength-m.awayStrength)*.0012+homeMomentum*.018+tacticalBoost));
- const awayChance=Math.max(.018,Math.min(.13,.052+(m.awayStrength-m.homeStrength)*.0012-homeMomentum*.012));
+ const homeChance=Math.max(.018,Math.min(.13,.055+(m.homeStrength-m.awayStrength)*.0012+homeMomentum*.018+(homeUser?tacticalBoost:0)));
+ const awayChance=Math.max(.018,Math.min(.13,.052+(m.awayStrength-m.homeStrength)*.0012-homeMomentum*.012+(!homeUser?tacticalBoost:0)));
  if(Math.random()<homeChance)addMatchEvent("goal",minute,m.home.id,"⚽ ¡GOOOL de "+m.home.club_name+"! El marcador se mueve.");
  else if(Math.random()<.19)addMatchEvent("chance",minute,m.home.id,"Llegada peligrosa de "+m.home.club_name+".");
  if(Math.random()<awayChance)addMatchEvent("goal",minute,m.away.id,"⚽ ¡GOOOL de "+m.away.club_name+"! Gol visitante.");
@@ -640,7 +640,7 @@ async function chooseMatchDecision(id){
 async function advanceMatch(){
  const m=liveMatch;if(!m||m.pending||m.finished)return;
  const next=Math.min(90,m.minute+5);
- for(let minute=m.minute+1;minute<=next;minute+=5)generateMatchInterval(minute);
+ for(let minute=m.minute+5;minute<=next;minute+=5)generateMatchInterval(minute);
  m.minute=next;
  if(m.minute===45)addMatchEvent("half_time",45,null,"⏸️ Descanso. Los equipos se marchan a vestuarios.");
  if(m.decisionMinutes.includes(m.minute))m.pending=decisionFor(m.minute);
