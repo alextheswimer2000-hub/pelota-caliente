@@ -1073,6 +1073,7 @@ async function makeTransferOffer(playerId){
  sellingClub.budget=Number(sellingClub.budget||0)+fee;
  sellingClub.wage_budget=Number(sellingClub.wage_budget||0)+sellerOldWage;
  buyer.budget=Number(buyer.budget)-fee;buyer.wage_budget=Math.max(0,Number(buyer.wage_budget)-weeklyWage);
+ if(ch&&ch.active){const nextChallenge={...ch,transfers_this_season:Number(ch.transfers_this_season||0)+1};const nextSettings={...currentCareer.save.settings,challenge:nextChallenge};const {error:challengeError}=await db.from("career_saves").update({settings:nextSettings}).eq("id",currentCareer.save.id);if(challengeError){alert("El fichaje se ha completado, pero no se pudo guardar el contador del desafío: "+challengeError.message);}else currentCareer.save.settings=nextSettings;}
  player.club_id=buyer.id;player.weekly_wage=weeklyWage;player.contract_until=contractUntil.toISOString().slice(0,10);
  await openCareer(currentCareer.save.id);renderWorkspaceTab("market");
  alert("¡FICHAJE CERRADO! "+player.player_name+" se incorpora a "+buyer.club_name+". Coste: "+formatMoney(fee)+". Salario: "+formatMoney(weeklyWage)+"/semana.");
