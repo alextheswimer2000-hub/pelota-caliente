@@ -180,12 +180,16 @@ def collect_player_stats(payload: Any) -> list[dict[str, Any]]:
             })
             if local_team:
                 entry["club_name"] = local_team
-            groups = obj.get("stats") or obj.get("statistics") or []
+            groups = obj.get("stats") or obj.get("statistics")
+            if groups is None:
+                groups = [obj.get(k) for k in ("top_stats", "attack", "defense", "duels", "physical_metrics") if obj.get(k) is not None]
+            if isinstance(groups, dict):
+                groups = [groups]
             if isinstance(groups, list):
                 for group in groups:
                     if not isinstance(group, dict):
                         continue
-                    group_stats = group.get("stats") or group.get("statistics") or []
+                    group_stats = group.get("stats") or group.get("statistics") or group.get("items") or []
                     if isinstance(group_stats, list):
                         for stat in group_stats:
                             if isinstance(stat, dict):
@@ -409,6 +413,11 @@ def main() -> None:
 
         # Mercado global compartido: diez futbolistas aleatorios y precios internos
         # calculados con datos reales de temporada. Las ofertas vendidas no se reabren.
+        # Cerrar las ofertas del día anterior para que el mercado se renueve.
+        supabase_request("market_listings", "PATCH", {
+            "competition_slug": f"eq.{slug}", "status": "eq.available",
+            "market_day": f"lt.{today}",
+        }, {"status": "expired"}, "return=minimal")
         existing = supabase_request("market_listings", "GET", {
             "select": "player_id,status", "competition_slug": f"eq.{slug}",
             "market_day": f"eq.{today}",
