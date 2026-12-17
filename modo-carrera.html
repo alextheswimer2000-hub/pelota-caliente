@@ -410,7 +410,7 @@ function buildClubChallengeProfile(club,competition,players,ratings,difficulty){
  const story=requiresStarSale
   ?"La dirección necesita liquidez: debes vender a "+star.player.name+" (media verificada "+star.rating.overall+") y reconstruir la plantilla sin comprometer la permanencia."
   :"La economía es delicada: reduce costes, refuerza las posiciones débiles y cumple el objetivo deportivo sin gastar por encima de tus posibilidades.";
- return {active:true,difficulty,stage:1,season_number:1,transfers_this_season:0,history:[],
+ return {active:true,difficulty,stage:1,season_number:1,transfers_this_season:0,history:[],finance_rate:{easy:0.08,hard:0.12,extreme:0.16}[difficulty]||0.12,season_opening_budget:startingBudget,
   club_name:club.name,competition_name:competition.name,starting_budget:startingBudget,financial_base:financialBase,
   squad_average:Math.round(avg*10)/10,star_player_source_id:requiresStarSale?star.player.id:null,
   star_player_name:requiresStarSale?star.player.name:null,star_player_overall:requiresStarSale?Number(star.rating.overall):null,
@@ -1170,12 +1170,22 @@ function challengeRulesFor(ch){
 }
 async function advanceChallengeSeason(){
  const ch=currentCareer.save.settings.challenge;if(!ch||!ch.active)return null;
- const r=challengeRulesFor(ch),pos=standings().findIndex(x=>x.id===currentCareer.managerClub.id)+1,saleOk=!ch.star_sale_required||ch.star_sale_completed,ok=pos>0&&pos<=r.objectivePosition&&saleOk;
- const next={...ch,season_number:Number(ch.season_number||1)+1,transfers_this_season:0,last_result:{season:currentCareer.save.current_season,position:pos,objective_position:r.objectivePosition,star_sale_completed:saleOk,success:ok},history:[...(ch.history||[]),{season:currentCareer.save.current_season,position:pos,objective_position:r.objectivePosition,star_sale_completed:saleOk,success:ok}].slice(-30)};
+ const r=challengeRulesFor(ch),club=currentCareer.managerClub;
+ const pos=standings().findIndex(x=>x.id===club.id)+1;
+ const saleOk=!ch.star_sale_required||ch.star_sale_completed;
+ const budgetAtClose=Number(club.budget||0);
+ const financeRate=Number(ch.finance_rate)||({easy:0.08,hard:0.12,extreme:0.16}[ch.difficulty]||0.12);
+ const budgetFloor=Math.max(100000,Math.round(Number(ch.season_opening_budget||ch.starting_budget||0)*financeRate/50000)*50000);
+ const financeOk=budgetAtClose>=budgetFloor;
+ const sportingOk=pos>0&&pos<=r.objectivePosition;
+ const ok=sportingOk&&saleOk&&financeOk;
+ const result={season:currentCareer.save.current_season,position:pos,objective_position:r.objectivePosition,sporting_ok:sportingOk,star_sale_completed:saleOk,budget_at_close:budgetAtClose,budget_floor:budgetFloor,financial_ok:financeOk,success:ok};
+ const next={...ch,season_number:Number(ch.season_number||1)+1,transfers_this_season:0,last_result:result,history:[...(ch.history||[]),result].slice(-30)};
  if(ok&&Number(ch.stage)<4)next.stage=Number(ch.stage)+1;
  const reward=ok?r.reward:0;
- if(reward){const club=currentCareer.managerClub,budget=Number(club.budget||0)+reward;const {error}=await db.from("career_save_clubs").update({budget}).eq("id",club.id);if(error)throw new Error(error.message);club.budget=budget;}
- return {challenge:next,success:ok,position:pos,objective:r.objectivePosition,reward};
+ if(reward){const budget=budgetAtClose+reward;const {error}=await db.from("career_save_clubs").update({budget}).eq("id",club.id);if(error)throw new Error(error.message);club.budget=budget;}
+ next.season_opening_budget=Number(club.budget||0);
+ return {challenge:next,success:ok,position:pos,objective:r.objectivePosition,reward,financial_ok:financeOk,budget_at_close:budgetAtClose,budget_floor:budgetFloor};
 }
 
 
@@ -1208,7 +1218,12 @@ renderWorkspaceTab=function(tab){
  const r=challengeRulesFor(ch),last=ch.last_result,names=["Reconstrucción","Consolidación","Aspirante","Élite"];
  box.innerHTML="<div class='panel-head'><h2>MODO DESAFÍO · "+ch.difficulty.toUpperCase()+"</h2><span class='panel-kicker'>ETAPA "+r.stage+" / 4 · TEMPORADA "+(ch.season_number||1)+"</span></div><div class='workspace-kpis'><div class='workspace-kpi'><small>ETAPA</small><b>"+names[r.stage-1]+"</b></div><div class='workspace-kpi'><small>FICHAJES DISPONIBLES</small><b>"+Math.max(0,r.maxTransfers-Number(ch.transfers_this_season||0))+" / "+r.maxTransfers+"</b></div><div class='workspace-kpi'><small>MEDIA MÁXIMA</small><b>"+(r.maxOverall===99?"LIBRE":r.maxOverall)+"</b></div><div class='workspace-kpi'><small>RECOMPENSA</small><b>"+formatMoney(r.reward)+"</b></div></div><div class='panel'><h3>OBJETIVO DE TEMPORADA</h3><p>Terminar entre los <b>"+r.objectivePosition+" primeros</b>. Si lo consigues, desbloqueas la siguiente etapa, más libertad en el mercado y una recompensa económica.</p><p class='workspace-note'>Normas: máximo "+r.maxTransfers+" fichajes aceptados; media máxima "+(r.maxOverall===99?"sin límite":r.maxOverall)+". Las restricciones se relajan con el progreso.</p>"+(last?"<p class='workspace-note'>Última temporada: puesto "+last.position+" · objetivo top "+last.objective_position+" · "+(last.success?"SUPERADO":"NO SUPERADO")+"</p>":"<p class='workspace-note'>Completa la temporada para evaluar tu progreso.</p>")+"</div>"+(ch.history&&ch.history.length?"<div class='panel'><h3>HISTORIAL</h3>"+ch.history.slice().reverse().map(h=>"<p class='workspace-note'>"+h.season+" · puesto "+h.position+" · "+(h.success?"Objetivo cumplido":"Objetivo pendiente")+"</p>").join("")+"</div>":"");
  const scenarioPanel="<div class='panel'><h3>EL CONTEXTO DEL CLUB</h3><p>"+escapeHtml(ch.story||"La dirección exige una temporada de reconstrucción.")+"</p><p class='workspace-note'>Presupuesto inicial ajustado a la división y a la calidad de la plantilla: "+formatMoney(ch.starting_budget||0)+". Media de plantilla verificada: "+(ch.squad_average??"—")+".</p>"+(ch.star_sale_required?"<p><b>MISIÓN ESPECIAL: vender a "+escapeHtml(ch.star_player_name)+"</b> (media "+ch.star_player_overall+"). "+(ch.star_sale_completed?"Completada.":"Debes darle salida para sanear las cuentas.")+"</p>":"")+"</div>";
+ const financeRate=Number(ch.finance_rate)||({easy:0.08,hard:0.12,extreme:0.16}[ch.difficulty]||0.12);
+ const budgetFloor=Math.max(100000,Math.round(Number(ch.season_opening_budget||ch.starting_budget||0)*financeRate/50000)*50000);
+ const currentBudget=Number(currentCareer.managerClub.budget||0);
+ const financePanel="<div class='panel'><h3>OBJETIVO ECONÓMICO DE ESTA TEMPORADA</h3><p>Terminar con al menos <b>"+formatMoney(budgetFloor)+"</b> de presupuesto disponible.</p><div class='workspace-kpis'><div class='workspace-kpi'><small>PRESUPUESTO ACTUAL</small><b>"+formatMoney(currentBudget)+"</b></div><div class='workspace-kpi'><small>MÍNIMO EXIGIDO</small><b>"+formatMoney(budgetFloor)+"</b></div><div class='workspace-kpi'><small>ESTADO</small><b>"+(currentBudget>=budgetFloor?"EN OBJETIVO":"POR DEBAJO")+"</b></div></div><p class='workspace-note'>El mínimo se recalcula al inicio de cada temporada según el dinero disponible y la dificultad. Si no cumples el objetivo deportivo y económico, no desbloqueas la siguiente etapa ni recibes la recompensa.</p>"+(last&&last.financial_ok!==undefined?"<p class='workspace-note'>Último cierre: "+formatMoney(last.budget_at_close)+" frente a un mínimo de "+formatMoney(last.budget_floor)+" · "+(last.financial_ok?"Objetivo económico cumplido":"Objetivo económico incumplido")+".</p>":"")+"</div>";
  box.insertAdjacentHTML("afterbegin",scenarioPanel);
+ box.insertAdjacentHTML("beforeend",financePanel);
 
 };
 </script>
