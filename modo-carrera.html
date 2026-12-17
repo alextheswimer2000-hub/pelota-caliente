@@ -322,7 +322,7 @@ async function loadClubPreview(){
  selectedClub=club;$("clubPreview").textContent="Cargando plantilla de "+club.name+"…";
  const {data:players,error}=await db.from("career_players").select("id,name,position,nationality,birth_date,photo_url,photo_rights_status,secondary_positions,metadata").eq("current_club_id",id).eq("active",true).order("name");
  if(error){$("clubPreview").textContent="No se pudo cargar la plantilla: "+error.message;return}
- selectedPlayers=(players||[]).filter(p=>p.position);
+ selectedPlayers=players||[];
  if(selectedPlayers.length){
   const ids=selectedPlayers.map(p=>p.id);
   const {data:ratings}=await db.from("career_player_ratings").select("player_id,overall,potential,game_edition,rights_status,is_verified").in("player_id",ids).eq("game_edition","EA FC 26").eq("is_verified",true).in("rights_status",["licensed","permission","public_domain"]);
