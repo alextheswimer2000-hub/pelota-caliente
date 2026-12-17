@@ -166,15 +166,22 @@ def lineup_players(side_data: dict[str,Any]) -> list[dict[str,Any]]:
             if raw_pos is None and group in ("subs","bench"):
                 raw_pos=item.get("position_id")
             pos=position(raw_pos)
-            if not pos:
-                if group in ("subs","bench"):
+            # PitchAPI proporciona coordenadas normalizadas del jugador en la alineación.
+            # Cuando están disponibles, refinan la demarcación general a una posición de campo.
+            try:
+                px=float(item.get("pitch_x"))
+                py=float(item.get("pitch_y"))
+                if px<=0.18:
+                    pos="POR"
+                elif px<=0.43:
+                    pos="LI" if py>=0.78 else "LD" if py<=0.22 else "DFC"
+                elif px<=0.68:
+                    pos="MI" if py>=0.78 else "MD" if py<=0.22 else "MC"
+                else:
+                    pos="EI" if py>=0.78 else "ED" if py<=0.22 else "DC"
+            except (TypeError,ValueError):
+                if not pos and group in ("subs","bench"):
                     pos={0:"POR",1:"DFC",2:"MC",3:"DC"}.get(item.get("position_id"))
-                if not pos:
-                    try:
-                        px=float(item.get("pitch_x"))
-                        pos="POR" if px<=0.18 else "DFC" if px<=0.42 else "MC" if px<=0.68 else "DC"
-                    except (TypeError,ValueError):
-                        pos=None
             photo=pick(player,"image_url","photo_url","image")
             if isinstance(photo,dict):
                 photo=pick(photo,"url","src")
