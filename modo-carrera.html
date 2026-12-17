@@ -113,6 +113,27 @@ body{background:#10171b;color:#e8eeeb;font-family:'DM Sans',sans-serif}
 .empty{border-radius:4px;border-color:#45564d}
 @media(max-width:1000px){.sidebar{width:185px}.main{margin-left:185px}}
 @media(max-width:680px){.sidebar{width:auto;padding:11px}.main{margin:0;padding:12px 10px 30px}.hero{padding:17px 15px}.hero h1{font-size:35px}.module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mode-grid{grid-template-columns:1fr}}
+.management-workspace{display:grid;gap:12px}
+.workspace-tabs{display:flex;gap:5px;flex-wrap:wrap;border-bottom:1px solid #35443f;padding-bottom:9px}
+.workspace-tabs button{border:1px solid #40504a;background:#202c30;color:#c3d0c8;padding:8px 11px;border-radius:4px;font-size:8px;font-weight:800;letter-spacing:.6px}
+.workspace-tabs button.active{background:#35563c;border-color:#78a87e;color:#f1fff2}
+.workspace-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.workspace-kpi{padding:10px;background:#202d31;border:1px solid #3a4b45;border-radius:4px}
+.workspace-kpi small{display:block;color:#9cad9f;font-size:7px;text-transform:uppercase}
+.workspace-kpi b{display:block;font:700 23px 'Barlow Condensed';margin-top:4px}
+.workspace-table{width:100%;border-collapse:collapse;font-size:9px}
+.workspace-table th{text-align:left;color:#9cad9f;font-size:7px;letter-spacing:.7px;padding:8px;border-bottom:1px solid #40504a}
+.workspace-table td{padding:8px;border-bottom:1px solid #2c3936}
+.workspace-table tr:nth-child(even){background:#ffffff05}
+.workspace-table .rating{font:700 15px 'Barlow Condensed';color:#d9d4a0}
+.workspace-scroll{overflow:auto}
+.fixture-row{display:grid;grid-template-columns:1fr auto 1fr;gap:9px;align-items:center;padding:10px;border-bottom:1px solid #33433c;font-size:9px}
+.fixture-row .score{font:700 18px 'Barlow Condensed';color:#e4e9e5;text-align:center;min-width:55px}
+.fixture-row .away{text-align:right}
+.workspace-actions{display:flex;gap:7px;flex-wrap:wrap}
+.workspace-actions button{border-radius:4px}
+.workspace-note{color:#9eafa5;font-size:8px;line-height:1.6}
+@media(max-width:680px){.workspace-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.workspace-table{min-width:520px}}
 @media(max-width:390px){.module-grid{grid-template-columns:1fr}}
 </style>
 </head>
@@ -187,7 +208,14 @@ body{background:#10171b;color:#e8eeeb;font-family:'DM Sans',sans-serif}
    <button class="btn" style="width:100%;margin-top:12px" id="createSave">CREAR PARTIDA ↗</button>
    <div class="status" id="saveMsg" aria-live="polite"></div>
   </section>
-  <section class="panel span-12" id="modulos">
+  <section class="panel span-12 hidden" id="careerWorkspace">
+  <div class="panel-head"><div><h2 id="workspaceTitle">DESPACHO DEL CLUB</h2><span class="panel-kicker" id="workspaceSubtitle">TU PROYECTO DEPORTIVO</span></div><button class="btn secondary" id="closeWorkspace">CERRAR</button></div>
+  <div class="workspace-tabs" id="workspaceTabs">
+   <button class="active" data-tab="overview">RESUMEN</button><button data-tab="squad">PLANTILLA</button><button data-tab="calendar">CALENDARIO</button><button data-tab="tactics">TÁCTICAS</button><button data-tab="league">CLASIFICACIÓN</button>
+  </div>
+  <div id="workspaceContent" class="management-workspace"></div>
+ </section>
+ <section class="panel span-12" id="modulos">
    <div class="panel-head"><h2>Centro de gestión</h2><span class="panel-kicker">DEPARTAMENTOS DEL CLUB</span></div>
    <div class="module-grid">
     <article class="module" id="plantilla"><b>♙ Plantilla y análisis</b><p>Fichas individuales, media general, potencial, atributos, edad, contratos y fotografías verificadas.</p></article>
