@@ -73,8 +73,10 @@ def main():
             print(f"FIXTURE_SAMPLE | {label} | NO_EN_CATALOGO")
             continue
         lid=league.get("id")
-        season=str(val(league.get("current_season") or league.get("season") or (league.get("seasons") or [""])[0]))
         try:
+            detail=get(f"/leagues/{lid}")
+            if isinstance(detail,dict) and isinstance(detail.get("league"),dict): detail=detail["league"]
+            season=str(val(detail.get("season") or detail.get("current_season") or league.get("current_season") or league.get("season") or ""))
             payload=get(f"/leagues/{lid}/matches?season={season}&status=all")
             matches=rows(payload)
             print(f"FIXTURE_SAMPLE | {label} | total={len(matches)} | season={season}")
@@ -89,7 +91,6 @@ def main():
                     starters=rows(side_data.get("starters"),("players","items")) if isinstance(side_data,dict) else []
                     bench=rows(side_data.get("subs") or side_data.get("bench"),("players","items")) if isinstance(side_data,dict) else []
                     print(f"LINEUP_SHAPE | {label} | side={side} | team={team} | confirmed={side_data.get('confirmed') if isinstance(side_data,dict) else None} | starters={len(starters)} | bench={len(bench)} | starter_sample={starters[:2]}")
-                break
         except Exception as e:
             print(f"FIXTURE_ERROR | {label} | {type(e).__name__}: {e}")
     if API_FOOTBALL_KEY:
