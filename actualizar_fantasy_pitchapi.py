@@ -23,10 +23,20 @@ COMPETITIONS = {
     "champions": {"names": ("uefa champions league", "champions league"), "country": ("uefa", "europe", ""), "country_codes": ("UEFA", "")},
 }
 POSITIONS = {
-    "goalkeeper": "POR", "keeper": "POR", "goalie": "POR", "gk": "POR",
-    "defender": "DEF", "defence": "DEF", "defense": "DEF", "df": "DEF",
-    "midfielder": "MED", "midfield": "MED", "mid": "MED",
-    "attacker": "DEL", "forward": "DEL", "striker": "DEL", "fw": "DEL",
+    "goalkeeper": "POR", "goal keeper": "POR", "keeper": "POR", "goalie": "POR",
+    "gk": "POR", "portero": "POR", "portera": "POR", "g": "POR", "0": "POR",
+    "defender": "DEF", "defence": "DEF", "defense": "DEF", "def": "DEF", "df": "DEF",
+    "centre-back": "DEF", "center-back": "DEF", "centre back": "DEF", "center back": "DEF",
+    "full-back": "DEF", "fullback": "DEF", "left-back": "DEF", "right-back": "DEF",
+    "wing-back": "DEF", "wingback": "DEF", "cb": "DEF", "lb": "DEF", "rb": "DEF",
+    "lwb": "DEF", "rwb": "DEF", "d": "DEF", "1": "DEF",
+    "midfielder": "MED", "midfield": "MED", "mid": "MED", "central midfield": "MED",
+    "defensive midfield": "MED", "attacking midfield": "MED", "cm": "MED", "dm": "MED",
+    "am": "MED", "lm": "MED", "rm": "MED", "m": "MED", "2": "MED",
+    "attacker": "DEL", "forward": "DEL", "striker": "DEL", "centre-forward": "DEL",
+    "center-forward": "DEL", "second striker": "DEL", "winger": "DEL",
+    "left wing": "DEL", "right wing": "DEL", "cf": "DEL", "st": "DEL",
+    "fw": "DEL", "f": "DEL", "3": "DEL",
 }
 SESSION = requests.Session()
 SESSION.headers.update({"User-Agent": "PelotaCalienteFantasy/1.0"})
@@ -151,11 +161,15 @@ def supabase_request(table: str, method: str = "GET", params: dict[str, str] | N
 
 
 def normalize_position(value: Any) -> str | None:
-    raw = text_value(value).strip().casefold()
+    if isinstance(value, dict):
+        value = value.get("name") or value.get("label") or value.get("value") or value.get("display_name") or value.get("id")
+    raw = text_value(value).strip().casefold().replace("_", " ").replace("/", "-")
     if not raw:
         return None
+    if raw in POSITIONS:
+        return POSITIONS[raw]
     for term, short in POSITIONS.items():
-        if term in raw:
+        if len(term) > 1 and term in raw:
             return short
     return None
 
