@@ -9,7 +9,6 @@ import os, re, time
 from datetime import datetime, timezone
 from typing import Any
 import requests
-from bs4 import BeautifulSoup
 
 BASE="https://api.pitchapi.dev/v1"
 KEY=os.environ["PITCHAPI_API_KEY"].strip()
@@ -30,8 +29,7 @@ TARGETS=[
  {"slug":"primeiraliga","name":"Primeira Liga","country":"POR","countries":["POR","PRT"],"tier":1,"terms":["primeira liga","liga portugal"]},
  {"slug":"eredivisie","name":"Eredivisie","country":"NED","countries":["NED","NLD"],"tier":1,"terms":["eredivisie"]},
 ]
-UNAVAILABLE={"slug":"primera-rfef","name":"Primera RFEF","country":"ESP","terms":[]}
-
+UNAVAILABLE=
 def unwrap(x:Any)->Any:
  if isinstance(x,dict):
   if x.get("error"): raise RuntimeError(str(x["error"]))
@@ -98,70 +96,6 @@ def sb(table:str,method:str="GET",params:dict[str,str]|None=None,body:Any=None,p
  r=SESSION.request(method,f"{SB}/rest/v1/{table}",headers=headers,params=params,json=body,timeout=60)
  if not r.ok: raise RuntimeError(f"Supabase {r.status_code} {table}: {r.text[:700]}")
  return r.json() if r.text.strip() else None
-
-def scrape_rfef_group(group_id:str,slug:str,label:str)->list[dict[str,Any]]:
- url="https://rfef.es/es/clasificacion"
- params={"competition":"33836088","group":group_id,"journey":"16","season":"22"}
- response=requests.get(url,params=params,headers={"User-Agent":"Mozilla/5.0 PelotaCaliente/1.0 (+https://github.com/alextheswimer2000-hub/pelota-caliente)"},timeout=TIMEOUT)
- response.raise_for_status()
- soup=BeautifulSoup(response.text,"html.parser")
- print(f"DEBUG RFEF {label}: HTTP {response.status_code}; HTML {len(response.text)} chars; tablas {len(soup.select('table'))}; título {soup.title.get_text(strip=True) if soup.title else 'sin título'}")
- print("DEBUG RFEF SCRIPTS",[x.get("src") for x in soup.find_all("script",src=True)][-18:])
- print("DEBUG RFEF FORMS",[(x.get("id"),x.get("method"),x.get("action"),[(z.get("name"),[(o.get("value"),o.get_text(strip=True),o.has_attr("selected")) for o in z.find_all("option")[:4]]) for z in x.find_all("select")],[(z.get("name"),z.get("value"),z.get("type")) for z in x.find_all("input")]) for x in soup.find_all("form")])
- print("DEBUG RFEF IFRAMES",[(x.get("src"),x.get("id"),x.get("class")) for x in soup.find_all("iframe")])
- print("DEBUG RFEF CLASSES",[(x.name,x.get("id"),x.get("class")) for x in soup.find_all(True) if x.get("class") and any("classif" in str(k).casefold() or "stand" in str(k).casefold() for k in x.get("class"))][:25])
- for term in ("views/ajax","ajaxPageState","view-content","data-drupal-selector","api/"):
-  pos=response.text.casefold().find(term.casefold())
-  if pos>=0: print("DEBUG RFEF HTML",term,response.text[max(0,pos-180):pos+700].replace("\\n"," ")[:850])
- for term in ("CD Lugo","33836089","Clasificación","standings","dataLayer"):
-  pos=response.text.casefold().find(term.casefold())
-  if pos>=0: print("DEBUG RFEF CONTEXTO",term,response.text[max(0,pos-250):pos+700].replace("\\n"," ")[:950])
- found=[]
- for tr in soup.select("table tr"):
-  cells=tr.find_all("td")
-  if len(cells)<10: continue
-  values=[cell.get_text(" ",strip=True) for cell in cells]
-  if not values[0].strip().isdigit(): continue
-  # Tabla oficial RFEF: posición, escudo, equipo, puntos, PJ, G, E, P, GF, GC.
-  name=values[2].strip() if len(values)>2 else ""
-  nums=values[3:10]
-  if not name or len(nums)<7: continue
-  try:
-   position,points,played,won,drawn,lost,gf,ga=(int(values[i].replace(".","")) for i in (0,3,4,5,6,7,8,9))
-  except (ValueError,IndexError):
-   continue
-  found.append({"competition_slug":slug,"competition_name":label,"season":"2026/2027","position":position,
-   "provider_club_id":None,"club_name":name,"club_short_name":None,"logo_url":None,
-   "played":played,"won":won,"drawn":drawn,"lost":lost,"goals_for":gf,"goals_against":ga,
-   "goal_difference":gf-ga,"points":points,"form":None,"source":"RFEF · clasificación oficial",
-   "updated_at":datetime.now(timezone.utc).isoformat()})
- if len(found)<18:
-  raise RuntimeError(f"RFEF {label}: solo se han podido leer {len(found)} filas; no se publicará una tabla incompleta.")
- return found
-
-def publish_rfef_groups()->None:
- groups=[("33836089","primera-rfef-g1","Primera RFEF · Grupo 1"),("33836090","primera-rfef-g2","Primera RFEF · Grupo 2")]
- comp_rows=[]
- club_rows={}
- for group_id,slug,label in groups:
-  try:
-   rows_rfef=scrape_rfef_group(group_id,slug,label)
-  except Exception as exc:
-   print("AVISO RFEF:",label,exc)
-   continue
-  sb("football_standings","DELETE",{"competition_slug":f"eq.{slug}","season":"eq.2026/2027"})
-  sb("football_standings","POST",{"on_conflict":"competition_slug,season,club_name"},rows_rfef,"return=minimal")
-  comp_rows.append({"slug":slug,"name":label,"country_code":"ESP","tier":3,"competition_type":"league","active":True,"provider":"rfef","provider_competition_id":group_id})
-  for row in rows_rfef:
-   cid=re.sub(r"[^a-z0-9]+","-",row["club_name"].casefold()).strip("-")
-   club_rows[cid]={"provider":"rfef","provider_club_id":cid,"name":row["club_name"],"short_name":None,"country_code":"ESP","logo_url":None,"active":True,"source_updated_at":datetime.now(timezone.utc).isoformat()}
-  print(f"{label}: {len(rows_rfef)} equipos leídos de la RFEF.")
- if comp_rows:
-  sb("career_competitions","POST",{"on_conflict":"slug"},comp_rows,"resolution=merge-duplicates,return=minimal")
- if club_rows:
-  clubs=list(club_rows.values())
-  for start in range(0,len(clubs),100):
-   sb("career_clubs","POST",{"on_conflict":"provider,provider_club_id"},clubs[start:start+100],"resolution=merge-duplicates,return=minimal")
 
 def main()->None:
  catalogue=rows(pitch("/leagues"),("leagues","items","results"))
@@ -231,7 +165,5 @@ def main()->None:
   for start in range(0,len(clubs),100):
    sb("career_clubs","POST",{"on_conflict":"provider,provider_club_id"},clubs[start:start+100],"resolution=merge-duplicates,return=minimal")
  print("CLASIFICACIONES PUBLICADAS:",len(all_rows),"equipos; clubes del buscador sincronizados:",len(club_catalog))
- publish_rfef_groups()
- print("Primera RFEF: sincronización oficial por grupos desde la RFEF.")
 
 if __name__=="__main__": main()
