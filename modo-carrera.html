@@ -774,7 +774,7 @@ function standings(){
   .sort((a,b)=>(b.points||0)-(a.points||0)||goalsFor(b)-goalsFor(a)||(b.goals_for||0)-(a.goals_for||0)||a.club_name.localeCompare(b.club_name,"es"));
 }
 function clubCrestMarkup(club){
- const initials=String(club?.short_name||club?.club_name||"PC").split(/\\s+/).filter(Boolean).slice(0,2).map(x=>x[0]).join("").toUpperCase();
+ const initials=String(club?.short_name||club?.club_name||"PC").split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0]).join("").toUpperCase();
  const logo=club?.logo_url;
  return logo?'<img class="table-club-crest" src="'+escapeHtml(logo)+'" alt="Escudo de '+escapeHtml(club.club_name)+'" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\'"><span class="table-club-crest-fallback" style="display:none">'+escapeHtml(initials)+'</span>':'<span class="table-club-crest-fallback">'+escapeHtml(initials)+'</span>';
 }
