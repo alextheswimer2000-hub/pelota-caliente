@@ -188,6 +188,60 @@ def lineup_players(side_data: dict[str,Any]) -> list[dict[str,Any]]:
             })
     return found
 
+
+def player_stats_rows(payload: Any) -> list[dict[str,Any]]:
+    return list_rows(payload,("players","items","results","player_stats"))
+
+def numeric_stat(stat: dict[str,Any]) -> float | None:
+    value=stat.get("value")
+    if isinstance(value,dict):
+        value=value.get("value",value.get("count",value.get("total")))
+    if isinstance(value,bool) or value is None:
+        return None
+    try:
+        return float(value)
+    except (TypeError,ValueError):
+        return None
+
+def extract_player_stat_values(row: dict[str,Any]) -> dict[str,float]:
+    groups=row.get("stats") or row.get("statistics") or row.get("groups") or []
+    if isinstance(groups,dict):
+        groups=list(groups.values())
+    values={}
+    if not isinstance(groups,list):
+        return values
+    for group in groups:
+        if not isinstance(group,dict):
+            continue
+        items=group.get("stats") or group.get("items") or group.get("values") or []
+        if isinstance(items,dict):
+            items=list(items.values())
+        if not isinstance(items,list):
+            continue
+        for stat in items:
+            if not isinstance(stat,dict):
+                continue
+            key=str(pick(stat,"key","name","id") or "").casefold().replace("-","_").replace(" ","_")
+            value=numeric_stat(stat)
+            if value is None or not key:
+                continue
+            values[key]=values.get(key,0.0)+value
+    return values
+
+def player_id_from_stat_row(row: dict[str,Any]) -> str | None:
+    player=row.get("player") if isinstance(row.get("player"),dict) else {}
+    value=pick(row,"player_id") or pick(player,"id","player_id")
+    if value is None and str(row.get("id","")).startswith("p_"):
+        value=row.get("id")
+    return str(value) if value is not None else None
+
+def stat_value(values: dict[str,float], *keys: str) -> float | None:
+    for key in keys:
+        if key in values:
+            return values[key]
+    return None
+
+
 def main() -> None:
     catalogue=list_rows(get_pitch("/leagues"),("leagues","items","results"))
     if not catalogue:
@@ -225,6 +279,7 @@ def main() -> None:
     all_players: dict[str,dict[str,Any]]={}
     player_competitions: set[tuple[str,str,str]] = set()
     club_competitions: set[tuple[str,str,str]] = set()
+    season_stats: dict[tuple[str,str,str],dict[str,Any]] = {}
     for comp in competitions:
         if comp.get("provider")!="pitchapi":
             continue
@@ -291,6 +346,36 @@ def main() -> None:
                     player["metadata"].update({"shirt_number":person["shirt_number"],"competition_slug":slug})
                     player_competitions.add((pid,slug,comp["season"]))
                 club_competitions.add((club_key,slug,comp["season"]))
+            # Estadísticas individuales reales del encuentro: minutos, goles, asistencias,
+            # xG, xA y métricas adicionales publicadas por PitchAPI.
+            try:
+                stats_payload=get_pitch(f"/matches/{match_id}/players")
+                for stat_row in player_stats_rows(stats_payload):
+                    pid=player_id_from_stat_row(stat_row)
+                    if not pid or pid not in all_players:
+                        continue
+                    values=extract_player_stat_values(stat_row)
+                    key=(pid,slug,comp["season"])
+                    aggregate=season_stats.setdefault(key,{
+                        "appearances":0,"minutes":0,"goals":0,"assists":0,
+                        "xg_sum":0.0,"xg_count":0,"xa_sum":0.0,"xa_count":0,
+                        "rating_sum":0.0,"rating_count":0,"raw_totals":{}
+                    })
+                    aggregate["appearances"]+=1
+                    mins=stat_value(values,"minutes","minutes_played","mins")
+                    aggregate["minutes"]+=int(mins or 0)
+                    aggregate["goals"]+=int(stat_value(values,"goals","goal","goals_scored") or 0)
+                    aggregate["assists"]+=int(stat_value(values,"assists","assist") or 0)
+                    xg=stat_value(values,"xg","expected_goals")
+                    xa=stat_value(values,"xa","expected_assists")
+                    rating=stat_value(values,"rating","match_rating","performance_rating")
+                    if xg is not None: aggregate["xg_sum"]+=xg;aggregate["xg_count"]+=1
+                    if xa is not None: aggregate["xa_sum"]+=xa;aggregate["xa_count"]+=1
+                    if rating is not None: aggregate["rating_sum"]+=rating;aggregate["rating_count"]+=1
+                    for stat_key,stat_total in values.items():
+                        aggregate["raw_totals"][stat_key]=aggregate["raw_totals"].get(stat_key,0)+stat_total
+            except Exception as exc:
+                print(f"Aviso: estadísticas de jugadores no disponibles {match_id}: {exc}")
             if index % 20 == 0:
                 print(f"  {comp['name']}: {index}/{len(selected)} partidos revisados; {len(all_players)} jugadores únicos.")
         time.sleep(0.08)
@@ -399,7 +484,24 @@ def main() -> None:
             sb_request("career_player_competitions","POST",
                 {"on_conflict":"player_id,competition_slug,season"},batch,
                 "resolution=merge-duplicates,return=minimal")
-    print(f"IMPORTACIÓN COMPLETADA: {len(comp_rows)} competiciones; {len(club_map)} clubes; {len(player_map)} jugadores; {len(links)} relaciones jugador/competición.")
+    stat_rows=[]
+    for (pid,slug,season),agg in season_stats.items():
+        if pid not in player_map:
+            continue
+        stat_rows.append({
+            "player_id":player_map[pid],"competition_slug":slug,"season":season,
+            "appearances":agg["appearances"],"minutes":agg["minutes"],
+            "goals":agg["goals"],"assists":agg["assists"],
+            "expected_goals":round(agg["xg_sum"],3) if agg["xg_count"] else None,
+            "expected_assists":round(agg["xa_sum"],3) if agg["xa_count"] else None,
+            "average_rating":round(agg["rating_sum"]/agg["rating_count"],2) if agg["rating_count"] else None,
+            "raw_totals":agg["raw_totals"],"source":"PitchAPI","source_updated_at":now_iso()
+        })
+    for batch in chunks(stat_rows):
+        sb_request("career_player_season_stats","POST",
+            {"on_conflict":"player_id,competition_slug,season"},batch,
+            "resolution=merge-duplicates,return=minimal")
+    print(f"IMPORTACIÓN COMPLETADA: {len(comp_rows)} competiciones; {len(club_map)} clubes; {len(player_map)} jugadores; {len(links)} relaciones; {len(stat_rows)} estadísticas de temporada.")
     print("Las imágenes se almacenan con photo_rights_status=pending; no se deben mostrar como autorizadas hasta validar los derechos.")
     print("Primera RFEF queda registrada como pendiente: PitchAPI no la incluye en el catálogo actual.")
 
