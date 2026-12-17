@@ -135,6 +135,8 @@ body{background:#10171b;color:#e8eeeb;font-family:'DM Sans',sans-serif}
 .workspace-note{color:#9eafa5;font-size:8px;line-height:1.6}
 @media(max-width:680px){.workspace-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.workspace-table{min-width:520px}}
 @media(max-width:390px){.module-grid{grid-template-columns:1fr}}
+
+.match-scoreboard{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;padding:18px;border:1px solid #40574a;background:linear-gradient(100deg,#1b2c25,#17252a);border-radius:5px}.match-team{font:800 19px 'Barlow Condensed';text-transform:uppercase}.match-team.away{text-align:right}.match-result{font:900 34px 'Barlow Condensed';color:#e6d7a2;white-space:nowrap}.match-clock{color:#9bcba0;font:800 12px 'Barlow Condensed';letter-spacing:1px}.match-feed{display:grid;gap:5px;max-height:230px;overflow:auto}.match-event{display:grid;grid-template-columns:36px 1fr;gap:8px;align-items:center;padding:8px;border-bottom:1px solid #33433c;font-size:9px}.match-event b{color:#a7d7a9;font:800 13px 'Barlow Condensed'}.match-event.goal{background:#8fc89510}.match-decision{border:1px solid #8a7847;background:#d4bd7810;border-radius:5px;padding:13px}.match-decision h3{margin:0 0 7px;font:800 18px 'Barlow Condensed'}.match-choice{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:10px}.match-choice button{border:1px solid #536b57;background:#20372a;color:#e3f0e5;border-radius:4px;padding:10px 7px;font-size:8px;font-weight:900}.match-choice button:hover{border-color:#a4d5a5;background:#2c4b35}.match-controls{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.match-controls .workspace-note{max-width:65%}@media(max-width:680px){.match-scoreboard{gap:5px;padding:12px}.match-team{font-size:14px}.match-result{font-size:28px}.match-choice{grid-template-columns:1fr}.match-controls .workspace-note{max-width:none}}
 </style>
 </head>
 <body>
@@ -225,7 +227,7 @@ body{background:#10171b;color:#e8eeeb;font-family:'DM Sans',sans-serif}
     <article class="module" id="calendario"><b>◷ Calendario y temporadas</b><p>Calendarios, ascensos, descensos, clasificación, estadísticas e historial de carrera.</p></article>
     <article class="module" id="progresion"><b>↗ Desarrollo de jugadores</b><p>Desarrollo de jóvenes, evolución de medias, potencial, forma, moral y estado físico.</p></article>
    </div>
-   <div class="notice" style="margin-top:13px">Primera fase de desarrollo: ya puedes crear y guardar una partida. La selección de clubes, las plantillas completas y el motor de partidos se activarán cuando terminemos de importar y verificar los datos. No mostramos equipos, medias ni calendarios inventados.</div>
+   <div class="notice" style="margin-top:13px">Motor jugable en desarrollo activo: crea una carrera, gestiona tu plantilla, ajusta la táctica, disputa partidos con decisiones durante el encuentro y consulta la clasificación. Las medias oficiales solo aparecen cuando existe una valoración verificada; los datos pendientes se muestran como —.</div>
   </section>
  </div>
 </main>
@@ -568,34 +570,110 @@ function formatMoney(value){
 function poisson(lambda){
  const limit=Math.exp(-lambda);let k=0,p=1;do{k++;p*=Math.random()}while(p>limit&&k<10);return k-1;
 }
+let liveMatch=null;
+function addMatchEvent(type,minute,clubId,text){
+ liveMatch.events.push({type,minute,clubId,text});
+ if(type==="goal"){if(clubId===liveMatch.home.id)liveMatch.homeGoals++;else liveMatch.awayGoals++;}
+}
+function matchStrength(clubId){
+ const list=currentCareer.players.filter(p=>p.club_id===clubId&&Number.isFinite(p.current_overall));
+ return list.length?list.reduce((sum,p)=>sum+p.current_overall,0)/list.length:60;
+}
 async function simulateNextMatch(){
  if(!currentCareer)return;
  const fixture=nextUserFixture();if(!fixture)return;
  const home=currentCareer.clubs.find(x=>x.id===fixture.home_club_id),away=currentCareer.clubs.find(x=>x.id===fixture.away_club_id);
- const average=clubId=>{
-  const list=currentCareer.players.filter(p=>p.club_id===clubId&&p.current_overall);
-  return list.length?list.reduce((sum,p)=>sum+p.current_overall,0)/list.length:60;
- };
- const homeStrength=average(home.id),awayStrength=average(away.id);
- const homeGoals=poisson(Math.max(.25,Math.min(3.2,1.35+(homeStrength-awayStrength)/22+.18)));
- const awayGoals=poisson(Math.max(.25,Math.min(3.2,1.15+(awayStrength-homeStrength)/22)));
- const {error}=await db.from("career_save_fixtures").update({status:"finished",home_score:homeGoals,away_score:awayGoals,match_state:{engine:"pelota-caliente-sim-1",home_strength:homeStrength,away_strength:awayStrength}}).eq("id",fixture.id);
- if(error){alert("No se pudo simular el partido: "+error.message);return}
+ const userClub=currentCareer.managerClub;
+ liveMatch={fixture,home,away,userClub,minute:0,homeGoals:0,awayGoals:0,
+  homeStrength:matchStrength(home.id),awayStrength:matchStrength(away.id),
+  momentum:0,events:[],decisions:[],pending:null,finished:false,
+  decisionMinutes:[20,45,65,80]};
+ addMatchEvent("chance",0,null,"El árbitro señala el inicio. ¡Comienza el partido!");
+ await renderLiveMatch();
+}
+async function renderLiveMatch(){
+ if(!liveMatch)return;
+ const m=liveMatch,homeUser=m.home.id===m.userClub.id;
+ const eventMarkup=[...m.events].reverse().map(e=>'<div class="match-event '+(e.type==="goal"?"goal":"")+'"><b>'+e.minute+'’</b><span>'+escapeHtml(e.text)+'</span></div>').join("");
+ let decision="";
+ if(m.pending){
+  decision='<div class="match-decision"><h3>'+m.pending.title+'</h3><p class="workspace-note">'+m.pending.prompt+'</p><div class="match-choice">'+m.pending.options.map(o=>'<button data-match-choice="'+o.id+'">'+o.label+'</button>').join("")+'</div></div>';
+ }
+ $("workspaceContent").innerHTML=
+  '<div class="match-scoreboard"><div><div class="match-team">'+escapeHtml(m.home.club_name)+'</div><div class="match-clock">'+(homeUser?"TU EQUIPO":"LOCAL")+'</div></div><div style="text-align:center"><div class="match-result">'+m.homeGoals+' - '+m.awayGoals+'</div><div class="match-clock">'+(m.finished?"FINAL":m.minute+"'")+'</div></div><div><div class="match-team away">'+escapeHtml(m.away.club_name)+'</div><div class="match-clock" style="text-align:right">'+(!homeUser?"TU EQUIPO":"VISITANTE")+'</div></div></div>'+
+  (decision||'<div class="match-controls"><p class="workspace-note">Minuto a minuto · cada avance simula cinco minutos. Tus decisiones modifican el rendimiento y el riesgo del equipo.</p><button class="btn" id="advanceMatch" '+(m.finished?"disabled":"")+'>AVANZAR 5 MINUTOS ↗</button></div>')+
+  '<div class="panel"><div class="panel-head"><h2>CRÓNICA DEL PARTIDO</h2><span class="panel-kicker">DIRECTO · MOTOR PC MATCH 2.0</span></div><div class="match-feed">'+(eventMarkup||'<div class="empty">El partido está a punto de comenzar.</div>')+'</div></div>'+
+  (m.finished?'<div class="workspace-actions"><button class="btn" id="backOverview">VOLVER AL DESPACHO</button></div>':'');
+ if(m.pending)$("workspaceContent").querySelectorAll("[data-match-choice]").forEach(b=>b.addEventListener("click",()=>chooseMatchDecision(b.dataset.matchChoice)));
+ $("advanceMatch")?.addEventListener("click",advanceMatch);
+ $("backOverview")?.addEventListener("click",()=>openCareer(currentCareer.save.id));
+}
+function generateMatchInterval(minute){
+ const m=liveMatch,homeUser=m.home.id===m.userClub.id;
+ const homeTactic=m.tactics||{},mentality=homeTactic.mentality||"balanced",pressing=homeTactic.pressing||"medium";
+ const tacticalBoost=homeUser?(mentality==="attacking"||mentality==="positive"?.014:0)+(pressing==="high"?.006:0):0;
+ const homeMomentum=(homeUser?m.momentum:-m.momentum);
+ const homeChance=Math.max(.018,Math.min(.13,.055+(m.homeStrength-m.awayStrength)*.0012+homeMomentum*.018+tacticalBoost));
+ const awayChance=Math.max(.018,Math.min(.13,.052+(m.awayStrength-m.homeStrength)*.0012-homeMomentum*.012));
+ if(Math.random()<homeChance)addMatchEvent("goal",minute,m.home.id,"⚽ ¡GOOOL de "+m.home.club_name+"! El marcador se mueve.");
+ else if(Math.random()<.19)addMatchEvent("chance",minute,m.home.id,"Llegada peligrosa de "+m.home.club_name+".");
+ if(Math.random()<awayChance)addMatchEvent("goal",minute,m.away.id,"⚽ ¡GOOOL de "+m.away.club_name+"! Gol visitante.");
+ else if(Math.random()<.18)addMatchEvent("chance",minute,m.away.id,"Ocasión para "+m.away.club_name+".");
+ if(Math.random()<.018)addMatchEvent("yellow_card",minute,Math.random()<.5?m.home.id:m.away.id,"🟨 El árbitro muestra tarjeta amarilla.");
+}
+function decisionFor(minute){
+ const title=minute===45?"DECISIÓN DEL DESCANSO":"DECISIÓN TÁCTICA · MINUTO "+minute;
+ return {title,prompt:"El partido pide una respuesta. Elige cómo quieres que juegue tu equipo durante los próximos minutos.",options:[
+  {id:"attack",label:"⚡ ADELANTAR LÍNEAS",delta:.24,description:"Más presión y más ocasiones; también más espacios atrás."},
+  {id:"balanced",label:"⚖️ MANTENER EQUILIBRIO",delta:0,description:"Mantener el plan y controlar los riesgos."},
+  {id:"protect",label:"🛡️ PROTEGER EL RESULTADO",delta:-.18,description:"Cerrar espacios y reducir riesgos, con menos llegada."}
+ ]};
+}
+async function chooseMatchDecision(id){
+ const m=liveMatch;if(!m?.pending)return;
+ const option=m.pending.options.find(o=>o.id===id);if(!option)return;
+ m.momentum=Math.max(-.6,Math.min(.6,m.momentum+option.delta));
+ m.decisions.push({minute:m.minute,decision_type:"mentality",prompt:m.pending.prompt,options:m.pending.options,selected_option:id,applied_effects:{momentum_delta:option.delta}});
+ addMatchEvent("tactical",m.minute,m.userClub.id,"📋 Decisión del entrenador: "+option.label+".");
+ m.pending=null;await renderLiveMatch();
+}
+async function advanceMatch(){
+ const m=liveMatch;if(!m||m.pending||m.finished)return;
+ const next=Math.min(90,m.minute+5);
+ for(let minute=m.minute+1;minute<=next;minute+=5)generateMatchInterval(minute);
+ m.minute=next;
+ if(m.minute===45)addMatchEvent("half_time",45,null,"⏸️ Descanso. Los equipos se marchan a vestuarios.");
+ if(m.decisionMinutes.includes(m.minute))m.pending=decisionFor(m.minute);
+ if(m.minute>=90&&!m.pending){await finishInteractiveMatch();return;}
+ await renderLiveMatch();
+}
+async function finishInteractiveMatch(){
+ const m=liveMatch;if(!m||m.finished)return;
+ m.finished=true;addMatchEvent("full_time",90,null,"🏁 Final del encuentro. "+m.home.club_name+" "+m.homeGoals+" - "+m.awayGoals+" "+m.away.club_name+".");
+ const eventRows=m.events.filter(e=>["goal","yellow_card","chance","half_time","full_time","tactical"].includes(e.type)).map(e=>({
+  save_id:currentCareer.save.id,fixture_id:m.fixture.id,minute:e.minute,event_type:e.type,club_id:e.clubId,
+  details:{text:e.text,home_score:m.homeGoals,away_score:m.awayGoals,engine:"pc-match-engine-2.0"}
+ }));
+ const decisionRows=m.decisions.map(d=>({save_id:currentCareer.save.id,fixture_id:m.fixture.id,minute:d.minute,decision_type:d.decision_type,prompt:d.prompt,options:d.options,selected_option:d.selected_option,applied_effects:d.applied_effects}));
+ if(eventRows.length){const {error}=await db.from("career_save_match_events").insert(eventRows);if(error){alert("No se pudieron guardar los eventos del partido: "+error.message);return;}}
+ if(decisionRows.length){const {error}=await db.from("career_save_match_decisions").insert(decisionRows);if(error){alert("No se pudieron guardar tus decisiones: "+error.message);return;}}
+ const {error:fixtureError}=await db.from("career_save_fixtures").update({status:"finished",home_score:m.homeGoals,away_score:m.awayGoals,match_state:{engine:"pc-match-engine-2.0",decisions:m.decisions,events:m.events}}).eq("id",m.fixture.id);
+ if(fixtureError){alert("No se pudo guardar el resultado: "+fixtureError.message);return;}
  const updateClub=async(team,scored,conceded)=>{
   const win=scored>conceded,draw=scored===conceded;
-  const {error:e}=await db.from("career_save_clubs").update({
+  const {error}=await db.from("career_save_clubs").update({
    played:(team.played||0)+1,wins:(team.wins||0)+(win?1:0),draws:(team.draws||0)+(draw?1:0),
    losses:(team.losses||0)+(!win&&!draw?1:0),goals_for:(team.goals_for||0)+scored,
    goals_against:(team.goals_against||0)+conceded,points:(team.points||0)+(win?3:draw?1:0)
   }).eq("id",team.id);
-  if(e)throw new Error(e.message);
+  if(error)throw new Error(error.message);
  };
  try{
-  await updateClub(home,homeGoals,awayGoals);await updateClub(away,awayGoals,homeGoals);
-  await db.from("career_saves").update({game_date:fixture.kickoff_at.slice(0,10)}).eq("id",currentCareer.save.id);
-  await openCareer(currentCareer.save.id);
-  alert(home.club_name+" "+homeGoals+" - "+awayGoals+" "+away.club_name);
- }catch(e){alert("El resultado se ha guardado, pero no se pudo actualizar la clasificación: "+e.message)}
+  await updateClub(m.home,m.homeGoals,m.awayGoals);await updateClub(m.away,m.awayGoals,m.homeGoals);
+  await db.from("career_saves").update({game_date:m.fixture.kickoff_at.slice(0,10)}).eq("id",currentCareer.save.id);
+  alert("Final: "+m.home.club_name+" "+m.homeGoals+" - "+m.awayGoals+" "+m.away.club_name+". La clasificación se ha actualizado.");
+  liveMatch=null;await openCareer(currentCareer.save.id);
+ }catch(error){alert("El resultado se ha guardado, pero hubo un problema actualizando la clasificación: "+error.message);}
 }
 async function saveCareerTactics(){
  const club=currentCareer.managerClub;
