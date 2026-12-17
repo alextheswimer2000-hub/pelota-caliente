@@ -121,14 +121,14 @@ const FAVORITE_TEAM_KEY="pelota-caliente-favorite-team";
 const FAVORITE_TEAM_SUPABASE_URL="https://dhqyayfjthubyauxfndv.supabase.co";
 const FAVORITE_TEAM_SUPABASE_KEY="sb_publishable_s1ArZIg0iegOt8P9fMtosQ_6mXC48ls";
 let favoriteTeamOnHome=null;
-function normalizeTeamText(value){return (value||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLocaleLowerCase("es").replace(/[^a-z0-9]+/g," ").trim()}
+function normalizeTeamText(value){return (value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("es").replace(/[^a-z0-9]+/g," ").trim()}
 function teamAliases(team){
  const raw=[team.name,team.short_name].filter(Boolean);
  const aliases=[];
  raw.forEach(value=>{
   const normalized=normalizeTeamText(value);
   if(normalized.length>=4)aliases.push(normalized);
-  const simplified=normalized.replace(/\\b(cf|fc|sc|ac|sd|ud|cd|sad|club|de futbol|futbol club|football club)\\b/g," ").replace(/\\s+/g," ").trim();
+  const simplified=normalized.replace(/\b(cf|fc|sc|ac|sd|ud|cd|sad|club|de futbol|futbol club|football club)\b/g," ").replace(/\s+/g," ").trim();
   if(simplified.length>=4)aliases.push(simplified);
  });
  return [...new Set(aliases)];
