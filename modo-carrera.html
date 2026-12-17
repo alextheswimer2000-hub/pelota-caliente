@@ -716,14 +716,14 @@ async function finishInteractiveMatch(){
     const fitness=Math.max(35,Math.min(100,Number(p.fitness??100)-(played?7:2)));
     const morale=Math.max(20,Math.min(100,Number(p.morale??75)+(won?4:drawn?1:-4)+(played?1:0)));
     const update={fitness,morale};
-    if(Number(p.age)<=23&&Number(p.current_overall)>0&&Number(p.potential)>Number(p.current_overall)){
+    if(Number(p.age)>0&&Number(p.age)<=23&&Number(p.current_overall)>0&&Number(p.potential)>Number(p.current_overall)){
      const development={...(p.development||{})};
      const points=Number(development.progress_points||0)+(played?18:10);
      if(points>=100){
       update.current_overall=Math.min(Number(p.potential),Number(p.current_overall)+1);
       const focus=development.training_focus||"balanced";
       const attr=focus==="technical"?"dribbling":focus==="physical"?"physicality":focus==="tactical"?"defending":focus==="goalkeeping"?"goalkeeping":null;
-      if(attr&&Number(p[attr])<99)update[attr]=Math.min(99,Number(p[attr]||0)+1);
+      if(attr&&p[attr]!=null&&Number(p[attr])<99)update[attr]=Math.min(99,Number(p[attr])+1);
       development.progress_points=points-100;
      }else development.progress_points=points;
      update.development=development;
@@ -797,7 +797,7 @@ async function generateYouthIntake(){
  if(count<=0){alert("Ya tienes el máximo de 12 canteranos en esta hornada.");return;}
  const first=["Adrián","Hugo","Mateo","Daniel","Pablo","Álvaro","Leo","Nicolás","Marcos","Iker","Sergio","Bruno","Enzo","Dylan","Mario","Gabriel"];
  const last=["Serrano","Molina","Vega","Navarro","Cabrera","Santos","Romero","Castro","Ortega","Fuentes","Prieto","Campos","Méndez","Iglesias","Reyes","Gil"];
- const positions=["POR","DFC","MC","DC","LI","LD","MCD","MCO","EI","ED"];
+ const positions=["POR","DFC","MC","DC"];
  const wages=[],rows=[];
  for(let i=0;i<count;i++){
   const age=16+Math.floor(Math.random()*3),overall=48+Math.floor(Math.random()*14),potential=Math.min(92,overall+12+Math.floor(Math.random()*20));
