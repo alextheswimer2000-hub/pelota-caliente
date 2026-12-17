@@ -11,6 +11,7 @@ import random
 import re
 import sys
 import time
+import unicodedata
 from datetime import datetime, timezone
 from typing import Any
 
@@ -52,6 +53,27 @@ PROFILE_POSITION_IDS = {
     105: "DEL", 106: "DEL", 115: "DEL",
 }
 BENCH_POSITION_IDS = {0: "POR", 1: "DEF", 2: "MED", 3: "DEL"}
+
+
+def player_name_key(value: Any) -> str:
+    raw = unicodedata.normalize("NFKD", text_value(value).casefold())
+    return "".join(ch for ch in raw if not unicodedata.combining(ch)).strip()
+
+
+# Correcciones contrastadas con fichas oficiales y bases de datos de competición
+# para roles híbridos que un ID genérico no representa bien.
+PLAYER_POSITION_OVERRIDES = {
+    "aliou dieng": "MED", "harvey elliott": "MED",
+    "jonathan asp jensen": "MED", "riki rodriguez": "MED",
+    "johan manzambi": "MED", "mason greenwood": "DEL",
+    "mikel oyarzabal": "DEL", "diego gomez": "MED",
+    "eberechi eze": "MED", "emiliano buendia": "MED",
+    "estevao": "MED", "iliman ndiaye": "DEL",
+    "jack clarke": "DEL", "kevin schade": "DEL",
+    "maxim de cuyper": "DEF", "omar marmoush": "DEL",
+    "yoane wissa": "DEL", "raphinha": "DEL",
+    "vinicius junior": "DEL", "gabriel jesus": "DEL",
+}
 
 
 def normalize_profile_position(value: Any) -> str | None:
@@ -495,13 +517,18 @@ def main() -> None:
         stats_rows = []
         for profile_index, (pid, item) in enumerate(player_pool.items()):
             profile = player_profile(pid)
+            name = text_value(profile.get("name")) or item["name"]
             raw_position = (
                 profile.get("position") or profile.get("position_name") or
                 profile.get("position_code") or profile.get("role") or
                 profile.get("position_id") or item.get("position")
             )
-            position = item.get("position") or normalize_profile_position(raw_position)
-            if profile_index < 60:
+            position = (
+                PLAYER_POSITION_OVERRIDES.get(player_name_key(name))
+                or item.get("position")
+                or normalize_profile_position(raw_position)
+            )
+            if profile_index < 10:
                 print(
                     "Diagnóstico de ficha:",
                     {"player": item.get("name"), "profile_keys": sorted(profile.keys()),
@@ -514,7 +541,6 @@ def main() -> None:
             if not position:
                 print(f"Aviso: se omite {item['name']} porque PitchAPI no identifica su posición.")
                 continue
-            name = text_value(profile.get("name")) or item["name"]
             photo = profile.get("image_url") or profile.get("photo_url") or profile.get("image")
             if isinstance(photo, dict):
                 photo = photo.get("url") or photo.get("src")
@@ -599,7 +625,7 @@ def main() -> None:
             } for x in offers]
             supabase_request("market_listings", "POST",
                              {"on_conflict": "competition_slug,market_day,player_id"},
-                             listings, "resolution=ignore-duplicates,return=minimal")
+                             listings, "resolution=merge-duplicates,return=minimal")
         print(f"{slug}: {len(player_rows)} futbolistas, {len(resolved_stats)} fichas de temporada, {len(offers)} nuevas ofertas.")
 
     print("Sincronización PitchAPI finalizada. No se han calculado puntos Fantasy: falta validar las claves de estadísticas del proveedor con datos reales.")
