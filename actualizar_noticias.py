@@ -4,10 +4,20 @@ from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 
 FUENTES = [
-    ("Marca", "https://e00-marca.uecdn.es/rss/futbol/primera-division.xml"),
+
+FUENTES = [
+    ("Marca España", "https://e00-marca.uecdn.es/rss/futbol/primera-division.xml"),
     ("AS", "https://feeds.as.com/mrss-s/pages/as/site/as.com/section/futbol/"),
     ("Mundo Deportivo", "https://www.mundodeportivo.com/rss/futbol.xml"),
+
+    ("Premier League - BBC", "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml"),
+    ("Premier League - Sky", "https://www.skysports.com/rss/11661"),
+    ("Premier League - Marca", "https://e00-us-marca.uecdn.es/rss/soccer/premier-league.xml"),
+
+    ("Liga Argentina", "https://e00-us-marca.uecdn.es/rss/soccer/argentina.xml"),
+    ("Liga MX", "https://e00-us-marca.uecdn.es/rss/soccer/liga-mx.xml"),
 ]
+
 
 noticias = []
 vistos = set()
