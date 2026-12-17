@@ -20,7 +20,7 @@ main{max-width:1180px;margin:auto;padding:22px 18px 55px}.hero{padding:25px 28px
 <section id="calendarPanel" class="panel"><div class="toolbar"><select id="country"><option value="all">Todos los países</option><option value="ESP" selected>España</option><option value="ENG">Inglaterra</option><option value="GER">Alemania</option><option value="ITA">Italia</option><option value="FRA">Francia</option><option value="NED">Países Bajos</option><option value="POR">Portugal</option><option value="INT">Europa / Internacional</option></select><select id="competition"><option value="all">Todas las competiciones</option></select><button class="active" data-filter="all">Todos</button><button data-filter="scheduled">Próximos</button><button data-filter="finished">Finalizados</button><div class="navmonth"><button id="prev">‹</button><strong id="monthLabel"></strong><button id="next">›</button><button id="today">HOY</button></div></div>
 <div class="legend"><span><i class="dot"></i>Próximo partido</span><span><i class="dot done"></i>Finalizado</span><span><i class="dot fav"></i>Tu equipo</span></div><div class="month" id="monthGrid"></div><div class="list" id="matchList"></div></section>
 <section id="favoritePanel" class="panel" hidden><div class="favoritebox"><div><strong>⭐ ¿Quieres seguir a un club?</strong><p>Es opcional. Si no eliges ninguno, el calendario general seguirá mostrando todos los partidos.</p></div><select id="favoriteTeam"><option value="">Selecciona tu equipo favorito</option></select></div><div id="favoriteMatches"></div></section>
-<div class="foot" id="updated">Cargando calendario…</div><div class="foot">Datos de fútbol proporcionados por <a href="https://www.football-data.org/" target="_blank" rel="noopener noreferrer">Football-Data.org</a>. La cobertura depende de cada competición y el plan gratuito puede ofrecer datos con retraso; no es un marcador en directo.</div>
+<div class="foot" id="updated">Cargando calendario…</div><div class="foot">Datos internacionales: <a href="https://www.football-data.org/" target="_blank" rel="noopener noreferrer">Football-Data.org</a>. Fútbol español: <a href="https://www.bdfutbol.com/" target="_blank" rel="noopener noreferrer">BDFutbol</a> vía RapidAPI. Las categorías inferiores se actualizan por lotes y la cobertura depende de la competición; no es un marcador en directo.</div>
 </main>
 <script>
 const $=id=>document.getElementById(id),root=$("monthGrid"),list=$("matchList"),comp=$("competition"),country=$("country"),favSelect=$("favoriteTeam");
@@ -42,5 +42,21 @@ document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>setTab(b.dataset.tab)
 $("prev").onclick=()=>{month=new Date(month.getFullYear(),month.getMonth()-1,1);renderMonth()};$("next").onclick=()=>{month=new Date(month.getFullYear(),month.getMonth()+1,1);renderMonth()};$("today").onclick=()=>{month=new Date(new Date().getFullYear(),new Date().getMonth(),1);renderMonth()};
 country.onchange=()=>{comp.value="all";renderMonth()};comp.onchange=renderMonth;
 favSelect.onchange=()=>{favorite=favSelect.value;localStorage.setItem("pc_favorite_team",favorite);renderFavorite();renderMonth()};
-fetch("./datos_deportivos.json?v="+Date.now()).then(r=>{if(!r.ok)throw Error("La primera sincronización aún no ha publicado los datos.");return r.json()}).then(data=>{all=(data.partidos||[]).slice().sort((a,b)=>dateOf(a)-dateOf(b));const comps=new Map(),teams=new Set();all.forEach(m=>{comps.set(m.codigo_competicion,m.competicion);if(m.local)teams.add(m.local);if(m.visitante)teams.add(m.visitante)});[...comps.entries()].sort((a,b)=>a[1].localeCompare(b[1],"es")).forEach(([code,name])=>{const o=document.createElement("option");o.value=code;o.textContent=name;comp.append(o)});[...teams].sort((a,b)=>a.localeCompare(b,"es")).forEach(name=>{const o=document.createElement("option");o.value=name;o.textContent=name;favSelect.append(o)});if([...teams].includes(favorite))favSelect.value=favorite;else favorite="";$("updated").textContent="Actualizado: "+new Date(data.ultima_actualizacion).toLocaleString("es-ES")+" · "+all.length+" partidos cargados.";render()}).catch(e=>{$("updated").textContent=e.message;root.innerHTML='<div class="empty">Todavía no hay datos publicados. La página se completará cuando finalice la sincronización automática.</div>'});
-</script></body></html>
+async function readJson(path){try{const r=await fetch(path+"?v="+Date.now());return r.ok?await r.json():null}catch(_){return null}}
+Promise.all([readJson("./datos_deportivos.json"),readJson("./datos_futbol_espanol.json")]).then(([mainData,spanishData])=>{
+ const base=mainData?.partidos||[],spanish=spanishData?.partidos||[];
+ const bdfLaLiga=spanish.some(m=>m.codigo_competicion==="BDF_spain-1");
+ all=[...base.filter(m=>!(bdfLaLiga&&m.codigo_competicion==="PD")),...spanish].sort((a,b)=>dateOf(a)-dateOf(b));
+ if(!all.length)throw Error("Todavía no hay calendarios publicados. La página se completará cuando termine la sincronización de las fuentes.");
+ spanish.forEach(m=>{if(m.codigo_competicion)codes[m.codigo_competicion]="ESP"});
+ const comps=new Map(),teams=new Set();
+ all.forEach(m=>{comps.set(m.codigo_competicion,m.competicion);if(m.local)teams.add(m.local);if(m.visitante)teams.add(m.visitante)});
+ [...comps.entries()].sort((a,b)=>a[1].localeCompare(b[1],"es")).forEach(([code,name])=>{const o=document.createElement("option");o.value=code;o.textContent=name;comp.append(o)});
+ [...teams].sort((a,b)=>a.localeCompare(b,"es")).forEach(name=>{const o=document.createElement("option");o.value=name;o.textContent=name;favSelect.append(o)});
+ if([...teams].includes(favorite))favSelect.value=favorite;else favorite="";
+ const updates=[];
+ if(mainData?.ultima_actualizacion)updates.push("Fútbol internacional: "+new Date(mainData.ultima_actualizacion).toLocaleString("es-ES"));
+ if(spanishData?.ultima_actualizacion)updates.push("Fútbol español: "+new Date(spanishData.ultima_actualizacion).toLocaleString("es-ES"));
+ $("updated").textContent="Actualizado · "+all.length+" partidos · "+updates.join(" | ")+(spanishData?.errores?.length?" · Algunas competiciones no han devuelto datos.":"");
+ render();
+}).catch(e=>{$("updated").textContent=e.message;root.innerHTML='<div class="empty">Todavía no hay datos publicados. La página se completará cuando finalice la sincronización automática.</div>'});</script></body></html>
