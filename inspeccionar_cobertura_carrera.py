@@ -4,6 +4,8 @@ from __future__ import annotations
 import os
 import requests
 
+API_FOOTBALL_KEY=os.environ.get('API_FOOTBALL_API_KEY','').strip()
+
 BASE="https://api.pitchapi.dev/v1"
 KEY=os.environ["PITCHAPI_API_KEY"].strip()
 S=requests.Session()
@@ -56,6 +58,27 @@ def main():
                 print(f"DETAIL_ERROR {name}: {type(e).__name__}: {e}")
         season=val(detail.get("current_season") or detail.get("season") or season)
         print(f"LEAGUE | id={lid} | name={name} | country={country} | code={code} | season={season}")
+    if API_FOOTBALL_KEY:
+        print("API_FOOTBALL_KEY=CONFIGURADA")
+        api_session=requests.Session()
+        api_session.headers.update({"x-apisports-key":API_FOOTBALL_KEY})
+        for league_id in (140,141,299,39,40,2):
+            try:
+                response=api_session.get("https://v3.football.api-sports.io/leagues",params={"id":league_id,"season":2026},timeout=25)
+                response.raise_for_status()
+                payload=response.json()
+                for item in payload.get("response",[]):
+                    league=item.get("league",{})
+                    country=item.get("country",{})
+                    season=next((x for x in item.get("seasons",[]) if x.get("year")==2026),{})
+                    coverage=season.get("coverage",{})
+                    print(f"API_FOOTBALL | id={league.get('id')} | name={league.get('name')} | country={country.get('name')} | season=2026 | players={coverage.get('players')} | fixtures={coverage.get('fixtures')}")
+                if payload.get("errors"):
+                    print(f"API_FOOTBALL_ERROR id={league_id}: {payload['errors']}")
+            except Exception as e:
+                print(f"API_FOOTBALL_ERROR id={league_id}: {type(e).__name__}: {e}")
+    else:
+        print("API_FOOTBALL_KEY=NO_CONFIGURADA")
     print("DIAGNOSTICO_COMPLETADO")
 
 if __name__=="__main__": main()
