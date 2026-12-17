@@ -1,4 +1,4 @@
-name: Sincronizar fútbol español (BDFutbol)
+name: BDFutbol calendario español
 on:
   push:
     branches: [main]
@@ -18,7 +18,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
-      BDFUTBOL_RAPIDAPI_KEY: ${{ secrets.BDFUTBOL_RAPIDAPI_KEY }}
       BDFUTBOL_RAPIDAPI_HOST: bdfutbol.p.rapidapi.com
       BDFUTBOL_SEASON: "2026-27"
     steps:
@@ -32,12 +31,15 @@ jobs:
         run: python -m pip install --upgrade pip requests
       - name: Validar el programa
         run: python -m py_compile sincronizar_bdfutbol.py
-      - name: Consultar categorías españolas
-        if: ${{ env.BDFUTBOL_RAPIDAPI_KEY != '' }}
-        run: python sincronizar_bdfutbol.py
-      - name: Avisar si falta configurar la clave
-        if: ${{ env.BDFUTBOL_RAPIDAPI_KEY == '' }}
-        run: echo "Sincronización pendiente: falta configurar el secreto BDFUTBOL_RAPIDAPI_KEY."
+      - name: Sincronizar calendario español
+        env:
+          BDFUTBOL_RAPIDAPI_KEY: ${{ secrets.BDFUTBOL_RAPIDAPI_KEY }}
+        run: |
+          if [ -z "$BDFUTBOL_RAPIDAPI_KEY" ]; then
+            echo "Pendiente: configura el secreto BDFUTBOL_RAPIDAPI_KEY."
+          else
+            python sincronizar_bdfutbol.py
+          fi
       - name: Guardar calendario español
         run: |
           if [ -f datos_futbol_espanol.json ]; then
