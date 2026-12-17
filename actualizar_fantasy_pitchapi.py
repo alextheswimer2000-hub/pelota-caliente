@@ -44,8 +44,12 @@ POSITIONS = {
 # 3/4/105/115 = delantero; 85 = centrocampista.
 # 24-27 son las categorías generales documentadas en bases de datos de fútbol.
 PROFILE_POSITION_IDS = {
-    3: "DEL", 4: "DEL", 24: "POR", 25: "DEF", 26: "MED", 27: "DEL",
-    85: "MED", 105: "DEL", 115: "DEL",
+    1: "DEF", 2: "MED", 3: "DEL", 11: "POR",
+    32: "DEF", 35: "DEF", 37: "DEF", 38: "DEF",
+    64: "MED", 66: "MED", 68: "DEF", 71: "DEL", 72: "DEL",
+    73: "DEF", 75: "MED", 83: "MED", 84: "MED", 85: "MED",
+    87: "DEL", 95: "DEL", 103: "DEL", 104: "DEL",
+    105: "DEL", 106: "DEL", 115: "DEL",
 }
 BENCH_POSITION_IDS = {0: "POR", 1: "DEF", 2: "MED", 3: "DEL"}
 
@@ -158,7 +162,7 @@ def resolve_competition(catalogue: list[dict[str, Any]], slug: str) -> dict[str,
             country_ok = country_code == "ENG" or country in ("england", "inglaterra")
         else:
             name_ok = name in ("uefa champions league", "champions league")
-            country_ok = country_code == "UEFA" or country in ("uefa", "europe")
+            country_ok = country_code == "UEFA" or country_code.startswith("INT") or country in ("uefa", "europe")
         if name_ok and country_ok:
             candidates.append(league)
     if len(candidates) == 1:
@@ -541,7 +545,7 @@ def main() -> None:
                              resolved_stats[start:start + 100], "resolution=merge-duplicates,return=minimal")
 
         # Mercado global compartido: diez futbolistas aleatorios y precios internos
-        # calculados con datos reales de temporada. Las ofertas vendidas no se reabren.
+        # estimados con la muestra reciente de partidos disponible (no valor real de traspaso). Las ofertas vendidas no se reabren.
         # Cerrar las ofertas del día anterior para que el mercado se renueve.
         supabase_request("market_listings", "PATCH", {
             "competition_slug": f"eq.{slug}", "status": "eq.available",
