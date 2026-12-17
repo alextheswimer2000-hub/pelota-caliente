@@ -303,7 +303,10 @@ def main() -> None:
             if isinstance(profile,dict):
                 player["name"]=text(pick(profile,"name","short_name") or player["name"])
                 player["position"]=position(pick(profile,"position","position_name","position_code","position_id")) or player["position"]
-                player["photo_url"]=pick(profile,"image_url","photo_url","image") or player["photo_url"]
+                photo=pick(profile,"image_url","photo_url","image") or player["photo_url"]
+                if isinstance(photo,dict):
+                    photo=pick(photo,"url","src")
+                player["photo_url"]=photo
                 player["nationality"]=text(pick(profile,"country","nationality","country_code")) or None
                 player["birth_date"]=parse_date(pick(profile,"birth_date","date_of_birth","dob"))
                 player["metadata"].update({
@@ -336,9 +339,7 @@ def main() -> None:
     for pid,slug,season in player_competitions:
         if pid in player_map:
             links.append({"player_id":player_map[pid],"competition_slug":slug,"season":season})
-    # La tabla de relación de jugadores/competición se guarda en el catálogo maestro.
-    # La clave compuesta incluye temporada para conservar el historial.
-    # Se crea una fila por temporada; la migración añade esa relación explícita.
+    # La relación conserva la participación del jugador por competición y temporada.
     if links:
         for batch in chunks(links):
             sb_request("career_player_competitions","POST",
