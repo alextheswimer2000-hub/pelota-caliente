@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1017">
+<title>Modo Carrera | Pelota Caliente</title>
+<meta name="description" content="Construye tu carrera como entrenador o futbolista en Pelota Caliente.">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Barlow+Condensed:wght@500;600;700;800;900&display=swap');
+:root{color-scheme:dark;--bg:#0b1017;--panel:#121a24;--panel2:#172230;--line:#293646;--red:#ed394c;--gold:#e4b96c;--muted:#91a0b2;--white:#f5f7fa;--green:#60d4a0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -15%,#18304b66,transparent 34%),var(--bg);color:var(--white);font:14px 'DM Sans',sans-serif}a{color:inherit;text-decoration:none}button,input,select{font:inherit}
+.sidebar{position:fixed;inset:0 auto 0 0;width:235px;background:linear-gradient(180deg,#121c28,#0c121a);border-right:1px solid var(--line);padding:24px 15px;display:flex;flex-direction:column;z-index:5}
+.brand{display:flex;align-items:center;gap:10px;padding:0 9px 27px;font-weight:900;letter-spacing:1px}.brand-mark{width:37px;height:37px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(145deg,#fa5364,#a7142d);font-weight:900;box-shadow:0 8px 22px #ed394c44}.brand small{display:block;color:#8291a3;font-size:8px;letter-spacing:2px;margin-top:3px}
+.nav-label{padding:10px 11px;color:#627388;font-size:9px;font-weight:900;letter-spacing:1.7px}.nav{display:grid;gap:5px}.nav a{padding:11px 12px;border:1px solid transparent;border-radius:9px;color:#aab8c8;font-size:11px;font-weight:700;display:flex;gap:11px;align-items:center}.nav a span{width:17px;text-align:center}.nav a.active,.nav a:hover{background:#ed394c18;border-color:#783440;color:white}.nav a.active{box-shadow:inset 3px 0 var(--red)}
+.side-foot{margin-top:auto;border:1px solid #354354;background:#151e29;border-radius:12px;padding:13px}.side-foot b{font-size:11px}.side-foot p{color:#92a0b0;font-size:9px;line-height:1.6;margin:6px 0 0}
+.main{max-width:1500px;margin-left:235px;padding:22px clamp(16px,3vw,42px) 50px}.topbar{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:0 0 17px;margin-bottom:20px;gap:10px}.topbrand{font-weight:900;letter-spacing:1px;font-size:11px}.topbrand b{color:#ff6673}.top-actions{display:flex;align-items:center;gap:9px}.top-actions a,.user-pill{border:1px solid #344354;background:#141e29;border-radius:8px;padding:9px 12px;color:#b8c5d3;font-size:10px;font-weight:800}.user-pill{color:#fff;max-width:220px;overflow:hidden;text-overflow:ellipsis}
+.hero{position:relative;overflow:hidden;border:1px solid #37516b;border-radius:18px;padding:clamp(23px,4vw,43px);background:radial-gradient(ellipse at 82% 15%,#31577a77,transparent 36%),linear-gradient(112deg,#172b40,#17202d 62%,#211b25);margin-bottom:16px;min-height:230px}.hero:after{content:'PC';position:absolute;right:4%;bottom:-32px;color:#ffffff08;font:900 clamp(100px,18vw,220px)/1 'Barlow Condensed';pointer-events:none}.eyebrow{display:inline-flex;border:1px solid #5a7897;background:#8db6dc12;color:#b9d8f1;border-radius:99px;padding:6px 10px;font-size:8px;letter-spacing:1.8px;font-weight:900}.hero h1{font:900 clamp(38px,5vw,62px)/.93 'Barlow Condensed';letter-spacing:.3px;margin:17px 0 12px;text-transform:uppercase;max-width:760px}.hero h1 em{font-style:normal;color:#ff6574}.hero p{max-width:660px;color:#c0ccda;font-size:12px;line-height:1.75;margin:0}.hero-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.tag{padding:7px 10px;background:#0d1722a8;border:1px solid #3c5269;border-radius:7px;color:#c3d3e2;font-size:9px;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:13px}.panel{background:linear-gradient(150deg,#16212d,#111923);border:1px solid var(--line);border-radius:14px;padding:17px;min-width:0}.span-8{grid-column:span 8}.span-4{grid-column:span 4}.span-12{grid-column:span 12}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.panel h2{font:800 18px 'Barlow Condensed';text-transform:uppercase;letter-spacing:.5px;margin:0}.panel-kicker{color:#75879b;font-size:8px;font-weight:900;letter-spacing:1.5px}.muted{color:var(--muted);font-size:10px;line-height:1.65}
+.auth-grid{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end}.field label{display:block;color:#8e9db0;font-size:9px;font-weight:800;margin-bottom:6px}.field input,.field select{width:100%;border:1px solid #354658;border-radius:8px;background:#0b131d;color:white;padding:11px 12px;outline:none}.field input:focus,.field select:focus{border-color:#e34b5b;box-shadow:0 0 0 3px #ed394c18}
+.btn{border:0;border-radius:8px;background:linear-gradient(110deg,#f04a5c,#bd263c);color:white;padding:11px 14px;font-size:9px;font-weight:900;letter-spacing:.5px;cursor:pointer;transition:.18s}.btn:hover{filter:brightness(1.13);transform:translateY(-1px)}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}.btn.secondary{background:#243344;border:1px solid #3a4b5e;color:#d9e3ed}
+.auth-note{color:#8e9db0;font-size:9px;margin:10px 0 0}.notice{border:1px solid #725c38;background:#d6a64b12;color:#dfc58e;padding:12px;border-radius:9px;font-size:10px;line-height:1.6}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-bottom:13px}.stat{padding:13px;border:1px solid #2b3a4b;border-radius:11px;background:linear-gradient(145deg,#1b2938,#141e2a)}.stat small{display:block;color:#8ea0b3;font-size:8px;letter-spacing:1px;font-weight:900;text-transform:uppercase}.stat b{display:block;font:800 25px 'Barlow Condensed';margin-top:7px}.stat em{display:block;color:#75879b;font-style:normal;font-size:8px;margin-top:2px}
+.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:13px 0}.mode{position:relative;border:1px solid #35495e;background:linear-gradient(145deg,#1b2b3b,#131c27);border-radius:11px;padding:14px;cursor:pointer;transition:.18s}.mode input{position:absolute;opacity:0}.mode:has(input:checked){border-color:#ed5967;box-shadow:inset 0 0 0 1px #ed5967,0 8px 22px #0003;background:linear-gradient(145deg,#38232e,#1b202b)}.mode strong{display:block;font:800 19px 'Barlow Condensed';text-transform:uppercase}.mode small{display:block;color:#92a2b3;font-size:9px;line-height:1.55;margin-top:6px}
+.saves{display:grid;gap:8px}.save-row{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid #2c3b4b;border-radius:10px;padding:12px;background:#0f1822}.save-row strong{display:block;font-size:11px}.save-row small{display:block;color:#8fa0b1;font-size:9px;margin-top:5px}.save-status{color:#7ed7ac;font-size:8px;font-weight:900;letter-spacing:1px}
+.empty{border:1px dashed #35475b;border-radius:10px;padding:17px;color:#8fa0b1;text-align:center;font-size:10px;line-height:1.6}
+.module-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.module{border:1px solid #2d3d4e;border-radius:10px;background:#111b26;padding:13px;min-height:100px}.module b{display:block;font:800 16px 'Barlow Condensed';text-transform:uppercase;margin-bottom:6px}.module p{margin:0;color:#8d9daf;font-size:9px;line-height:1.55}
+#authPanel,#accountPanel{margin-bottom:13px}.hidden{display:none!important}.status{font-size:9px;color:#91a0b2;min-height:14px;margin-top:8px}
+@media(max-width:1000px){.sidebar{width:190px}.main{margin-left:190px}.span-8,.span-4{grid-column:span 12}.module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.sidebar{position:relative;width:auto;height:auto;inset:auto;padding:13px;display:block;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:0 5px 12px}.nav-label,.side-foot{display:none}.nav{display:flex;overflow:auto;gap:5px}.nav a{white-space:nowrap;padding:9px}.main{margin:0;padding:14px 12px 35px}.topbar{margin-bottom:14px}.hero{min-height:0;padding:22px 18px}.hero h1{font-size:42px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.auth-grid{grid-template-columns:1fr}.mode-grid{grid-template-columns:1fr}.module-grid{grid-template-columns:1fr}.panel{padding:14px}}
+</style>
+</head>
+<body>
+<aside class="sidebar">
+ <div class="brand"><div class="brand-mark">PC</div><div>PELOTA CALIENTE<small>MODO CARRERA</small></div></div>
+ <div class="nav-label">CENTRO DE CARRERA</div>
+ <nav class="nav">
+  <a class="active" href="#inicio"><span>▦</span> Resumen</a>
+  <a href="#mis-carreras"><span>◷</span> Mis carreras</a>
+  <a href="#modulos"><span>♜</span> Centro de gestión</a>
+  <a href="./index.html"><span>⌂</span> Periódico</a>
+  <a href="./fantasy.html"><span>🃏</span> Fantasy</a>
+ </nav>
+ <div class="side-foot"><b>EL FÚTBOL LO DECIDES TÚ</b><p>Construye un proyecto, toma decisiones y escribe tu propia historia temporada tras temporada.</p></div>
+</aside>
+<main class="main" id="inicio">
+ <div class="topbar"><div class="topbrand">PELOTA <b>CALIENTE</b> <span style="color:#718297">/ CAREER HUB</span></div><div class="top-actions"><a href="./index.html">← Periódico</a><span class="user-pill" id="userLabel">Sin iniciar sesión</span></div></div>
+ <section class="hero">
+  <div class="eyebrow">⚽ SIMULADOR DE FÚTBOL · TEMPORADA 2026/27</div>
+  <h1>Tu club. Tus decisiones.<br><em>Tu historia.</em></h1>
+  <p>Gestiona un equipo como director deportivo y entrenador, o crea un futbolista y lleva su carrera hasta la élite. Plantillas, medias numéricas, mercado, tácticas y partidos en los que tus decisiones importan.</p>
+  <div class="hero-meta"><span class="tag">MEDIAS 1–99</span><span class="tag">MODO MANAGER</span><span class="tag">MODO JUGADOR</span><span class="tag">PARTIDOS INTERACTIVOS</span></div>
+ </section>
+ <section id="authPanel" class="panel">
+  <div class="panel-head"><h2>Accede a tu carrera</h2><span class="panel-kicker">CUENTA PELOTA CALIENTE</span></div>
+  <div class="auth-grid">
+   <div class="field"><label for="email">CORREO ELECTRÓNICO</label><input id="email" type="email" autocomplete="email" placeholder="tu@email.com"></div>
+   <div class="field"><label for="password">CONTRASEÑA</label><input id="password" type="password" autocomplete="current-password" placeholder="Mínimo 6 caracteres"></div>
+   <div style="display:flex;gap:7px"><button class="btn" id="login">ENTRAR</button><button class="btn secondary" id="signup">REGISTRARME</button></div>
+  </div>
+  <p class="auth-note">Puedes usar la misma cuenta de Pelota Caliente Fantasy.</p><div class="status" id="authMsg" aria-live="polite"></div>
+ </section>
+ <section id="accountPanel" class="panel hidden">
+  <div class="panel-head"><h2>Tu despacho</h2><button class="btn secondary" id="logout">CERRAR SESIÓN</button></div>
+  <div class="stats">
+   <div class="stat"><small>Carreras guardadas</small><b id="saveCount">0</b><em>Tu historial</em></div>
+   <div class="stat"><small>Temporada inicial</small><b>26/27</b><em>Calendario de lanzamiento</em></div>
+   <div class="stat"><small>Modos</small><b>02</b><em>Manager y jugador</em></div>
+   <div class="stat"><small>Media futbolista</small><b>1–99</b><em>Escala numérica</em></div>
+  </div>
+ </section>
+ <div class="grid">
+  <section class="panel span-8" id="mis-carreras">
+   <div class="panel-head"><h2>Mis carreras</h2><span class="panel-kicker">PARTIDAS GUARDADAS</span></div>
+   <div class="saves" id="saveList"><div class="empty">Inicia sesión para ver y crear tus carreras.</div></div>
+  </section>
+  <section class="panel span-4" id="nueva-carrera">
+   <div class="panel-head"><h2>Nueva carrera</h2><span class="panel-kicker">NUEVA PARTIDA</span></div>
+   <div class="field"><label for="saveName">NOMBRE DE LA CARRERA</label><input id="saveName" maxlength="48" placeholder="Mi camino a la gloria"></div>
+   <div class="mode-grid">
+    <label class="mode"><input type="radio" name="mode" value="manager" checked><strong>♜ Manager</strong><small>Elige club, dirige la plantilla, ficha y compite por títulos.</small></label>
+    <label class="mode"><input type="radio" name="mode" value="player"><strong>⚡ Jugador</strong><small>Crea tu futbolista, entrena, progresa y lucha por un puesto.</small></label>
+   </div>
+   <div class="field"><label for="difficulty">DIFICULTAD</label><select id="difficulty"><option value="normal">Normal</option><option value="easy">Fácil</option><option value="hard">Difícil</option></select></div>
+   <button class="btn" style="width:100%;margin-top:12px" id="createSave">CREAR PARTIDA ↗</button>
+   <div class="status" id="saveMsg" aria-live="polite"></div>
+  </section>
+  <section class="panel span-12" id="modulos">
+   <div class="panel-head"><h2>Centro de gestión</h2><span class="panel-kicker">ARQUITECTURA DEL JUEGO</span></div>
+   <div class="module-grid">
+    <article class="module"><b>♙ Plantillas y medias</b><p>Fichas individuales, media general, potencial, atributos, edad, contratos y fotografías verificadas.</p></article>
+    <article class="module"><b>⇄ Mercado de fichajes</b><p>Ojeadores, ofertas, negociaciones, cesiones, agentes, salarios y jugadores libres.</p></article>
+    <article class="module"><b>⚽ Tácticas y partidos</b><p>Formaciones, roles, presión, mentalidad, cambios y decisiones durante el encuentro.</p></article>
+    <article class="module"><b>▤ Competiciones</b><p>Primera, Segunda, Primera RFEF, Premier, Championship y torneos continentales.</p></article>
+    <article class="module"><b>◷ Temporadas</b><p>Calendarios, ascensos, descensos, clasificación, estadísticas e historial de carrera.</p></article>
+    <article class="module"><b>↗ Progresión</b><p>Desarrollo de jóvenes, evolución de medias, potencial, forma, moral y estado físico.</p></article>
+   </div>
+   <div class="notice" style="margin-top:13px">Primera fase de desarrollo: ya puedes crear y guardar una partida. La selección de clubes, las plantillas completas y el motor de partidos se activarán cuando terminemos de importar y verificar los datos. No mostramos equipos, medias ni calendarios inventados.</div>
+  </section>
+ </div>
+</main>
+<script>
+const SUPABASE_URL="https://dhqyayfjthubyauxfndv.supabase.co";
+const SUPABASE_KEY="sb_publishable_s1ArZIg0iegOt8P9fMtosQ_6mXC48ls";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);
+let session=null;
+function authMessage(t){$("authMsg").textContent=t}
+async function authAction(kind){
+ const email=$("email").value.trim(),password=$("password").value;
+ if(!email||password.length<6){authMessage("Introduce un correo y una contraseña de al menos 6 caracteres.");return}
+ authMessage("Conectando…");
+ const result=kind==="signup"?await db.auth.signUp({email,password}):await db.auth.signInWithPassword({email,password});
+ if(result.error){authMessage(result.error.message);return}
+ if(kind==="signup"&&!result.data.session){authMessage("Cuenta creada. Confirma el correo y después inicia sesión.");return}
+ authMessage("Sesión iniciada.");
+}
+$("login").addEventListener("click",()=>authAction("login"));
+$("signup").addEventListener("click",()=>authAction("signup"));
+$("logout").addEventListener("click",async()=>{await db.auth.signOut()});
+db.auth.onAuthStateChange((_event,s)=>{session=s;renderAuth();if(s)setTimeout(loadSaves,0);else $("saveList").innerHTML='<div class="empty">Inicia sesión para ver y crear tus carreras.</div>'});
+function renderAuth(){
+ $("authPanel").classList.toggle("hidden",!!session);
+ $("accountPanel").classList.toggle("hidden",!session);
+ $("userLabel").textContent=session?.user?.email||"Sin iniciar sesión";
+}
+async function loadSaves(){
+ if(!session)return;
+ $("saveList").innerHTML='<div class="empty">Cargando tus partidas…</div>';
+ const {data,error}=await db.from("career_saves").select("id,save_name,mode,start_season,current_season,game_date,status,difficulty,updated_at").eq("user_id",session.user.id).order("updated_at",{ascending:false});
+ if(error){$("saveList").innerHTML='<div class="empty">No se pudieron cargar las partidas: '+escapeHtml(error.message)+'</div>';return}
+ $("saveCount").textContent=(data||[]).length;
+ $("saveList").replaceChildren();
+ if(!data?.length){$("saveList").innerHTML='<div class="empty">Todavía no tienes carreras guardadas. Crea tu primera partida para empezar.</div>';return}
+ data.forEach(s=>{
+  const row=document.createElement("article");row.className="save-row";
+  const left=document.createElement("div");
+  const name=document.createElement("strong");name.textContent=s.save_name;
+  const meta=document.createElement("small");meta.textContent=(s.mode==="manager"?"Modo Manager":"Modo Jugador")+" · Temporada "+s.current_season+" · "+s.difficulty;
+  left.append(name,meta);
+  const right=document.createElement("div");right.style.textAlign="right";
+  const status=document.createElement("div");status.className="save-status";status.textContent=s.status==="active"?"PARTIDA GUARDADA":"ARCHIVADA";
+  const date=document.createElement("small");date.textContent=new Date(s.updated_at).toLocaleDateString("es-ES");
+  right.append(status,date);row.append(left,right);$("saveList").append(row);
+ });
+}
+function escapeHtml(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("createSave").addEventListener("click",async()=>{
+ if(!session){$("saveMsg").textContent="Inicia sesión antes de crear una partida.";return}
+ const name=$("saveName").value.trim(),mode=document.querySelector('input[name="mode"]:checked').value,difficulty=$("difficulty").value;
+ if(name.length<2){$("saveMsg").textContent="El nombre debe tener al menos 2 caracteres.";return}
+ const button=$("createSave");button.disabled=true;button.textContent="GUARDANDO…";$("saveMsg").textContent="";
+ const {data,error}=await db.from("career_saves").insert({
+  user_id:session.user.id,save_name:name,mode,start_season:"2026/27",current_season:"2026/27",game_date:"2026-07-01",difficulty
+ }).select("id").single();
+ button.disabled=false;button.textContent="CREAR PARTIDA ↗";
+ if(error){$("saveMsg").textContent="No se pudo crear la partida: "+error.message;return}
+ $("saveName").value="";$("saveMsg").textContent="Partida guardada. La selección de club y el inicio de la carrera llegarán en la siguiente fase.";
+ await loadSaves();
+});
+</script>
+</body></html>
