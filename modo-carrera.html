@@ -144,6 +144,7 @@ body{background:#10171b;color:#e8eeeb;font-family:'DM Sans',sans-serif}
 .career-season-chip{border:1px solid #587b60;background:#203528;color:#b9dfbd;border-radius:4px;padding:8px 10px;font-size:8px;font-weight:900;letter-spacing:.7px;white-space:nowrap}
 @media(orientation:landscape) and (max-height:520px){.sidebar{width:160px;padding:10px 8px}.main{margin-left:160px;padding-top:10px}.brand{padding-bottom:10px}.nav a{padding:7px 8px}.hero{padding:14px 18px}.hero h1{font-size:32px}.workspace-tabs{padding-top:5px;padding-bottom:6px}.panel{padding:10px}.match-scoreboard{padding:10px}}
 @media(max-width:680px){.career-season-chip{display:none}}
+.player-avatar{display:inline-flex;width:38px;height:42px;vertical-align:middle;margin-right:9px;border-radius:8px;overflow:hidden;background:#243244;border:1px solid #53677d;box-shadow:0 2px 8px #0005}.player-avatar svg{width:100%;height:100%;display:block}.workspace-table td{vertical-align:middle}
 </style>
 </head>
 <body>
@@ -549,7 +550,7 @@ function renderWorkspaceTab(tab){
   const sorted=[...players].sort((a,b)=>(b.current_overall??0)-(a.current_overall??0)||a.player_name.localeCompare(b.player_name,"es"));
   content.innerHTML='<div class="panel-head"><h2>PRIMER EQUIPO</h2><span class="panel-kicker">'+players.length+' FUTBOLISTAS</span></div>'+
    '<div class="workspace-scroll"><table class="workspace-table"><thead><tr><th>JUGADOR</th><th>POS.</th><th>EDAD</th><th>MEDIA</th><th>POT.</th><th>FÍS.</th><th>MOR.</th><th>PJ</th><th>G</th><th>A</th><th>NOTA</th></tr></thead><tbody>'+
-   sorted.map(p=>{const stat=c.stats.find(x=>x.player_id===p.source_player_id);return '<tr><td><b>'+escapeHtml(p.player_name)+'</b>'+(p.is_user_created?'<small> · TU FUTBOLISTA</small>':'')+'</td><td>'+escapeHtml(p.position||"—")+'</td><td>'+(p.age??"—")+'</td><td class="rating">'+(p.current_overall??"—")+'</td><td>'+(p.potential??"—")+'</td><td>'+(p.fitness??100)+'</td><td>'+(p.morale??75)+'</td><td>'+(stat?.appearances??"—")+'</td><td>'+(stat?.goals??"—")+'</td><td>'+(stat?.assists??"—")+'</td><td class="rating">'+(stat?.average_rating??"—")+'</td></tr>'}).join("")+
+   sorted.map(p=>{const stat=c.stats.find(x=>x.player_id===p.source_player_id);return '<tr><td>'+playerAvatar(p)+'<b>'+escapeHtml(p.player_name)+'</b>'+(p.is_user_created?'<small> · TU FUTBOLISTA</small>':'')+'</td><td>'+escapeHtml(p.position||"—")+'</td><td>'+(p.age??"—")+'</td><td class="rating">'+(p.current_overall??"—")+'</td><td>'+(p.potential??"—")+'</td><td>'+(p.fitness??100)+'</td><td>'+(p.morale??75)+'</td><td>'+(stat?.appearances??"—")+'</td><td>'+(stat?.goals??"—")+'</td><td>'+(stat?.assists??"—")+'</td><td class="rating">'+(stat?.average_rating??"—")+'</td></tr>'}).join("")+
    '</tbody></table></div><p class="workspace-note">Media y potencial son valoraciones 1–99 verificadas solo si existe fuente autorizada. PJ, goles, asistencias y nota proceden de estadísticas reales del proveedor cuando están disponibles.</p>';
  }else if(tab==="academy"){
   const youth=players.filter(p=>["academy","newgen"].includes(p.development?.origin)).sort((a,b)=>(b.potential??0)-(a.potential??0));
@@ -559,7 +560,7 @@ function renderWorkspaceTab(tab){
    '<div class="panel"><div class="panel-head"><h2>PLAN DE DESARROLLO</h2><span class="panel-kicker">JUGADORES SUB-24</span></div>'+
    '<div class="auth-grid"><div class="field"><label for="academyFocus">ENFOQUE DE ENTRENAMIENTO</label><select id="academyFocus"><option value="balanced">Equilibrado</option><option value="technical">Técnica y regate</option><option value="physical">Preparación física</option><option value="tactical">Defensa y táctica</option><option value="goalkeeping">Porteros</option></select></div><div class="field"><label>JUGADORES EN DESARROLLO</label><input disabled value="'+young.length+' futbolistas con potencial registrado"></div></div>'+
    '<div class="workspace-actions"><button class="btn" id="saveAcademyPlan">GUARDAR PLAN DE ENTRENAMIENTO</button><button class="btn secondary" id="generateYouth" '+(youth.length>=12?'disabled':'')+'>GENERAR NUEVA HORNADA</button></div><p class="workspace-note">La cantera genera futbolistas ficticios del universo de tu partida. Sus medias y potencial son valores del simulador, nunca valoraciones oficiales de EA FC 26. Los jóvenes progresan tras disputar jornadas, según su potencial y plan de entrenamiento.</p></div>'+
-   (youth.length?'<div class="workspace-scroll"><table class="workspace-table"><thead><tr><th>JUGADOR</th><th>EDAD</th><th>POS.</th><th>MEDIA</th><th>POT.</th><th>PROGRESO</th><th>ENFOQUE</th></tr></thead><tbody>'+youth.map(p=>'<tr><td><b>'+escapeHtml(p.player_name)+'</b></td><td>'+(p.age??'—')+'</td><td>'+escapeHtml(p.position||'—')+'</td><td class="rating">'+(p.current_overall??'—')+'</td><td>'+(p.potential??'—')+'</td><td>'+Math.min(100,Number(p.development?.progress_points||0))+'%</td><td>'+escapeHtml(({balanced:'Equilibrado',technical:'Técnica',physical:'Físico',tactical:'Táctica',goalkeeping:'Porteros'})[p.development?.training_focus]||'Equilibrado')+'</td></tr>').join('')+'</tbody></table></div>':'<p class="workspace-note">Todavía no tienes canteranos. Genera tu primera hornada para incorporar promesas ficticias a tu plantilla.</p>');
+   (youth.length?'<div class="workspace-scroll"><table class="workspace-table"><thead><tr><th>JUGADOR</th><th>EDAD</th><th>POS.</th><th>MEDIA</th><th>POT.</th><th>PROGRESO</th><th>ENFOQUE</th></tr></thead><tbody>'+youth.map(p=>'<tr><td>'+playerAvatar(p)+'<b>'+escapeHtml(p.player_name)+'</b></td><td>'+(p.age??'—')+'</td><td>'+escapeHtml(p.position||'—')+'</td><td class="rating">'+(p.current_overall??'—')+'</td><td>'+(p.potential??'—')+'</td><td>'+Math.min(100,Number(p.development?.progress_points||0))+'%</td><td>'+escapeHtml(({balanced:'Equilibrado',technical:'Técnica',physical:'Físico',tactical:'Táctica',goalkeeping:'Porteros'})[p.development?.training_focus]||'Equilibrado')+'</td></tr>').join('')+'</tbody></table></div>':'<p class="workspace-note">Todavía no tienes canteranos. Genera tu primera hornada para incorporar promesas ficticias a tu plantilla.</p>');
   $("saveAcademyPlan").addEventListener("click",saveAcademyPlan);
   $("generateYouth").addEventListener("click",generateYouthIntake);
  }else if(tab==="facilities"){
@@ -1095,6 +1096,24 @@ async function advanceChallengeSeason(){
  return {challenge:next,success:ok,position:pos,objective:r.objectivePosition,reward};
 }
 
+
+
+function stableSeed(value){let h=2166136261;for(let i=0;i<String(value).length;i++){h^=String(value).charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+function seededUnit(seed,salt){let x=(Number(seed)||1)+(salt||0)*0x9e3779b9;x^=x<<13;x^=x>>>17;x^=x<<5;return (x>>>0)/4294967296;}
+function playerAvatar(player){
+ const origin=player.development?.origin;if(!["newgen","academy"].includes(origin))return "";
+ const seed=stableSeed(player.id||player.player_name),pick=(arr,n)=>arr[Math.floor(seededUnit(seed,n)*arr.length)];
+ const skin=pick(["#f4cfb0","#e5b58f","#c98d68","#a96f50","#81513b","#603c30","#edc3a0"],1);
+ const hair=pick(["#17191d","#35251d","#68452e","#b18a4d","#d5d0c4","#843c2e","#201d37"],2);
+ const shirt=pick(["#d83d50","#315b8b","#27745d","#8a4c9d","#d17b2c","#253a55"],3);
+ const eyes=pick(["#26384c","#4b3529","#526c48","#47728b"],4),style=Math.floor(seededUnit(seed,5)*6);
+ const cuts=["M17 37 Q14 10 34 9 Q55 8 53 37 L48 27 Q34 19 21 29Z","M17 33 Q16 10 35 10 Q53 10 53 34 L49 25 Q36 20 21 26Z","M17 30 Q12 9 35 8 Q57 9 53 31 Q47 20 36 22 Q23 19 17 30Z","M17 34 Q18 8 35 9 Q53 8 53 34 L49 22 Q34 28 20 22Z","M17 36 Q13 14 29 9 Q50 3 54 28 L50 33 Q44 19 31 22 L20 31Z","M18 29 Q20 5 35 8 Q52 7 52 29 L48 18 Q35 14 22 22Z"];
+ const nose=pick(["M35 37 L32 45 L37 46","M35 37 L34 44 L38 45","M35 37 L31 46 L38 45"],6);
+ const mouth=pick(["M29 51 Q35 54 41 51","M29 50 Q35 52 41 50","M30 51 L40 51"],7);
+ const beard=seededUnit(seed,8)>.72?'<path d="M22 48 Q24 63 35 64 Q47 63 48 48 Q43 55 35 54 Q27 55 22 48Z" fill="'+hair+'" opacity=".78"/>':"";
+ const earrings=seededUnit(seed,9)>.82?'<circle cx="18" cy="45" r="2" fill="#e6c46e"/><circle cx="52" cy="45" r="2" fill="#e6c46e"/>':"";
+ return '<span class="player-avatar"><svg viewBox="0 0 70 76" role="img" aria-label="Rostro ficticio de '+escapeHtml(player.player_name)+'"><path d="M8 76 Q9 54 35 53 Q61 54 62 76" fill="'+shirt+'"/><path d="M28 52 L35 62 L42 52" fill="#f2f4f7" opacity=".8"/><rect x="28" y="46" width="14" height="13" rx="5" fill="'+skin+'"/><ellipse cx="35" cy="35" rx="17" ry="23" fill="'+skin+'"/><path d="'+cuts[style]+'" fill="'+hair+'"/><path d="M22 34 Q27 31 31 34 M39 34 Q44 31 48 34" stroke="'+hair+'" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="28" cy="37" rx="2" ry="1.7" fill="'+eyes+'"/><ellipse cx="43" cy="37" rx="2" ry="1.7" fill="'+eyes+'"/><path d="'+nose+'" stroke="#754c3b" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="'+mouth+'" stroke="#854b48" stroke-width="1.6" fill="none" stroke-linecap="round"/>'+beard+earrings+'</svg></span>';
+}
 
 const _renderWorkspaceTabChallenge=renderWorkspaceTab;
 renderWorkspaceTab=function(tab){
