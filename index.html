@@ -1,157 +1,386 @@
-nowrap}
-nav a{font-size:13px;font-weight:bold;color:#ccc}
-nav a:hover{color:var(--red)}
-main{max-width:1150px;margin:30px auto;padding:0 20px}
-.eyebrow{font-size:11px;color:var(--red);font-weight:bold;letter-spacing:2px}
-h1{font-size:35px;margin:10px 0}
-.subtitle{color:var(--muted);font-size:14px}
-.hero{margin-top:25px;border-radius:13px;overflow:hidden;
-background:linear-gradient(110deg,#301411,#171820 75%);
-padding:35px 30px;border:1px solid #51221f}
-.hero h2{font-size:32px;max-width:650px;line-height:1.15;margin:15px 0}
-.hero p{color:#c6c6ce;line-height:1.6;max-width:600px}
-.btn{display:inline-block;background:var(--red);padding:12px 18px;
-border-radius:5px;font-weight:bold;font-size:13px;margin-top:10px}
-.section-title{display:flex;justif-content:space-between;
-align-items:center;margin:38px 0 17px;border-bottom:1px solid var(--line);
-padding-bottom:13px}
-.section-title h2{font-size:21px;margin:0}
-.section-title span{color:var(--red);font-size:11px;font-weight:bold}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
-.card{background:var(--panel);border:1px solid var(--line);
-border-radius:10px;padding:20px;transition:.2s}
-.card:hover{transform:translateY(-3px);border-color:#71312d}
-.category{font-size:10px;color:var(--red);font-weight:bold;letter-spacing:1px}
-.card h3{font-size:18px;line-height:1.35;margin:12px 0}
-.card p{font-size:13px;line-height:1.6;color:var(--muted)}
-.meta{font-size:11px;color:#777;margin-top:15px}
-.leagues{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.league{background:var(--panel);border:1px solid var(--line);
-border-radius:9px;padding:18px;text-align:center}
-.league strong{display:block;font-size:14px;margin-bottom:7px}
-.league small{color:var(--muted)}
-.table-wrap{overflow-x:auto;background:var(--panel);
-border:1px solid var(--line);border-radius:10px}
-table{width:100%;border-collapse:collapse;min-width:330px}
-td,th{padding:13px;text-align:left;border-bottom:1px solid var(--line);
-font-size:12px}
-th{color:var(--muted);font-size:10px}
-.score{color:var(--red);font-weight:bold}
-.search{width:100%;background:#191a22;border:1px solid var(--line);
-border-radius:7px;padding:14px;color:white;font-size:14px;outline:none}
-.search:focus{border-color:var(--red)}
-footer{margin-top:60px;background:#171820;padding:35px 20px;
-text-align:center;border-top:1px solid var(--line)}
-footer strong{font-size:23px}
-footer strong span{color:var(--red)}
-footer p{font-size:12px;color:var(--muted)}
-@media(max-width:700px){
-.grid{grid-template-columns:1fr}
-.leagues{grid-template-columns:repeat(2,1fr)}
-h1{font-size:29px}
-.hero{padding:25px 20px}
-.hero h2{font-size:27px}
-.logo{font-size:21px}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pelota Caliente | Noticias de fútbol</title>
+<meta name="description" content="Toda la actualidad del fútbol español y europeo. Noticias, resultados y última hora.">
+<style>
+:root {
+  --bg: #0b0c10;
+  --panel: #15171e;
+  --panel2: #1c1f28;
+  --red: #ff303d;
+  --white: #f5f5f7;
+  --muted: #9a9da8;
+  --line: #292c36;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--white);
+  font-family: Arial, Helvetica, sans-serif;
+}
+a { color: inherit; text-decoration: none; }
+header {
+  background: #101116;
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.top {
+  max-width: 1150px;
+  margin: auto;
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+.logo {
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+.logo span { color: var(--red); }
+.live {
+  color: var(--red);
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+}
+nav {
+  background: #15171e;
+  border-top: 1px solid var(--line);
+  overflow-x: auto;
+}
+.navinner {
+  max-width: 1150px;
+  margin: auto;
+  padding: 13px 20px;
+  display: flex;
+  gap: 25px;
+  white-space: nowrap;
+}
+nav a {
+  color: #c7c8ce;
+  font-size: 13px;
+  font-weight: bold;
+}
+nav a:hover { color: var(--red); }
+.container {
+  max-width: 1150px;
+  margin: auto;
+  padding: 25px 20px 60px;
+}
+.kicker {
+  color: var(--red);
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+.hero {
+  background: linear-gradient(120deg, #26151b, #171820 65%, #111218);
+  border: 1px solid #38252c;
+  border-radius: 15px;
+  padding: 32px;
+  margin-bottom: 30px;
+}
+.hero h1 {
+  font-size: clamp(29px, 5vw, 48px);
+  line-height: 1.08;
+  margin: 0 0 15px;
+  max-width: 750px;
+}
+.hero p {
+  color: #b7b8c0;
+  line-height: 1.6;
+  margin: 0;
+}
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+  margin: 30px 0 18px;
+}
+.section-title h2 {
+  font-size: 19px;
+  margin: 0;
+}
+.section-title span {
+  color: var(--red);
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+.featured {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 23px;
+  margin-bottom: 22px;
+}
+.featured h2 {
+  font-size: clamp(21px, 3vw, 30px);
+  line-height: 1.25;
+  margin: 10px 0;
+}
+.featured p, .news p {
+  color: var(--muted);
+  font-size: 13px;
+}
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+.news {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 18px;
+  transition: .2s;
+}
+.news:hover {
+  border-color: var(--red);
+  transform: translateY(-2px);
+}
+.news h3 {
+  font-size: 16px;
+  line-height: 1.4;
+  margin: 9px 0;
+}
+.tag {
+  color: var(--red);
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.meta {
+  color: #777b87;
+  font-size: 11px;
+  margin-top: 13px;
+}
+.status {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 15px 0;
+}
+.empty {
+  background: var(--panel);
+  border: 1px dashed #414451;
+  padding: 25px;
+  border-radius: 10px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+footer {
+  border-top: 1px solid var(--line);
+  padding: 25px 20px;
+  text-align: center;
+  color: #777b87;
+  font-size: 12px;
+}
+@media (max-width: 650px) {
+  .top { padding: 15px; }
+  .logo { font-size: 21px; }
+  .container { padding: 20px 14px 45px; }
+  .hero { padding: 23px 19px; }
+  .news-grid { grid-template-columns: 1fr; }
+  .featured { padding: 18px; }
+  .navinner { gap: 20px; padding: 12px 15px; }
 }
 </style>
 </head>
 <body>
+
 <header>
-<div class="top">
-<div>
-<div class="logo">⚽ PELOTA <span>CALIENTE</span></div>
-<div class="slogan">EL FÚTBOL, SIN FILTROS.</div>
-</div>
-<div class="live">● ACTUALIDAD DEPORTIVA</div>
-</div>
-<nav>
-<a href="#portada">PORTADA</a>
-<a href="#noticias">NOTICIAS</a>
-<a href="#ligas">LIGAS</a>
-<a href="#resultados">RESULTADOS</a>
-<a href="#fichajes">FICHAJES</a>
-</nav>
+  <div class="top">
+    <div class="logo">PELOTA <span>CALIENTE</span></div>
+    <div class="live">● ACTUALIDAD DEL FÚTBOL</div>
+  </div>
+  <nav>
+    <div class="navinner">
+      <a href="#ultimas">ÚLTIMA HORA</a>
+      <a href="#madrid">REAL MADRID</a>
+      <a href="#barcelona">BARCELONA</a>
+      <a href="#atletico">ATLÉTICO</a>
+      <a href="#laliga">LALIGA</a>
+      <a href="#europa">EUROPA</a>
+    </div>
+  </nav>
 </header>
 
-<main id="portada">
-<div class="eyebrow">TU PERIÓDICO DEPORTIVO</div>
-<h1>El fútbol se vive aquí.</h1>
-<p class="subtitle">Toda la actualidad del fútbol español y europeo.</p>
+<main class="container">
+  <section class="hero">
+    <div class="kicker">EL FÚTBOL, SIN FILTROS</div>
+    <h1>Donde el fútbol nunca se detiene.</h1>
+    <p>Noticias, actualidad y toda la información del fútbol español y europeo en un solo lugar.</p>
+  </section>
 
-<section class="hero">
-<div class="eyebrow">BIENVENIDO A PELOTA CALIENTE</div>
-<h2>Las noticias que mueven el mundo del fútbol.</h2>
-<p>Información, análisis, resultados, rumores y todo lo que necesitas saber para no perderte nada.</p>
-<a href="#noticias" class="btn">EXPLORAR NOTICIAS →</a>
-</section>
+  <div class="section-title" id="ultimas">
+    <h2>Última hora</h2>
+    <span>NOTICIAS</span>
+  </div>
 
-<div class="section-title" id="noticias">
-<h2>🔥 Última hora</h2>
-<span>ACTUALIDAD</span>
-</div>
+  <div id="status" class="status">Conectando con las noticias...</div>
+  <div id="destacada"></div>
+  <div id="noticias" class="news-grid"></div>
 
-<input class="search" id="buscador" placeholder="🔎 Buscar noticias, equipos o competiciones..." aria-label="Buscar noticias">
+  <div class="section-title" id="madrid">
+    <h2>Real Madrid</h2><span>BLANCOS</span>
+  </div>
+  <div id="seccion-madrid" class="news-grid"></div>
 
-<div class="grid" id="noticias-grid">
-<article class="card">
-<div class="category">FÚTBOL ESPAÑOL</div>
-<h3>LaLiga, en el centro de todas las miradas</h3>
-<p>Consulta la actualidad de los equipos, las jornadas y la lucha por los primeros puestos.</p>
-<div class="meta">Contenido de demostración</div>
-</article>
-<article class="card">
-<div class="category">FÚTBOL EUROPEO</div>
-<h3>Las grandes competiciones europeas</h3>
-<p>Champions League, Europa League y las principales ligas del continente.</p>
-<div class="meta">Contenido de demostración</div>
-</article>
-<article class="card">
-<div class="category">MERCADO</div>
-<h3>El mercado de fichajes nunca descansa</h3>
-<p>Rumores, operaciones y movimientos de los clubes más importantes.</p>
-<div class="meta">Contenido de demostración</div>
-</article>
-</div>
+  <div class="section-title" id="barcelona">
+    <h2>FC Barcelona</h2><span>AZULGRANAS</span>
+  </div>
+  <div id="seccion-barcelona" class="news-grid"></div>
 
-<div class="section-title" id="ligas">
-<h2>🏆 Competiciones</h2>
-<span>FÚTBOL INTERNACIONAL</span>
-</div>
-<div class="leagues">
-<div class="league"><strong>🇪🇸 LaLiga</strong><small>España</small></div>
-<div class="league"><strong>🏴 Premier League</strong><small>Inglaterra</small></div>
-<div class="league"><strong>🇮🇹 Serie A</strong><small>Italia</small></div>
-<div class="league"><strong>🇩🇪 Bundesliga</strong><small>Alemania</small></div>
-<div class="league"><strong>🇫🇷 Ligue 1</strong><small>Francia</small></div>
-<div class="league"><strong>⭐ Champions</strong><small>Europa</small></div>
-<div class="league"><strong>🏆 Europa League</strong><small>Europa</small></div>
-<div class="league"><strong>🌍 Conference</strong><small>Europa</small></div>
-</div>
+  <div class="section-title" id="atletico">
+    <h2>Atlético de Madrid</h2><span>COLCHONEROS</span>
+  </div>
+  <div id="seccion-atletico" class="news-grid"></div>
 
-<div class="section-title" id="resultados">
-<h2>📊 Resultados y clasificación</h2>
-<span>PRÓXIMAMENTE</span>
-</div>
-<div class="table-wrap">
-<table>
-<thead><tr><th>COMPETICIÓN</
+  <div class="section-title" id="laliga">
+    <h2>LaLiga</h2><span>FÚTBOL ESPAÑOL</span>
+  </div>
+  <div id="seccion-laliga" class="news-grid"></div>
+
+  <div class="section-title" id="europa">
+    <h2>Fútbol europeo</h2><span>EUROPA</span>
+  </div>
+  <div id="seccion-europa" class="news-grid"></div>
+</main>
 
 <footer>
-<strong>⚽ PELOTA <span>CALIENTE</span></strong>
-<p>El fútbol, sin filtros.</p>
-<p>Noticias y actualidad del fútbol español y europeo.</p>
-<p>© 2026 Pelota Caliente</p>
+  <div class="logo">PELOTA <span>CALIENTE</span></div>
+  <p>Actualidad del fútbol español y europeo.</p>
+  <p>© 2026 Pelota Caliente</p>
 </footer>
 
 <script>
-const buscador=document.getElementById('buscador');
-const tarjetas=[...document.querySelectorAll('#noticias-grid .card')];
-buscador.addEventListener('input',()=>{
-const texto=buscador.value.toLocaleLowerCase('es');
-tarjetas.forEach(t=>{
-t.style.display=t.innerText.toLocaleLowerCase('es').includes(texto)?'':'none';
-});
-});
+const statusBox = document.getElementById("status");
+
+function crearTarjeta(noticia) {
+  const article = document.createElement("article");
+  article.className = "news";
+
+  const tag = document.createElement("div");
+  tag.className = "tag";
+  tag.textContent = noticia.medio || "Fútbol";
+
+  const title = document.createElement("h3");
+  const link = document.createElement("a");
+  link.textContent = noticia.titulo || "Noticia sin título";
+
+  try {
+    const url = new URL(noticia.enlace);
+    if (url.protocol === "https:" || url.protocol === "http:") {
+      link.href = url.href;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+    }
+  } catch (e) {}
+
+  title.appendChild(link);
+
+  const meta = document.createElement("div");
+  meta.className = "meta";
+  meta.textContent = noticia.fecha
+    ? new Date(noticia.fecha).toLocaleString("es-ES")
+    : "Última hora";
+
+  article.append(tag, title, meta);
+  return article;
+}
+
+function pintar(id, lista) {
+  const contenedor = document.getElementById(id);
+  contenedor.innerHTML = "";
+
+  if (!lista.length) {
+    contenedor.innerHTML = '<div class="empty">Todavía no hay noticias en esta sección.</div>';
+    return;
+  }
+
+  lista.forEach(n => contenedor.appendChild(crearTarjeta(n)));
+}
+
+function contiene(noticia, palabras) {
+  const texto = (noticia.titulo + " " + noticia.medio).toLowerCase();
+  return palabras.some(p => texto.includes(p));
+}
+
+async function cargarNoticias() {
+  try {
+    const respuesta = await fetch("./noticias.json?v=" + Date.now());
+
+    if (!respuesta.ok) throw new Error("No se pudo cargar noticias.json");
+
+    const datos = await respuesta.json();
+    const lista = Array.isArray(datos) ? datos : datos.noticias;
+
+    if (!Array.isArray(lista) || lista.length === 0) {
+      throw new Error("Todavía no hay noticias disponibles");
+    }
+
+    statusBox.textContent = "Noticias actualizadas automáticamente · " +
+      (datos.ultima_actualizacion
+        ? new Date(datos.ultima_actualizacion).toLocaleString("es-ES")
+        : "Últimas noticias");
+
+    const primera = lista[0];
+    const destacado = document.getElementById("destacada");
+    destacado.innerHTML = "";
+
+    const caja = document.createElement("article");
+    caja.className = "featured";
+
+    const etiqueta = document.createElement("div");
+    etiqueta.className = "tag";
+    etiqueta.textContent = "NOTICIA DESTACADA · " + (primera.medio || "Fútbol");
+
+    const titulo = document.createElement("h2");
+    const enlace = document.createElement("a");
+    enlace.textContent = primera.titulo || "Última hora del fútbol";
+
+    try {
+      const url = new URL(primera.enlace);
+      if (url.protocol === "https:" || url.protocol === "http:") {
+        enlace.href = url.href;
+        enlace.target = "_blank";
+        enlace.rel = "noopener noreferrer";
+      }
+    } catch (e) {}
+
+    titulo.appendChild(enlace);
+    caja.append(etiqueta, titulo);
+    destacado.appendChild(caja);
+
+    pintar("noticias", lista.slice(1, 13));
+    pintar("seccion-madrid", lista.filter(n => contiene(n, ["real madrid", "madrid"])).slice(0, 4));
+    pintar("seccion-barcelona", lista.filter(n => contiene(n, ["barcelona", "barça", "fc barcelona"])).slice(0, 4));
+    pintar("seccion-atletico", lista.filter(n => contiene(n, ["atlético", "atletico"])).slice(0, 4));
+    pintar("seccion-laliga", lista.filter(n => contiene(n, ["laliga", "liga", "sevilla", "valencia", "betis"])).slice(0, 4));
+    pintar("seccion-europa", lista.filter(n => contiene(n, ["champions", "premier", "serie a", "bundesliga", "europa league"])).slice(0, 4));
+
+  } catch (error) {
+    statusBox.textContent = "No se han podido cargar las noticias.";
+    document.getElementById("destacada").innerHTML =
+      '<div class="empty">La portada está funcionando, pero no hemos podido conectar con las noticias. Comprueba el archivo noticias.json y la automatización.</div>';
+    console.error(error);
+  }
+}
+
+cargarNoticias();
 </script>
 </body>
 </html>
