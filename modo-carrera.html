@@ -243,7 +243,7 @@ async function authAction(kind){
  const email=$("email").value.trim(),password=$("password").value;
  if(!email||password.length<6){authMessage("Introduce un correo y una contraseña de al menos 6 caracteres.");return}
  authMessage("Conectando…");
- const result=kind==="signup"?await db.auth.signUp({email,password}):await db.auth.signInWithPassword({email,password});
+ const result=kind==="signup"?await db.auth.signUp({email,password,options:{emailRedirectTo:"https://alextheswimer2000-hub.github.io/pelota-caliente/modo-carrera.html"}}):await db.auth.signInWithPassword({email,password});
  if(result.error){authMessage(result.error.message);return}
  if(kind==="signup"&&!result.data.session){authMessage("Cuenta creada. Confirma el correo y después inicia sesión.");return}
  authMessage("Sesión iniciada.");
