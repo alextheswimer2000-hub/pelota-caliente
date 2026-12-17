@@ -1048,7 +1048,7 @@ async function makeTransferOffer(playerId){
  if(!player||!buyer||player.club_id===buyer.id)return;
  const sellingClub=currentCareer.clubs.find(x=>x.id===player.club_id);
  if(!sellingClub)return;
- const value=estimatedPlayerValue(player),suggested=Math.round(value*1.1/50000)*50000;
+ const ch=currentCareer.save.settings.challenge,rules=ch&&ch.active?challengeRulesFor(ch):null;if(rules){if(Number(ch.transfers_this_season||0)>=rules.maxTransfers){alert("Regla del desafío: máximo "+rules.maxTransfers+" fichajes esta temporada.");return;}if(player.current_overall!=null&&Number(player.current_overall)>rules.maxOverall){alert("Regla del desafío: solo puedes fichar jugadores de media "+rules.maxOverall+" o inferior.");return;}}const value=estimatedPlayerValue(player),suggested=Math.round(value*1.1/50000)*50000;
  const raw=window.prompt("Oferta de traspaso por "+player.player_name+" (valor simulado: "+formatMoney(value)+"). Presupuesto: "+formatMoney(buyer.budget),String(suggested));
  if(raw===null)return;
  const fee=Number(raw);
