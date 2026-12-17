@@ -20,6 +20,19 @@
 .auth-grid{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end}.field label{display:block;color:#8e9db0;font-size:9px;font-weight:800;margin-bottom:6px}.field input,.field select{width:100%;border:1px solid #354658;border-radius:8px;background:#0b131d;color:white;padding:11px 12px;outline:none}.field input:focus,.field select:focus{border-color:#e34b5b;box-shadow:0 0 0 3px #ed394c18}
 .btn{border:0;border-radius:8px;background:linear-gradient(110deg,#f04a5c,#bd263c);color:white;padding:11px 14px;font-size:9px;font-weight:900;letter-spacing:.5px;cursor:pointer;transition:.18s}.btn:hover{filter:brightness(1.13);transform:translateY(-1px)}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}.btn.secondary{background:#243344;border:1px solid #3a4b5e;color:#d9e3ed}
 .auth-note{color:#8e9db0;font-size:9px;margin:10px 0 0}.notice{border:1px solid #725c38;background:#d6a64b12;color:#dfc58e;padding:12px;border-radius:9px;font-size:10px;line-height:1.6}
+.career-select{display:grid;gap:9px;margin-top:12px}
+.club-preview{margin-top:11px;border:1px solid #2d4053;border-radius:11px;background:linear-gradient(145deg,#172535,#101923);padding:13px;min-height:70px}
+.club-preview-head{display:flex;align-items:center;justify-content:space-between;gap:9px;margin-bottom:8px}
+.club-preview-head strong{font:800 19px 'Barlow Condensed';text-transform:uppercase}
+.club-preview-head span{font-size:8px;color:#90a4b9;font-weight:900;letter-spacing:1px}
+.roster-list{display:grid;gap:5px;margin-top:9px}
+.roster-player{display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:8px;padding:7px;border:1px solid #2b3948;border-radius:8px;background:#0d1620}
+.roster-avatar{width:28px;height:28px;border-radius:7px;display:grid;place-items:center;background:linear-gradient(145deg,#304a63,#1a2938);color:#c8dff1;font-size:10px;font-weight:900}
+.roster-player b{display:block;font-size:10px}
+.roster-player small{display:block;color:#8092a6;font-size:8px;margin-top:3px}
+.roster-player em{font:800 15px 'Barlow Condensed';color:#e8c47e;font-style:normal}
+.player-creation{display:grid;grid-template-columns:1.5fr .8fr 1fr;gap:8px;margin-top:12px;padding:12px;border:1px solid #75434b;border-radius:10px;background:#ed394c0b}
+.catalog-note{font-size:9px;color:#93a5b8;line-height:1.6;margin:8px 0 0}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-bottom:13px}.stat{padding:13px;border:1px solid #2b3a4b;border-radius:11px;background:linear-gradient(145deg,#1b2938,#141e2a)}.stat small{display:block;color:#8ea0b3;font-size:8px;letter-spacing:1px;font-weight:900;text-transform:uppercase}.stat b{display:block;font:800 25px 'Barlow Condensed';margin-top:7px}.stat em{display:block;color:#75879b;font-style:normal;font-size:8px;margin-top:2px}
 .mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:13px 0}.mode{position:relative;border:1px solid #35495e;background:linear-gradient(145deg,#1b2b3b,#131c27);border-radius:11px;padding:14px;cursor:pointer;transition:.18s}.mode input{position:absolute;opacity:0}.mode:has(input:checked){border-color:#ed5967;box-shadow:inset 0 0 0 1px #ed5967,0 8px 22px #0003;background:linear-gradient(145deg,#38232e,#1b202b)}.mode strong{display:block;font:800 19px 'Barlow Condensed';text-transform:uppercase}.mode small{display:block;color:#92a2b3;font-size:9px;line-height:1.55;margin-top:6px}
 .saves{display:grid;gap:8px}.save-row{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid #2c3b4b;border-radius:10px;padding:12px;background:#0f1822}.save-row strong{display:block;font-size:11px}.save-row small{display:block;color:#8fa0b1;font-size:9px;margin-top:5px}.save-status{color:#7ed7ac;font-size:8px;font-weight:900;letter-spacing:1px}
@@ -82,6 +95,17 @@
     <label class="mode"><input type="radio" name="mode" value="player"><strong>⚡ Jugador</strong><small>Crea tu futbolista, entrena, progresa y lucha por un puesto.</small></label>
    </div>
    <div class="field"><label for="difficulty">DIFICULTAD</label><select id="difficulty"><option value="normal">Normal</option><option value="easy">Fácil</option><option value="hard">Difícil</option></select></div>
+   <div class="career-select">
+    <div class="field"><label for="careerCompetition">COMPETICIÓN</label><select id="careerCompetition" disabled><option value="">Inicia sesión para cargar las competiciones</option></select></div>
+    <div class="field"><label for="careerClub">ELIGE TU CLUB</label><select id="careerClub" disabled><option value="">Primero selecciona una competición</option></select></div>
+   </div>
+   <div class="club-preview" id="clubPreview"><div class="muted">Selecciona una competición y un club para consultar su plantilla disponible.</div></div>
+   <div class="player-creation hidden" id="playerCreation">
+    <div class="field"><label for="createdPlayerName">NOMBRE DEL FUTBOLISTA</label><input id="createdPlayerName" maxlength="32" placeholder="Tu nombre en el campo"></div>
+    <div class="field"><label for="createdPlayerAge">EDAD</label><input id="createdPlayerAge" type="number" min="16" max="40" value="18"></div>
+    <div class="field"><label for="createdPlayerPosition">POSICIÓN</label><select id="createdPlayerPosition"><option value="DC">Delantero</option><option value="MC">Centrocampista</option><option value="DFC">Central</option><option value="LI">Lateral izquierdo</option><option value="LD">Lateral derecho</option><option value="MCD">Pivote defensivo</option><option value="MCO">Mediapunta</option><option value="EI">Extremo izquierdo</option><option value="ED">Extremo derecho</option><option value="POR">Portero</option></select></div>
+   </div>
+   <p class="catalog-note">Las medias se mostrarán cuando tengamos una fuente verificable y autorizada. Tu personaje de Modo Jugador comienza con media 60 y potencial 85 como valores propios del juego, no como medias oficiales de EA FC.</p>
    <button class="btn" style="width:100%;margin-top:12px" id="createSave">CREAR PARTIDA ↗</button>
    <div class="status" id="saveMsg" aria-live="polite"></div>
   </section>
@@ -105,6 +129,7 @@ const SUPABASE_KEY="sb_publishable_s1ArZIg0iegOt8P9fMtosQ_6mXC48ls";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
 let session=null;
+let careerCompetitions=[],selectedCompetition=null,selectedClub=null,selectedSeason=null,selectedPlayers=[],selectedRatings={};
 function authMessage(t){$("authMsg").textContent=t}
 async function authAction(kind){
  const email=$("email").value.trim(),password=$("password").value;
@@ -118,7 +143,7 @@ async function authAction(kind){
 $("login").addEventListener("click",()=>authAction("login"));
 $("signup").addEventListener("click",()=>authAction("signup"));
 $("logout").addEventListener("click",async()=>{await db.auth.signOut()});
-db.auth.onAuthStateChange((_event,s)=>{session=s;renderAuth();if(s)setTimeout(loadSaves,0);else $("saveList").innerHTML='<div class="empty">Inicia sesión para ver y crear tus carreras.</div>'});
+db.auth.onAuthStateChange((_event,s)=>{session=s;renderAuth();if(s)setTimeout(()=>{loadSaves();loadCompetitions()},0);else{$("saveList").innerHTML='<div class="empty">Inicia sesión para ver y crear tus carreras.</div>';$("careerCompetition").disabled=true;$("careerClub").disabled=true;$("clubPreview").textContent="Inicia sesión para consultar las plantillas."}});
 function renderAuth(){
  $("authPanel").classList.toggle("hidden",!!session);
  $("accountPanel").classList.toggle("hidden",!session);
@@ -145,18 +170,109 @@ async function loadSaves(){
  });
 }
 function escapeHtml(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-$("createSave").addEventListener("click",async()=>{
+async function loadCompetitions(){
+ $("careerCompetition").disabled=true;$("careerClub").disabled=true;
+ $("careerCompetition").replaceChildren(new Option("Cargando competiciones…",""));
+ const {data,error}=await db.from("career_competitions").select("slug,name,country_code,tier,competition_type,active").order("tier",{ascending:true}).order("name");
+ if(error){$("careerCompetition").replaceChildren(new Option("Error al cargar competiciones",""));$("catalogMsg").textContent=error.message;return}
+ careerCompetitions=data||[];
+ $("careerCompetition").replaceChildren(new Option("Selecciona una competición",""));
+ careerCompetitions.forEach(comp=>{const o=new Option(comp.name+(comp.active?"":" · datos pendientes"),comp.slug);o.disabled=!comp.active;$("careerCompetition").add(o)});
+ $("careerCompetition").disabled=!careerCompetitions.some(x=>x.active);
+ $("careerClub").replaceChildren(new Option("Primero selecciona una competición",""));
+ $("catalogMsg").textContent=careerCompetitions.some(x=>x.slug==="primera-rfef"&&!x.active)?"Primera RFEF está identificada, pero falta una fuente de plantillas que la cubra.":"";
+}
+$("careerCompetition").addEventListener("change",loadClubs);
+$("careerClub").addEventListener("change",loadClubPreview);
+document.querySelectorAll('input[name="mode"]').forEach(r=>r.addEventListener("change",()=>$("playerCreation").classList.toggle("hidden",document.querySelector('input[name="mode"]:checked').value!=="player")));
+async function loadClubs(){
+ selectedCompetition=careerCompetitions.find(x=>x.slug===$("careerCompetition").value)||null;
+ selectedClub=null;selectedPlayers=[];selectedRatings={};selectedSeason=null;
+ $("careerClub").disabled=true;$("careerClub").replaceChildren(new Option("Cargando clubes…",""));
+ $("clubPreview").textContent="Buscando clubes y plantillas…";if(!selectedCompetition)return;
+ const {data,error}=await db.from("career_club_competitions").select("season,club:career_clubs(id,name,short_name,logo_url,logo_rights_status)").eq("competition_slug",selectedCompetition.slug).order("season",{ascending:false});
+ if(error){$("clubPreview").textContent="No se pudieron cargar los clubes: "+error.message;return}
+ const links=(data||[]).filter(x=>x.club);
+ if(!links.length){$("careerClub").replaceChildren(new Option("Todavía no hay clubes importados",""));$("clubPreview").textContent="Estamos preparando los clubes de esta competición.";return}
+ selectedSeason=links[0].season;
+ const unique=new Map();links.filter(x=>x.season===selectedSeason).forEach(x=>unique.set(x.club.id,x.club));
+ $("careerClub").replaceChildren(new Option("Selecciona tu club",""));
+ [...unique.values()].sort((a,b)=>a.name.localeCompare(b.name,"es")).forEach(club=>$("careerClub").add(new Option(club.name,club.id)));
+ $("careerClub").disabled=false;$("catalogMsg").textContent="Temporada de datos: "+selectedSeason+".";
+}
+function initials(name){return String(name||"?").split(/\s+/).slice(0,2).map(x=>x[0]||"").join("").toUpperCase()}
+function playerAge(birthDate){
+ if(!birthDate)return null;const d=new Date(birthDate);if(Number.isNaN(d.getTime()))return null;
+ const t=new Date();let age=t.getFullYear()-d.getFullYear();if(t.getMonth()<d.getMonth()||(t.getMonth()===d.getMonth()&&t.getDate()<d.getDate()))age--;
+ return age>=14&&age<=60?age:null;
+}
+async function loadClubPreview(){
+ const id=$("careerClub").value;selectedClub=null;selectedPlayers=[];selectedRatings={};
+ if(!id){$("clubPreview").textContent="Selecciona un club para ver su plantilla.";return}
+ const {data:club,error:clubError}=await db.from("career_clubs").select("id,name,short_name,logo_url,logo_rights_status").eq("id",id).single();
+ if(clubError){$("clubPreview").textContent="No se pudo cargar el club: "+clubError.message;return}
+ selectedClub=club;$("clubPreview").textContent="Cargando plantilla de "+club.name+"…";
+ const {data:players,error}=await db.from("career_players").select("id,name,position,nationality,birth_date,photo_url,photo_rights_status,secondary_positions").eq("current_club_id",id).eq("active",true).order("name");
+ if(error){$("clubPreview").textContent="No se pudo cargar la plantilla: "+error.message;return}
+ selectedPlayers=(players||[]).filter(p=>p.position);
+ if(selectedPlayers.length){
+  const ids=selectedPlayers.map(p=>p.id);
+  const {data:ratings}=await db.from("career_player_ratings").select("player_id,overall,potential,game_edition,rights_status,is_verified").in("player_id",ids).eq("game_edition","EA FC 26").eq("is_verified",true).in("rights_status",["licensed","permission","public_domain"]);
+  (ratings||[]).forEach(r=>selectedRatings[r.player_id]=r);
+ }
+ const wrap=document.createElement("div"),head=document.createElement("div");head.className="club-preview-head";
+ const title=document.createElement("strong");title.textContent=club.name;
+ const count=document.createElement("span");count.textContent=selectedPlayers.length+" JUGADORES";
+ head.append(title,count);wrap.append(head);
+ const note=document.createElement("p");note.className="catalog-note";note.textContent=selectedPlayers.length?"Plantilla importada de alineaciones de partidos. Las medias no verificadas aparecen como —.":"Todavía no hay futbolistas suficientes para iniciar con este club.";wrap.append(note);
+ const list=document.createElement("div");list.className="roster-list";
+ selectedPlayers.slice(0,8).forEach(p=>{
+  const row=document.createElement("div");row.className="roster-player";
+  const avatar=document.createElement("span");avatar.className="roster-avatar";avatar.textContent=initials(p.name);
+  const info=document.createElement("div"),name=document.createElement("b"),meta=document.createElement("small");
+  name.textContent=p.name;meta.textContent=(p.position||"POS. —")+(p.nationality?" · "+p.nationality:"");info.append(name,meta);
+  const rating=document.createElement("em");rating.textContent=selectedRatings[p.id]?.overall??"—";
+  row.append(avatar,info,rating);list.append(row);
+ });
+ wrap.append(list);const footer=document.createElement("p");footer.className="catalog-note";footer.textContent="Se muestran hasta 8 jugadores. Los retratos están pendientes de revisión de derechos.";wrap.append(footer);
+ $("clubPreview").replaceChildren(wrap);
+}
+async function createCareer(){
  if(!session){$("saveMsg").textContent="Inicia sesión antes de crear una partida.";return}
  const name=$("saveName").value.trim(),mode=document.querySelector('input[name="mode"]:checked').value,difficulty=$("difficulty").value;
  if(name.length<2){$("saveMsg").textContent="El nombre debe tener al menos 2 caracteres.";return}
- const button=$("createSave");button.disabled=true;button.textContent="GUARDANDO…";$("saveMsg").textContent="";
- const {data,error}=await db.from("career_saves").insert({
-  user_id:session.user.id,save_name:name,mode,start_season:"2026/27",current_season:"2026/27",game_date:"2026-07-01",difficulty
+ if(!selectedCompetition||!selectedClub||!selectedSeason){$("saveMsg").textContent="Selecciona primero una competición y un club.";return}
+ if(!selectedPlayers.length){$("saveMsg").textContent="Este club todavía no tiene una plantilla importada suficiente.";return}
+ const customName=$("createdPlayerName").value.trim(),customAge=Number($("createdPlayerAge").value);
+ if(mode==="player"&&(!customName||customAge<16||customAge>40)){$("saveMsg").textContent="Completa el nombre y una edad entre 16 y 40 años para tu futbolista.";return}
+ const button=$("createSave");button.disabled=true;button.textContent="PREPARANDO PARTIDA…";$("saveMsg").textContent="";
+ const year=(selectedSeason.match(/20\d{2}/)||[])[0]||"2026";
+ const gameSeason=selectedSeason.replace(/(20\d{2})\/(20\d{2})/,(m,a,b)=>a+"/"+b.slice(-2));
+ const {data:save,error}=await db.from("career_saves").insert({
+  user_id:session.user.id,save_name:name,mode,start_season:gameSeason,current_season:gameSeason,
+  game_date:year+"-07-01",difficulty,settings:{competition_slug:selectedCompetition.slug,source_season:selectedSeason,starting_club_id:selectedClub.id}
  }).select("id").single();
- button.disabled=false;button.textContent="CREAR PARTIDA ↗";
- if(error){$("saveMsg").textContent="No se pudo crear la partida: "+error.message;return}
- $("saveName").value="";$("saveMsg").textContent="Partida guardada. La selección de club y el inicio de la carrera llegarán en la siguiente fase.";
+ if(error){button.disabled=false;button.textContent="CREAR PARTIDA ↗";$("saveMsg").textContent="No se pudo crear la partida: "+error.message;return}
+ const {data:saveClub,error:clubError}=await db.from("career_save_clubs").insert({
+  save_id:save.id,source_club_id:selectedClub.id,competition_slug:selectedCompetition.slug,club_name:selectedClub.name,
+  short_name:selectedClub.short_name,logo_url:["licensed","permission","public_domain"].includes(selectedClub.logo_rights_status)?selectedClub.logo_url:null
+ }).select("id").single();
+ if(clubError){await db.from("career_saves").delete().eq("id",save.id);button.disabled=false;button.textContent="CREAR PARTIDA ↗";$("saveMsg").textContent="No se pudo preparar el club: "+clubError.message;return}
+ const roster=selectedPlayers.map(p=>{
+  const rating=selectedRatings[p.id];
+  return {save_id:save.id,source_player_id:p.id,club_id:saveClub.id,player_name:p.name,birth_date:p.birth_date,nationality:p.nationality,
+   position:p.position,secondary_positions:p.secondary_positions||[],photo_url:["licensed","permission","public_domain"].includes(p.photo_rights_status)?p.photo_url:null,
+   age:playerAge(p.birth_date),base_overall:rating?.overall??null,current_overall:rating?.overall??null,potential:rating?.potential??null,
+   market_value:0,weekly_wage:0,is_user_created:false};
+ });
+ if(mode==="player")roster.push({save_id:save.id,club_id:saveClub.id,player_name:customName,position:$("createdPlayerPosition").value,age:customAge,
+  base_overall:60,current_overall:60,potential:85,market_value:0,weekly_wage:0,is_user_created:true});
+ const {error:rosterError}=await db.from("career_save_players").insert(roster);
+ if(rosterError){await db.from("career_saves").delete().eq("id",save.id);button.disabled=false;button.textContent="CREAR PARTIDA ↗";$("saveMsg").textContent="No se pudo copiar la plantilla: "+rosterError.message;return}
+ button.disabled=false;button.textContent="CREAR PARTIDA ↗";$("saveName").value="";
+ $("saveMsg").textContent="¡Carrera creada! "+roster.length+" futbolistas incorporados a "+selectedClub.name+". Las medias oficiales aún están pendientes de verificación.";
  await loadSaves();
-});
+}
+$("createSave").addEventListener("click",createCareer);
 </script>
 </body></html>
