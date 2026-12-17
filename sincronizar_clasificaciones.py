@@ -106,6 +106,9 @@ def scrape_rfef_group(group_id:str,slug:str,label:str)->list[dict[str,Any]]:
  response.raise_for_status()
  soup=BeautifulSoup(response.text,"html.parser")
  print(f"DEBUG RFEF {label}: HTTP {response.status_code}; HTML {len(response.text)} chars; tablas {len(soup.select('table'))}; título {soup.title.get_text(strip=True) if soup.title else 'sin título'}")
+ for term in ("CD Lugo","33836089","Clasificación","standings","dataLayer"):
+  pos=response.text.casefold().find(term.casefold())
+  if pos>=0: print("DEBUG RFEF CONTEXTO",term,response.text[max(0,pos-250):pos+700].replace("\\n"," ")[:950])
  found=[]
  for tr in soup.select("table tr"):
   cells=tr.find_all("td")
