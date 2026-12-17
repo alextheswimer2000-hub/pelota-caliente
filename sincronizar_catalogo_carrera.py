@@ -165,12 +165,22 @@ def lineup_players(side_data: dict[str,Any]) -> list[dict[str,Any]]:
                 raw_pos=pick(item,"position","position_name")
             if raw_pos is None and group in ("subs","bench"):
                 raw_pos=item.get("position_id")
+            pos=position(raw_pos)
+            if not pos:
+                if group in ("subs","bench"):
+                    pos={0:"POR",1:"DFC",2:"MC",3:"DC"}.get(item.get("position_id"))
+                if not pos:
+                    try:
+                        px=float(item.get("pitch_x"))
+                        pos="POR" if px<=0.18 else "DFC" if px<=0.42 else "MC" if px<=0.68 else "DC"
+                    except (TypeError,ValueError):
+                        pos=None
             photo=pick(player,"image_url","photo_url","image")
             if isinstance(photo,dict):
                 photo=pick(photo,"url","src")
             found.append({
                 "provider_player_id":str(pid),"name":name,
-                "position":position(raw_pos),"shirt_number":pick(player,"shirt_number","number") or item.get("shirt_number"),
+                "position":pos,"shirt_number":pick(player,"shirt_number","number") or item.get("shirt_number"),
                 "photo_url":photo
             })
     return found
@@ -262,14 +272,18 @@ def main() -> None:
                         "position":person["position"],"photo_url":person["photo_url"],
                         "photo_source":"PitchAPI","photo_rights_status":"pending",
                         "nationality":None,"birth_date":None,"current_club_provider_id":club_key,
-                        "active":True,"metadata":{},"source_updated_at":now_iso()
+                        "active":True,"metadata":{},"appearances_by_comp":{},"_last_seen_at":"","source_updated_at":now_iso()
                     })
                     player["name"]=person["name"]
                     if person["position"]:
                         player["position"]=person["position"]
                     if person["photo_url"]:
                         player["photo_url"]=person["photo_url"]
-                    player["current_club_provider_id"]=club_key
+                    match_time=str(match.get("time_utc") or match.get("date") or "")
+                    if match_time >= player.get("_last_seen_at",""):
+                        player["current_club_provider_id"]=club_key
+                        player["_last_seen_at"]=match_time
+                    player["appearances_by_comp"][slug]=player["appearances_by_comp"].get(slug,0)+1
                     player["metadata"].update({"shirt_number":person["shirt_number"],"competition_slug":slug})
                     player_competitions.add((pid,slug,comp["season"]))
                 club_competitions.add((club_key,slug,comp["season"]))
@@ -299,8 +313,32 @@ def main() -> None:
         sb_request("career_club_competitions","POST",{"on_conflict":"club_id,competition_slug,season"},batch,
             "resolution=merge-duplicates,return=minimal")
 
-    # Completar fichas individuales con posición, país y retrato de la fuente.
-    for index,(pid,player) in enumerate(all_players.items(),1):
+    # Recuperar los datos ya conocidos y enriquecer con perfil a los jugadores
+    # más presentes en cada competición. Así no se repiten cientos de consultas diarias.
+    existing_rows=sb_request("career_players","GET",{
+        "select":"provider_player_id,position,photo_url,nationality,birth_date",
+        "provider":"eq.pitchapi",
+        "provider_player_id":"in.("+",".join(all_players.keys())+")"
+    }) or []
+    existing_map={x["provider_player_id"]:x for x in existing_rows}
+    for pid,player in all_players.items():
+        old=existing_map.get(pid,{})
+        player["position"]=player.get("position") or old.get("position")
+        player["photo_url"]=player.get("photo_url") or old.get("photo_url")
+        player["nationality"]=old.get("nationality")
+        player["birth_date"]=old.get("birth_date")
+    profile_ids=set()
+    for comp in competitions:
+        if comp.get("provider")!="pitchapi": continue
+        ranked=sorted(
+            ((pid,p) for pid,p in all_players.items() if p["appearances_by_comp"].get(comp["slug"],0)>0),
+            key=lambda item:item[1]["appearances_by_comp"].get(comp["slug"],0),
+            reverse=True
+        )
+        profile_ids.update(pid for pid,p in ranked[:100] if not existing_map.get(pid,{}).get("photo_url"))
+    print(f"Jugadores únicos detectados: {len(all_players)}; fichas que se enriquecerán ahora: {len(profile_ids)}.")
+    for index,pid in enumerate(profile_ids,1):
+        player=all_players[pid]
         try:
             profile=get_pitch(f"/players/{pid}")
             if isinstance(profile,dict) and isinstance(profile.get("player"),dict):
@@ -309,24 +347,23 @@ def main() -> None:
                 player["name"]=text(pick(profile,"name","short_name") or player["name"])
                 player["position"]=position(pick(profile,"position","position_name","position_code","position_id")) or player["position"]
                 photo=pick(profile,"image_url","photo_url","image") or player["photo_url"]
-                if isinstance(photo,dict):
-                    photo=pick(photo,"url","src")
+                if isinstance(photo,dict): photo=pick(photo,"url","src")
                 player["photo_url"]=photo
-                player["nationality"]=text(pick(profile,"country","nationality","country_code")) or None
-                player["birth_date"]=parse_date(pick(profile,"birth_date","date_of_birth","dob"))
+                player["nationality"]=text(pick(profile,"country","nationality","country_code")) or player["nationality"]
+                player["birth_date"]=parse_date(pick(profile,"birth_date","date_of_birth","dob")) or player["birth_date"]
                 player["metadata"].update({
                     "shirt_number":pick(profile,"shirt_number","number") or player["metadata"].get("shirt_number"),
                     "provider_position_id":pick(profile,"position_id"),
                 })
         except Exception as exc:
             print(f"Aviso: ficha individual no disponible {pid}: {exc}")
-        if index % 100 == 0:
-            print(f"  Fichas individuales: {index}/{len(all_players)}")
+        if index % 50 == 0:
+            print(f"  Fichas enriquecidas: {index}/{len(profile_ids)}")
     player_rows=[]
     for player in all_players.values():
         club_id=club_map.get(player.pop("current_club_provider_id",None))
-        row={k:v for k,v in player.items() if k not in ("metadata",)}
-        row["metadata"]=player["metadata"]
+        row={k:v for k,v in player.items() if k not in ("metadata","appearances_by_comp","_last_seen_at")}
+        row["metadata"]={**player["metadata"],"sample_appearances":sum(player["appearances_by_comp"].values())}
         if club_id:
             row["current_club_id"]=club_id
         else:
