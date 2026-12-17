@@ -45,3 +45,16 @@ API-Football no tiene una clave configurada actualmente en GitHub Secrets, por l
 - Importa clubes, jugadores, relaciones jugador/competición y temporada. No crea valoraciones EA FC.
 - Registra Primera RFEF como competición inactiva hasta encontrar una fuente compatible.
 - El workflow se ejecuta al actualizar el importador, manualmente o cada día a las 02:45 UTC.
+
+
+## Fuente gratuita preparada para Primera RFEF
+
+API-Football publica cobertura para Primera División RFEF (grupos) y permite consultar equipos y plantillas por temporada. Su plan gratuito ofrece 100 peticiones diarias, 10 por minuto, acceso a los endpoints y no requiere tarjeta. La cobertura exacta se debe comprobar por grupo y temporada antes de publicar los datos.
+
+- Cobertura oficial: https://www.api-football.com/coverage
+- Planes: https://www.api-football.com/pricing
+- Documentación v3: https://www.api-football.com/documentation-v3
+
+Se ha preparado `sincronizar_primera_rfef.py` y el workflow `.github/workflows/sincronizar-primera-rfef.yml`. El importador resuelve los grupos desde el catálogo, consulta equipos y una plantilla por equipo, y limita la carga a 70 peticiones de plantillas como máximo para permanecer dentro del plan gratuito. Las imágenes quedan pendientes de revisión de derechos.
+
+**Pendiente de activación:** el secreto `API_FOOTBALL_API_KEY` no está configurado actualmente en GitHub. El workflow se salta la importación sin fallar mientras falte esa clave. No hay suscripción ni coste contratado.
