@@ -129,9 +129,9 @@ returns trigger language plpgsql security definer set search_path=public
 as $$
 declare chosen_name text;
 begin
-  chosen_name := coalesce(nullif(new.raw_user_meta_data->>'username',''), 'manager_'||left(new.id::text,8));
+  chosen_name := coalesce(nullif(new.raw_user_meta_data->>'username',''), 'manager') || '_' || left(new.id::text,6);
   insert into public.profiles(id,username) values(new.id,chosen_name)
-  on conflict(id) do nothing;
+  on conflict do nothing;
   return new;
 end;
 $$;
