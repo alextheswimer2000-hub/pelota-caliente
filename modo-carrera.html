@@ -320,7 +320,7 @@ async function loadClubPreview(){
  const {data:club,error:clubError}=await db.from("career_clubs").select("id,name,short_name,logo_url,logo_rights_status").eq("id",id).single();
  if(clubError){$("clubPreview").textContent="No se pudo cargar el club: "+clubError.message;return}
  selectedClub=club;$("clubPreview").textContent="Cargando plantilla de "+club.name+"…";
- const {data:players,error}=await db.from("career_players").select("id,name,position,nationality,birth_date,photo_url,photo_rights_status,secondary_positions").eq("current_club_id",id).eq("active",true).order("name");
+ const {data:players,error}=await db.from("career_players").select("id,name,position,nationality,birth_date,photo_url,photo_rights_status,secondary_positions,metadata").eq("current_club_id",id).eq("active",true).order("name");
  if(error){$("clubPreview").textContent="No se pudo cargar la plantilla: "+error.message;return}
  selectedPlayers=(players||[]).filter(p=>p.position);
  if(selectedPlayers.length){
@@ -338,7 +338,7 @@ async function loadClubPreview(){
   const row=document.createElement("div");row.className="roster-player";
   const avatar=document.createElement("span");avatar.className="roster-avatar";avatar.textContent=initials(p.name);
   const info=document.createElement("div"),name=document.createElement("b"),meta=document.createElement("small");
-  name.textContent=p.name;meta.textContent=(p.position||"POS. —")+(p.nationality?" · "+p.nationality:"");info.append(name,meta);
+  name.textContent=p.name;meta.textContent=(p.position||"POS. —")+(playerAge(p.birth_date)||p.metadata?.age?" · "+(playerAge(p.birth_date)||p.metadata?.age)+" años":"")+(p.nationality?" · "+p.nationality:"");info.append(name,meta);
   const rating=document.createElement("em");rating.textContent=selectedRatings[p.id]?.overall??"—";
   row.append(avatar,info,rating);list.append(row);
  });
@@ -438,7 +438,7 @@ async function createCareer(){
    return {save_id:saveId,source_player_id:p.id,club_id:club.id,player_name:p.name,birth_date:p.birth_date,
     nationality:p.nationality,position:p.position,secondary_positions:p.secondary_positions||[],
     photo_url:["licensed","permission","public_domain"].includes(p.photo_rights_status)?p.photo_url:null,
-    age:playerAge(p.birth_date),base_overall:rating?.overall??null,current_overall:rating?.overall??null,
+    age:playerAge(p.birth_date)??p.metadata?.age??null,base_overall:rating?.overall??null,current_overall:rating?.overall??null,
     potential:rating?.potential??null,market_value:0,weekly_wage:0,is_user_created:false};
   });
   if(mode==="player")roster.push({save_id:saveId,club_id:managerClub.id,player_name:customName,
