@@ -283,7 +283,7 @@ def collect_lineup_players(payload: Any) -> list[dict[str, Any]]:
                     "provider_player_id": player_id, "name": name,
                     "club_name": team_name,
                     "position": (
-                        normalize_profile_position(player.get("position") or player.get("position_id") or item.get("position"))
+                        normalize_profile_position(player.get("position") or item.get("position"))
                         or (normalize_bench_position(item.get("position_id")) if group in ("subs", "bench") else None)
                     ),
                     "raw_stats": {},
