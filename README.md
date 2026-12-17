@@ -30,3 +30,7 @@ Las probabilidades y marcadores previstos deben etiquetarse como estimaciones, e
 
 ## Modo Carrera
 Se está construyendo el Modo Carrera de Pelota Caliente en `modo-carrera.html`. La arquitectura y las fases están documentadas en `docs/MODO_CARRERA_ARQUITECTURA.md`. El núcleo de tablas está en `supabase/migrations/20261217194500_career_mode_core.sql`; no se importan plantillas ni medias sin una fuente verificada.
+
+
+### Catálogo de Modo Carrera
+El catálogo se sincroniza mediante `sincronizar_catalogo_carrera.py` y el workflow `sincronizar-catalogo-carrera.yml`. La cobertura activa confirmada en PitchAPI es LaLiga, LaLiga 2, Premier League, Championship y Champions League. Primera RFEF figura como pendiente porque no está en ese catálogo. No se inventan medias EA FC 26, edades ni fotografías autorizadas; los datos no verificados se dejan vacíos.
