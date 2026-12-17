@@ -45,8 +45,8 @@ El workflow `.github/workflows/actualizar-fantasy.yml` está preparado para ejec
 ## Límites actuales
 
 - La página `fantasy.html` es un prototipo local de interfaz: usa datos de ejemplo y guarda el equipo solo en el navegador.
-- El sincronizador prepara jugadores y mercado en Supabase cuando se configuren los secretos.
-- Aún falta conectar la interfaz con Supabase Auth y las funciones RPC, incorporar los eventos de cada partido para calcular puntos definitivos, probar el ciclo de compra/venta con usuarios reales y validar la cobertura de las tres competiciones.
+- El sincronizador prepara fichas de jugadores (edad, nacionalidad, club, posición, foto y disponibilidad cuando el proveedor lo facilita), estadísticas acumuladas de temporada (partidos, titularidades, minutos, valoración, goles, asistencias y tarjetas) y mercado en Supabase cuando se configuren los secretos.
+- Aún falta conectar la interfaz con Supabase Auth y las funciones RPC, incorporar los datos individuales de cada partido para calcular puntos definitivos, probar el ciclo de compra/venta con usuarios reales y validar la cobertura de las tres competiciones. Las estadísticas de temporada que se importan ahora no sustituyen todavía al cálculo de puntos fantasy por jornada.
 - Los precios iniciales son una valoración interna del juego basada en datos disponibles; no son cotizaciones oficiales.
 - No se deben publicar puntuaciones hasta contrastar que los eventos y estadísticas están disponibles para la competición y temporada elegidas.
 
