@@ -198,7 +198,12 @@ def main() -> None:
             continue
         competitions.append({**target,"provider":"pitchapi","provider_competition_id":str(lid),"season":season,"active":True})
     competitions.append({**UNAVAILABLE,"season":"2026/27"})
-    comp_rows=[{k:v for k,v in c.items() if k not in ("names","season")} for c in competitions]
+    comp_rows=[{
+        "slug":c["slug"],"name":c["name"],"country_code":c.get("country"),
+        "tier":c.get("tier"),"competition_type":c.get("type","league"),
+        "active":c.get("active",True),"provider":c.get("provider"),
+        "provider_competition_id":c.get("provider_competition_id")
+    } for c in competitions]
     sb_request("career_competitions","POST",{"on_conflict":"slug"},comp_rows,
         "resolution=merge-duplicates,return=minimal")
     print("COMPETICIONES REGISTRADAS:",", ".join(c["name"] for c in competitions))
