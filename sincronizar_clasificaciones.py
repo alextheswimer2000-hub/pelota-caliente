@@ -105,6 +105,7 @@ def scrape_rfef_group(group_id:str,slug:str,label:str)->list[dict[str,Any]]:
  response=requests.get(url,params=params,headers={"User-Agent":"Mozilla/5.0 PelotaCaliente/1.0 (+https://github.com/alextheswimer2000-hub/pelota-caliente)"},timeout=TIMEOUT)
  response.raise_for_status()
  soup=BeautifulSoup(response.text,"html.parser")
+ print(f"DEBUG RFEF {label}: HTTP {response.status_code}; HTML {len(response.text)} chars; tablas {len(soup.select('table'))}; título {soup.title.get_text(strip=True) if soup.title else 'sin título'}")
  found=[]
  for tr in soup.select("table tr"):
   cells=tr.find_all("td")
