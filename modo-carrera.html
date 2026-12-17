@@ -390,6 +390,32 @@ async function insertBatches(table,rows,size=100){
   if(error)throw new Error(error.message);
  }
 }
+
+function buildClubChallengeProfile(club,competition,players,ratings,difficulty){
+ const verified=players.map(p=>({player:p,rating:ratings[p.id]})).filter(x=>Number.isFinite(Number(x.rating?.overall)));
+ const avg=verified.length?verified.reduce((n,x)=>n+Number(x.rating.overall),0)/verified.length:60;
+ const star=verified.sort((a,b)=>Number(b.rating.overall)-Number(a.rating.overall))[0]||null;
+ const tier=Math.max(1,Number(competition.tier)||1);
+ const divisionBase=tier===1?5200000:tier===2?2600000:tier===3?1350000:850000;
+ const squadDepth=Math.max(-500000,Math.min(500000,(players.length-22)*45000));
+ const qualityAdjustment=Math.round((avg-60)*135000);
+ const financialBase=Math.max(900000,divisionBase+squadDepth+qualityAdjustment);
+ const pressure={easy:.88,hard:.66,extreme:.48}[difficulty]||.66;
+ const startingBudget=Math.max(650000,Math.round(financialBase*pressure/50000)*50000);
+ const maxSignings={easy:7,hard:5,extreme:4}[difficulty]||5;
+ const requiresStarSale=!!star&&Number(star.rating.overall)>=76;
+ const objectivePosition=tier===1?(difficulty==="easy"?14:17):tier===2?8:Math.max(3,Math.ceil((availableClubs.length||20)*.55));
+ const story=requiresStarSale
+  ?"La dirección necesita liquidez: debes vender a "+star.player.name+" (media verificada "+star.rating.overall+") y reconstruir la plantilla sin comprometer la permanencia."
+  :"La economía es delicada: reduce costes, refuerza las posiciones débiles y cumple el objetivo deportivo sin gastar por encima de tus posibilidades.";
+ return {active:true,difficulty,stage:1,season_number:1,transfers_this_season:0,history:[],
+  club_name:club.name,competition_name:competition.name,starting_budget:startingBudget,financial_base:financialBase,
+  squad_average:Math.round(avg*10)/10,star_player_source_id:requiresStarSale?star.player.id:null,
+  star_player_name:requiresStarSale?star.player.name:null,star_player_overall:requiresStarSale?Number(star.rating.overall):null,
+  star_sale_required:requiresStarSale,star_sale_completed:false,max_signings:maxSignings,
+  objective_position:objectivePosition,story,scenario_seed:stableSeed(club.id+"|"+competition.slug+"|"+difficulty)};
+}
+
 async function createCareer(){
  if(!session){$("saveMsg").textContent="Inicia sesión antes de crear una partida.";return}
  const name=$("saveName").value.trim(),mode=document.querySelector('input[name="mode"]:checked').value,difficulty=$("difficulty").value;
@@ -399,6 +425,7 @@ async function createCareer(){
  if(availableClubs.length<2){$("saveMsg").textContent="Todavía no hay suficientes clubes para crear la competición.";return}
  const customName=$("createdPlayerName").value.trim(),customAge=Number($("createdPlayerAge").value);
  if(mode==="player"&&(!customName||customAge<16||customAge>40)){$("saveMsg").textContent="Completa el nombre y una edad entre 16 y 40 años para tu futbolista.";return}
+ const challengeMode=$("challengeMode").value;const challengeProfile=challengeMode==="off"?null:buildClubChallengeProfile(selectedClub,selectedCompetition,selectedPlayers,selectedRatings,challengeMode);
  const button=$("createSave");button.disabled=true;button.textContent="CREANDO TU UNIVERSO…";$("saveMsg").textContent="";
  const year=(selectedSeason.match(/20\d{2}/)||[])[0]||"2026";
  const gameSeason=selectedSeason.replace(/(20\d{2})\/(20\d{2})/,(m,a,b)=>a+"/"+b.slice(-2));
@@ -408,14 +435,13 @@ async function createCareer(){
    user_id:session.user.id,save_name:name,mode,start_season:gameSeason,current_season:gameSeason,
    game_date:year+"-07-01",difficulty,
    settings:{competition_slug:selectedCompetition.slug,source_season:selectedSeason,starting_club_id:selectedClub.id,
-    finance_model:"Pelota Caliente Simulation v1",calendar_model:selectedCompetition.competition_type==="continental"?"league_phase_simulation":"double_round_robin",career_horizon_years:30,player_generation_system:"living_newgens",future_player_portraits:"procedural",challenge:$("challengeMode").value==="off"?{active:false}:{active:true,difficulty:$("challengeMode").value,stage:1,season_number:1,transfers_this_season:0,history:[]}}
+    finance_model:"Pelota Caliente Simulation v1",calendar_model:selectedCompetition.competition_type==="continental"?"league_phase_simulation":"double_round_robin",career_horizon_years:30,player_generation_system:"living_newgens",future_player_portraits:"procedural",challenge:challengeProfile||{active:false}}
   }).select("id").single();
   if(error)throw new Error("No se pudo crear la partida: "+error.message);
   saveId=save.id;
   const tier=Number(selectedCompetition.tier||1);
   const isContinental=selectedCompetition.competition_type==="continental";
-  const challengeDifficulty=$("challengeMode").value;
-  const gameBudget=challengeDifficulty==="extreme"?3000000:challengeDifficulty==="hard"?7000000:challengeDifficulty==="easy"?12000000:(isContinental?25000000:tier===1?15000000:tier===2?5000000:2000000);
+  const gameBudget=isContinental?25000000:tier===1?15000000:tier===2?5000000:2000000;
   const wageBudget=isContinental?350000:tier===1?250000:tier===2?100000:45000;
   const clubRows=availableClubs.map(club=>({
    save_id:saveId,source_club_id:club.id,competition_slug:selectedCompetition.slug,
@@ -428,6 +454,7 @@ async function createCareer(){
   const saveClubMap=new Map((saveClubs||[]).map(x=>[x.source_club_id,x]));
   const managerClub=saveClubMap.get(selectedClub.id);
   if(!managerClub)throw new Error("No se ha podido identificar tu club dentro de la partida.");
+  if(challengeProfile){const pressure={easy:.9,hard:.72,extreme:.58}[challengeMode]||.72;const wageBase=isContinental?350000:tier===1?250000:tier===2?100000:45000;const {error:budgetError}=await db.from("career_save_clubs").update({budget:challengeProfile.starting_budget,wage_budget:Math.round(wageBase*pressure)}).eq("id",managerClub.id).eq("save_id",saveId);if(budgetError)throw new Error("No se pudo aplicar el presupuesto del desafío: "+budgetError.message);managerClub.budget=challengeProfile.starting_budget;}
   const sourceIds=availableClubs.map(x=>x.id);
   const {data:catalogPlayers,error:playersError}=await db.from("career_players")
    .select("id,name,position,nationality,birth_date,photo_url,photo_rights_status,secondary_positions,metadata,current_club_id")
