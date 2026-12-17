@@ -225,30 +225,53 @@ create policy "public read player points" on public.player_match_points for sele
 create policy "public read rounds" on public.fantasy_rounds for select using (true);
 
 create policy "read profiles" on public.profiles for select using (true);
-create policy "update own profile" on public.profiles for update using (auth.uid()=id) with check (auth.uid()=id);
+create policy "update own profile" on public.profiles for update to authenticated
+using ((select auth.uid())=id) with check ((select auth.uid())=id);
 
-create policy "read own teams" on public.fantasy_teams for select using (auth.uid()=user_id);
-create policy "create own teams" on public.fantasy_teams for insert with check (auth.uid()=user_id);
-create policy "update own teams" on public.fantasy_teams for update using (auth.uid()=user_id) with check (auth.uid()=user_id);
+create policy "read own teams" on public.fantasy_teams for select to authenticated
+using ((select auth.uid())=user_id);
+create policy "create own teams" on public.fantasy_teams for insert to authenticated
+with check ((select auth.uid())=user_id and budget=100.00 and total_points=0);
+create policy "update own teams" on public.fantasy_teams for update to authenticated
+using ((select auth.uid())=user_id) with check ((select auth.uid())=user_id);
 
-create policy "read own team players" on public.team_players for select using (
-  exists(select 1 from public.fantasy_teams t where t.id=team_id and t.user_id=auth.uid())
+create policy "read own team players" on public.team_players for select to authenticated using (
+  exists(select 1 from public.fantasy_teams t where t.id=team_id and t.user_id=(select auth.uid()))
 );
-create policy "read own transactions" on public.market_transactions for select using (
-  exists(select 1 from public.fantasy_teams t where t.id=team_id and t.user_id=auth.uid())
+create policy "read own transactions" on public.market_transactions for select to authenticated using (
+  exists(select 1 from public.fantasy_teams t where t.id=team_id and t.user_id=(select auth.uid()))
 );
 
-create policy "read public or joined leagues" on public.fantasy_leagues for select using (
-  is_public or owner_id=auth.uid() or exists(
-    select 1 from public.league_members lm join public.fantasy_teams t on t.id=lm.team_id
-    where lm.league_id=id and t.user_id=auth.uid()
-  )
-);
-create policy "create leagues" on public.fantasy_leagues for insert with check (auth.uid()=owner_id);
-create policy "read league membership" on public.league_members for select using (
-  exists(select 1 from public.fantasy_leagues fl where fl.id=league_id and (fl.is_public or fl.owner_id=auth.uid()))
-  or exists(select 1 from public.fantasy_teams t where t.id=team_id and t.user_id=auth.uid())
-);
+-- Helper privado para comprobar pertenencia sin provocar recursión entre políticas RLS.
+create schema if not exists private;
+revoke all on schema private from public, anon;
+grant usage on schema private to authenticated;
+
+create or replace function private.can_read_league(p_league_id uuid)
+returns boolean language sql stable security definer set search_path=''
+as $
+  select exists (
+    select 1 from public.fantasy_leagues fl
+    where fl.id=p_league_id and (
+      fl.is_public
+      or fl.owner_id=(select auth.uid())
+      or exists (
+        select 1 from public.league_members lm
+        join public.fantasy_teams t on t.id=lm.team_id
+        where lm.league_id=fl.id and t.user_id=(select auth.uid())
+      )
+    )
+  );
+$;
+revoke all on function private.can_read_league(uuid) from public, anon;
+grant execute on function private.can_read_league(uuid) to authenticated;
+
+create policy "read public or joined leagues" on public.fantasy_leagues for select to authenticated
+using ((select private.can_read_league(id)));
+create policy "create leagues" on public.fantasy_leagues for insert to authenticated
+with check ((select auth.uid())=owner_id);
+create policy "read league membership" on public.league_members for select to authenticated
+using ((select private.can_read_league(league_id)));
 
 grant execute on function public.buy_market_player(uuid,uuid) to authenticated;
 
@@ -256,8 +279,8 @@ grant execute on function public.buy_market_player(uuid,uuid) to authenticated;
 revoke update on public.fantasy_teams from authenticated;
 grant update(team_name) on public.fantasy_teams to authenticated;
 drop policy if exists "create own teams" on public.fantasy_teams;
-create policy "create own teams" on public.fantasy_teams for insert with check (
-  auth.uid()=user_id and budget=100.00 and total_points=0
+create policy "create own teams" on public.fantasy_teams for insert to authenticated with check (
+  (select auth.uid())=user_id and budget=100.00 and total_points=0
 );
 
 -- Unirse a una liga mediante invitación; comprueba que el equipo pertenece al usuario
