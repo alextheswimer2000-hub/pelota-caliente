@@ -40,7 +40,13 @@ POSITIONS = {
 }
 # PitchAPI player profiles use a separate 1-4 position taxonomy.
 # The lineup endpoint uses 0-3 only for substitutes; starter IDs are formation slots.
-PROFILE_POSITION_IDS = {1: "POR", 2: "DEF", 3: "MED", 4: "DEL"}
+# IDs observados en fichas PitchAPI y contrastados con perfiles externos:
+# 3/4/105/115 = delantero; 85 = centrocampista.
+# 24-27 son las categorías generales documentadas en bases de datos de fútbol.
+PROFILE_POSITION_IDS = {
+    3: "DEL", 4: "DEL", 24: "POR", 25: "DEF", 26: "MED", 27: "DEL",
+    85: "MED", 105: "DEL", 115: "DEL",
+}
 BENCH_POSITION_IDS = {0: "POR", 1: "DEF", 2: "MED", 3: "DEL"}
 
 
@@ -467,7 +473,7 @@ def main() -> None:
                 profile.get("position_id") or item.get("position")
             )
             position = item.get("position") or normalize_profile_position(raw_position)
-            if profile_index < 4:
+            if profile_index < 60:
                 print(
                     "Diagnóstico de ficha:",
                     {"player": item.get("name"), "profile_keys": sorted(profile.keys()),
