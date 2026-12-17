@@ -170,8 +170,8 @@ create or replace function public.buy_market_player(p_team_id uuid, p_listing_id
 returns jsonb language plpgsql security definer set search_path=public
 as $$
 declare t public.fantasy_teams%rowtype;
-declare l public.market_listings%rowtype;
-declare current_count integer;
+l public.market_listings%rowtype;
+current_count integer;
 begin
   select * into t from public.fantasy_teams
    where id=p_team_id and user_id=auth.uid()
@@ -266,7 +266,7 @@ create or replace function public.join_fantasy_league(p_invite_code text,p_team_
 returns jsonb language plpgsql security definer set search_path=public
 as $$
 declare t public.fantasy_teams%rowtype;
-declare l public.fantasy_leagues%rowtype;
+l public.fantasy_leagues%rowtype;
 begin
   select * into t from public.fantasy_teams
    where id=p_team_id and user_id=auth.uid();
@@ -286,19 +286,41 @@ end;
 $$;
 grant execute on function public.join_fantasy_league(text,uuid) to authenticated;
 
--- Vista limitada para mostrar clasificaciones sin exponer correos ni datos privados.
-create or replace view public.fantasy_league_standings as
-select lm.league_id,t.id as team_id,t.team_name,t.total_points,l.competition_slug
-from public.league_members lm
-join public.fantasy_teams t on t.id=lm.team_id
-join public.fantasy_leagues l on l.id=lm.league_id;
-grant select on public.fantasy_league_standings to anon,authenticated;
+-- Clasificación mediante RPC: solo devuelve datos de ligas públicas o a las que pertenece el usuario.
+create or replace function public.get_fantasy_league_standings(p_league_id uuid)
+returns table(team_id uuid, team_name text, total_points numeric, competition_slug text)
+language plpgsql security definer set search_path=public
+as $func$
+begin
+  if not exists (
+    select 1 from public.fantasy_leagues fl
+    where fl.id=p_league_id and (
+      fl.is_public or fl.owner_id=auth.uid() or exists (
+        select 1 from public.league_members lm
+        join public.fantasy_teams own_team on own_team.id=lm.team_id
+        where lm.league_id=fl.id and own_team.user_id=auth.uid()
+      )
+    )
+  ) then
+    raise exception 'No tienes acceso a esta liga';
+  end if;
+  return query
+    select t.id,t.team_name,t.total_points,l.competition_slug
+    from public.league_members lm
+    join public.fantasy_teams t on t.id=lm.team_id
+    join public.fantasy_leagues l on l.id=lm.league_id
+    where lm.league_id=p_league_id
+    order by t.total_points desc, t.team_name asc;
+end;
+$func$;
+revoke all on function public.get_fantasy_league_standings(uuid) from public, anon;
+grant execute on function public.get_fantasy_league_standings(uuid) to authenticated;
 
 create or replace function public.create_fantasy_league(p_team_id uuid,p_name text,p_is_public boolean default false)
 returns jsonb language plpgsql security definer set search_path=public
 as $$
 declare t public.fantasy_teams%rowtype;
-declare new_league public.fantasy_leagues%rowtype;
+new_league public.fantasy_leagues%rowtype;
 begin
   select * into t from public.fantasy_teams
    where id=p_team_id and user_id=auth.uid();
@@ -322,7 +344,7 @@ create or replace function public.sell_fantasy_player(p_team_id uuid,p_player_id
 returns jsonb language plpgsql security definer set search_path=public
 as $$
 declare t public.fantasy_teams%rowtype;
-declare owned public.team_players%rowtype;
+owned public.team_players%rowtype;
 begin
   select * into t from public.fantasy_teams
    where id=p_team_id and user_id=auth.uid()
@@ -340,3 +362,25 @@ begin
 end;
 $$;
 grant execute on function public.sell_fantasy_player(uuid,uuid) to authenticated;
+
+
+-- Endurecer funciones SECURITY DEFINER: sin ejecución anónima y search_path vacío.
+revoke all on function public.handle_new_fantasy_user() from public, anon, authenticated;
+revoke all on function public.rls_auto_enable() from public, anon, authenticated;
+revoke all on function public.buy_market_player(uuid,uuid) from public, anon;
+revoke all on function public.join_fantasy_league(text,uuid) from public, anon;
+revoke all on function public.create_fantasy_league(uuid,text,boolean) from public, anon;
+revoke all on function public.sell_fantasy_player(uuid,uuid) from public, anon;
+revoke all on function public.get_fantasy_league_standings(uuid) from public, anon;
+grant execute on function public.buy_market_player(uuid,uuid) to authenticated;
+grant execute on function public.join_fantasy_league(text,uuid) to authenticated;
+grant execute on function public.create_fantasy_league(uuid,text,boolean) to authenticated;
+grant execute on function public.sell_fantasy_player(uuid,uuid) to authenticated;
+grant execute on function public.get_fantasy_league_standings(uuid) to authenticated;
+alter function public.handle_new_fantasy_user() set search_path = '';
+alter function public.rls_auto_enable() set search_path = '';
+alter function public.buy_market_player(uuid,uuid) set search_path = '';
+alter function public.join_fantasy_league(text,uuid) set search_path = '';
+alter function public.create_fantasy_league(uuid,text,boolean) set search_path = '';
+alter function public.sell_fantasy_player(uuid,uuid) set search_path = '';
+alter function public.get_fantasy_league_standings(uuid) set search_path = '';
