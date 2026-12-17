@@ -118,7 +118,7 @@ def main()->None:
    season=season_of(seasons[0]) if seasons else ""
   if not season:
    print("TEMPORADA NO DISPONIBLE:",target["name"]); continue
-  competition_catalog.append({"slug":target["slug"],"name":target["name"],"country_code":target["country"],"tier":target.get("tier",1),"competition_type":"league","active":True,"provider":"pitchapi","provider_competition_id":str(lid)})\n  competition_catalog.append({"slug":target["slug"],"name":target["name"],"country_code":target["country"],"tier":target.get("tier",1),"competition_type":"league","active":True,"provider":"pitchapi","provider_competition_id":str(lid)})
+  competition_catalog.append({"slug":target["slug"],"name":target["name"],"country_code":target["country"],"tier":target.get("tier",1),"competition_type":"league","active":True,"provider":"pitchapi","provider_competition_id":str(lid)})
   payload=pitch(f"/leagues/{lid}/matches",{"season":season,"status":"all"})
   matches=rows(payload,("matches","fixtures","items","results"))
   table={}
