@@ -1179,13 +1179,17 @@ async function advanceChallengeSeason(){
  const financeOk=budgetAtClose>=budgetFloor;
  const sportingOk=pos>0&&pos<=r.objectivePosition;
  const ok=sportingOk&&saleOk&&financeOk;
- const result={season:currentCareer.save.current_season,position:pos,objective_position:r.objectivePosition,sporting_ok:sportingOk,star_sale_completed:saleOk,budget_at_close:budgetAtClose,budget_floor:budgetFloor,financial_ok:financeOk,success:ok};
- const next={...ch,season_number:Number(ch.season_number||1)+1,transfers_this_season:0,last_result:result,history:[...(ch.history||[]),result].slice(-30)};
- if(ok&&Number(ch.stage)<4)next.stage=Number(ch.stage)+1;
  const reward=ok?r.reward:0;
- if(reward){const budget=budgetAtClose+reward;const {error}=await db.from("career_save_clubs").update({budget}).eq("id",club.id);if(error)throw new Error(error.message);club.budget=budget;}
+ const penaltyRate=({easy:0.05,hard:0.08,extreme:0.12}[ch.difficulty]||0.08);
+ const penalty=ok?0:Math.round(budgetAtClose*penaltyRate/10000)*10000;
+ const budgetAfter=Math.max(0,budgetAtClose-penalty)+reward;
+ const result={season:currentCareer.save.current_season,position:pos,objective_position:r.objectivePosition,sporting_ok:sportingOk,star_sale_completed:saleOk,budget_at_close:budgetAtClose,budget_floor:budgetFloor,financial_ok:financeOk,success:ok,reward,penalty,penalty_rate:penaltyRate,budget_after:budgetAfter};
+ const next={...ch,season_number:Number(ch.season_number||1)+1,transfers_this_season:0,last_result:result,history:[...(ch.history||[]),result].slice(-30)};
+ // La carrera nunca obliga a repetir una temporada: el desafío evoluciona y la directiva endurece sus exigencias progresivamente.
+ if(Number(ch.stage)<4)next.stage=Number(ch.stage)+1;
+ if(reward||penalty){const {error}=await db.from("career_save_clubs").update({budget:budgetAfter}).eq("id",club.id);if(error)throw new Error(error.message);club.budget=budgetAfter;}
  next.season_opening_budget=Number(club.budget||0);
- return {challenge:next,success:ok,position:pos,objective:r.objectivePosition,reward,financial_ok:financeOk,budget_at_close:budgetAtClose,budget_floor:budgetFloor};
+ return {challenge:next,success:ok,position:pos,objective:r.objectivePosition,reward,penalty,financial_ok:financeOk,budget_at_close:budgetAtClose,budget_floor:budgetFloor,budget_after:budgetAfter};
 }
 
 
@@ -1221,7 +1225,7 @@ renderWorkspaceTab=function(tab){
  const financeRate=Number(ch.finance_rate)||({easy:0.08,hard:0.12,extreme:0.16}[ch.difficulty]||0.12);
  const budgetFloor=Math.max(100000,Math.round(Number(ch.season_opening_budget||ch.starting_budget||0)*financeRate/50000)*50000);
  const currentBudget=Number(currentCareer.managerClub.budget||0);
- const financePanel="<div class='panel'><h3>OBJETIVO ECONÓMICO DE ESTA TEMPORADA</h3><p>Terminar con al menos <b>"+formatMoney(budgetFloor)+"</b> de presupuesto disponible.</p><div class='workspace-kpis'><div class='workspace-kpi'><small>PRESUPUESTO ACTUAL</small><b>"+formatMoney(currentBudget)+"</b></div><div class='workspace-kpi'><small>MÍNIMO EXIGIDO</small><b>"+formatMoney(budgetFloor)+"</b></div><div class='workspace-kpi'><small>ESTADO</small><b>"+(currentBudget>=budgetFloor?"EN OBJETIVO":"POR DEBAJO")+"</b></div></div><p class='workspace-note'>El mínimo se recalcula al inicio de cada temporada según el dinero disponible y la dificultad. Si no cumples el objetivo deportivo y económico, no desbloqueas la siguiente etapa ni recibes la recompensa.</p>"+(last&&last.financial_ok!==undefined?"<p class='workspace-note'>Último cierre: "+formatMoney(last.budget_at_close)+" frente a un mínimo de "+formatMoney(last.budget_floor)+" · "+(last.financial_ok?"Objetivo económico cumplido":"Objetivo económico incumplido")+".</p>":"")+"</div>";
+ const financePanel="<div class='panel'><h3>OBJETIVO ECONÓMICO DE ESTA TEMPORADA</h3><p>Terminar con al menos <b>"+formatMoney(budgetFloor)+"</b> de presupuesto disponible.</p><div class='workspace-kpis'><div class='workspace-kpi'><small>PRESUPUESTO ACTUAL</small><b>"+formatMoney(currentBudget)+"</b></div><div class='workspace-kpi'><small>MÍNIMO EXIGIDO</small><b>"+formatMoney(budgetFloor)+"</b></div><div class='workspace-kpi'><small>ESTADO</small><b>"+(currentBudget>=budgetFloor?"EN OBJETIVO":"POR DEBAJO")+"</b></div></div><p class='workspace-note'>El mínimo se recalcula al inicio de cada temporada según el dinero disponible y la dificultad. Si no cumples los objetivos, la carrera continúa: la directiva aplica una sanción económica y el desafío evoluciona. Nunca tendrás que repetir una temporada.</p>"+(last&&last.financial_ok!==undefined?"<p class='workspace-note'>Último cierre: "+formatMoney(last.budget_at_close)+" frente a un mínimo de "+formatMoney(last.budget_floor)+" · "+(last.financial_ok?"Objetivo económico cumplido":"Objetivo económico incumplido")+" · "+(last.success?"Recompensa: ":"Sanción: ")+formatMoney(last.success?(last.reward||0):(last.penalty||0))+".</p>":"")+"</div>";
  box.insertAdjacentHTML("afterbegin",scenarioPanel);
  box.insertAdjacentHTML("beforeend",financePanel);
 
