@@ -214,7 +214,7 @@ begin
   execute format('drop policy if exists %I on public.%I',r.policy_name,r.table_name);
   execute format('create policy %I on public.%I for all to authenticated using (exists(select 1 from public.career_saves s where s.id=save_id and s.user_id=(select auth.uid()))) with check (exists(select 1 from public.career_saves s where s.id=save_id and s.user_id=(select auth.uid())))',r.policy_name,r.table_name);
  end loop;
-end $;
+end $career_policy$;
 
 grant select on public.career_competitions,public.career_clubs,public.career_club_competitions,public.career_players,public.career_player_ratings to authenticated;
 grant select,insert,update,delete on public.career_saves,public.career_save_clubs,public.career_save_players,public.career_save_fixtures,public.career_save_tactics,public.career_save_transfer_offers,public.career_save_match_events,public.career_save_match_decisions,public.career_save_season_history to authenticated;
