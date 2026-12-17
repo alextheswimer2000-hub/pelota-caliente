@@ -101,7 +101,7 @@ def sb(table:str,method:str="GET",params:dict[str,str]|None=None,body:Any=None,p
 
 def scrape_rfef_group(group_id:str,slug:str,label:str)->list[dict[str,Any]]:
  url="https://rfef.es/es/clasificacion"
- params={"competition":"33836088","group":group_id,"journey":"_none","season":"22"}
+ params={"competition":"33836088","group":group_id,"journey":"16","season":"22"}
  response=requests.get(url,params=params,headers={"User-Agent":"Mozilla/5.0 PelotaCaliente/1.0 (+https://github.com/alextheswimer2000-hub/pelota-caliente)"},timeout=TIMEOUT)
  response.raise_for_status()
  soup=BeautifulSoup(response.text,"html.parser")
