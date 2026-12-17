@@ -126,7 +126,7 @@ def position(value: Any) -> str | None:
     if raw.isdigit():
         n=int(raw)
         if n in (11,): return "POR"
-        if n in (1,32,35,37,38,68,73): return "DFC"
+        if n in (1,32,33,34,35,37,38,68,73): return "DFC"
         if n in (2,64,66,75,83,84,85): return "MC"
         if n in (3,4,71,72,87,95,103,104,105,106,115): return "DC"
         return None
