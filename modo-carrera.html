@@ -454,7 +454,7 @@ async function createCareer(){
    position:$("createdPlayerPosition").value,age:customAge,base_overall:60,current_overall:60,potential:85,
    market_value:0,weekly_wage:0,is_user_created:true});
   await insertBatches("career_save_players",roster,100);
-  const fixtures=makeCareerFixtures((saveClubs||[]).map(x=>x.id),selectedCompetition,gameSeason);
+  const fixtures=makeCareerFixtures((saveClubs||[]).map(x=>x.id),selectedCompetition,gameSeason).map(f=>({...f,save_id:saveId}));
   await insertBatches("career_save_fixtures",fixtures,100);
   const {error:tacticError}=await db.from("career_save_tactics").insert({
    save_id:saveId,club_id:managerClub.id,tactic_name:"Táctica principal",formation:"4-3-3",
