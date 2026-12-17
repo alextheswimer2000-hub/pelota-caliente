@@ -14,7 +14,7 @@ permissions:
 
 concurrency:
   group: career-catalog-sync
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   sincronizar-catalogo:
@@ -48,5 +48,5 @@ jobs:
           PITCHAPI_API_KEY: ${{ secrets.PITCHAPI_API_KEY }}
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-          CAREER_MATCHES_PER_LEAGUE: "50"
+          CAREER_MATCHES_PER_LEAGUE: "120"
         run: python sincronizar_catalogo_carrera.py
