@@ -20,6 +20,7 @@ FUENTES = [
     {"medio":"ESPN NBA","url":"https://www.espn.com/espn/rss/nba/news","categoria":"baloncesto"},
     {"medio":"Eurohoops","url":"https://www.eurohoops.net/en/feed/","categoria":"baloncesto"},
     {"medio":"Fabrizio Romano (YouTube)","url":"https://www.youtube.com/feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng","categoria":"fichajes"},
+    {"medio":"Fabrizio Romano (Telegram)","url":"https://rsshub.app/telegram/channel/fabrizioromanotg","categoria":"fichajes"},
     {"medio":"Jijantes / Gerard Romero (YouTube)","url":"https://www.youtube.com/feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg","categoria":"general"}
 ]
 
@@ -220,7 +221,8 @@ for fuente in FUENTES:
                     enlace,
                     fuente["categoria"]
                 ),
-                "deporte": "baloncesto" if fuente["categoria"] == "baloncesto" else "futbol"
+                "deporte": "baloncesto" if fuente["categoria"] == "baloncesto" else "futbol",
+                "tipo_contenido": "mercado_fichajes" if fuente["categoria"] == "fichajes" else "noticia"
             })
 
             contador += 1
