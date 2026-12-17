@@ -30,7 +30,7 @@ function trainingRisk(load,fitness){
 async function renderTrainingWorkspace(){
  const box=$("workspaceContent"),saveId=currentCareer.save.id,week=trainingMonday(currentCareer.save.game_date);
  box.innerHTML='<section class="panel"><div class="panel-head"><h2>PLANIFICACIÓN SEMANAL</h2><span class="panel-kicker">MICROCICLO · '+week+'</span></div><p class="workspace-note">Organiza las sesiones colectivas y el trabajo individual. La carga se acumula durante la semana y afecta a la recuperación, la progresión y el riesgo de lesión.</p><div id="trainingStatus" class="status">Cargando planificación…</div><div id="trainingDays" class="module-grid"></div></section><section class="panel"><div class="panel-head"><h2>PLAN INDIVIDUAL DE PLANTILLA</h2><span class="panel-kicker">CARGA Y PREVENCIÓN</span></div><div class="workspace-scroll"><table class="workspace-table" style="min-width:680px"><thead><tr><th>FUTBOLISTA</th><th>MEDIA</th><th>FÍSICO</th><th>ENFOQUE INDIVIDUAL</th><th>CARGA</th><th>RIESGO</th></tr></thead><tbody id="trainingPlayers"></tbody></table></div><div class="workspace-actions" style="margin-top:13px"><button class="btn" id="saveTrainingPlan">GUARDAR SEMANA Y APLICAR CARGAS</button></div><p class="workspace-note">El riesgo es una estimación del simulador, no un diagnóstico médico. Las sesiones no sustituyen la recuperación necesaria.</p></section>';
- const {data:existing,error}=await db.from("career_training_weeks").select("*").eq("save_id",saveId).eq("week_start",week).maybeSingle();
+ let {data:existing,error}=await db.from("career_training_weeks").select("*").eq("save_id",saveId).eq("week_start",week).maybeSingle();
  if(error){$("trainingStatus").textContent="No se pudo cargar el plan: "+error.message;return}
  const plan=existing?.plan||{},days=plan.days||["recovery","physical","tactical","technical","activation","rest","rest"];
  const dayNames=["LUNES","MARTES","MIÉRCOLES","JUEVES","VIERNES","SÁBADO","DOMINGO"];
@@ -74,7 +74,7 @@ async function renderTrainingWorkspace(){
     if(!updateError){p.fitness=fitness;p.development=dev;}
    }
    nextPlan.applied=true;
-   await db.from("career_training_weeks").update({plan:nextPlan}).eq("save_id",saveId).eq("week_start",week);
+   await db.from("career_training_weeks").update({plan:nextPlan}).eq("save_id",saveId).eq("week_start",week);existing={plan:nextPlan};
   }
   $("trainingStatus").textContent="Semana guardada. Cargas, recuperación y progresión individual aplicadas una sola vez.";
   btn.disabled=false;btn.textContent="SEMANA GUARDADA ✓";refresh();
