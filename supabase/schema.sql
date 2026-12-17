@@ -407,3 +407,68 @@ alter function public.join_fantasy_league(text,uuid) set search_path = '';
 alter function public.create_fantasy_league(uuid,text,boolean) set search_path = '';
 alter function public.sell_fantasy_player(uuid,uuid) set search_path = '';
 alter function public.get_fantasy_league_standings(uuid) set search_path = '';
+
+
+-- Liga Global: una liga pública compartida por todos los managers de cada competición.
+create unique index if not exists fantasy_leagues_one_public_per_competition_idx
+on public.fantasy_leagues (competition_slug)
+where is_public = true;
+
+create or replace function public.join_public_fantasy_league(p_team_id uuid)
+returns jsonb
+language plpgsql
+security definer
+set search_path = ''
+as $function$
+declare
+  t public.fantasy_teams%rowtype;
+  l public.fantasy_leagues%rowtype;
+  league_label text;
+begin
+  select * into t
+  from public.fantasy_teams
+  where id = p_team_id and user_id = auth.uid();
+
+  if not found then
+    raise exception 'Ese equipo no es tuyo';
+  end if;
+
+  league_label := case t.competition_slug
+    when 'laliga' then 'LaLiga'
+    when 'premier' then 'Premier League'
+    when 'champions' then 'Champions League'
+    else null
+  end;
+
+  if league_label is null then
+    raise exception 'Competición no válida';
+  end if;
+
+  insert into public.fantasy_leagues(competition_slug, name, owner_id, is_public)
+  values(t.competition_slug, 'Liga Global Pelota Caliente · ' || league_label, auth.uid(), true)
+  on conflict (competition_slug) where is_public = true do nothing;
+
+  select * into l
+  from public.fantasy_leagues
+  where competition_slug = t.competition_slug and is_public = true
+  limit 1;
+
+  if not found then
+    raise exception 'No se ha podido preparar la liga global';
+  end if;
+
+  insert into public.league_members(league_id, team_id)
+  values(l.id, t.id)
+  on conflict do nothing;
+
+  return jsonb_build_object(
+    'success', true,
+    'league_id', l.id,
+    'league_name', l.name,
+    'competition_slug', l.competition_slug
+  );
+end;
+$function$;
+
+revoke all on function public.join_public_fantasy_league(uuid) from public, anon;
+grant execute on function public.join_public_fantasy_league(uuid) to authenticated;
