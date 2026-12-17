@@ -213,7 +213,7 @@ body{background:#10171b;color:#e8eeeb;font-family:'DM Sans',sans-serif}
   <section class="panel span-12 hidden" id="careerWorkspace">
   <div class="panel-head"><div><h2 id="workspaceTitle">DESPACHO DEL CLUB</h2><span class="panel-kicker" id="workspaceSubtitle">TU PROYECTO DEPORTIVO</span></div><button class="btn secondary" id="closeWorkspace">CERRAR</button></div>
   <div class="workspace-tabs" id="workspaceTabs">
-   <button class="active" data-tab="overview">RESUMEN</button><button data-tab="squad">PLANTILLA</button><button data-tab="academy">CANTERA</button><button data-tab="contracts">CONTRATOS</button><button data-tab="calendar">CALENDARIO</button><button data-tab="tactics">TÁCTICAS</button><button data-tab="market">MERCADO</button><button data-tab="league">CLASIFICACIÓN</button>
+   <button class="active" data-tab="overview">RESUMEN</button><button data-tab="squad">PLANTILLA</button><button data-tab="academy">CANTERA</button><button data-tab="facilities">INSTALACIONES</button><button data-tab="contracts">CONTRATOS</button><button data-tab="calendar">CALENDARIO</button><button data-tab="tactics">TÁCTICAS</button><button data-tab="market">MERCADO</button><button data-tab="league">CLASIFICACIÓN</button>
   </div>
   <div id="workspaceContent" class="management-workspace"></div>
  </section>
@@ -541,6 +541,19 @@ function renderWorkspaceTab(tab){
    (youth.length?'<div class="workspace-scroll"><table class="workspace-table"><thead><tr><th>JUGADOR</th><th>EDAD</th><th>POS.</th><th>MEDIA</th><th>POT.</th><th>PROGRESO</th><th>ENFOQUE</th></tr></thead><tbody>'+youth.map(p=>'<tr><td><b>'+escapeHtml(p.player_name)+'</b></td><td>'+(p.age??'—')+'</td><td>'+escapeHtml(p.position||'—')+'</td><td class="rating">'+(p.current_overall??'—')+'</td><td>'+(p.potential??'—')+'</td><td>'+Math.min(100,Number(p.development?.progress_points||0))+'%</td><td>'+escapeHtml(({balanced:'Equilibrado',technical:'Técnica',physical:'Físico',tactical:'Táctica',goalkeeping:'Porteros'})[p.development?.training_focus]||'Equilibrado')+'</td></tr>').join('')+'</tbody></table></div>':'<p class="workspace-note">Todavía no tienes canteranos. Genera tu primera hornada para incorporar promesas ficticias a tu plantilla.</p>');
   $("saveAcademyPlan").addEventListener("click",saveAcademyPlan);
   $("generateYouth").addEventListener("click",generateYouthIntake);
+ }else if(tab==="facilities"){
+  const infra=getClubInfrastructure(club.id),levels=[
+   {key:"stadium",name:"ESTADIO",desc:"Aforo, ingresos de taquilla y ventaja de jugar en casa.",base:450000},
+   {key:"training",name:"CENTRO DE ENTRENAMIENTO",desc:"Aumenta la velocidad de desarrollo de los jugadores sub-24.",base:350000},
+   {key:"academy",name:"ACADEMIA JUVENIL",desc:"Mejora la calidad de las hornadas y el progreso de los canteranos.",base:300000},
+   {key:"medical",name:"CENTRO MÉDICO",desc:"Mejora la recuperación física y reduce el impacto de las lesiones.",base:280000},
+   {key:"scouting",name:"RED DE OJEADORES",desc:"Mejora la calidad y el alcance de futuros informes de mercado.",base:250000}
+  ];
+  content.innerHTML='<div class="panel-head"><h2>ESTADIO E INSTALACIONES</h2><span class="panel-kicker">INFRAESTRUCTURA DEL CLUB</span></div>'+
+   '<div class="workspace-kpis"><div class="workspace-kpi"><small>PRESUPUESTO</small><b>'+formatMoney(club.budget)+'</b></div><div class="workspace-kpi"><small>AFORO ACTUAL</small><b>'+stadiumCapacity(infra.stadium).toLocaleString("es-ES")+'</b></div><div class="workspace-kpi"><small>IMPULSO ENTRENAMIENTO</small><b>+'+(infra.training*8)+'%</b></div><div class="workspace-kpi"><small>NIVEL DE ACADEMIA</small><b>'+infra.academy+'/5</b></div></div>'+
+   '<div class="module-grid">'+levels.map(item=>{const level=infra[item.key]||0,cost=Math.round(item.base*Math.pow(level+1,1.65));return '<article class="module"><b>'+item.name+'</b><p>'+item.desc+'</p><p style="margin-top:8px;color:#d9d4a0">Nivel '+level+'/5 · '+(level>=5?'Nivel máximo':'Siguiente mejora: '+formatMoney(cost))+'</p><button class="btn '+(level>=5?'secondary':'')+'" style="margin-top:9px" data-upgrade-facility="'+item.key+'" '+(level>=5||Number(club.budget||0)<cost?'disabled':'')+'>'+(level>=5?'COMPLETADO':'MEJORAR INSTALACIÓN')+'</button></article>'}).join('')+'</div>'+
+   '<p class="workspace-note">Las mejoras se guardan en tu partida. El centro de entrenamiento aumenta los puntos de desarrollo que ganan los jóvenes después de cada partido; la academia mejora las hornadas futuras. El estadio amplía el aforo y los ingresos potenciales. Cada mejora consume presupuesto del club.</p>';
+  content.querySelectorAll("[data-upgrade-facility]").forEach(button=>button.addEventListener("click",()=>upgradeClubFacility(button.dataset.upgradeFacility)));
  }else if(tab==="contracts"){
   const today=new Date((c.save.game_date||new Date().toISOString().slice(0,10))+"T12:00:00Z");
   const contracted=[...players].sort((a,b)=>(a.contract_until||"9999").localeCompare(b.contract_until||"9999"));
@@ -718,7 +731,7 @@ async function finishInteractiveMatch(){
     const update={fitness,morale};
     if(Number(p.age)>0&&Number(p.age)<=23&&Number(p.current_overall)>0&&Number(p.potential)>Number(p.current_overall)){
      const development={...(p.development||{})};
-     const points=Number(development.progress_points||0)+(played?18:10);
+     const infrastructure=getClubInfrastructure(currentCareer.managerClub.id);const trainingBoost=1+(Number(infrastructure.training||0)*0.08)+(Number(infrastructure.academy||0)*0.04);const points=Number(development.progress_points||0)+Math.round((played?18:10)*trainingBoost);
      if(points>=100){
       update.current_overall=Math.min(Number(p.potential),Number(p.current_overall)+1);
       const focus=development.training_focus||"balanced";
@@ -777,6 +790,33 @@ function careerDatePlusYears(dateString,years){
  const base=new Date((dateString||new Date().toISOString().slice(0,10))+"T12:00:00Z");
  base.setUTCFullYear(base.getUTCFullYear()+years);
  return base.toISOString().slice(0,10);
+}
+function getClubInfrastructure(clubId){
+ const all=currentCareer.save.settings?.club_infrastructure||{};
+ return {stadium:0,training:0,academy:0,medical:0,scouting:0,...(all[clubId]||{})};
+}
+function stadiumCapacity(level){
+ return 5000+Math.max(0,Number(level)||0)*2500;
+}
+async function upgradeClubFacility(key){
+ const club=currentCareer.managerClub;
+ const config={stadium:{base:450000,label:"Estadio"},training:{base:350000,label:"Centro de entrenamiento"},academy:{base:300000,label:"Academia juvenil"},medical:{base:280000,label:"Centro médico"},scouting:{base:250000,label:"Red de ojeadores"}}[key];
+ if(!config)return;
+ const infra=getClubInfrastructure(club.id),level=Number(infra[key]||0);
+ if(level>=5){alert("Esta instalación ya está al máximo nivel.");return;}
+ const cost=Math.round(config.base*Math.pow(level+1,1.65));
+ if(Number(club.budget||0)<cost){alert("No tienes presupuesto suficiente. Necesitas "+formatMoney(cost)+".");return;}
+ if(!confirm("¿Invertir "+formatMoney(cost)+" en "+config.label+"? Pasará al nivel "+(level+1)+"/5."))return;
+ const nextInfra={...infra,[key]:level+1};
+ const settings={...(currentCareer.save.settings||{}),club_infrastructure:{...(currentCareer.save.settings?.club_infrastructure||{}),[club.id]:nextInfra}};
+ const {error:saveError}=await db.from("career_saves").update({settings}).eq("id",currentCareer.save.id);
+ if(saveError){alert("No se pudo guardar la mejora: "+saveError.message);return;}
+ const nextBudget=Number(club.budget)-cost;
+ const {error:clubError}=await db.from("career_save_clubs").update({budget:nextBudget}).eq("id",club.id).eq("save_id",currentCareer.save.id);
+ if(clubError){alert("La instalación se ha guardado, pero no se pudo actualizar el presupuesto. Contacta con soporte antes de seguir.");return;}
+ currentCareer.save.settings=settings;club.budget=nextBudget;
+ renderWorkspaceTab("facilities");
+ alert(config.label+" mejorado al nivel "+(level+1)+"/5.");
 }
 async function saveAcademyPlan(){
  const focus=$("academyFocus")?.value||"balanced";
