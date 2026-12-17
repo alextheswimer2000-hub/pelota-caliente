@@ -315,11 +315,15 @@ def main() -> None:
 
     # Recuperar los datos ya conocidos y enriquecer con perfil a los jugadores
     # más presentes en cada competición. Así no se repiten cientos de consultas diarias.
-    existing_rows=sb_request("career_players","GET",{
-        "select":"provider_player_id,position,photo_url,nationality,birth_date",
-        "provider":"eq.pitchapi",
-        "provider_player_id":"in.("+",".join(all_players.keys())+")"
-    }) or []
+    player_keys=list(all_players.keys())
+    existing_rows=[]
+    for start in range(0,len(player_keys),100):
+        batch_ids=player_keys[start:start+100]
+        existing_rows.extend(sb_request("career_players","GET",{
+            "select":"provider_player_id,position,photo_url,nationality,birth_date",
+            "provider":"eq.pitchapi",
+            "provider_player_id":"in.("+",".join(batch_ids)+")"
+        }) or [])
     existing_map={x["provider_player_id"]:x for x in existing_rows}
     for pid,player in all_players.items():
         old=existing_map.get(pid,{})
@@ -372,10 +376,13 @@ def main() -> None:
     for batch in chunks(player_rows):
         sb_request("career_players","POST",{"on_conflict":"provider,provider_player_id"},batch,
             "resolution=merge-duplicates,return=minimal")
-    player_ids=sb_request("career_players","GET",{
-        "select":"id,provider_player_id","provider":"eq.pitchapi",
-        "provider_player_id":"in.("+",".join(all_players.keys())+")"
-    }) or []
+    player_ids=[]
+    for start in range(0,len(player_keys),100):
+        batch_ids=player_keys[start:start+100]
+        player_ids.extend(sb_request("career_players","GET",{
+            "select":"id,provider_player_id","provider":"eq.pitchapi",
+            "provider_player_id":"in.("+",".join(batch_ids)+")"
+        }) or [])
     player_map={r["provider_player_id"]:r["id"] for r in player_ids}
     links=[]
     for pid,slug,season in player_competitions:
