@@ -19,7 +19,8 @@ FUENTES = [
     {"medio":"Liga MX","url":"https://e00-us-marca.uecdn.es/rss/soccer/liga-mx.xml","categoria":"ligamx"},
     {"medio":"ESPN NBA","url":"https://www.espn.com/espn/rss/nba/news","categoria":"baloncesto"},
     {"medio":"Eurohoops","url":"https://www.eurohoops.net/en/feed/","categoria":"baloncesto"},
-    {"medio":"Fabrizio Romano (YouTube)","url":"https://www.youtube.com/feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng","categoria":"fichajes"}
+    {"medio":"Fabrizio Romano (YouTube)","url":"https://www.youtube.com/feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng","categoria":"fichajes"},
+    {"medio":"Jijantes / Gerard Romero (YouTube)","url":"https://www.youtube.com/feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg","categoria":"general"}
 ]
 
 
