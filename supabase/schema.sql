@@ -267,3 +267,50 @@ from public.league_members lm
 join public.fantasy_teams t on t.id=lm.team_id
 join public.fantasy_leagues l on l.id=lm.league_id;
 grant select on public.fantasy_league_standings to anon,authenticated;
+
+create or replace function public.create_fantasy_league(p_team_id uuid,p_name text,p_is_public boolean default false)
+returns jsonb language plpgsql security definer set search_path=public
+as $$
+declare t public.fantasy_teams%rowtype;
+declare new_league public.fantasy_leagues%rowtype;
+begin
+  select * into t from public.fantasy_teams
+   where id=p_team_id and user_id=auth.uid();
+  if not found then raise exception 'Ese equipo no es tuyo'; end if;
+  if length(trim(coalesce(p_name,''))) < 3 then raise exception 'El nombre debe tener al menos 3 caracteres'; end if;
+
+  insert into public.fantasy_leagues(competition_slug,name,owner_id,is_public)
+  values(t.competition_slug,trim(p_name),auth.uid(),coalesce(p_is_public,false))
+  returning * into new_league;
+  insert into public.league_members(league_id,team_id)
+  values(new_league.id,t.id);
+  return jsonb_build_object(
+    'success',true,'league_id',new_league.id,
+    'invite_code',new_league.invite_code,'name',new_league.name
+  );
+end;
+$$;
+grant execute on function public.create_fantasy_league(uuid,text,boolean) to authenticated;
+
+create or replace function public.sell_fantasy_player(p_team_id uuid,p_player_id uuid)
+returns jsonb language plpgsql security definer set search_path=public
+as $$
+declare t public.fantasy_teams%rowtype;
+declare owned public.team_players%rowtype;
+begin
+  select * into t from public.fantasy_teams
+   where id=p_team_id and user_id=auth.uid()
+   for update;
+  if not found then raise exception 'No tienes permiso para gestionar este equipo'; end if;
+
+  select * into owned from public.team_players
+   where team_id=t.id and player_id=p_player_id
+   for update;
+  if not found then raise exception 'Ese jugador no pertenece a tu equipo'; end if;
+
+  delete from public.team_players where id=owned.id;
+  update public.fantasy_teams set budget=budget+owned.purchase_price where id=t.id;
+  return jsonb_build_object('success',true,'refund',owned.purchase_price);
+end;
+$$;
+grant execute on function public.sell_fantasy_player(uuid,uuid) to authenticated;
