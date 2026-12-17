@@ -198,7 +198,7 @@ create policy "career saves update own" on public.career_saves for update to aut
 drop policy if exists "career saves delete own" on public.career_saves;
 create policy "career saves delete own" on public.career_saves for delete to authenticated using((select auth.uid())=user_id);
 
-do $
+do $career_policy$
 declare r record;
 begin
  for r in select * from (values
