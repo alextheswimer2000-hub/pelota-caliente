@@ -15,7 +15,9 @@ FUENTES = [
     {"medio":"Sky Sports","url":"https://www.skysports.com/rss/11661","categoria":"premier"},
     {"medio":"Marca Internacional","url":"https://e00-us-marca.uecdn.es/rss/soccer/premier-league.xml","categoria":"premier"},
     {"medio":"Olé","url":"https://www.ole.com.ar/rss/ultimas-noticias/","categoria":"argentina"},
-    {"medio":"Liga MX","url":"https://e00-us-marca.uecdn.es/rss/soccer/liga-mx.xml","categoria":"ligamx"}
+    {"medio":"Liga MX","url":"https://e00-us-marca.uecdn.es/rss/soccer/liga-mx.xml","categoria":"ligamx"},
+    {"medio":"ESPN NBA","url":"https://www.espn.com/espn/rss/nba/news","categoria":"baloncesto"},
+    {"medio":"Eurohoops","url":"https://www.eurohoops.net/en/feed/","categoria":"baloncesto"}
 ]
 
 
@@ -133,7 +135,7 @@ def extraer_imagen(entrada, base_url):
 def clasificar(medio, titulo, enlace, categoria_base):
     texto = (medio + " " + titulo + " " + enlace).lower()
 
-    if categoria_base in ("premier", "argentina", "ligamx"):
+    if categoria_base in ("premier", "argentina", "ligamx", "baloncesto"):
         return categoria_base
 
     reglas = [
