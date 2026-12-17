@@ -15,6 +15,7 @@
  </section>
  <section class="section" id="details" hidden><h2>Datos del jugador</h2><div class="facts" id="facts"></div></section>
  <section class="section" id="newsSection" hidden><h2>Noticias relacionadas</h2><div class="news" id="news"></div></section>
+ <section class="section" id="statsSection" hidden><h2>Estadísticas disponibles</h2><p class="status" id="statsNote"></p><div id="statsBlocks"></div></section>
  <p class="note">Los datos se muestran únicamente cuando están disponibles en el catálogo. Las estadísticas de rendimiento detalladas se incorporarán cuando exista una fuente fiable y completa.</p>
 </main>
 <script>
@@ -43,6 +44,37 @@ async function load(){
   if(p.secondary_positions?.length)addFact("Posiciones secundarias",p.secondary_positions.join(", "));
   if(club){$("teamLink").href="./equipos.html?buscar="+encodeURIComponent(club.name);$("teamLink").hidden=false}
   $("playerHero").hidden=false;$("details").hidden=false;$("status").textContent="Ficha cargada desde el catálogo de jugadores.";
+  try{
+   const playersUrl=SUPABASE_URL+"/rest/v1/players?"+new URLSearchParams({select:"id,name",name:"eq."+p.name,active:"eq.true"});
+   const pr=await fetch(playersUrl,{headers});if(pr.ok){
+    const playerRows=await pr.json();const ids=playerRows.map(x=>x.id).filter(Boolean);
+    if(ids.length){
+     const stUrl=SUPABASE_URL+"/rest/v1/player_season_stats?"+new URLSearchParams({select:"competition_slug,season,appearances,lineups,minutes,rating,goals,assists,yellow_cards,red_cards,raw_stats,updated_at",player_id:"in.("+ids.join(",")+")",order:"competition_slug.asc"});
+     const sr=await fetch(stUrl,{headers});if(sr.ok){
+      const statRows=await sr.json();
+      if(statRows.length){
+       const labels={appearances:"Partidos registrados",lineups:"Titularidades",minutes:"Minutos",goals:"Goles",assists:"Asistencias",yellow_cards:"Tarjetas amarillas",red_cards:"Tarjetas rojas",rating:"Valoración media",rating_title:"Valoración reciente",total_shots:"Tiros totales",shotsontarget:"Tiros a puerta",shotsofftarget:"Tiros fuera",shot_accuracy:"Precisión de tiro",expected_goals:"Goles esperados (xG)",expected_goals_non_penalty:"xG sin penaltis",expected_assists:"Asistencias esperadas (xA)",xg_and_xa:"xG + xA",chances_created:"Ocasiones creadas",big_chance_created_team_title:"Grandes ocasiones creadas",big_chance_missed_title:"Grandes ocasiones falladas",accurate_passes:"Pases precisos",passes_into_final_third:"Pases al último tercio",long_balls_accurate:"Balones largos precisos",accurate_crosses:"Centros precisos",line_breaking_passes:"Pases que rompen líneas",touches:"Toques",touches_opp_box:"Toques en área rival",dribbles_succeeded:"Regates completados",dispossessed:"Balones perdidos",offsides:"Fueras de juego",corners:"Córneres",fouls:"Faltas cometidas",was_fouled:"Faltas recibidas",duel_won:"Duelos ganados",duel_lost:"Duelos perdidos",ground_duels_won:"Duelos terrestres ganados",aerials_won:"Duelos aéreos ganados",tackles:"Entradas",interceptions:"Intercepciones",clearances:"Despejes",headed_clearance:"Despejes de cabeza",defensive_actions:"Acciones defensivas",recoveries:"Recuperaciones",shot_blocks:"Bloqueos",blocked_shots:"Tiros bloqueados",dribbled_past:"Regateado por rival",errors_led_to_goal:"Errores que acabaron en gol",errors_led_to_shot:"Errores que acabaron en tiro",penalties_won:"Penaltis provocados",missed_penalty:"Penaltis fallados",owngoal:"Goles en propia puerta",shots_woodwork:"Tiros al poste",saves:"Paradas",saves_inside_box:"Paradas dentro del área",goals_conceded:"Goles encajados",goals_prevented:"Goles evitados",keeper_diving_save:"Paradas en estirada",keeper_high_claim:"Balones aéreos blocados",keeper_sweeper:"Acciones de portero líbero",punches:"Despejes de puños",expected_goals_on_target_faced:"xG a puerta recibidos",physical_metrics_distance_covered:"Distancia recorrida",physical_metrics_running:"Distancia corriendo",physical_metrics_sprinting:"Distancia esprintando",physical_metrics_topspeed:"Velocidad máxima",physical_metrics_number_of_sprints:"Número de esprints",fantasy_points:"Puntos fantasy",fantasy_assists:"Asistencias fantasy",clearance_off_the_line:"Despejes bajo palos",last_man_tackle:"Entradas como último hombre",conceded_penalties:"Penaltis cometidos",player_throws:"Saques de banda"};
+       const fmt=v=>typeof v==="number"?(Number.isInteger(v)?String(v):v.toFixed(2)):String(v);
+       const compName=s=>({laliga:"LaLiga",champions:"Champions League",premier:"Premier League",serie_a:"Serie A",bundesliga:"Bundesliga",ligue_1:"Ligue 1",copa_del_rey:"Copa del Rey"}[s]||s.replace(/_/g," ").replace(/\b\w/g,x=>x.toUpperCase()));
+       const root=$("statsBlocks");
+       statRows.forEach(row=>{
+        const wrap=document.createElement("article");wrap.className="panel";wrap.style.marginBottom="13px";
+        const heading=document.createElement("h3");heading.textContent=compName(row.competition_slug)+" · "+row.season;heading.style.marginTop="0";wrap.append(heading);
+        const summary=document.createElement("div");summary.className="facts";
+        [["Partidos",row.appearances],["Titularidades",row.lineups],["Minutos",row.minutes],["Goles",row.goals],["Asistencias",row.assists],["Amarillas",row.yellow_cards],["Rojas",row.red_cards],["Valoración media",row.rating]].forEach(([label,value])=>{if(value===null||value===undefined)return;const box=document.createElement("div");box.className="fact";const l=document.createElement("small");l.textContent=label;const v=document.createElement("strong");v.textContent=fmt(value);box.append(l,v);summary.append(box)});
+        wrap.append(summary);
+        const raw=row.raw_stats||{};const keys=Object.keys(raw).filter(k=>k!=="sample_scope"&&k!=="sample_matches"&&typeof raw[k]==="number"&&raw[k]!==null);
+        if(keys.length){const sub=document.createElement("h4");sub.textContent="Desglose estadístico";sub.style.margin="20px 0 10px";wrap.append(sub);const grid=document.createElement("div");grid.className="facts";keys.forEach(k=>{const box=document.createElement("div");box.className="fact";const l=document.createElement("small");l.textContent=labels[k]||k.replace(/[._]/g," ").replace(/\b\w/g,x=>x.toUpperCase());const v=document.createElement("strong");v.textContent=fmt(raw[k]);box.append(l,v);grid.append(box)});wrap.append(grid)}
+        root.append(wrap);
+       });
+       const sample=statRows.some(x=>x.raw_stats?.sample_scope==="ultimos_partidos_disponibles");
+       $("statsNote").textContent=sample?"Datos recientes disponibles en la base de datos. Algunas métricas proceden de una muestra de los últimos partidos, no de la temporada completa; se muestran separadas por competición.":"Estadísticas registradas por competición y temporada. Solo aparecen métricas que tienen dato.";
+       $("statsSection").hidden=false;
+      }
+     }
+    }
+   }
+  }catch(e){console.warn("Estadísticas no disponibles",e)}
   try{const nr=await fetch("./noticias.json",{cache:"no-store"});if(nr.ok){const data=await nr.json();const key=norm(p.name);const matches=(data.noticias||[]).filter(n=>norm([n.titulo,n.resumen].join(" ")).includes(key)).slice(0,6);if(matches.length){matches.forEach(n=>{const a=document.createElement("a");a.className="news-card";a.href=n.enlace||"#";a.target="_blank";a.rel="noopener noreferrer";const title=document.createElement("strong");title.textContent=n.titulo;const meta=document.createElement("small");meta.textContent=[n.medio,n.fecha?new Date(n.fecha).toLocaleDateString("es-ES"):""].filter(Boolean).join(" · ");a.append(title,meta);$("news").append(a)});$("newsSection").hidden=false}else{$("news").append(Object.assign(document.createElement("div"),{className:"empty",textContent:"No hay noticias recientes que mencionen expresamente a este jugador."}));$("newsSection").hidden=false}}}catch(e){console.warn("Noticias relacionadas no disponibles",e)}
  }catch(e){$("status").textContent="No se ha podido cargar la ficha ahora mismo. Inténtalo de nuevo más tarde.";console.error(e)}
 }
