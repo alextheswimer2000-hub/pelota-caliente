@@ -213,7 +213,7 @@ body{background:#10171b;color:#e8eeeb;font-family:'DM Sans',sans-serif}
   <section class="panel span-12 hidden" id="careerWorkspace">
   <div class="panel-head"><div><h2 id="workspaceTitle">DESPACHO DEL CLUB</h2><span class="panel-kicker" id="workspaceSubtitle">TU PROYECTO DEPORTIVO</span></div><button class="btn secondary" id="closeWorkspace">CERRAR</button></div>
   <div class="workspace-tabs" id="workspaceTabs">
-   <button class="active" data-tab="overview">RESUMEN</button><button data-tab="squad">PLANTILLA</button><button data-tab="calendar">CALENDARIO</button><button data-tab="tactics">TÁCTICAS</button><button data-tab="market">MERCADO</button><button data-tab="league">CLASIFICACIÓN</button>
+   <button class="active" data-tab="overview">RESUMEN</button><button data-tab="squad">PLANTILLA</button><button data-tab="academy">CANTERA</button><button data-tab="contracts">CONTRATOS</button><button data-tab="calendar">CALENDARIO</button><button data-tab="tactics">TÁCTICAS</button><button data-tab="market">MERCADO</button><button data-tab="league">CLASIFICACIÓN</button>
   </div>
   <div id="workspaceContent" class="management-workspace"></div>
  </section>
@@ -530,6 +530,27 @@ function renderWorkspaceTab(tab){
    '<div class="workspace-scroll"><table class="workspace-table"><thead><tr><th>JUGADOR</th><th>POS.</th><th>EDAD</th><th>MEDIA</th><th>POT.</th><th>FÍS.</th><th>MOR.</th><th>PJ</th><th>G</th><th>A</th><th>NOTA</th></tr></thead><tbody>'+
    sorted.map(p=>{const stat=c.stats.find(x=>x.player_id===p.source_player_id);return '<tr><td><b>'+escapeHtml(p.player_name)+'</b>'+(p.is_user_created?'<small> · TU FUTBOLISTA</small>':'')+'</td><td>'+escapeHtml(p.position||"—")+'</td><td>'+(p.age??"—")+'</td><td class="rating">'+(p.current_overall??"—")+'</td><td>'+(p.potential??"—")+'</td><td>'+(p.fitness??100)+'</td><td>'+(p.morale??75)+'</td><td>'+(stat?.appearances??"—")+'</td><td>'+(stat?.goals??"—")+'</td><td>'+(stat?.assists??"—")+'</td><td class="rating">'+(stat?.average_rating??"—")+'</td></tr>'}).join("")+
    '</tbody></table></div><p class="workspace-note">Media y potencial son valoraciones 1–99 verificadas solo si existe fuente autorizada. PJ, goles, asistencias y nota proceden de estadísticas reales del proveedor cuando están disponibles.</p>';
+ }else if(tab==="academy"){
+  const youth=players.filter(p=>p.development?.origin==="academy").sort((a,b)=>(b.potential??0)-(a.potential??0));
+  const young=players.filter(p=>(Number(p.age)||99)<=23&&p.potential!=null);
+  content.innerHTML='<div class="panel-head"><h2>ACADEMIA Y CANTERA</h2><span class="panel-kicker">'+youth.length+' CANTERANOS · '+young.length+' JÓVENES EN PLANTILLA</span></div>'+
+   '<div class="workspace-kpis"><div class="workspace-kpi"><small>JUGADORES DE CANTERA</small><b>'+youth.length+'</b></div><div class="workspace-kpi"><small>MEDIA CANTERA</small><b>'+(youth.length?(youth.reduce((n,p)=>n+(p.current_overall||0),0)/youth.length).toFixed(1):'—')+'</b></div><div class="workspace-kpi"><small>POTENCIAL MEDIO</small><b>'+(youth.length?(youth.reduce((n,p)=>n+(p.potential||0),0)/youth.length).toFixed(1):'—')+'</b></div><div class="workspace-kpi"><small>PROGRESIÓN</small><b>ACTIVA</b></div></div>'+
+   '<div class="panel"><div class="panel-head"><h2>PLAN DE DESARROLLO</h2><span class="panel-kicker">JUGADORES SUB-24</span></div>'+
+   '<div class="auth-grid"><div class="field"><label for="academyFocus">ENFOQUE DE ENTRENAMIENTO</label><select id="academyFocus"><option value="balanced">Equilibrado</option><option value="technical">Técnica y regate</option><option value="physical">Preparación física</option><option value="tactical">Defensa y táctica</option><option value="goalkeeping">Porteros</option></select></div><div class="field"><label>JUGADORES EN DESARROLLO</label><input disabled value="'+young.length+' futbolistas con potencial registrado"></div></div>'+
+   '<div class="workspace-actions"><button class="btn" id="saveAcademyPlan">GUARDAR PLAN DE ENTRENAMIENTO</button><button class="btn secondary" id="generateYouth" '+(youth.length>=12?'disabled':'')+'>GENERAR NUEVA HORNADA</button></div><p class="workspace-note">La cantera genera futbolistas ficticios del universo de tu partida. Sus medias y potencial son valores del simulador, nunca valoraciones oficiales de EA FC 26. Los jóvenes progresan tras disputar jornadas, según su potencial y plan de entrenamiento.</p></div>'+
+   (youth.length?'<div class="workspace-scroll"><table class="workspace-table"><thead><tr><th>JUGADOR</th><th>EDAD</th><th>POS.</th><th>MEDIA</th><th>POT.</th><th>PROGRESO</th><th>ENFOQUE</th></tr></thead><tbody>'+youth.map(p=>'<tr><td><b>'+escapeHtml(p.player_name)+'</b></td><td>'+(p.age??'—')+'</td><td>'+escapeHtml(p.position||'—')+'</td><td class="rating">'+(p.current_overall??'—')+'</td><td>'+(p.potential??'—')+'</td><td>'+Math.min(100,Number(p.development?.progress_points||0))+'%</td><td>'+escapeHtml(({balanced:'Equilibrado',technical:'Técnica',physical:'Físico',tactical:'Táctica',goalkeeping:'Porteros'})[p.development?.training_focus]||'Equilibrado')+'</td></tr>').join('')+'</tbody></table></div>':'<p class="workspace-note">Todavía no tienes canteranos. Genera tu primera hornada para incorporar promesas ficticias a tu plantilla.</p>');
+  $("saveAcademyPlan").addEventListener("click",saveAcademyPlan);
+  $("generateYouth").addEventListener("click",generateYouthIntake);
+ }else if(tab==="contracts"){
+  const today=new Date((c.save.game_date||new Date().toISOString().slice(0,10))+"T12:00:00Z");
+  const contracted=[...players].sort((a,b)=>(a.contract_until||"9999").localeCompare(b.contract_until||"9999"));
+  const expiring=contracted.filter(p=>p.contract_until&&new Date(p.contract_until+"T00:00:00Z")<=new Date(today.getTime()+365*86400000));
+  content.innerHTML='<div class="panel-head"><h2>CONTRATOS Y SALARIOS</h2><span class="panel-kicker">'+contracted.length+' CONTRATOS EN PLANTILLA</span></div>'+
+   '<div class="workspace-kpis"><div class="workspace-kpi"><small>MASA SALARIAL LIBRE</small><b>'+formatMoney(club.wage_budget)+'/sem.</b></div><div class="workspace-kpi"><small>CONTRATOS POR VENCER</small><b>'+expiring.length+'</b></div><div class="workspace-kpi"><small>SALARIO MEDIO</small><b>'+formatMoney(contracted.length?contracted.reduce((n,p)=>n+Number(p.weekly_wage||0),0)/contracted.length:0)+'</b></div><div class="workspace-kpi"><small>PLANTILLA</small><b>'+contracted.length+'</b></div></div>'+
+   '<div class="workspace-scroll"><table class="workspace-table"><thead><tr><th>JUGADOR</th><th>EDAD</th><th>SALARIO/SEM.</th><th>FIN DE CONTRATO</th><th>ESTADO</th><th>ACCIÓN</th></tr></thead><tbody>'+
+   contracted.map(p=>{const expired=p.contract_until&&new Date(p.contract_until+"T00:00:00Z")<today;const soon=p.contract_until&&new Date(p.contract_until+"T00:00:00Z")<=new Date(today.getTime()+365*86400000);return '<tr><td><b>'+escapeHtml(p.player_name)+'</b></td><td>'+(p.age??'—')+'</td><td>'+formatMoney(p.weekly_wage)+'</td><td>'+(p.contract_until||'Sin fecha')+'</td><td>'+(expired?'<span style="color:#ff8790">VENCIDO</span>':soon?'<span style="color:#e4b96c">POR VENCER</span>':'VIGENTE')+'</td><td><button class="btn secondary" data-renew="'+p.id+'">RENOVAR</button></td></tr>'}).join('')+
+   '</tbody></table></div><p class="workspace-note">Las renovaciones extienden el contrato y ajustan la masa salarial disponible. Las fechas avanzan con el calendario de la partida.</p>';
+  content.querySelectorAll("[data-renew]").forEach(button=>button.addEventListener("click",()=>renewPlayerContract(button.dataset.renew)));
  }else if(tab==="calendar"){
   const sorted=[...c.fixtures].sort((a,b)=>a.kickoff_at.localeCompare(b.kickoff_at));
   content.innerHTML='<div class="panel-head"><h2>CALENDARIO DE TEMPORADA</h2><span class="panel-kicker">'+sorted.length+' PARTIDOS</span></div>'+
@@ -694,9 +715,22 @@ async function finishInteractiveMatch(){
     const played=(m.tactics?.lineup?.slots||[]).some(s=>s.player_id===p.id);
     const fitness=Math.max(35,Math.min(100,Number(p.fitness??100)-(played?7:2)));
     const morale=Math.max(20,Math.min(100,Number(p.morale??75)+(won?4:drawn?1:-4)+(played?1:0)));
-    const {error}=await db.from("career_save_players").update({fitness,morale}).eq("id",p.id);
-    if(error)throw new Error("No se pudo actualizar la forma física y moral: "+error.message);
-    p.fitness=fitness;p.morale=morale;
+    const update={fitness,morale};
+    if(Number(p.age)<=23&&Number(p.current_overall)>0&&Number(p.potential)>Number(p.current_overall)){
+     const development={...(p.development||{})};
+     const points=Number(development.progress_points||0)+(played?18:10);
+     if(points>=100){
+      update.current_overall=Math.min(Number(p.potential),Number(p.current_overall)+1);
+      const focus=development.training_focus||"balanced";
+      const attr=focus==="technical"?"dribbling":focus==="physical"?"physicality":focus==="tactical"?"defending":focus==="goalkeeping"?"goalkeeping":null;
+      if(attr&&Number(p[attr])<99)update[attr]=Math.min(99,Number(p[attr]||0)+1);
+      development.progress_points=points-100;
+     }else development.progress_points=points;
+     update.development=development;
+    }
+    const {error}=await db.from("career_save_players").update(update).eq("id",p.id);
+    if(error)throw new Error("No se pudo actualizar el estado y desarrollo de la plantilla: "+error.message);
+    Object.assign(p,update);p.morale=morale;p.fitness=fitness;
    }
   }
   const simulated=await simulateOtherMatchesInRound(m.fixture,updateClub);
@@ -738,6 +772,77 @@ async function saveCareerTactics(){
  if(error){alert("No se pudo guardar la táctica: "+error.message);return}
  const {data}=await db.from("career_save_tactics").select("*").eq("save_id",currentCareer.save.id).eq("club_id",club.id);
  currentCareer.tactics=data||[];alert("Táctica guardada correctamente.");
+}
+function careerDatePlusYears(dateString,years){
+ const base=new Date((dateString||new Date().toISOString().slice(0,10))+"T12:00:00Z");
+ base.setUTCFullYear(base.getUTCFullYear()+years);
+ return base.toISOString().slice(0,10);
+}
+async function saveAcademyPlan(){
+ const focus=$("academyFocus")?.value||"balanced";
+ const youth=currentCareer.players.filter(p=>p.club_id===currentCareer.managerClub.id&&(Number(p.age)||99)<=23);
+ for(const p of youth){
+  const development={...(p.development||{}),training_focus:focus};
+  const {error}=await db.from("career_save_players").update({development}).eq("id",p.id).eq("save_id",currentCareer.save.id);
+  if(error){alert("No se pudo guardar el plan de "+p.player_name+": "+error.message);return;}
+  p.development=development;
+ }
+ renderWorkspaceTab("academy");
+ alert("Plan de entrenamiento guardado para "+youth.length+" jugadores sub-24.");
+}
+async function generateYouthIntake(){
+ const club=currentCareer.managerClub,save=currentCareer.save;
+ const existing=currentCareer.players.filter(p=>p.club_id===club.id&&p.development?.origin==="academy").length;
+ const count=Math.min(3,12-existing);
+ if(count<=0){alert("Ya tienes el máximo de 12 canteranos en esta hornada.");return;}
+ const first=["Adrián","Hugo","Mateo","Daniel","Pablo","Álvaro","Leo","Nicolás","Marcos","Iker","Sergio","Bruno","Enzo","Dylan","Mario","Gabriel"];
+ const last=["Serrano","Molina","Vega","Navarro","Cabrera","Santos","Romero","Castro","Ortega","Fuentes","Prieto","Campos","Méndez","Iglesias","Reyes","Gil"];
+ const positions=["POR","DFC","MC","DC","LI","LD","MCD","MCO","EI","ED"];
+ const wages=[],rows=[];
+ for(let i=0;i<count;i++){
+  const age=16+Math.floor(Math.random()*3),overall=48+Math.floor(Math.random()*14),potential=Math.min(92,overall+12+Math.floor(Math.random()*20));
+  const position=positions[Math.floor(Math.random()*positions.length)],name=first[Math.floor(Math.random()*first.length)]+" "+last[Math.floor(Math.random()*last.length)];
+  const wage=150+Math.floor(Math.random()*350);wages.push(wage);
+  rows.push({save_id:save.id,club_id:club.id,player_name:name,position,secondary_positions:[],age,base_overall:overall,current_overall:overall,potential,market_value:0,weekly_wage:wage,contract_until:careerDatePlusYears(save.game_date,3),morale:75,fitness:100,injury_status:"fit",is_user_created:false,development:{origin:"academy",progress_points:0,training_focus:"balanced",generated:true}});
+ }
+ const totalWage=wages.reduce((a,b)=>a+b,0);
+ if(totalWage>Number(club.wage_budget||0)){alert("No tienes margen salarial suficiente para incorporar esta hornada. Libera masa salarial o renueva el presupuesto.");return;}
+ const {data:created,error}=await db.from("career_save_players").insert(rows).select("*");
+ if(error){alert("No se pudo generar la cantera: "+error.message);return;}
+ const {error:budgetError}=await db.from("career_save_clubs").update({wage_budget:Number(club.wage_budget)-totalWage}).eq("id",club.id).eq("save_id",save.id);
+ if(budgetError){
+  await db.from("career_save_players").delete().in("id",(created||[]).map(p=>p.id));
+  alert("No se pudo actualizar el presupuesto salarial: "+budgetError.message);return;
+ }
+ club.wage_budget=Number(club.wage_budget)-totalWage;
+ currentCareer.players.push(...(created||[]));
+ renderWorkspaceTab("academy");
+ alert("Nueva hornada incorporada: "+(created||[]).length+" jóvenes. Coste salarial: "+formatMoney(totalWage)+"/semana. Sus medias y potencial son simulados.");
+}
+async function renewPlayerContract(playerId){
+ const player=currentCareer.players.find(p=>p.id===playerId),club=currentCareer.managerClub;
+ if(!player)return;
+ const oldWage=Number(player.weekly_wage||0),available=Number(club.wage_budget||0)+oldWage;
+ const wageRaw=window.prompt("Nuevo salario semanal para "+player.player_name+". Margen disponible incluyendo su salario actual: "+formatMoney(available),String(Math.round(Math.max(oldWage,oldWage*1.1)/50)*50));
+ if(wageRaw===null)return;
+ const wage=Number(wageRaw);
+ if(!Number.isFinite(wage)||wage<0||wage>available){alert("El salario debe ser válido y respetar el margen salarial disponible.");return;}
+ const yearsRaw=window.prompt("Años de contrato (1–5)","3");
+ if(yearsRaw===null)return;
+ const years=Number(yearsRaw);
+ if(!Number.isInteger(years)||years<1||years>5){alert("El contrato debe durar entre 1 y 5 años.");return;}
+ const until=careerDatePlusYears(currentCareer.save.game_date,years);
+ const {error:playerError}=await db.from("career_save_players").update({weekly_wage:wage,contract_until:until}).eq("id",player.id).eq("save_id",currentCareer.save.id);
+ if(playerError){alert("No se pudo renovar el contrato: "+playerError.message);return;}
+ const nextBudget=available-wage;
+ const {error:clubError}=await db.from("career_save_clubs").update({wage_budget:nextBudget}).eq("id",club.id).eq("save_id",currentCareer.save.id);
+ if(clubError){
+  await db.from("career_save_players").update({weekly_wage:oldWage,contract_until:player.contract_until}).eq("id",player.id);
+  alert("No se pudo actualizar el presupuesto salarial; se ha revertido el cambio de contrato.");return;
+ }
+ player.weekly_wage=wage;player.contract_until=until;club.wage_budget=nextBudget;
+ renderWorkspaceTab("contracts");
+ alert("Contrato renovado: "+player.player_name+" hasta "+until+". Nuevo salario: "+formatMoney(wage)+"/semana.");
 }
 function estimatedPlayerValue(player){
  if(Number(player.market_value)>0)return Number(player.market_value);
