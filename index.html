@@ -282,6 +282,16 @@ function crearTarjeta(noticia) {
   const article = document.createElement("article");
   article.className = "news";
 
+if (noticia.imagen) {
+  const img = document.createElement("img");
+  img.className = "news-image";
+  img.src = noticia.imagen;
+  img.alt = noticia.titulo || "Noticia de fútbol";
+  img.loading = "lazy";
+  img.onerror = () => img.remove();
+  article.appendChild(img);
+}
+
   const tag = document.createElement("div");
   tag.className = "tag";
   tag.textContent = noticia.medio || "Fútbol";
