@@ -28,6 +28,33 @@ FUENTES = [
 ]
 
 
+
+def limpiar_resumen(entrada):
+    """Extrae una sinopsis breve del texto descriptivo incluido en el RSS."""
+    bloques = []
+    for campo in ("summary", "description", "content"):
+        valor = entrada.get(campo, "")
+        if isinstance(valor, list):
+            bloques.extend(
+                elemento.get("value", "")
+                for elemento in valor if isinstance(elemento, dict)
+            )
+        elif isinstance(valor, str):
+            bloques.append(valor)
+
+    for bloque in bloques:
+        texto = re.sub(r"<[^>]+>", " ", bloque)
+        texto = re.sub(r"https?://\\S+", "", texto)
+        texto = re.sub(r"\\s+", " ", texto)
+        texto = __import__("html").unescape(texto).strip(" -|·")
+        if len(texto) >= 55:
+            if len(texto) > 520:
+                corte = texto.rfind(" ", 0, 500)
+                texto = texto[:corte if corte > 300 else 500].rstrip(" ,;:-") + "…"
+            return texto
+    return ""
+
+
 def fecha_noticia(entrada):
     for campo in ("published", "updated", "created"):
         valor = entrada.get(campo)
@@ -214,6 +241,7 @@ for fuente in FUENTES:
 
             noticias.append({
                 "titulo": titulo,
+                "resumen": limpiar_resumen(entrada),
                 "medio": medio,
                 "enlace": enlace,
                 "fecha": fecha_noticia(entrada),
