@@ -1,0 +1,58 @@
+# Pelota Caliente · Modo Carrera
+## Arquitectura funcional y técnica — versión inicial
+
+### Visión
+Simulador de gestión futbolística que combina la profundidad de gestión de Football Manager con las medias numéricas y atributos de EA SPORTS FC 26. Identidad, interfaz, textos y motor propios. No es un producto oficial ni afiliado a EA Sports o Sports Interactive.
+
+### Decisiones confirmadas
+- Dos modos: Manager y Jugador.
+- Partidos interactivos con decisiones tácticas durante el encuentro.
+- Escala de valoración 1–99. EA FC 26 es referencia inicial cuando la fuente y el uso de los datos estén verificados; las temporadas de la partida mantienen una media propia que puede evolucionar.
+- Competiciones iniciales: España (Primera, Segunda y Primera RFEF), Inglaterra (Premier League y Championship) y Champions League.
+- El periódico, Fantasy y Modo Carrera comparten la cuenta de Pelota Caliente, pero las partidas del Modo Carrera son independientes del Fantasy.
+
+### Arquitectura por capas
+1. **Catálogo maestro**: competiciones, clubes, jugadores, fotografías y valoraciones de referencia. Los registros llevan proveedor, identificador externo, procedencia y estado de verificación.
+2. **Partida guardada**: cada carrera crea su propio universo de clubes, plantillas, contratos, presupuestos, calendario y resultados. Esto permite que dos usuarios tengan carreras distintas sin modificar el catálogo maestro.
+3. **Motor de temporada**: calendario, jornadas, clasificación, ascensos/descensos, contratos, desarrollo de jugadores y mercado simulado.
+4. **Motor de partido**: simulación por fases/minutos. El usuario recibe decisiones contextuales (mentalidad, presión, altura defensiva, formación, sustituciones e instrucciones). Cada decisión queda registrada junto a sus efectos y eventos del partido.
+5. **Interfaz**: centro de mando tipo Football Manager, tablas densas y fichas con medias 1–99; identidad gráfica propia de Pelota Caliente.
+6. **Persistencia y seguridad**: Supabase Auth + PostgreSQL. RLS separa todas las partidas por propietario; claves de servicio nunca se incluyen en el navegador.
+
+### Modelo de datos inicial
+- Catálogo: `career_competitions`, `career_clubs`, `career_club_competitions`, `career_players`, `career_player_ratings`.
+- Partidas: `career_saves`, `career_save_clubs`, `career_save_players`.
+- Gestión: `career_save_tactics`, `career_save_transfer_offers`.
+- Temporada y partidos: `career_save_fixtures`, `career_save_match_events`, `career_save_match_decisions`, `career_save_season_history`.
+
+### Reglas del dato
+- No se cargan plantillas ni valoraciones inventadas para rellenar pantallas.
+- `base_overall` conserva la referencia inicial; `current_overall` evoluciona dentro de la partida.
+- Potencial y atributos se guardan por separado.
+- Fotografía, club y media se muestran solo si la procedencia está validada.
+- La cobertura de Primera RFEF se verifica competición a competición y club a club; no se presupone que una API cubra toda la categoría.
+- Las valoraciones de EA FC 26 son datos de referencia sujetos a disponibilidad, derechos y condiciones de uso. No se extraen imágenes de cartas ni assets propietarios del videojuego.
+
+### Fases de desarrollo
+1. **Fundación** (en curso): esquema aislado, RLS, acceso de Modo Carrera y creación de partidas.
+2. **Datos reales**: comparar proveedores y derechos; cargar competiciones, clubes, plantillas, fotos y ratings con trazabilidad.
+3. **Selección de club / creación de futbolista**: empezar una carrera y generar una plantilla propia para esa partida.
+4. **Centro de mando**: plantilla, tácticas, calendario, clasificación y ficha individual.
+5. **Mercado**: ojeadores, ofertas, negociación, salarios, cesiones y agentes.
+6. **Motor interactivo**: partido minuto a minuto, decisiones, sustituciones, eventos y estadísticas.
+7. **Temporadas persistentes**: evolución, renovaciones, ascensos, descensos, competiciones y palmarés.
+8. **Equilibrado y pruebas**: simulaciones largas, economía, progresión, exploits y rendimiento móvil.
+
+### Estado actual
+- Esquema inicial de 14 tablas creado en el proyecto Supabase y con RLS habilitado.
+- Integridad compuesta para impedir que jugadores, clubes, partidos y ofertas de una partida se crucen con otra.
+- Página `modo-carrera.html` creada con acceso de cuenta, selector de modo y creación/listado de partidas.
+- Acceso al Modo Carrera añadido a la portada del periódico.
+- **Todavía no hay catálogo maestro cargado**: no se puede elegir club ni jugar partidos hasta verificar e importar los datos.
+- La pantalla de creación guarda la partida en Supabase; no simula todavía una carrera completa.
+
+### Fuera de alcance de esta primera fase
+- Multiplayer online en tiempo real.
+- Simulación 3D de partidos.
+- Copia de interfaz, logos o assets de EA Sports / Football Manager.
+- Automatizar una importación de datos sin revisar cobertura, exactitud y licencias.
