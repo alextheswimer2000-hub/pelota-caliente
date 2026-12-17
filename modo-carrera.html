@@ -145,6 +145,53 @@ body{background:#10171b;color:#e8eeeb;font-family:'DM Sans',sans-serif}
 @media(orientation:landscape) and (max-height:520px){.sidebar{width:160px;padding:10px 8px}.main{margin-left:160px;padding-top:10px}.brand{padding-bottom:10px}.nav a{padding:7px 8px}.hero{padding:14px 18px}.hero h1{font-size:32px}.workspace-tabs{padding-top:5px;padding-bottom:6px}.panel{padding:10px}.match-scoreboard{padding:10px}}
 @media(max-width:680px){.career-season-chip{display:none}}
 .player-avatar{display:inline-flex;width:38px;height:42px;vertical-align:middle;margin-right:9px;border-radius:8px;overflow:hidden;background:#243244;border:1px solid #53677d;box-shadow:0 2px 8px #0005}.player-avatar svg{width:100%;height:100%;display:block}.workspace-table td{vertical-align:middle}
+
+/* PELOTA CALIENTE · interfaz de dirección deportiva */
+.career-club-header{display:grid;grid-template-columns:minmax(220px,1.35fr) repeat(4,minmax(95px,.7fr)) minmax(150px,1fr);gap:8px;align-items:stretch;margin:0 0 12px;padding:10px;background:linear-gradient(105deg,#20342b,#18252a 58%,#1d2b30);border:1px solid #49634f;border-radius:5px}
+.career-club-identity{display:flex;align-items:center;gap:11px;min-width:0;padding:4px 8px}
+.career-club-crest{width:43px;height:48px;flex:0 0 43px;display:grid;place-items:center;clip-path:polygon(0 0,100% 0,94% 76%,50% 100%,6% 76%);background:linear-gradient(145deg,#8fc895,#365d40);color:#102018;font:800 17px 'Barlow Condensed';border:1px solid #a6d9a8}
+.career-club-identity strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 19px 'Barlow Condensed';letter-spacing:.5px;text-transform:uppercase}
+.career-club-identity small{display:block;color:#a6b8aa;font-size:8px;letter-spacing:1.1px;margin-top:3px}
+.career-club-metric{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:7px 9px;border-left:1px solid #405449}
+.career-club-metric small{color:#9cad9f;font-size:7px;font-weight:800;letter-spacing:.8px;text-transform:uppercase}
+.career-club-metric b{font:700 20px 'Barlow Condensed';margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#edf4ee}
+.career-club-metric em{font-style:normal;color:#9bad9f;font-size:8px;margin-top:2px}
+.career-club-next{display:flex;flex-direction:column;justify-content:center;gap:5px;padding:5px 8px;border-left:1px solid #405449;min-width:0}
+.career-club-next small{color:#9cad9f;font-size:7px;letter-spacing:.8px;font-weight:900}
+.career-club-next strong{font:700 15px 'Barlow Condensed';overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.career-club-next button{align-self:flex-start;border:1px solid #668b6b;background:#2c4933;color:#e5f4e6;padding:5px 8px;border-radius:3px;font-size:7px;font-weight:900;letter-spacing:.6px}
+.workspace-tabs{gap:4px;scrollbar-width:thin}
+.workspace-tabs button{font-size:8px;padding:8px 10px}
+#careerWorkspace>.panel-head{padding-bottom:11px;margin-bottom:10px;border-bottom:1px solid #35443f}
+#careerWorkspace>.panel-head h2{font:700 23px 'Barlow Condensed';letter-spacing:.8px}
+#careerWorkspace>.panel-head .panel-kicker{display:block;margin-top:4px}
+#careerWorkspace{background:linear-gradient(180deg,#141f22,#10171b);border-color:#405047}
+@media(max-width:1050px){.career-club-header{grid-template-columns:minmax(180px,1.2fr) repeat(2,minmax(90px,.7fr));}.career-club-next{grid-column:span 2;border-left:0;border-top:1px solid #405449;padding:8px 4px 2px;flex-direction:row;align-items:center;justify-content:space-between}.career-club-metric:nth-of-type(4){border-left:0}}
+@media(max-width:680px){
+ .career-club-header{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:8px;margin-bottom:8px}
+ .career-club-identity{grid-column:1/-1;padding:4px 5px 9px;border-bottom:1px solid #405449}
+ .career-club-crest{width:39px;height:43px;flex-basis:39px}
+ .career-club-identity strong{font-size:18px}
+ .career-club-metric{padding:7px 8px;border-left:0;border-bottom:1px solid #34463d;background:#1c2a2a}
+ .career-club-metric b{font-size:19px}
+ .career-club-next{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;border:0;padding:7px 3px 1px}
+ #careerWorkspace>.panel-head{align-items:flex-start}
+ #careerWorkspace>.panel-head h2{font-size:20px}
+ .workspace-tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;margin:0 -10px;padding:8px 10px 10px;scroll-snap-type:x proximity}
+ .workspace-tabs button{flex:0 0 auto;scroll-snap-align:start}
+ /* Barra inferior táctil: navegación siempre accesible en iPhone */
+ .sidebar{position:fixed!important;inset:auto 0 0!important;width:100%!important;height:68px!important;padding:0!important;display:block!important;background:#121d20f5!important;border-top:1px solid #405047!important;border-right:0!important;z-index:20!important;backdrop-filter:blur(16px)}
+ .sidebar .brand,.sidebar .nav-label,.sidebar .side-foot{display:none!important}
+ .sidebar .nav{height:100%;display:flex!important;align-items:center;gap:3px!important;overflow-x:auto;overflow-y:hidden;padding:0 8px env(safe-area-inset-bottom)!important;scrollbar-width:none}
+ .sidebar .nav::-webkit-scrollbar{display:none}
+ .sidebar .nav a{flex:0 0 69px;min-width:69px;display:flex!important;flex-direction:column;justify-content:center;gap:3px!important;padding:6px 3px!important;border:0!important;border-radius:5px!important;text-align:center;white-space:nowrap;font-size:8px!important;color:#9cad9f!important}
+ .sidebar .nav a span{width:auto!important;font-size:15px!important;line-height:1}
+ .sidebar .nav a.active{background:#263a2e!important;color:#eff8ef!important;box-shadow:inset 0 2px #8fc895!important}
+ .main{margin:0!important;padding:12px 10px calc(88px + env(safe-area-inset-bottom))!important}
+ .career-season-chip{display:none}
+}
+@media(prefers-reduced-motion:reduce){.career-club-header *{scroll-behavior:auto!important}}
+
 </style>
 </head>
 <body>
@@ -220,6 +267,7 @@ body{background:#10171b;color:#e8eeeb;font-family:'DM Sans',sans-serif}
   </section>
   <section class="panel span-12 hidden" id="careerWorkspace">
   <div class="panel-head"><div><h2 id="workspaceTitle">DESPACHO DEL CLUB</h2><span class="panel-kicker" id="workspaceSubtitle">TU PROYECTO DEPORTIVO</span></div><button class="btn secondary" id="closeWorkspace">CERRAR</button></div>
+  <div id="careerClubHeader" class="career-club-header" aria-live="polite"></div>
   <div class="workspace-tabs" id="workspaceTabs">
    <button class="active" data-tab="overview">RESUMEN</button><button data-tab="inbox">DESPACHO</button><button data-tab="planner">PLANIFICADOR</button><button data-tab="squad">PLANTILLA</button><button data-tab="academy">CANTERA</button><button data-tab="facilities">INSTALACIONES</button><button data-tab="contracts">CONTRATOS</button><button data-tab="calendar">CALENDARIO</button><button data-tab="tactics">TÁCTICAS</button><button data-tab="market">MERCADO</button><button data-tab="league">CLASIFICACIÓN</button><button data-tab="challenge">DESAFÍO</button>
   </div>
@@ -540,6 +588,7 @@ async function openCareer(saveId){
  currentCareer={save,clubs:clubsResult.data||[],players:playersResult.data||[],fixtures:fixturesResult.data||[],tactics:tacticsResult.data||[],offers:offersResult.data||[],stats:statsResult.data||[]};
  const sourceClubId=save.settings?.starting_club_id;
  currentCareer.managerClub=currentCareer.clubs.find(x=>x.source_club_id===sourceClubId)||currentCareer.clubs[0];
+ syncCareerClubHeader();
  $("workspaceTitle").textContent=(currentCareer.managerClub?.club_name||save.save_name).toUpperCase();
  const careerStartYear=Number((save.start_season.match(/20\d{2}/)||[])[0]||2026),careerCurrentYear=Number((save.current_season.match(/20\d{2}/)||[])[0]||careerStartYear),careerSeasonNumber=Math.max(1,careerCurrentYear-careerStartYear+1),careerHorizon=Math.min(30,Math.max(20,Number(save.settings?.career_horizon_years)||30));
  $("workspaceSubtitle").textContent=(save.mode==="manager"?"MODO MANAGER":"MODO JUGADOR")+" · "+save.current_season+" · TEMPORADA "+careerSeasonNumber+"/"+careerHorizon+" · "+currentCareer.clubs.length+" CLUBES";
@@ -554,6 +603,26 @@ function nextUserFixture(){
  const club=currentCareer?.managerClub;
  return (currentCareer?.fixtures||[]).filter(f=>f.status==="scheduled"&&(f.home_club_id===club?.id||f.away_club_id===club?.id)).sort((a,b)=>a.kickoff_at.localeCompare(b.kickoff_at))[0]||null;
 }
+
+function syncCareerClubHeader(){
+ const host=$("careerClubHeader"),c=currentCareer,club=c?.managerClub;
+ if(!host||!club)return;
+ const table=standings(),rank=table.findIndex(x=>x.id===club.id)+1;
+ const fixture=nextUserFixture(),opponent=fixture?c.clubs.find(x=>x.id===(fixture.home_club_id===club.id?fixture.away_club_id:fixture.home_club_id)):null;
+ const dateLabel=fixture?.kickoff_at?new Date(fixture.kickoff_at).toLocaleDateString("es-ES",{day:"2-digit",month:"short"}):"Sin partido";
+ const initials=String(club.club_name||"PC").split(/\\s+/).filter(Boolean).slice(0,2).map(x=>x[0]).join("").toUpperCase();
+ const money=value=>typeof formatMoney==="function"?formatMoney(Number(value)||0):"—";
+ host.innerHTML='<div class="career-club-identity"><div class="career-club-crest">'+escapeHtml(initials||"PC")+'</div><div><strong>'+escapeHtml(club.club_name||c.save.save_name)+'</strong><small>'+escapeHtml(c.save.current_season||"TEMPORADA")+' · '+escapeHtml(c.save.mode==="manager"?"PRIMER EQUIPO":"CARRERA DE JUGADOR")+'</small></div></div>'+
+ '<div class="career-club-metric"><small>POSICIÓN EN LIGA</small><b>'+(rank>0?rank+"º":"—")+'</b><em>'+table.length+' equipos</em></div>'+
+ '<div class="career-club-metric"><small>PRESUPUESTO</small><b>'+money(club.budget)+'</b><em>Disponible</em></div>'+
+ '<div class="career-club-metric"><small>MASA SALARIAL</small><b>'+money(club.wage_budget)+'</b><em>Margen semanal</em></div>'+
+ '<div class="career-club-metric"><small>PUNTOS</small><b>'+Number(club.points||0)+'</b><em>'+Number(club.played||0)+' partidos jugados</em></div>'+
+ '<div class="career-club-next"><div><small>PRÓXIMO PARTIDO · '+dateLabel.toUpperCase()+'</small><strong>'+(opponent?escapeHtml(club.club_name+" vs "+opponent.club_name):"Calendario al día")+'</strong></div><button type="button" data-career-tab="'+(fixture?"tactics":"calendar")+'">'+(fixture?"PREPARAR PARTIDO":"VER CALENDARIO")+'</button></div>';
+}
+$("careerClubHeader")?.addEventListener("click",event=>{
+ const button=event.target.closest("[data-career-tab]");
+ if(button)renderWorkspaceTab(button.dataset.careerTab);
+});
 
 async function sellChallengeStar(){
  const c=currentCareer,ch=c?.save?.settings?.challenge,seller=c?.managerClub;
