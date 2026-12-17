@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - "fantasy.html"
+      - "actualizar_fantasy_pitchapi.py"
       - ".github/workflows/validar-fantasy.yml"
   workflow_dispatch:
 
@@ -49,3 +50,5 @@ jobs:
           PY
       - name: Comprobar sintaxis JavaScript
         run: node --check /tmp/fantasy-inline.js
+      - name: Comprobar sintaxis del sincronizador PitchAPI
+        run: python -m py_compile actualizar_fantasy_pitchapi.py
