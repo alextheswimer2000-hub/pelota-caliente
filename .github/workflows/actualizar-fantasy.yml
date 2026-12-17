@@ -1,16 +1,21 @@
-name: Actualizar mercado Fantasy
+name: Actualizar mercado Fantasy con PitchAPI
 
-# La sincronización automática se reactivará cuando esté configurado el proveedor
-# con acceso a la temporada actual. Mientras tanto, solo se puede lanzar manualmente.
 on:
+  schedule:
+    - cron: "15 0 * * *"
   workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: fantasy-market-sync
+  cancel-in-progress: false
+
 jobs:
   actualizar-mercado:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - name: Descargar repositorio
         uses: actions/checkout@v4
@@ -20,17 +25,16 @@ jobs:
           python-version: "3.12"
       - name: Instalar dependencias
         run: python -m pip install --upgrade pip requests
-      - name: Comprobar sintaxis del sincronizador
-        run: python -m py_compile actualizar_fantasy.py
-      - name: Sincronizar jugadores y generar mercado diario
+      - name: Comprobar sintaxis
+        run: python -m py_compile actualizar_fantasy_pitchapi.py
+      - name: Comprobar secretos necesarios
         env:
-          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+          PITCHAPI_API_KEY: ${{ secrets.PITCHAPI_API_KEY }}
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-          FOOTBALL_SEASON: "2026"
         run: |
           missing=0
-          for name in API_FOOTBALL_KEY SUPABASE_URL SUPABASE_SERVICE_ROLE_KEY; do
+          for name in PITCHAPI_API_KEY SUPABASE_URL SUPABASE_SERVICE_ROLE_KEY; do
             if [ -z "$(printenv "$name")" ]; then
               echo "::error::Falta el secreto requerido: $name"
               missing=1
@@ -39,4 +43,9 @@ jobs:
           if [ "$missing" -ne 0 ]; then
             exit 1
           fi
-          python actualizar_fantasy.py
+      - name: Sincronizar jugadores y mercado de las tres competiciones
+        env:
+          PITCHAPI_API_KEY: ${{ secrets.PITCHAPI_API_KEY }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: python actualizar_fantasy_pitchapi.py
