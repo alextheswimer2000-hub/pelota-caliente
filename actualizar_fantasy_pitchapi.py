@@ -245,16 +245,20 @@ def collect_player_stats(payload: Any) -> list[dict[str, Any]]:
         player = obj.get("player") if isinstance(obj.get("player"), dict) else obj
         player_id = player.get("id")
         player_name = text_value(player.get("name"))
+        team_id = obj.get("team_id") or (team.get("id") if isinstance(team, dict) else None) or player.get("team_id")
         if isinstance(player_id, str) and player_id.startswith("p_") and player_name:
             entry = found.setdefault(player_id, {
                 "provider_player_id": player_id,
                 "name": player_name,
                 "club_name": local_team,
                 "position": normalize_profile_position(player.get("position") or player.get("position_id")),
+                "team_id": team_id,
                 "raw_stats": {},
             })
             if local_team:
                 entry["club_name"] = local_team
+            if team_id and not entry.get("team_id"):
+                entry["team_id"] = team_id
             groups = obj.get("stats") or obj.get("statistics")
             if groups is None:
                 groups = [obj.get(k) for k in ("top_stats", "attack", "defense", "duels", "physical_metrics") if obj.get(k) is not None]
@@ -314,6 +318,23 @@ def collect_lineup_players(payload: Any) -> list[dict[str, Any]]:
                     "raw_stats": {},
                 }
     return list(found.values())
+
+
+def match_team_names(match: dict[str, Any]) -> dict[str, str]:
+    result: dict[str, str] = {}
+    for key in ("home_team", "away_team", "homeTeam", "awayTeam", "home", "away"):
+        team = match.get(key)
+        if isinstance(team, dict):
+            team_id = team.get("id") or team.get("team_id")
+            name = text_value(team.get("name") or team.get("short_name"))
+            if team_id and name:
+                result[str(team_id)] = name
+    for team in rows(match.get("teams"), ("items", "teams")):
+        team_id = team.get("id") or team.get("team_id")
+        name = text_value(team.get("name"))
+        if team_id and name:
+            result[str(team_id)] = name
+    return result
 
 
 def player_profile(player_id: str) -> dict[str, Any]:
@@ -400,8 +421,11 @@ def main() -> None:
             except RuntimeError as exc:
                 print(f"Aviso: estadísticas no disponibles para {match_id}: {exc}")
                 continue
+            team_names = match_team_names(match)
             for item in collect_player_stats(match_stats):
                 pid = item["provider_player_id"]
+                if not item.get("club_name") and item.get("team_id"):
+                    item["club_name"] = team_names.get(str(item["team_id"]))
                 target = player_pool.setdefault(pid, item.copy())
                 if item.get("club_name"):
                     target["club_name"] = item["club_name"]
