@@ -240,12 +240,16 @@ def collect_player_stats(payload: Any) -> list[dict[str, Any]]:
                     if not isinstance(group, dict):
                         continue
                     group_stats = group.get("stats") or group.get("statistics") or group.get("items") or []
+                    if isinstance(group_stats, dict):
+                        group_stats = list(group_stats.values())
                     if isinstance(group_stats, list):
                         for stat in group_stats:
-                            if isinstance(stat, dict):
-                                key = str(stat.get("key") or stat.get("name") or "").casefold()
-                                if key:
-                                    entry["raw_stats"][key] = stat.get("value")
+                            if not isinstance(stat, dict):
+                                continue
+                            stat_data = stat.get("stat") if isinstance(stat.get("stat"), dict) else stat
+                            key = str(stat.get("key") or stat.get("name") or stat_data.get("key") or "").casefold()
+                            if key:
+                                entry["raw_stats"][key] = stat_data.get("value")
         for key, child in obj.items():
             if key in ("home", "away") and isinstance(child, dict):
                 side_team = child.get("team")
@@ -268,11 +272,11 @@ def collect_lineup_players(payload: Any) -> list[dict[str, Any]]:
             continue
         team_obj = data.get("team")
         team_name = text_value(team_obj.get("name")) if isinstance(team_obj, dict) else ""
-        for group in ("starters", "bench"):
+        for group in ("starters", "subs", "bench"):
             for item in rows(data.get(group), ("players", "items")):
                 player = item.get("player") if isinstance(item.get("player"), dict) else item
-                player_id = player.get("id")
-                name = text_value(player.get("name"))
+                player_id = player.get("id") or player.get("player_id") or item.get("player_id")
+                name = text_value(player.get("name") or item.get("name"))
                 if not isinstance(player_id, str) or not player_id.startswith("p_") or not name:
                     continue
                 found[player_id] = {
@@ -280,7 +284,7 @@ def collect_lineup_players(payload: Any) -> list[dict[str, Any]]:
                     "club_name": team_name,
                     "position": (
                         normalize_profile_position(player.get("position") or player.get("position_id") or item.get("position"))
-                        or (normalize_bench_position(item.get("position_id")) if group == "bench" else None)
+                        or (normalize_bench_position(item.get("position_id")) if group in ("subs", "bench") else None)
                     ),
                     "raw_stats": {},
                 }
