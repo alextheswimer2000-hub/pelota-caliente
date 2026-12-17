@@ -419,7 +419,7 @@ async function createCareer(){
   if(!managerClub)throw new Error("No se ha podido identificar tu club dentro de la partida.");
   const sourceIds=availableClubs.map(x=>x.id);
   const {data:catalogPlayers,error:playersError}=await db.from("career_players")
-   .select("id,name,position,nationality,birth_date,photo_url,photo_rights_status,secondary_positions,current_club_id")
+   .select("id,name,position,nationality,birth_date,photo_url,photo_rights_status,secondary_positions,metadata,current_club_id")
    .in("current_club_id",sourceIds).eq("active",true).not("position","is",null).order("name");
   if(playersError)throw new Error("No se pudieron cargar las plantillas: "+playersError.message);
   const usablePlayers=(catalogPlayers||[]).filter(p=>saveClubMap.has(p.current_club_id));
@@ -475,16 +475,17 @@ async function openCareer(saveId){
  $("workspaceContent").innerHTML='<div class="empty">Abriendo el despacho y cargando los datos del club…</div>';
  const {data:save,error:saveError}=await db.from("career_saves").select("*").eq("id",saveId).single();
  if(saveError){$("workspaceContent").textContent="No se pudo abrir la carrera: "+saveError.message;return}
- const [clubsResult,playersResult,fixturesResult,tacticsResult,offersResult]=await Promise.all([
+ const [clubsResult,playersResult,fixturesResult,tacticsResult,offersResult,statsResult]=await Promise.all([
   db.from("career_save_clubs").select("*").eq("save_id",saveId),
   db.from("career_save_players").select("*").eq("save_id",saveId).order("player_name"),
   db.from("career_save_fixtures").select("*").eq("save_id",saveId).order("kickoff_at"),
   db.from("career_save_tactics").select("*").eq("save_id",saveId),
-  db.from("career_save_transfer_offers").select("*").eq("save_id",saveId).order("created_at",{ascending:false})
+  db.from("career_save_transfer_offers").select("*").eq("save_id",saveId).order("created_at",{ascending:false}),
+  db.from("career_player_season_stats").select("*").eq("competition_slug",save.settings?.competition_slug||"").eq("season",save.settings?.source_season||"")
  ]);
- const failed=[clubsResult,playersResult,fixturesResult,tacticsResult,offersResult].find(x=>x.error);
+ const failed=[clubsResult,playersResult,fixturesResult,tacticsResult,offersResult,statsResult].find(x=>x.error);
  if(failed){$("workspaceContent").textContent="No se pudo cargar el despacho: "+failed.error.message;return}
- currentCareer={save,clubs:clubsResult.data||[],players:playersResult.data||[],fixtures:fixturesResult.data||[],tactics:tacticsResult.data||[],offers:offersResult.data||[]};
+ currentCareer={save,clubs:clubsResult.data||[],players:playersResult.data||[],fixtures:fixturesResult.data||[],tactics:tacticsResult.data||[],offers:offersResult.data||[],stats:statsResult.data||[]};
  const sourceClubId=save.settings?.starting_club_id;
  currentCareer.managerClub=currentCareer.clubs.find(x=>x.source_club_id===sourceClubId)||currentCareer.clubs[0];
  $("workspaceTitle").textContent=(currentCareer.managerClub?.club_name||save.save_name).toUpperCase();
@@ -524,9 +525,9 @@ function renderWorkspaceTab(tab){
  }else if(tab==="squad"){
   const sorted=[...players].sort((a,b)=>(b.current_overall??0)-(a.current_overall??0)||a.player_name.localeCompare(b.player_name,"es"));
   content.innerHTML='<div class="panel-head"><h2>PRIMER EQUIPO</h2><span class="panel-kicker">'+players.length+' FUTBOLISTAS</span></div>'+
-   '<div class="workspace-scroll"><table class="workspace-table"><thead><tr><th>JUGADOR</th><th>POS.</th><th>EDAD</th><th>MEDIA</th><th>POT.</th><th>ESTADO</th></tr></thead><tbody>'+
-   sorted.map(p=>'<tr><td><b>'+escapeHtml(p.player_name)+'</b>'+(p.is_user_created?'<small> · TU FUTBOLISTA</small>':'')+'</td><td>'+escapeHtml(p.position||"—")+'</td><td>'+(p.age??"—")+'</td><td class="rating">'+(p.current_overall??"—")+'</td><td>'+(p.potential??"—")+'</td><td>'+escapeHtml(p.injury_status||"fit")+'</td></tr>').join("")+
-   '</tbody></table></div><p class="workspace-note">— = dato todavía no verificado. No se inventan medias oficiales ni edades desconocidas.</p>';
+   '<div class="workspace-scroll"><table class="workspace-table"><thead><tr><th>JUGADOR</th><th>POS.</th><th>EDAD</th><th>MEDIA</th><th>POT.</th><th>PJ</th><th>G</th><th>A</th><th>NOTA</th></tr></thead><tbody>'+
+   sorted.map(p=>{const stat=c.stats.find(x=>x.player_id===p.source_player_id);return '<tr><td><b>'+escapeHtml(p.player_name)+'</b>'+(p.is_user_created?'<small> · TU FUTBOLISTA</small>':'')+'</td><td>'+escapeHtml(p.position||"—")+'</td><td>'+(p.age??"—")+'</td><td class="rating">'+(p.current_overall??"—")+'</td><td>'+(p.potential??"—")+'</td><td>'+(stat?.appearances??"—")+'</td><td>'+(stat?.goals??"—")+'</td><td>'+(stat?.assists??"—")+'</td><td class="rating">'+(stat?.average_rating??"—")+'</td></tr>'}).join("")+
+   '</tbody></table></div><p class="workspace-note">Media y potencial son valoraciones 1–99 verificadas solo si existe fuente autorizada. PJ, goles, asistencias y nota proceden de estadísticas reales del proveedor cuando están disponibles.</p>';
  }else if(tab==="calendar"){
   const sorted=[...c.fixtures].sort((a,b)=>a.kickoff_at.localeCompare(b.kickoff_at));
   content.innerHTML='<div class="panel-head"><h2>CALENDARIO DE TEMPORADA</h2><span class="panel-kicker">'+sorted.length+' PARTIDOS</span></div>'+
