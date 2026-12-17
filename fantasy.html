@@ -1,77 +1,125 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101116"><title>Pelota Caliente Fantasy</title><meta name="description" content="Crea tu equipo Fantasy de LaLiga, Premier League y Champions League."><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{color-scheme:dark;--bg:#0b0d12;--panel:#151a24;--line:#2b3444;--red:#ff3548;--gold:#ffbf47;--muted:#a2aaba;--green:#50d6a0}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f7fb;font:15px Inter,Arial,sans-serif}a{color:inherit;text-decoration:none}.wrap{max-width:1180px;margin:auto;padding:20px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0 22px}.brand{font-weight:1000;font-size:23px;letter-spacing:-1px}.brand b{color:var(--red)}.back{color:var(--gold);font-size:13px;font-weight:800}.hero{padding:26px;border:1px solid #45232b;border-radius:18px;background:radial-gradient(circle at 85% 15%,#45202b,transparent 42%),linear-gradient(120deg,#21141b,#151923);margin-bottom:18px}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--red);font-weight:900}.hero h1{font-size:clamp(30px,5vw,48px);margin:10px 0}.hero p{color:#c0c6d2;line-height:1.6;margin:0;max-width:720px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:16px;margin-bottom:14px}.panel h2{font-size:17px;margin:0 0 12px}.sub{color:var(--muted);font-size:12px;line-height:1.5;margin:-5px 0 14px}.auth{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end}.field label{display:block;color:var(--muted);font-size:11px;margin:0 0 5px}.field input{width:100%;padding:11px;background:#0e131c;border:1px solid var(--line);border-radius:8px;color:white}.btn{background:var(--red);color:white;border:0;border-radius:8px;padding:11px 14px;font-weight:900;cursor:pointer}.btn.secondary{background:#252e3d;border:1px solid #3b4659}.btn:disabled{opacity:.45;cursor:not-allowed}.tabs{display:flex;gap:9px;overflow:auto;padding:3px 0 15px}.tab{white-space:nowrap;background:#171d28;color:#dce2ed;border:1px solid var(--line);border-radius:10px;padding:11px 15px;font-weight:900;cursor:pointer}.tab.active{background:#ff35481c;border-color:var(--red);color:white}.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:16px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:16px}.stat small{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:1px}.stat strong{display:block;font-size:24px;margin-top:6px}.layout{display:grid;grid-template-columns:1.05fr .95fr;gap:14px}.market,.squad{display:grid;gap:9px}.market-tools{display:grid;grid-template-columns:1fr 170px;gap:8px;margin-bottom:10px}.market-tools input,.market-tools select{min-width:0;padding:10px;background:#0e131c;border:1px solid var(--line);border-radius:8px;color:white}.player{display:flex;align-items:center;gap:11px;border:1px solid var(--line);border-radius:10px;padding:10px;background:#10151e}.photo{width:54px;height:54px;object-fit:cover;object-position:top center;border-radius:9px;background:#222b39;flex:none}.player-info{min-width:0;flex:1}.player-name{font-weight:900;font-size:13px}.player-meta{font-size:11px;color:var(--muted);margin-top:4px}.price{color:var(--gold);font-weight:900;font-size:13px;white-space:nowrap}.buy{background:var(--red);color:white;border:0;border-radius:8px;padding:8px 10px;font-size:11px;font-weight:900;cursor:pointer}.buy:disabled{background:#343b49;color:#8992a2;cursor:not-allowed}.slot{display:flex;align-items:center;gap:9px;padding:9px;border:1px dashed #3a4558;border-radius:9px;color:#b4bdcb;font-size:12px;min-height:62px}.slot.filled{border-style:solid;background:#10151e;color:white}.slot .photo{width:42px;height:42px}.remove{background:transparent;border:1px solid #515c70;color:#cbd2df;border-radius:7px;padding:6px 8px;font-size:10px;cursor:pointer}.empty{color:var(--muted);font-size:12px;line-height:1.5;padding:12px;border:1px dashed var(--line);border-radius:9px}.small{font-size:11px;color:var(--muted);line-height:1.5}.toast{min-height:20px;color:var(--green);font-size:12px;margin-top:10px}.notice{margin:12px 0;padding:12px 14px;border:1px solid #66502b;background:#ffbf4710;border-radius:10px;color:#e5d6b7;font-size:12px;line-height:1.5}.right{margin-left:auto}.league-row{display:flex;align-items:center;gap:10px;justify-content:space-between;border:1px solid var(--line);border-radius:10px;padding:12px;background:#10151e}.league-row strong{font-size:13px}.league-code{color:var(--gold);font-size:11px;letter-spacing:1px;margin-top:4px}.league-actions{display:flex;gap:7px;flex-wrap:wrap}.rank-row{display:flex;justify-content:space-between;gap:10px;padding:9px 11px;border-bottom:1px solid var(--line);font-size:12px}.rank-row:first-child{color:var(--gold);font-weight:900}.hide{display:none!important}.footer{color:#788397;text-align:center;padding:25px 0;font-size:11px}@media(max-width:760px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.market-tools{grid-template-columns:1fr}.auth{grid-template-columns:1fr}.wrap{padding:14px}.hero{padding:21px}.stat strong{font-size:21px}}
-
-/* Rediseño Pelota Caliente Fantasy */
-body{background:radial-gradient(ellipse at 50% -18%,#3b1721 0,transparent 42%),#090b10}
-.wrap{max-width:1320px;padding:24px}
-.top{border-bottom:1px solid #252b37;margin-bottom:22px}
-.brand{font-size:21px;letter-spacing:-.7px;display:flex;align-items:center;gap:9px}
-.brand:before{content:"PC";display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:linear-gradient(145deg,#ff4b57,#9f1025);font-size:13px;color:white;box-shadow:0 6px 24px #ff354833}
-.back{padding:9px 13px;border:1px solid #333b4a;border-radius:9px;background:#151923}
-.hero{position:relative;overflow:hidden;min-height:250px;padding:clamp(24px,5vw,48px);border:1px solid #57303b;border-radius:22px;background:radial-gradient(ellipse at 80% 10%,#77304288,transparent 38%),linear-gradient(115deg,#21131b 0%,#171923 55%,#111722 100%);box-shadow:0 20px 70px #0005}
-.hero:after{content:"⚽";position:absolute;right:5%;top:12%;font-size:clamp(110px,20vw,220px);opacity:.07;transform:rotate(-18deg);pointer-events:none}
-.hero .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid #803c4a;border-radius:999px;background:#ff354812;color:#ff7784}
-.hero h1{max-width:760px;font-size:clamp(34px,6vw,62px);line-height:.98;letter-spacing:-2px;margin:18px 0 14px}
-.hero p{max-width:650px;font-size:15px}
-.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-.hero-actions a{padding:12px 16px;border-radius:10px;font-weight:900;font-size:12px}
-.hero-primary{background:linear-gradient(120deg,#ff3548,#c91d37);box-shadow:0 8px 25px #ff354833}
-.hero-secondary{border:1px solid #5a4651;background:#ffffff08}
-.hero-mark{position:absolute;right:8%;bottom:22px;color:#ffffff0b;font-size:clamp(54px,9vw,100px);font-weight:1000;letter-spacing:-8px;pointer-events:none}
-.dashboard-nav{display:flex;gap:8px;overflow:auto;padding:17px 0 14px;scrollbar-width:none}
-.dashboard-nav a{white-space:nowrap;padding:10px 13px;border:1px solid #303747;border-radius:9px;background:#121721;color:#c9d0dc;font-size:11px;font-weight:900}
-.dashboard-nav a:hover{border-color:var(--red);color:white}
-.stats{gap:11px}
-.stat{position:relative;overflow:hidden;background:linear-gradient(145deg,#171d28,#10141c);border-color:#30394a;min-height:88px}
-.stat:after{content:"";position:absolute;right:-20px;bottom:-38px;width:90px;height:90px;border-radius:50%;background:#ff35480a}
-.stat small{font-size:9px;letter-spacing:1.2px}
-.stat strong{font-size:clamp(19px,2.4vw,27px);letter-spacing:-.5px}
-.panel{background:linear-gradient(155deg,#171d28,#11151e);border-color:#30394a;box-shadow:0 8px 30px #0002}
-.panel h2{display:flex;align-items:center;gap:8px;font-size:17px}
-.panel h2 .section-tag{margin-left:auto;color:#8792a5;font-size:9px;letter-spacing:1px;font-weight:800}
-.layout{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:16px}
-.market-tools{grid-template-columns:minmax(0,1fr) 155px 145px}
-.market-tools input,.market-tools select{font-size:12px}
-.player{background:linear-gradient(110deg,#141b26,#10151e);border-color:#2b3545;transition:transform .16s,border-color .16s,background .16s}
-.player:hover{transform:translateY(-2px);border-color:#6b3946;background:#1a202b}
-.photo{border:1px solid #354052}
-.player-name{font-size:13px;letter-spacing:.1px}
-.player-meta{font-size:10px}
-.position-chip{display:inline-flex;align-items:center;padding:4px 7px;border-radius:6px;background:#273141;color:#dce4f1;font-size:9px;font-weight:900}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{color-scheme:dark;--bg:#080a0f;--panel:#11151e;--panel2:#151b26;--line:#252d3b;--red:#f43d50;--red2:#ff6570;--gold:#e9bd72;--muted:#8993a5;--green:#63d6a5;--white:#f6f7fb}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 70% -15%,#4c1b2b55 0,transparent 35%),radial-gradient(ellipse at 10% 70%,#1b2a3a22 0,transparent 32%),var(--bg);color:var(--white);font:14px 'DM Sans',sans-serif}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit}
+.sidebar{position:fixed;z-index:20;inset:0 auto 0 0;width:244px;padding:27px 17px 20px;background:linear-gradient(180deg,#10141d 0%,#0b0e14 100%);border-right:1px solid #222a36;display:flex;flex-direction:column}
+.side-brand{display:flex;align-items:center;gap:11px;padding:0 10px 29px;font:700 15px 'Space Grotesk',sans-serif;letter-spacing:-.4px}
+.brand-mark{width:37px;height:37px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#ff5868,#a9142d);font-size:12px;font-weight:900;box-shadow:0 8px 26px #f43d5040}
+.side-brand small{display:block;color:#727d90;font:700 9px 'DM Sans',sans-serif;letter-spacing:2px;margin-top:3px}
+.side-label{padding:10px 12px;color:#687387;font-size:9px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase}
+.side-links{display:grid;gap:5px}
+.side-links a{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid transparent;border-radius:11px;color:#aab3c1;font-size:12px;font-weight:700;transition:.18s}
+.side-links a span{width:20px;text-align:center;font-size:15px}
+.side-links a:hover,.side-links a.active{background:linear-gradient(100deg,#f43d501b,#f43d5005);border-color:#6a303b;color:#fff}
+.side-links a.active{box-shadow:inset 3px 0 #f43d50}
+.side-bottom{margin-top:auto;padding:15px 12px;border:1px solid #30303b;border-radius:13px;background:radial-gradient(circle at 100% 0,#54223255,transparent 65%),#151720}
+.side-bottom b{display:block;font:700 12px 'Space Grotesk';margin-bottom:5px}
+.side-bottom p{font-size:10px;line-height:1.5;color:#929bad;margin:0}
+.side-bottom .side-dot{display:inline-block;width:6px;height:6px;background:#58d69c;border-radius:50%;margin-right:6px;box-shadow:0 0 10px #58d69c}
+.wrap{max-width:1450px;margin:0 auto 0 244px;padding:25px clamp(18px,3vw,48px) 50px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 0 23px;margin-bottom:23px;border-bottom:1px solid #222a36}
+.brand{font:700 13px 'Space Grotesk',sans-serif;letter-spacing:1px;display:flex;align-items:center;gap:9px}
+.brand:before{content:none}
+.brand b{color:var(--red2)}
+.back{display:inline-flex;align-items:center;gap:8px;color:#b9c1cf;font-size:11px;font-weight:700;padding:9px 13px;border:1px solid #2d3543;border-radius:9px;background:#121721}
+.back:hover{border-color:#80505b;color:white}
+.hero{position:relative;isolation:isolate;overflow:hidden;min-height:290px;padding:clamp(26px,4vw,48px);margin-bottom:18px;border:1px solid #5b303c;border-radius:22px;background:radial-gradient(ellipse at 78% 12%,#b42d4a55 0,transparent 34%),radial-gradient(ellipse at 100% 100%,#263a4d66 0,transparent 42%),linear-gradient(112deg,#25131d 0%,#171923 48%,#101722 100%);box-shadow:0 25px 75px #0006}
+.hero:before{content:"";position:absolute;z-index:-1;right:4%;top:12%;width:310px;height:220px;border:1px solid #ffffff15;border-radius:50%;transform:rotate(-25deg);box-shadow:0 0 0 20px #ffffff04,0 0 0 42px #ffffff03,0 0 0 65px #ffffff02}
+.hero:after{content:"";position:absolute;z-index:-1;right:12%;bottom:-95px;width:280px;height:280px;border:1px solid #ffffff12;border-radius:50%;box-shadow:0 0 0 28px #ffffff04,0 0 0 58px #ffffff03}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid #8a3c4c;border-radius:999px;background:#ff43521a;color:#ff8790;font-size:9px;letter-spacing:1.7px;font-weight:900}
+.hero h1{max-width:730px;font:700 clamp(38px,5.2vw,68px)/.98 'Space Grotesk',sans-serif;letter-spacing:-3.3px;margin:20px 0 15px}
+.hero h1 em{font-style:normal;color:#ff6574}
+.hero p{max-width:590px;color:#c0c5d0;font-size:13px;line-height:1.75;margin:0}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}
+.hero-actions a{display:inline-flex;align-items:center;gap:10px;padding:13px 17px;border-radius:10px;font-size:10px;letter-spacing:.7px;font-weight:900;transition:.18s}
+.hero-primary{background:linear-gradient(115deg,#ff5363,#d8203b);box-shadow:0 10px 30px #f43d5035}
+.hero-primary:hover{transform:translateY(-2px);box-shadow:0 14px 35px #f43d5055}
+.hero-secondary{border:1px solid #64505a;background:#ffffff08;color:#f1e8eb}
+.hero-mark{position:absolute;right:5%;bottom:22px;color:#ffffff0b;font:700 clamp(48px,8vw,105px)/1 'Space Grotesk';letter-spacing:-7px;pointer-events:none}
+.dashboard-nav{display:none}
+#authPanel,#accountPanel{background:linear-gradient(135deg,#151b26,#10141c);border:1px solid #2b3544;border-radius:16px;padding:18px;margin-bottom:16px}
+.panel{position:relative;background:linear-gradient(155deg,#151b26 0%,#10141b 100%);border:1px solid #273140;border-radius:17px;padding:20px;margin-bottom:16px;box-shadow:0 12px 35px #0002}
+.panel h2{display:flex;align-items:center;gap:9px;font:700 16px 'Space Grotesk';letter-spacing:-.3px;margin:0 0 12px}
+.panel h2 .section-tag{margin-left:auto;color:#778398;font:800 8px 'DM Sans';letter-spacing:1.6px}
+.sub{color:#8792a4;font-size:11px;line-height:1.65;margin:-4px 0 17px}
+.auth{display:grid;grid-template-columns:1fr 1fr auto;gap:9px;align-items:end}
+.field label{display:block;color:#8893a5;font-size:10px;font-weight:700;margin:0 0 7px}
+.field input{width:100%;padding:12px 13px;background:#0b1018;border:1px solid #303a4b;border-radius:9px;color:white;outline:none;transition:.15s}
+.field input:focus,.market-tools input:focus,.market-tools select:focus{border-color:#d94a5d;box-shadow:0 0 0 3px #f43d501a}
+.btn{background:linear-gradient(115deg,#f34a5b,#d8203b);color:white;border:0;border-radius:9px;padding:12px 15px;font-size:10px;letter-spacing:.4px;font-weight:900;cursor:pointer;transition:.18s}
+.btn:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.btn.secondary{background:#202938;border:1px solid #3a4659;color:#dce2eb}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.tabs{display:flex;gap:8px;overflow:auto;padding:0 0 14px;scrollbar-width:none}
+.tab{position:relative;white-space:nowrap;background:#111720;color:#aab4c3;border:1px solid #2b3543;border-radius:10px;padding:11px 16px;font-size:10px;font-weight:900;cursor:pointer;transition:.18s}
+.tab.active{background:linear-gradient(110deg,#f43d5020,#f43d5008);border-color:#a83c4e;color:#fff;box-shadow:inset 0 0 20px #f43d500a}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px;margin-bottom:16px}
+.stat{position:relative;overflow:hidden;min-height:104px;background:linear-gradient(145deg,#171e29,#10151e);border:1px solid #2b3544;border-radius:15px;padding:16px}
+.stat:after{content:"";position:absolute;right:-20px;bottom:-38px;width:100px;height:100px;border-radius:50%;background:#f43d5009}
+.stat:before{position:absolute;right:14px;top:13px;color:#68768a;font-size:15px}
+.stat:nth-child(1):before{content:"◈"}.stat:nth-child(2):before{content:"↗"}.stat:nth-child(3):before{content:"♙"}.stat:nth-child(4):before{content:"✦"}.stat:nth-child(5):before{content:"▦"}
+.stat small{display:block;max-width:90%;color:#8792a4;font-size:8px;font-weight:800;text-transform:uppercase;letter-spacing:1.1px}
+.stat strong{display:block;font:700 clamp(19px,2.1vw,27px) 'Space Grotesk';letter-spacing:-.7px;margin-top:12px}
+.layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(340px,.92fr);gap:15px;align-items:start}
+.market,.squad{display:grid;gap:8px}
+.market-tools{display:grid;grid-template-columns:minmax(0,1fr) 145px 145px;gap:8px;margin-bottom:13px}
+.market-tools input,.market-tools select{min-width:0;width:100%;padding:11px 12px;background:#0b1018;border:1px solid #303a4b;border-radius:9px;color:#dce2eb;font-size:10px;outline:none}
+.player{display:flex;align-items:center;gap:11px;border:1px solid #293443;border-radius:12px;padding:11px;background:linear-gradient(100deg,#151d28,#10151e);transition:.18s}
+.player:hover{transform:translateY(-2px);border-color:#77404b;background:#1a202b;box-shadow:0 9px 20px #0003}
+.photo{width:51px;height:51px;object-fit:cover;object-position:top center;border-radius:11px;background:linear-gradient(135deg,#293546,#151b25);border:1px solid #354052;flex:none}
+.player-info{min-width:0;flex:1}
+.player-name{font:700 12px 'Space Grotesk';color:#f5f6fa;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player-meta{font-size:9px;color:#8792a4;margin-top:5px;line-height:1.45}
+.position-chip{display:inline-flex;align-items:center;padding:4px 7px;border-radius:6px;background:#263142;color:#dce4f1;font-size:8px;font-weight:900;letter-spacing:.6px}
+.price{color:var(--gold);font:700 12px 'Space Grotesk';white-space:nowrap}
 .player-actions{display:flex;align-items:center;gap:6px}
-.details-btn{border:1px solid #3c4658;background:#1c2431;color:#cbd4e2;border-radius:7px;padding:8px;font-size:10px;font-weight:800;cursor:pointer}
-.buy{padding:9px 12px;box-shadow:0 5px 16px #ff35481c}
-.slot{background:#10151e;border-color:#3a4659}
-.slot.filled{border-color:#344052}
-.notice{border-color:#6b4c29;background:linear-gradient(100deg,#ffbf4714,#ffbf4706);font-size:11px}
+.details-btn{border:1px solid #394658;background:#1c2634;color:#cbd4e2;border-radius:8px;padding:8px 9px;font-size:9px;font-weight:800;cursor:pointer}
+.buy{background:linear-gradient(110deg,#f34a5b,#d8203b);color:white;border:0;border-radius:8px;padding:9px 12px;font-size:9px;font-weight:900;cursor:pointer;box-shadow:0 5px 16px #f43d501b}
+.buy:disabled{background:#343b49;color:#8992a2;cursor:not-allowed;box-shadow:none}
+.slot{display:flex;align-items:center;gap:10px;padding:10px;border:1px dashed #354153;border-radius:11px;color:#9da8b9;font-size:11px;min-height:64px;background:#0e141d}
+.slot.filled{border-style:solid;border-color:#334052;background:linear-gradient(100deg,#17202c,#111720);color:white}
+.slot .photo{width:43px;height:43px}
+.remove{background:#1b2532;border:1px solid #3a4658;color:#cbd2df;border-radius:7px;padding:7px 9px;font-size:9px;font-weight:800;cursor:pointer}
+.empty{color:#9aa5b5;font-size:11px;line-height:1.6;padding:20px 15px;border:1px dashed #354052;border-radius:12px;background:linear-gradient(135deg,#151c27,#10151e);text-align:center}
+.small{font-size:10px;color:#8994a6;line-height:1.6}
+.toast{min-height:20px;color:var(--green);font-size:11px;margin-top:10px}
+.notice{display:flex;align-items:center;gap:10px;margin:12px 0 15px;padding:12px 15px;border:1px solid #6b522f;background:linear-gradient(100deg,#ffbf4714,#ffbf4705);border-radius:11px;color:#d8c8a9;font-size:10px;line-height:1.5}
+.notice:before{content:"i";width:20px;height:20px;display:grid;place-items:center;flex:none;border:1px solid #9c7a46;border-radius:50%;font-weight:900;color:#e9bd72}
+.right{margin-left:auto}
+.league-row{display:flex;align-items:center;gap:10px;justify-content:space-between;border:1px solid #303a49;border-radius:11px;padding:13px;background:#111822}
+.league-row strong{font:700 12px 'Space Grotesk'}
+.league-code{color:var(--gold);font-size:9px;letter-spacing:1px;margin-top:5px}
+.league-actions{display:flex;gap:7px;flex-wrap:wrap}
+.rank-row{display:flex;justify-content:space-between;gap:10px;padding:11px 12px;border-bottom:1px solid #273140;font-size:11px}
+.rank-row:first-child{color:var(--gold);font-weight:900}
+.hide{display:none!important}
+.footer{color:#687589;text-align:center;padding:25px 0;font-size:9px;letter-spacing:1.4px;border-top:1px solid #222a36;margin-top:22px}
+.rules-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.rule-card{padding:15px;border:1px solid #2c3747;border-radius:12px;background:linear-gradient(145deg,#151d28,#10151e)}
+.rule-card b{display:block;font:700 11px 'Space Grotesk';margin-bottom:7px}
+.rule-card span{font-size:9px;color:#8994a6;line-height:1.6}
+.progress-track{height:6px;background:#293243;border-radius:99px;overflow:hidden;margin:10px 0 13px}
+.progress-track i{display:block;height:100%;background:linear-gradient(90deg,#f43d50,#e9bd72);border-radius:99px;transition:width .3s}
 .account-tools{display:flex;align-items:end;gap:8px;flex-wrap:wrap;margin-top:14px}
 .account-tools .field{min-width:190px;flex:1}
 .section-intro{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.league-row{background:#121923}
-#leaguePanel{scroll-margin-top:16px}
-#marketPanel,#squadPanel{scroll-margin-top:16px}
-#howToPlay{scroll-margin-top:16px}
-.rules-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.rule-card{padding:13px;border:1px solid #30394a;border-radius:10px;background:#111720}
-.rule-card b{display:block;font-size:12px;margin-bottom:5px}
-.rule-card span{font-size:10px;color:var(--muted);line-height:1.5}
-.progress-track{height:7px;background:#293243;border-radius:99px;overflow:hidden;margin:10px 0 7px}
-.progress-track i{display:block;height:100%;background:linear-gradient(90deg,#ff3548,#ffbf47);border-radius:99px}
+#leaguePanel,#marketPanel,#squadPanel,#howToPlay{scroll-margin-top:16px}
 #playerDialog{width:min(480px,calc(100% - 24px));border:1px solid #3a4659;border-radius:18px;background:#151b26;color:#f5f7fb;padding:20px;box-shadow:0 25px 100px #000b}
 #playerDialog::backdrop{background:#03050bd9;backdrop-filter:blur(5px)}
-.dialog-head{display:flex;align-items:center;gap:14px}
-.dialog-head .photo{width:76px;height:76px}
+.dialog-head{display:flex;align-items:center;gap:14px}.dialog-head .photo{width:76px;height:76px}
 .dialog-close{margin-left:auto;background:#242d3b;border:1px solid #3b4658;border-radius:8px;color:white;padding:7px 10px}
-.dialog-meta{color:var(--muted);font-size:12px;line-height:1.7;margin-top:12px}
-.footer{border-top:1px solid #252d3b;margin-top:18px}
-@media(max-width:900px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:760px){.wrap{padding:12px}.top{padding:8px 0 15px}.hero{min-height:270px;padding:22px}.hero h1{letter-spacing:-1.3px}.hero-mark{right:4%;bottom:15px}.stats{grid-template-columns:repeat(2,1fr)}.market-tools{grid-template-columns:1fr 1fr}.market-tools input{grid-column:1/-1}.rules-grid{grid-template-columns:1fr 1fr}.panel{padding:14px}}
-@media(max-width:420px){.brand{font-size:16px}.back{font-size:11px}.rules-grid{grid-template-columns:1fr}.stats{gap:7px}.stat{padding:12px}.stat strong{font-size:19px}}
-</style></head><body><div class="wrap">
-<div class="top"><div class="brand">PELOTA <b>CALIENTE</b> FANTASY</div><a class="back" href="./index.html">← Volver al periódico</a></div>
-<section class="hero"><div class="eyebrow">⚡ EL FANTASY DE PELOTA CALIENTE</div><h1>Tu once. Tu estrategia. Tu reino.</h1><p>Empiezas con 100 millones. Construyes tu plantilla. Compites contra tus amigos. Cada fichaje puede cambiar tu temporada.</p><div class="hero-actions"><a class="hero-primary" href="#marketPanel">ENTRAR AL MERCADO ↗</a><a class="hero-secondary" href="#leaguePanel">CREAR MI LIGA</a></div><div class="hero-mark">FANTASY</div></section>
+.dialog-meta{color:#a1adbd;font-size:11px;line-height:1.8;margin-top:12px}
+@media(max-width:1120px){.sidebar{width:205px}.wrap{margin-left:205px;padding:22px}.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){.sidebar{position:sticky;top:0;inset:auto;width:auto;height:auto;padding:10px 13px;border-right:0;border-bottom:1px solid #273140;display:block;background:#0e121aee;backdrop-filter:blur(16px)}.side-brand{padding:0;display:inline-flex}.brand-mark{width:32px;height:32px;border-radius:9px}.side-brand small{display:none}.side-label,.side-bottom{display:none}.side-links{display:flex;gap:5px;overflow:auto;margin-top:9px;scrollbar-width:none}.side-links a{flex:none;padding:8px 10px;font-size:9px;gap:6px}.side-links a span{font-size:12px;width:auto}.wrap{margin:0;padding:14px 13px 36px}.top{padding:5px 0 15px;margin-bottom:15px}.hero{min-height:275px;padding:23px;border-radius:17px}.hero h1{font-size:clamp(37px,9vw,54px);letter-spacing:-2px;max-width:520px}.hero p{font-size:11px;max-width:440px}.hero-mark{right:4%;bottom:13px;font-size:54px}.hero:before{right:-70px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stat{min-height:87px;padding:13px}.stat strong{font-size:21px;margin-top:9px}.panel{padding:15px;border-radius:14px}.market-tools{grid-template-columns:1fr 1fr}.market-tools input{grid-column:1/-1}.auth{grid-template-columns:1fr}.auth>div:last-child{display:flex}.auth>div:last-child button{flex:1}.rules-grid{grid-template-columns:1fr 1fr}.layout{grid-template-columns:1fr}.player{gap:8px;padding:9px}.photo{width:44px;height:44px}.player-name{font-size:11px}.price{font-size:10px}.player-actions{gap:4px}.buy,.details-btn{padding:8px 7px;font-size:8px}}
+@media(max-width:420px){.brand{font-size:11px}.back{font-size:9px;padding:8px}.side-links a{font-size:8px;padding:8px}.rules-grid{grid-template-columns:1fr}.stats{gap:7px}.stat small{font-size:7px}.hero h1{letter-spacing:-1.6px}.player-meta{font-size:8px}.player-actions{flex-direction:column}.buy,.details-btn{width:100%}}
+</style></head><body><aside class="sidebar"><div class="side-brand"><div class="brand-mark">PC</div><div>PELOTA CALIENTE<small>FANTASY MANAGER</small></div></div><div class="side-label">Centro de juego</div><nav class="side-links"><a class="active" href="#marketPanel"><span>▦</span> Mercado</a><a href="#squadPanel"><span>♙</span> Mi plantilla</a><a href="#leaguePanel"><span>♛</span> Mis ligas</a><a href="#howToPlay"><span>☷</span> Cómo se juega</a></nav><div class="side-bottom"><b><span class="side-dot"></span>Tu próxima temporada</b><p>Elige bien cada fichaje. Los detalles marcan la diferencia entre competir y dominar.</p></div></aside><div class="wrap">
+<div class="top"><div class="brand">PELOTA <b>CALIENTE</b> <span style="color:#7d899b;font-size:10px">/ FANTASY</span></div><a class="back" href="./index.html">← Volver al periódico</a></div>
+<section class="hero"><div class="eyebrow">⚡ EL FANTASY DE PELOTA CALIENTE</div><h1>Construye tu once.<br><em>Domina la liga.</em></h1><p>Empiezas con 100 millones. Construyes tu plantilla. Compites contra tus amigos. Cada fichaje puede cambiar tu temporada.</p><div class="hero-actions"><a class="hero-primary" href="#marketPanel">ENTRAR AL MERCADO ↗</a><a class="hero-secondary" href="#leaguePanel">CREAR MI LIGA</a></div><div class="hero-mark">FANTASY</div></section>
 <nav class="dashboard-nav" aria-label="Navegación Fantasy"><a href="#marketPanel">🛒 MERCADO</a><a href="#squadPanel">👕 MI PLANTILLA</a><a href="#leaguePanel">🏆 MIS LIGAS</a><a href="#howToPlay">📋 CÓMO SE JUEGA</a></nav>
 <section class="panel" id="authPanel"><h2>👤 Tu cuenta de manager</h2><p class="sub">Regístrate o inicia sesión para guardar tu equipo y competir desde cualquier dispositivo.</p><div class="auth"><div class="field"><label for="email">Correo electrónico</label><input id="email" type="email" autocomplete="email" placeholder="tu correo"></div><div class="field"><label for="password">Contraseña</label><input id="password" type="password" autocomplete="current-password" placeholder="Mínimo 6 caracteres"></div><div style="display:flex;gap:8px"><button class="btn" id="login">Entrar</button><button class="btn secondary" id="signup">Crear cuenta</button></div></div><div class="toast" id="authMsg" aria-live="polite"></div></section>
 <section class="panel hide" id="accountPanel"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><div><b id="userEmail"></b><div class="small">MANAGER CONECTADO · Tu progreso se guarda en la nube</div></div><button class="btn secondary right" id="logout">Cerrar sesión</button></div><div class="account-tools"><div class="field"><label for="teamNameInput">Nombre de tu equipo en esta competición</label><input id="teamNameInput" maxlength="32" placeholder="Los Galácticos"></div><button class="btn secondary" id="saveTeamName">Guardar nombre</button></div></section>
