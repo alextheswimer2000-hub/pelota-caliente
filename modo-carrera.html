@@ -404,7 +404,7 @@ function buildClubChallengeProfile(club,competition,players,ratings,difficulty){
  const startingBudget=Math.max(650000,Math.round(financialBase*pressure/50000)*50000);
  const maxSignings={easy:7,hard:5,extreme:4}[difficulty]||5;
  const requiresStarSale=!!star&&Number(star.rating.overall)>=76;
- const objectivePosition=tier===1?(difficulty==="easy"?14:17):tier===2?8:Math.max(3,Math.ceil((availableClubs.length||20)*.55));
+ const objectivePosition=tier===1?({easy:17,hard:15,extreme:13}[difficulty]||15):tier===2?({easy:12,hard:8,extreme:5}[difficulty]||8):tier===3?({easy:8,hard:5,extreme:3}[difficulty]||5):({easy:6,hard:4,extreme:2}[difficulty]||4);
  const story=requiresStarSale
   ?"La dirección necesita liquidez: debes vender a "+star.player.name+" (media verificada "+star.rating.overall+") y reconstruir la plantilla sin comprometer la permanencia."
   :"La economía es delicada: reduce costes, refuerza las posiciones débiles y cumple el objetivo deportivo sin gastar por encima de tus posibilidades.";
