@@ -22,7 +22,7 @@ def get(path):
 def rows(obj):
     if isinstance(obj,list): return [x for x in obj if isinstance(x,dict)]
     if isinstance(obj,dict):
-        for k in ("leagues","items","results","data"):
+        for k in ("leagues","matches","fixtures","items","results","data"):
             if isinstance(obj.get(k),list): return [x for x in obj[k] if isinstance(x,dict)]
     return []
 
