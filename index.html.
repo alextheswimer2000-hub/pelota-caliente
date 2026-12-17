@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101116">
+<meta name="description" content="Pelota Caliente: actualidad, noticias y resultados del fútbol español y europeo.">
+<title>Pelota Caliente | El fútbol sin filtros</title>
+<style>
+:root {
+ --bg:#101116;--panel:#191a22;--red:#ff382e;
+ --white:#fff;--muted:#a4a5ad;--line:#30313b;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--white);
+font-family:Arial,Helvetica,sans-serif}
+a{color:inherit;text-decoration:none}
+header{background:#15161d;border-bottom:1px solid var(--line);
+position:sticky;top:0;z-index:10}
+.top{max-width:1200px;margin:auto;padding:17px 20px;
+display:flex;align-items:center;justify-content:space-between;gap:15px}
+.logo{font-size:25px;font-weight:1000;letter-spacing:-1px}
+.logo span{color:var(--red)}
+.slogan{font-size:11px;color:var(--muted);margin-top:5px}
+.live{font-size:11px;color:#ff665e;font-weight:bold}
+nav{display:flex;gap:25px;overflow-x:auto;padding:13px 20px;
+border-top:1px solid var(--line);white-space:nowrap}
+nav a{font-size:13px;font-weight:bold;color:#ccc}
+nav a:hover{color:var(--red)}
+main{max-width:1150px;margin:30px auto;padding:0 20px}
+.eyebrow{font-size:11px;color:var(--red);font-weight:bold;letter-spacing:2px}
+h1{font-size:35px;margin:10px 0}
+.subtitle{color:var(--muted);font-size:14px}
+.hero{margin-top:25px;border-radius:13px;overflow:hidden;
+background:linear-gradient(110deg,#301411,#171820 75%);
+padding:35px 30px;border:1px solid #51221f}
+.hero h2{font-size:32px;max-width:650px;line-height:1.15;margin:15px 0}
+.hero p{color:#c6c6ce;line-height:1.6;max-width:600px}
+.btn{display:inline-block;background:var(--red);padding:12px 18px;
+border-radius:5px;font-weight:bold;font-size:13px;margin-top:10px}
+.section-title{display:flex;justify-content:space-between;
+align-items:center;margin:38px 0 17px;border-bottom:1px solid var(--line);
+padding-bottom:13px}
+.section-title h2{font-size:21px;margin:0}
+.section-title span{color:var(--red);font-size:11px;font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.card{background:var(--panel);border:1px solid var(--line);
+border-radius:10px;padding:20px;transition:.2s}
+.card:hover{transform:translateY(-3px);border-color:#71312d}
+.category{font-size:10px;color:var(--red);font-weight:bold;letter-spacing:1px}
+.card h3{font-size:18px;line-height:1.35;margin:12px 0}
+.card p{font-size:13px;line-height:1.6;color:var(--muted)}
+.meta{font-size:11px;color:#777;margin-top:15px}
+.leagues{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.league{background:var(--panel);border:1px solid var(--line);
+border-radius:9px;padding:18px;text-align:center}
+.league strong{display:block;font-size:14px;margin-bottom:7px}
+.league small{color:var(--muted)}
+.table-wrap{overflow-x:auto;background:var(--panel);
+border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;min-width:330px}
+td,th{padding:13px;text-align:left;border-bottom:1px solid var(--line);
+font-size:12px}
+th{color:var(--muted);font-size:10px}
+.score{color:var(--red);font-weight:bold}
+.search{width:100%;background:#191a22;border:1px solid var(--line);
+border-radius:7px;padding:14px;color:white;font-size:14px;outline:none}
+.search:focus{border-color:var(--red)}
+footer{margin-top:60px;background:#171820;padding:35px 20px;
+text-align:center;border-top:1px solid var(--line)}
+footer strong{font-size:23px}
+footer strong span{color:var(--red)}
+footer p{font-size:12px;color:var(--muted)}
+.empty{color:var(--muted);font-size:13px;padding:20px 0}
+@media(max-width:700px){
+ .grid{grid-template-columns:1fr}
+ .leagues{grid-template-columns:repeat(2,1fr)}
+ h1{font-size:29px}
+ .hero{padding:25px 20px}
+ .hero h2{font-size:27px}
+ .logo{font-size:21px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="top">
+  <div>
+   <div class="logo">⚽ PELOTA <span>CALIENTE</span></div>
+   <div class="slogan">EL FÚTBOL, SIN FILTROS.</div>
+  </div>
+  <div class="live">● ACTUALIDAD DEPORTIVA</div>
+ </div>
+ <nav>
+  <a href="#portada">PORTADA</a>
+  <a href="#noticias">NOTICIAS</a>
+  <a href="#ligas">LIGAS</a>
+  <a href="#resultados">RESULTADOS</a>
+  <a href="#fichajes">FICHAJES</a>
+ </nav>
+</header>
+
+<main id="portada">
+ <div class="eyebrow">TU PERIÓDICO DEPORTIVO</div>
+ <h1>El fútbol se vive aquí.</h1>
+ <p class="subtitle">Toda la actualidad del fútbol español y europeo.</p>
+
+ <section class="hero">
+  <div class="eyebrow">BIENVENIDO A PELOTA CALIENTE</div>
+  <h2>Las noticias que mueven el mundo del fútbol.</h2>
+  <p>Información, análisis, resultados, rumores y todo lo que necesitas saber para no perderte nada.</p>
+  <a href="#noticias" class="btn">EXPLORAR NOTICIAS →</a>
+ </section>
+
+ <div class="section-title" id="noticias">
+  <h2>🔥 Última hora</h2>
+  <span>ACTUALIDAD</span>
+ </div>
+
+ <input class="search" id="buscador" placeholder="🔎 Buscar noticias, equipos o competiciones..." aria-label="Buscar noticias">
+
+ <div class="grid" id="noticias-grid">
+  <article class="card">
+   <div class="category">FÚTBOL ESPAÑOL</div>
+   <h3>LaLiga, en el centro de todas las miradas</h3>
+   <p>Consulta la actualidad de los equipos, las jornadas y la lucha por los primeros puestos.</p>
+   <div class="meta">Contenido de demostración</div>
+  </article>
+  <article class="card">
+   <div class="category">FÚTBOL EUROPEO</div>
+   <h3>Las grandes competiciones europeas</h3>
+   <p>Champions League, Europa League y las principales ligas del continente.</p>
+   <div class="meta">Contenido de demostración</div>
+  </article>
+  <article class="card">
+   <div class="category">MERCADO</div>
+   <h3>El mercado de fichajes nunca descansa</h3>
+   <p>Rumores, operaciones y movimientos de los clubes más importantes.</p>
+   <div class="meta">Contenido de demostración</div>
+  </article>
+ </div>
+
+ <div class="section-title" id="ligas">
+  <h2>🏆 Competiciones</h2>
+  <span>FÚTBOL INTERNACIONAL</span>
+ </div>
+ <div class="leagues">
+  <div class="league"><strong>🇪🇸 LaLiga</strong><small>España</small></div>
+  <div class="league"><strong>🏴 Premier League</strong><small>Inglaterra</small></div>
+  <div class="league"><strong>🇮🇹 Serie A</strong><small>Italia</small></div>
+  <div class="league"><strong>🇩🇪 Bundesliga</strong><small>Alemania</small></div>
+  <div class="league"><strong>🇫🇷 Ligue 1</strong><small>Francia</small></div>
+  <div class="league"><strong>⭐ Champions</strong><small>Europa</small></div>
+  <div class="league"><strong>🏆 Europa League</strong><small>Europa</small></div>
+  <div class="league"><strong>🌍 Conference</strong><small>Europa</small></div>
+ </div>
+
+ <div class="section-title" id="resultados">
+  <h2>📊 Resultados y clasificación</h2>
+  <span>PRÓXIMAMENTE</span>
+ </div>
+ <div class="table-wrap">
+  <table>
+   <thead><tr><th>COMPETICIÓN</th><th>INFORMACIÓN</th><th>ESTADO</th></tr></thead>
+   <tbody>
+    <tr><td>LaLiga</td><td>Resultados y tabla</td><td class="score">En preparación</td></tr>
+    <tr><td>Premier League</td><td>Resultados y tabla</td><td class="score">En preparación</td></tr>
+    <tr><td>Champions League</td><td>Resultados y tabla</td><td class="score">En preparación</td></tr>
+   </tbody>
+  </table>
+ </div>
+
+ <div class="section-title" id="fichajes">
+  <h2>💣 Mercado de fichajes</h2>
+  <span>RUMORES Y OPERACIONES</span>
+ </div>
+ <div class="card">
+  <div class="category">MERCADO DE FICHAJES</div>
+  <h3>Todos los movimientos del mercado, en un mismo lugar.</h3>
+  <p>Seguiremos las operaciones, rumores y anuncios oficiales de los principales clubes.</p>
+  <div class="meta">Sección en preparación</div>
+ </div>
+</main>
+
+<footer>
+ <strong>⚽ PELOTA <span>CALIENTE</span></strong>
+ <p>El fútbol, sin filtros.</p>
+ <p>Noticias y actualidad del fútbol español y europeo.</p>
+ <p>© 2026 Pelota Caliente</p>
+</footer>
+
+<script>
+const buscador=document.getElementById('buscador');
+const tarjetas=[...document.querySelectorAll('#noticias-grid .card')];
+buscador.addEventListener('input',()=>{
+ const texto=buscador.value.toLocaleLowerCase('es');
+ tarjetas.forEach(t=>{
+  t.style.display=t.innerText.toLocaleLowerCase('es').includes(texto)?'':'none';
+ });
+});
+</script>
+</body>
+</html>
