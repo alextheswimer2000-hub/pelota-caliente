@@ -1,0 +1,62 @@
+name: Sincronizar plantillas de Primera RFEF
+on:
+  push:
+    branches: [main]
+    paths:
+      - "sincronizar_primera_rfef.py"
+      - ".github/workflows/sincronizar-primera-rfef.yml"
+  schedule:
+    - cron: "0 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: career-rfef-sync
+  cancel-in-progress: false
+
+jobs:
+  importar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Comprobar si existe clave API-Football
+        id: keycheck
+        env:
+          API_FOOTBALL_API_KEY: ${{ secrets.API_FOOTBALL_API_KEY }}
+        run: |
+          if [ -n "$API_FOOTBALL_API_KEY" ]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+            echo "Clave configurada: se preparará la importación de Primera RFEF."
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "Primera RFEF queda pendiente: falta el secreto gratuito API_FOOTBALL_API_KEY."
+          fi
+      - name: Instalar requests
+        if: steps.keycheck.outputs.configured == 'true'
+        run: python -m pip install requests
+      - name: Validar sintaxis
+        if: steps.keycheck.outputs.configured == 'true'
+        run: python -m py_compile sincronizar_primera_rfef.py
+      - name: Comprobar secretos de Supabase
+        if: steps.keycheck.outputs.configured == 'true'
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          test -n "$SUPABASE_URL"
+          test -n "$SUPABASE_SERVICE_ROLE_KEY"
+      - name: Importar plantillas Primera RFEF
+        if: steps.keycheck.outputs.configured == 'true'
+        env:
+          API_FOOTBALL_API_KEY: ${{ secrets.API_FOOTBALL_API_KEY }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          API_FOOTBALL_SEASON: "2026"
+          API_FOOTBALL_DELAY_SECONDS: "6.2"
+        run: python sincronizar_primera_rfef.py
