@@ -29,9 +29,9 @@ Simulador de gestión futbolística que combina la profundidad de gestión de Fo
 - No se cargan plantillas ni valoraciones inventadas para rellenar pantallas.
 - `base_overall` conserva la referencia inicial; `current_overall` evoluciona dentro de la partida.
 - Potencial y atributos se guardan por separado.
-- Fotografía, club y media se muestran solo si la procedencia está validada.
+- Fotografía, club y media se muestran solo si la procedencia está validada; la base de datos registra fuente y estado de derechos de imagen y valoración.
 - La cobertura de Primera RFEF se verifica competición a competición y club a club; no se presupone que una API cubra toda la categoría.
-- Las valoraciones de EA FC 26 son datos de referencia sujetos a disponibilidad, derechos y condiciones de uso. No se extraen imágenes de cartas ni assets propietarios del videojuego.
+- Las valoraciones de EA FC 26 son datos de referencia sujetos a disponibilidad, derechos y condiciones de uso. EA anunció que su FC Community API está autorizada actualmente para FUT.GG, FUTBIN y FUTWIZ; no contamos con acceso propio a esa API. No se extraen imágenes de cartas ni assets propietarios del videojuego.
 
 ### Fases de desarrollo
 1. **Fundación** (en curso): esquema aislado, RLS, acceso de Modo Carrera y creación de partidas.
