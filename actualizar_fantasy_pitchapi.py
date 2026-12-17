@@ -421,6 +421,22 @@ def main() -> None:
         if not player_pool:
             raise RuntimeError(f"No se han encontrado futbolistas reales en {slug}; se cancela para no publicar un mercado vacío.")
 
+        # Mantener una selección amplia de futbolistas con participación real,
+        # evitando cientos de consultas de ficha innecesarias por competición.
+        max_players = 160
+        if len(player_pool) > max_players:
+            ranked_pool = sorted(
+                player_pool.items(),
+                key=lambda pair: (
+                    season_totals.get(pair[0], {}).get("appearances", 0),
+                    season_totals.get(pair[0], {}).get("goals", 0),
+                    season_totals.get(pair[0], {}).get("assists", 0),
+                ),
+                reverse=True,
+            )
+            player_pool = dict(ranked_pool[:max_players])
+            print(f"{slug}: selección optimizada de {len(player_pool)} jugadores con más participación.")
+
         # Completar perfiles, posición y fotografía mediante los IDs estables de PitchAPI.
         player_rows = []
         competition_rows = []
