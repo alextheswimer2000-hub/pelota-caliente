@@ -58,3 +58,12 @@ API-Football publica cobertura para Primera División RFEF (grupos) y permite co
 Se ha preparado `sincronizar_primera_rfef.py` y el workflow `.github/workflows/sincronizar-primera-rfef.yml`. El importador resuelve los grupos desde el catálogo, consulta equipos y una plantilla por equipo, y limita la carga a 70 peticiones de plantillas como máximo para permanecer dentro del plan gratuito. Las imágenes quedan pendientes de revisión de derechos.
 
 **Pendiente de activación:** el secreto `API_FOOTBALL_API_KEY` no está configurado actualmente en GitHub. El workflow se salta la importación sin fallar mientras falte esa clave. No hay suscripción ni coste contratado.
+
+
+## Estadísticas de rendimiento y condiciones PitchAPI
+
+- Documentación de estadísticas individuales por partido: https://pitchapi.dev/docs/player-stats
+- Endpoint usado por el importador: `GET /v1/matches/{id}/players`. Devuelve jugadores que participaron, con grupos de estadísticas: minutos, goles, asistencias, xG, xA y métricas de ataque/defensa/duelos cuando aplican. Se deben leer las claves estables de cada estadística y respetar los tipos de valor.
+- Condiciones de uso de PitchAPI (actualizadas el 11-12-2026): https://pitchapi.dev/terms. Permiten uso comercial, redistribución y obras derivadas de los datos devueltos. El proyecto conserva fuente y fecha de actualización.
+- La tabla `career_player_season_stats` agrega los datos por jugador, competición y temporada. La nota media del proveedor se presenta como rendimiento observado; no se transforma ni se etiqueta como media oficial de EA FC.
+- Los retratos y escudos continúan con estado de derechos pendiente. Las condiciones del API no se interpretan como una licencia independiente sobre fotografías o marcas de terceros.
