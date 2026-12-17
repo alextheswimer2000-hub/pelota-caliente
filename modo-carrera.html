@@ -479,6 +479,18 @@ $("workspaceTabs").addEventListener("click",event=>{
  const button=event.target.closest("button[data-tab]");if(!button)return;
  renderWorkspaceTab(button.dataset.tab);
 });
+async function loadAllCareerRows(table,saveId,orderColumn){
+ const rows=[],pageSize=500;
+ for(let offset=0;;offset+=pageSize){
+  let query=db.from(table).select("*").eq("save_id",saveId);
+  if(orderColumn)query=query.order(orderColumn,{ascending:true});
+  const {data,error}=await query.range(offset,offset+pageSize-1);
+  if(error)return {data:null,error};
+  rows.push(...(data||[]));
+  if(!data||data.length<pageSize)break;
+ }
+ return {data:rows,error:null};
+}
 async function openCareer(saveId){
  $("careerWorkspace").classList.remove("hidden");
  $("workspaceContent").innerHTML='<div class="empty">Abriendo el despacho y cargando los datos del club…</div>';
@@ -486,8 +498,8 @@ async function openCareer(saveId){
  if(saveError){$("workspaceContent").textContent="No se pudo abrir la carrera: "+saveError.message;return}
  const [clubsResult,playersResult,fixturesResult,tacticsResult,offersResult,statsResult]=await Promise.all([
   db.from("career_save_clubs").select("*").eq("save_id",saveId),
-  db.from("career_save_players").select("*").eq("save_id",saveId).order("player_name"),
-  db.from("career_save_fixtures").select("*").eq("save_id",saveId).order("kickoff_at"),
+  loadAllCareerRows("career_save_players",saveId,"player_name"),
+  loadAllCareerRows("career_save_fixtures",saveId,"kickoff_at"),
   db.from("career_save_tactics").select("*").eq("save_id",saveId),
   db.from("career_save_transfer_offers").select("*").eq("save_id",saveId).order("created_at",{ascending:false}),
   db.from("career_player_season_stats").select("*").eq("competition_slug",save.settings?.competition_slug||"").eq("season",save.settings?.source_season||"")
@@ -731,7 +743,7 @@ async function advanceSeasonIfComplete(){
  }
  if(!settings.competition_slug)throw new Error("La partida no tiene una competición asociada para crear la siguiente temporada.");
  const nextYear=currentYear+1,nextSeason=nextYear+"/"+String(nextYear+1).slice(-2);
- const {data:dbPlayers,error:playersError}=await db.from("career_save_players").select("*").eq("save_id",save.id);
+ const {data:dbPlayers,error:playersError}=await loadAllCareerRows("career_save_players",save.id,"player_name");
  if(playersError)throw new Error("No se pudo cargar la plantilla para preparar la nueva temporada: "+playersError.message);
  const updatedPlayers=(dbPlayers||[]).map(player=>{
   const development={...(player.development||{})};
