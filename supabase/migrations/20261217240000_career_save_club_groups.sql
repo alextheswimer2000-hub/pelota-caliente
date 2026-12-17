@@ -1,0 +1,1 @@
+alter table public.career_save_clubs add column if not exists group_name text;
