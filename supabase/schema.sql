@@ -1,0 +1,227 @@
+-- Pelota Caliente Fantasy: esquema inicial para Supabase (PostgreSQL).
+-- Ejecutar una sola vez en Supabase SQL Editor. No contiene claves ni secretos.
+
+create extension if not exists pgcrypto;
+
+create table if not exists public.profiles (
+  id uuid primary key references auth.users(id) on delete cascade,
+  username text not null unique,
+  created_at timestamptz not null default now()
+);
+
+create table if not exists public.competitions (
+  slug text primary key check (slug in ('laliga','premier','champions')),
+  name text not null
+);
+insert into public.competitions(slug,name) values
+ ('laliga','LaLiga'),
+ ('premier','Premier League'),
+ ('champions','Champions League')
+on conflict (slug) do update set name=excluded.name;
+
+create table if not exists public.players (
+  id uuid primary key default gen_random_uuid(),
+  provider text,
+  provider_player_id text,
+  name text not null,
+  position text not null check (position in ('POR','DEF','MED','DEL')),
+  club_name text,
+  photo_url text,
+  active boolean not null default true,
+  updated_at timestamptz not null default now(),
+  unique(provider, provider_player_id)
+);
+
+create table if not exists public.competition_players (
+  competition_slug text not null references public.competitions(slug) on delete cascade,
+  player_id uuid not null references public.players(id) on delete cascade,
+  active boolean not null default true,
+  primary key (competition_slug, player_id)
+);
+
+create table if not exists public.fantasy_teams (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users(id) on delete cascade,
+  competition_slug text not null references public.competitions(slug),
+  team_name text not null default 'Mi equipo',
+  budget numeric(10,2) not null default 100.00 check (budget >= 0),
+  total_points numeric(12,2) not null default 0,
+  created_at timestamptz not null default now(),
+  unique(user_id, competition_slug),
+  unique(id, competition_slug)
+);
+
+create table if not exists public.team_players (
+  id uuid primary key default gen_random_uuid(),
+  team_id uuid not null references public.fantasy_teams(id) on delete cascade,
+  player_id uuid not null references public.players(id),
+  purchase_price numeric(10,2) not null check (purchase_price >= 0),
+  joined_at timestamptz not null default now(),
+  unique(team_id, player_id)
+);
+
+-- Mercado común: un jugador listado solo puede ser fichado una vez por competición.
+create table if not exists public.market_listings (
+  id uuid primary key default gen_random_uuid(),
+  competition_slug text not null references public.competitions(slug),
+  player_id uuid not null references public.players(id),
+  listed_price numeric(10,2) not null check (listed_price > 0),
+  market_day date not null default (now() at time zone 'utc')::date,
+  status text not null default 'available' check (status in ('available','sold','expired')),
+  sold_to_team_id uuid references public.fantasy_teams(id),
+  created_at timestamptz not null default now(),
+  unique(competition_slug, market_day, player_id)
+);
+create index if not exists market_listings_day_idx on public.market_listings(competition_slug, market_day, status);
+
+create table if not exists public.market_transactions (
+  id uuid primary key default gen_random_uuid(),
+  listing_id uuid not null references public.market_listings(id),
+  team_id uuid not null references public.fantasy_teams(id),
+  player_id uuid not null references public.players(id),
+  amount numeric(10,2) not null check (amount > 0),
+  created_at timestamptz not null default now()
+);
+
+create table if not exists public.fantasy_leagues (
+  id uuid primary key default gen_random_uuid(),
+  competition_slug text not null references public.competitions(slug),
+  name text not null,
+  invite_code text not null unique default upper(substr(encode(gen_random_bytes(8),'hex'),1,10)),
+  owner_id uuid not null references auth.users(id) on delete cascade,
+  is_public boolean not null default false,
+  created_at timestamptz not null default now()
+);
+
+create table if not exists public.league_members (
+  league_id uuid not null references public.fantasy_leagues(id) on delete cascade,
+  team_id uuid not null references public.fantasy_teams(id) on delete cascade,
+  joined_at timestamptz not null default now(),
+  primary key(league_id,team_id)
+);
+
+create table if not exists public.player_match_points (
+  id uuid primary key default gen_random_uuid(),
+  competition_slug text not null references public.competitions(slug),
+  player_id uuid not null references public.players(id),
+  match_provider_id text not null,
+  round_label text,
+  points numeric(8,2) not null default 0,
+  breakdown jsonb not null default '{}'::jsonb,
+  is_final boolean not null default false,
+  updated_at timestamptz not null default now(),
+  unique(competition_slug, player_id, match_provider_id)
+);
+
+create table if not exists public.fantasy_rounds (
+  id uuid primary key default gen_random_uuid(),
+  competition_slug text not null references public.competitions(slug),
+  round_label text not null,
+  starts_at timestamptz,
+  ends_at timestamptz,
+  status text not null default 'upcoming' check(status in ('upcoming','live','finished')),
+  unique(competition_slug,round_label)
+);
+
+-- Perfil automático al registrarse. El usuario podrá cambiar su nombre después.
+create or replace function public.handle_new_fantasy_user()
+returns trigger language plpgsql security definer set search_path=public
+as $$
+declare chosen_name text;
+begin
+  chosen_name := coalesce(nullif(new.raw_user_meta_data->>'username',''), 'manager_'||left(new.id::text,8));
+  insert into public.profiles(id,username) values(new.id,chosen_name)
+  on conflict(id) do nothing;
+  return new;
+end;
+$$;
+
+drop trigger if exists on_fantasy_user_created on auth.users;
+create trigger on_fantasy_user_created
+after insert on auth.users
+for each row execute procedure public.handle_new_fantasy_user();
+
+-- Compra inmediata de una oferta del mercado común, protegida contra compras simultáneas.
+create or replace function public.buy_market_player(p_team_id uuid, p_listing_id uuid)
+returns jsonb language plpgsql security definer set search_path=public
+as $$
+declare t public.fantasy_teams%rowtype;
+declare l public.market_listings%rowtype;
+declare current_count integer;
+begin
+  select * into t from public.fantasy_teams
+   where id=p_team_id and user_id=auth.uid()
+   for update;
+  if not found then raise exception 'No tienes permiso para gestionar este equipo'; end if;
+
+  select * into l from public.market_listings
+   where id=p_listing_id and competition_slug=t.competition_slug
+   for update;
+  if not found or l.status <> 'available' then raise exception 'Este jugador ya no está disponible'; end if;
+
+  select count(*) into current_count from public.team_players where team_id=t.id;
+  if current_count >= 11 then raise exception 'Tu plantilla ya tiene 11 jugadores'; end if;
+  if t.budget < l.listed_price then raise exception 'No tienes presupuesto suficiente'; end if;
+  if exists(select 1 from public.team_players where team_id=t.id and player_id=l.player_id) then
+    raise exception 'Ya tienes este jugador';
+  end if;
+
+  update public.fantasy_teams set budget=budget-l.listed_price where id=t.id;
+  insert into public.team_players(team_id,player_id,purchase_price)
+    values(t.id,l.player_id,l.listed_price);
+  update public.market_listings set status='sold',sold_to_team_id=t.id where id=l.id;
+  insert into public.market_transactions(listing_id,team_id,player_id,amount)
+    values(l.id,t.id,l.player_id,l.listed_price);
+
+  return jsonb_build_object('success',true,'player_id',l.player_id,'price',l.listed_price);
+end;
+$$;
+
+alter table public.profiles enable row level security;
+alter table public.competitions enable row level security;
+alter table public.players enable row level security;
+alter table public.competition_players enable row level security;
+alter table public.fantasy_teams enable row level security;
+alter table public.team_players enable row level security;
+alter table public.market_listings enable row level security;
+alter table public.market_transactions enable row level security;
+alter table public.fantasy_leagues enable row level security;
+alter table public.league_members enable row level security;
+alter table public.player_match_points enable row level security;
+alter table public.fantasy_rounds enable row level security;
+
+-- Datos deportivos y mercado visibles para todos; escritura solo desde procesos confiables.
+create policy "public read competitions" on public.competitions for select using (true);
+create policy "public read players" on public.players for select using (true);
+create policy "public read competition players" on public.competition_players for select using (true);
+create policy "public read market" on public.market_listings for select using (true);
+create policy "public read player points" on public.player_match_points for select using (true);
+create policy "public read rounds" on public.fantasy_rounds for select using (true);
+
+create policy "read profiles" on public.profiles for select using (true);
+create policy "update own profile" on public.profiles for update using (auth.uid()=id) with check (auth.uid()=id);
+
+create policy "read own teams" on public.fantasy_teams for select using (auth.uid()=user_id);
+create policy "create own teams" on public.fantasy_teams for insert with check (auth.uid()=user_id);
+create policy "update own teams" on public.fantasy_teams for update using (auth.uid()=user_id) with check (auth.uid()=user_id);
+
+create policy "read own team players" on public.team_players for select using (
+  exists(select 1 from public.fantasy_teams t where t.id=team_id and t.user_id=auth.uid())
+);
+create policy "read own transactions" on public.market_transactions for select using (
+  exists(select 1 from public.fantasy_teams t where t.id=team_id and t.user_id=auth.uid())
+);
+
+create policy "read public or joined leagues" on public.fantasy_leagues for select using (
+  is_public or owner_id=auth.uid() or exists(
+    select 1 from public.league_members lm join public.fantasy_teams t on t.id=lm.team_id
+    where lm.league_id=id and t.user_id=auth.uid()
+  )
+);
+create policy "create leagues" on public.fantasy_leagues for insert with check (auth.uid()=owner_id);
+create policy "read league membership" on public.league_members for select using (
+  exists(select 1 from public.fantasy_leagues fl where fl.id=league_id and (fl.is_public or fl.owner_id=auth.uid()))
+  or exists(select 1 from public.fantasy_teams t where t.id=team_id and t.user_id=auth.uid())
+);
+
+grant execute on function public.buy_market_player(uuid,uuid) to authenticated;
