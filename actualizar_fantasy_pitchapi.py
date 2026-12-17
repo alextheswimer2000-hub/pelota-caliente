@@ -137,35 +137,38 @@ def season_start(value: Any) -> int:
 
 
 def resolve_competition(catalogue: list[dict[str, Any]], slug: str) -> dict[str, Any]:
-    config = COMPETITIONS[slug]
+    # Elegir la competición principal exacta, nunca una liga juvenil,
+    # femenina o una segunda división que comparta parte del nombre.
     candidates = []
     for league in catalogue:
         name = text_value(league.get("name")).casefold().strip()
-        country = text_value(league.get("country") or league.get("country_code")).casefold().strip()
         country_code = text_value(league.get("country_code")).upper().strip()
-        if not any(term in name for term in config["names"]):
-            continue
-        candidates.append(league)
-        if slug == "champions":
-            if "champions" in name and (
-                "uefa" in name or country in ("uefa", "europe", "") or
-                country_code in config["country_codes"]
-            ):
-                return league
-        elif (
-            any(term in country for term in config["country"]) or
-            country_code in config["country_codes"]
-        ):
-            return league
-    if slug != "champions" and len(candidates) == 1:
+        country = text_value(league.get("country")).casefold().strip()
+        if slug == "laliga":
+            name_ok = name in ("laliga", "la liga", "primera division", "laliga ea sports", "la liga ea sports")
+            country_ok = country_code == "ESP" or country in ("spain", "españa")
+        elif slug == "premier":
+            name_ok = name in ("premier league", "english premier league")
+            country_ok = country_code == "ENG" or country in ("england", "inglaterra")
+        else:
+            name_ok = name in ("uefa champions league", "champions league")
+            country_ok = country_code == "UEFA" or country in ("uefa", "europe")
+        if name_ok and country_ok:
+            candidates.append(league)
+    if len(candidates) == 1:
+        return candidates[0]
+    if len(candidates) > 1:
+        # Si hay duplicados exactos, preferir el que declare temporada actual.
+        candidates.sort(key=lambda x: bool(x.get("season") or x.get("current_season")), reverse=True)
         return candidates[0]
     available = ", ".join(
         f"{text_value(x.get('name'))} [{text_value(x.get('country_code') or x.get('country'))}]"
-        for x in candidates
-    ) or "ninguna coincidencia por nombre"
+        for x in catalogue
+        if any(term in text_value(x.get("name")).casefold() for term in ("laliga", "la liga", "premier", "champions"))
+    ) or "ninguna coincidencia relevante"
     raise RuntimeError(
-        f"PitchAPI no devolvió la competición esperada: {slug}. "
-        f"Candidatas del catálogo: {available}"
+        f"No se ha encontrado la competición principal exacta para {slug}. "
+        f"Revisa el catálogo de PitchAPI. Competiciones similares: {available}"
     )
 
 
