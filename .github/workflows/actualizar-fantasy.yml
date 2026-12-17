@@ -34,8 +34,14 @@ jobs:
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           FOOTBALL_SEASON: "2026"
         run: |
-          if [ -z "$API_FOOTBALL_KEY" ] || [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_SERVICE_ROLE_KEY" ]; then
-            echo "Faltan secretos de Supabase o API-Football. Se omite la sincronización hasta configurarlos."
-            exit 0
+          missing=0
+          for name in API_FOOTBALL_KEY SUPABASE_URL SUPABASE_SERVICE_ROLE_KEY; do
+            if [ -z "$(printenv "$name")" ]; then
+              echo "::error::Falta el secreto requerido: $name"
+              missing=1
+            fi
+          done
+          if [ "$missing" -ne 0 ]; then
+            exit 1
           fi
           python actualizar_fantasy.py
