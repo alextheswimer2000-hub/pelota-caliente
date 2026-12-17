@@ -49,6 +49,17 @@ footer{border-top:1px solid var(--line);padding:28px 20px;text-align:center;colo
 .nav a.fantasy-nav:before{content:"";position:absolute;inset:-3px;border:1px solid #ff657477;border-radius:999px;opacity:.5;pointer-events:none}
 .nav a.fantasy-nav:hover{color:#fff;filter:brightness(1.16);transform:translateY(-1px)}
 @keyframes fantasyPulse{0%,100%{box-shadow:0 5px 18px #ff354833}50%{box-shadow:0 6px 28px #ff354877}}
+.career-feature{position:relative;display:grid;grid-template-columns:1fr auto;align-items:center;gap:22px;overflow:hidden;margin:0 0 16px;padding:24px 28px;border:1px solid #45617b;border-radius:18px;background:radial-gradient(circle at 82% 25%,#4d86b438,transparent 30%),radial-gradient(circle at 100% 100%,#e6b35a22,transparent 40%),linear-gradient(110deg,#142437,#17202d 58%,#211d26);box-shadow:0 16px 42px #0006;transition:transform .2s,border-color .2s,box-shadow .2s}
+.career-feature:hover{transform:translateY(-3px);border-color:#9fc6e5;box-shadow:0 22px 50px #0008,0 0 0 1px #9fc6e533}
+.career-feature-copy{position:relative;z-index:1}
+.career-kicker{display:inline-flex;align-items:center;gap:7px;color:#b9d8f1;font-size:9px;font-weight:1000;letter-spacing:1.9px;text-transform:uppercase}
+.career-feature h2{margin:9px 0 8px;font-size:clamp(22px,3vw,32px);line-height:1.08;letter-spacing:-.8px}
+.career-feature p{max-width:670px;margin:0;color:#d0d9e2;font-size:12px;line-height:1.65}
+.career-cta{display:inline-flex;align-items:center;gap:9px;margin-top:16px;padding:11px 15px;border:1px solid #a7c7e4;border-radius:9px;background:linear-gradient(110deg,#c7e1f5,#6185a8);color:#101c29;font-size:10px;font-weight:1000;letter-spacing:.8px;box-shadow:0 7px 22px #6185a840}
+.career-emblem{position:relative;z-index:1;display:grid;place-items:center;width:108px;height:108px;flex:none;border:1px solid #a7c7e488;border-radius:27px;background:linear-gradient(145deg,#e4f2ff,#6e91b4 48%,#263d55);color:#142438;font-size:48px;box-shadow:0 14px 35px #0007,inset 0 1px #fff9;transform:rotate(-5deg)}
+.career-emblem:after{content:"PC";position:absolute;right:-8px;bottom:-8px;padding:5px 8px;border:1px solid #a7c7e4;border-radius:7px;background:#171923;color:#b9d8f1;font-size:10px;font-weight:1000;letter-spacing:1px}
+@media(max-width:620px){.career-feature{grid-template-columns:1fr auto;gap:12px;padding:19px 16px}.career-emblem{width:72px;height:72px;border-radius:19px;font-size:33px}.career-feature h2{font-size:21px}.career-feature p{font-size:11px}.career-cta{font-size:9px;padding:10px 11px}}
+.career-feature:hover{}
 .fantasy-feature{position:relative;display:grid;grid-template-columns:1fr auto;align-items:center;gap:22px;overflow:hidden;margin:0 0 34px;padding:25px 28px;border:1px solid #805039;border-radius:18px;background:radial-gradient(circle at 82% 25%,#d19b3b38,transparent 28%),radial-gradient(circle at 100% 100%,#ff354833,transparent 40%),linear-gradient(110deg,#211b1b,#171923 58%,#24151d);box-shadow:0 16px 42px #0006;transition:transform .2s,border-color .2s,box-shadow .2s}
 .fantasy-feature:hover{transform:translateY(-3px);border-color:#e9bd72;box-shadow:0 22px 50px #0008,0 0 0 1px #e9bd7233}
 .fantasy-feature-copy{position:relative;z-index:1}
@@ -64,9 +75,18 @@ footer{border-top:1px solid var(--line);padding:28px 20px;text-align:center;colo
 </style></head>
 <body>
 <header><div class="top"><div class="brand">PELOTA <b>CALIENTE</b></div><div class="live">● PASIÓN POR EL DEPORTE</div></div>
-<nav><div class="nav"><a href="#ultimas">ÚLTIMA HORA</a><a href="#mercado">MERCADO DE FICHAJES</a><a href="#futbol">FÚTBOL</a><a href="#baloncesto">BALONCESTO</a><a href="#nba">NBA</a><a href="#deportes">MÁS DEPORTES</a><a href="#clasificaciones">CLASIFICACIONES</a><a href="#pronosticos">PRONÓSTICOS</a><a href="#estadisticas">ESTADÍSTICAS</a><a href="#debate">LA PORRA</a><a class="fantasy-nav" href="./fantasy.html" aria-label="Entrar a Pelota Caliente Fantasy">🃏 FANTASY <span aria-hidden="true">↗</span></a></div></nav></header>
+<nav><div class="nav"><a href="#ultimas">ÚLTIMA HORA</a><a href="#mercado">MERCADO DE FICHAJES</a><a href="#futbol">FÚTBOL</a><a href="#baloncesto">BALONCESTO</a><a href="#nba">NBA</a><a href="#deportes">MÁS DEPORTES</a><a href="#clasificaciones">CLASIFICACIONES</a><a href="#pronosticos">PRONÓSTICOS</a><a href="#estadisticas">ESTADÍSTICAS</a><a href="#debate">LA PORRA</a><a class="career-nav" href="./modo-carrera.html">⚽ MODO CARRERA</a><a class="fantasy-nav" href="./fantasy.html" aria-label="Entrar a Pelota Caliente Fantasy">🃏 FANTASY <span aria-hidden="true">↗</span></a></div></nav></header>
 <main>
 <section class="hero"><div class="eyebrow">EL DEPORTE, SIN FILTROS</div><h1>Donde cada partido cuenta.</h1><p>Actualidad, análisis y debate. Sigue el fútbol español y europeo y el mejor baloncesto, con datos para entender cada partido y una comunidad que también juega.</p><div class="sports"><span class="pill">⚽ FÚTBOL</span><span class="pill">🏀 BALONCESTO</span><span class="pill">📊 DATOS Y ANÁLISIS</span></div></section>
+<a class="career-feature" href="./modo-carrera.html" aria-label="Entrar al Modo Carrera de Pelota Caliente">
+  <div class="career-feature-copy">
+    <div class="career-kicker">⚽ NUEVO PROYECTO · CONSTRUYE TU HISTORIA</div>
+    <h2>Tu club. Tus decisiones. Tu historia.</h2>
+    <p>Elige Modo Manager o Modo Jugador. Plantillas, medias numéricas inspiradas en EA FC 26, mercado de fichajes y partidos con decisiones tácticas interactivas.</p>
+    <span class="career-cta">ENTRAR AL MODO CARRERA <span aria-hidden="true">→</span></span>
+  </div>
+  <div class="career-emblem" aria-hidden="true">♜</div>
+</a>
 <a class="fantasy-feature" href="./fantasy.html" aria-label="Entrar a Pelota Caliente Fantasy, crear tu equipo y fichar jugadores">
   <div class="fantasy-feature-copy">
     <div class="fantasy-kicker">🃏 NUEVO · JUEGA EN PELOTA CALIENTE</div>
