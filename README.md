@@ -1,2 +1,29 @@
-# pelota-caliente
-Periódico digital de fútbol español y europeo
+# Pelota Caliente
+
+Periódico digital independiente de fútbol y baloncesto.
+
+## Qué incluye
+- Portada adaptable a móvil y escritorio.
+- Recogida automática de noticias RSS mediante GitHub Actions cada 30 minutos.
+- Fuentes iniciales: Marca, AS, SPORT, Mundo Deportivo, BBC Sport, Sky Sports, Marca Internacional, Olé, Liga MX, ESPN NBA y Eurohoops.
+- Secciones preparadas para clasificaciones, estadísticas, calendario, pronósticos y participación de lectores.
+- Metadatos SEO, robots.txt, sitemap.xml y manifiesto web.
+
+## Publicación
+El repositorio está preparado para GitHub Pages desde la rama `main`. La URL esperada es:
+https://alextheswimer2000-hub.github.io/pelota-caliente/
+
+## Automatización
+El flujo `.github/workflows/actualizar-noticias.yml` ejecuta `actualizar_noticias.py` y actualiza `noticias.json`.
+
+## Datos deportivos estructurados
+Las tablas oficiales, resultados, estadísticas avanzadas y predicciones necesitan un proveedor de datos con cobertura y licencia adecuadas. No se generan clasificaciones ni porcentajes ficticios. Para fútbol puede evaluarse football-data.org; revisa límites, competiciones y condiciones de uso antes de publicar o monetizar. Para baloncesto hay que seleccionar un proveedor que cubra explícitamente ACB, NBA y Euroliga.
+
+## Comunidad
+El formulario de pronósticos es una interfaz de demostración; todavía no guarda ni publica mensajes. Los comentarios públicos requieren backend, moderación, protección antispam y política de privacidad.
+
+## Editorial y derechos
+Se muestran titulares enlazados a las fuentes originales. No se copian artículos completos ni fotografías de terceros. Verifica los derechos y condiciones de cada feed antes de monetizar.
+
+## Pronósticos
+Las probabilidades y marcadores previstos deben etiquetarse como estimaciones, explicar su metodología y nunca presentarse como certezas ni recomendaciones de apuesta.
