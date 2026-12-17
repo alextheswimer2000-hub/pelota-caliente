@@ -1,0 +1,44 @@
+name: Actualizar clasificaciones de fútbol
+on:
+  push:
+    branches: [main]
+    paths:
+      - "sincronizar_clasificaciones.py"
+      - ".github/workflows/actualizar-clasificaciones.yml"
+  schedule:
+    - cron: "15 */4 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: football-standings-sync
+  cancel-in-progress: false
+jobs:
+  standings:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validar sintaxis
+        run: python -m py_compile sincronizar_clasificaciones.py
+      - name: Comprobar secretos
+        env:
+          PITCHAPI_API_KEY: ${{ secrets.PITCHAPI_API_KEY }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          for name in PITCHAPI_API_KEY SUPABASE_URL SUPABASE_SERVICE_ROLE_KEY; do
+            if [ -z "$(printenv "$name")" ]; then
+              echo "::error::Falta el secreto requerido: $name"
+              exit 1
+            fi
+          done
+      - name: Calcular y publicar tablas reales
+        env:
+          PITCHAPI_API_KEY: ${{ secrets.PITCHAPI_API_KEY }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: python sincronizar_clasificaciones.py
