@@ -45,13 +45,25 @@ BENCH_POSITION_IDS = {0: "POR", 1: "DEF", 2: "MED", 3: "DEL"}
 
 
 def normalize_profile_position(value: Any) -> str | None:
-    if isinstance(value, int) or (isinstance(value, str) and value.strip().isdigit()):
+    if isinstance(value, (int, float)) and int(value) == value:
         return PROFILE_POSITION_IDS.get(int(value))
+    if isinstance(value, str):
+        numeric = value.strip()
+        if numeric.isdigit():
+            return PROFILE_POSITION_IDS.get(int(numeric))
+        try:
+            as_number = float(numeric)
+            if as_number.is_integer():
+                return PROFILE_POSITION_IDS.get(int(as_number))
+        except ValueError:
+            pass
     return normalize_position(value)
 
 
 def normalize_bench_position(value: Any) -> str | None:
-    if isinstance(value, int) or (isinstance(value, str) and value.strip().lstrip("-").isdigit()):
+    if isinstance(value, (int, float)) and int(value) == value:
+        return BENCH_POSITION_IDS.get(int(value))
+    if isinstance(value, str) and value.strip().lstrip("-").isdigit():
         return BENCH_POSITION_IDS.get(int(value))
     return normalize_position(value)
 
@@ -423,7 +435,7 @@ def main() -> None:
 
         # Mantener una selección amplia de futbolistas con participación real,
         # evitando cientos de consultas de ficha innecesarias por competición.
-        max_players = 160
+        max_players = 60
         if len(player_pool) > max_players:
             ranked_pool = sorted(
                 player_pool.items(),
@@ -455,6 +467,7 @@ def main() -> None:
                     {"player": item.get("name"), "profile_keys": sorted(profile.keys()),
                      "profile_position": profile.get("position"),
                      "profile_position_id": profile.get("position_id"),
+                     "profile_position_id_type": type(profile.get("position_id")).__name__,
                      "item_position": item.get("position"),
                      "item_position_id": item.get("position_id")}
                 )
