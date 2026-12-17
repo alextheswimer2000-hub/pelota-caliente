@@ -1,0 +1,332 @@
+#!/usr/bin/env python3
+"""Importa clubes y futbolistas reales del catálogo PitchAPI al Modo Carrera.
+
+No crea medias ni edades ficticias. Las fotografías quedan registradas con
+estado de derechos pendiente hasta validar su reutilización en la interfaz.
+"""
+from __future__ import annotations
+
+import os
+import re
+import time
+from datetime import datetime, timezone
+from typing import Any
+
+import requests
+
+PITCH_BASE = "https://api.pitchapi.dev/v1"
+PITCH_KEY = os.environ["PITCHAPI_API_KEY"].strip()
+SUPABASE_URL = os.environ["SUPABASE_URL"].rstrip("/")
+SUPABASE_KEY = os.environ["SUPABASE_SERVICE_ROLE_KEY"].strip()
+MAX_MATCHES = int(os.getenv("CAREER_MATCHES_PER_LEAGUE", "50"))
+TIMEOUT = 35
+
+TARGETS = [
+    {"slug":"laliga","name":"LaLiga","country":"ESP","names":("laliga","la liga"),"tier":1,"type":"league"},
+    {"slug":"laliga2","name":"LaLiga 2","country":"ESP","names":("laliga2","laliga 2"),"tier":2,"type":"league"},
+    {"slug":"premier","name":"Premier League","country":"ENG","names":("premier league",),"tier":1,"type":"league"},
+    {"slug":"championship","name":"Championship","country":"ENG","names":("championship",),"tier":2,"type":"league"},
+    {"slug":"champions","name":"Champions League","country":"INT-2","names":("champions league",),"tier":1,"type":"continental"},
+]
+UNAVAILABLE = {
+    "slug":"primera-rfef","name":"Primera RFEF","country":"ESP","tier":3,
+    "type":"league","active":False,"provider":None,"provider_competition_id":None
+}
+
+SESSION = requests.Session()
+SESSION.headers.update({"User-Agent":"PelotaCalienteCareer/1.0","X-API-KEY":PITCH_KEY})
+
+def now_iso() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+def unwrap(payload: Any) -> Any:
+    if isinstance(payload,dict):
+        if payload.get("error"):
+            raise RuntimeError(str(payload["error"]))
+        return payload.get("data",payload)
+    return payload
+
+def get_pitch(path: str, params: dict[str,Any] | None = None) -> Any:
+    response=SESSION.get(PITCH_BASE+path,params=params,timeout=TIMEOUT)
+    if response.status_code==429:
+        delay=min(int(response.headers.get("Retry-After","5")),60)
+        print(f"PitchAPI límite temporal; esperando {delay}s.")
+        time.sleep(delay)
+        response=SESSION.get(PITCH_BASE+path,params=params,timeout=TIMEOUT)
+    response.raise_for_status()
+    return unwrap(response.json())
+
+def list_rows(value: Any, keys: tuple[str,...]) -> list[dict[str,Any]]:
+    if isinstance(value,list):
+        return [x for x in value if isinstance(x,dict)]
+    if isinstance(value,dict):
+        for key in keys:
+            if isinstance(value.get(key),list):
+                return [x for x in value[key] if isinstance(x,dict)]
+    return []
+
+def text(value: Any) -> str:
+    if isinstance(value,dict):
+        for key in ("name","label","display_name","value"):
+            if value.get(key) is not None:
+                return str(value[key])
+    return str(value or "")
+
+def pick(obj: dict[str,Any], *keys: str) -> Any:
+    for key in keys:
+        value=obj.get(key)
+        if value not in (None,""):
+            return value
+    return None
+
+def sb_request(table: str, method: str="GET", params: dict[str,str] | None=None,
+               body: Any=None, prefer: str | None=None) -> Any:
+    headers={"apikey":SUPABASE_KEY,"Content-Type":"application/json"}
+    if not SUPABASE_KEY.startswith("sb_secret_"):
+        headers["Authorization"]="Bearer "+SUPABASE_KEY
+    if prefer:
+        headers["Prefer"]=prefer
+    response=SESSION.request(method,f"{SUPABASE_URL}/rest/v1/{table}",
+        headers=headers,params=params,json=body,timeout=60)
+    if not response.ok:
+        raise RuntimeError(f"Supabase {response.status_code} en {table}: {response.text[:800]}")
+    return response.json() if response.text.strip() else None
+
+def chunks(items: list[dict[str,Any]], size: int=100):
+    for start in range(0,len(items),size):
+        yield items[start:start+size]
+
+def season_of(value: Any) -> str:
+    if isinstance(value,dict):
+        value=pick(value,"name","label","season","start")
+    return str(value or "")
+
+def choose_league(catalogue: list[dict[str,Any]], target: dict[str,Any]) -> dict[str,Any] | None:
+    for league in catalogue:
+        name=text(league.get("name")).casefold().strip()
+        code=text(league.get("country_code")).upper().strip()
+        if code==target["country"] and any(term in name for term in target["names"]):
+            return league
+    return None
+
+def team_from_match(match: dict[str,Any], side: str) -> dict[str,Any]:
+    keys=(f"{side}_team",f"{side}Team",side)
+    for key in keys:
+        value=match.get(key)
+        if isinstance(value,dict) and pick(value,"id","team_id"):
+            return value
+    return {}
+
+def position(value: Any) -> str | None:
+    if isinstance(value,dict):
+        value=pick(value,"name","label","value","display_name","id")
+    raw=text(value).strip().casefold().replace("_"," ").replace("/","-")
+    if not raw:
+        return None
+    if raw.isdigit():
+        n=int(raw)
+        if n in (11,): return "POR"
+        if n in (1,32,35,37,38,68,73): return "DFC"
+        if n in (2,64,66,75,83,84,85): return "MC"
+        if n in (3,4,71,72,87,95,103,104,105,106,115): return "DC"
+        return None
+    if any(x in raw for x in ("goalkeeper","goal keeper","keeper","portero","portera","gk")): return "POR"
+    if raw in ("g","goalie"): return "POR"
+    if any(x in raw for x in ("defender","defence","defense","centre-back","center-back","full-back","fullback","wing-back")): return "DFC"
+    if raw in ("cb","lb","rb","lwb","rwb","df","def","d","li","ld"): return "DFC"
+    if any(x in raw for x in ("midfielder","midfield","central midfield","defensive midfield","attacking midfield")): return "MC"
+    if raw in ("cm","dm","am","lm","rm","m","mid"): return "MC"
+    if any(x in raw for x in ("attacker","forward","striker","winger","centre-forward","center-forward")): return "DC"
+    if raw in ("cf","st","fw","f","delantero","delantera","dc","ei","ed"): return "DC"
+    return None
+
+def parse_date(value: Any) -> str | None:
+    if not value:
+        return None
+    raw=str(value).strip()
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}",raw):
+        return raw
+    try:
+        return datetime.fromisoformat(raw.replace("Z","+00:00")).date().isoformat()
+    except ValueError:
+        return None
+
+def lineup_players(side_data: dict[str,Any]) -> list[dict[str,Any]]:
+    found=[]
+    for group in ("starters","subs","bench"):
+        for item in list_rows(side_data.get(group),("players","items")):
+            player=item.get("player") if isinstance(item.get("player"),dict) else item
+            pid=pick(player,"id","player_id") or item.get("player_id")
+            name=text(pick(player,"name","short_name") or item.get("name"))
+            if not pid or not name:
+                continue
+            raw_pos=pick(player,"position","position_name","position_id")
+            if raw_pos is None:
+                raw_pos=pick(item,"position","position_name")
+            if raw_pos is None and group in ("subs","bench"):
+                raw_pos=item.get("position_id")
+            photo=pick(player,"image_url","photo_url","image")
+            if isinstance(photo,dict):
+                photo=pick(photo,"url","src")
+            found.append({
+                "provider_player_id":str(pid),"name":name,
+                "position":position(raw_pos),"shirt_number":pick(player,"shirt_number","number") or item.get("shirt_number"),
+                "photo_url":photo
+            })
+    return found
+
+def main() -> None:
+    catalogue=list_rows(get_pitch("/leagues"),("leagues","items","results"))
+    if not catalogue:
+        raise RuntimeError("PitchAPI devolvió un catálogo vacío.")
+    competitions=[]
+    for target in TARGETS:
+        league=choose_league(catalogue,target)
+        if not league:
+            print(f"NO DISPONIBLE EN PITCHAPI: {target['name']}")
+            continue
+        lid=league.get("id")
+        detail=get_pitch(f"/leagues/{lid}")
+        if isinstance(detail,dict) and isinstance(detail.get("league"),dict):
+            detail=detail["league"]
+        season=season_of(pick(detail,"season","current_season") or pick(league,"season","current_season"))
+        if not season:
+            seasons=league.get("seasons") or []
+            season=season_of(seasons[0]) if seasons else ""
+        if not season:
+            print(f"TEMPORADA DESCONOCIDA: {target['name']}")
+            continue
+        competitions.append({**target,"provider":"pitchapi","provider_competition_id":str(lid),"season":season,"active":True})
+    competitions.append({**UNAVAILABLE,"season":"2026/27"})
+    comp_rows=[{k:v for k,v in c.items() if k not in ("names","season")} for c in competitions]
+    sb_request("career_competitions","POST",{"on_conflict":"slug"},comp_rows,
+        "resolution=merge-duplicates,return=minimal")
+    print("COMPETICIONES REGISTRADAS:",", ".join(c["name"] for c in competitions))
+
+    all_clubs: dict[str,dict[str,Any]]={}
+    all_players: dict[str,dict[str,Any]]={}
+    player_competitions: set[tuple[str,str,str]] = set()
+    for comp in competitions:
+        if comp.get("provider")!="pitchapi":
+            continue
+        slug=comp["slug"]
+        matches_payload=get_pitch(f"/leagues/{comp['provider_competition_id']}/matches",
+            {"season":comp["season"],"status":"all"})
+        matches=list_rows(matches_payload,("matches","fixtures","items","results"))
+        played=[m for m in matches if str(m.get("status","")).casefold() in
+            ("finished","ft","played","after_extra_time","after_penalties")]
+        played.sort(key=lambda m:str(m.get("time_utc") or m.get("date") or ""),reverse=True)
+        selected=played[:MAX_MATCHES]
+        print(f"{comp['name']} {comp['season']}: {len(matches)} partidos publicados; analizando {len(selected)} finalizados.")
+        # Procesar cronológicamente para que el club más reciente sea el último asignado.
+        selected.sort(key=lambda m:str(m.get("time_utc") or m.get("date") or ""))
+        for index,match in enumerate(selected,1):
+            match_id=match.get("id")
+            if not match_id:
+                continue
+            try:
+                lineups=get_pitch(f"/matches/{match_id}/lineups")
+            except Exception as exc:
+                print(f"Aviso: alineación no disponible {match_id}: {exc}")
+                continue
+            for side in ("home","away"):
+                side_data=lineups.get(side,{}) if isinstance(lineups,dict) else {}
+                if not isinstance(side_data,dict):
+                    continue
+                team=side_data.get("team") if isinstance(side_data.get("team"),dict) else team_from_match(match,side)
+                team_id=pick(team,"id","team_id")
+                team_name=text(pick(team,"name","short_name"))
+                if not team_id or not team_name:
+                    continue
+                club_key=str(team_id)
+                club=all_clubs.setdefault(club_key,{
+                    "provider":"pitchapi","provider_club_id":club_key,"name":team_name,
+                    "short_name":pick(team,"short_name"),"country_code":comp["country"],
+                    "logo_url":pick(team,"image_url","logo_url"),"active":True,
+                    "source_updated_at":now_iso()
+                })
+                club["name"]=team_name
+                club["country_code"]=comp["country"]
+                if pick(team,"image_url","logo_url"):
+                    club["logo_url"]=pick(team,"image_url","logo_url")
+                for person in lineup_players(side_data):
+                    pid=person["provider_player_id"]
+                    player=all_players.setdefault(pid,{
+                        "provider":"pitchapi","provider_player_id":pid,"name":person["name"],
+                        "position":person["position"],"photo_url":person["photo_url"],
+                        "photo_source":"PitchAPI","photo_rights_status":"pending",
+                        "nationality":None,"birth_date":None,"current_club_provider_id":club_key,
+                        "active":True,"metadata":{},"source_updated_at":now_iso()
+                    })
+                    player["name"]=person["name"]
+                    if person["position"]:
+                        player["position"]=person["position"]
+                    if person["photo_url"]:
+                        player["photo_url"]=person["photo_url"]
+                    player["current_club_provider_id"]=club_key
+                    player["metadata"].update({"shirt_number":person["shirt_number"],"competition_slug":slug})
+                    player_competitions.add((pid,slug,comp["season"]))
+            if index % 20 == 0:
+                print(f"  {comp['name']}: {index}/{len(selected)} partidos revisados; {len(all_players)} jugadores únicos.")
+        time.sleep(0.08)
+
+    if not all_clubs or not all_players:
+        raise RuntimeError("No se han recuperado clubes y jugadores; no se publicará un catálogo vacío.")
+    # Resolver y guardar los clubes primero.
+    club_rows=list(all_clubs.values())
+    for batch in chunks(club_rows):
+        sb_request("career_clubs","POST",{"on_conflict":"provider,provider_club_id"},batch,
+            "resolution=merge-duplicates,return=minimal")
+    club_ids=sb_request("career_clubs","GET",{
+        "select":"id,provider_club_id","provider":"eq.pitchapi",
+        "provider_club_id":"in.("+",".join(all_clubs.keys())+")"
+    }) or []
+    club_map={r["provider_club_id"]:r["id"] for r in club_ids}
+    if len(club_map)<len(all_clubs):
+        raise RuntimeError(f"Solo se resolvieron {len(club_map)}/{len(all_clubs)} clubes internos.")
+    club_links=[]
+    for comp in competitions:
+        if comp.get("provider")!="pitchapi":
+            continue
+        for key in all_clubs:
+            club_links.append({"club_id":club_map[key],"competition_slug":comp["slug"],"season":comp["season"]})
+    for batch in chunks(club_links):
+        sb_request("career_club_competitions","POST",{"on_conflict":"club_id,competition_slug,season"},batch,
+            "resolution=merge-duplicates,return=minimal")
+
+    player_rows=[]
+    for player in all_players.values():
+        club_id=club_map.get(player.pop("current_club_provider_id",None))
+        row={k:v for k,v in player.items() if k not in ("metadata",)}
+        row["metadata"]=player["metadata"]
+        if club_id:
+            row["current_club_id"]=club_id
+        else:
+            row.pop("current_club_id",None)
+        player_rows.append(row)
+    for batch in chunks(player_rows):
+        sb_request("career_players","POST",{"on_conflict":"provider,provider_player_id"},batch,
+            "resolution=merge-duplicates,return=minimal")
+    player_ids=sb_request("career_players","GET",{
+        "select":"id,provider_player_id","provider":"eq.pitchapi",
+        "provider_player_id":"in.("+",".join(all_players.keys())+")"
+    }) or []
+    player_map={r["provider_player_id"]:r["id"] for r in player_ids}
+    links=[]
+    for pid,slug,season in player_competitions:
+        if pid in player_map:
+            links.append({"player_id":player_map[pid],"competition_slug":slug,"season":season})
+    # La tabla de relación de jugadores/competición se guarda en el catálogo maestro.
+    # La clave compuesta incluye temporada para conservar el historial.
+    # Se crea una fila por temporada; la migración añade esa relación explícita.
+    if links:
+        for batch in chunks(links):
+            sb_request("career_player_competitions","POST",
+                {"on_conflict":"player_id,competition_slug,season"},batch,
+                "resolution=merge-duplicates,return=minimal")
+    print(f"IMPORTACIÓN COMPLETADA: {len(comp_rows)} competiciones; {len(club_map)} clubes; {len(player_map)} jugadores; {len(links)} relaciones jugador/competición.")
+    print("Las imágenes se almacenan con photo_rights_status=pending; no se deben mostrar como autorizadas hasta validar los derechos.")
+    print("Primera RFEF queda registrada como pendiente: PitchAPI no la incluye en el catálogo actual.")
+
+if __name__=="__main__":
+    main()
