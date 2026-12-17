@@ -621,6 +621,8 @@ alter table public.career_save_transfer_offers drop constraint if exists career_
 alter table public.career_save_transfer_offers add constraint career_save_transfers_buying_club_fkey foreign key(save_id,buying_club_id) references public.career_save_clubs(save_id,id);
 alter table public.career_save_match_events drop constraint if exists career_save_events_save_fixture_fkey;
 alter table public.career_save_match_events add constraint career_save_events_save_fixture_fkey foreign key(save_id,fixture_id) references public.career_save_fixtures(save_id,id);
+alter table public.career_save_match_events drop constraint if exists career_save_events_save_club_fkey;
+alter table public.career_save_match_events add constraint career_save_events_save_club_fkey foreign key(save_id,club_id) references public.career_save_clubs(save_id,id);
 alter table public.career_save_match_events drop constraint if exists career_save_events_save_player_fkey;
 alter table public.career_save_match_events add constraint career_save_events_save_player_fkey foreign key(save_id,player_id) references public.career_save_players(save_id,id);
 alter table public.career_save_match_events drop constraint if exists career_save_events_save_secondary_player_fkey;
