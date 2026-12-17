@@ -1,6 +1,6 @@
 # Pelota Caliente Fantasy — configuración técnica
 
-Esta carpeta contiene el esquema inicial de base de datos. El Fantasy aún no es multijugador hasta que se cree y conecte un proyecto Supabase.
+Esta carpeta contiene el esquema de base de datos del Fantasy. El esquema ya está instalado en el proyecto Supabase **Pelota Caliente** y se ha verificado que las 13 tablas están creadas con RLS activado.
 
 ## Qué prepara el esquema
 
@@ -18,7 +18,7 @@ Esta carpeta contiene el esquema inicial de base de datos. El Fantasy aún no es
 1. Crear un proyecto en Supabase: https://supabase.com/
 2. Abrir **SQL Editor**.
 3. Ejecutar el contenido completo de `supabase/schema.sql`.
-4. En Project Settings → API, copiar la Project URL y la clave **service_role**. La service_role es privada: nunca debe ponerse en el HTML ni compartirse públicamente.
+4. El proyecto ya está creado. La URL y la clave publicable se usan en la página web; la clave secreta se reserva para GitHub Actions. Nunca publiques la clave secreta.
 
 ## Paso 2 — Proveedor de datos
 
@@ -34,7 +34,7 @@ En el repositorio, abrir **Settings → Secrets and variables → Actions → Ne
 
 - `API_FOOTBALL_KEY`: clave privada de API-Football.
 - `SUPABASE_URL`: URL del proyecto Supabase.
-- `SUPABASE_SERVICE_ROLE_KEY`: clave privada service_role de Supabase.
+- `SUPABASE_SERVICE_ROLE_KEY`: introduce aquí la **Secret API key** moderna de Supabase, la que empieza por `sb_secret_`. Se encuentra en Project Settings → API Keys → Secret keys. No uses la Publishable key (`sb_publishable_...`). El sincronizador ya admite la clave moderna. Si solo tienes la antigua `service_role` JWT, también es compatible.
 
 No escribir estas claves en el código ni en el chat.
 
@@ -44,9 +44,9 @@ El workflow `.github/workflows/actualizar-fantasy.yml` está preparado para ejec
 
 ## Límites actuales
 
-- La página `fantasy.html` es un prototipo local de interfaz: usa datos de ejemplo y guarda el equipo solo en el navegador.
+- La página `fantasy.html` ya está conectada a Supabase Auth y a la base de datos: permite registro/inicio de sesión, crear un equipo por competición, consultar el mercado compartido y comprar/vender mediante funciones protegidas. Las fotografías se muestran desde `photo_url` cuando se sincronizan los jugadores.
 - El sincronizador prepara fichas de jugadores (edad, nacionalidad, club, posición, foto y disponibilidad cuando el proveedor lo facilita), estadísticas acumuladas de temporada (partidos, titularidades, minutos, valoración, goles, asistencias y tarjetas) y mercado en Supabase cuando se configuren los secretos.
-- Aún falta conectar la interfaz con Supabase Auth y las funciones RPC, incorporar los datos individuales de cada partido para calcular puntos definitivos, probar el ciclo de compra/venta con usuarios reales y validar la cobertura de las tres competiciones. Las estadísticas de temporada que se importan ahora no sustituyen todavía al cálculo de puntos fantasy por jornada.
+- Falta configurar los secretos `SUPABASE_URL` y `SUPABASE_SERVICE_ROLE_KEY` en GitHub Actions para que comience la sincronización automática. Después habrá que incorporar estadísticas individuales por partido para calcular puntos definitivos, probar el ciclo de compra/venta con usuarios reales y validar la cobertura de las tres competiciones. Las estadísticas de temporada importadas no sustituyen todavía al cálculo de puntos fantasy por jornada.
 - Los precios iniciales son una valoración interna del juego basada en datos disponibles; no son cotizaciones oficiales.
 - No se deben publicar puntuaciones hasta contrastar que los eventos y estadísticas están disponibles para la competición y temporada elegidas.
 
