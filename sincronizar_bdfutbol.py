@@ -16,7 +16,7 @@ KEY = os.environ.get("BDFUTBOL_RAPIDAPI_KEY", "").strip()
 HOST = os.environ.get("BDFUTBOL_RAPIDAPI_HOST", "bdfutbol.p.rapidapi.com").strip()
 BASE = f"https://{HOST}"
 SEASON = os.environ.get("BDFUTBOL_SEASON", "2026")
-MAX_CALLS = 25
+MAX_CALLS = 27
 LIMIT = 50
 COMPETITIONS = [
     ("spain-1", "Primera División"),
@@ -101,6 +101,87 @@ def extract_rows(payload):
     return data if isinstance(data, list) else []
 
 
+def supabase_request(table, method="POST", params=None, body=None, prefer=None):
+    sb_url = os.environ.get("SUPABASE_URL", "").rstrip("/")
+    sb_key = os.environ.get("SUPABASE_SERVICE_ROLE_KEY", "").strip()
+    if not sb_url or not sb_key:
+        raise RuntimeError("Faltan SUPABASE_URL o SUPABASE_SERVICE_ROLE_KEY en GitHub.")
+    headers = {"apikey": sb_key, "Content-Type": "application/json"}
+    if not sb_key.startswith("sb_secret_"):
+        headers["Authorization"] = "Bearer " + sb_key
+    if prefer:
+        headers["Prefer"] = prefer
+    response = requests.request(method, f"{sb_url}/rest/v1/{table}",
+                                headers=headers, params=params, json=body, timeout=60)
+    if not response.ok:
+        raise RuntimeError(f"Supabase {response.status_code} {table}: {response.text[:500]}")
+    return response.json() if response.text.strip() else None
+
+
+def sync_spanish_standings():
+    """Publica las tablas oficiales de Primera RFEF (2 grupos) y Segunda RFEF (5 grupos)."""
+    configs = [
+        ("spain-rfef-1", "Primera RFEF", "primera-rfef", 2),
+        ("spain-rfef-2", "Segunda RFEF", "segunda-rfef", 5),
+    ]
+    published = []
+    for code, label, slug_prefix, expected_groups in configs:
+        payload = get_json(f"/competitions/{code}/seasons/{SEASON}/standings", {})
+        data = payload.get("data") or {}
+        groups = data.get("groups") if isinstance(data, dict) else None
+        if not isinstance(groups, list) or len(groups) != expected_groups:
+            actual = len(groups) if isinstance(groups, list) else 0
+            raise RuntimeError(f"{label}: se esperaban {expected_groups} grupos y llegaron {actual}; no se borra nada.")
+        season = str(data.get("season") or (payload.get("meta") or {}).get("season") or SEASON)
+        for index, group in enumerate(groups, 1):
+            standings = group.get("standings") if isinstance(group, dict) else None
+            if not isinstance(standings, list) or not standings:
+                raise RuntimeError(f"{label} grupo {index}: clasificación vacía; no se publica.")
+            group_slug = f"{slug_prefix}-g{index}"
+            items = []
+            for item in standings:
+                club = item.get("club") or {}
+                club_name = club.get("name") if isinstance(club, dict) else str(club)
+                if not club_name:
+                    continue
+                gf, ga = int(item.get("goals_for") or 0), int(item.get("goals_against") or 0)
+                items.append({
+                    "competition_slug": group_slug,
+                    "competition_name": f"{label} · Grupo {index}",
+                    "season": season,
+                    "position": int(item.get("position") or len(items) + 1),
+                    "provider_club_id": str(club.get("id")) if isinstance(club, dict) and club.get("id") is not None else None,
+                    "club_name": club_name,
+                    "club_short_name": club.get("short_name") if isinstance(club, dict) else None,
+                    "logo_url": None,
+                    "played": int(item.get("played") or 0),
+                    "won": int(item.get("wins") or 0),
+                    "drawn": int(item.get("draws") or 0),
+                    "lost": int(item.get("losses") or 0),
+                    "goals_for": gf,
+                    "goals_against": ga,
+                    "goal_difference": int(item.get("goal_difference") if item.get("goal_difference") is not None else gf - ga),
+                    "points": int(item.get("points") or 0),
+                    "form": "",
+                    "source": "BDFutbol API · clasificación oficial",
+                    "updated_at": datetime.now(ZoneInfo("UTC")).isoformat(),
+                })
+            if not items:
+                raise RuntimeError(f"{label} grupo {index}: no hay equipos válidos.")
+            published.append((group_slug, season, items, f"{label} · Grupo {index}"))
+    # Validamos los siete grupos antes de reemplazar cualquier dato existente.
+    for slug, season, items, label in published:
+        supabase_request("football_standings", "DELETE",
+                         {"competition_slug": f"eq.{slug}", "season": f"eq.{season}"})
+        for start in range(0, len(items), 100):
+            supabase_request("football_standings", "POST",
+                             {"on_conflict": "competition_slug,season,club_name"},
+                             items[start:start + 100],
+                             "resolution=merge-duplicates,return=minimal")
+        print(f"CLASIFICACIÓN PUBLICADA: {label}: {len(items)} equipos · {season}.")
+    return sum(len(items) for _, _, items, _ in published)
+
+
 def main():
     if not KEY:
         raise RuntimeError("Falta el secreto BDFUTBOL_RAPIDAPI_KEY en GitHub.")
@@ -111,6 +192,13 @@ def main():
     ]
     rows, errors, successful = [], [], []
     seen = set()
+
+    try:
+        total_standings = sync_spanish_standings()
+        print(f"RFEF: {total_standings} equipos publicados en siete grupos.")
+    except Exception as exc:
+        errors.append(f"Clasificaciones RFEF: {type(exc).__name__}: {exc}")
+        print(f"AVISO: {errors[-1]}")
 
     for code, label in COMPETITIONS:
         competition_ok = False
