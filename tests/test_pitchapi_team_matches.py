@@ -12,6 +12,16 @@ os.environ.setdefault("SUPABASE_SERVICE_ROLE_KEY", "test-service-key")
 import actualizar_fantasy_pitchapi as sync
 
 
+class CompetitionResolutionTests(unittest.TestCase):
+    def test_resolves_laliga_hypermotion_without_matching_primera(self):
+        league = {"id": "l_3kyHLd", "name": "LaLiga Hypermotion", "country_code": "ESP"}
+        self.assertEqual(sync.resolve_competition([league], "laliga2"), league)
+
+    def test_resolves_efl_championship(self):
+        league = {"id": "l_4DWyTT", "name": "Championship", "country_code": "ENG"}
+        self.assertEqual(sync.resolve_competition([league], "championship"), league)
+
+
 class MatchPayloadTests(unittest.TestCase):
     def setUp(self):
         # Forma documentada por PitchAPI en /matches y /leagues/{id}/matches.
