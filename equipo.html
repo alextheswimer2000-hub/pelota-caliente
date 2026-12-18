@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101116">
+<title>Ficha de equipo | Pelota Caliente</title><meta name="description" content="Consulta clasificación, rendimiento y estadísticas de los futbolistas de cada equipo en Pelota Caliente.">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{color-scheme:dark;--bg:#0b0d12;--panel:#141821;--line:#293142;--red:#ff3548;--gold:#ffbf47;--txt:#f5f7fb;--muted:#a2aaba;--green:#50d6a0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#38202a66,transparent 35%),var(--bg);color:var(--txt);font-family:Inter,Arial,sans-serif}a{color:inherit;text-decoration:none}button,select{font:inherit}
+header{position:sticky;top:0;z-index:5;background:#10131bea;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}.top{max-width:1120px;margin:auto;padding:16px 20px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:1000;font-size:21px;letter-spacing:-1px}.brand b{color:var(--red)}.back{font-size:11px;color:#c5ccda;font-weight:900}
+main{max-width:1120px;margin:auto;padding:27px 20px 60px}.hero{padding:27px;border:1px solid #55313b;border-radius:17px;background:radial-gradient(circle at 85% 20%,#ff354822,transparent 28%),linear-gradient(120deg,#24151d,#151923 70%)}.eyebrow{font-size:9px;color:var(--red);font-weight:1000;letter-spacing:2px}.club-head{display:flex;align-items:center;gap:18px}.crest{width:76px;height:76px;display:grid;place-items:center;flex:none;border:1px solid #6c5935;border-radius:18px;background:#0e121a;color:var(--gold);font-size:24px;font-weight:1000}.hero h1{font-size:clamp(30px,5vw,46px);line-height:1;margin:8px 0}.hero p{color:#c0c6d2;font-size:12px;line-height:1.6;margin:0}.hero-copy{min-width:0}.competition{margin-top:20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.competition label{font-size:9px;color:var(--muted);font-weight:900;letter-spacing:1px}.competition select{background:#0d121b;color:var(--txt);border:1px solid #46536a;border-radius:8px;padding:10px 12px;min-width:210px}
+.section-title{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:25px 0 12px}.section-title h2{font-size:18px;margin:0}.section-title small{font-size:9px;color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.stat{padding:15px;border:1px solid var(--line);border-radius:11px;background:linear-gradient(145deg,#171e29,#111720)}.stat small{display:block;color:var(--muted);font-size:8px;font-weight:900;letter-spacing:1px}.stat strong{display:block;font-size:24px;margin-top:7px}.stat em{font-size:9px;color:#8f9caf;font-style:normal}.panel{border:1px solid var(--line);border-radius:13px;background:#121720;overflow:hidden}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:left;padding:12px 13px;border-bottom:1px solid #252e3d;font-size:10px;white-space:nowrap}th{font-size:8px;color:#9da9ba;letter-spacing:.8px;background:#171e29}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}.player{display:flex;align-items:center;gap:9px;min-width:170px}.avatar{width:34px;height:34px;border-radius:9px;background:#252e3d;display:grid;place-items:center;color:var(--gold);font-size:11px;font-weight:900;overflow:hidden}.avatar img{width:100%;height:100%;object-fit:cover}.player strong{display:block;font-size:10px}.player small{display:block;color:var(--muted);font-size:8px;margin-top:3px}.player-link{color:#fff}.player-link:hover{color:var(--gold)}.empty{padding:24px;text-align:center;color:var(--muted);font-size:11px;line-height:1.7}.source{font-size:9px;color:#8995a8;margin-top:12px;line-height:1.6}.pill{display:inline-block;padding:5px 8px;border:1px solid #3b4658;border-radius:20px;color:#c8d2e0;font-size:8px;font-weight:900}
+@media(max-width:760px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.top{padding:14px}.brand{font-size:18px}main{padding:17px 12px 40px}.hero{padding:20px 16px}.crest{width:60px;height:60px;font-size:19px}.club-head{gap:12px}.cards{gap:8px}.stat{padding:12px}.stat strong{font-size:21px}.section-title h2{font-size:16px}}
+</style></head><body>
+<header><div class="top"><div class="brand">PELOTA <b>CALIENTE</b> / EQUIPO</div><a class="back" href="./equipos.html">← BUSCAR EQUIPOS</a></div></header>
+<main>
+<section class="hero">
+ <div class="eyebrow">CENTRO DE DATOS · CLUB</div>
+ <div class="club-head"><div class="crest" id="crest">PC</div><div class="hero-copy"><h1 id="clubName">Cargando equipo…</h1><p id="clubMeta">Consultando datos deportivos.</p></div></div>
+ <div class="competition"><label for="competitionSelect">COMPETICIÓN / TEMPORADA</label><select id="competitionSelect" disabled><option>Cargando…</option></select></div>
+</section>
+<div class="section-title"><h2>Rendimiento del equipo</h2><span class="pill" id="position">POSICIÓN —</span></div>
+<div class="cards" id="teamStats"><div class="stat"><small>PARTIDOS</small><strong>—</strong></div><div class="stat"><small>VICTORIAS</small><strong>—</strong></div><div class="stat"><small>GOLES A FAVOR</small><strong>—</strong></div><div class="stat"><small>PUNTOS</small><strong>—</strong></div></div>
+<div class="section-title"><h2>Jugadores y estadísticas</h2><small id="rosterCount">Plantilla en preparación</small></div>
+<div class="panel"><div class="table-wrap"><table><thead><tr><th>JUGADOR</th><th class="num">PJ</th><th class="num">MIN</th><th class="num">GOL</th><th class="num">ASI</th><th class="num">xG</th><th class="num">xA</th><th class="num">VAL.</th></tr></thead><tbody id="playersBody"><tr><td colspan="8" class="empty">Cargando estadísticas disponibles…</td></tr></tbody></table></div></div>
+<p class="source" id="sourceNote">Las cifras se muestran únicamente cuando el proveedor las facilita. Los datos no disponibles aparecen como «—»; no se estiman ni se inventan.</p>
+<div class="status" id="status" role="status">Conectando con la base de datos deportiva…</div>
+</main>
+<script>
+const SUPABASE_URL="https://dhqyayfjthubyauxfndv.supabase.co",SUPABASE_KEY="sb_publishable_s1ArZIg0iegOt8P9fMtosQ_6mXC48ls";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY),$=id=>document.getElementById(id);
+const labels={laliga:"LaLiga",laliga2:"LaLiga 2",premier:"Premier League",championship:"Championship",champions:"Champions League"};
+let club=null,links=[];
+function initials(v){return (v||"PC").split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0]).join("").toUpperCase()}
+function num(v){return v===null||v===undefined||v===""?"—":Number(v).toLocaleString("es-ES")}
+function decimal(v){return v===null||v===undefined?"—":Number(v).toLocaleString("es-ES",{minimumFractionDigits:2,maximumFractionDigits:2})}
+function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n}
+function showStats(s){
+ const root=$("teamStats");root.replaceChildren();
+ const values=[["PARTIDOS",s?.played,"PJ"],["VICTORIAS",s?.won,"GANADOS"],["GOLES A FAVOR",s?.goals_for,"GOLES"],["PUNTOS",s?.points,"PUNTOS"],["EMPATES",s?.drawn,"EMPATES"],["DERROTAS",s?.lost,"DERROTAS"],["GOLES EN CONTRA",s?.goals_against,"GOLES"],["DIFERENCIA",s?.goal_difference,"GOL"]];
+ values.forEach(([label,value,unit])=>{const box=el("div","stat");box.append(el("small","",label),el("strong","",num(value)),el("em","",unit));root.append(box)});
+ $("position").textContent=s?.position?"PUESTO "+s.position:"SIN CLASIFICACIÓN";
+}
+async function loadCompetition(link){
+ $("status").textContent="Actualizando datos de "+(labels[link.competition_slug]||link.competition_slug)+"…";
+ const [standingRes,playersRes]=await Promise.all([
+  db.from("football_standings").select("position,played,won,drawn,lost,goals_for,goals_against,goal_difference,points,source,updated_at").eq("competition_slug",link.competition_slug).eq("season",link.season).eq("provider_club_id",club.provider_club_id).maybeSingle(),
+  db.from("career_players").select("id,name,position,nationality,photo_url,provider_player_id,metadata").eq("current_club_id",club.id).eq("active",true).order("name").limit(100)
+ ]);
+ if(standingRes.error)throw standingRes.error;
+ if(playersRes.error)throw playersRes.error;
+ showStats(standingRes.data);
+ const players=playersRes.data||[];
+ $("rosterCount").textContent=players.length?players.length+" jugadores registrados":"Sin jugadores registrados";
+ if(!players.length){$("playersBody").innerHTML='<tr><td colspan="8" class="empty">Todavía no hay futbolistas vinculados a este equipo en el catálogo.</td></tr>';return}
+ const ids=players.map(p=>p.id);
+ const statsRes=await db.from("career_player_season_stats").select("player_id,appearances,minutes,goals,assists,expected_goals,expected_assists,average_rating,source_updated_at").eq("competition_slug",link.competition_slug).eq("season",link.season).in("player_id",ids);
+ if(statsRes.error)throw statsRes.error;
+ const stats=new Map((statsRes.data||[]).map(x=>[x.player_id,x]));
+ players.sort((a,b)=>{const x=stats.get(a.id)||{},y=stats.get(b.id)||{};return (y.goals||0)-(x.goals||0)||(y.assists||0)-(x.assists||0)||(y.minutes||0)-(x.minutes||0)||a.name.localeCompare(b.name,"es")});
+ const body=$("playersBody");body.replaceChildren();
+ for(const p of players){
+  const s=stats.get(p.id)||{},tr=el("tr"),td=el("td"),wrap=el("div","player"),avatar=el("div","avatar");
+  if(p.photo_url){const img=el("img");img.src=p.photo_url;img.alt="";img.loading="lazy";img.onerror=()=>{img.remove();avatar.textContent=initials(p.name)};avatar.append(img)}else avatar.textContent=initials(p.name);
+  const copy=el("div"),a=el("a","player-link",p.name);a.href="./jugador.html?id="+encodeURIComponent(p.id);const sub=el("small","",p.position||"Jugador");copy.append(a,sub);wrap.append(avatar,copy);td.append(wrap);tr.append(td);
+  [[s.appearances],[s.minutes],[s.goals],[s.assists],[s.expected_goals],[s.expected_assists],[s.average_rating]].forEach((v,i)=>tr.append(el("td","num",i>=4?decimal(v[0]):num(v[0]))));
+  body.append(tr);
+ }
+ const updateTimes=(statsRes.data||[]).map(x=>x.source_updated_at).filter(Boolean).sort(),latest=updateTimes.at(-1);
+ $("sourceNote").textContent="Fuente: PitchAPI. Temporada "+link.season+". Estadísticas agregadas a partir de los partidos disponibles"+(latest?" · Actualizado: "+new Date(latest).toLocaleString("es-ES"):"")+". Las métricas no publicadas se muestran como «—».";
+ $("status").textContent="Datos cargados para "+(labels[link.competition_slug]||link.competition_slug)+". La lista recoge futbolistas detectados en alineaciones de la temporada; no se presenta como plantilla oficial completa.";
+}
+function showError(e){$("status").textContent="No se han podido cargar todos los datos: "+(e?.message||"error desconocido");}
+async function init(){
+ const id=new URLSearchParams(location.search).get("id");
+ if(!id||!/^[0-9a-f-]{36}$/i.test(id))throw Error("Falta un identificador de equipo válido.");
+ const clubRes=await db.from("career_clubs").select("id,name,short_name,country_code,logo_url,stadium,founded,provider,provider_club_id").eq("id",id).eq("active",true).maybeSingle();
+ if(clubRes.error)throw clubRes.error;club=clubRes.data;if(!club)throw Error("No encontramos este equipo en el catálogo.");
+ $("clubName").textContent=club.name;$("crest").textContent=initials(club.short_name||club.name);
+ $("clubMeta").textContent=[club.country_code,club.stadium,club.founded?"Fundado en "+club.founded:null].filter(Boolean).join(" · ")||"Ficha del club";
+ const linkRes=await db.from("career_club_competitions").select("competition_slug,season,group_name").eq("club_id",club.id).order("season",{ascending:false});
+ if(linkRes.error)throw linkRes.error;links=linkRes.data||[];
+ const select=$("competitionSelect");select.replaceChildren();
+ if(!links.length){select.disabled=true;select.append(el("option","","Sin competición vinculada"));showStats(null);$("status").textContent="El equipo existe en el catálogo, pero todavía no tiene una competición enlazada.";return}
+ links.forEach((link,i)=>{const option=el("option","",(labels[link.competition_slug]||link.group_name||link.competition_slug)+" · "+link.season);option.value=String(i);select.append(option)});
+ select.disabled=false;select.addEventListener("change",()=>loadCompetition(links[Number(select.value)]).catch(showError));
+ await loadCompetition(links[0]);
+}
+init().catch(showError);
+</script>
+<script src="./cookie-consent.js"></script><script src="./integraciones-futuras.js"></script><script src="./community-points.js"></script>
+</body></html>
