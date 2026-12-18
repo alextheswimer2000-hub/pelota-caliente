@@ -384,6 +384,6 @@ document.getElementById("account-resend").addEventListener("click",async()=>{if(
 document.getElementById("account-logout").addEventListener("click",async()=>{const {error}=await accountClient.auth.signOut();if(error){accountNotice(error.message,"error");return}accountOpen.innerHTML='<span class="account-trigger-icon">👤</span><span class="account-trigger-label">ACCEDER / CREAR CUENTA</span>';accountOpen.classList.remove("signed-in");accountOpen.title="";accountSetMode("signup");accountNotice("Has cerrado sesión correctamente.","success")});
 if(accountClient){accountClient.auth.getSession().then(({data})=>{if(data.session)accountSetSignedIn(data.session.user)});accountClient.auth.onAuthStateChange((_event,session)=>{if(session)accountSetSignedIn(session.user);else{accountOpen.innerHTML='<span class="account-trigger-icon">👤</span><span class="account-trigger-label">ACCEDER / CREAR CUENTA</span>';accountOpen.classList.remove("signed-in")}})}else accountNotice("El servicio de cuentas no está disponible en este momento.","error");
 
-load();loadMatches();loadFavoriteTeamOnHome();
+loadFavoriteTeamOnHome().then(()=>load());loadMatches();
 window.setInterval(()=>{if(!document.hidden)load()},5*60*1000);
 </script></body></html>
