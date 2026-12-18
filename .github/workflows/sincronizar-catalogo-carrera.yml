@@ -48,5 +48,5 @@ jobs:
           PITCHAPI_API_KEY: ${{ secrets.PITCHAPI_API_KEY }}
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-          CAREER_MATCHES_PER_LEAGUE: "120"
+          CAREER_MATCHES_PER_LEAGUE: "500"
         run: python sincronizar_catalogo_carrera.py
