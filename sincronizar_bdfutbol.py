@@ -16,7 +16,7 @@ KEY = os.environ.get("BDFUTBOL_RAPIDAPI_KEY", "").strip()
 HOST = os.environ.get("BDFUTBOL_RAPIDAPI_HOST", "bdfutbol.p.rapidapi.com").strip()
 BASE = f"https://{HOST}"
 SEASON = os.environ.get("BDFUTBOL_SEASON", "2026")
-MAX_CALLS = 18
+MAX_CALLS = 22
 # Las URLs de escudos se aprovechan solo cuando la propia API las incluye.
 LIMIT = 50
 COMPETITIONS = [
@@ -199,7 +199,10 @@ def main():
     if not KEY:
         raise RuntimeError("Falta el secreto BDFUTBOL_RAPIDAPI_KEY en GitHub.")
     today = date.today()
-    windows = [(today - timedelta(days=30), today + timedelta(days=31))]
+    windows = [
+        (today - timedelta(days=30), today),
+        (today + timedelta(days=1), today + timedelta(days=31)),
+    ]
     rows, errors, successful = [], [], []
     seen = set()
 
