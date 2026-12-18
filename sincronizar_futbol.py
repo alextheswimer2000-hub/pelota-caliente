@@ -187,7 +187,7 @@ def main():
         "ultima_actualizacion": updated,
         "proveedor": "Football-Data.org",
         "total_partidos_disponibles": len(upcoming),
-        "partidos": upcoming[:12],
+        "partidos": upcoming[:500],
     }
     Path("datos_proximos.json").write_text(
         json.dumps(upcoming_doc, ensure_ascii=False, separators=(",", ":")),
