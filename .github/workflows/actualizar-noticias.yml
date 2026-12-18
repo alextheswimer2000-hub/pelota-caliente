@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - "actualizar_noticias.py"
+      - "generar_resumenes_ia.py"
       - "resumenes_editoriales.json"
       - "requirements.txt"
       - ".github/workflows/actualizar-noticias.yml"
