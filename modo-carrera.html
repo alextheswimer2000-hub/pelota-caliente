@@ -2019,7 +2019,7 @@ async function simulateNextMatch(){
  }
  liveMatch={fixture,home,away,userClub,minute:0,homeGoals:0,awayGoals:0,
   homeStrength:matchStrength(home.id,true),awayStrength:matchStrength(away.id,false),
-  momentum:0,tactics,rostersByClub,squadsByClub,staminaByPlayer:new Map([...new Set([...squadsByClub.values()].flat().map(p=>String(p.id)))].map(id=>[id,100])),substitutions:[],selectedSubOut:null,events:[],decisions:[],pending:null,finished:false,
+  momentum:0,tactics,rostersByClub,squadsByClub,staminaByPlayer:new Map([...new Set([...squadsByClub.values()].flat().map(p=>String(p.id)))].map(id=>[id,100])),playerMinutes:new Map([...new Set([...rostersByClub.values()].flat().map(p=>String(p.id)))].map(id=>[id,0])),substitutions:[],selectedSubOut:null,events:[],decisions:[],pending:null,finished:false,
   decisionMinutes:[45],finishing:false,fullTimeEventAdded:false,eventsPersisted:false,decisionsPersisted:false,fixturePersisted:false};
  addMatchEvent("chance",0,null,"El árbitro señala el inicio. ¡Comienza el partido!");
  liveMatchStarting=false;
@@ -2040,6 +2040,7 @@ async function completeSubstitution(playerId){
  if(!outgoing||!incoming||roster.some(p=>String(p.id)===String(playerId)))return;
  const index=roster.findIndex(p=>String(p.id)===String(m.selectedSubOut));
  roster[index]=incoming;
+ m.playerMinutes.set(String(incoming.id),Number(m.playerMinutes.get(String(incoming.id))||0));
  m.staminaByPlayer.set(String(incoming.id),Math.max(95,Number(m.staminaByPlayer.get(String(incoming.id))??100)));
  m.substitutions.push({minute:m.minute,outgoingId:outgoing.id,incomingId:incoming.id,outgoingName:outgoing.player_name,incomingName:incoming.player_name});
  m.selectedSubOut=null;
@@ -2140,6 +2141,7 @@ function startMatchClock(){
    if(!$("workspaceContent")?.querySelector(".match-broadcast"))return;
    m.minute=Math.min(90,m.minute+1);
    drainMatchStamina(m.minute);
+   for(const club of [m.home,m.away])for(const player of (m.rostersByClub.get(club.id)||[])){const id=String(player.id);m.playerMinutes.set(id,(m.playerMinutes.get(id)||0)+1);}
    generateMatchInterval(m.minute);
    if(m.minute===45){
     addMatchEvent("half_time",45,null,"⏸️ DESCANSO. Los equipos se marchan a vestuarios.");
@@ -2439,7 +2441,7 @@ async function finishInteractiveMatch(){
   const won=(m.home.id===m.userClub.id?m.homeGoals>m.awayGoals:m.awayGoals>m.homeGoals);
   const drawn=m.homeGoals===m.awayGoals;
   // La participación real se calcula con el once que el motor utilizó, incluido el once automático de emergencia.
-  const lineupIds=new Set((m.rostersByClub?.get(m.userClub.id)||[]).map(player=>player.id));
+  const lineupIds=new Set([...(m.playerMinutes||new Map())].filter(([,minutes])=>minutes>0).map(([id])=>id));
   const infrastructure=getClubInfrastructure(currentCareer.managerClub.id);
   const medicalRecovery=Number(infrastructure.medical||0)*2;
   const trainingBoost=1+(Number(infrastructure.training||0)*0.08)+(Number(infrastructure.academy||0)*0.04);
@@ -2456,6 +2458,8 @@ async function finishInteractiveMatch(){
   };
   const liveGoalsByPlayer=new Map(),liveAssistsByPlayer=new Map(),liveYellowsByPlayer=new Map();
   for(const event of m.events){if(event.type==="goal"){if(event.playerId)liveGoalsByPlayer.set(event.playerId,(liveGoalsByPlayer.get(event.playerId)||0)+1);if(event.secondaryPlayerId)liveAssistsByPlayer.set(event.secondaryPlayerId,(liveAssistsByPlayer.get(event.secondaryPlayerId)||0)+1);}else if(event.type==="yellow_card"&&event.playerId)liveYellowsByPlayer.set(event.playerId,(liveYellowsByPlayer.get(event.playerId)||0)+1);}
+  const userMatchPerformances=userPlayers.filter(p=>Number(m.playerMinutes?.get(String(p.id))||0)>0).map(p=>{const events=m.events.filter(event=>String(event.playerId)===String(p.id));const goals=liveGoalsByPlayer.get(p.id)||0,assists=liveAssistsByPlayer.get(p.id)||0,yellows=liveYellowsByPlayer.get(p.id)||0,tackles=events.filter(e=>e.type==="tackle").length,interceptions=events.filter(e=>e.type==="interception").length,saves=events.filter(e=>e.type==="save").length,minutes=Number(m.playerMinutes.get(String(p.id))||0),stamina=Number(m.staminaByPlayer.get(String(p.id))??100),rating=Math.max(4,Math.min(10,Number((6+(won?.25:drawn?.1:-.25)+goals*1.15+assists*.65+tackles*.18+interceptions*.2+saves*.35-yellows*.35+(stamina-70)*.008).toFixed(1))));return {player:p,minutes,goals,assists,yellows,tackles,interceptions,saves,stamina,rating};}).sort((a,b)=>b.rating-a.rating);
+  const matchMvp=userMatchPerformances[0]||null;
   for(let i=0;i<userPlayers.length;i+=10){
    const batch=userPlayers.slice(i,i+10);
    const batchResults=await Promise.allSettled(batch.map(async p=>{
@@ -2470,17 +2474,19 @@ async function finishInteractiveMatch(){
     const seasonStats=[...(development.careerStats||[])];
     const statsIndex=seasonStats.findIndex(row=>row.season===seasonKey);
     const previousStats=statsIndex>=0?seasonStats[statsIndex]:{season:seasonKey,appearances:0,minutes:0,goals:0,assists:0,yellow_cards:0,average_rating:0};
-    const appeared=(m.rostersByClub?.get(m.userClub.id)||[]).some(player=>player.id===p.id);
+    const appeared=Number(m.playerMinutes?.get(String(p.id))||0)>0;
     if(appeared){
-     const scored=liveGoalsByPlayer.get(p.id)||0;
-     const assisted=liveAssistsByPlayer.get(p.id)||0;
-     const yellowCards=liveYellowsByPlayer.get(p.id)||0;
+     const scored=liveGoalsByPlayer.get(p.id)||0,assisted=liveAssistsByPlayer.get(p.id)||0,yellowCards=liveYellowsByPlayer.get(p.id)||0;
+     const playerEvents=m.events.filter(event=>String(event.playerId)===String(p.id));
+     const tackles=playerEvents.filter(event=>event.type==="tackle").length,interceptions=playerEvents.filter(event=>event.type==="interception").length,saves=playerEvents.filter(event=>event.type==="save").length;
+     const minutes=Number(m.playerMinutes.get(String(p.id))||0),stamina=Number(m.staminaByPlayer.get(String(p.id))??100);
      const teamWon=won,teamDrawn=drawn;
-     const rating=Math.max(4,Math.min(10,6+(teamWon?.3:teamDrawn?.1:-.3)+scored*1.1+assisted*.55));
+     const rating=Math.max(4,Math.min(10,Number((6+(teamWon?.25:teamDrawn?.1:-.25)+scored*1.15+assisted*.65+tackles*.18+interceptions*.2+saves*.35-yellowCards*.35+(stamina-70)*.008).toFixed(1))));
      const appearances=Number(previousStats.appearances||0)+1;
-     const nextStats={season:seasonKey,appearances,minutes:Number(previousStats.minutes||0)+90,goals:Number(previousStats.goals||0)+scored,assists:Number(previousStats.assists||0)+assisted,yellow_cards:Number(previousStats.yellow_cards||0)+yellowCards,average_rating:Number((((Number(previousStats.average_rating||0)*Number(previousStats.appearances||0))+rating)/appearances).toFixed(2))};
+     const nextStats={season:seasonKey,appearances,minutes:Number(previousStats.minutes||0)+minutes,goals:Number(previousStats.goals||0)+scored,assists:Number(previousStats.assists||0)+assisted,yellow_cards:Number(previousStats.yellow_cards||0)+yellowCards,average_rating:Number((((Number(previousStats.average_rating||0)*Number(previousStats.appearances||0))+rating)/appearances).toFixed(2))};
      if(statsIndex>=0)seasonStats[statsIndex]=nextStats;else seasonStats.push(nextStats);
      development.careerStats=seasonStats.slice(-12);
+     development.lastMatch={fixtureId:m.fixture.id,opponent:(m.home.id===m.userClub.id?m.away.club_name:m.home.club_name),date:m.fixture.kickoff_at,minutes,rating,goals:scored,assists:assisted,yellowCards,tackles,interceptions,saves,stamina:Math.round(stamina)};
     }
     const age=Number(p.age)||25,eligible=age<=30;
     const pace=age<=23?18:age<=27?12:age<=30?7:0;
@@ -2537,7 +2543,8 @@ async function finishInteractiveMatch(){
   if(!seasonTransition?.advanced&&!seasonTransition?.completed)await db.from("career_saves").update({game_date:m.fixture.kickoff_at.slice(0,10)}).eq("id",currentCareer.save.id);
   const transitionText=seasonTransition?.completed?" La carrera ha completado sus "+seasonTransition.horizon+" temporadas.":seasonTransition?.advanced?" Comienza "+seasonTransition.season+": han llegado nuevas generaciones de futbolistas y se han actualizado las plantillas.":"";
   m.finished=true;m.finishing=false;
-  alert("Final: "+m.home.club_name+" "+m.homeGoals+" - "+m.awayGoals+" "+m.away.club_name+". También se han simulado "+simulated+" partidos de la jornada y actualizado la clasificación."+transitionText);
+  const topPerformers=userMatchPerformances.slice(0,3).map((item,index)=>(index+1)+". "+item.player.player_name+" · "+item.rating.toFixed(1)+"/10 ("+item.minutes+" min)").join("\\n");
+  alert("Final: "+m.home.club_name+" "+m.homeGoals+" - "+m.awayGoals+" "+m.away.club_name+".\\n\\n"+(matchMvp?"🏆 MVP: "+matchMvp.player.player_name+" · "+matchMvp.rating.toFixed(1)+"/10\\n":"")+(topPerformers?"MEJORES VALORACIONES\\n"+topPerformers+"\\n\\n":"")+"También se han simulado "+simulated+" partidos de la jornada y actualizado la clasificación."+transitionText);
   liveMatch=null;await openCareer(currentCareer.save.id);
  }catch(error){m.finishing=false;await renderLiveMatch();alert("El resultado está guardado, pero faltan actualizaciones de la jornada. Puedes reintentar sin duplicar los resultados ya procesados: "+error.message);}
 }
