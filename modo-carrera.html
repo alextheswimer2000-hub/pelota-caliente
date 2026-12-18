@@ -111,11 +111,7 @@ async function renderTrainingWorkspace(){
   }finally{btn.disabled=false;}
  });
 }
-const _renderWorkspaceTabTraining=renderWorkspaceTab;
-renderWorkspaceTab=function(tab){
- if(tab==="training"){if(!currentCareer)return;activeWorkspaceTab=tab;document.querySelectorAll("#workspaceTabs button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));renderTrainingWorkspace();return;}
- _renderWorkspaceTabTraining(tab);
-};
+
 async function renderManagerRoulette(){
  const box=$("workspaceContent"),saveId=currentCareer.save.id,club=currentCareer.managerClub;
  box.innerHTML=`<section class="panel manager-wheel-panel"><div class="panel-head"><h2>🎡 RULETA DIARIA DEL MANAGER</h2><span class="panel-kicker">UNA TIRADA GRATIS CADA DÍA</span></div><p class="workspace-note">Consigue pequeñas ayudas económicas, bebidas energéticas o botiquines para tu plantilla. Sin pagos y con premios equilibrados.</p><div class="manager-wheel-layout"><div class="wheel-stage"><div class="wheel-pointer">▼</div><div class="manager-wheel" id="managerWheel"><div class="wheel-center">PC</div></div></div><div class="wheel-info"><div class="wheel-prize-preview" id="wheelPrize">¿Qué te tocará hoy?</div><button class="btn" id="spinManagerWheel">🎡 GIRAR RULETA GRATIS</button><small id="wheelStatus">Cargando…</small><div class="wheel-inventory"><div><b id="energyInventory">0</b><span>🥤 Bebidas energéticas</span></div><div><b id="medicalInventory">0</b><span>🧰 Botiquines</span></div><div><b id="moraleInventory">0</b><span>💪 Packs motivación</span></div></div></div></div><div class="wheel-rewards"><span>50.000 €</span><span>100.000 €</span><span>200.000 €</span><span>1–2 bebidas</span><span>1 botiquín</span></div></section>
@@ -156,8 +152,7 @@ async function renderManagerRoulette(){
  list.querySelectorAll("[data-morale]").forEach(b=>b.addEventListener("click",async()=>{b.disabled=true;const {data,error}=await db.rpc("use_career_morale_pack",{p_save_id:saveId,p_player_id:b.dataset.morale});if(error){alert(error.message);b.disabled=false;return}const p=currentCareer.players.find(x=>x.id===b.dataset.morale);if(p)p.morale=data.morale;renderManagerRoulette()}));
  spin.addEventListener("click",async()=>{spin.disabled=true;spin.textContent="GIRANDO…";const {data,error}=await db.rpc("spin_career_manager_roulette",{p_save_id:saveId});if(error){alert(error.message);spin.disabled=false;spin.textContent="🎡 GIRAR RULETA GRATIS";return}$("managerWheel").style.transform="rotate(1800deg)";setTimeout(()=>{$("wheelPrize").textContent=data.reward.emoji+" "+data.reward.label;$("wheelStatus").textContent="¡Premio añadido a tu club!";$("energyInventory").textContent=data.energy_drinks;$("medicalInventory").textContent=data.medical_kits;spin.textContent="✓ VUELVE MAÑANA";},2100)});
 }
-const _renderManagerRoulette=renderWorkspaceTab;
-renderWorkspaceTab=function(tab){if(tab==="roulette"){if(!currentCareer||currentCareer.save.mode!=="manager")return;activeWorkspaceTab=tab;document.querySelectorAll("#workspaceTabs button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));renderManagerRoulette();return;}_renderManagerRoulette(tab);};
+
 
 </script>
 <style>
@@ -1969,6 +1964,13 @@ function playerAvatar(player){
  return '<span class="player-avatar"><svg viewBox="0 0 70 76" role="img" aria-label="Rostro ficticio de '+escapeHtml(player.player_name)+'"><path d="M8 76 Q9 54 35 53 Q61 54 62 76" fill="'+shirt+'"/><path d="M28 52 L35 62 L42 52" fill="#f2f4f7" opacity=".8"/><rect x="28" y="46" width="14" height="13" rx="5" fill="'+skin+'"/><ellipse cx="35" cy="35" rx="17" ry="23" fill="'+skin+'"/><path d="'+cuts[style]+'" fill="'+hair+'"/><path d="M22 34 Q27 31 31 34 M39 34 Q44 31 48 34" stroke="'+hair+'" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="28" cy="37" rx="2" ry="1.7" fill="'+eyes+'"/><ellipse cx="43" cy="37" rx="2" ry="1.7" fill="'+eyes+'"/><path d="'+nose+'" stroke="#754c3b" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="'+mouth+'" stroke="#854b48" stroke-width="1.6" fill="none" stroke-linecap="round"/>'+beard+earrings+'</svg></span>';
 }
 
+const _renderWorkspaceTabTraining=renderWorkspaceTab;
+renderWorkspaceTab=function(tab){
+ if(tab==="training"){if(!currentCareer)return;activeWorkspaceTab=tab;document.querySelectorAll("#workspaceTabs button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));renderTrainingWorkspace();return;}
+ _renderWorkspaceTabTraining(tab);
+};
+const _renderManagerRoulette=renderWorkspaceTab;
+renderWorkspaceTab=function(tab){if(tab==="roulette"){if(!currentCareer||currentCareer.save.mode!=="manager")return;activeWorkspaceTab=tab;document.querySelectorAll("#workspaceTabs button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));renderManagerRoulette();return;}_renderManagerRoulette(tab);};
 const _renderWorkspaceTabChallenge=renderWorkspaceTab;
 renderWorkspaceTab=function(tab){
  if(tab!=="challenge"){_renderWorkspaceTabChallenge(tab);return;}
