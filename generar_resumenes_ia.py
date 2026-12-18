@@ -1,0 +1,213 @@
+import json
+import os
+import re
+import time
+from html.parser import HTMLParser
+from urllib.parse import urlparse
+
+import requests
+
+
+API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
+MODELO = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite").strip()
+MAX_RESUMENES_POR_EJECUCION = int(os.getenv("MAX_RESUMENES_IA", "6"))
+TIMEOUT = (8, 25)
+
+
+class ExtractorArticulo(HTMLParser):
+    """Extrae texto editorial de párrafos y metadatos de la página original."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.parrafos = []
+        self.actual = []
+        self.en_parrafo = False
+        self.meta = []
+        self.en_title = False
+        self.title_parts = []
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "meta":
+            nombre = (attrs.get("property") or attrs.get("name") or "").lower()
+            contenido = attrs.get("content", "").strip()
+            if nombre in ("og:description", "description", "twitter:description") and contenido:
+                self.meta.append(contenido)
+        if tag == "title":
+            self.en_title = True
+        if tag == "p":
+            self.en_parrafo = True
+            self.actual = []
+
+    def handle_data(self, data):
+        limpio = re.sub(r"\s+", " ", data).strip()
+        if not limpio:
+            return
+        if self.en_parrafo:
+            self.actual.append(limpio)
+        if self.en_title:
+            self.title_parts.append(limpio)
+
+    def handle_endtag(self, tag):
+        if tag == "p" and self.en_parrafo:
+            texto = re.sub(r"\s+", " ", " ".join(self.actual)).strip()
+            if len(texto) >= 45:
+                self.parrafos.append(texto)
+            self.actual = []
+            self.en_parrafo = False
+        elif tag == "title":
+            self.en_title = False
+
+
+def obtener_texto_original(url):
+    host = (urlparse(url).hostname or "").lower()
+    if not host or host.endswith("google.com") or host.endswith("news.google.com"):
+        return "", "El enlace no apunta directamente al medio original."
+
+    respuesta = requests.get(
+        url,
+        timeout=TIMEOUT,
+        allow_redirects=True,
+        headers={
+            "User-Agent": "Mozilla/5.0 (compatible; PelotaCalienteBot/1.0; +https://alextheswimer2000-hub.github.io/pelota-caliente/)",
+            "Accept": "text/html,application/xhtml+xml"
+        }
+    )
+    respuesta.raise_for_status()
+    if "html" not in respuesta.headers.get("content-type", "").lower():
+        return "", "La publicación no ofrece una página HTML legible."
+
+    parser = ExtractorArticulo()
+    parser.feed(respuesta.text[:2_000_000])
+    parrafos = []
+    vistos = set()
+    for parrafo in parser.parrafos:
+        clave = parrafo.lower()
+        if clave not in vistos:
+            vistos.add(clave)
+            parrafos.append(parrafo)
+    texto = "\n".join(parrafos)
+    if len(texto) < 450:
+        # La descripción meta solo se acepta como contenido de la página original,
+        # nunca se utiliza el texto descriptivo del RSS.
+        descripcion = max(parser.meta, key=len, default="")
+        if len(descripcion) >= 180:
+            texto = descripcion + "\n" + texto
+    return texto[:12000], respuesta.url
+
+
+def generar_resumen(titulo, medio, url, texto_original):
+    endpoint = (
+        "https://generativelanguage.googleapis.com/v1beta/models/"
+        + MODELO + ":generateContent"
+    )
+    prompt = f"""Eres el redactor de Pelota Caliente, un periódico deportivo en español de España.
+Redacta un resumen editorial ORIGINAL de 2 o 3 frases (entre 80 y 450 caracteres).
+Usa exclusivamente los hechos que aparecen en el texto de la publicación original.
+No copies frases ni sigas la estructura del artículo. No inventes datos, cifras, fechas,
+lesiones, acuerdos ni declaraciones. Atribuye las declaraciones. Si el texto no permite
+resumir con seguridad, responde exactamente NO_PUBLICABLE.
+Devuelve únicamente el resumen, sin título, comillas ni etiquetas.
+
+Titular: {titulo}
+Medio: {medio}
+URL original: {url}
+
+Texto extraído de la publicación original:
+{texto_original}
+"""
+    payload = {
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {
+            "temperature": 0.2,
+            "maxOutputTokens": 180
+        }
+    }
+    respuesta = requests.post(
+        endpoint,
+        params={"key": API_KEY},
+        json=payload,
+        timeout=(10, 35)
+    )
+    respuesta.raise_for_status()
+    datos = respuesta.json()
+    texto = " ".join(
+        parte.get("text", "")
+        for candidato in datos.get("candidates", [])
+        for parte in candidato.get("content", {}).get("parts", [])
+        if isinstance(parte, dict)
+    ).strip()
+    texto = re.sub(r"\s+", " ", texto).strip(" \"'\n")
+    if texto.upper() == "NO_PUBLICABLE":
+        return ""
+    if not 80 <= len(texto) <= 450:
+        return ""
+    if texto.count(".") < 1:
+        return ""
+    return texto
+
+
+def main():
+    if not API_KEY:
+        print("GEMINI_API_KEY no está configurada. Se mantiene la cola editorial sin inventar resúmenes.")
+        return
+
+    with open("noticias.json", "r", encoding="utf-8") as archivo:
+        datos = json.load(archivo)
+    with open("resumenes_editoriales.json", "r", encoding="utf-8") as archivo:
+        registro = json.load(archivo)
+
+    aprobados = {
+        item.get("enlace"): item.get("resumen_propio")
+        for item in registro.get("resumenes", [])
+        if isinstance(item, dict) and item.get("enlace") and item.get("resumen_propio")
+    }
+
+    pendientes = [
+        noticia for noticia in datos.get("noticias", [])
+        if noticia.get("enlace") and not noticia.get("resumen_propio")
+        and noticia.get("enlace") not in aprobados
+    ]
+
+    generados = 0
+    for noticia in pendientes:
+        if generados >= MAX_RESUMENES_POR_EJECUCION:
+            break
+        titulo = noticia.get("titulo", "").strip()
+        medio = noticia.get("medio", "").strip()
+        url = noticia.get("enlace", "").strip()
+        try:
+            original, detalle = obtener_texto_original(url)
+            if len(original) < 450:
+                print(f"Sin texto original suficiente: {titulo} ({detalle})")
+                continue
+            resumen = generar_resumen(titulo, medio, url, original)
+            if not resumen:
+                print(f"No publicable tras validación: {titulo}")
+                continue
+            registro.setdefault("resumenes", []).append({
+                "enlace": url,
+                "resumen_propio": resumen
+            })
+            aprobados[url] = resumen
+            generados += 1
+            print(f"Resumen propio generado: {titulo}")
+            time.sleep(2)
+        except requests.HTTPError as error:
+            codigo = error.response.status_code if error.response is not None else "HTTP"
+            print(f"Fuente o IA no disponible ({codigo}): {titulo}")
+            if codigo == 429:
+                print("Cuota temporal de IA alcanzada; se continuará en la siguiente ejecución.")
+                break
+        except (requests.RequestException, ValueError, KeyError) as error:
+            print(f"No se pudo resumir {titulo}: {str(error)[:180]}")
+
+    if generados:
+        with open("resumenes_editoriales.json", "w", encoding="utf-8") as archivo:
+            json.dump(registro, archivo, ensure_ascii=False, indent=2)
+            archivo.write("\n")
+    print(f"Resúmenes propios nuevos en esta ejecución: {generados}")
+    print(f"Pendientes detectados al comenzar: {len(pendientes)}")
+
+
+if __name__ == "__main__":
+    main()
