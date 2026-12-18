@@ -55,6 +55,18 @@ def limpiar_resumen(entrada):
     return ""
 
 
+def titulo_es_generico(titulo):
+    """Evita publicar nombres de secciones o páginas como si fueran noticias."""
+    texto = re.sub(r"\\s+", " ", (titulo or "")).strip().lower()
+    titulos_genericos = {
+        "premier league", "nba", "football", "basketball",
+        "fútbol", "futbol", "baloncesto", "deportes",
+        "últimas noticias", "ultimas noticias", "latest news",
+        "home", "portada", "noticias"
+    }
+    return texto in titulos_genericos or len(texto) < 9
+
+
 def fecha_noticia(entrada):
     for campo in ("published", "updated", "created"):
         valor = entrada.get(campo)
@@ -230,6 +242,14 @@ for fuente in FUENTES:
             enlace = entrada.get("link", "").strip()
 
             if not titulo or not enlace:
+                continue
+
+            # Solo admitimos enlaces web normales y titulares con contenido.
+            destino = urlparse(enlace)
+            if destino.scheme not in ("http", "https") or not destino.netloc:
+                continue
+            if titulo_es_generico(titulo):
+                print(f"Titular genérico descartado en {medio}: {titulo}")
                 continue
 
             if enlace in vistos:
