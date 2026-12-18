@@ -3024,4 +3024,20 @@ renderWorkspaceTab=function(tab){
 @media(max-width:680px){#workspaceContent .market-player-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#workspaceContent .market-player-card{grid-template-columns:1fr;grid-template-rows:132px auto;min-height:0}#workspaceContent .market-player-portrait{min-height:132px}#workspaceContent .market-player-details{padding:9px;gap:5px}#workspaceContent .market-player-details>strong{font-size:16px}#workspaceContent .market-player-meta{flex-wrap:wrap}#workspaceContent .market-player-card .market-actions button{font-size:7px;padding:7px 3px}}
 @media(prefers-reduced-motion:reduce){#workspaceContent .market-player-card{transition:none}}
 </style>
+
+<style id="career-calendar-broadcast-skin">
+#workspaceContent .fixture-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(112px,.7fr) minmax(0,1fr);align-items:center;gap:12px;margin:9px 0;padding:14px 16px;border:1px solid #34463e;border-radius:9px;background:linear-gradient(110deg,#202c2b,#121a1d 52%,#202c2b);box-shadow:0 6px 18px #0002;min-height:86px}
+#workspaceContent .fixture-team{display:flex;align-items:center;gap:10px;min-width:0;color:#f0f3ed}
+#workspaceContent .fixture-team b{font:700 16px 'Barlow Condensed';line-height:1.05;overflow-wrap:anywhere}
+#workspaceContent .fixture-team img{width:36px;height:36px;flex:0 0 36px;object-fit:contain;filter:drop-shadow(0 3px 4px #0005)}
+#workspaceContent .fixture-team.away{justify-content:flex-end;text-align:right}
+#workspaceContent .fixture-middle{display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center}
+#workspaceContent .fixture-middle>small:first-child{color:#a7c39f;font-size:8px;font-weight:900;letter-spacing:.8px;text-transform:uppercase}
+#workspaceContent .fixture-middle .score{min-width:64px;padding:4px 10px;border:1px solid #526653;border-radius:5px;background:#0d1516;color:#f4f4e9;font:800 21px 'Barlow Condensed';letter-spacing:1px}
+#workspaceContent .fixture-middle>small:last-child{color:#b4beb4;font-size:9px}
+#workspaceContent .calendar-scope-switch{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+#workspaceContent .calendar-scope-switch button{border:1px solid #46594b;border-radius:5px;background:#1a2824;color:#d9e6d6;padding:9px 12px;font-size:9px;font-weight:900;letter-spacing:.4px}
+#workspaceContent .calendar-scope-switch button.active{border-color:#9bb98e;background:#344d38;color:#fff}
+@media(max-width:680px){#workspaceContent .fixture-row{grid-template-columns:minmax(0,1fr) 76px minmax(0,1fr);gap:5px;padding:10px 7px;min-height:76px}#workspaceContent .fixture-team{gap:5px}#workspaceContent .fixture-team b{font-size:12px}#workspaceContent .fixture-team img{width:25px;height:25px;flex-basis:25px}#workspaceContent .fixture-middle .score{min-width:52px;padding:4px 5px;font-size:18px}#workspaceContent .fixture-middle>small:first-child{font-size:7px;letter-spacing:0}#workspaceContent .fixture-middle>small:last-child{font-size:8px}}
+</style>
 </body></html>
