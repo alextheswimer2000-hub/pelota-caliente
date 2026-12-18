@@ -87,7 +87,7 @@ const realisticAdvanced = {
   ]
 };
 
-test("prioriza las métricas importantes del payload real agrupado de PitchAPI", () => {
+test("prioriza métricas importantes y reconoce alias camelCase del payload real de PitchAPI", () => {
   const metrics = context.matchMetrics({
     team_side: "home",
     team_stats: { response: realisticStats },
