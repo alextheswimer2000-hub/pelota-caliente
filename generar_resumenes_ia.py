@@ -283,6 +283,9 @@ def main():
                 "enlace": url,
                 "resumen_propio": resumen
             })
+            # Publicar el resumen también en la noticia visible de la web.
+            # El registro editorial se conserva como fuente de respaldo.
+            noticia["resumen_propio"] = resumen
             aprobados[url] = resumen
             generados += 1
             print(f"Resumen propio generado: {titulo}")
@@ -300,6 +303,10 @@ def main():
         with open("resumenes_editoriales.json", "w", encoding="utf-8") as archivo:
             json.dump(registro, archivo, ensure_ascii=False, indent=2)
             archivo.write("\n")
+        if generados:
+            with open("noticias.json", "w", encoding="utf-8") as archivo:
+                json.dump(datos, archivo, ensure_ascii=False, indent=2)
+                archivo.write("\n")
     print(f"Artículos revisados en esta ejecución: {revisados}/{len(pendientes)} pendientes")
     print(f"Resúmenes propios nuevos en esta ejecución: {generados}")
     print(f"Pendientes detectados al comenzar: {len(pendientes)}")
