@@ -1153,22 +1153,79 @@ async function simulateOtherMatchesInRound(userFixture,updateClub){
   if(!playersByClub.has(player.club_id))playersByClub.set(player.club_id,[]);
   playersByClub.get(player.club_id).push(player);
  }
+ const rosterByClub=new Map();
  const strengthByClub=new Map();
+ const getRoundRoster=clubId=>{
+  if(rosterByClub.has(clubId))return rosterByClub.get(clubId);
+  const squad=playersByClub.get(clubId)||[];
+  const roster=squad.slice().sort((a,b)=>playerMatchStrength(b)-playerMatchStrength(a)).slice(0,11);
+  rosterByClub.set(clubId,roster);
+  return roster;
+ };
  const getRoundStrength=clubId=>{
   if(strengthByClub.has(clubId))return strengthByClub.get(clubId);
-  const squad=playersByClub.get(clubId)||[];
-  const rated=squad.map(player=>playerMatchStrength(player)).sort((a,b)=>b-a).slice(0,11);
-  const strength=rated.length?rated.reduce((total,value)=>total+value,0)/rated.length:60;
+  const roster=getRoundRoster(clubId);
+  const strength=roster.length?roster.reduce((total,player)=>total+playerMatchStrength(player),0)/roster.length:60;
   strengthByClub.set(clubId,strength);
   return strength;
  };
+ const pickFromRoster=(roster,excludeId=null)=>{
+  const candidates=roster.filter(player=>player.id!==excludeId);
+  if(!candidates.length)return null;
+  const attackers=candidates.filter(player=>/DC|DEL|ED|EI|EXT|ST|FW|MCO|MP/i.test(player.position||""));
+  const pool=attackers.length&&Math.random()<.78?attackers:candidates;
+  return pool[Math.floor(Math.random()*pool.length)]||null;
+ };
+ const seasonKey=String(currentCareer.save.current_season||currentCareer.save.season||"Temporada actual");
  for(const fixture of round){
   const home=byId.get(fixture.home_club_id),away=byId.get(fixture.away_club_id);if(!home||!away)continue;
   const hs=getRoundStrength(home.id),as=getRoundStrength(away.id),homeXg=Math.max(.35,Math.min(3.2,1.35+(hs-as)*.025+.18)),awayXg=Math.max(.25,Math.min(3,1.12+(as-hs)*.025));
-  const hg=poisson(homeXg),ag=poisson(awayXg);
-  const {error}=await db.from("career_save_fixtures").update({status:"finished",home_score:hg,away_score:ag,match_state:{engine:"pc-round-sim-1.0",home_strength:hs,away_strength:as}}).eq("id",fixture.id);
-  if(error)throw new Error("No se pudo simular un partido de la jornada: "+error.message);
-  await updateClub(home,hg,ag);await updateClub(away,ag,hg);fixture.status="finished";fixture.home_score=hg;fixture.away_score=ag;count++;
+  let matchState=fixture.match_state;
+  if(!matchState||matchState.engine!=="pc-round-sim-2.0"||!Array.isArray(matchState.events)){
+   const hg=poisson(homeXg),ag=poisson(awayXg),events=[];
+   for(const [club,roster,goals] of [[home,getRoundRoster(home.id),hg],[away,getRoundRoster(away.id),ag]]){
+    for(let n=0;n<goals;n++){
+     const scorer=pickFromRoster(roster),assist=Math.random()<.68?pickFromRoster(roster,scorer?.id):null;
+     events.push({type:"goal",club_id:club.id,player_id:scorer?.id||null,secondary_player_id:assist?.id||null,minute:Math.floor(1+Math.random()*90)});
+    }
+    if(roster.length&&Math.random()<.55){
+     const cardPlayer=pickFromRoster(roster);
+     events.push({type:"yellow_card",club_id:club.id,player_id:cardPlayer?.id||null,minute:Math.floor(1+Math.random()*90)});
+    }
+   }
+   matchState={engine:"pc-round-sim-2.0",home_strength:hs,away_strength:as,events};
+   const {error:stateError}=await db.from("career_save_fixtures").update({match_state:matchState}).eq("id",fixture.id).eq("save_id",currentCareer.save.id);
+   if(stateError)throw new Error("No se pudo guardar la crónica simulada: "+stateError.message);
+   fixture.match_state=matchState;
+  }
+  const hg=Number(matchState.events.filter(event=>event.type==="goal"&&event.club_id===home.id).length),ag=Number(matchState.events.filter(event=>event.type==="goal"&&event.club_id===away.id).length);
+  for(const [club,opponent,scored,conceded] of [[home,away,hg,ag],[away,home,ag,hg]]){
+   const roster=getRoundRoster(club.id);
+   for(let i=0;i<roster.length;i+=10){
+    await Promise.all(roster.slice(i,i+10).map(async player=>{
+     const development={...(player.development||{})},applied=[...(development.careerMatchIds||[])];
+     if(applied.includes(fixture.id))return;
+     const seasonStats=[...(development.careerStats||[])],index=seasonStats.findIndex(row=>row.season===seasonKey);
+     const previous=index>=0?seasonStats[index]:{season:seasonKey,appearances:0,minutes:0,goals:0,assists:0,yellow_cards:0,average_rating:0};
+     const goals=matchState.events.filter(event=>event.type==="goal"&&event.player_id===player.id).length;
+     const assists=matchState.events.filter(event=>event.type==="goal"&&event.secondary_player_id===player.id).length;
+     const yellows=matchState.events.filter(event=>event.type==="yellow_card"&&event.player_id===player.id).length;
+     const won=scored>conceded,drawn=scored===conceded,rating=Math.max(4,Math.min(10,6+(won?.3:drawn?.1:-.3)+goals*1.1+assists*.55));
+     const appearances=Number(previous.appearances||0)+1;
+     const nextStats={season:seasonKey,appearances,minutes:Number(previous.minutes||0)+90,goals:Number(previous.goals||0)+goals,assists:Number(previous.assists||0)+assists,yellow_cards:Number(previous.yellow_cards||0)+yellows,average_rating:Number((((Number(previous.average_rating||0)*Number(previous.appearances||0))+rating)/appearances).toFixed(2))};
+     if(index>=0)seasonStats[index]=nextStats;else seasonStats.push(nextStats);
+     development.careerStats=seasonStats.slice(-12);
+     development.careerMatchIds=[...applied,fixture.id].slice(-2000);
+     const {error:playerError}=await db.from("career_save_players").update({development}).eq("id",player.id).eq("save_id",currentCareer.save.id);
+     if(playerError)throw new Error("No se pudieron guardar las estadísticas de "+player.player_name+": "+playerError.message);
+     player.development=development;
+    }));
+   }
+  }
+  const {error}=await db.from("career_save_fixtures").update({status:"finished",home_score:hg,away_score:ag,match_state}).eq("id",fixture.id).eq("save_id",currentCareer.save.id);
+  if(error)throw new Error("No se pudo cerrar el partido simulado: "+error.message);
+  await updateClub(home,hg,ag);await updateClub(away,ag,hg);
+  fixture.status="finished";fixture.home_score=hg;fixture.away_score=ag;fixture.match_state=matchState;count++;
  }
  return count;
 }
