@@ -1,11 +1,6 @@
 # Sincronización automática del calendario español tras configurar la clave RapidAPI.
 name: BDFutbol calendario español
 on:
-  push:
-    branches: [main]
-    paths:
-      - "sincronizar_bdfutbol.py"
-      - ".github/workflows/sincronizar-bdfutbol.yml"
   schedule:
     - cron: "15 5 1,11,21 * *"
   workflow_dispatch:
