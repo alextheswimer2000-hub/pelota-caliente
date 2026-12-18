@@ -753,7 +753,7 @@ async function openCareer(saveId){
   loadAllCareerRows("career_save_fixtures",saveId,"kickoff_at"),
   db.from("career_save_tactics").select("*").eq("save_id",saveId),
   db.from("career_save_transfer_offers").select("*").eq("save_id",saveId).order("created_at",{ascending:false}),
-  db.from("career_player_season_stats").select("*").eq("competition_slug",save.settings?.competition_slug||"").eq("season",save.settings?.source_season||"")
+  db.from("career_player_season_stats").select("player_id,appearances,goals,assists,average_rating").eq("competition_slug",save.settings?.competition_slug||"").eq("season",save.settings?.source_season||"")
  ]);
  const failed=[clubsResult,playersResult,fixturesResult,tacticsResult,offersResult,statsResult].find(x=>x.error);
  if(failed){$("workspaceContent").textContent="No se pudo cargar el despacho: "+failed.error.message;return}
