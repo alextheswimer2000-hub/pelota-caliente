@@ -1,4 +1,4 @@
-const CACHE_NAME="pelota-caliente-v7";
+const CACHE_NAME="pelota-caliente-v8";
 const APP_SHELL=[
  "./",
  "./index.html",
@@ -10,6 +10,7 @@ const APP_SHELL=[
 const DATA_FILES=new Set([
  "/noticias.json",
  "/datos_deportivos.json",
+ "/datos_proximos.json",
  "/datos_futbol_espanol.json",
  "/datos_clasificaciones.json",
  "/resumenes_editoriales.json"
