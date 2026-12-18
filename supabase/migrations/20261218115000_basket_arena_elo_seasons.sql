@@ -103,8 +103,10 @@ begin
   'games',games,'wins',wins,'losses',losses,'draws',draws) order by
   case division when 'Élite' then 1 when 'Platino' then 2 when 'Oro' then 3 when 'Plata' then 4 else 5 end,division_rank)
   filter(where division_rank<=10),'[]'::jsonb),
-  max(division_rank) filter(where user_id=v_user),max(division) filter(where user_id=v_user),
-  max(rating) filter(where user_id=v_user) into v_rows,v_my_rank,v_my_division,v_my_rating from ranked;
+  max(division_rank) filter(where user_id=v_user) into v_rows,v_my_rank from ranked;
+ select rating,case when rating>=1700 then 'Élite' when rating>=1500 then 'Platino' when rating>=1300 then 'Oro'
+  when rating>=1100 then 'Plata' else 'Bronce' end into v_my_rating,v_my_division
+ from public.basketball_duel_ratings where user_id=v_user;
  select coalesce(jsonb_agg(jsonb_build_object('rank',r.division_rank,'username',p.username,'rating',r.rating,
   'division',r.division,'games',r.games,'wins',r.wins,'reward_coins',r.reward_coins,'is_champion',r.is_champion,
   'claimed',r.claimed_at is not null) order by
