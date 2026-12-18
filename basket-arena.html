@@ -239,7 +239,8 @@ let streakPopTimer=null;function showStreakCelebration(value){const el=$('streak
 function updateShotUI(){const pct=shots?Math.round(score/shots*100):0;$("shotsCount").textContent=shots;$("accuracy").textContent=pct+"%";$("streak").textContent=streak;$("bestStreak").textContent=bestStreak;$("misses").textContent=misses;$("shotMeta").textContent=pct+"% ACIERTO";$("shotLabel").textContent=shots+" LANZAMIENTOS";$("focusScore").textContent=score;}
 function coords(e){const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height};}
 canvas.addEventListener('pointerdown',e=>{if(!running||ball)return;const p=coords(e);if(p.y>startY-170){drag=p;canvas.setPointerCapture(e.pointerId);drawCourt();}});
-canvas.addEventListener('pointermove',e=>{if(drag){drag=coords(e);drawCourt();}});
+let courtDrawRequest=0;function scheduleCourtDraw(){if(courtDrawRequest)return;courtDrawRequest=requestAnimationFrame(()=>{courtDrawRequest=0;drawCourt()});}
+canvas.addEventListener('pointermove',e=>{if(drag){drag=coords(e);scheduleCourtDraw();}});
 canvas.addEventListener('pointercancel',()=>{drag=null;if(running)drawCourt();});
 canvas.addEventListener('lostpointercapture',()=>{if(drag){drag=null;if(running)drawCourt();}});
 canvas.addEventListener('pointerup',e=>{if(!drag||!running)return;const p=coords(e),dy=Math.max(80,startY-p.y),vy=-Math.max(800,Math.min(1080,790+dy*.58)),disc=vy*vy-2*gravity*(startY-hoopY);const flight=(-vy+Math.sqrt(Math.max(100,disc)))/gravity;const aimX=Math.max(100,Math.min(860,p.x));const vx=(aimX-startX)/Math.max(.35,flight);ball={x:startX,y:startY,vx,vy,rot:0,r:23,checked:false,age:0};ballTrail=[];shotFeedback=null;playSound("shot");shots++;updateShotUI();saveDuelProgress();drag=null;$('tip').textContent='¡Lanzamiento en el aire!';drawCourt();});
