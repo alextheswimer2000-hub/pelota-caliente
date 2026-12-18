@@ -14,9 +14,10 @@ returns jsonb language plpgsql security definer set search_path='' as $$
 declare v_uid uuid:=auth.uid(); v_m public.basketball_duel_matches%rowtype; v_count integer; v_a integer; v_b integer; v_winner uuid;
 begin
  if v_uid is null then raise exception 'Inicia sesión.'; end if;
- if p_score<0 or p_shots<p_score or p_shots>125 or p_best_streak<0 or p_best_streak>p_score then raise exception 'Resultado no válido.'; end if;
+ if p_score<0 or p_shots<p_score or p_best_streak<0 or p_best_streak>p_score then raise exception 'Resultado no válido.'; end if;
  select * into v_m from public.basketball_duel_matches where id=p_match_id and v_uid in(player_one,player_two) for update;
  if not found then raise exception 'Enfrentamiento no encontrado.'; end if;
+ if p_shots>v_m.duration_seconds*2+5 then raise exception 'Número de lanzamientos no válido.'; end if;
  if v_m.status not in ('playing','completed') or v_m.start_at is null then raise exception 'El duelo todavía no ha comenzado.'; end if;
  if clock_timestamp()<v_m.start_at+make_interval(secs=>v_m.duration_seconds-3) then raise exception 'El tiempo de juego todavía no ha terminado.'; end if;
  if exists(select 1 from public.basketball_duel_results where match_id=p_match_id and user_id=v_uid) then raise exception 'Ya has enviado tu resultado.'; end if;
