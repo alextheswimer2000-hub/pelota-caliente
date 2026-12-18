@@ -74,7 +74,9 @@ function collectSideMetrics(node,side,output=[],seen=new Set(),prefix=""){
   if(["home","away","value","team","id","image_url","logo"].includes(key))continue;
   const path=prefix?prefix+"."+key:key;
   if(child&&typeof child==="object")collectSideMetrics(child,side,output,seen,path);
-  else if(typeof child==="number"||typeof child==="string")addMetric(output,seen,path,child);
+  else if(typeof child==="number"||typeof child==="string"){
+   if(!["name","label","key","title","stat_name","type","format_type","side","home","away","unit"].includes(key))addMetric(output,seen,path,child);
+  }
  }
  return output;
 }
