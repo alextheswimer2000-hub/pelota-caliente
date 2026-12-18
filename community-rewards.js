@@ -66,7 +66,7 @@
   });
   client.auth.onAuthStateChange((_event,session)=>{
    const next=session?.user?.id||null;
-   if(next!==userId){userId=next;if(userId)claim();else{setStatus("Inicia sesión para conseguir tus puntos diarios.");setText("community-daily-streak","0 días");setText("community-week-checkins","0/7 días");}}
+   if(next!==userId){userId=next;const button=el("community-roulette-spin");if(button){button.disabled=false;button.textContent="GIRAR RULETA GRATIS";}setText("community-roulette-result","");if(userId)claim();else{setStatus("Inicia sesión para conseguir tus puntos diarios.");setText("community-daily-streak","0 días");setText("community-week-checkins","0/7 días");}}
   });
  }
  window.addEventListener("pelota:supabase-ready",connect);
