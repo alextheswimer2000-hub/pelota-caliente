@@ -380,7 +380,13 @@ async function loadLeagues(){
  standings.replaceChildren();
  if(!session||!team){box.replaceChildren(node("div","empty","Inicia sesión y selecciona una competición para gestionar tus ligas."));return}
  box.replaceChildren(node("div","empty","Cargando tus ligas…"));
- const {data,error}=await db.from("league_members").select("league_id,league:fantasy_leagues(id,name,invite_code,competition_slug,is_public)") .eq("team_id",teamId);
+ let data,error;
+ try{
+  ({data,error}=await db.from("league_members").select("league_id,league:fantasy_leagues(id,name,invite_code,competition_slug,is_public)").eq("team_id",teamId));
+ }catch(loadError){
+  if(requestToken===competitionLoadToken&&team?.id===teamId&&competition===competitionSlug)box.replaceChildren(node("div","empty","No se pudieron cargar tus ligas. Comprueba tu conexión e inténtalo de nuevo."));
+  return;
+ }
  if(requestToken!==competitionLoadToken||team?.id!==teamId||competition!==competitionSlug)return;
  if(error){box.replaceChildren(node("div","empty","No se pudieron cargar las ligas: "+error.message));return}
  box.replaceChildren();
