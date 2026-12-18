@@ -225,7 +225,7 @@ main{max-width:1320px;padding:22px 28px 75px}
 <section class="section" id="debate"><div class="sectionhead"><h2>La porra de Pelota Caliente</h2><span>OPINA Y DEBATE</span></div><div class="panel"><h3>¿Cómo crees que quedará el próximo partido?</h3><p class="muted">Queremos que la comunidad participe: deja tu marcador, el partido y tu opinión.</p><div class="commentbox"><input id="partido" placeholder="Partido (ej. Real Madrid - Barcelona)"><input id="marcador" placeholder="Tu pronóstico (ej. 2-1)"><textarea id="opinion" placeholder="¿Por qué crees que acabará así?"></textarea><button id="enviar">Enviar mi pronóstico</button><small id="aviso">Este formulario es una maqueta local: todavía no publica comentarios para todos. Activaremos el muro público cuando configuremos el servicio de comunidad.</small></div></div></section>
 <section class="section" id="marcadores-directo"><div class="sectionhead"><h2>⚡ MARCADORES EN DIRECTO</h2><span>LIVE</span></div><div class="empty" id="live-scoreboard-status">Conexión de resultados en directo pendiente de un proveedor de datos verificados. No mostraremos resultados inventados.</div></section></main><footer><div class="brand">PELOTA <b>CALIENTE</b></div><p>Información, análisis y pasión por el deporte.</p><p>¿Eres una marca, empresa, club o medio y quieres colaborar con nosotros?</p><p><a href="./contacto.html" style="color:#ffbf47;font-weight:900">Contacto y colaboraciones</a> · <a href="./criterios-editoriales.html" style="color:#ffbf47;font-weight:900">Criterios editoriales</a> · <a href="mailto:Pelotacaliente.contacto@gmail.com" style="color:#ffbf47;font-weight:900">Pelotacaliente.contacto@gmail.com</a></p><p>© 2026 Pelota Caliente · Las predicciones son estimaciones editoriales, no garantías.</p></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
+<button class="live-chat-launcher" id="live-chat-launcher" type="button" aria-expanded="false">● CHAT EN DIRECTO</button><aside class="live-chat-panel" id="live-chat-panel" aria-hidden="true"><div class="live-chat-head"><strong>COMUNIDAD PELOTA CALIENTE</strong><button id="live-chat-close" type="button">✕</button></div><div class="live-chat-messages" id="live-chat-messages"><div class="live-chat-empty">Abriendo conversación…</div></div><form class="live-chat-form" id="live-chat-form"><input id="live-chat-input" maxlength="500" placeholder="Escribe un mensaje…" aria-label="Escribe un mensaje"><button>ENVIAR</button></form><div class="live-chat-note" id="live-chat-note">Inicia sesión para participar.</div></aside><script>
 const statusBox=document.getElementById("status");
 function card(n){const a=document.createElement("article");const comp=(n.competicion||"general").toLowerCase();a.className="card comp-"+comp;const badge=document.createElement("div");badge.className="competition-badge";badge.textContent=({"champions":"UEFA CHAMPIONS LEAGUE","premier":"PREMIER LEAGUE","laliga":"LALIGA","seriea":"SERIE A","bundesliga":"BUNDESLIGA","ligue1":"LIGUE 1","europa-league":"EUROPA LEAGUE","conference":"CONFERENCE LEAGUE","argentina":"FÚTBOL ARGENTINO","ligamx":"LIGA MX","nba":"NBA","baloncesto":"BALONCESTO","fichajes":"MERCADO DE FICHAJES","internacional":"INTERNACIONAL"}[comp]||"ACTUALIDAD DEPORTIVA");if(n.imagen){const img=document.createElement("img");img.src=n.imagen;img.alt="";img.loading="lazy";img.decoding="async";img.onerror=()=>img.remove();a.append(img)}const t=document.createElement("div");t.className="tag";t.textContent=n.medio||n.categoria||"Deportes";const h=document.createElement("h3");h.textContent=n.titulo||"Noticia deportiva";const s=document.createElement("p");s.className="summary";s.textContent=n.resumen?("Resumen: "+n.resumen):"Esta fuente no ha proporcionado una descripción ampliada de la noticia. Consulta el medio original para conocer todos los detalles.";const m=document.createElement("div");m.className="meta";m.textContent=n.fecha?new Date(n.fecha).toLocaleString("es-ES"):"Última hora";a.append(badge,t,h,s,m);const href=safeLink(n.enlace);if(href){const link=document.createElement("a");link.className="read-more";link.href=href;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Leer la noticia completa en "+(n.medio||"la fuente original")+" ↗";a.append(link)}return a}
 function paint(id,arr){const el=document.getElementById(id);el.replaceChildren();if(!arr.length){const e=document.createElement("div");e.className="empty";e.textContent="Todavía no hay noticias en esta sección.";el.append(e);return}arr.forEach(n=>el.append(card(n)))}
@@ -387,4 +387,51 @@ if(accountClient){accountClient.auth.getSession().then(({data})=>{if(data.sessio
 loadFavoriteTeamOnHome().then(()=>load());loadMatches();
 window.setInterval(()=>{if(!document.hidden)load()},5*60*1000);
 (()=>{const s=accountClient,p=document.getElementById("live-chat-panel"),b=document.getElementById("live-chat-launcher"),l=document.getElementById("live-chat-messages"),f=document.getElementById("live-chat-form"),i=document.getElementById("live-chat-input"),n=document.getElementById("live-chat-note");if(!s)return;let ch,loaded=false;function add(m){if(l.querySelector(".live-chat-empty"))l.replaceChildren();if(l.querySelector('[data-id="'+m.id+'"]'))return;const a=document.createElement("article");a.className="live-chat-msg";a.dataset.id=m.id;const name=document.createElement("b"),time=document.createElement("time"),msg=document.createElement("p");name.textContent=m.display_name||"Aficionado";time.textContent=new Date(m.created_at).toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit"});msg.textContent=m.message;a.append(name,time,msg);l.append(a);l.scrollTop=l.scrollHeight;while(l.children.length>70)l.firstElementChild.remove()}async function load(){const {data,error}=await s.from("live_chat_messages").select("id,display_name,message,created_at").order("created_at",{ascending:false}).limit(50);l.replaceChildren();if(error){l.textContent="No se ha podido cargar el chat.";return}(data||[]).reverse().forEach(add);if(!data?.length)l.innerHTML='<div class="live-chat-empty">¡Sé el primero en comentar!</div>';loaded=true}function open(v){p.classList.toggle("open",v);p.setAttribute("aria-hidden",String(!v));b.setAttribute("aria-expanded",String(v));if(v){if(!loaded)load();if(!ch)ch=s.channel("pelota-caliente-chat").on("postgres_changes",{event:"INSERT",schema:"public",table:"live_chat_messages"},x=>add(x.new)).subscribe();i.focus()}}b.addEventListener("click",()=>open(!p.classList.contains("open")));document.getElementById("live-chat-close").addEventListener("click",()=>open(false));f.addEventListener("submit",async e=>{e.preventDefault();const message=i.value.trim();if(!message)return;const {data:{user}}=await s.auth.getUser();if(!user){n.textContent="Inicia sesión para escribir en el chat.";accountShow();return}const btn=f.querySelector("button");btn.disabled=true;const display_name=(user.user_metadata?.display_name||user.email?.split("@")[0]||"Aficionado").slice(0,32);const {error}=await s.from("live_chat_messages").insert({user_id:user.id,display_name,message});btn.disabled=false;if(error){n.textContent="No se pudo enviar: "+error.message;return}i.value="";n.textContent="Mensaje enviado."})})();
-</script><button class="live-chat-launcher" id="live-chat-launcher" type="button" aria-expanded="false">● CHAT EN DIRECTO</button><aside class="live-chat-panel" id="live-chat-panel" aria-hidden="true"><div class="live-chat-head"><strong>COMUNIDAD PELOTA CALIENTE</strong><button id="live-chat-close" type="button">✕</button></div><div class="live-chat-messages" id="live-chat-messages"><div class="live-chat-empty">Abriendo conversación…</div></div><form class="live-chat-form" id="live-chat-form"><input id="live-chat-input" maxlength="500" placeholder="Escribe un mensaje…" aria-label="Escribe un mensaje"><button>ENVIAR</button></form><div class="live-chat-note" id="live-chat-note">Inicia sesión para participar.</div></aside></body></html>
+
+// Marcadores: consulta al servidor de Supabase; la clave del proveedor nunca llega al navegador.
+(()=>{
+ const box=document.getElementById("live-scoreboard-status");
+ const base="https://dhqyayfjthubyauxfndv.supabase.co/functions/v1/live-scores";
+ const key="sb_publishable_s1ArZIg0iegOt8P9fMtosQ_6mXC48ls";
+ const esc=s=>String(s??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+ const stateLabel=s=>({LIVE:"EN JUEGO",HT:"DESCANSO",FT:"FINAL",AET:"PRÓRROGA",PEN:"PENALTIS",NS:"PRÓXIMO"}[String(s||"").toUpperCase()]||String(s||""));
+ function fixtureCard(m){
+  const home=m.home_team||m.homeTeam||m.home?.name||"Local",away=m.away_team||m.awayTeam||m.away?.name||"Visitante";
+  const hs=m.home_score??m.goals?.home??"-",as=m.away_score??m.goals?.away??"-";
+  const status=m.status||m.status_short||"";
+  const minute=m.minute||m.elapsed||"";
+  const id=m.id||m.fixture_id;
+  return '<article class="live-match-card" style="padding:13px;margin:9px 0;border:1px solid var(--line);border-radius:12px;background:#ffffff06"><div style="display:flex;justify-content:space-between;gap:8px;font-size:10px;color:#ffbf47"><b>'+esc(m.league_name||m.competition||m.league?.name||"FÚTBOL")+'</b><span>'+esc(stateLabel(status))+(minute?" · "+esc(minute):"")+'</span></div><div style="display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin-top:12px;text-align:center"><b>'+esc(home)+'</b><strong style="font-size:22px">'+esc(hs)+' - '+esc(as)+'</strong><b>'+esc(away)+'</b></div><button type="button" class="live-match-events" data-fixture="'+esc(id)+'" style="margin-top:10px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#ffffff08;color:inherit;font-size:10px">VER ACONTECIMIENTOS</button><div class="live-match-timeline" id="live-events-'+esc(id)+'" hidden></div></article>';
+ }
+ async function loadScores(){
+  if(!box)return;
+  try{
+   const response=await fetch(base+"?date="+new Date().toISOString().slice(0,10),{headers:{apikey:key,Accept:"application/json"}});
+   const data=await response.json();
+   if(!response.ok){box.textContent=data.error||"El proveedor de resultados aún no está configurado.";return}
+   const matches=Array.isArray(data.fixtures)?data.fixtures:Array.isArray(data.data)?data.data:[];
+   const live=matches.filter(m=>["LIVE","1H","2H","HT","ET","PEN","INPLAY"].includes(String(m.status||m.status_short||"").toUpperCase()));
+   const ordered=[...live,...matches.filter(m=>!live.includes(m))];
+   if(!ordered.length){box.innerHTML='<p class="empty">No hay partidos programados para hoy.</p>';return}
+   box.innerHTML=ordered.map(fixtureCard).join("")+'<p style="font-size:9px;color:#929bad">Datos: SportAPI · Actualización automática cada 60 segundos.</p>';
+  }catch(e){box.textContent="No se ha podido actualizar el marcador. Reintentaremos automáticamente."}
+ }
+ box?.addEventListener("click",async e=>{
+  const button=e.target.closest(".live-match-events");if(!button)return;
+  const id=button.dataset.fixture,target=document.getElementById("live-events-"+id);if(!id||!target)return;
+  if(!target.hidden){target.hidden=true;return}
+  target.hidden=false;target.textContent="Cargando acontecimientos…";button.disabled=true;
+  try{
+   const response=await fetch(base+"?fixture="+encodeURIComponent(id),{headers:{apikey:key,Accept:"application/json"}});
+   const data=await response.json();if(!response.ok)throw new Error(data.error||"No disponible");
+   const fixture=data.fixture||data;
+   const events=fixture.events||data.events||[];
+   if(!events.length){target.textContent="Todavía no hay acontecimientos disponibles para este partido."}
+   else target.innerHTML=events.map(ev=>'<div style="padding:7px 0;border-top:1px solid var(--line);font-size:11px"><b>'+esc(ev.minute||ev.time||"")+'′</b> · '+esc(ev.event_type||ev.type||"Acontecimiento")+' · '+esc(ev.player_name||ev.player||"")+'</div>').join("");
+  }catch(err){target.textContent=err.message||"No se pudo cargar la cronología."}
+  finally{button.disabled=false}
+ });
+ loadScores();window.setInterval(()=>{if(!document.hidden)loadScores()},60000);
+})();
+
+</script></body></html>
