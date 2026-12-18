@@ -339,6 +339,23 @@ resumenes_editoriales_anteriores = {
     for item in datos_anteriores.get("noticias", [])
     if isinstance(item, dict) and item.get("enlace") and item.get("resumen_propio")
 }
+
+# Registro editorial independiente: permite añadir resúmenes sin tocar el recolector.
+try:
+    with open("resumenes_editoriales.json", "r", encoding="utf-8") as archivo_editorial:
+        registro_editorial = json.load(archivo_editorial)
+except (OSError, json.JSONDecodeError):
+    registro_editorial = {"resumenes": []}
+
+resumenes_aprobados = {}
+for item in registro_editorial.get("resumenes", []):
+    if not isinstance(item, dict):
+        continue
+    enlace = str(item.get("enlace", "")).strip()
+    texto = re.sub(r"\\s+", " ", str(item.get("resumen_propio", ""))).strip()
+    if enlace.startswith(("https://", "http://")) and 80 <= len(texto) <= 450:
+        resumenes_aprobados[enlace] = texto
+
 alertas_anteriores = datos_anteriores.get("historial_alertas", [])
 if not isinstance(alertas_anteriores, list):
     alertas_anteriores = []
@@ -412,7 +429,7 @@ for fuente in FUENTES:
             medio_publicacion = fuente_publicacion(entrada, medio)
             enlace_original = enlace_publicacion(enlace)
             titular = titular_breve(titulo)
-            resumen_propio = resumenes_editoriales_anteriores.get(enlace_original)
+            resumen_propio = resumenes_aprobados.get(enlace_original) or resumenes_editoriales_anteriores.get(enlace_original)
 
             noticia = {
                 "titulo": titular,
@@ -514,10 +531,27 @@ noticias.sort(key=lambda noticia: noticia["fecha"], reverse=True)
 
 noticias = noticias[:100]
 
+# Cola editorial: prioriza actualidad y deja fuera lo que ya tiene resumen aprobado.
+cola_editorial = [
+    {
+        "titulo": noticia.get("titulo", ""),
+        "medio": noticia.get("medio", ""),
+        "enlace": noticia.get("enlace", ""),
+        "fecha": noticia.get("fecha"),
+        "competicion": noticia.get("competicion", ""),
+        "deporte": noticia.get("deporte", ""),
+        "estado": "pendiente_de_redaccion"
+    }
+    for noticia in noticias
+    if not noticia.get("resumen_propio")
+][:20]
+
 datos = {
     "ultima_actualizacion": datetime.now(timezone.utc).isoformat(),
     "total_noticias": len(noticias),
-        "duplicados_descartados": descartadas_duplicadas,
+    "total_con_resumen_propio": sum(1 for noticia in noticias if noticia.get("resumen_propio")),
+    "pendientes_de_resumen": sum(1 for noticia in noticias if not noticia.get("resumen_propio")),
+    "duplicados_descartados": descartadas_duplicadas,
     "sin_fecha_descartadas": descartadas_sin_fecha,
     "fuentes": estadisticas,
     "incidencias_activas": incidencias_activas,
@@ -528,8 +562,17 @@ datos = {
 with open("noticias.json", "w", encoding="utf-8") as archivo:
     json.dump(datos, archivo, ensure_ascii=False, indent=2)
 
+with open("cola_editorial.json", "w", encoding="utf-8") as archivo:
+    json.dump({
+        "ultima_actualizacion": datetime.now(timezone.utc).isoformat(),
+        "total_pendientes": len(cola_editorial),
+        "instrucciones": "Redactar 2-3 frases originales tras contrastar la publicación enlazada. No copiar el RSS ni inventar datos.",
+        "noticias": cola_editorial
+    }, archivo, ensure_ascii=False, indent=2)
+
 print("--------------------------------")
 print(f"Total de noticias: {len(noticias)}")
-print(f"Noticias con fotografía: {datos['total_con_imagen']}")
+print(f"Con resumen propio: {datos['total_con_resumen_propio']}")
+print(f"Pendientes de resumen: {datos['pendientes_de_resumen']}")
 print(f"Noticias descartadas por no tener fecha verificable: {descartadas_sin_fecha}")
 print("--------------------------------")
