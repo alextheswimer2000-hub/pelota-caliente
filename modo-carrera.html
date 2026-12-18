@@ -1986,9 +1986,23 @@ function poisson(lambda){
  const limit=Math.exp(-lambda);let k=0,p=1;do{k++;p*=Math.random()}while(p>limit&&k<10);return k-1;
 }
 let liveMatch=null,liveMatchStarting=false;
+const LIVE_MATCH_SNAPSHOT_KEY="pelota-caliente-live-match";
+function persistLiveMatchSnapshot(){
+ try{
+  if(!liveMatch||liveMatch.finished){localStorage.removeItem(LIVE_MATCH_SNAPSHOT_KEY);return}
+  localStorage.setItem(LIVE_MATCH_SNAPSHOT_KEY,JSON.stringify({
+   fixtureId:liveMatch.fixture?.id||null,minute:liveMatch.minute,
+   homeGoals:liveMatch.homeGoals,awayGoals:liveMatch.awayGoals,
+   events:liveMatch.events,substitutions:liveMatch.substitutions,savedAt:Date.now()}));
+ }catch{}
+}
+window.addEventListener("beforeunload",event=>{
+ if(liveMatch&&!liveMatch.finished&&liveMatch.minute>0){persistLiveMatchSnapshot();event.preventDefault();event.returnValue="";}
+});
 function addMatchEvent(type,minute,clubId,text,playerId=null,secondaryPlayerId=null){
  liveMatch.events.push({type,minute,clubId,text,playerId,secondaryPlayerId,createdAt:Date.now()});
  if(type==="goal"){if(clubId===liveMatch.home.id)liveMatch.homeGoals++;else liveMatch.awayGoals++;}
+ persistLiveMatchSnapshot();
 }
 function matchPlayerStamina(player){
  const value=liveMatch?.staminaByPlayer?.get(String(player?.id));
@@ -2591,13 +2605,13 @@ async function finishInteractiveMatch(){
   const seasonTransition=await advanceSeasonIfComplete();
   if(!seasonTransition?.advanced&&!seasonTransition?.completed)await db.from("career_saves").update({game_date:m.fixture.kickoff_at.slice(0,10)}).eq("id",currentCareer.save.id);
   const transitionText=seasonTransition?.completed?" La carrera ha completado sus "+seasonTransition.horizon+" temporadas.":seasonTransition?.advanced?" Comienza "+seasonTransition.season+": han llegado nuevas generaciones de futbolistas y se han actualizado las plantillas.":"";
-  m.finished=true;m.finishing=false;
+  m.finished=true;m.finishing=false;try{localStorage.removeItem(LIVE_MATCH_SNAPSHOT_KEY)}catch{}
   const allMatchPlayers=[...new Map([...m.squadsByClub.values()].flat().map(player=>[String(player.id),player])).values()];
   const reportPlayers=allMatchPlayers.filter(player=>Number(m.playerMinutes?.get(String(player.id))||0)>0).map(player=>{const events=m.events.filter(event=>String(event.playerId)===String(player.id)),goals=events.filter(event=>event.type==="goal").length,assists=m.events.filter(event=>event.type==="goal"&&String(event.secondaryPlayerId)===String(player.id)).length,yellows=events.filter(event=>event.type==="yellow_card").length,tackles=events.filter(event=>event.type==="tackle").length,interceptions=events.filter(event=>event.type==="interception").length,saves=events.filter(event=>event.type==="save").length,minutes=Number(m.playerMinutes.get(String(player.id))||0),stamina=Number(m.staminaByPlayer.get(String(player.id))??100),teamWin=(player.club_id===m.home.id?m.homeGoals>m.awayGoals:m.awayGoals>m.homeGoals),teamDraw=m.homeGoals===m.awayGoals,rating=Math.max(4,Math.min(10,Number((6+(teamWin?.25:teamDraw?.1:-.25)+goals*1.15+assists*.65+tackles*.18+interceptions*.2+saves*.35-yellows*.35+(stamina-70)*.008).toFixed(1))));return {id:String(player.id),name:player.player_name||"Jugador",club:player.club_id===m.home.id?m.home.club_name:m.away.club_name,photo:player.photo_url||"",minutes,goals,assists,yellows,tackles,interceptions,saves,rating};}).sort((a,b)=>b.rating-a.rating);
   const eventCount=(clubId,type)=>m.events.filter(event=>event.clubId===clubId&&event.type===type).length;
   const reportStats=[{label:"Goles",home:m.homeGoals,away:m.awayGoals},{label:"Ocasiones",home:eventCount(m.home.id,"chance"),away:eventCount(m.away.id,"chance")},{label:"Tarjetas amarillas",home:eventCount(m.home.id,"yellow_card"),away:eventCount(m.away.id,"yellow_card")},{label:"Entradas",home:eventCount(m.home.id,"tackle"),away:eventCount(m.away.id,"tackle")},{label:"Intercepciones",home:eventCount(m.home.id,"interception"),away:eventCount(m.away.id,"interception")},{label:"Paradas",home:eventCount(m.home.id,"save"),away:eventCount(m.away.id,"save")},{label:"Sustituciones",home:m.userClub.id===m.home.id?m.substitutions.length:0,away:m.userClub.id===m.away.id?m.substitutions.length:0}];
   m.report={players:reportPlayers,mvp:reportPlayers[0]||null,home:{goals:m.homeGoals},away:{goals:m.awayGoals},stats:reportStats,transitionText};
-  m.finished=true;m.finishing=false;stopMatchClock();await renderLiveMatch();
+  m.finished=true;m.finishing=false;try{localStorage.removeItem(LIVE_MATCH_SNAPSHOT_KEY)}catch{}stopMatchClock();await renderLiveMatch();
  }catch(error){m.finishing=false;await renderLiveMatch();alert("El resultado está guardado, pero faltan actualizaciones de la jornada. Puedes reintentar sin duplicar los resultados ya procesados: "+error.message);}
 }
 const FORMATION_SLOTS={"4-3-3":["POR","DFC","DFC","DFC","DFC","MC","MC","MC","DC","DC","DC"],"4-2-3-1":["POR","DFC","DFC","DFC","DFC","MC","MC","MC","MC","MC","DC"],"4-4-2":["POR","DFC","DFC","DFC","DFC","MC","MC","MC","MC","DC","DC"],"3-5-2":["POR","DFC","DFC","DFC","MC","MC","MC","MC","MC","DC","DC"],"3-4-3":["POR","DFC","DFC","DFC","MC","MC","MC","MC","DC","DC","DC"],"5-3-2":["POR","DFC","DFC","DFC","DFC","DFC","MC","MC","MC","DC","DC"],"4-1-4-1":["POR","DFC","DFC","DFC","DFC","MC","MC","MC","MC","MC","DC"]};
