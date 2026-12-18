@@ -199,16 +199,12 @@ def main():
     if not KEY:
         raise RuntimeError("Falta el secreto BDFUTBOL_RAPIDAPI_KEY en GitHub.")
     calendar_year = int(os.getenv("CALENDAR_YEAR", SEASON))
-    year_start = date(calendar_year, 1, 1)
-    year_end = date(calendar_year, 12, 31)
-    windows = []
-    cursor = year_start
-    while cursor <= year_end:
-        window_end = min(cursor + timedelta(days=30), year_end)
-        windows.append((cursor, window_end))
-        cursor = window_end + timedelta(days=1)
-    print(f"CALENDARIO BDFUTBOL {calendar_year} · {len(windows)} ventanas (máximo 31 días):",
-          " | ".join(f"{start.isoformat()} a {end.isoformat()}" for start, end in windows))
+    season_start = date(int(SEASON), 7, 1)
+    season_end = date(int(SEASON) + 1, 6, 30)
+    # BDFutbol admite consultar una competición y temporada completas;
+    # así evitamos gastar una petición por cada ventana mensual.
+    windows = [(None, None)]
+    print(f"CALENDARIO BDFUTBOL · TEMPORADA {SEASON}-{str(int(SEASON)+1)[-2:]} · consulta completa")
     rows, errors, successful = [], [], []
     seen = set()
 
@@ -227,14 +223,16 @@ def main():
             page = 1
             while True:
                 try:
-                    payload = get_json("/matches", {
+                    params = {
                         "competition": code,
                         "season": SEASON,
-                        "date_from": start.isoformat(),
-                        "date_to": end.isoformat(),
                         "page": page,
                         "limit": LIMIT,
-                    })
+                    }
+                    if start and end:
+                        params["date_from"] = start.isoformat()
+                        params["date_to"] = end.isoformat()
+                    payload = get_json("/matches", params)
                     batch = extract_rows(payload)
                     for item in batch:
                         normalized = normalize(item, code, label)
@@ -288,7 +286,7 @@ def main():
         "proveedor": "BDFutbol vía RapidAPI",
         "temporada": SEASON,
         "anio_calendario_consultado": calendar_year,
-        "rango_consultado": {"desde": year_start.isoformat(), "hasta": year_end.isoformat()},
+        "rango_consultado": {"desde": season_start.isoformat(), "hasta": season_end.isoformat()},
         "competiciones_consultadas": successful,
         "peticiones_realizadas": calls,
         "errores": errors,
