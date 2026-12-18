@@ -1201,9 +1201,14 @@ async function simulateNextMatch(){
  const userClub=currentCareer.managerClub;
  if(!home||!away||!userClub){liveMatchStarting=false;return}
  const tactics=currentCareer.tactics.find(t=>t.club_id===userClub.id)||{};
+ const matchSquads=new Map([[home.id,[]],[away.id,[]]]);
+ for(const player of currentCareer.players){
+  const squad=matchSquads.get(player.club_id);
+  if(squad)squad.push(player);
+ }
  const rostersByClub=new Map();
  for(const club of [home,away]){
-  const squad=currentCareer.players.filter(player=>player.club_id===club.id);
+  const squad=matchSquads.get(club.id)||[];
   if(club.id===userClub.id){
    const selectedIds=new Set((tactics.lineup?.slots||[]).map(slot=>slot.player_id).filter(Boolean));
    const selected=squad.filter(player=>selectedIds.has(player.id));
