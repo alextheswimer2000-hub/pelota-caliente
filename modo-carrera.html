@@ -1152,7 +1152,7 @@ async function simulateNextMatch(){
  liveMatch={fixture,home,away,userClub,minute:0,homeGoals:0,awayGoals:0,
   homeStrength:matchStrength(home.id,true),awayStrength:matchStrength(away.id,false),
   momentum:0,tactics,rostersByClub,events:[],decisions:[],pending:null,finished:false,
-  decisionMinutes:[20,45,65,80]};
+  decisionMinutes:[20,45,65,80],finishing:false,fullTimeEventAdded:false,eventsPersisted:false,decisionsPersisted:false,fixturePersisted:false};
  addMatchEvent("chance",0,null,"El árbitro señala el inicio. ¡Comienza el partido!");
  liveMatchStarting=false;
  await renderLiveMatch();
@@ -1429,18 +1429,20 @@ async function advanceSeasonIfComplete(){
 }
 
 async function finishInteractiveMatch(){
- const m=liveMatch;if(!m||m.finished)return;
- m.finished=true;addMatchEvent("full_time",90,null,"🏁 Final del encuentro. "+m.home.club_name+" "+m.homeGoals+" - "+m.awayGoals+" "+m.away.club_name+".");
+ const m=liveMatch;if(!m||m.finished||m.finishing)return;
+ m.finishing=true;
+ if(!m.fullTimeEventAdded){addMatchEvent("full_time",90,null,"🏁 Final del encuentro. "+m.home.club_name+" "+m.homeGoals+" - "+m.awayGoals+" "+m.away.club_name+".");m.fullTimeEventAdded=true;}
  const eventRows=m.events.filter(e=>["goal","yellow_card","chance","half_time","full_time","tactical"].includes(e.type)).map(e=>({
   save_id:currentCareer.save.id,fixture_id:m.fixture.id,minute:e.minute,event_type:e.type,club_id:e.clubId,
   player_id:e.playerId||null,secondary_player_id:e.secondaryPlayerId||null,
   details:{text:e.text,home_score:m.homeGoals,away_score:m.awayGoals,engine:"pc-match-engine-2.0"}
  }));
  const decisionRows=m.decisions.map(d=>({save_id:currentCareer.save.id,fixture_id:m.fixture.id,minute:d.minute,decision_type:d.decision_type,prompt:d.prompt,options:d.options,selected_option:d.selected_option,applied_effects:d.applied_effects}));
- if(eventRows.length){const {error}=await db.from("career_save_match_events").insert(eventRows);if(error){alert("No se pudieron guardar los eventos del partido: "+error.message);return;}}
- if(decisionRows.length){const {error}=await db.from("career_save_match_decisions").insert(decisionRows);if(error){alert("No se pudieron guardar tus decisiones: "+error.message);return;}}
- const {error:fixtureError}=await db.from("career_save_fixtures").update({status:"finished",home_score:m.homeGoals,away_score:m.awayGoals,match_state:{engine:"pc-match-engine-2.0",decisions:m.decisions,events:m.events}}).eq("id",m.fixture.id);
- if(fixtureError){alert("No se pudo guardar el resultado: "+fixtureError.message);return;}
+ if(eventRows.length&&!m.eventsPersisted){const {error}=await db.from("career_save_match_events").insert(eventRows);if(error){m.finishing=false;await renderLiveMatch();alert("No se pudieron guardar los eventos del partido: "+error.message);return;}m.eventsPersisted=true;}
+ if(decisionRows.length&&!m.decisionsPersisted){const {error}=await db.from("career_save_match_decisions").insert(decisionRows);if(error){m.finishing=false;await renderLiveMatch();alert("No se pudieron guardar tus decisiones: "+error.message);return;}m.decisionsPersisted=true;}
+ if(!m.fixturePersisted){const {error:fixtureError}=await db.from("career_save_fixtures").update({status:"finished",home_score:m.homeGoals,away_score:m.awayGoals,match_state:{engine:"pc-match-engine-2.0",decisions:m.decisions,events:m.events}}).eq("id",m.fixture.id);
+ if(fixtureError){m.finishing=false;await renderLiveMatch();alert("No se pudo guardar el resultado: "+fixtureError.message);return;}m.fixturePersisted=true;}
+ m.finished=true;m.finishing=false;
  const updateClub=async(team,scored,conceded)=>{
   const win=scored>conceded,draw=scored===conceded;
   const isUserHome=team.id===m.userClub.id&&m.home.id===team.id;
