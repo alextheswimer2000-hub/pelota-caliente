@@ -511,10 +511,12 @@ async function commonsMatchPhoto(match,card,info){const local=match.local||match
 }
 async function load(){
  try{
-  const r=await fetch("./noticias.json",{cache:"no-cache"});
+  const [r,rf]=await Promise.all([fetch("./noticias.json",{cache:"no-cache"}),fetch("./datos_fichajes.json",{cache:"no-cache"}).catch(()=>null)]);
   if(!r.ok)throw Error("RSS");
   const d=await r.json(),ahora=Date.now(),antiguedadMaxima=30*24*60*60*1000;
-  const origen=Array.isArray(d)?d:(d.noticias||[]);
+  let fichajes=[];
+  try{if(rf&&rf.ok){const df=await rf.json();fichajes=Array.isArray(df)?df:(df.noticias||[]);}}catch{}
+  const origen=[...fichajes,...(Array.isArray(d)?d:(d.noticias||[]))];
   const all=origen.filter(n=>{const fecha=Date.parse(n.fecha||"");return Number.isFinite(fecha)&&fecha<=ahora&&ahora-fecha<=antiguedadMaxima});
   if(!all.length)throw Error("Sin noticias");
   all.sort((a,b)=>(Date.parse(b.fecha)||0)-(Date.parse(a.fecha)||0));
