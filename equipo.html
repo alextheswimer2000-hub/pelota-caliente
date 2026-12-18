@@ -97,7 +97,7 @@ async function loadTeamMatchHistory(link){
  const root=$("matchHistory");
  root.innerHTML='<div class="match-empty">Consultando resultados y estadísticas de cada encuentro…</div>';
  const {data,error}=await db.from("career_club_match_history")
-  .select("provider_match_id,match_date,round_label,team_side,team_name,opponent_name,score_for,score_against,match_status,team_stats,advanced_stats,source,source_updated_at")
+  .select("provider_match_id,match_date,round_label,team_side,team_name,opponent_name,score_for,score_against,match_status,team_stats,advanced_stats,source,source_type,source_updated_at")
   .eq("club_id",club.id).eq("competition_slug",link.competition_slug).eq("season",link.season)
   .order("match_date",{ascending:false}).range(0,99);
  if(error)throw error;
@@ -120,7 +120,8 @@ async function loadTeamMatchHistory(link){
   card.append(top,opponent,result);
   if(available.length)card.append(metrics);
   else card.append(el("div","match-foot","El resultado está registrado. No hay métricas detalladas disponibles para este encuentro en la fuente consultada."));
-  card.append(el("div","match-foot","Fuente: "+(row.source||"PitchAPI")+" · Proveedor externo · Partido: "+row.provider_match_id));
+  const sourceKind=row.source_type==="official"?"Fuente oficial":"Proveedor externo";
+  card.append(el("div","match-foot","Fuente: "+(row.source||"PitchAPI")+" · "+sourceKind+" · Partido: "+row.provider_match_id));
   root.append(card);
  });
 }
