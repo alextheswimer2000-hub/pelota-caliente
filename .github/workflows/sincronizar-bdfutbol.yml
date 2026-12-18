@@ -52,7 +52,16 @@ jobs:
               echo "Los datos españoles no han cambiado."
             else
               git commit -m "Actualizar calendario de fútbol español"
-              git push
+              for intento in 1 2 3; do
+                git pull --rebase origin main
+                if git push origin HEAD:main; then
+                  exit 0
+                fi
+                echo "Reintentando publicación (intento $intento de 3)..."
+                sleep 2
+              done
+              echo "No se pudieron publicar los datos tras 3 intentos."
+              exit 1
             fi
           else
             echo "Aún no hay datos BDFutbol que guardar."
