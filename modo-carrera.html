@@ -2055,17 +2055,19 @@ async function renderLiveMatch(){
  if(m.pending){
   decision='<div class="match-decision"><h3>'+m.pending.title+'</h3><p class="workspace-note">'+m.pending.prompt+'</p><div class="match-choice">'+m.pending.options.map(o=>'<button data-match-choice="'+o.id+'"><strong>'+escapeHtml(o.label)+'</strong><small>'+escapeHtml(o.description||"")+'</small></button>').join("")+'</div></div>';
  }
- const latestMoment=[...m.events].reverse().find(e=>["goal","chance","yellow_card","half_time","full_time"].includes(e.type)&&(!e.createdAt||Date.now()-e.createdAt<4200));
- const momentClass=latestMoment?.type==="goal"?"moment-goal":latestMoment?.type==="chance"?"moment-chance":latestMoment?.type==="yellow_card"?"moment-card":latestMoment?.type==="half_time"?"moment-break":"";
- const momentLabel=latestMoment?.type==="goal"?"¡GOOOOOOL!":latestMoment?.type==="chance"?"¡OCASIÓN!":latestMoment?.type==="yellow_card"?"TARJETA AMARILLA":latestMoment?.type==="half_time"?"DESCANSO":latestMoment?.type==="full_time"?"FINAL DEL PARTIDO":"";
+ const latestMoment=[...m.events].reverse().find(e=>["goal","chance","yellow_card","substitution","half_time","full_time"].includes(e.type)&&(!e.createdAt||Date.now()-e.createdAt<4200));
+ const momentClass=latestMoment?.type==="goal"?"moment-goal":latestMoment?.type==="chance"?"moment-chance":latestMoment?.type==="yellow_card"?"moment-card":latestMoment?.type==="substitution"?"moment-substitution":latestMoment?.type==="half_time"?"moment-break":"";
+ const momentLabel=latestMoment?.type==="goal"?"¡GOOOOOOL!":latestMoment?.type==="chance"?"¡OCASIÓN!":latestMoment?.type==="yellow_card"?"TARJETA AMARILLA":latestMoment?.type==="substitution"?"CAMBIO":latestMoment?.type==="half_time"?"DESCANSO":latestMoment?.type==="full_time"?"FINAL DEL PARTIDO":"";
  const momentTeam=latestMoment?.clubId===m.home.id?m.home.club_name:latestMoment?.clubId===m.away.id?m.away.club_name:"";
- const findMatchPlayer=id=>id?[...(m.rostersByClub.get(m.home.id)||[]),...(m.rostersByClub.get(m.away.id)||[])].find(p=>String(p.id)===String(id)):null;
+ const findMatchPlayer=id=>id?[...(m.squadsByClub?.get(m.home.id)||m.rostersByClub.get(m.home.id)||[]),...(m.squadsByClub?.get(m.away.id)||m.rostersByClub.get(m.away.id)||[])].find(p=>String(p.id)===String(id)):null;
  const momentScorer=latestMoment?.type==="goal"?findMatchPlayer(latestMoment.playerId):null;
  const momentAssist=latestMoment?.type==="goal"?findMatchPlayer(latestMoment.secondaryPlayerId):null;
+ const substitutionIn=latestMoment?.type==="substitution"?findMatchPlayer(latestMoment.playerId):null;
+ const substitutionOut=latestMoment?.type==="substitution"?findMatchPlayer(latestMoment.secondaryPlayerId):null;
  const momentPlayerFace=player=>player?(player.photo_url?'<img class="moment-player-photo" src="'+escapeHtml(player.photo_url)+'" alt="" loading="lazy">':'<span class="moment-player-initials">'+escapeHtml(String(player.player_name||"PC").split(/\\s+/).slice(0,2).map(x=>x[0]||"").join("").toUpperCase())+'</span>'):"";
  const celebrationFigure=latestMoment?.type==="goal"&&momentScorer?'<div class="pitch-celebration-figure">'+momentPlayerFace(momentScorer)+'<span>¡SÍÍÍ!</span></div>':"";
  const livePitchMotion=!m.finished&&!m.pending?'<div class="pitch-live-ball"></div><div class="pitch-runner pitch-runner-one"></div><div class="pitch-runner pitch-runner-two"></div>':"";
- const momentPlayVisual=latestMoment?.type==="chance" ? '<div class="pitch-attack-play '+(latestMoment.clubId===m.away.id?"attack-away":"attack-home")+'"><span class="attack-runner"></span><span class="attack-ball"></span><span class="attack-trail"></span><span class="shot-arc"></span><span class="shot-target"></span><span class="shot-keeper"></span><span class="shot-label">¡DISPARO!</span></div>' : latestMoment?.type==="yellow_card" ? '<div class="pitch-referee-play"><span>🟨</span><small>FALTA · '+escapeHtml(momentTeam)+'</small></div>' : latestMoment?.type==="tackle" ? '<div class="pitch-defence-play"><span class="defender-slide"></span><span class="defence-ball"></span><b>¡ENTRADA!</b></div>' : latestMoment?.type==="interception" ? '<div class="pitch-interception-play"><span class="intercept-player"></span><span class="intercept-ball"></span><b>¡INTERCEPTACIÓN!</b></div>' : latestMoment?.type==="save" ? '<div class="pitch-save-play"><span class="save-keeper"></span><span class="save-ball"></span><b>¡PARADÓN!</b></div>' : "";
+ const momentPlayVisual=latestMoment?.type==="chance" ? '<div class="pitch-attack-play '+(latestMoment.clubId===m.away.id?"attack-away":"attack-home")+'"><span class="attack-runner"></span><span class="attack-ball"></span><span class="attack-trail"></span><span class="shot-arc"></span><span class="shot-target"></span><span class="shot-keeper"></span><span class="shot-label">¡DISPARO!</span></div>' : latestMoment?.type==="substitution" ? '<div class="pitch-substitution-play"><small>CAMBIO TÁCTICO · '+escapeHtml(momentTeam)+'</small><div class="substitution-duel"><div class="substitution-person is-out">'+momentPlayerFace(substitutionOut)+'<b>SALE</b><strong>'+escapeHtml(substitutionOut?.player_name||"Jugador")+'</strong></div><span>↔</span><div class="substitution-person is-in">'+momentPlayerFace(substitutionIn)+'<b>ENTRA</b><strong>'+escapeHtml(substitutionIn?.player_name||"Jugador")+'</strong></div></div></div>' : latestMoment?.type==="yellow_card" ? '<div class="pitch-referee-play"><span>🟨</span><small>FALTA · '+escapeHtml(momentTeam)+'</small></div>' : latestMoment?.type==="tackle" ? '<div class="pitch-defence-play"><span class="defender-slide"></span><span class="defence-ball"></span><b>¡ENTRADA!</b></div>' : latestMoment?.type==="interception" ? '<div class="pitch-interception-play"><span class="intercept-player"></span><span class="intercept-ball"></span><b>¡INTERCEPTACIÓN!</b></div>' : latestMoment?.type==="save" ? '<div class="pitch-save-play"><span class="save-keeper"></span><span class="save-ball"></span><b>¡PARADÓN!</b></div>' : "";
 
  const liveEventCount=(clubId,type)=>m.events.filter(event=>event.clubId===clubId&&event.type===type).length;
  const liveStats=[{label:"Goles",type:"goals",home:m.homeGoals,away:m.awayGoals},{label:"Ocasiones",home:liveEventCount(m.home.id,"chance"),away:liveEventCount(m.away.id,"chance")},{label:"Tarjetas",home:liveEventCount(m.home.id,"yellow_card"),away:liveEventCount(m.away.id,"yellow_card")},{label:"Entradas",home:liveEventCount(m.home.id,"tackle"),away:liveEventCount(m.away.id,"tackle")},{label:"Intercepciones",home:liveEventCount(m.home.id,"interception"),away:liveEventCount(m.away.id,"interception")},{label:"Paradas",home:liveEventCount(m.home.id,"save"),away:liveEventCount(m.away.id,"save")}];
@@ -2932,4 +2934,30 @@ renderWorkspaceTab=function(tab){
 
 };
 </script>
-<script defer src="./cookie-consent.js"></script><script defer src="./integraciones-futuras.js"></script><script defer src="./community-points.js"></script></body></html>
+<script defer src="./cookie-consent.js"></script><script defer src="./integraciones-futuras.js"></script><script defer src="./community-points.js"></script><style id="match-cinematic-transitions">
+.live-player-card,.match-sub-player{animation:pcPlayerCardIn .48s cubic-bezier(.2,.8,.2,1) both}
+.live-player-card:nth-child(2),.match-sub-player:nth-child(2){animation-delay:.07s}
+.live-player-card:nth-child(3),.match-sub-player:nth-child(3){animation-delay:.14s}
+@keyframes pcPlayerCardIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.match-report{animation:pcReportReveal .65s cubic-bezier(.16,1,.3,1) both}
+.match-report-mvp{animation:pcMvpReveal .7s .2s cubic-bezier(.16,1,.3,1) both;transform-origin:left center}
+.match-report-player{animation:pcPlayerCardIn .35s both}
+.match-report-player:nth-child(2){animation-delay:.04s}.match-report-player:nth-child(3){animation-delay:.08s}.match-report-player:nth-child(4){animation-delay:.12s}
+@keyframes pcReportReveal{from{opacity:0;transform:translateY(20px);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
+@keyframes pcMvpReveal{from{opacity:0;transform:translateX(-18px) scale(.96)}to{opacity:1;transform:none}}
+.event-substitution{border-left:3px solid #80c9a0;background:linear-gradient(90deg,#80c9a018,transparent)}
+.moment-substitution{border-color:#80c9a0!important}
+.pitch-substitution-play{position:absolute;z-index:8;inset:12% 9%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;padding:12px;border:1px solid #a4e5bd88;border-radius:12px;background:linear-gradient(135deg,#10271fef,#132a24ef);box-shadow:0 0 35px #72d6a044;animation:pcSubstitutionReveal .42s cubic-bezier(.16,1,.3,1) both;color:#f1fff5}
+.pitch-substitution-play>small{font-size:clamp(8px,1.3vw,12px);font-weight:900;letter-spacing:1.6px;color:#a6e4b7}
+.substitution-duel{display:flex;align-items:center;justify-content:center;gap:clamp(10px,3vw,30px);width:100%}
+.substitution-duel>span{font-size:clamp(20px,4vw,36px);color:#9bc9a9}
+.substitution-person{display:grid;justify-items:center;gap:4px;min-width:0;text-align:center}
+.substitution-person .moment-player-photo,.substitution-person .moment-player-initials{width:clamp(34px,6vw,58px);height:clamp(34px,6vw,58px);border-radius:50%;object-fit:cover}
+.substitution-person b{font-size:8px;letter-spacing:1.3px}.substitution-person.is-in b{color:#9ce7b2}.substitution-person.is-out b{color:#e4b3a5}
+.substitution-person strong{max-width:22vw;font-size:clamp(9px,1.5vw,13px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.substitution-person.is-in{animation:pcSubIn .55s .12s both}.substitution-person.is-out{opacity:.75;animation:pcSubOut .5s both}
+@keyframes pcSubstitutionReveal{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+@keyframes pcSubIn{from{opacity:0;transform:translateX(15px)}to{opacity:1;transform:none}}
+@keyframes pcSubOut{from{opacity:1;transform:translateX(-10px)}to{opacity:.75;transform:none}}
+@media(prefers-reduced-motion:reduce){.live-player-card,.match-sub-player,.match-report,.match-report-mvp,.match-report-player,.pitch-substitution-play,.substitution-person{animation:none!important;filter:none!important;transform:none!important}}
+</style></body></html>
