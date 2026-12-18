@@ -7,7 +7,7 @@ on:
       - ".github/workflows/sincronizar-futbol.yml"
   schedule:
     - cron: "23 3 * * *"
-  workflow_dispatch:
+  workflow_dispatch
 permissions:
   contents: write
 concurrency:
@@ -36,21 +36,25 @@ jobs:
         run: |
           git config user.name "Pelota Caliente Bot"
           git config user.email "actions@users.noreply.github.com"
-          git add datos_deportivos.json datos_proximos.json datos_clasificaciones.json
-          if git diff --cached --quiet; then
-            echo "Los datos no han cambiado."
-          else
+          # Conserva la salida del sincronizador fuera del árbol Git: main puede
+          # avanzar mientras consultamos la API y añadir archivos nuevos.
+          mkdir -p "$RUNNER_TEMP/football-data-output"
+          cp datos_deportivos.json datos_proximos.json datos_clasificaciones.json "$RUNNER_TEMP/football-data-output/"
+          for intento in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            cp "$RUNNER_TEMP/football-data-output/"*.json .
+            git add datos_deportivos.json datos_proximos.json datos_clasificaciones.json
+            if git diff --cached --quiet; then
+              echo "Los datos no han cambiado."
+              exit 0
+            fi
             git commit -m "Actualizar datos reales de fútbol"
-            # Otro sincronizador puede publicar mientras este trabajo está ejecutándose.
-            # Reaplicamos nuestro commit sobre la última versión de main antes de subirlo.
-            for intento in 1 2 3; do
-              git pull --rebase origin main
-              if git push origin HEAD:main; then
-                exit 0
-              fi
-              echo "Reintentando publicación (intento $intento de 3)..."
-              sleep 2
-            done
-            echo "No se pudieron publicar los datos tras 3 intentos."
-            exit 1
-          fi
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "La rama main avanzó durante la publicación; se reintentará sobre la última versión (intento $intento de 3)."
+            sleep 2
+          done
+          echo "No se pudieron publicar los datos tras 3 intentos."
+          exit 1
