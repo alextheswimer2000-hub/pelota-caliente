@@ -344,6 +344,11 @@ nav{overflow:visible}
 .live-match-card.is-live .live-state{color:var(--green)}
 .live-score-empty{padding:22px;border:1px dashed #465064;border-radius:12px;text-align:center;color:var(--muted);font-size:12px;line-height:1.6}
 @media(max-width:560px){.live-day-nav{gap:7px;padding:9px}.live-day-arrow{min-width:38px;min-height:40px}.live-day-today{min-width:47px}.live-day-current strong{font-size:10px}.live-day-current small{font-size:8px}.live-match-card .live-team{font-size:10px;gap:4px}.live-match-card .live-team img{width:19px;height:19px}.live-match-card .live-score-value{font-size:17px}}
+</style><style>
+/* Rendimiento: aplazar el pintado de bloques fuera de pantalla y reducir efectos costosos en móvil. */
+@media (min-width: 700px){.section,.favorite-team-section,.global-search{content-visibility:auto;contain-intrinsic-size:auto 520px}}
+@media (max-width: 699px){header{backdrop-filter:none;-webkit-backdrop-filter:none}.section,.favorite-team-section,.global-search{content-visibility:auto;contain-intrinsic-size:auto 620px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style></head>
 <body>
 <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -767,4 +772,7 @@ window.addEventListener("pelota:supabase-ready",connectLiveChat);if(accountClien
 if("serviceWorker" in navigator){
  window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(error=>console.warn("No se pudo activar el modo sin conexión:",error)));
 }
-</script><script defer src="./cookie-consent.js"></script><script defer src="./integraciones-futuras.js"></script><script defer src="./community-points.js"></script></body></html>
+</script><script defer src="./cookie-consent.js"></script><script defer src="./integraciones-futuras.js"></script><script defer src="./community-points.js"></script><script>
+(()=>{const mark=img=>{if(!(img instanceof HTMLImageElement)||img.closest(".featured"))return;img.loading="lazy";img.decoding="async"};document.querySelectorAll("img").forEach(mark);if("MutationObserver" in window){const observer=new MutationObserver(records=>records.forEach(record=>record.addedNodes.forEach(node=>{if(node.nodeType!==1)return;if(node.matches?.("img"))mark(node);node.querySelectorAll?.("img").forEach(mark)})));observer.observe(document.body,{childList:true,subtree:true});}})();
+</script>
+</body></html>
