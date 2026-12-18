@@ -172,8 +172,25 @@ Texto extraído de la publicación original:
     datos = respuesta.json()
     if not datos.get("success", False):
         raise ValueError(str(datos.get("errors", "Cloudflare AI no ha confirmado la generación"))[:300])
-    texto = str(datos.get("result", {}).get("response", "")).strip()
-    texto = re.sub(r"\s+", " ", texto).strip(" \"'\n")
+    resultado = datos.get("result", {})
+    # Workers AI puede devolver response (nativo) o choices/message (Chat Completions).
+    contenido = resultado.get("response") if isinstance(resultado, dict) else ""
+    if not contenido and isinstance(resultado, dict):
+        elecciones = resultado.get("choices") or []
+        if elecciones and isinstance(elecciones[0], dict):
+            mensaje = elecciones[0].get("message") or {}
+            contenido = mensaje.get("content", "") if isinstance(mensaje, dict) else ""
+    if isinstance(contenido, list):
+        contenido = " ".join(
+            parte.get("text", "") for parte in contenido
+            if isinstance(parte, dict) and parte.get("type") == "text"
+        )
+    texto = str(contenido or "").strip()
+    if not texto:
+        campos = ", ".join(resultado.keys()) if isinstance(resultado, dict) else type(resultado).__name__
+        print(f"Cloudflare respondió sin texto. Campos recibidos: {campos}")
+        return ""
+    texto = re.sub(r"\s+", " ", texto).strip()
     if texto.upper() == "NO_PUBLICABLE":
         print("IA descartó el artículo: no encontró base suficiente para un resumen seguro.")
         return ""
