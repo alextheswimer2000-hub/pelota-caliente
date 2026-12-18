@@ -50,7 +50,7 @@ async function loadCompetition(link){
  showStats(standingRes.data);
  const players=playersRes.data||[];
  $("rosterCount").textContent=players.length?players.length+" jugadores registrados":"Sin jugadores registrados";
- if(!players.length){$("playersBody").innerHTML='<tr><td colspan="8" class="empty">Todavía no hay futbolistas vinculados a este equipo en el catálogo.</td></tr>';return}
+ if(!players.length){$("playersBody").innerHTML='<tr><td colspan="8" class="empty">Todavía no hay futbolistas vinculados a este equipo en el catálogo.</td></tr>';$("status").textContent="La clasificación está cargada. Todavía no hay plantilla detectada para este club en los partidos disponibles.";return}
  const ids=players.map(p=>p.id);
  const statsRes=await db.from("career_player_season_stats").select("player_id,appearances,minutes,goals,assists,expected_goals,expected_assists,average_rating,raw_totals,source_updated_at").eq("competition_slug",link.competition_slug).eq("season",link.season).in("player_id",ids);
  if(statsRes.error)throw statsRes.error;
