@@ -11,7 +11,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: sincronizar-futbol-real
+  group: publicar-datos-deportivos
   cancel-in-progress: false
 jobs:
   actualizar:
