@@ -159,15 +159,22 @@ def main()->None:
    detail=pitch(f"/teams/{team_id}")
    image_url=pick(detail,"image_url","logo_url") if isinstance(detail,dict) else None
    if image_url and str(image_url).startswith("https://"):
-    club["logo_url"]=str(image_url)
-    logo_ok+=1
+    image_url=str(image_url)
+    # Solo damos por resuelto el escudo si la API devuelve la ruta CDN documentada.
+    if "cdn.pitchapi.dev/teams/" in image_url and "cdn.pitchapi.dev/images/teams/" not in image_url:
+     club["logo_url"]=image_url
+     logo_ok+=1
+    elif club.get("name") in {"Barcelona","Real Madrid","Atlético Madrid","Manchester City","Liverpool"}:
+     print("URL DE ESCUDO DEVUELTA POR /teams/{id}:",club.get("name"),image_url)
+   elif club.get("name") in {"Barcelona","Real Madrid","Atlético Madrid","Manchester City","Liverpool"}:
+    print("SIN URL DE ESCUDO EN /teams/{id}:",club.get("name"),str(detail)[:300])
   except Exception as exc:
    print("No se pudo resolver el escudo de",club.get("name"),":",str(exc)[:180])
  # Mantener exactamente la misma URL validada en la tabla de clasificación.
  logo_by_id={club["provider_club_id"]:club.get("logo_url") for club in club_catalog.values()}
  for row in all_rows:
   row["logo_url"]=logo_by_id.get(row.get("provider_club_id")) or row.get("logo_url")
- print(f"ESCUDOS RESUELTOS: {logo_ok}/{len(club_catalog)} mediante /v1/teams/{{id}}.")
+ print(f"ESCUDOS CON CDN OFICIAL ACTUAL: {logo_ok}/{len(club_catalog)} mediante /v1/teams/{{id}}.")
  # Publicación por competición/temporada: primero borrar y luego insertar el lote completo.
  groups={}
  for row in all_rows: groups.setdefault((row["competition_slug"],row["season"]),[]).append(row)
