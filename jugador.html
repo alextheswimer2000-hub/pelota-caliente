@@ -126,7 +126,7 @@ async function load(){
      root.append(wrap);
     });
     const updated=statRows.map(x=>x.source_updated_at).filter(Boolean).sort().at(-1);
-    $("statsNote").textContent="Estadísticas de temporada procedentes de PitchAPI. Los campos sin dato aparecen como «—»."+(updated?" Última actualización: "+new Date(updated).toLocaleString("es-ES")+".":"");
+    $("statsNote").textContent="Estadísticas de temporada procedentes de PitchAPI (proveedor externo; no fuente oficial de la competición). Los campos sin dato aparecen como «—»."+(updated?" Última actualización: "+new Date(updated).toLocaleString("es-ES")+".":"");
     $("statsSection").hidden=false;
    }else{
     $("statsNote").textContent="Todavía no hay estadísticas de temporada disponibles para este jugador.";
