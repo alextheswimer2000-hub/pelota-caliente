@@ -657,16 +657,26 @@ def main() -> None:
             if isinstance(photo, dict):
                 photo = photo.get("url") or photo.get("src")
             nationality = profile.get("country") or profile.get("nationality")
+            # Usar exclusivamente nombres de club que el proveedor entregue explícitamente.
+            profile_team = profile.get("team") or profile.get("club")
+            profile_club = ""
+            if isinstance(profile_team, dict):
+                profile_club = text_value(profile_team.get("name") or profile_team.get("short_name"))
+            elif isinstance(profile_team, str):
+                profile_club = text_value(profile_team)
+            profile_club = (
+                text_value(item.get("club_name"))
+                or profile_club
+                or text_value(profile.get("team_name") or profile.get("club_name"))
+            )
             player_row = {
                 "provider": "pitchapi", "provider_player_id": pid,
                 "name": name, "position": position,
                 "photo_url": photo, "nationality": text_value(nationality) or None,
                 "active": True, "updated_at": datetime.now(timezone.utc).isoformat(),
             }
-            # Solo publicar club cuando viene explícitamente en la ficha del partido.
-            # No inferirlo con IDs no documentados: evita asociar jugadores al club equivocado.
-            if item.get("club_name"):
-                player_row["club_name"] = item["club_name"]
+            if profile_club:
+                player_row["club_name"] = profile_club
             player_rows.append(player_row)
             competition_rows.append({"competition_slug": slug, "provider_player_id": pid})
             total = season_totals.get(pid)
@@ -772,8 +782,10 @@ def main() -> None:
         }, {"status": "expired"}, "return=minimal")
         existing = supabase_request("market_listings", "GET", {
             "select": "player_id,status", "competition_slug": f"eq.{slug}",
-            "market_day": f"eq.{today}", "status": "eq.sold",
+            "market_day": f"eq.{today}", "status": "in.(available,sold)",
         }) or []
+        # El cupo diario cuenta tanto las ofertas activas como las ya vendidas.
+        # Así una segunda ejecución no duplica el mercado ni vuelve a ofrecer jugadores.
         already_listed = {x["player_id"] for x in existing}
         available = []
         for p in player_rows:
