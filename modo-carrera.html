@@ -3040,4 +3040,46 @@ renderWorkspaceTab=function(tab){
 #workspaceContent .calendar-scope-switch button.active{border-color:#9bb98e;background:#344d38;color:#fff}
 @media(max-width:680px){#workspaceContent .fixture-row{grid-template-columns:minmax(0,1fr) 76px minmax(0,1fr);gap:5px;padding:10px 7px;min-height:76px}#workspaceContent .fixture-team{gap:5px}#workspaceContent .fixture-team b{font-size:12px}#workspaceContent .fixture-team img{width:25px;height:25px;flex-basis:25px}#workspaceContent .fixture-middle .score{min-width:52px;padding:4px 5px;font-size:18px}#workspaceContent .fixture-middle>small:first-child{font-size:7px;letter-spacing:0}#workspaceContent .fixture-middle>small:last-child{font-size:8px}}
 </style>
+
+<style id="career-squad-collectible-skin">
+#careerWorkspace #workspaceContent .squad-grid{grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:13px;align-items:stretch}
+#careerWorkspace #workspaceContent .squad-card{position:relative;isolation:isolate;overflow:hidden;padding:0;border:1px solid #40594a;border-radius:11px;background:linear-gradient(145deg,#23332e 0%,#172225 58%,#11191d 100%);box-shadow:0 9px 24px #0003;transition:transform .18s,border-color .18s,box-shadow .18s}
+#careerWorkspace #workspaceContent .squad-card:before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#789d65,#d4bd73,#789d65);opacity:.9}
+#careerWorkspace #workspaceContent .squad-card:after{content:"";position:absolute;z-index:-1;width:155px;height:155px;right:-60px;top:-75px;border-radius:50%;background:radial-gradient(circle,#9ebc7920,transparent 70%);pointer-events:none}
+#careerWorkspace #workspaceContent .squad-card:hover{transform:translateY(-3px);border-color:#a1bb82;box-shadow:0 14px 28px #0005}
+#careerWorkspace #workspaceContent .squad-card-top{position:relative;grid-template-columns:86px minmax(0,1fr) 54px;gap:11px;min-height:112px;padding:13px 13px 10px;align-items:center}
+#careerWorkspace #workspaceContent .squad-avatar{width:86px;height:96px;border-radius:7px;border:1px solid #6a8064;background:linear-gradient(155deg,#4b684d,#1a2a2a);box-shadow:0 5px 13px #0004}
+#careerWorkspace #workspaceContent .squad-avatar img{object-position:top center}
+#careerWorkspace #workspaceContent .squad-initials{font-size:27px}
+#careerWorkspace #workspaceContent .squad-player-main small{color:#b4cf9f;font-size:8px;font-weight:900;letter-spacing:1px}
+#careerWorkspace #workspaceContent .squad-player-main b{color:#f4f4eb;font:700 17px 'Barlow Condensed';line-height:1.05;margin:6px 0}
+#careerWorkspace #workspaceContent .squad-player-main span{color:#aab8ad;font-size:8px}
+#careerWorkspace #workspaceContent .squad-overall{border:0;padding:0 0 0 6px}
+#careerWorkspace #workspaceContent .squad-overall strong{font-size:36px;color:#e5d38d;text-shadow:0 2px 8px #0007}
+#careerWorkspace #workspaceContent .squad-overall small{color:#a9b7a9;font-size:7px;font-weight:900}
+#careerWorkspace #workspaceContent .squad-card-ratings{margin:0 13px;padding:10px 0;border-color:#3a4b41}
+#careerWorkspace #workspaceContent .squad-card-ratings small{color:#9eaf9f;font-weight:800}
+#careerWorkspace #workspaceContent .squad-card-ratings b{color:#f0f3e9;font-size:19px}
+#careerWorkspace #workspaceContent .squad-meter-row{margin:11px 13px 0;grid-template-columns:39px 22px minmax(18px,1fr) 35px 22px minmax(18px,1fr)}
+#careerWorkspace #workspaceContent .squad-card-actions{padding:0 13px 13px;margin-top:12px}
+#careerWorkspace #workspaceContent .squad-card-actions .btn{border-radius:5px;font-size:8px;letter-spacing:.5px}
+#careerWorkspace #workspaceContent .squad-card[hidden]{display:none!important}
+@media(max-width:680px){
+ #careerWorkspace #workspaceContent .squad-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #careerWorkspace #workspaceContent .squad-card-top{grid-template-columns:64px minmax(0,1fr) 39px;gap:7px;min-height:88px;padding:9px 8px 7px}
+ #careerWorkspace #workspaceContent .squad-avatar{width:64px;height:74px}
+ #careerWorkspace #workspaceContent .squad-player-main b{font-size:14px}
+ #careerWorkspace #workspaceContent .squad-player-main small{font-size:7px;letter-spacing:.4px}
+ #careerWorkspace #workspaceContent .squad-player-main span{font-size:7px}
+ #careerWorkspace #workspaceContent .squad-overall strong{font-size:29px}
+ #careerWorkspace #workspaceContent .squad-card-ratings{margin:0 8px;padding:8px 0}
+ #careerWorkspace #workspaceContent .squad-card-ratings small{font-size:6px}
+ #careerWorkspace #workspaceContent .squad-card-ratings b{font-size:15px}
+ #careerWorkspace #workspaceContent .squad-meter-row{margin:8px 8px 0;grid-template-columns:32px 18px minmax(12px,1fr) 29px 18px minmax(12px,1fr);gap:3px}
+ #careerWorkspace #workspaceContent .squad-meter-row span{font-size:6px}
+ #careerWorkspace #workspaceContent .squad-card-actions{padding:0 8px 9px;gap:5px}
+ #careerWorkspace #workspaceContent .squad-card-actions .btn{min-width:0;padding:7px 4px;font-size:7px}
+}
+@media(prefers-reduced-motion:reduce){#careerWorkspace #workspaceContent .squad-card{transition:none}}
+</style>
 </body></html>
