@@ -5,6 +5,11 @@ on:
     paths:
       - ".github/workflows/auditoria-rendimiento.yml"
       - "calendario.html"
+      - "index.html"
+      - "fantasy.html"
+      - "modo-carrera.html"
+      - "basket-arena.html"
+      - "sw.js"
   schedule:
     - cron: "30 5 * * 0"
   workflow_dispatch:
