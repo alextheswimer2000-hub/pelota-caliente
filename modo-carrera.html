@@ -66,24 +66,47 @@ async function renderTrainingWorkspace(){
   const btn=$("saveTrainingPlan");btn.disabled=true;btn.textContent="GUARDANDO…";
   const selected=[...document.querySelectorAll("[data-training-day]")].map(x=>x.value);
   const focusByPlayer={};players.forEach(p=>focusByPlayer[p.id]=document.querySelector('[data-training-focus="'+p.id+'"]')?.value||"balanced");
-  const nextPlan={days:selected,focusByPlayer,applied:existing?.plan?.applied===true,updated_at:new Date().toISOString()};
+  if(existing?.plan?.applied){
+   const sameDays=JSON.stringify(selected)===JSON.stringify(existing.plan.days||[]);
+   const sameFocus=JSON.stringify(focusByPlayer)===JSON.stringify(existing.plan.focusByPlayer||{});
+   if(!sameDays||!sameFocus){
+    $("trainingStatus").textContent="Esta semana ya está aplicada. Los cambios se podrán planificar en la siguiente semana.";
+    btn.disabled=false;btn.textContent="SEMANA YA APLICADA";return;
+   }
+  }
+  const nextPlan={days:selected,focusByPlayer,applied:false,updated_at:new Date().toISOString()};
   const {error:writeError}=await db.from("career_training_weeks").upsert({save_id:saveId,week_start:week,plan:nextPlan},{onConflict:"save_id,week_start"});
   if(writeError){$("trainingStatus").textContent="Error al guardar: "+writeError.message;btn.disabled=false;btn.textContent="GUARDAR SEMANA Y APLICAR CARGAS";return;}
-  if(!existing?.plan?.applied){
+  try{
+   const collective=selected.reduce((sum,key)=>sum+TRAINING_TYPES[key].load,0),recoveryDays=selected.filter(x=>x==="rest"||x==="recovery").length;
    for(const p of players){
     const focus=focusByPlayer[p.id],focusData=TRAINING_FOCUSES.find(x=>x[0]===focus)||TRAINING_FOCUSES[0];
-    const collective=selected.reduce((sum,key)=>sum+TRAINING_TYPES[key].load,0),load=collective+focusData[2];
-    const oldFitness=Number(p.fitness??100),recoveryDays=selected.filter(x=>x==="rest"||x==="recovery").length;
+    const load=collective+focusData[2],oldFitness=Number(p.fitness??100);
     const fatigue=Math.max(0,load-10)*1.3,fitness=Math.max(20,Math.min(100,Math.round(oldFitness+recoveryDays*2-fatigue)));
-    const dev={...(p.development||{}),training_focus:focus,progress_points:Math.max(0,Number(p.development?.progress_points||0)+Math.max(0,focusData[2]+(selected.includes("physical")?1:0)-Math.max(0,load-13)))};
-    const {error:updateError}=await db.from("career_save_players").update({fitness,development:dev}).eq("id",p.id).eq("save_id",saveId);
-    if(!updateError){p.fitness=fitness;p.development=dev;}
+    const progressGain=Math.max(0,focusData[2]+(selected.includes("physical")?1:0)-Math.max(0,load-13));
+    const {data:applied,error:applyError}=await db.rpc("career_apply_weekly_training",{
+     p_save_id:saveId,p_player_id:p.id,p_week_start:week,p_fitness:fitness,p_focus:focus,p_progress_gain:progressGain
+    });
+    if(applyError)throw applyError;
+    if(applied===false){
+     const {data:latest,error:readError}=await db.from("career_save_players").select("fitness,development").eq("id",p.id).eq("save_id",saveId).single();
+     if(readError)throw readError;
+     p.fitness=latest.fitness;p.development=latest.development;
+    }else{
+     p.fitness=fitness;
+     p.development={...(p.development||{}),training_focus:focus,progress_points:Math.max(0,Number(p.development?.progress_points||0)+progressGain),trainingWeeksApplied:[...(p.development?.trainingWeeksApplied||[]),week]};
+    }
    }
    nextPlan.applied=true;
-   await db.from("career_training_weeks").update({plan:nextPlan}).eq("save_id",saveId).eq("week_start",week);existing={plan:nextPlan};
-  }
-  $("trainingStatus").textContent="Semana guardada. Cargas, recuperación y progresión individual aplicadas una sola vez.";
-  btn.disabled=false;btn.textContent="SEMANA GUARDADA ✓";refresh();
+   const {error:markError}=await db.from("career_training_weeks").update({plan:nextPlan}).eq("save_id",saveId).eq("week_start",week);
+   if(markError)throw markError;
+   existing={plan:nextPlan};
+   $("trainingStatus").textContent="Semana guardada. Cada jugador ha recibido su carga y progresión una sola vez.";
+   btn.textContent="SEMANA GUARDADA ✓";refresh();
+  }catch(error){
+   $("trainingStatus").textContent="El plan está guardado, pero quedan jugadores por procesar. Pulsa de nuevo para continuar sin duplicar los entrenamientos ya aplicados. "+(error.message||"");
+   btn.textContent="REINTENTAR ENTRENAMIENTO";
+  }finally{btn.disabled=false;}
  });
 }
 const _renderWorkspaceTabTraining=renderWorkspaceTab;
