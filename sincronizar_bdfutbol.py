@@ -17,6 +17,7 @@ HOST = os.environ.get("BDFUTBOL_RAPIDAPI_HOST", "bdfutbol.p.rapidapi.com").strip
 BASE = f"https://{HOST}"
 SEASON = os.environ.get("BDFUTBOL_SEASON", "2026")
 MAX_CALLS = 18
+# Las URLs de escudos se aprovechan solo cuando la propia API las incluye.
 LIMIT = 50
 COMPETITIONS = [
     ("spain-1", "Primera División"),
