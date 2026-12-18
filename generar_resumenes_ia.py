@@ -159,7 +159,10 @@ Texto extraído de la publicación original:
             {"role": "system", "content": "Eres un redactor deportivo riguroso. No inventes hechos."},
             {"role": "user", "content": prompt}
         ],
-        "max_tokens": 220,
+        # Desactivar el razonamiento interno: para resúmenes breves estaba
+        # consumiendo el límite de salida antes de devolver el texto editorial.
+        "chat_template_kwargs": {"enable_thinking": False},
+        "max_completion_tokens": 500,
         "temperature": 0.2
     }
     respuesta = requests.post(
