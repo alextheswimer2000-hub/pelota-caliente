@@ -416,6 +416,10 @@ def clasificar(medio, titulo, enlace, categoria_base):
         if any(re.search(patron, texto) for patron in patrones):
             return categoria
 
+    deporte_detectado = clasificar_deporte(medio, titulo, enlace, categoria_base)
+    if deporte_detectado in ("formula1", "tenis", "baloncesto", "ciclismo", "motor"):
+        return deporte_detectado
+
     if categoria_base and categoria_base != "general":
         return categoria_base
     if "internacional" in texto or "mundial" in texto:
@@ -551,7 +555,7 @@ for fuente in FUENTES:
                     fuente["categoria"]
                 ),
                 "deporte": clasificar_deporte(medio, titular, enlace_original, fuente["categoria"]),
-                "tipo_contenido": "mercado_fichajes" if fuente["categoria"] == "fichajes" else "noticia"
+                "tipo_contenido": "mercado_fichajes" if fuente["categoria"] == "fichajes" or clasificar(medio, titular, enlace_original, fuente["categoria"]) == "fichajes" else "noticia"
             }
             imagen = extraer_imagen(entrada, url)
             if imagen:
