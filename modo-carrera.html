@@ -551,7 +551,7 @@ $("resendConfirmation").addEventListener("click",async()=>{
  finally{button.disabled=false}
 });
 $("logout").addEventListener("click",async()=>{await db.auth.signOut()});
-db.auth.onAuthStateChange((_event,s)=>{session=s;savesLoadToken++;competitionsLoadToken++;careerOpenToken++;renderAuth();if(s)setTimeout(()=>{if(session?.user?.id===s.user.id){loadSaves();loadCompetitions()}},0);else{$("saveList").innerHTML='<div class="empty">Inicia sesión para ver y crear tus carreras.</div>';$("careerCompetition").disabled=true;$("careerClub").disabled=true;$("clubPreview").textContent="Inicia sesión para consultar las plantillas.";currentCareer=null;$("careerWorkspace").classList.add("hidden")}});
+db.auth.onAuthStateChange((_event,s)=>{session=s;savesLoadToken++;competitionsLoadToken++;careerOpenToken++;clubsLoadToken++;previewLoadToken++;renderAuth();if(s)setTimeout(()=>{if(session?.user?.id===s.user.id){loadSaves();loadCompetitions()}},0);else{$("saveList").innerHTML='<div class="empty">Inicia sesión para ver y crear tus carreras.</div>';$("careerCompetition").disabled=true;$("careerClub").disabled=true;$("clubPreview").textContent="Inicia sesión para consultar las plantillas.";currentCareer=null;$("careerWorkspace").classList.add("hidden")}});
 function renderAuth(){
  $("authPanel").classList.toggle("hidden",!!session);
  $("accountPanel").classList.toggle("hidden",!session);
