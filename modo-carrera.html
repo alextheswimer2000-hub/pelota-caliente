@@ -1113,7 +1113,7 @@ function formatMoney(value){
 function poisson(lambda){
  const limit=Math.exp(-lambda);let k=0,p=1;do{k++;p*=Math.random()}while(p>limit&&k<10);return k-1;
 }
-let liveMatch=null;
+let liveMatch=null,liveMatchStarting=false;
 function addMatchEvent(type,minute,clubId,text,playerId=null,secondaryPlayerId=null){
  liveMatch.events.push({type,minute,clubId,text,playerId,secondaryPlayerId});
  if(type==="goal"){if(clubId===liveMatch.home.id)liveMatch.homeGoals++;else liveMatch.awayGoals++;}
@@ -1133,10 +1133,12 @@ function matchStrength(clubId,isHome=false){
  return base+stadiumLevel*.45;
 }
 async function simulateNextMatch(){
- if(!currentCareer)return;
- const fixture=nextUserFixture();if(!fixture)return;
+ if(!currentCareer||liveMatchStarting||(liveMatch&&!liveMatch.finished))return;
+ liveMatchStarting=true;
+ const fixture=nextUserFixture();if(!fixture){liveMatchStarting=false;return}
  const home=currentCareer.clubs.find(x=>x.id===fixture.home_club_id),away=currentCareer.clubs.find(x=>x.id===fixture.away_club_id);
  const userClub=currentCareer.managerClub;
+ if(!home||!away||!userClub){liveMatchStarting=false;return}
  const tactics=currentCareer.tactics.find(t=>t.club_id===userClub.id)||{};
  const rostersByClub=new Map();
  for(const club of [home,away]){
@@ -1152,6 +1154,7 @@ async function simulateNextMatch(){
   momentum:0,tactics,rostersByClub,events:[],decisions:[],pending:null,finished:false,
   decisionMinutes:[20,45,65,80]};
  addMatchEvent("chance",0,null,"El árbitro señala el inicio. ¡Comienza el partido!");
+ liveMatchStarting=false;
  await renderLiveMatch();
 }
 async function renderLiveMatch(){
