@@ -4,7 +4,7 @@ import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 import feedparser
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from email.utils import parsedate_to_datetime
 from urllib.parse import urljoin, urlparse
 
@@ -381,6 +381,21 @@ for fuente in FUENTES:
         })
 
 
+# Conservamos únicamente noticias de los últimos 30 días.
+# Así el archivo público no acumula entradas antiguas indefinidamente.
+ahora = datetime.now(timezone.utc)
+limite_antiguedad = ahora - timedelta(days=30)
+
+def dentro_del_periodo(noticia):
+    try:
+        fecha = datetime.fromisoformat(noticia["fecha"].replace("Z", "+00:00"))
+        if fecha.tzinfo is None:
+            fecha = fecha.replace(tzinfo=timezone.utc)
+        return limite_antiguedad <= fecha.astimezone(timezone.utc) <= ahora
+    except (KeyError, TypeError, ValueError):
+        return False
+
+noticias = [noticia for noticia in noticias if dentro_del_periodo(noticia)]
 noticias.sort(key=lambda noticia: noticia["fecha"], reverse=True)
 
 noticias = noticias[:100]
