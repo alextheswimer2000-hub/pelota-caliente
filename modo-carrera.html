@@ -855,15 +855,50 @@ async function loadCompetitions(){
  if(!userId)return;
  $("careerCompetition").disabled=true;$("careerClub").disabled=true;
  $("careerCompetition").replaceChildren(new Option("Cargando competiciones…",""));
- const {data,error}=await db.from("career_competitions").select("slug,name,country_code,tier,competition_type,active").order("tier",{ascending:true}).order("name");
+ const [competitionResult,linksResult]=await Promise.all([
+  db.from("career_competitions").select("slug,name,country_code,tier,competition_type,active").order("tier",{ascending:true}).order("name"),
+  db.from("career_club_competitions").select("season,competition_slug,club_id").order("season",{ascending:false})
+ ]);
  if(requestToken!==competitionsLoadToken||session?.user?.id!==userId)return;
- if(error){$("careerCompetition").replaceChildren(new Option("Error al cargar competiciones",""));$("catalogMsg").textContent=error.message;return}
+ const {data,error}=competitionResult,{data:links, error:linksError}=linksResult;
+ if(error||linksError){
+  $("careerCompetition").replaceChildren(new Option("Error al cargar competiciones",""));
+  $("catalogMsg").textContent="No se pudo comprobar el estado de las plantillas. Inténtalo de nuevo.";
+  return;
+ }
  careerCompetitions=data||[];
- $("careerCompetition").replaceChildren(new Option("Selecciona una competición",""));
- careerCompetitions.forEach(comp=>{const o=new Option(comp.name+(comp.active?"":" · datos pendientes"),comp.slug);o.disabled=!comp.active;$("careerCompetition").add(o)});
- $("careerCompetition").disabled=!careerCompetitions.some(x=>x.active);
+ const latestSeasonBySlug=new Map(),clubCountBySlug=new Map();
+ (links||[]).forEach(link=>{
+  if(!latestSeasonBySlug.has(link.competition_slug))latestSeasonBySlug.set(link.competition_slug,link.season);
+  if(latestSeasonBySlug.get(link.competition_slug)===link.season){
+   const ids=clubCountBySlug.get(link.competition_slug)||new Set();
+   ids.add(link.club_id);clubCountBySlug.set(link.competition_slug,ids);
+  }
+ });
+ const countryNames={ESP:"🇪🇸 España",ARG:"🇦🇷 Argentina",BRA:"🇧🇷 Brasil",ENG:"🏴 Inglaterra",FRA:"🇫🇷 Francia",GER:"🇩🇪 Alemania",ITA:"🇮🇹 Italia",NED:"🇳🇱 Países Bajos",POR:"🇵🇹 Portugal","INT-2":"🌍 Competiciones continentales",CONMEBOL:"🌎 Sudamérica"};
+ const countryOrder=["ESP","ARG","BRA","ENG","FRA","GER","ITA","POR","NED","INT-2","CONMEBOL"];
+ const grouped=new Map();
+ careerCompetitions.forEach(comp=>{
+  const key=comp.competition_type==="continental"?(comp.country_code==="INT-2"?"INT-2":comp.country_code):comp.country_code;
+  const group=grouped.get(key)||[];group.push(comp);grouped.set(key,group);
+ });
+ const select=$("careerCompetition");select.replaceChildren(new Option("Selecciona una competición",""));
+ [...grouped.keys()].sort((a,b)=>{
+  const ai=countryOrder.indexOf(a),bi=countryOrder.indexOf(b);
+  return (ai<0?99:ai)-(bi<0?99:bi)||String(a).localeCompare(String(b));
+ }).forEach(key=>{
+  const group=document.createElement("optgroup");group.label=countryNames[key]||key;
+  grouped.get(key).sort((a,b)=>Number(a.tier||99)-Number(b.tier||99)||a.name.localeCompare(b.name,"es")).forEach(comp=>{
+   const count=clubCountBySlug.get(comp.slug)?.size||0,ready=!!comp.active&&count>=2;
+   const suffix=ready?" · "+count+" clubes": " · plantillas pendientes";
+   const option=new Option(comp.name+suffix,comp.slug);option.disabled=!ready;group.append(option);
+  });
+  select.append(group);
+ });
+ select.disabled=!careerCompetitions.some(comp=>comp.active&&(clubCountBySlug.get(comp.slug)?.size||0)>=2);
  $("careerClub").replaceChildren(new Option("Primero selecciona una competición",""));
- $("catalogMsg").textContent=careerCompetitions.some(x=>x.slug==="primera-rfef"&&!x.active)?"Primera RFEF está identificada, pero falta una fuente de plantillas que la cubra.":"";
+ const pending=careerCompetitions.filter(comp=>comp.active&&(clubCountBySlug.get(comp.slug)?.size||0)<2);
+ $("catalogMsg").textContent=pending.length?"Catálogo ordenado por país. Las ligas sin al menos dos clubes importados aparecen bloqueadas hasta completar sus plantillas ("+pending.map(x=>x.name).join(", ")+").":"Competiciones y plantillas listas para iniciar.";
 }
 $("careerCompetition").addEventListener("change",loadClubs);
 $("careerClub").addEventListener("change",loadClubPreview);
