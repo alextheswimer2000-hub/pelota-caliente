@@ -43,7 +43,7 @@ function decimal(v){return v===null||v===undefined?"—":Number(v).toLocaleStrin
 function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n}
 
 const metricLabels={
- possession:"Posesión",possession_pct:"Posesión",shots:"Tiros",total_shots:"Tiros totales",
+ possession:"Posesión",possession_pct:"Posesión",shots:"Tiros",total_shots:"Tiros totales","shots on target":"Tiros a puerta",
  shots_on_target:"Tiros a puerta",corners:"Córneres",fouls:"Faltas",offsides:"Fueras de juego",
  yellow_cards:"Tarjetas amarillas",red_cards:"Tarjetas rojas",pass_accuracy:"Precisión de pase",
  passes:"Pases",accurate_passes:"Pases precisos",expected_goals:"Goles esperados (xG)",
@@ -90,7 +90,7 @@ function matchMetrics(row){
  else if(advanced&&typeof advanced==="object")advancedTeam=advanced[side]||advanced;
  if(advancedTeam?.data)advancedTeam=advancedTeam.data;
  collectSideMetrics(advancedTeam,side,metrics,new Set(metrics.map(x=>x.label.toLowerCase())));
- const wanted=/possession|shots|shot|tiro|corner|córner|foul|falta|offside|fuera de juego|yellow|amarilla|red card|tarjeta roja|pass|pase|expected goals|xg|big chance|ocasión|xt|ppda|territor/i;
+ const wanted=/possession|posesión|shots|shot|tiro|corner|córner|foul|falta|offside|fuera de juego|yellow|amarilla|red card|tarjeta roja|pass|pase|expected goals|xg|big chance|ocasión|xt|ppda|territor/i;
  return metrics.filter(x=>wanted.test(x.label)).slice(0,8);
 }
 async function loadTeamMatchHistory(link){
