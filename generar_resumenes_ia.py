@@ -12,7 +12,8 @@ CLOUDFLARE_ACCOUNT_ID = os.getenv("CLOUDFLARE_ACCOUNT_ID", "").strip()
 CLOUDFLARE_API_TOKEN = os.getenv("CLOUDFLARE_API_TOKEN", "").strip()
 MODELO = os.getenv("CLOUDFLARE_AI_MODEL", "@cf/zai-org/glm-4.7-flash").strip()
 MAX_RESUMENES_POR_EJECUCION = int(os.getenv("MAX_RESUMENES_IA", "6"))
-TIMEOUT = (8, 25)
+MAX_ARTICULOS_A_REVISAR = int(os.getenv("MAX_ARTICULOS_IA", "8"))
+TIMEOUT = (6, 12)
 
 
 class ExtractorArticulo(HTMLParser):
@@ -168,9 +169,14 @@ def main():
     ]
 
     generados = 0
-    for noticia in pendientes:
+    revisados = 0
+    # No recorremos toda la cola cuando una fuente bloquea la lectura.
+    # Cada ejecución revisa un lote pequeño y continúa en el siguiente ciclo.
+    lote = pendientes[:MAX_ARTICULOS_A_REVISAR]
+    for noticia in lote:
         if generados >= MAX_RESUMENES_POR_EJECUCION:
             break
+        revisados += 1
         titulo = noticia.get("titulo", "").strip()
         medio = noticia.get("medio", "").strip()
         url = noticia.get("enlace", "").strip()
@@ -204,6 +210,7 @@ def main():
         with open("resumenes_editoriales.json", "w", encoding="utf-8") as archivo:
             json.dump(registro, archivo, ensure_ascii=False, indent=2)
             archivo.write("\n")
+    print(f"Artículos revisados en esta ejecución: {revisados}/{len(pendientes)} pendientes")
     print(f"Resúmenes propios nuevos en esta ejecución: {generados}")
     print(f"Pendientes detectados al comenzar: {len(pendientes)}")
 
