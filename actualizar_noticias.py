@@ -334,6 +334,11 @@ estados_anteriores = {
     for item in datos_anteriores.get("fuentes", [])
     if isinstance(item, dict) and item.get("medio")
 }
+resumenes_editoriales_anteriores = {
+    item.get("enlace"): item.get("resumen_propio")
+    for item in datos_anteriores.get("noticias", [])
+    if isinstance(item, dict) and item.get("enlace") and item.get("resumen_propio")
+}
 alertas_anteriores = datos_anteriores.get("historial_alertas", [])
 if not isinstance(alertas_anteriores, list):
     alertas_anteriores = []
@@ -408,7 +413,10 @@ for fuente in FUENTES:
             enlace_original = enlace_publicacion(enlace)
             titular = titular_breve(titulo)
 
-            noticias.append({
+            titular = titular_breve(titulo)
+            resumen_propio = resumenes_editoriales_anteriores.get(enlace_original)
+
+            noticia = {
                 "titulo": titular,
                 "medio": medio_publicacion,
                 "enlace": enlace_original,
@@ -421,7 +429,13 @@ for fuente in FUENTES:
                 ),
                 "deporte": clasificar_deporte(medio, titular, enlace_original, fuente["categoria"]),
                 "tipo_contenido": "mercado_fichajes" if fuente["categoria"] == "fichajes" else "noticia"
-            })
+            }
+            if resumen_propio:
+                noticia["resumen_propio"] = resumen_propio
+            noticias.append(noticia)
+
+            # El resumen propio se conserva entre sincronizaciones por URL original.
+            #
 
             contador += 1
 
@@ -505,10 +519,7 @@ noticias = noticias[:100]
 datos = {
     "ultima_actualizacion": datetime.now(timezone.utc).isoformat(),
     "total_noticias": len(noticias),
-    "total_con_imagen": sum(
-        1 for noticia in noticias if noticia["imagen"]
-    ),
-    "duplicados_descartados": descartadas_duplicadas,
+        "duplicados_descartados": descartadas_duplicadas,
     "sin_fecha_descartadas": descartadas_sin_fecha,
     "fuentes": estadisticas,
     "incidencias_activas": incidencias_activas,
