@@ -4,7 +4,7 @@
  window.__pcCommunityRewards=true;
  const URL="https://dhqyayfjthubyauxfndv.supabase.co";
  const KEY="sb_publishable_s1ArZIg0iegOt8P9fMtosQ_6mXC48ls";
- let client=null,userId=null,busy=false;
+ let client=null,userId=null,busy=false,connected=false;
  const el=id=>document.getElementById(id);
  function setText(id,value){const node=el(id);if(node)node.textContent=value;}
  function setStatus(message,error=false){const node=el("community-reward-status");if(node){node.textContent=message;node.classList.toggle("is-error",!!error);}}
@@ -52,7 +52,8 @@
   }finally{busy=false;}
  }
  function connect(){
-  if(!window.supabase?.createClient)return;
+  if(connected||!window.supabase?.createClient)return;
+  connected=true;
   client=window.__pcSupabaseClient||(window.__pcSupabaseClient=window.supabase.createClient(URL,KEY));
   const button=el("community-roulette-spin");
   if(button&&!button.dataset.bound){button.dataset.bound="1";button.addEventListener("click",spin);}
