@@ -1445,7 +1445,6 @@ async function finishInteractiveMatch(){
  if(decisionRows.length&&!m.decisionsPersisted){const {error}=await db.from("career_save_match_decisions").insert(decisionRows);if(error){m.finishing=false;await renderLiveMatch();alert("No se pudieron guardar tus decisiones: "+error.message);return;}m.decisionsPersisted=true;}
  if(!m.fixturePersisted){const {error:fixtureError}=await db.from("career_save_fixtures").update({status:"finished",home_score:m.homeGoals,away_score:m.awayGoals,match_state:{engine:"pc-match-engine-2.0",decisions:m.decisions,events:m.events}}).eq("id",m.fixture.id);
  if(fixtureError){m.finishing=false;await renderLiveMatch();alert("No se pudo guardar el resultado: "+fixtureError.message);return;}m.fixturePersisted=true;}
- m.finished=true;m.finishing=false;
  const updateClub=async(team,scored,conceded,fixtureId=m.fixture.id)=>{
   const isUserHome=team.id===m.userClub.id&&m.home.id===team.id;
   const infrastructure=getClubInfrastructure(currentCareer.managerClub.id);
@@ -1552,9 +1551,10 @@ async function finishInteractiveMatch(){
   const seasonTransition=await advanceSeasonIfComplete();
   if(!seasonTransition?.advanced&&!seasonTransition?.completed)await db.from("career_saves").update({game_date:m.fixture.kickoff_at.slice(0,10)}).eq("id",currentCareer.save.id);
   const transitionText=seasonTransition?.completed?" La carrera ha completado sus "+seasonTransition.horizon+" temporadas.":seasonTransition?.advanced?" Comienza "+seasonTransition.season+": han llegado nuevas generaciones de futbolistas y se han actualizado las plantillas.":"";
+  m.finished=true;m.finishing=false;
   alert("Final: "+m.home.club_name+" "+m.homeGoals+" - "+m.awayGoals+" "+m.away.club_name+". También se han simulado "+simulated+" partidos de la jornada y actualizado la clasificación."+transitionText);
   liveMatch=null;await openCareer(currentCareer.save.id);
- }catch(error){alert("El resultado se ha guardado, pero hubo un problema actualizando la clasificación: "+error.message);}
+ }catch(error){m.finishing=false;await renderLiveMatch();alert("El resultado está guardado, pero faltan actualizaciones de la jornada. Puedes reintentar sin duplicar los resultados ya procesados: "+error.message);}
 }
 const FORMATION_SLOTS={"4-3-3":["POR","DFC","DFC","DFC","DFC","MC","MC","MC","DC","DC","DC"],"4-2-3-1":["POR","DFC","DFC","DFC","DFC","MC","MC","MC","MC","MC","DC"],"4-4-2":["POR","DFC","DFC","DFC","DFC","MC","MC","MC","MC","DC","DC"],"3-5-2":["POR","DFC","DFC","DFC","MC","MC","MC","MC","MC","DC","DC"],"3-4-3":["POR","DFC","DFC","DFC","MC","MC","MC","MC","DC","DC","DC"],"5-3-2":["POR","DFC","DFC","DFC","DFC","DFC","MC","MC","MC","DC","DC"],"4-1-4-1":["POR","DFC","DFC","DFC","DFC","MC","MC","MC","MC","MC","DC"]};
 function renderLineupBuilder(tactic,players){
