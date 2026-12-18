@@ -82,8 +82,7 @@ as $function$
         from jsonb_each_text(coalesce(s.lineup_assignments, '{}'::jsonb)) as slot(slot_key, player_id)
         where slot.player_id = tp.player_id::text
       )
-  ), 0),
-  updated_at = now()
+  ), 0)
   where (p_competition_slug is null or t.competition_slug = p_competition_slug)
     and (p_team_id is null or t.id = p_team_id);
 $function$;
