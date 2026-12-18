@@ -775,7 +775,8 @@ window.addEventListener("pelota:supabase-ready",connectLiveChat);if(accountClien
    if(!response.ok)throw new Error("No se pudo cargar la programación.");
    const data=await response.json(),matches=Array.isArray(data.partidos)?data.partidos:[];
    if(token!==requestToken)return;
-   const stamp=data.ultima_actualizacion?new Date(data.ultima_actualizacion).toLocaleString("es-ES",{dateStyle:"short",timeStyle:"short",timeZone:"Europe/Madrid"}):"fecha desconocida";\n   renderMatches(matches,false,'<p style="font-size:10px;color:#cbd5e1;margin-top:12px">Programación de respaldo · '+esc(data.proveedor||"Football-Data.org")+' · actualizada '+esc(stamp)+'. Los marcadores en directo están temporalmente no disponibles. '+esc(message||"")+'</p>'+retryControl);
+   const stamp=data.ultima_actualizacion?new Date(data.ultima_actualizacion).toLocaleString("es-ES",{dateStyle:"short",timeStyle:"short",timeZone:"Europe/Madrid"}):"fecha desconocida";
+   renderMatches(matches,false,'<p style="font-size:10px;color:#cbd5e1;margin-top:12px">Programación de respaldo · '+esc(data.proveedor||"Football-Data.org")+' · actualizada '+esc(stamp)+'. Los marcadores en directo están temporalmente no disponibles. '+esc(message||"")+'</p>'+retryControl);
   }catch(error){
    if(token!==requestToken)return;
    box.innerHTML='<div class="live-score-empty">Los marcadores no están disponibles temporalmente para este día.</div>'+retryControl;
@@ -800,7 +801,8 @@ window.addEventListener("pelota:supabase-ready",connectLiveChat);if(accountClien
    }
    nextLiveRetryAt=0;
    const matches=Array.isArray(data.fixtures)?data.fixtures:Array.isArray(data.data)?data.data:[];
-   const stamp=data.fetched_at?new Date(data.fetched_at).toLocaleString("es-ES",{dateStyle:"short",timeStyle:"short",timeZone:"Europe/Madrid"}):"hora no facilitada";\n   renderMatches(matches,true,'<p style="font-size:9px;color:#929bad;margin-top:12px">Datos: SportAPI · última respuesta: '+esc(stamp)+'. Consulta automática cada 60 segundos.</p>');
+   const stamp=data.fetched_at?new Date(data.fetched_at).toLocaleString("es-ES",{dateStyle:"short",timeStyle:"short",timeZone:"Europe/Madrid"}):"hora no facilitada";
+   renderMatches(matches,true,'<p style="font-size:9px;color:#929bad;margin-top:12px">Datos: SportAPI · última respuesta: '+esc(stamp)+'. Consulta automática cada 60 segundos.</p>');
   }catch(e){
    if(token!==requestToken)return;
    console.warn("Marcadores en directo:",e);
