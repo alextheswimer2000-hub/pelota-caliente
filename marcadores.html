@@ -97,7 +97,7 @@ function move(delta){const d=new Date(selected);d.setDate(d.getDate()+delta);cho
 $("prev").addEventListener("click",()=>move(-1));$("next").addEventListener("click",()=>move(1));$("today").addEventListener("click",()=>choose(parseDay(madridDate())));
 let touchX=0;document.addEventListener("touchstart",e=>{touchX=e.changedTouches[0]?.clientX||0},{passive:true});document.addEventListener("touchend",e=>{const dx=(e.changedTouches[0]?.clientX||0)-touchX;if(Math.abs(dx)>75)move(dx<0?1:-1)},{passive:true});
 async function init(){
- try{const [a,b]=await Promise.all([fetch("./datos_deportivos.json"),fetch("./datos_futbol_espanol.json")]);const ja=a.ok?await a.json():{},jb=b.ok?await b.json():{};schedule=[...(ja.partidos||[]),...(jb.partidos||[])];scheduleReady=true}catch(e){console.warn("No se pudo cargar el calendario local",e)}
+ try{const slim=await fetch("./datos_marcadores.json");if(slim.ok){const js=await slim.json();schedule=js.partidos||[];scheduleUpdatedAt=js.ultima_actualizacion||"";}else{const [a,b]=await Promise.all([fetch("./datos_deportivos.json"),fetch("./datos_futbol_espanol.json")]);const ja=a.ok?await a.json():{},jb=b.ok?await b.json():{};schedule=[...(ja.partidos||[]),...(jb.partidos||[])];}scheduleReady=true}catch(e){console.warn("No se pudo cargar el calendario local",e)}
  await load();timer=window.setInterval(()=>{if(!document.hidden&&keyOf(selected)===madridDate())load()},60000);
 }
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&keyOf(selected)===madridDate())load()});
