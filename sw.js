@@ -1,4 +1,4 @@
-const CACHE_NAME="pelota-caliente-v9";
+const CACHE_NAME="pelota-caliente-v10";
 const APP_SHELL=[
  "./",
  "./index.html",
@@ -15,6 +15,12 @@ const DATA_FILES=new Set([
  "/datos_clasificaciones.json",
  "/resumenes_editoriales.json"
 ]);
+const scopePath=new URL(self.registration.scope).pathname;
+const appPathFor=url=>{
+ const path=url.pathname;
+ if(!path.startsWith(scopePath))return path;
+ return "/"+path.slice(scopePath.length);
+};
 const cacheKeyFor=url=>new Request(url.origin+url.pathname,{method:"GET"});
 async function storeResponse(key,response){
  if(response&&response.ok){const cache=await caches.open(CACHE_NAME);await cache.put(key,response.clone())}
@@ -33,7 +39,7 @@ self.addEventListener("fetch",event=>{
  if(request.method!=="GET")return;
  const url=new URL(request.url);
  if(url.origin!==self.location.origin)return;
- if(DATA_FILES.has(url.pathname)){
+ if(DATA_FILES.has(appPathFor(url))){
   const key=cacheKeyFor(url);
   event.respondWith((async()=>{
    try{return await storeResponse(key,await fetch(request))}
