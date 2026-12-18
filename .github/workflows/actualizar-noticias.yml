@@ -56,7 +56,7 @@ jobs:
                 '| ' + String(item.medio || 'Fuente').split('|').join('/') +
                 ' | ' + String(item.estado || 'Incidencia') +
                 ' | ' + String(item.detalle || 'Sin detalle').split('|').join('/') + ' |'
-              ).join('\\n');
+              ).join('\n');
               const body = [
                 '## Se han detectado incidencias en las fuentes RSS',
                 '',
@@ -68,14 +68,14 @@ jobs:
                 '',
                 'Este aviso se actualiza automáticamente en cada ejecución del recolector.',
                 'Ejecución: ' + (process.env.GITHUB_SERVER_URL + '/' + context.repo.owner + '/' + context.repo.repo + '/actions/runs/' + context.runId)
-              ].join('\\n');
+              ].join('\n');
               if (issue) {
                 await github.rest.issues.update({ owner, repo, issue_number: issue.number, body, assignees: [owner] });
               } else {
                 await github.rest.issues.create({ owner, repo, title, body, assignees: [owner] });
               }
               core.summary.addHeading('Incidencias RSS detectadas', 2)
-                .addRaw(active.map(x => x.medio + ': ' + x.estado).join('\\n'))
+                .addRaw(active.map(x => x.medio + ': ' + x.estado).join('\n'))
                 .write();
             } else if (issue) {
               await github.rest.issues.createComment({
