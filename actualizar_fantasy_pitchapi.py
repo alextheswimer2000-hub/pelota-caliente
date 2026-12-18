@@ -782,6 +782,58 @@ def main() -> None:
         )
         print(f"{slug}: {len(round_rows)} jornadas registradas, {len(points_rows)} puntuaciones guardadas y clasificaciones recalculadas.")
 
+        # Revalorizar el mercado una sola vez al dia por jugador y competicion.
+        # Las estadisticas recientes verificadas mueven el valor objetivo; el precio vigente
+        # converge gradualmente con un limite maximo del 5% diario.
+        existing_values = supabase_request("fantasy_player_market_values", "GET", {
+            "select": "player_id,current_value,target_value,daily_change,last_snapshot_day",
+            "competition_slug": f"eq.{slug}",
+        }) or []
+        value_by_player = {str(x["player_id"]): x for x in existing_values}
+        current_price_map = {}
+        value_rows = []
+        history_rows = []
+        for player in player_rows:
+            player_id = id_map.get(player["provider_player_id"])
+            if not player_id:
+                continue
+            stat = next((x for x in resolved_stats if str(x["player_id"]) == str(player_id)), {})
+            target = player_price(player["position"], stat)
+            old = value_by_player.get(str(player_id))
+            if not old:
+                current, previous, change = target, None, 0.0
+            elif str(old.get("last_snapshot_day")) >= today:
+                current = number(old.get("current_value"))
+                previous = old.get("previous_value")
+                change = number(old.get("daily_change"))
+            else:
+                previous = number(old.get("current_value"))
+                difference = target - previous
+                daily_limit = max(0.10, previous * 0.05)
+                movement = max(-daily_limit, min(daily_limit, difference * 0.35))
+                current = round(max(1.0, min(30.0, previous + movement)), 2)
+                change = round(current - previous, 2)
+            current = round(current, 2)
+            current_price_map[str(player_id)] = current
+            value_rows.append({
+                "competition_slug": slug, "player_id": player_id,
+                "current_value": current, "previous_value": previous,
+                "daily_change": change, "target_value": target,
+                "last_snapshot_day": today, "updated_at": datetime.now(timezone.utc).isoformat(),
+            })
+            history_rows.append({
+                "competition_slug": slug, "player_id": player_id,
+                "snapshot_day": today, "price": current, "target_price": target,
+            })
+        for start in range(0, len(value_rows), 100):
+            supabase_request("fantasy_player_market_values", "POST",
+                {"on_conflict": "competition_slug,player_id"},
+                value_rows[start:start + 100], "resolution=merge-duplicates,return=minimal")
+        for start in range(0, len(history_rows), 100):
+            supabase_request("fantasy_player_price_history", "POST",
+                {"on_conflict": "competition_slug,player_id,snapshot_day"},
+                history_rows[start:start + 100], "resolution=merge-duplicates,return=minimal")
+        print(f"{slug}: {len(value_rows)} valores de mercado revisados; variacion diaria limitada al 5%.")
         # Mercado global compartido: diez futbolistas aleatorios y precios internos
         # estimados con la muestra reciente de partidos disponible (no valor real de traspaso). Las ofertas vendidas no se reabren.
         # Cerrar las ofertas del día anterior para que el mercado se renueve.
@@ -801,8 +853,10 @@ def main() -> None:
             player_id = id_map.get(p["provider_player_id"])
             if not player_id or player_id in already_listed:
                 continue
-            stat = next((x for x in resolved_stats if x["player_id"] == player_id), {})
-            price = player_price(p["position"], stat)
+            price = current_price_map.get(str(player_id))
+            if price is None:
+                stat = next((x for x in resolved_stats if str(x["player_id"]) == str(player_id)), {})
+                price = player_price(p["position"], stat)
             available.append({"player_id": player_id, "listed_price": price})
         seed = int(today.replace("-", "")) + sum(ord(ch) for ch in slug)
         random.Random(seed).shuffle(available)
