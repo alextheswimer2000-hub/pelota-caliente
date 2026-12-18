@@ -392,7 +392,7 @@ def collect_player_stats(payload: Any) -> list[dict[str, Any]]:
                             if not isinstance(stat, dict):
                                 continue
                             stat_data = stat.get("stat") if isinstance(stat.get("stat"), dict) else stat
-                            key = re.sub(r"[\\s\\-]+", "_", str(stat.get("key") or stat.get("name") or stat_data.get("key") or "").casefold().strip())
+                            key = re.sub(r"[\s\-]+", "_", str(stat.get("key") or stat.get("name") or stat_data.get("key") or "").casefold().strip())
                             if key:
                                 entry["raw_stats"][key] = stat_data.get("value")
         for key, child in obj.items():
