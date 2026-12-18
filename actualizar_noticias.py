@@ -412,8 +412,6 @@ for fuente in FUENTES:
             medio_publicacion = fuente_publicacion(entrada, medio)
             enlace_original = enlace_publicacion(enlace)
             titular = titular_breve(titulo)
-
-            titular = titular_breve(titulo)
             resumen_propio = resumenes_editoriales_anteriores.get(enlace_original)
 
             noticia = {
