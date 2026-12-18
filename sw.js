@@ -1,5 +1,5 @@
-const CACHE_NAME="pelota-caliente-v2";
-const APP_SHELL=["./","./index.html","./manifest.json","./icon.svg","./noticias.json","./datos_deportivos.json","./datos_clasificaciones.json","./datos_futbol_espanol.json","./contacto.html","./criterios-editoriales.html","./juegos.html","./basket-arena.html","./equipos.html","./jugador.html","./calendario.html","./clasificaciones.html","./fantasy.html","./modo-carrera.html"];
+const CACHE_NAME="pelota-caliente-v3";
+const APP_SHELL=["./","./index.html","./manifest.json","./icon.svg","./noticias.json","./datos_deportivos.json","./datos_clasificaciones.json","./datos_futbol_espanol.json","./contacto.html","./criterios-editoriales.html","./salud-fuentes.html","./juegos.html","./basket-arena.html","./equipos.html","./jugador.html","./calendario.html","./clasificaciones.html","./fantasy.html","./modo-carrera.html"];
 self.addEventListener("install",event=>{
  event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(APP_SHELL)).then(()=>self.skipWaiting()));
 });
