@@ -32,7 +32,7 @@ function renderCompare(){
  if(!a||!b){const e=document.createElement("div");e.className="empty";e.textContent="Selecciona dos futbolistas para ver la comparación.";root.append(e);return}
  const metrics=[["Goles","goals"],["Asistencias","assists"],["Minutos","minutes"],["Partidos","appearances"],["xG","expected_goals"],["xA","expected_assists"],["Valoración","average_rating"],["Entradas","matchstats.headers.tackles"],["Recuperaciones","recoveries"],["Intercepciones","interceptions"],["Despejes","clearances"],["Pases precisos","accurate_passes"]];
  for(const [label,key] of metrics){
-  const av=Number(a[key]),bv=Number(b[key]),validA=Number.isFinite(av),validB=Number.isFinite(bv),max=Math.max(validA?av:0,validB?bv:0,1);
+  const validA=a[key]!==null&&a[key]!==undefined&&Number.isFinite(Number(a[key])),validB=b[key]!==null&&b[key]!==undefined&&Number.isFinite(Number(b[key])),av=validA?Number(a[key]):0,bv=validB?Number(b[key]):0,max=Math.max(validA?av:0,validB?bv:0,1);
   const card=document.createElement("div");card.className="compare-stat";
   const small=document.createElement("small");small.textContent=label;
   const strong=document.createElement("strong");strong.textContent=(validA?fmt(av):"—")+" / "+(validB?fmt(bv):"—");
