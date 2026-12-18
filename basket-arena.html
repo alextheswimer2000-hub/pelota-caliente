@@ -341,8 +341,7 @@ async function loadFriendTournaments(){
  box.innerHTML=items.map(t=>{
   const players=(t.players||[]).map(p=>'<div class="duel-season-row"><span><b>'+p.seed+'. '+escapeHtml(p.username)+'</b></span><strong>'+({invited:'INVITADO',accepted:'DENTRO',declined:'RECHAZÓ',eliminated:'ELIMINADO',champion:'🏆 CAMPEÓN'}[p.status]||escapeHtml(p.status))+'</strong></div>').join('');
   const matches=(t.matches||[]).map(m=>'<div class="duel-season-row"><span><b>'+(m.round==='final'?'FINAL':'SEMIFINAL '+m.slot)+'</b><small> · '+escapeHtml(m.player_one)+' vs '+escapeHtml(m.player_two)+'</small></span><strong>'+(m.status==='completed'?escapeHtml(m.winner||'Ganador')+' · '+m.score_one+'–'+m.score_two:m.status==='playing'?'EN JUEGO':'PENDIENTE')+'</strong></div>').join('');
-  const mine=(t.players||[]).find(p=>p.username===(user.user_metadata?.username||user.email?.split('@')[0]));
-  const invitation=(t.status==='lobby'&&(t.players||[]).some(p=>p.status==='invited'&&p.username===(user.user_metadata?.username||user.email?.split('@')[0])));
+  const invitation=(t.status==='lobby'&&(t.players||[]).some(p=>p.is_me&&p.status==='invited'));
   return '<div class="friend-row" style="display:block"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><strong>🏆 '+escapeHtml(t.name)+'</strong><span class="tag">'+({lobby:'REUNIENDO JUGADORES',semifinals:'SEMIFINALES',final:'GRAN FINAL',completed:'FINALIZADO',cancelled:'CANCELADO'}[t.status]||t.status)+'</span></div><small>Organiza '+escapeHtml(t.creator)+' · '+new Date(t.created_at).toLocaleDateString('es-ES')+'</small><div class="duel-season-list">'+players+matches+'</div>'+(invitation?'<div class="friend-actions"><button class="accept" data-friend-tournament-accept="'+t.id+'">ACEPTAR PLAZA</button><button class="reject" data-friend-tournament-reject="'+t.id+'">RECHAZAR</button></div>':'')+'</div>';
  }).join('');
 }
