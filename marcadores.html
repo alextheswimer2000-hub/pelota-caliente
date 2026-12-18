@@ -44,7 +44,7 @@ const getHomeScore=m=>m.home_score??m.goals?.home??m.goles_local;
 const getAwayScore=m=>m.away_score??m.goals?.away??m.goles_visitante;
 const getLeague=m=>m.league_name||m.competition||m.league?.name||m.competicion||"Otras competiciones";
 const getDate=m=>m.date||m.fixture_date||m.fecha||m.kickoff||"";
-let selected=parseDay(madridDate()),schedule=[],scheduleReady=false,request=0,timer=null;
+let selected=parseDay(madridDate()),schedule=[],scheduleReady=false,scheduleUpdatedAt="",request=0,timer=null;
 function normalizeStatic(m){return {...m,home_team:m.local,away_team:m.visitante,home_score:m.goles_local,away_score:m.goles_visitante,league_name:m.competicion,status:m.estado,date:m.fecha,home_logo:m.escudo_local,away_logo:m.escudo_visitante}}
 function safeImage(url,alt){if(!url)return null;const img=document.createElement("img");img.src=url;img.alt=alt;img.loading="lazy";img.onerror=()=>img.remove();return img}
 function clubNode(name,logo){const node=document.createElement("div");node.className="club";const img=safeImage(logo,"");if(img)node.append(img);const label=document.createElement("span");label.textContent=name;node.append(label);return node}
@@ -81,14 +81,14 @@ async function load(){
  try{
   const response=await fetch(API+"?date="+encodeURIComponent(day),{headers:{apikey:KEY,Accept:"application/json"},cache:"no-store"});
   const data=await response.json().catch(()=>({}));
-  if(response.ok){apiMatches=Array.isArray(data.fixtures)?data.fixtures:Array.isArray(data.data)?data.data:[];source="Datos en directo · SportAPI"}else{providerUnavailable=true}
+  if(response.ok){apiMatches=Array.isArray(data.fixtures)?data.fixtures:Array.isArray(data.data)?data.data:[];const stamp=data.fetched_at?new Date(data.fetched_at).toLocaleString("es-ES",{dateStyle:"short",timeStyle:"short",timeZone:"Europe/Madrid"}):"hora no facilitada";source="Datos en directo · SportAPI · actualizado "+stamp}else{providerUnavailable=true}
  }catch(_){}
  if(seq!==request)return;
  const fallback=staticForDay(selected);
  const combined=apiMatches&&apiMatches.length?apiMatches:fallback;
  const dedup=new Map();combined.forEach(m=>{const id=m.id||m.fixture_id||[getHome(m),getAway(m),getDate(m)].join("|");dedup.set(String(id),m)});
  const matches=[...dedup.values()].sort((a,b)=>(Date.parse(getDate(a))||0)-(Date.parse(getDate(b))||0));
- if(!source)source=providerUnavailable?"Marcador en directo no disponible · calendario de respaldo (puede estar desactualizado)":"Calendario publicado · "+(fallback.length?"datos deportivos sincronizados":"sin conexión al proveedor en directo");
+ if(!source){const stamp=scheduleUpdatedAt?new Date(scheduleUpdatedAt).toLocaleString("es-ES",{dateStyle:"short",timeStyle:"short",timeZone:"Europe/Madrid"}):"fecha desconocida";source=providerUnavailable?"Marcador en directo no disponible · respaldo actualizado "+stamp+" (puede estar desactualizado)":"Calendario publicado · respaldo actualizado "+stamp;}
  else if(!apiMatches.length&&fallback.length)source="Calendario publicado · SportAPI no ha devuelto encuentros para esta fecha";
  render(matches,source);renderPicker();
 }
