@@ -183,15 +183,45 @@ def enlace_publicacion(enlace):
         respuesta = SESION.post(
             "https://news.google.com/_/DotsSplashUi/data/batchexecute",
             data=cuerpo,
-            headers={**cabeceras, "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"},
+            headers={
+                **cabeceras,
+                "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
+                "Cookie": "CONSENT=YES+cb; SOCS=CAI"
+            },
             timeout=(5, 15)
         )
         respuesta.raise_for_status()
-        bloques = re.split(r"\r?\n\r?\n", respuesta.text, maxsplit=1)
-        if len(bloques) < 2:
-            raise ValueError("Respuesta de Google incompleta.")
-        carga = json.loads(json.loads(bloques[1])[0][2])
-        destino = str(carga[1]).strip()
+
+        # Google puede anteponer una línea de protección y devolver varias filas.
+        # Buscamos la fila RPC Fbv4je por su identificador, no por su posición.
+        destino = ""
+        for linea in respuesta.text.splitlines():
+            linea = linea.strip()
+            if not linea.startswith("[["):
+                continue
+            try:
+                filas = json.loads(linea)
+            except json.JSONDecodeError:
+                continue
+            for fila in filas:
+                if not isinstance(fila, list) or len(fila) < 3 or fila[1] != "Fbv4je":
+                    continue
+                try:
+                    carga = json.loads(fila[2])
+                except (json.JSONDecodeError, TypeError):
+                    continue
+                if isinstance(carga, list) and len(carga) > 1:
+                    destino = str(carga[1]).strip()
+                    break
+            if destino:
+                break
+
+        if not destino:
+            # Compatibilidad con variantes de respuesta que incluyen garturlres.
+            coincidencia_url = re.search(r'"garturlres","(https?://[^"]+)"', respuesta.text)
+            if coincidencia_url:
+                destino = coincidencia_url.group(1).replace(r"\\u003d", "=").replace(r"\\u0026", "&")
+
         host_final = (urlparse(destino).hostname or "").lower()
 
         if urlparse(destino).scheme in ("http", "https") and host_final and not host_final.endswith("google.com"):
