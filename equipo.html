@@ -20,7 +20,7 @@ main{max-width:1120px;margin:auto;padding:27px 20px 60px}.hero{padding:27px;bord
 <div class="section-title"><h2>Rendimiento del equipo</h2><span class="pill" id="position">POSICIÓN —</span></div>
 <div class="cards" id="teamStats"><div class="stat"><small>PARTIDOS</small><strong>—</strong></div><div class="stat"><small>VICTORIAS</small><strong>—</strong></div><div class="stat"><small>GOLES A FAVOR</small><strong>—</strong></div><div class="stat"><small>PUNTOS</small><strong>—</strong></div></div>
 <div class="section-title"><h2>Jugadores y estadísticas</h2><small id="rosterCount">Plantilla en preparación</small></div>
-<div class="panel"><div class="table-wrap"><table><thead><tr><th>JUGADOR</th><th class="num">PJ</th><th class="num">MIN</th><th class="num">GOL</th><th class="num">ASI</th><th class="num">xG</th><th class="num">xA</th><th class="num">VAL.</th></tr></thead><tbody id="playersBody"><tr><td colspan="8" class="empty">Cargando estadísticas disponibles…</td></tr></tbody></table></div></div>
+<div class="panel"><div class="table-wrap"><table><thead><tr><th>JUGADOR</th><th class="num">PJ</th><th class="num">MIN</th><th class="num">GOL</th><th class="num">ASI</th><th class="num">TA</th><th class="num">TR</th><th class="num">TIROS</th><th class="num">A PUERTA</th><th class="num">xG</th><th class="num">xA</th><th class="num">VAL.</th></tr></thead><tbody id="playersBody"><tr><td colspan="12" class="empty">Cargando estadísticas disponibles…</td></tr></tbody></table></div></div>
 <p class="source" id="sourceNote">Las cifras se muestran únicamente cuando el proveedor las facilita. Los datos no disponibles aparecen como «—»; no se estiman ni se inventan.</p>
 <div class="status" id="status" role="status">Conectando con la base de datos deportiva…</div>
 </main>
@@ -52,7 +52,7 @@ async function loadCompetition(link){
  $("rosterCount").textContent=players.length?players.length+" jugadores registrados":"Sin jugadores registrados";
  if(!players.length){$("playersBody").innerHTML='<tr><td colspan="8" class="empty">Todavía no hay futbolistas vinculados a este equipo en el catálogo.</td></tr>';return}
  const ids=players.map(p=>p.id);
- const statsRes=await db.from("career_player_season_stats").select("player_id,appearances,minutes,goals,assists,expected_goals,expected_assists,average_rating,source_updated_at").eq("competition_slug",link.competition_slug).eq("season",link.season).in("player_id",ids);
+ const statsRes=await db.from("career_player_season_stats").select("player_id,appearances,minutes,goals,assists,expected_goals,expected_assists,average_rating,raw_totals,source_updated_at").eq("competition_slug",link.competition_slug).eq("season",link.season).in("player_id",ids);
  if(statsRes.error)throw statsRes.error;
  const stats=new Map((statsRes.data||[]).map(x=>[x.player_id,x]));
  players.sort((a,b)=>{const x=stats.get(a.id)||{},y=stats.get(b.id)||{};return (y.goals||0)-(x.goals||0)||(y.assists||0)-(x.assists||0)||(y.minutes||0)-(x.minutes||0)||a.name.localeCompare(b.name,"es")});
@@ -61,7 +61,7 @@ async function loadCompetition(link){
   const s=stats.get(p.id)||{},tr=el("tr"),td=el("td"),wrap=el("div","player"),avatar=el("div","avatar");
   if(p.photo_url){const img=el("img");img.src=p.photo_url;img.alt="";img.loading="lazy";img.onerror=()=>{img.remove();avatar.textContent=initials(p.name)};avatar.append(img)}else avatar.textContent=initials(p.name);
   const copy=el("div"),a=el("a","player-link",p.name);a.href="./jugador.html?id="+encodeURIComponent(p.id);const sub=el("small","",p.position||"Jugador");copy.append(a,sub);wrap.append(avatar,copy);td.append(wrap);tr.append(td);
-  [[s.appearances],[s.minutes],[s.goals],[s.assists],[s.expected_goals],[s.expected_assists],[s.average_rating]].forEach((v,i)=>tr.append(el("td","num",i>=4?decimal(v[0]):num(v[0]))));
+  const raw=s.raw_totals||{},rawValue=(...keys)=>{for(const key of keys)if(raw[key]!==undefined&&raw[key]!==null)return raw[key];return null};[[s.appearances],[s.minutes],[s.goals],[s.assists],[rawValue("yellow_cards","yellow_card")],[rawValue("red_cards","red_card")],[rawValue("total_shots","shots")],[rawValue("shotsontarget","shots_on_target")],[s.expected_goals],[s.expected_assists],[s.average_rating]].forEach((v,i)=>tr.append(el("td","num",i>=8?decimal(v[0]):num(v[0]))));
   body.append(tr);
  }
  const updateTimes=(statsRes.data||[]).map(x=>x.source_updated_at).filter(Boolean).sort(),latest=updateTimes.at(-1);
