@@ -140,11 +140,13 @@ def generar_resumen(titulo, medio, url, texto_original):
         + CLOUDFLARE_ACCOUNT_ID + "/ai/run/" + MODELO
     )
     prompt = f"""Eres el redactor de Pelota Caliente, un periódico deportivo en español de España.
-Redacta un resumen editorial ORIGINAL de 2 o 3 frases (entre 80 y 450 caracteres).
+Redacta SIEMPRE en español de España, aunque la publicación original esté en otro idioma.
+Escribe un resumen editorial ORIGINAL de 2 o 3 frases (entre 80 y 450 caracteres).
 Usa exclusivamente los hechos que aparecen en el texto de la publicación original.
 No copies frases ni sigas la estructura del artículo. No inventes datos, cifras, fechas,
-lesiones, acuerdos ni declaraciones. Atribuye las declaraciones. Si el texto no permite
-resumir con seguridad, responde exactamente NO_PUBLICABLE.
+posiciones de jugadores, lesiones, acuerdos ni declaraciones. No traduzcas literalmente:
+explica los hechos con redacción periodística natural en español. Atribuye las declaraciones.
+Si el texto no permite resumir con seguridad, responde exactamente NO_PUBLICABLE.
 Devuelve únicamente el resumen, sin título, comillas ni etiquetas.
 
 Titular: {titulo}
