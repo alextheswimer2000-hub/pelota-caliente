@@ -1,4 +1,4 @@
-const CACHE_NAME="pelota-caliente-v10";
+const CACHE_NAME="pelota-caliente-v11";
 const APP_SHELL=[
  "./",
  "./index.html",
