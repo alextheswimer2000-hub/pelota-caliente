@@ -178,8 +178,16 @@ Texto extraído de la publicación original:
     if not contenido and isinstance(resultado, dict):
         elecciones = resultado.get("choices") or []
         if elecciones and isinstance(elecciones[0], dict):
-            mensaje = elecciones[0].get("message") or {}
-            contenido = mensaje.get("content", "") if isinstance(mensaje, dict) else ""
+            primera = elecciones[0]
+            mensaje = primera.get("message") or {}
+            delta = primera.get("delta") or {}
+            contenido = (
+                (mensaje.get("content") if isinstance(mensaje, dict) else "")
+                or (delta.get("content") if isinstance(delta, dict) else "")
+                or primera.get("text")
+                or primera.get("content")
+                or ""
+            )
     if isinstance(contenido, list):
         contenido = " ".join(
             parte.get("text", "") for parte in contenido
@@ -188,7 +196,19 @@ Texto extraído de la publicación original:
     texto = str(contenido or "").strip()
     if not texto:
         campos = ", ".join(resultado.keys()) if isinstance(resultado, dict) else type(resultado).__name__
-        print(f"Cloudflare respondió sin texto. Campos recibidos: {campos}")
+        elecciones = (resultado.get("choices") or []) if isinstance(resultado, dict) else []
+        detalle = ""
+        if elecciones and isinstance(elecciones[0], dict):
+            primera = elecciones[0]
+            mensaje = primera.get("message") or {}
+            delta = primera.get("delta") or {}
+            detalle = (
+                f"; choice_keys={','.join(primera.keys())}; "
+                f"message_keys={','.join(mensaje.keys()) if isinstance(mensaje, dict) else 'n/a'}; "
+                f"delta_keys={','.join(delta.keys()) if isinstance(delta, dict) else 'n/a'}; "
+                f"finish_reason={primera.get('finish_reason', 'n/a')}"
+            )
+        print(f"Cloudflare respondió sin texto. Campos recibidos: {campos}{detalle}")
         return ""
     texto = re.sub(r"\s+", " ", texto).strip()
     if texto.upper() == "NO_PUBLICABLE":
