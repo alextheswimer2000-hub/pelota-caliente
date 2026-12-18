@@ -490,7 +490,11 @@ def match_score(match: dict[str, Any], side: str) -> int | None:
     if direct is None and isinstance(score, dict):
         direct = score.get("home" if side == "home" else "away")
         if isinstance(direct, dict):
-            direct = direct.get("total") or direct.get("score")
+            # No usar "or": un marcador 0 es un valor válido, no un dato ausente.
+            if direct.get("total") is not None:
+                direct = direct.get("total")
+            else:
+                direct = direct.get("score")
     try:
         return int(direct) if direct is not None else None
     except (TypeError, ValueError):
