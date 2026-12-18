@@ -1,5 +1,12 @@
 name: Auditoría Lighthouse de rendimiento
 on:
+  push:
+    paths:
+      - "**.html"
+      - "**.js"
+      - "**.css"
+      - "**.json"
+      - ".github/workflows/auditoria-rendimiento.yml"
   schedule:
     - cron: "30 5 * * 0"
   workflow_dispatch:
