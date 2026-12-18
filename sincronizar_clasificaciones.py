@@ -150,6 +150,24 @@ def main()->None:
   print(f"{target['name']} {season}: {len(ranked)} clubes · {len(matches)} partidos en el feed.")
   time.sleep(.08)
  if not all_rows: raise RuntimeError("No se han obtenido clasificaciones; se conservan los datos anteriores.")
+ # Resolver la imagen oficial de cada club mediante su endpoint de equipo.
+ # La URL embebida en el feed de partidos puede ser una miniatura no pública.
+ logo_ok=0
+ for team_id,club in club_catalog.items():
+  if not team_id.startswith("t_"): continue
+  try:
+   detail=pitch(f"/teams/{team_id}")
+   image_url=pick(detail,"image_url","logo_url") if isinstance(detail,dict) else None
+   if image_url and str(image_url).startswith("https://"):
+    club["logo_url"]=str(image_url)
+    logo_ok+=1
+  except Exception as exc:
+   print("No se pudo resolver el escudo de",club.get("name"),":",str(exc)[:180])
+ # Mantener exactamente la misma URL validada en la tabla de clasificación.
+ logo_by_id={club["provider_club_id"]:club.get("logo_url") for club in club_catalog.values()}
+ for row in all_rows:
+  row["logo_url"]=logo_by_id.get(row.get("provider_club_id")) or row.get("logo_url")
+ print(f"ESCUDOS RESUELTOS: {logo_ok}/{len(club_catalog)} mediante /v1/teams/{{id}}.")
  # Publicación por competición/temporada: primero borrar y luego insertar el lote completo.
  groups={}
  for row in all_rows: groups.setdefault((row["competition_slug"],row["season"]),[]).append(row)
