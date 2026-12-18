@@ -11,7 +11,7 @@ declare
  v_label text;
  v_rows jsonb;
 begin
- if p_period not in ('season','all_time') then raise exception 'Periodo no válido.'; end if;
+ if p_period is null or p_period not in ('season','all_time') then raise exception 'Periodo no válido.'; end if;
  v_start := date_trunc('month', now() at time zone 'Europe/Madrid') at time zone 'Europe/Madrid';
  v_end := (date_trunc('month', now() at time zone 'Europe/Madrid') + interval '1 month') at time zone 'Europe/Madrid';
  v_label := case when p_period='all_time' then 'Clasificación histórica'
