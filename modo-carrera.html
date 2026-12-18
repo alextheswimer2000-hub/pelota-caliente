@@ -862,6 +862,14 @@ body.career-game-active #workspaceContent .squad-toolbar select{min-height:38px;
 .pc-start-menu button{display:flex;align-items:center;gap:14px;padding:16px 20px;border:1px solid #19e3b1;border-radius:14px;background:#0a1420d9;color:#fff;font-size:17px;font-weight:800;cursor:pointer;text-align:left}
 .pc-start-menu button:hover{background:#19e3b1;color:#04120d}
 .pc-start-menu .pc-start-icon{width:38px;height:38px;border:1px solid currentColor;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:0 0 38px}
+</style><style id="pc-foco-style">
+.pc-foco{margin:18px 0;border:1px solid #7a3cff;border-radius:18px;padding:16px;background:linear-gradient(150deg,#1b1030,#0d1420 65%);display:flex;gap:16px;align-items:center}
+.pc-foco img,.pc-foco-fallback{width:96px;height:96px;border-radius:14px;object-fit:cover;object-position:top;background:#26314a;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:1000;color:#ffda8b}
+.pc-foco h3{margin:0 0 4px;font-size:13px;letter-spacing:2px;color:#b79cff}
+.pc-foco b{font-size:24px}
+.pc-foco small{display:block;color:#c5bdad;margin-top:2px}
+.pc-foco-ovr{margin-left:auto;text-align:center}
+.pc-foco-ovr strong{display:flex;width:64px;height:64px;border:3px solid #ffda8b;border-radius:50%;align-items:center;justify-content:center;font-size:24px;color:#ffda8b}
 </style></head>
 <body>
 <div id="careerLandscapeGate" aria-live="polite"><div class="landscape-gate-card"><div class="landscape-phone">▯</div><b>GIRA TU MÓVIL</b><span>PELOTA CALIENTE · MODO CARRERA</span><p>Este universo se juega en horizontal. Gira el dispositivo para entrar al terreno de juego.</p></div></div>
@@ -1881,6 +1889,14 @@ async function renderWorkspaceTab(tab){
    panel.innerHTML='<div class="pc-lineup-head"><h3>⚽ TU ONCE · PLANTILLA</h3><button class="career-text-link" data-go-tab="planner">EDITAR ALINEACIÓN →</button></div><div class="pc-lineup-grid">'+
     pcXI.map(p=>'<button class="pc-lineup-player" type="button" data-player-sheet="'+p.id+'">'+(p.photo_url?'<img src="'+escapeHtml(p.photo_url)+'" alt="" loading="lazy" onerror="this.outerHTML=\'<span class=&quot;pc-lineup-fallback&quot;>'+escapeHtml(playerInitials(p))+'</span>\'">':'<span class="pc-lineup-fallback">'+escapeHtml(playerInitials(p))+'</span>')+'<span><b>'+escapeHtml(p.player_name||"Jugador")+'</b><small>'+escapeHtml(p.position||"")+'</small></span><span class="pc-lineup-ovr">'+(p.current_overall??"—")+'</span></button>').join("")+"</div>";
    pcStars.after(panel);
+   const pcBest=pcXI[0];
+   if(pcBest){
+    const foco=document.createElement("section");foco.className="pc-foco";
+    foco.innerHTML=(pcBest.photo_url?'<img src="'+escapeHtml(pcBest.photo_url)+'" alt="" loading="lazy">':'<span class="pc-foco-fallback">'+escapeHtml(playerInitials(pcBest))+'</span>')+
+     '<div><h3>FOCO</h3><b>'+escapeHtml(pcBest.player_name||"Jugador")+'</b><small>'+escapeHtml(club.club_name||"")+" · "+escapeHtml(pcBest.position||"")+'</small></div>'+
+     '<div class="pc-foco-ovr"><strong>'+(pcBest.current_overall??"—")+'</strong><small>MEDIA</small></div>';
+    panel.after(foco);
+   }
    panel.querySelector("[data-go-tab]")?.addEventListener("click",()=>renderWorkspaceTab("planner"));
   }
   content.querySelectorAll("[data-go-tab]").forEach(b=>b.addEventListener("click",()=>renderWorkspaceTab(b.dataset.goTab)));
