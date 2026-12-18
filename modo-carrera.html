@@ -73,6 +73,8 @@ async function renderTrainingWorkspace(){
     $("trainingStatus").textContent="Esta semana ya está aplicada. Los cambios se podrán planificar en la siguiente semana.";
     btn.disabled=false;btn.textContent="SEMANA YA APLICADA";return;
    }
+   $("trainingStatus").textContent="Esta semana ya se aplicó correctamente. Puedes planificar la siguiente cuando avance la fecha.";
+   btn.disabled=false;btn.textContent="SEMANA YA APLICADA";return;
   }
   const nextPlan={days:selected,focusByPlayer,applied:false,updated_at:new Date().toISOString()};
   const {error:writeError}=await db.from("career_training_weeks").upsert({save_id:saveId,week_start:week,plan:nextPlan},{onConflict:"save_id,week_start"});
