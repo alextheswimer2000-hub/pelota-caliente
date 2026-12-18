@@ -147,12 +147,13 @@ begin
   on conflict(challenge_id) do update set challenge_id=excluded.challenge_id
   returning id into v_match;
   update public.basketball_duel_challenges set status='accepted',responded_at=now(),match_id=v_match where id=p_challenge_id;
-  update public.basketball_friend_tournament_matches set duel_match_id=v_match,status='playing' where challenge_id=p_challenge_id;
+  update public.basketball_friend_tournament_matches set duel_match_id=v_match,status='challenge_sent' where challenge_id=p_challenge_id;
  else
   update public.basketball_duel_challenges set status='declined',responded_at=now() where id=p_challenge_id;
  end if;
  return jsonb_build_object('accepted',p_accept,'match_id',v_match);
 end; $function$;
+
 
 CREATE OR REPLACE FUNCTION public.basketball_reply_friend_tournament(p_tournament_id uuid, p_accept boolean)
  RETURNS jsonb
@@ -190,6 +191,27 @@ begin
  return jsonb_build_object('accepted',true,'all_joined',v_count=4,'status',case when v_count=4 then 'semifinals' else 'lobby' end);
 end;$function$;
 
+
+CREATE OR REPLACE FUNCTION public.basketball_duel_start_match(p_match_id uuid)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+declare v_m public.basketball_duel_matches%rowtype; v_uid uuid:=auth.uid();
+begin
+ if v_uid is null then raise exception 'Inicia sesión.'; end if;
+ select * into v_m from public.basketball_duel_matches where id=p_match_id and v_uid in (player_one,player_two) for update;
+ if not found then raise exception 'Enfrentamiento no encontrado.'; end if;
+ if v_m.status='playing' and v_m.start_at is not null then
+  return jsonb_build_object('match_id',v_m.id,'status',v_m.status,'start_at',v_m.start_at,'duration',v_m.duration_seconds,'difficulty',v_m.difficulty);
+ end if;
+ if v_m.status<>'ready' or not(v_m.player_one_joined and v_m.player_two_joined) then raise exception 'Los dos jugadores deben estar en la sala antes de iniciar.'; end if;
+ update public.basketball_duel_matches set status='playing',start_at=clock_timestamp()+interval '5 seconds'
+ where id=p_match_id returning * into v_m;
+ update public.basketball_friend_tournament_matches set status='playing' where duel_match_id=p_match_id;
+ return jsonb_build_object('match_id',v_m.id,'status',v_m.status,'start_at',v_m.start_at,'duration',v_m.duration_seconds,'difficulty',v_m.difficulty);
+end; $function$;
 
 drop trigger if exists basketball_friend_tournament_duel_complete on public.basketball_duel_matches;
 create trigger basketball_friend_tournament_duel_complete after update of status on public.basketball_duel_matches
