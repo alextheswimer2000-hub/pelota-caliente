@@ -1,0 +1,82 @@
+"""Pruebas de contrato para la lectura de partidos de PitchAPI.
+
+No hacen llamadas de red ni necesitan secretos reales.
+"""
+import os
+import unittest
+
+os.environ.setdefault("PITCHAPI_API_KEY", "test-key")
+os.environ.setdefault("SUPABASE_URL", "https://example.supabase.co")
+os.environ.setdefault("SUPABASE_SERVICE_ROLE_KEY", "test-service-key")
+
+import actualizar_fantasy_pitchapi as sync
+
+
+class MatchPayloadTests(unittest.TestCase):
+    def setUp(self):
+        # Forma documentada por PitchAPI en /matches y /leagues/{id}/matches.
+        self.match = {
+            "id": "m_B8x2K9",
+            "home_team": {"id": "t_9aB2xQ", "name": "Manchester City"},
+            "away_team": {"id": "t_2mLp7C", "name": "Manchester United"},
+            "date": "2025-11-09",
+            "time_utc": "2025-11-09T16:30:00Z",
+            "status": "finished",
+            "score_home": 3,
+            "score_away": 1,
+            "round_name": "11",
+        }
+
+    def test_reads_documented_home_and_away_team_objects(self):
+        self.assertEqual(sync.match_team_sides(self.match), {
+            "home": {"id": "t_9aB2xQ", "name": "Manchester City"},
+            "away": {"id": "t_2mLp7C", "name": "Manchester United"},
+        })
+
+    def test_keeps_provider_ids_as_opaque_strings(self):
+        sides = sync.match_team_sides(self.match)
+        self.assertEqual(sides["home"]["id"], "t_9aB2xQ")
+        self.assertIsInstance(sides["home"]["id"], str)
+
+    def test_reads_home_and_away_scores(self):
+        self.assertEqual(sync.match_score(self.match, "home"), 3)
+        self.assertEqual(sync.match_score(self.match, "away"), 1)
+
+    def test_reads_nested_score_fallback(self):
+        match = {"score": {"home": {"total": 2}, "away": {"score": 0}}}
+        self.assertEqual(sync.match_score(match, "home"), 2)
+        self.assertEqual(sync.match_score(match, "away"), 0)
+
+
+    def test_preserves_zero_in_nested_home_score(self):
+        match = {"score": {"home": {"total": 0}, "away": {"total": 2}}}
+        self.assertEqual(sync.match_score(match, "home"), 0)
+        self.assertEqual(sync.match_score(match, "away"), 2)
+
+    def test_preserves_zero_in_nested_away_score(self):
+        match = {"score": {"home": {"total": 1}, "away": {"score": 0}}}
+        self.assertEqual(sync.match_score(match, "home"), 1)
+        self.assertEqual(sync.match_score(match, "away"), 0)
+
+    def test_uses_documented_round_name(self):
+        self.assertEqual(sync.match_round_label(self.match), "11")
+
+    def test_uses_real_match_date_when_round_is_missing(self):
+        match = {"id": "m_B8x2K9", "date": "2025-11-09"}
+        self.assertEqual(sync.match_round_label(match), "Partido 2025-11-09")
+
+    def test_missing_team_does_not_create_a_fake_side(self):
+        match = {"home_team": {"id": "t_9aB2xQ", "name": "Manchester City"}}
+        self.assertEqual(sync.match_team_sides(match), {
+            "home": {"id": "t_9aB2xQ", "name": "Manchester City"}
+        })
+
+    def test_reads_documented_utc_timestamp(self):
+        self.assertEqual(
+            sync.match_timestamp(self.match),
+            "2025-11-09T16:30:00+00:00",
+        )
+
+
+if __name__ == "__main__":
+    unittest.main()

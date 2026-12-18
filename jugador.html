@@ -23,6 +23,9 @@
    <label class="history-filter" for="historyCompetition">COMPETICIÓN
     <select id="historyCompetition"><option value="">Todas las competiciones</option></select>
    </label>
+   <label class="history-filter" for="historySeason">TEMPORADA
+    <select id="historySeason"><option value="">Todas las temporadas</option></select>
+   </label>
    <label class="history-filter" for="historyMetric">MÉTRICA DEL GRÁFICO
     <select id="historyMetric"><option value="rating">Valoración</option><option value="goals">Goles</option><option value="assists">Asistencias</option><option value="minutes">Minutos</option><option value="expected_goals">xG</option><option value="expected_assists">xA</option><option value="tackles">Entradas</option><option value="recoveries">Recuperaciones</option><option value="interceptions">Intercepciones</option><option value="clearances">Despejes</option><option value="accurate_passes">Pases precisos</option><option value="chances_created">Ocasiones creadas</option></select>
    </label>
@@ -71,10 +74,12 @@ async function load(){
    if(history.length){
     const labels=history.map(x=>x.round_label||x.match_date||"Partido"),metricLabels={rating:"Valoración",goals:"Goles",assists:"Asistencias",minutes:"Minutos",expected_goals:"xG",expected_assists:"xA",tackles:"Entradas",recoveries:"Recuperaciones",interceptions:"Intercepciones",clearances:"Despejes",accurate_passes:"Pases precisos",chances_created:"Ocasiones creadas"},rawMetricKeys={tackles:"matchstats.headers.tackles",recoveries:"recoveries",interceptions:"interceptions",clearances:"clearances",accurate_passes:"accurate_passes",chances_created:"chances_created"};
     const competitionNames={laliga:"LaLiga",laliga2:"LaLiga 2",premier:"Premier League",championship:"Championship",champions:"Champions League"};
-    const compSelect=$("historyCompetition"),comps=[...new Set(history.map(x=>x.competition_slug))];
+    const compSelect=$("historyCompetition"),seasonSelect=$("historySeason"),comps=[...new Set(history.map(x=>x.competition_slug))],seasons=[...new Set(history.map(x=>x.season).filter(Boolean))].sort((a,b)=>b.localeCompare(a));
     comps.forEach(slug=>compSelect.add(new Option(competitionNames[slug]||slug,slug)));
+    seasons.forEach(season=>seasonSelect.add(new Option(season,season)));
+    if(seasons.length)seasonSelect.value=seasons[0];
     let chart=null;
-    const filteredHistory=()=>{const comp=compSelect.value;return history.filter(x=>!comp||x.competition_slug===comp)};
+    const filteredHistory=()=>{const comp=compSelect.value,season=seasonSelect.value;return history.filter(x=>(!comp||x.competition_slug===comp)&&(!season||x.season===season))};
     const drawHistory=()=>{
      const data=filteredHistory(),metric=$("historyMetric").value,labels=data.map(x=>x.round_label||x.match_date||"Partido"),values=data.map(x=>{const v=rawMetricKeys[metric]?x.raw_stats?.[rawMetricKeys[metric]]:x[metric];return v===null||v===undefined?null:Number(v)});
      if(chart)chart.destroy();
@@ -85,7 +90,7 @@ async function load(){
      const finalCount=data.filter(x=>x.rating!==null||x.goals!==null||x.assists!==null||x.minutes!==null).length;
      $("historyNote").textContent=data.length+" registros de partido disponibles; "+finalCount+" con alguna métrica. La evolución se limita a los encuentros guardados por el proveedor y no representa toda la temporada si faltan partidos.";
     };
-    $("historyMetric").addEventListener("change",drawHistory);compSelect.addEventListener("change",drawHistory);drawHistory();
+    $("historyMetric").addEventListener("change",drawHistory);compSelect.addEventListener("change",drawHistory);seasonSelect.addEventListener("change",drawHistory);drawHistory();
     $("historySection").hidden=false;
    }else{
     $("historyNote").textContent="Todavía no hay historial por partido disponible para este futbolista. Se mostrará cuando la sincronización incorpore sus encuentros.";
@@ -121,7 +126,7 @@ async function load(){
      root.append(wrap);
     });
     const updated=statRows.map(x=>x.source_updated_at).filter(Boolean).sort().at(-1);
-    $("statsNote").textContent="Estadísticas de temporada procedentes de PitchAPI. Los campos sin dato aparecen como «—»."+(updated?" Última actualización: "+new Date(updated).toLocaleString("es-ES")+".":"");
+    $("statsNote").textContent="Estadísticas de temporada procedentes de PitchAPI (proveedor externo; no fuente oficial de la competición). Los campos sin dato aparecen como «—»."+(updated?" Última actualización: "+new Date(updated).toLocaleString("es-ES")+".":"");
     $("statsSection").hidden=false;
    }else{
     $("statsNote").textContent="Todavía no hay estadísticas de temporada disponibles para este jugador.";
