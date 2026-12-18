@@ -175,10 +175,13 @@ Texto extraído de la publicación original:
     texto = str(datos.get("result", {}).get("response", "")).strip()
     texto = re.sub(r"\s+", " ", texto).strip(" \"'\n")
     if texto.upper() == "NO_PUBLICABLE":
+        print("IA descartó el artículo: no encontró base suficiente para un resumen seguro.")
         return ""
     if not 80 <= len(texto) <= 450:
+        print(f"Respuesta IA descartada por longitud: {len(texto)} caracteres.")
         return ""
-    if texto.count(".") < 1:
+    if not re.search(r"[.!?]", texto):
+        print("Respuesta IA descartada: no contiene cierre de frase.")
         return ""
     return texto
 
