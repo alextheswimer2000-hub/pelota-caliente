@@ -51,9 +51,9 @@ self.addEventListener("fetch",event=>{
   return;
  }
  const refresh=fetch(request).then(response=>storeResponse(request,response)).catch(()=>null);
+ event.waitUntil(refresh);
  event.respondWith((async()=>{
   const cached=await caches.match(request);
-  if(cached){event.waitUntil(refresh);return cached}
-  return await refresh||Response.error();
+  return cached||await refresh||Response.error();
  })());
 });
