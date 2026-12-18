@@ -626,14 +626,15 @@ function playerAge(birthDate){
 async function loadClubPreview(){
  const requestToken=++previewLoadToken,id=$("careerClub").value;selectedClub=null;selectedPlayers=[];selectedRatings={};
  if(!id){$("clubPreview").textContent="Selecciona un club para ver su plantilla.";return}
- const {data:club,error:clubError}=await db.from("career_clubs").select("id,name,short_name,logo_url,logo_rights_status").eq("id",id).single();
+ const [clubResult,playersResult]=await Promise.all([
+  db.from("career_clubs").select("id,name,short_name,logo_url,logo_rights_status").eq("id",id).single(),
+  db.from("career_players").select("id,name,position,nationality,birth_date,photo_url,photo_rights_status,secondary_positions,metadata").eq("current_club_id",id).eq("active",true).order("name")
+ ]);
  if(requestToken!==previewLoadToken||$("careerClub").value!==id)return;
+ const {data:club,error:clubError}=clubResult,{data:players,error}=playersResult;
  if(clubError){$("clubPreview").textContent="No se pudo cargar el club: "+clubError.message;return}
- selectedClub=club;$("clubPreview").textContent="Cargando plantilla de "+club.name+"…";
- const {data:players,error}=await db.from("career_players").select("id,name,position,nationality,birth_date,photo_url,photo_rights_status,secondary_positions,metadata").eq("current_club_id",id).eq("active",true).order("name");
- if(requestToken!==previewLoadToken||$("careerClub").value!==id)return;
  if(error){$("clubPreview").textContent="No se pudo cargar la plantilla: "+error.message;return}
- selectedPlayers=players||[];
+ selectedClub=club;selectedPlayers=players||[];$("clubPreview").textContent="Preparando plantilla de "+club.name+"…";
  if(selectedPlayers.length){
   const ids=selectedPlayers.map(p=>p.id);
   const {data:ratings}=await db.from("career_player_ratings").select("player_id,overall,potential,game_edition,rights_status,is_verified").in("player_id",ids).eq("game_edition","EA FC 26").eq("is_verified",true).in("rights_status",["licensed","permission","public_domain"]);
@@ -868,16 +869,17 @@ async function openCareer(saveId){
  const requestToken=++careerOpenToken;
  $("careerWorkspace").classList.remove("hidden");
  $("workspaceContent").innerHTML='<div class="empty">Abriendo el despacho y cargando los datos del club…</div>';
- const {data:save,error:saveError}=await db.from("career_saves").select("*").eq("id",saveId).single();
- if(requestToken!==careerOpenToken)return;
- if(saveError){$("workspaceContent").textContent="No se pudo abrir la carrera: "+saveError.message;return}
- const [clubsResult,playersResult,fixturesResult,tacticsResult,offersResult]=await Promise.all([
+ const [saveResult,clubsResult,playersResult,fixturesResult,tacticsResult,offersResult]=await Promise.all([
+  db.from("career_saves").select("*").eq("id",saveId).single(),
   db.from("career_save_clubs").select("*").eq("save_id",saveId),
   loadAllCareerRows("career_save_players",saveId,"player_name"),
   loadAllCareerRows("career_save_fixtures",saveId,"kickoff_at"),
   db.from("career_save_tactics").select("*").eq("save_id",saveId),
   db.from("career_save_transfer_offers").select("*").eq("save_id",saveId).order("created_at",{ascending:false}),
    ]);
+ const {data:save,error:saveError}=saveResult;
+ if(requestToken!==careerOpenToken)return;
+ if(saveError){$("workspaceContent").textContent="No se pudo abrir la carrera: "+saveError.message;return}
  // Si se ha abierto otra carrera o cambiado de sesión mientras cargaban las tablas,
  // descartar esta respuesta antes de mostrar errores o intentar reparar sus datos.
  if(requestToken!==careerOpenToken)return;
