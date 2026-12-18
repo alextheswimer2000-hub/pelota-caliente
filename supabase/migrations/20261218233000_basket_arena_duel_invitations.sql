@@ -41,7 +41,7 @@ begin
  return jsonb_build_object('accepted',p_accept);
 end; $$;
 create or replace function public.basketball_duel_hub()
-returns jsonb language plpgsql stable security definer set search_path='' as $$
+returns jsonb language plpgsql security definer set search_path='' as $
 declare v_uid uuid:=auth.uid();
 begin
  if v_uid is null then raise exception 'Inicia sesión.'; end if;
