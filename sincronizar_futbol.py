@@ -193,6 +193,32 @@ def main():
         json.dumps(upcoming_doc, ensure_ascii=False, separators=(",", ":")),
         encoding="utf-8",
     )
+    # Ventana ligera para marcadores: evita descargar la temporada completa (MB) en el móvil.
+    from datetime import timedelta as _td
+    _lo, _hi = now - _td(days=14), now + _td(days=21)
+    _fields = ["id", "competicion", "fecha", "estado", "local", "visitante",
+               "escudo_local", "escudo_visitante", "goles_local", "goles_visitante", "jornada"]
+    _slim = {}
+    _extra = []
+    _spanish = Path("datos_futbol_espanol.json")
+    if _spanish.exists():
+        try:
+            _extra = json.loads(_spanish.read_text(encoding="utf-8")).get("partidos", [])
+        except (OSError, json.JSONDecodeError):
+            _extra = []
+    for _m in matches + _extra:
+        try:
+            _k = datetime.fromisoformat(str(_m.get("fecha", "")).replace("Z", "+00:00"))
+        except (TypeError, ValueError):
+            continue
+        if _lo <= _k <= _hi:
+            _slim[str(_m.get("id") or (_m.get("fecha"), _m.get("local"), _m.get("visitante")))] = {f: _m.get(f) for f in _fields}
+    Path("datos_marcadores.json").write_text(
+        json.dumps({"ultima_actualizacion": updated, "ventana_dias": [-14, 21],
+                    "partidos": sorted(_slim.values(), key=lambda x: x.get("fecha") or "")},
+                   ensure_ascii=False, separators=(",", ":")),
+        encoding="utf-8",
+    )
     Path("datos_clasificaciones.json").write_text(
         json.dumps(tables_doc, ensure_ascii=False, indent=2), encoding="utf-8"
     )
