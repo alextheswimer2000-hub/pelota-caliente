@@ -535,7 +535,7 @@ document.querySelectorAll(".global-search-filter").forEach(button=>button.addEve
 
 const globalSearchClear=document.getElementById("busqueda-global-clear");
 if(globalSearchClear)globalSearchClear.addEventListener("click",()=>{
- const input=document.getElementById("busqueda-global-input");input.value="";globalSearchSequence++;
+ const input=document.getElementById("busqueda-global-input");input.value="";globalSearchSequence++;clearTimeout(globalSearchTimer);if(globalSearchController)globalSearchController.abort();
  document.getElementById("busqueda-global-results").replaceChildren();
  document.getElementById("busqueda-global-status").textContent="Escribe al menos dos letras para empezar.";input.focus();
 });
