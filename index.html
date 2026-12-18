@@ -27,6 +27,7 @@
 }
 </script>
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="manifest" href="./manifest.json">
 <style>
 :root{--bg:#0b0d12;--panel:#141821;--panel2:#1b2230;--line:#293142;--red:#ff3548;--gold:#ffbf47;--txt:#f5f7fb;--muted:#a2aaba;--green:#50d6a0}
@@ -164,7 +165,77 @@ main{max-width:1320px;padding:22px 28px 75px}
 .account-submit{min-height:46px;border-radius:4px;background:linear-gradient(100deg,#f0444f,#bd263d);letter-spacing:.7px}
 .account-submit:hover{filter:brightness(1.1)}
 @media(max-width:620px){.account-trigger{padding:9px 10px}.account-trigger-label{font-size:9px}.account-mode-switch{align-items:flex-start;flex-direction:column}.account-mode-switch button{width:100%}}
-.favorite-team-section{position:relative;overflow:hidden}.favorite-team-section:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(var(--red),var(--gold))}.favorite-team-section .sectionhead span{color:var(--gold)}.favorite-team-personal-note{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 14px;color:var(--muted);font-size:10px}.favorite-team-personal-note strong{color:var(--gold);letter-spacing:.5px}.favorite-team-chip{display:inline-flex;padding:5px 9px;border:1px solid #6c5935;border-radius:20px;background:#282219;color:#ffda8b;font-size:9px;font-weight:900}.live-chat-launcher{position:fixed;right:16px;bottom:16px;z-index:90;padding:12px 16px;border:1px solid #ff6472;border-radius:30px;background:#d9233d;color:#fff;font-weight:900;box-shadow:0 8px 28px #0009}.live-chat-panel{position:fixed;right:16px;bottom:72px;z-index:91;display:none;flex-direction:column;width:min(350px,calc(100vw - 24px));height:min(460px,calc(100dvh - 100px));background:#111720;border:1px solid #39465b;border-radius:15px;overflow:hidden;box-shadow:0 20px 60px #000b}.live-chat-panel.open{display:flex}.live-chat-head,.live-chat-form{padding:12px;background:#1a202b;border-bottom:1px solid #293142;display:flex;justify-content:space-between;gap:8px}.live-chat-head strong{font-size:12px}.live-chat-head button{background:#293142;color:white;border:0;border-radius:7px;padding:5px 9px}.live-chat-messages{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:9px}.live-chat-msg{padding:9px;background:#1a202b;border:1px solid #293142;border-radius:9px}.live-chat-msg b{color:#ffbf47;font-size:10px}.live-chat-msg time{float:right;color:#8994a6;font-size:9px}.live-chat-msg p{font-size:12px;line-height:1.45;margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}.live-chat-empty{margin:auto;color:#a2aaba;text-align:center;font-size:11px;line-height:1.6}.live-chat-form{border-top:1px solid #293142;border-bottom:0}.live-chat-form input{flex:1;min-width:0;background:#0b1018;color:white;border:1px solid #394459;border-radius:8px;padding:10px}.live-chat-form button{background:#ff3548;color:white;border:0;border-radius:8px;padding:0 12px;font-weight:900}.live-chat-note{padding:0 12px 10px;background:#1a202b;color:#a2aaba;font-size:9px}.live-scoreboard .sectionhead>span{display:inline-flex;align-items:center;gap:6px;color:#ff6675;font-size:10px;font-weight:1000;letter-spacing:1px}.live-scoreboard .sectionhead>span:before{content:"";width:7px;height:7px;border-radius:50%;background:#ff3548;box-shadow:0 0 0 4px #ff354822}.live-match-card{transition:border-color .2s,transform .2s}.live-match-card:hover{border-color:#b78a4c!important;transform:translateY(-1px)}.live-match-events{cursor:pointer}.live-match-events:hover{border-color:#ffbf47!important;color:#ffbf47!important}#live-scoreboard-status{min-height:60px}</style></head>
+.favorite-team-section{position:relative;overflow:hidden}.favorite-team-section:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(var(--red),var(--gold))}.favorite-team-section .sectionhead span{color:var(--gold)}.favorite-team-personal-note{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 14px;color:var(--muted);font-size:10px}.favorite-team-personal-note strong{color:var(--gold);letter-spacing:.5px}.favorite-team-chip{display:inline-flex;padding:5px 9px;border:1px solid #6c5935;border-radius:20px;background:#282219;color:#ffda8b;font-size:9px;font-weight:900}.live-chat-launcher{position:fixed;right:16px;bottom:16px;z-index:90;padding:12px 16px;border:1px solid #ff6472;border-radius:30px;background:#d9233d;color:#fff;font-weight:900;box-shadow:0 8px 28px #0009}.live-chat-panel{position:fixed;right:16px;bottom:72px;z-index:91;display:none;flex-direction:column;width:min(350px,calc(100vw - 24px));height:min(460px,calc(100dvh - 100px));background:#111720;border:1px solid #39465b;border-radius:15px;overflow:hidden;box-shadow:0 20px 60px #000b}.live-chat-panel.open{display:flex}.live-chat-head,.live-chat-form{padding:12px;background:#1a202b;border-bottom:1px solid #293142;display:flex;justify-content:space-between;gap:8px}.live-chat-head strong{font-size:12px}.live-chat-head button{background:#293142;color:white;border:0;border-radius:7px;padding:5px 9px}.live-chat-messages{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:9px}.live-chat-msg{padding:9px;background:#1a202b;border:1px solid #293142;border-radius:9px}.live-chat-msg b{color:#ffbf47;font-size:10px}.live-chat-msg time{float:right;color:#8994a6;font-size:9px}.live-chat-msg p{font-size:12px;line-height:1.45;margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}.live-chat-empty{margin:auto;color:#a2aaba;text-align:center;font-size:11px;line-height:1.6}.live-chat-form{border-top:1px solid #293142;border-bottom:0}.live-chat-form input{flex:1;min-width:0;background:#0b1018;color:white;border:1px solid #394459;border-radius:8px;padding:10px}.live-chat-form button{background:#ff3548;color:white;border:0;border-radius:8px;padding:0 12px;font-weight:900}.live-chat-note{padding:0 12px 10px;background:#1a202b;color:#a2aaba;font-size:9px}.live-scoreboard .sectionhead>span{display:inline-flex;align-items:center;gap:6px;color:#ff6675;font-size:10px;font-weight:1000;letter-spacing:1px}.live-scoreboard .sectionhead>span:before{content:"";width:7px;height:7px;border-radius:50%;background:#ff3548;box-shadow:0 0 0 4px #ff354822}.live-match-card{transition:border-color .2s,transform .2s}.live-match-card:hover{border-color:#b78a4c!important;transform:translateY(-1px)}.live-match-events{cursor:pointer}.live-match-events:hover{border-color:#ffbf47!important;color:#ffbf47!important}#live-scoreboard-status{min-height:60px}
+/* Pulido visual de portada · diciembre 2026 */
+:root{color-scheme:dark;--surface:#121925;--surface-raised:#182131;--accent-line:#39465b}
+html{scroll-padding-top:115px;scrollbar-color:#46536a #090b10}
+body{letter-spacing:.01em;-webkit-font-smoothing:antialiased}
+header{box-shadow:0 8px 28px #0003}
+.top{min-height:76px}
+.brand{display:inline-flex;align-items:center;gap:7px}
+.brand:before{content:"";display:inline-block;width:25px;height:25px;border:2px solid var(--gold);border-radius:50%;background:radial-gradient(circle at center,transparent 34%,var(--red) 36% 43%,transparent 45%);box-shadow:inset 0 0 0 4px #ffffff08}
+.nav{scrollbar-width:thin;scrollbar-color:#566176 transparent}
+.nav a{padding:7px 0;transition:color .18s ease,opacity .18s ease}
+.nav a:hover{color:var(--gold)}
+.score-nav{display:inline-flex;align-items:center;gap:7px;margin:0 22px 10px;padding:7px 11px;border:1px solid #71313b;border-radius:4px;background:#351a22;color:#ff8792;font-size:9px;font-weight:1000;letter-spacing:1px}
+.score-nav:before{content:"";width:6px;height:6px;border-radius:50%;background:#ff4d5d;box-shadow:0 0 0 4px #ff4d5d22}
+.masthead{box-shadow:0 18px 55px #0004}
+.masthead h1{max-width:760px;text-wrap:balance}
+.masthead p{font-size:clamp(13px,1.3vw,15px)}
+.masthead-links a{transition:transform .18s ease,filter .18s ease}
+.masthead-links a:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.frontline{min-height:42px;box-shadow:0 8px 24px #0002}
+.editorial-zone{background:linear-gradient(145deg,#141c29,#101620)!important;border:1px solid #303b4e!important;border-radius:5px!important;padding:20px!important}
+.editorial-kicker{font-size:10px}
+.editorial-main{box-shadow:0 12px 30px #0003}
+.editorial-main img{transition:transform .35s ease}
+.editorial-main:hover img{transform:scale(1.012)}
+.editorial-item{transition:background .18s ease,padding .18s ease}
+.editorial-item:hover{background:#ffffff08;padding-left:10px;padding-right:10px}
+.global-search,.favorite-team-section,.competition-panel,.panel{box-shadow:0 10px 28px #0002}
+.global-search-input:focus-within,.searchbar:focus-within{border-color:var(--gold);box-shadow:0 0 0 3px #e8b65b18}
+.card{box-shadow:0 7px 20px #0002}
+.card img{transition:transform .35s ease,filter .35s ease}
+.card:hover img{filter:saturate(1.08)}
+.card h3{letter-spacing:-.15px}
+.sectionhead{gap:12px}
+.sectionhead h2{display:flex;align-items:center;gap:9px}
+.sectionhead span{text-align:right}
+.competition-panel{border-top-width:3px}
+.empty{border-style:solid;border-color:#303b4e;background:linear-gradient(120deg,#151d29,#111722)}
+button,.career-cta,.fantasy-cta,.account-trigger{transition:filter .18s ease,transform .18s ease,box-shadow .18s ease}
+button:disabled{opacity:.55;cursor:wait}
+footer{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+.live-chat-launcher{bottom:calc(16px + env(safe-area-inset-bottom))}
+@media(max-width:720px){
+ .top{min-height:64px}
+ .masthead{border-radius:5px}
+ .masthead h1{line-height:.92;letter-spacing:-2.7px}
+ .masthead p{font-size:13px;line-height:1.6}
+ .frontline{gap:8px;padding:9px 10px;font-size:9px}
+ .editorial-zone{padding:14px!important}
+ .section{margin-top:34px}
+ .sectionhead{align-items:flex-start}
+ .sectionhead h2{font-size:20px}
+ .sectionhead span{max-width:42%;font-size:8px;line-height:1.45}
+ .card{padding:14px}
+ .card img{width:calc(100% + 28px);margin:-14px -14px 12px}
+ .score-nav{margin-left:14px}
+}
+@media(max-width:420px){
+ .brand{font-size:19px}
+ .brand:before{width:21px;height:21px}
+ .account-trigger{min-height:38px}
+ .masthead{padding:25px 17px}
+ .masthead h1{font-size:48px}
+ .masthead-links{gap:12px}
+ .masthead-links a{font-size:9px}
+ .frontline b{font-size:9px}
+ .sectionhead h2{font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}</style></head>
 <body>
 <a class="skip-link" href="#contenido">Saltar al contenido</a>
 <header><div class="top"><div class="brand">PELOTA <b>CALIENTE</b></div><div class="top-actions"><div class="live">● PASIÓN POR EL DEPORTE</div><button class="account-trigger" id="account-open" type="button"><span class="account-trigger-icon">👤</span><span class="account-trigger-label">ACCEDER / CREAR CUENTA</span></button></div></div>
