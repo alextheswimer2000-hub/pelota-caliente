@@ -34,7 +34,7 @@ declare
   v_progress public.basketball_player_progress%rowtype;
 begin
   v_xp := 20 + (new.score * 5)
-    + case when new.shots >= 5 and new.made::numeric / new.shots >= 0.60 then 10 else 0 end
+    + case when new.shots >= 5 and new.made::numeric / greatest(new.shots,1) >= 0.60 then 10 else 0 end
     + case when new.best_streak >= 12 then 30 when new.best_streak >= 6 then 15 else 0 end
     + case when new.difficulty = 'medium' then 5 when new.difficulty = 'hard' then 10 else 0 end;
 
