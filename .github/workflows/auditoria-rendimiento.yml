@@ -1,0 +1,96 @@
+name: Auditoría Lighthouse de rendimiento
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/auditoria-rendimiento.yml"
+  schedule:
+    - cron: "30 5 * * 0"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lighthouse:
+    name: "${{ matrix.page }} · ${{ matrix.device }}"
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - page: portada
+            path: ""
+          - page: calendario
+            path: "calendario.html"
+          - page: fantasy
+            path: "fantasy.html"
+          - page: modo-carrera
+            path: "modo-carrera.html"
+          - page: basket-arena
+            path: "basket-arena.html"
+        device: [mobile, desktop]
+    steps:
+      - name: Esperar a que GitHub Pages publique
+        if: github.event_name == 'push'
+        run: sleep 75
+      - name: Preparar Node y Chrome
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Instalar Lighthouse
+        run: |
+          npm install --global lighthouse
+          google-chrome --version
+      - name: Ejecutar auditoría
+        env:
+          SITE_URL: https://alextheswimer2000-hub.github.io/pelota-caliente/${{ matrix.path }}
+          DEVICE: ${{ matrix.device }}
+          PAGE: ${{ matrix.page }}
+        run: |
+          mkdir -p reports
+          if [ "$DEVICE" = "desktop" ]; then
+            lighthouse "$SITE_URL" --preset=desktop --output=json --output-path="reports/$PAGE-$DEVICE.json" --chrome-flags="--headless --no-sandbox"
+          else
+            lighthouse "$SITE_URL" --output=json --output-path="reports/$PAGE-$DEVICE.json" --chrome-flags="--headless --no-sandbox"
+          fi
+      - name: Resumir métricas
+        if: always()
+        env:
+          REPORT: reports/${{ matrix.page }}-${{ matrix.device }}.json
+          PAGE: ${{ matrix.page }}
+          DEVICE: ${{ matrix.device }}
+        run: |
+          if [ ! -f "$REPORT" ]; then
+            echo "### $PAGE · $DEVICE" >> "$GITHUB_STEP_SUMMARY"
+            echo "No se pudo generar el informe Lighthouse." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          node - <<'NODE'
+          const fs = require('fs');
+          const r = JSON.parse(fs.readFileSync(process.env.REPORT, 'utf8'));
+          const a = r.audits || {};
+          const score = id => Math.round((r.categories?.[id]?.score ?? 0) * 100);
+          const val = id => a[id]?.displayValue || '—';
+          const rows = [
+            ['Rendimiento', score('performance')],
+            ['Accesibilidad', score('accessibility')],
+            ['Buenas prácticas', score('best-practices')],
+            ['SEO', score('seo')],
+            ['LCP', val('largest-contentful-paint')],
+            ['CLS', val('cumulative-layout-shift')],
+            ['INP/TBT de laboratorio', val('total-blocking-time')],
+            ['FCP', val('first-contentful-paint')],
+            ['Speed Index', val('speed-index')]
+          ];
+          let out = '### ' + process.env.PAGE + ' · ' + process.env.DEVICE + '\n\n| Métrica | Resultado |\n|---|---:|\n';
+          for (const [k,v] of rows) out += '| ' + k + ' | ' + v + ' |\n';
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, out);
+          NODE
+      - name: Guardar informe Lighthouse
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-${{ matrix.page }}-${{ matrix.device }}
+          path: reports/
+          if-no-files-found: ignore
+          retention-days: 14
