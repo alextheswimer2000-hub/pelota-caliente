@@ -31,6 +31,14 @@
   client.auth.onAuthStateChange((_event,session)=>{userId=session?.user?.id||null;if(userId){lastActivity=Date.now();refresh(userId);heartbeat();}else paint(0);});
   window.setInterval(heartbeat,60000);
  }
- if(window.supabase?.createClient)boot();
- else{const tag=document.createElement("script");tag.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";tag.onload=boot;document.head.appendChild(tag);}
+ function scheduleBoot(){
+  const run=()=>{
+   if(window.supabase?.createClient){boot();return;}
+   const tag=document.createElement("script");tag.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";tag.onload=boot;document.head.appendChild(tag);
+  };
+  if("requestIdleCallback" in window)window.requestIdleCallback(run,{timeout:2500});
+  else window.setTimeout(run,350);
+ }
+ if(document.readyState==="complete")scheduleBoot();
+ else window.addEventListener("load",scheduleBoot,{once:true});
 })();
