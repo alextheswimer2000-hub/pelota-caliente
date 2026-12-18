@@ -27,7 +27,7 @@ const KEY="sb_publishable_s1ArZIg0iegOt8P9fMtosQ_6mXC48ls";
 const $=id=>document.getElementById(id);
 const madridDate=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Madrid",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
 const parseDay=s=>new Date(s+"T12:00:00");
-const keyOf=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const keyOf=d=>new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Madrid",year:"numeric",month:"2-digit",day:"2-digit"}).format(d);
 const fmtDay=d=>new Intl.DateTimeFormat("es-ES",{weekday:"long",day:"numeric",month:"long",timeZone:"Europe/Madrid"}).format(d);
 const fmtShort=d=>new Intl.DateTimeFormat("es-ES",{weekday:"short",day:"2-digit",month:"short",timeZone:"Europe/Madrid"}).format(d);
 const fmtTime=s=>{const d=new Date(s);return Number.isNaN(d.getTime())?"—":d.toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Madrid"})};
