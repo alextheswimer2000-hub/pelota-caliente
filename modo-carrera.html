@@ -383,6 +383,42 @@ button{touch-action:manipulation}
 @media(max-width:620px){#careerWorkspace .career-header-actions{width:100%;justify-content:space-between}#careerWorkspace .career-audio-controls{gap:5px}#careerWorkspace #careerMusicVolume{width:54px}}
 @media(prefers-reduced-motion:reduce){#careerWorkspace .squad-card{transition:none!important}#careerWorkspace .squad-card:hover{transform:none}}
 </style>
+
+<style id="sm27-interactive-planner">
+#careerWorkspace .planner-board{padding:14px}
+#careerWorkspace .planner-toolbar{display:flex;align-items:end;gap:9px;flex-wrap:wrap;margin-bottom:12px}
+#careerWorkspace .planner-toolbar label{display:grid;gap:5px;color:#57747d;font-size:9px;font-weight:900}
+#careerWorkspace .planner-toolbar select,#careerWorkspace .planner-slot-card select,#careerWorkspace .planner-bench-slot select{min-width:0;width:100%;padding:8px;border:1px solid #cadadd;border-radius:6px;background:#fff;color:#1c3e49;font-size:10px}
+#careerWorkspace .planner-pitch-wrap{padding:10px;border-radius:10px;background:#e8f0ed}
+#careerWorkspace .planner-pitch{position:relative;min-height:510px;overflow:hidden;border:2px solid #fff;border-radius:7px;background:repeating-linear-gradient(0deg,#39785c 0,#39785c 62px,#3e805f 62px,#3e805f 124px)}
+#careerWorkspace .planner-pitch:before{content:"";position:absolute;inset:50% 0 auto;border-top:2px solid #ffffff99}
+#careerWorkspace .planner-pitch-line{position:absolute;left:50%;top:50%;width:105px;height:105px;border:2px solid #ffffff99;border-radius:50%;transform:translate(-50%,-50%)}
+#careerWorkspace .planner-pitch-circle{position:absolute;left:50%;top:50%;width:7px;height:7px;background:#fff;border-radius:50%;transform:translate(-50%,-50%)}
+#careerWorkspace .planner-pitch-box{position:absolute;left:50%;width:48%;height:13%;border:2px solid #ffffff99;transform:translateX(-50%)}
+#careerWorkspace .planner-pitch-box-top{top:0;border-top:0}#careerWorkspace .planner-pitch-box-bottom{bottom:0;border-bottom:0}
+#careerWorkspace .planner-pitch-slots{position:absolute;inset:8px 8px;display:grid;grid-template-rows:repeat(4,minmax(0,1fr));gap:7px}
+#careerWorkspace .planner-slot-card{position:relative;display:grid;grid-template-columns:26px 35px minmax(0,1fr) 36px;align-items:center;gap:5px;width:min(100%,520px);justify-self:center;padding:5px 7px;border:1px solid #ffffff80;border-radius:7px;background:#f8fcf8ed;box-shadow:0 2px 6px #163c2a22}
+#careerWorkspace .planner-slot-card:nth-child(4n+1){margin-left:0}#careerWorkspace .planner-slot-card:nth-child(4n+2){margin-left:10%}#careerWorkspace .planner-slot-card:nth-child(4n+3){margin-left:-10%}
+#careerWorkspace .planner-slot-number{color:#789087;font-size:8px;font-weight:900}
+#careerWorkspace .planner-slot-position{color:#27634c;font-size:10px;font-weight:900}
+#careerWorkspace .planner-slot-rating{display:grid;place-items:center;min-height:28px;border-radius:5px;background:#245d50;color:#fff;font-size:14px}
+#careerWorkspace .planner-slot-card small{grid-column:3/5;color:#668078;font-size:7px}
+#careerWorkspace .planner-section-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:17px 0 8px}
+#careerWorkspace .planner-section-head h3{margin:0}
+#careerWorkspace .planner-section-head span{font-size:9px;color:#6b858c}
+#careerWorkspace .planner-bench-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#careerWorkspace .planner-bench-slot{display:grid;grid-template-columns:78px minmax(0,1fr) 28px;align-items:center;gap:6px;padding:7px;border:1px solid #dbe6e8;border-radius:7px;background:#fbfdfd}
+#careerWorkspace .planner-bench-slot span{font-size:8px;font-weight:900;color:#66818a}
+#careerWorkspace .planner-bench-slot b{font-size:12px;color:#245d50}
+#careerWorkspace .planner-save-state{font-size:8px;font-weight:900;color:#a47738}
+#careerWorkspace .planner-depth-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#careerWorkspace .planner-depth-card{display:grid;gap:5px;padding:10px;border:1px solid #d6e2e5;border-radius:7px;background:#f7fafb}
+#careerWorkspace .planner-depth-card b{font-size:8px;color:#65808a}
+#careerWorkspace .planner-depth-card strong{font-size:17px;color:#245d50}
+#careerWorkspace .planner-depth-card small{font-size:8px;color:#6b858c}
+@media(max-width:680px){#careerWorkspace .planner-pitch{min-height:550px}#careerWorkspace .planner-slot-card{grid-template-columns:20px 29px minmax(0,1fr) 31px;padding:4px}#careerWorkspace .planner-bench-grid{grid-template-columns:1fr}#careerWorkspace .planner-depth-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:950px) and (orientation:landscape) and (max-height:700px){#careerWorkspace .planner-pitch{min-height:450px}#careerWorkspace .planner-bench-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
 </head>
 <body>
 <aside class="sidebar">
@@ -1162,6 +1198,91 @@ async function sellChallengeStar(){
  await openCareer(c.save.id);renderWorkspaceTab("challenge");alert("Venta completada. Has ingresado "+formatMoney(fee)+" y cumplido la misión especial.");
 }
 
+
+const CAREER_PLANNER_FORMATIONS=["4-3-3","4-2-3-1","4-4-2","3-5-2","3-4-3","5-3-2","4-1-4-1"];
+function plannerPositionGroup(position){
+ const value=String(position||"").toUpperCase();
+ if(/POR|GK|GOALKEEPER|PORTERO/.test(value))return "POR";
+ if(/DFC|DEF|CB|CENTRAL|LD|LI|RB|LB|LATERAL/.test(value))return "DEF";
+ if(/DC|DEL|ST|FW|ATT|EI|ED|EXT|WING/.test(value))return "ATT";
+ return "MID";
+}
+function renderCareerSquadPlanner(c,club,players,content){
+ const tactic=c.tactics.find(t=>t.club_id===club.id)||{formation:"4-3-3",lineup:{slots:[]}};
+ let formation=tactic.lineup?.formation||tactic.formation||"4-3-3";
+ let selected=(tactic.lineup?.slots||[]).map(slot=>slot.player_id||"");
+ let bench=(tactic.lineup?.bench||[]);
+ const sorted=[...players].sort((a,b)=>(Number(b.current_overall)||0)-(Number(a.current_overall)||0)||a.player_name.localeCompare(b.player_name,"es"));
+ const getSlots=()=>FORMATION_SLOTS[formation]||FORMATION_SLOTS["4-3-3"];
+ const bestFor=(position,used)=>{
+  const group=position==="POR"?"POR":position==="DFC"?"DEF":position==="DC"?"ATT":"MID";
+  return sorted.find(p=>!used.has(p.id)&&(p.position===position||p.secondary_positions?.includes(position)))||
+   sorted.find(p=>!used.has(p.id)&&plannerPositionGroup(p.position)===group)||
+   sorted.find(p=>!used.has(p.id))||null;
+ };
+ const normalise=()=>{
+  const slots=getSlots(),used=new Set();
+  selected=slots.map((pos,index)=>{
+   const current=players.find(p=>p.id===selected[index]);
+   if(current&&!used.has(current.id)){used.add(current.id);return current.id}
+   const candidate=bestFor(pos,used);if(candidate)used.add(candidate.id);return candidate?.id||"";
+  });
+  bench=bench.filter(id=>players.some(p=>p.id===id)&&!used.has(id)).slice(0,7);
+ };
+ const draw=()=>{
+  normalise();
+  const slots=getSlots(),used=new Set(selected.filter(Boolean));
+  const options=(chosen,excluded)=>'<option value="">— Sin asignar —</option>'+sorted.filter(p=>!excluded.has(p.id)||p.id===chosen).map(p=>'<option value="'+p.id+'" '+(p.id===chosen?"selected":"")+'>'+escapeHtml(p.player_name)+' · '+escapeHtml(p.position||"—")+' · '+(p.current_overall??"—")+'</option>').join("");
+  const slotMarkup=slots.map((pos,index)=>{
+   const chosen=selected[index],group=pos==="POR"?"POR":pos==="DFC"?"DEF":pos==="DC"?"ATT":"MID";
+   const candidates=sorted.filter(p=>p.position===pos||p.secondary_positions?.includes(pos)||plannerPositionGroup(p.position)===group);
+   return '<label class="planner-slot-card"><span class="planner-slot-number">'+String(index+1).padStart(2,"0")+'</span><span class="planner-slot-position">'+pos+'</span><select data-planner-slot="'+index+'" aria-label="Jugador para posición '+pos+'">'+options(chosen,used)+'</select><strong class="planner-slot-rating">'+(players.find(p=>p.id===chosen)?.current_overall??"—")+'</strong><small>'+candidates.length+' opciones por posición</small></label>';
+  }).join("");
+  const benchMarkup=Array.from({length:7},(_,i)=>{
+   const chosen=bench[i]||"",excluded=new Set([...selected.filter(Boolean),...bench.filter(Boolean).filter((id,index)=>index!==i)]);
+   return '<label class="planner-bench-slot"><span>SUPLENTE '+(i+1)+'</span><select data-planner-bench="'+i+'">'+options(chosen,excluded)+'</select><b>'+(players.find(p=>p.id===chosen)?.current_overall??"—")+'</b></label>';
+  }).join("");
+  const known=selected.filter(Boolean).map(id=>players.find(p=>p.id===id)).filter(p=>Number.isFinite(Number(p?.current_overall)));
+  const average=known.length?(known.reduce((sum,p)=>sum+Number(p.current_overall),0)/known.length).toFixed(1):"—";
+  content.innerHTML='<div class="panel-head"><div><h2>SQUAD PLANNER</h2><span class="panel-kicker">PLANIFICA TU PLANTILLA · ONCE Y BANQUILLO INDEPENDIENTES DE LA TÁCTICA ACTIVA</span></div><div class="planner-save-state" id="plannerSaveState">CAMBIOS SIN GUARDAR</div></div>'+
+   '<div class="workspace-kpis"><div class="workspace-kpi"><small>JUGADORES</small><b>'+players.length+'</b></div><div class="workspace-kpi"><small>ONCE</small><b>'+selected.filter(Boolean).length+'/11</b></div><div class="workspace-kpi"><small>MEDIA CONOCIDA</small><b>'+average+'</b></div><div class="workspace-kpi"><small>SUPLENTES</small><b>'+bench.filter(Boolean).length+'/7</b></div></div>'+
+   '<section class="panel planner-board"><div class="planner-toolbar"><label>FORMACIÓN<select id="plannerFormation">'+CAREER_PLANNER_FORMATIONS.map(value=>'<option '+(value===formation?"selected":"")+'>'+value+'</option>').join("")+'</select></label><button class="btn secondary" id="plannerAutoFill">RELLENAR MEJOR ONCE</button><button class="btn secondary" id="plannerClear">VACIAR ONCE</button></div>'+
+   '<div class="planner-pitch-wrap"><div class="planner-pitch" id="plannerPitch"><div class="planner-pitch-line"></div><div class="planner-pitch-circle"></div><div class="planner-pitch-box planner-pitch-box-top"></div><div class="planner-pitch-box planner-pitch-box-bottom"></div><div class="planner-pitch-slots">'+slotMarkup+'</div></div></div>'+
+   '<div class="planner-section-head"><h3>BANQUILLO</h3><span>7 plazas · no se repiten jugadores</span></div><div class="planner-bench-grid">'+benchMarkup+'</div>'+
+   '<div class="workspace-actions"><button class="btn" id="plannerSave">GUARDAR PLANIFICACIÓN</button><button class="btn secondary" data-planner-go-tactics>ABRIR TÁCTICAS</button></div>'+
+   '<p class="workspace-note">La planificación se guarda como propuesta de plantilla. No modifica la táctica activa hasta que decidas aplicarla desde Tácticas.</p></section>'+
+   '<div class="panel"><h3>PROFUNDIDAD DE PLANTILLA</h3><p class="workspace-note">Cobertura orientativa por líneas, calculada con los jugadores disponibles.</p>'+
+   '<div class="planner-depth-grid">'+[{label:"PORTEROS",group:"POR",target:2},{label:"DEFENSAS",group:"DEF",target:6},{label:"CENTROCAMPISTAS",group:"MID",target:6},{label:"DELANTEROS",group:"ATT",target:4}].map(g=>{const list=players.filter(p=>plannerPositionGroup(p.position)===g.group);return '<div class="planner-depth-card"><b>'+g.label+'</b><strong>'+list.length+' / '+g.target+'</strong><small>'+(list.length<g.target?"Necesita refuerzos":"Cobertura suficiente")+'</small></div>'}).join("")+'</div></div>';
+  content.querySelector("#plannerFormation").addEventListener("change",event=>{formation=event.target.value;selected=[];draw()});
+  content.querySelector("#plannerAutoFill").addEventListener("click",()=>{selected=[];bench=[];draw()});
+  content.querySelector("#plannerClear").addEventListener("click",()=>{selected=getSlots().map(()=>"");bench=[];draw()});
+  content.querySelectorAll("[data-planner-slot]").forEach(select=>select.addEventListener("change",()=>{
+   const index=Number(select.dataset.plannerSlot),id=select.value;
+   if(id&&selected.some((value,i)=>i!==index&&value===id)){alert("Ese jugador ya está seleccionado en otra posición.");draw();return}
+   selected[index]=id;draw();
+  }));
+  content.querySelectorAll("[data-planner-bench]").forEach(select=>select.addEventListener("change",()=>{
+   const index=Number(select.dataset.plannerBench),id=select.value;
+   if(id&&(selected.includes(id)||bench.some((value,i)=>i!==index&&value===id))){alert("Un jugador no puede ocupar dos plazas.");draw();return}
+   bench[index]=id;draw();
+  }));
+  content.querySelector("#plannerSave").addEventListener("click",async()=>{
+   const button=content.querySelector("#plannerSave"),state=content.querySelector("#plannerSaveState");
+   button.disabled=true;button.textContent="GUARDANDO…";state.textContent="GUARDANDO";
+   try{
+    const row={save_id:c.save.id,club_id:club.id,tactic_name:"Táctica principal",formation:tactic.formation||"4-3-3",mentality:tactic.mentality||"balanced",build_up:tactic.build_up||"balanced",pressing:tactic.pressing||"medium",defensive_line:tactic.defensive_line||"standard",lineup:{...(tactic.lineup||{}),formation,slots:selected.map((player_id,slot)=>({slot,position:getSlots()[slot],player_id:player_id||null})).filter(slot=>slot.player_id),bench:bench.filter(Boolean)},instructions:tactic.instructions||{}};
+    const {error}=await db.from("career_save_tactics").upsert(row,{onConflict:"save_id,club_id,tactic_name"});
+    if(error)throw error;
+    const {data,error:readError}=await db.from("career_save_tactics").select("*").eq("save_id",c.save.id).eq("club_id",club.id);
+    if(readError)throw readError;
+    c.tactics=data||[];state.textContent="PLANIFICACIÓN GUARDADA";button.textContent="GUARDADO ✓";
+   }catch(error){state.textContent="ERROR AL GUARDAR";alert("No se pudo guardar la planificación: "+error.message)}
+   finally{button.disabled=false}
+  });
+  content.querySelector("[data-planner-go-tactics]").addEventListener("click",()=>renderWorkspaceTab("tactics"));
+ };
+ draw();
+}
 async function renderWorkspaceTab(tab){
  if(!currentCareer)return;activeWorkspaceTab=tab;
  if(tab==="squad"&&!currentCareer.statsLoaded){
@@ -1199,14 +1320,7 @@ async function renderWorkspaceTab(tab){
   content.innerHTML='<div class="panel-head"><h2>DESPACHO DEL CLUB</h2><span class="panel-kicker">'+messages.length+' AVISOS</span></div><p class="workspace-note">Centro de actividad: avisos automáticos de partidos, contratos, vestuario, economía y mercado.</p>'+messages.map(m=>'<article class="module" style="margin-bottom:8px"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><small style="letter-spacing:1px;color:#a8c9ae">'+m.type+'</small><small style="color:'+(m.priority==="high"?"#e5b27b":m.priority==="medium"?"#d6ce91":"#91bda0")+'">'+(m.priority==="high"?"PRIORIDAD ALTA":m.priority==="medium"?"REVISAR":"INFORMACIÓN")+'</small></div><b>'+escapeHtml(m.title)+'</b><p>'+escapeHtml(m.body)+'</p><button class="btn secondary" data-open-tab="'+m.tab+'">ABRIR SECCIÓN</button></article>').join("");
   content.addEventListener("click",event=>{const button=event.target.closest("[data-open-tab]");if(button)renderWorkspaceTab(button.dataset.openTab);});
  }else if(tab==="planner"){
-  const groups=[{key:"POR",label:"PORTEROS",match:p=>/POR|GK|PORTERO/i.test(p.position||""),target:2},{key:"DEF",label:"DEFENSAS",match:p=>/DFC|DF|DEF|CB|LD|LI/i.test(p.position||""),target:6},{key:"MID",label:"CENTROCAMPISTAS",match:p=>/MC|MCD|MCO|MD|MI|MED|MID/i.test(p.position||""),target:6},{key:"ATT",label:"DELANTEROS",match:p=>/DC|DEL|ED|EI|EXT|ST|FW/i.test(p.position||""),target:4}];
-  const ordered=[...players].sort((a,b)=>(Number(b.current_overall)||0)-(Number(a.current_overall)||0));
-  const used=new Set();groups.forEach(g=>{g.list=ordered.filter(p=>g.match(p)&&!used.has(p.id));g.list.forEach(p=>used.add(p.id));});
-  const unknown=ordered.filter(p=>!used.has(p.id));
-  const shortfalls=groups.filter(g=>g.list.length<g.target);
-  const tactic=c.tactics.find(t=>t.club_id===club.id),lineupIds=(tactic?.lineup?.slots||[]).map(x=>x.player_id).filter(Boolean);
-  content.innerHTML='<div class="panel-head"><h2>PLANIFICADOR DE PLANTILLA</h2><span class="panel-kicker">PROFUNDIDAD DE EQUIPO</span></div><div class="workspace-kpis"><div class="workspace-kpi"><small>JUGADORES</small><b>'+players.length+'</b></div><div class="workspace-kpi"><small>ONCE GUARDADO</small><b>'+lineupIds.length+'/11</b></div><div class="workspace-kpi"><small>PRESUPUESTO</small><b>'+formatMoney(club.budget)+'</b></div><div class="workspace-kpi"><small>POSICIONES CUBIERTAS</small><b>'+(groups.filter(g=>g.list.length).length)+'/4</b></div></div><div class="panel"><h3>ANÁLISIS DE PROFUNDIDAD</h3><p class="workspace-note">Distribución orientativa por líneas. El sistema no inventa medias: muestra solo las valoraciones disponibles en tu partida.</p>'+groups.map(g=>'<section class="planner-position-group"><header class="planner-position-head"><b>'+g.label+'</b><span>'+g.list.length+' / '+g.target+' jugadores</span></header><div class="planner-player-list">'+(g.list.length?g.list.slice(0,8).map((p,i)=>'<article class="planner-player-card"><span class="planner-player-number">'+(i+1)+'</span><div class="planner-player-copy"><b>'+escapeHtml(p.player_name)+'</b><small>'+escapeHtml(p.position||"—")+(lineupIds.includes(p.id)?" · TITULAR":" · DISPONIBLE")+'</small></div><strong class="planner-player-rating">'+(p.current_overall??"—")+'</strong></article>').join(""):'<p class="workspace-note">Sin jugadores registrados en esta línea.</p>')+'</div><footer class="planner-position-foot">'+(g.list.length<g.target?'<span class="planner-shortfall">Faltan '+(g.target-g.list.length)+' jugadores para la profundidad objetivo</span>':'<span class="planner-covered">Profundidad suficiente</span>')+'</footer></section>').join("")+(unknown.length?'<div class="module"><b>OTRAS POSICIONES</b><p>'+unknown.map(p=>escapeHtml(p.player_name)+' · '+escapeHtml(p.position||"—")).join(" · ")+'</p></div>':"")+'</div><div class="workspace-actions"><button class="btn" data-open-tab="tactics">EDITAR ONCE Y TÁCTICA</button><button class="btn secondary" data-open-tab="market">BUSCAR REFUERZOS</button><button class="btn secondary" data-open-tab="contracts">REVISAR SALARIOS</button></div>'+(shortfalls.length?'<div class="notice">Puntos débiles detectados: '+shortfalls.map(g=>g.label.toLowerCase()).join(", ")+'. El mercado puede ayudarte a reforzar estas líneas.</div>':'<div class="notice">La plantilla alcanza la profundidad recomendada en las cuatro líneas.</div>');
-  content.querySelectorAll("[data-open-tab]").forEach(b=>b.addEventListener("click",()=>renderWorkspaceTab(b.dataset.openTab)));
+  renderCareerSquadPlanner(c,club,players,content);
  }else if(tab==="overview"){
   const opponent=next?clubById.get(next.home_club_id===club.id?next.away_club_id:next.home_club_id):null;
   content.innerHTML='<div class="workspace-kpis">'+
