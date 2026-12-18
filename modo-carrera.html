@@ -435,6 +435,75 @@ body.career-game-active #workspaceContent .workspace-table td{background:#142126
 }
 @media(prefers-reduced-motion:reduce){.landscape-phone{animation:none}}
 
+
+/* PORTADA DEL UNIVERSO CARRERA · PANEL DE INMERSIÓN */
+body.career-game-active #workspaceContent .career-game-hero{position:relative;display:grid;grid-template-columns:minmax(260px,.85fr) minmax(320px,1.15fr);min-height:clamp(210px,30vh,330px);overflow:hidden;border:1px solid #3d5a4a;border-radius:16px;background:linear-gradient(110deg,#1d342b,#101b20 68%);box-shadow:0 12px 34px #0005}
+body.career-game-active #workspaceContent .career-game-hero-copy{z-index:2;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(18px,3vw,38px)}
+body.career-game-active #workspaceContent .career-eyebrow{font-size:9px;font-weight:900;letter-spacing:2px;color:#a8c9ae}
+body.career-game-active #workspaceContent .career-game-hero-copy h2{margin:12px 0 7px;font:900 clamp(29px,4vw,53px)/.95 'Barlow Condensed';letter-spacing:.5px;color:#f5f8f5}
+body.career-game-active #workspaceContent .career-game-hero-copy h2 em{font-style:normal;color:#a8d7b1}
+body.career-game-active #workspaceContent .career-game-hero-copy p{max-width:330px;color:#b8c9be;font-size:12px;line-height:1.55}
+body.career-game-active #workspaceContent .career-game-hero-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+body.career-game-active #workspaceContent .career-game-hero-stadium{position:relative;min-height:210px;overflow:hidden;background:radial-gradient(ellipse at 50% 12%,#c2d8a2 0%,#6b8a69 3%,#243c35 28%,#101b20 72%)}
+.career-stadium-lights{position:absolute;inset:0;background:linear-gradient(110deg,transparent 10%,#dff6d522 35%,transparent 55%),radial-gradient(ellipse at 20% 5%,#d8f6df44,transparent 25%),radial-gradient(ellipse at 80% 5%,#d8f6df33,transparent 25%)}
+.career-stadium-crowd{position:absolute;left:0;right:0;top:14%;height:34%;opacity:.8;background:repeating-linear-gradient(90deg,#8ca88b 0 3px,#263d37 3px 7px,#b0b88c 7px 9px,#1c302c 9px 13px);clip-path:polygon(0 22%,12% 0,88% 0,100% 22%,100% 100%,0 100%)}
+.career-stadium-pitch{position:absolute;left:8%;right:8%;bottom:-32%;height:75%;transform:perspective(220px) rotateX(38deg);border:2px solid #8eae81;background:repeating-linear-gradient(90deg,#376d4b 0 12.5%,#427b52 12.5% 25%);box-shadow:0 -8px 35px #9edb8b33}
+.career-stadium-pitch i{position:absolute;left:50%;top:0;bottom:0;border-left:2px solid #d5e6ca88}
+.career-stadium-pitch b{position:absolute;left:38%;top:28%;width:24%;aspect-ratio:1;border:2px solid #d5e6ca88;border-radius:50%}
+.career-stadium-caption{position:absolute;left:20px;bottom:18px;display:flex;flex-direction:column;text-shadow:0 2px 8px #000}
+.career-stadium-caption strong{font:900 23px 'Barlow Condensed';color:white}
+.career-stadium-caption span{font-size:8px;font-weight:900;letter-spacing:2px;color:#c5e0c8}
+body.career-game-active #workspaceContent .career-game-dashboard{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(230px,.7fr);gap:10px;margin-top:10px}
+body.career-game-active #workspaceContent .career-match-feature,body.career-game-active #workspaceContent .career-season-stats,body.career-game-active #workspaceContent .career-players-feature{border:1px solid #354d42;border-radius:13px;background:linear-gradient(145deg,#192a2c,#111c21);padding:14px}
+.career-feature-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;color:#dcebe0;font-size:10px;font-weight:900;letter-spacing:1.2px}
+.career-feature-head small{color:#9cb7a3;font-size:8px}
+.career-match-teams{display:grid;grid-template-columns:minmax(0,1fr) 65px minmax(0,1fr);align-items:center;gap:8px;padding:12px 4px}
+.career-match-team{display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;min-width:0}
+.career-match-team img{width:44px;height:44px;object-fit:contain}
+.career-match-team .table-club-crest-fallback{width:44px;height:44px}
+.career-match-team b{font:800 13px 'Barlow Condensed';color:#edf4ee}
+.career-match-vs{text-align:center}
+.career-match-vs strong{font:900 26px 'Barlow Condensed';color:#f2d89a}
+.career-match-vs small{display:block;color:#9eb3a4;font-size:7px}
+body.career-game-active #workspaceContent .career-match-play{width:100%;margin-top:7px;min-height:43px;font-weight:900;letter-spacing:1px}
+.career-no-fixture{padding:24px 8px;color:#adbfaf;font-size:12px}
+body.career-game-active #workspaceContent .career-season-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.career-season-stats>div{display:flex;flex-direction:column;justify-content:center;padding:12px;border:1px solid #31473d;border-radius:9px;background:#1a2c2b}
+.career-season-stats small{font-size:8px;font-weight:900;letter-spacing:1px;color:#9db7a3}
+.career-season-stats b{margin-top:5px;font:900 clamp(20px,2.4vw,29px) 'Barlow Condensed';color:#eff7ef}
+body.career-game-active #workspaceContent .career-players-feature{margin-top:10px}
+.career-hero-player-strip{display:grid;grid-template-columns:repeat(8,minmax(90px,1fr));gap:8px;overflow-x:auto;padding:2px 0 5px}
+.career-hero-player{display:flex;flex-direction:column;min-width:0;overflow:hidden;text-align:left;border:1px solid #3a5547;border-radius:10px;background:#1c302d;padding:0;cursor:pointer}
+.career-hero-player-photo{height:clamp(75px,11vh,112px);display:grid;place-items:center;overflow:hidden;background:linear-gradient(150deg,#668b74,#263e38)}
+.career-hero-player-photo img{width:100%;height:100%;object-fit:cover;object-position:center 20%}
+.career-hero-player-fallback{font:900 27px 'Barlow Condensed';color:#e2f1e4}
+.career-hero-player-info{display:flex;flex-direction:column;gap:4px;padding:8px}
+.career-hero-player-info b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;color:#edf4ee}
+.career-hero-player-info small{font-size:8px;color:#a8c4ad}
+.career-text-link{border:0;background:none;color:#b5d9bb;font-size:9px;font-weight:900;cursor:pointer}
+.career-shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.career-shortcuts button{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid #354e43;border-radius:10px;background:#17262a;color:#d9e8dd;text-align:left;cursor:pointer}
+.career-shortcuts button b{font-size:20px;color:#a9d2b1}
+.career-shortcuts button span{font-size:9px;font-weight:900;letter-spacing:.5px}
+@media(max-width:680px) and (orientation:landscape){
+ body.career-game-active #workspaceContent .career-game-hero{grid-template-columns:.9fr 1.1fr;min-height:160px}
+ body.career-game-active #workspaceContent .career-game-hero-copy{padding:12px}
+ body.career-game-active #workspaceContent .career-game-hero-copy h2{font-size:29px}
+ body.career-game-active #workspaceContent .career-game-hero-copy p{font-size:9px;margin:3px 0}
+ body.career-game-active #workspaceContent .career-game-hero-stadium{min-height:160px}
+ body.career-game-active #workspaceContent .career-game-hero-actions .btn{font-size:8px;padding:7px}
+ body.career-game-active #workspaceContent .career-match-feature,body.career-game-active #workspaceContent .career-season-stats,body.career-game-active #workspaceContent .career-players-feature{padding:9px}
+ body.career-game-active #workspaceContent .career-hero-player-strip{grid-template-columns:repeat(8,minmax(74px,1fr))}
+ body.career-game-active #workspaceContent .career-hero-player-photo{height:65px}
+ body.career-game-active #workspaceContent .career-shortcuts button{padding:8px}
+}
+@media(max-width:680px) and (orientation:portrait){
+ body.career-game-active #workspaceContent .career-game-dashboard{grid-template-columns:1fr}
+ body.career-game-active #workspaceContent .career-game-hero{grid-template-columns:1fr}
+ body.career-game-active #workspaceContent .career-game-hero-stadium{min-height:115px}
+ body.career-game-active #workspaceContent .career-hero-player-strip{grid-template-columns:repeat(8,minmax(76px,1fr))}
+}
+
 /* Retratos y tarjetas de plantilla con lenguaje visual de videojuego */
 body.career-game-active #workspaceContent .squad-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,285px),1fr));gap:12px}
 body.career-game-active #workspaceContent .squad-card{position:relative;overflow:hidden;border:1px solid #3b574a;border-radius:13px;background:linear-gradient(145deg,#20332e 0%,#152329 68%,#111b20 100%);box-shadow:0 8px 22px #0004;transition:transform .2s,border-color .2s}
@@ -1541,19 +1610,24 @@ async function renderWorkspaceTab(tab){
   renderCareerSquadPlanner(c,club,players,content);
  }else if(tab==="overview"){
   const opponent=next?clubById.get(next.home_club_id===club.id?next.away_club_id:next.home_club_id):null;
-  content.innerHTML='<div class="workspace-kpis">'+
-   '<div class="workspace-kpi"><small>JUGADORES</small><b>'+players.length+'</b></div>'+
-   '<div class="workspace-kpi"><small>PUNTOS</small><b>'+(club.points||0)+'</b></div>'+
-   '<div class="workspace-kpi"><small>PARTIDOS JUGADOS</small><b>'+(club.played||0)+'</b></div>'+
-   '<div class="workspace-kpi"><small>PRESUPUESTO DEL JUEGO</small><b>'+formatMoney(club.budget)+'</b></div></div>'+
-   '<div class="panel"><div class="panel-head"><h2>PRÓXIMO COMPROMISO</h2><span class="panel-kicker">'+(next?new Date(next.kickoff_at).toLocaleDateString("es-ES"):"TEMPORADA")+'</span></div>'+
-   (next?'<div class="fixture-row"><b class="home">'+escapeHtml(clubById.get(next.home_club_id)?.club_name||"Local")+'</b><div class="score">VS</div><b class="away">'+escapeHtml(clubById.get(next.away_club_id)?.club_name||"Visitante")+'</b></div>':'<p class="workspace-note">No quedan partidos programados para tu club.</p>')+
-   '<div class="workspace-actions"><button class="btn" id="playNext" '+(next?"":"disabled")+'>'+(next?"JUGAR SIGUIENTE PARTIDO":"SIN PARTIDOS PENDIENTES")+'</button><button class="btn secondary" data-go-tab="squad">VER PLANTILLA</button></div></div>'+
-   '<div class="panel"><div class="panel-head"><h2>ESTADO DE LA PLANTILLA</h2><span class="panel-kicker">PRIMER EQUIPO</span></div>'+
-   '<p class="workspace-note">Los jugadores proceden de alineaciones reales disponibles del proveedor. Las medias no verificadas se mantienen vacías: el simulador utiliza una fuerza neutral interna hasta disponer de atributos contrastados.</p>'+
-   '<div class="workspace-actions"><button class="btn secondary" data-go-tab="tactics">PREPARAR TÁCTICA</button><button class="btn secondary" data-go-tab="market">ABRIR MERCADO</button></div></div>';
+  const clubPlayers=[...players].sort((a,b)=>(b.current_overall??0)-(a.current_overall??0)).slice(0,8);
+  const playerPortrait=p=>p.photo_url?'<img src="'+escapeHtml(p.photo_url)+'" alt="'+escapeHtml(p.player_name)+'" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.hidden=false">':'';
+  const playerInitials=p=>String(p.player_name||"").split(/\s+/).slice(0,2).map(x=>x[0]||"").join("").toUpperCase();
+  const playerStrip=clubPlayers.map(p=>'<button class="career-hero-player" type="button" data-player-sheet="'+p.id+'"><span class="career-hero-player-photo">'+playerPortrait(p)+'<span class="career-hero-player-fallback" '+(p.photo_url?'hidden':'')+'>'+escapeHtml(playerInitials(p))+'</span></span><span class="career-hero-player-info"><b>'+escapeHtml(p.player_name)+'</b><small>'+escapeHtml(p.position||"JUGADOR")+' · '+(p.current_overall??"—")+'</small></span></button>').join("");
+  const home=next?clubById.get(next.home_club_id):club,away=next?clubById.get(next.away_club_id):opponent;
+  const nextDate=next?.kickoff_at?new Date(next.kickoff_at).toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"}):"Calendario al día";
+  content.innerHTML='<section class="career-game-hero">'+
+   '<div class="career-game-hero-copy"><span class="career-eyebrow">CENTRO DE MANDO · '+escapeHtml(c.save.current_season||"TEMPORADA")+'</span><h2>BIENVENIDO A<br><em>'+escapeHtml(club.club_name||c.save.save_name)+'</em></h2><p>Tu club. Tu vestuario. Tu historia. Cada decisión cuenta.</p><div class="career-game-hero-actions"><button class="btn" data-go-tab="squad">ENTRAR EN LA PLANTILLA</button><button class="btn secondary" data-go-tab="tactics">PREPARAR EQUIPO</button></div></div>'+
+   '<div class="career-game-hero-stadium"><div class="career-stadium-lights"></div><div class="career-stadium-crowd"></div><div class="career-stadium-pitch"><i></i><b></b></div><div class="career-stadium-caption"><strong>'+escapeHtml(club.club_name||c.save.save_name)+'</strong><span>EL CAMINO EMPIEZA AQUÍ</span></div></div></section>'+
+   '<div class="career-game-dashboard">'+
+   '<section class="career-match-feature"><div class="career-feature-head"><span>PRÓXIMO PARTIDO</span><small>'+escapeHtml(nextDate.toUpperCase())+'</small></div>'+
+   (next?'<div class="career-match-teams"><div class="career-match-team">'+clubCrestMarkup(home)+'<b>'+escapeHtml(home?.club_name||"Local")+'</b></div><div class="career-match-vs"><strong>VS</strong><small>JORNADA '+(next.round||"")+'</small></div><div class="career-match-team">'+clubCrestMarkup(away)+'<b>'+escapeHtml(away?.club_name||"Visitante")+'</b></div></div><button class="btn career-match-play" id="playNext">▶ JUGAR PARTIDO</button>':'<div class="career-no-fixture">No hay encuentros pendientes. Revisa el calendario de tu temporada.</div>')+
+   '</section><section class="career-season-stats"><div><small>POSICIÓN</small><b>'+(standings().findIndex(x=>x.id===club.id)+1||"—")+'º</b></div><div><small>PUNTOS</small><b>'+(club.points||0)+'</b></div><div><small>JUGADORES</small><b>'+players.length+'</b></div><div><small>PRESUPUESTO</small><b>'+formatMoney(club.budget)+'</b></div></section></div>'+
+   '<section class="career-players-feature"><div class="career-feature-head"><span>LOS PROTAGONISTAS</span><button class="career-text-link" data-go-tab="squad">VER TODA LA PLANTILLA →</button></div><div class="career-hero-player-strip">'+(playerStrip||'<p class="workspace-note">La plantilla aparecerá aquí cuando esté cargada.</p>')+'</div></section>'+
+   '<div class="career-shortcuts"><button data-go-tab="inbox"><b>✉</b><span>DESPACHO</span></button><button data-go-tab="planner"><b>▦</b><span>ONCE Y BANQUILLO</span></button><button data-go-tab="market"><b>⇄</b><span>FICHAJES</span></button><button data-go-tab="calendar"><b>▣</b><span>CALENDARIO</span></button></div>';
   $("playNext")?.addEventListener("click",simulateNextMatch);
   content.querySelectorAll("[data-go-tab]").forEach(b=>b.addEventListener("click",()=>renderWorkspaceTab(b.dataset.goTab)));
+  content.querySelectorAll("[data-player-sheet]").forEach(b=>b.addEventListener("click",()=>openPlayerSheet(b.dataset.playerSheet)));
  }else if(tab==="squad"){
   const sorted=[...players].sort((a,b)=>(b.current_overall??0)-(a.current_overall??0)||a.player_name.localeCompare(b.player_name,"es"));
   const initials=p=>String(p.player_name||"").split(/\s+/).slice(0,2).map(x=>x[0]||"").join("").toUpperCase();
