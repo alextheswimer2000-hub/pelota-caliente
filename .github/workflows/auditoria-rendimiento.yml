@@ -15,6 +15,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: lighthouse-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   lighthouse:
     name: "${{ matrix.page }} · ${{ matrix.device }}"
