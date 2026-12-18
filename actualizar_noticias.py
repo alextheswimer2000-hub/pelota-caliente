@@ -352,7 +352,7 @@ for item in registro_editorial.get("resumenes", []):
     if not isinstance(item, dict):
         continue
     enlace = str(item.get("enlace", "")).strip()
-    texto = re.sub(r"\\s+", " ", str(item.get("resumen_propio", ""))).strip()
+    texto = re.sub(r"\s+", " ", str(item.get("resumen_propio", ""))).strip()
     if enlace.startswith(("https://", "http://")) and 80 <= len(texto) <= 450:
         resumenes_aprobados[enlace] = texto
 
