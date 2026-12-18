@@ -269,6 +269,21 @@ body{background:#0b0d12;color:#f5f7fb;font-family:'DM Sans',sans-serif}
 .broadcast-player small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#d4dfd5;font-size:7px}
 @media(max-width:680px){.broadcast-stadium{min-height:205px}.broadcast-versus{padding:12px 8px;gap:5px;width:96%}.broadcast-club img,.broadcast-club .table-club-crest-fallback{width:44px;height:44px}.broadcast-lineups{gap:7px;padding:9px}.broadcast-lineups>div>small{font-size:6px}.broadcast-player{flex-basis:48px}.broadcast-player img,.broadcast-player>span,.broadcast-player .player-avatar{width:34px;height:34px}}
 @media(orientation:landscape) and (max-height:520px){.broadcast-stadium{min-height:175px}.broadcast-lineups{padding:7px 12px}.broadcast-club img,.broadcast-club .table-club-crest-fallback{width:42px;height:42px}}
+
+/* RELOJ AUTOMATICO Y ESTADIO DURANTE TODO EL PARTIDO */
+.match-live-status{display:flex;align-items:center;gap:10px;min-height:42px;padding:9px 14px;border:1px solid #315e42;border-radius:7px;background:linear-gradient(90deg,#142c20,#15251f);color:#c8dfcc;font-size:9px}
+.match-live-status b{color:#8ee4a0;font-size:9px;letter-spacing:1.2px}.match-live-status span:last-of-type{flex:1;color:#c0cec3}.match-live-status em{font:900 15px 'Barlow Condensed';font-style:normal;color:#fff}
+.live-pulse{width:8px;height:8px;border-radius:50%;background:#57ed8b;box-shadow:0 0 0 0 #57ed8b88;animation:pcLivePulse 1.4s infinite}
+@keyframes pcLivePulse{70%{box-shadow:0 0 0 8px #57ed8b00}100%{box-shadow:0 0 0 0 #57ed8b00}}
+.broadcast-stadium{min-height:clamp(240px,34vh,390px);background:radial-gradient(ellipse at 50% 12%,#91a78a 0%,#4b7050 18%,#203f31 48%,#101b20 82%)}
+.broadcast-pitch{left:4%;right:4%;bottom:-18px;height:65%;border:2px solid #e0f0d477;background:repeating-linear-gradient(90deg,#398653 0 12.5%,#2d7548 12.5% 25%);box-shadow:inset 0 0 35px #0c2e1c66;animation:pcPitchGlow 5s ease-in-out infinite alternate}
+.broadcast-pitch:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#ffffff12 48%,transparent 61%);animation:pcGrassSweep 7s linear infinite}
+@keyframes pcPitchGlow{to{filter:brightness(1.13) saturate(1.12)}}@keyframes pcGrassSweep{from{transform:translateX(-70%)}to{transform:translateX(70%)}}
+.broadcast-stands{inset:0 0 35%;background:repeating-linear-gradient(90deg,#dcebd015 0 2px,transparent 2px 9px),repeating-linear-gradient(0deg,#dcebd00b 0 3px,transparent 3px 11px),linear-gradient(180deg,#0b1319bb,#23352b33)}
+.broadcast-lights{background:radial-gradient(ellipse at 8% 12%,#fff8 0 2px,transparent 5px),radial-gradient(ellipse at 92% 12%,#fff8 0 2px,transparent 5px),linear-gradient(115deg,transparent 10%,#eaffdf20 30%,transparent 48%),linear-gradient(245deg,transparent 10%,#eaffdf20 30%,transparent 48%)}
+.match-feed{max-height:190px}
+@media(max-width:680px){.broadcast-stadium{min-height:clamp(205px,38vh,300px)}.match-live-status{gap:7px;padding:8px;font-size:8px}}
+
 </style>
 <style>
 .table-club-cell{display:flex;align-items:center;gap:9px;min-width:150px}
@@ -1841,10 +1856,11 @@ async function simulateNextMatch(){
  liveMatch={fixture,home,away,userClub,minute:0,homeGoals:0,awayGoals:0,
   homeStrength:matchStrength(home.id,true),awayStrength:matchStrength(away.id,false),
   momentum:0,tactics,rostersByClub,events:[],decisions:[],pending:null,finished:false,
-  decisionMinutes:[20,45,65,80],finishing:false,fullTimeEventAdded:false,eventsPersisted:false,decisionsPersisted:false,fixturePersisted:false};
+  decisionMinutes:[45],finishing:false,fullTimeEventAdded:false,eventsPersisted:false,decisionsPersisted:false,fixturePersisted:false};
  addMatchEvent("chance",0,null,"El árbitro señala el inicio. ¡Comienza el partido!");
  liveMatchStarting=false;
  await renderLiveMatch();
+ startMatchClock();
 }
 async function renderLiveMatch(){
  if(!liveMatch)return;
@@ -1859,11 +1875,10 @@ async function renderLiveMatch(){
  const lineupFaces=club=>((m.rostersByClub.get(club.id)||[]).slice(0,5).map(p=>'<div class="broadcast-player">'+(p.photo_url?'<img src="'+escapeHtml(p.photo_url)+'" alt="" loading="lazy">':(playerAvatar(p)||'<span>'+escapeHtml(String(p.player_name||"PC").split(/\\s+/).slice(0,2).map(x=>x[0]||"").join("").toUpperCase())+'</span>'))+'<small>'+escapeHtml(p.player_name)+'</small></div>').join(""));
  const broadcast='<section class="match-broadcast"><div class="broadcast-topline"><span>PELOTA CALIENTE · MATCHDAY</span><b>'+escapeHtml(matchDate)+'</b></div><div class="broadcast-stadium"><div class="broadcast-lights"></div><div class="broadcast-stands"></div><div class="broadcast-pitch"><i class="pitch-midline"></i><i class="pitch-circle"></i><i class="pitch-box pitch-box-left"></i><i class="pitch-box pitch-box-right"></i><span class="pitch-brand">PC</span></div><div class="broadcast-versus"><div class="broadcast-club">'+crestHome+'<b>'+escapeHtml(m.home.club_name)+'</b><small>'+(homeUser?"TU EQUIPO":"LOCAL")+'</small></div><div class="broadcast-score"><strong>'+m.homeGoals+' <i>:</i> '+m.awayGoals+'</strong><span>'+(m.finished?"FINAL":m.minute+"'")+'</span></div><div class="broadcast-club">'+crestAway+'<b>'+escapeHtml(m.away.club_name)+'</b><small>'+(!homeUser?"TU EQUIPO":"VISITANTE")+'</small></div></div></div><div class="broadcast-lineups"><div><small>JUGADORES DESTACADOS · '+escapeHtml(m.home.club_name)+'</small><div class="broadcast-players">'+lineupFaces(m.home)+'</div></div><div><small>JUGADORES DESTACADOS · '+escapeHtml(m.away.club_name)+'</small><div class="broadcast-players">'+lineupFaces(m.away)+'</div></div></div></section>';
  $("workspaceContent").innerHTML=broadcast+
-  (decision||'<div class="match-controls"><p class="workspace-note">Minuto a minuto · cada avance simula cinco minutos. Tus decisiones modifican el rendimiento y el riesgo del equipo.</p><button class="btn" id="advanceMatch" '+(m.finished?"disabled":"")+'>AVANZAR 5 MINUTOS ↗</button></div>')+
+  (decision||'<div class="match-live-status"><span class="live-pulse"></span><b>EN DIRECTO</b><span>Simulación automática · minuto a minuto</span><em>90 MIN</em></div>')+
   '<div class="panel"><div class="panel-head"><h2>CRÓNICA DEL PARTIDO</h2><span class="panel-kicker">DIRECTO · MOTOR PC MATCH 2.0</span></div><div class="match-feed">'+(eventMarkup||'<div class="empty">El partido está a punto de comenzar.</div>')+'</div></div>'+
   (m.finished?'<div class="workspace-actions"><button class="btn" id="backOverview">VOLVER AL DESPACHO</button></div>':'');
  if(m.pending)$("workspaceContent").querySelectorAll("[data-match-choice]").forEach(b=>b.addEventListener("click",()=>chooseMatchDecision(b.dataset.matchChoice)));
- $("advanceMatch")?.addEventListener("click",advanceMatch);
  $("backOverview")?.addEventListener("click",()=>openCareer(currentCareer.save.id));
 }
 function generateMatchInterval(minute){
@@ -1893,32 +1908,50 @@ function decisionFor(minute){
   {id:"protect",label:"🛡️ PROTEGER EL RESULTADO",delta:-.18,description:"Cerrar espacios y reducir riesgos, con menos llegada."}
  ]};
 }
+function stopMatchClock(){
+ const m=liveMatch;
+ if(m?.clockTimer){clearInterval(m.clockTimer);m.clockTimer=null;}
+}
+function startMatchClock(){
+ const m=liveMatch;
+ if(!m||m.finished||m.pending||m.finishing||m.clockTimer)return;
+ m.clockTimer=setInterval(async()=>{
+  if(liveMatch!==m||m.finished||m.pending||m.finishing){stopMatchClock();return;}
+  if(m.tickBusy)return;
+  m.tickBusy=true;
+  try{
+   if(!$("workspaceContent")?.querySelector(".match-broadcast"))return;
+   m.minute=Math.min(90,m.minute+1);
+   generateMatchInterval(m.minute);
+   if(m.minute===45){
+    addMatchEvent("half_time",45,null,"⏸️ DESCANSO. Los equipos se marchan a vestuarios.");
+    m.pending=decisionFor(45);
+    stopMatchClock();
+   }
+   await renderLiveMatch();
+   if(m.minute>=90&&!m.pending){stopMatchClock();await finishInteractiveMatch();}
+  }catch(error){
+   console.error("Error en el reloj del partido:",error);
+   addMatchEvent("system",m.minute,null,"Se ha producido un problema durante la simulación.");
+   stopMatchClock();
+   await renderLiveMatch();
+  }finally{m.tickBusy=false;}
+ },850);
+}
 async function chooseMatchDecision(id){
- const m=liveMatch;if(!m?.pending)return;
- const option=m.pending.options.find(o=>o.id===id);if(!option)return;
+ const m=liveMatch;
+ if(!m?.pending)return;
+ const option=m.pending.options.find(o=>o.id===id);
+ if(!option)return;
  m.momentum=Math.max(-.6,Math.min(.6,m.momentum+option.delta));
  m.decisions.push({minute:m.minute,decision_type:"mentality",prompt:m.pending.prompt,options:m.pending.options,selected_option:id,applied_effects:{momentum_delta:option.delta}});
  addMatchEvent("tactical",m.minute,m.userClub.id,"📋 Decisión del entrenador: "+option.label+".");
- m.pending=null;await renderLiveMatch();
+ m.pending=null;
+ if(m.minute===45)addMatchEvent("chance",46,null,"🔔 Comienza la segunda parte. ¡Vuelve a rodar el balón!");
+ await renderLiveMatch();
+ startMatchClock();
 }
-async function advanceMatch(){
- const m=liveMatch;if(!m||m.pending||m.finished||m.advancing)return;
- m.advancing=true;
- const advanceButton=$("advanceMatch");if(advanceButton){advanceButton.disabled=true;advanceButton.textContent="SIMULANDO…";}
- try{
-  const next=Math.min(90,m.minute+5);
-  for(let minute=m.minute+5;minute<=next;minute+=5)generateMatchInterval(minute);
-  m.minute=next;
-  if(m.minute===45)addMatchEvent("half_time",45,null,"⏸️ Descanso. Los equipos se marchan a vestuarios.");
-  if(m.decisionMinutes.includes(m.minute))m.pending=decisionFor(m.minute);
-  if(m.minute>=90&&!m.pending){await finishInteractiveMatch();return;}
-  await renderLiveMatch();
- }catch(error){
-  console.error("Error al avanzar el partido:",error);
-  addMatchEvent("system",m.minute,null,"No se pudo completar este avance. Inténtalo de nuevo.");
-  await renderLiveMatch();
- }finally{m.advancing=false;}
-}
+async function advanceMatch(){startMatchClock();}
 async function simulateOtherMatchesInRound(userFixture,updateClub){
  const round=currentCareer.fixtures.filter(f=>f.id!==userFixture.id&&f.status==="scheduled"&&f.round_label===userFixture.round_label&&f.competition_slug===userFixture.competition_slug);
  let count=0;
