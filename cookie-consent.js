@@ -9,7 +9,7 @@
   let consent=read();
   const style=document.createElement("style");
   style.textContent=`
-    #pc-cookie-banner,#pc-cookie-settings{position:fixed;z-index:99999;left:16px;right:16px;bottom:16px;max-width:760px;margin:auto;background:#141821;color:#f5f7fb;border:1px solid #39465b;border-radius:12px;box-shadow:0 16px 55px #0009;padding:18px;font:14px/1.5 Inter,Arial,sans-serif}
+    .pc-legal-links{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;padding:12px;font:12px Arial,sans-serif;color:#a2aaba}.pc-legal-links a{color:#ffbf47;text-decoration:underline}\n    #pc-cookie-banner,#pc-cookie-settings{position:fixed;z-index:99999;left:16px;right:16px;bottom:16px;max-width:760px;margin:auto;background:#141821;color:#f5f7fb;border:1px solid #39465b;border-radius:12px;box-shadow:0 16px 55px #0009;padding:18px;font:14px/1.5 Inter,Arial,sans-serif}
     #pc-cookie-banner h2,#pc-cookie-settings h2{font-size:17px;margin:0 0 7px;color:#ffbf47}
     #pc-cookie-banner p,#pc-cookie-settings p{margin:0 0 12px;color:#c4ccda}
     #pc-cookie-banner a,#pc-cookie-settings a{color:#ffbf47;text-decoration:underline}
@@ -29,6 +29,13 @@
     try{localStorage.setItem(KEY,JSON.stringify(consent));}catch(e){}
     document.dispatchEvent(new CustomEvent("pc:consent-change",{detail:{...consent}}));
     render();
+  }
+  function legalLinks(){
+    if(document.querySelector('a[href="./aviso-legal.html"]'))return;
+    const host=document.querySelector("footer")||document.body.appendChild(node("footer"));
+    const nav=node("nav",{class:"pc-legal-links","aria-label":"Información legal"});
+    [["Aviso legal","./aviso-legal.html"],["Privacidad","./politica-privacidad.html"],["Cookies","./politica-cookies.html"]].forEach(([label,url])=>{const a=node("a",{href:url},label);nav.append(a);});
+    host.append(nav);
   }
   function settingsButton(){
     if(document.getElementById("pc-cookie-settings-trigger"))return;
@@ -63,7 +70,7 @@
     saveBtn.focus();
   }
   function render(){
-    closePanel();settingsButton();
+    closePanel();legalLinks();settingsButton();
     if(consent)return;
     const banner=node("section",{id:"pc-cookie-banner","aria-label":"Aviso de cookies","role":"dialog","aria-modal":"true"});
     banner.append(node("h2",{},"Tu privacidad importa"));
