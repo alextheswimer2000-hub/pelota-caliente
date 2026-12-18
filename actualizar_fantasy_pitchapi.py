@@ -560,6 +560,7 @@ def sync_team_match_stats(slug: str, season_value: Any, finished: list[dict[str,
                 } if advanced_stats is not None else {},
                 "match_metadata": match,
                 "source": "PitchAPI",
+                "source_type": "external",
                 "source_updated_at": datetime.now(timezone.utc).isoformat(),
             })
 
