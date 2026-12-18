@@ -215,4 +215,4 @@ $('login').addEventListener('click',async()=>{const email=$('email').value.trim(
 db.auth.onAuthStateChange((_event,s)=>{user=s?.user||null;$('authBox').style.display=user?'none':'grid';$('authStatus').textContent=user?'Conectado como '+(user.user_metadata?.username||user.email):'Usa tu cuenta de Pelota Caliente para guardar monedas, balones y récords.';loadProfile();});
 db.auth.getSession().then(({data})=>{user=data.session?.user||null;$('authBox').style.display=user?'none':'grid';$('authStatus').textContent=user?'Conectado como '+(user.user_metadata?.username||user.email):'Usa tu cuenta de Pelota Caliente para guardar monedas, balones y récords.';loadProfile();});
 drawCourt();loadLeaderboard('easy',30);
-</script></body></html>
+</script><script src="./community-points.js"></script></body></html>
