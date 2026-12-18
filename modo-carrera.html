@@ -370,6 +370,19 @@ button{touch-action:manipulation}
 @media(max-width:620px){#careerWorkspace .planner-player-list{grid-template-columns:1fr}}
 @media(max-width:950px) and (orientation:landscape) and (max-height:700px){#careerWorkspace .planner-player-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
+
+<style id="career-fluid-audio-ui">
+#careerWorkspace .career-header-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+#careerWorkspace .career-audio-controls{display:flex;align-items:center;gap:6px;padding:4px 7px;border:1px solid #cbdadd;border-radius:8px;background:#f8fbfc}
+#careerWorkspace .career-audio-controls button{min-height:30px;padding:5px 9px;font-size:9px}
+#careerWorkspace .career-audio-controls button[aria-pressed="true"]{background:#245d50;color:#fff;border-color:#245d50}
+#careerWorkspace .career-volume-label{font-size:8px;font-weight:900;color:#607b85}
+#careerWorkspace #careerMusicVolume{width:66px;accent-color:#28745c}
+#careerWorkspace .squad-card,#careerWorkspace .planner-player-card{contain:layout paint style}
+#careerWorkspace .squad-card{transition:transform .14s ease,border-color .14s ease}
+@media(max-width:620px){#careerWorkspace .career-header-actions{width:100%;justify-content:space-between}#careerWorkspace .career-audio-controls{gap:5px}#careerWorkspace #careerMusicVolume{width:54px}}
+@media(prefers-reduced-motion:reduce){#careerWorkspace .squad-card{transition:none!important}#careerWorkspace .squad-card:hover{transform:none}}
+</style>
 </head>
 <body>
 <aside class="sidebar">
@@ -443,7 +456,7 @@ button{touch-action:manipulation}
    <div class="status" id="saveMsg" aria-live="polite"></div>
   </section>
   <section class="panel span-12 hidden" id="careerWorkspace">
-  <div class="panel-head"><div><h2 id="workspaceTitle">DESPACHO DEL CLUB</h2><span class="panel-kicker" id="workspaceSubtitle">TU PROYECTO DEPORTIVO</span></div><button class="btn secondary" id="closeWorkspace">CERRAR</button></div>
+  <div class="panel-head"><div><h2 id="workspaceTitle">DESPACHO DEL CLUB</h2><span class="panel-kicker" id="workspaceSubtitle">TU PROYECTO DEPORTIVO</span></div><div class="career-header-actions"><div class="career-audio-controls"><button class="btn secondary" id="careerMusicToggle" type="button" aria-pressed="false" aria-label="Activar música ambiental">♫ Música OFF</button><label class="career-volume-label" for="careerMusicVolume">VOL.</label><input id="careerMusicVolume" type="range" min="0" max="100" value="22" aria-label="Volumen de la música"></div><button class="btn secondary" id="closeWorkspace">CERRAR</button></div></div>
   <div id="careerClubHeader" class="career-club-header" aria-live="polite"></div>
   <div class="workspace-tabs" id="workspaceTabs">
    <button class="active" data-tab="overview">RESUMEN</button><button data-tab="inbox">DESPACHO</button><button data-tab="planner">PLANIFICADOR</button><button data-tab="squad">PLANTILLA</button><button data-tab="academy">CANTERA</button><button data-tab="facilities">INSTALACIONES</button><button data-tab="contracts">CONTRATOS</button><button data-tab="calendar">CALENDARIO DE PARTIDA</button><button data-tab="tactics">TÁCTICAS</button><button data-tab="market">MERCADO</button><button data-tab="league">CLASIFICACIÓN</button><button data-tab="stats">ESTADÍSTICAS</button><button data-tab="challenge">DESAFÍO</button><button data-tab="training">ENTRENAMIENTO</button><button data-tab="roulette" id="managerRouletteTab" hidden>🎡 RULETA DIARIA</button>
@@ -464,6 +477,59 @@ button{touch-action:manipulation}
   </section>
  </div>
 </main>
+<script>
+/* Banda sonora ambiental original de Pelota Caliente. Se inicia solo tras una acción del usuario. */
+const careerMusicEngine=(()=>{
+ let context=null,master=null,loopTimer=null,playing=false,volume=.22;
+ const progression=[
+  {pad:[130.81,164.81,196.00,246.94],notes:[392.00,493.88,587.33,493.88,392.00,329.63,392.00,493.88]},
+  {pad:[110.00,146.83,174.61,220.00],notes:[349.23,440.00,523.25,440.00,349.23,293.66,349.23,440.00]},
+  {pad:[87.31,130.81,164.81,196.00],notes:[329.63,392.00,493.88,392.00,329.63,261.63,329.63,392.00]},
+  {pad:[98.00,130.81,164.81,196.00],notes:[349.23,392.00,493.88,587.33,493.88,392.00,349.23,293.66]}
+ ];
+ function tone(freq,start,duration,kind,gainValue){
+  const osc=context.createOscillator(),gain=context.createGain();
+  osc.type=kind;osc.frequency.setValueAtTime(freq,start);
+  gain.gain.setValueAtTime(.0001,start);
+  gain.gain.exponentialRampToValueAtTime(Math.max(.0002,gainValue),start+.16);
+  gain.gain.exponentialRampToValueAtTime(.0001,start+duration);
+  osc.connect(gain);gain.connect(master);osc.start(start);osc.stop(start+duration+.03);
+ }
+ function phrase(){
+  if(!playing||!context)return;
+  const start=context.currentTime+.12,step=.5;
+  progression.forEach((chord,bar)=>{
+   const barStart=start+bar*2;
+   chord.pad.forEach((freq,index)=>tone(freq,barStart,2.25,"sine",index===0?.012:.008));
+   chord.notes.forEach((freq,index)=>tone(freq,barStart+index*step,.62,"triangle",.014));
+  });
+  loopTimer=setTimeout(phrase,8000);
+ }
+ function updateVolume(value){volume=Math.max(0,Math.min(1,Number(value)/100));if(master)master.gain.setTargetAtTime(volume,context.currentTime,.12)}
+ async function toggle(){
+  if(playing){playing=false;clearTimeout(loopTimer);loopTimer=null;if(context)await context.suspend();return false}
+  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+  if(!AudioContextClass)throw new Error("Este navegador no permite reproducir audio.");
+  if(!context){context=new AudioContextClass();master=context.createGain();master.gain.value=volume;master.connect(context.destination)}
+  await context.resume();playing=true;phrase();return true;
+ }
+ function stop(){playing=false;clearTimeout(loopTimer);loopTimer=null;if(context)context.suspend().catch(()=>{})}
+ return {toggle,stop,updateVolume,get playing(){return playing}};
+})();
+const careerMusicButton=document.getElementById("careerMusicToggle");
+const careerMusicVolume=document.getElementById("careerMusicVolume");
+careerMusicButton?.addEventListener("click",async()=>{
+ careerMusicButton.disabled=true;
+ try{
+  const active=await careerMusicEngine.toggle();
+  careerMusicButton.textContent=active?"♫ Música ON":"♫ Música OFF";
+  careerMusicButton.setAttribute("aria-pressed",String(active));
+  careerMusicButton.setAttribute("aria-label",active?"Pausar música ambiental":"Activar música ambiental");
+ }catch(error){careerMusicButton.textContent="♫ Audio no disponible";careerMusicButton.title=error.message||"Audio no disponible"}
+ finally{careerMusicButton.disabled=false}
+});
+careerMusicVolume?.addEventListener("input",event=>careerMusicEngine.updateVolume(event.target.value));
+</script>
 <script>
 /* Sistema semanal de entrenamiento y gestión de cargas */
 const TRAINING_TYPES={
@@ -956,7 +1022,7 @@ async function createCareer(){
  }
 }
 let activeWorkspaceTab="overview";
-$("closeWorkspace").addEventListener("click",()=>{$("careerWorkspace").classList.add("hidden");currentCareer=null});
+$("closeWorkspace").addEventListener("click",()=>{careerMusicEngine.stop();$("careerMusicToggle").textContent="♫ Música OFF";$("careerMusicToggle").setAttribute("aria-pressed","false");$("careerWorkspace").classList.add("hidden");currentCareer=null});
 $("workspaceTabs").addEventListener("click",event=>{
  const button=event.target.closest("button[data-tab]");if(!button)return;
  renderWorkspaceTab(button.dataset.tab);
