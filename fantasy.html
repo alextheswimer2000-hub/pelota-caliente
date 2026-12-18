@@ -177,6 +177,38 @@ a{color:inherit;text-decoration:none}button,input,select{font:inherit}
 @media(max-width:760px){#market{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.player-card-visual{height:205px}.player-card-info{padding:11px}.player-card-name{font-size:15px}.player-card-footer{padding:9px;gap:6px}.card-price-block{width:100%;flex-direction:row;align-items:center;justify-content:space-between}.player-card-footer .details-btn,.player-card-footer .buy{flex:1;padding:9px 6px}}
 @media(max-width:390px){#market{grid-template-columns:1fr}.player-card-visual{height:255px}.player-card-footer{flex-wrap:nowrap}.card-price-block{width:auto;flex-direction:column;align-items:flex-start}}
 
+
+/* Mercado Fantasy: cromos compactos y cómodos en móvil */
+@media(max-width:760px){
+ #market{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .player-card{border-radius:12px}
+ .player-card-visual{height:166px}
+ .card-topline{top:8px;left:8px;right:8px}
+ .card-position,.card-edition{padding:5px 6px;font-size:7px;letter-spacing:.5px}
+ .player-card-info{padding:9px 9px 7px}
+ .player-card-club{font-size:7px;letter-spacing:1px}
+ .player-card-name{font-size:13px;line-height:1.15}
+ .player-card-meta{font-size:8px;margin-top:4px}
+ .player-card-footer{padding:8px;gap:5px}
+ .card-price-block{width:100%;flex-direction:row;align-items:center;justify-content:space-between}
+ .card-price-label{font-size:6px}
+ .card-price{font-size:13px}
+ .player-card-footer .details-btn,.player-card-footer .buy{flex:1;min-width:0;padding:8px 4px;font-size:7px}
+ .player-card .card-crest{right:9px;bottom:9px;width:32px;height:32px;font-size:9px}
+ .player-card .card-series{left:9px;bottom:11px;font-size:6px;letter-spacing:1px}
+}
+@media(max-width:420px){
+ #market{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .player-card-visual{height:132px}
+ .player-card-info{padding:8px 8px 6px}
+ .player-card-name{font-size:11px;letter-spacing:-.3px}
+ .player-card-meta{font-size:7px}
+ .player-card-footer{padding:7px;gap:4px}
+ .card-price{font-size:12px}
+ .player-card-footer .details-btn,.player-card-footer .buy{padding:7px 3px;font-size:6.5px;letter-spacing:0}
+ .card-position,.card-edition{padding:4px 5px;font-size:6px}
+ .injury-ribbon{top:37px;right:-34px;font-size:6px}
+}
 </style></head><body><aside class="sidebar"><div class="side-brand"><div class="brand-mark">PC</div><div>PELOTA CALIENTE<small>FANTASY MANAGER</small></div></div><div class="side-label">Centro de juego</div><nav class="side-links"><a class="active" href="#marketPanel"><span>▦</span> Mercado</a><a href="#squadPanel"><span>♙</span> Mi plantilla</a><a href="#leaguePanel"><span>♛</span> Mis ligas</a><a href="#howToPlay"><span>☷</span> Cómo se juega</a></nav><div class="side-bottom"><b><span class="side-dot"></span>Tu próxima temporada</b><p>Elige bien cada fichaje. Los detalles marcan la diferencia entre competir y dominar.</p></div></aside><div class="wrap">
 <div class="top"><div class="brand">PELOTA <b>CALIENTE</b> <span style="color:#7d899b;font-size:10px">/ FANTASY</span></div><a class="back" href="./index.html">← Volver al periódico</a></div>
 <section class="hero"><div class="eyebrow">⚡ BETA ABIERTA · EL FANTASY DE PELOTA CALIENTE</div><h1>Construye tu once.<br><em>Domina la liga.</em></h1><p>Empiezas con 100 millones. Construyes tu plantilla de 11 jugadores y compites en LaLiga, Premier League y Champions. Ficha, vende y crea tu liga privada.</p><div class="hero-actions"><a class="hero-primary" href="#marketPanel">ENTRAR AL MERCADO ↗</a><a class="hero-secondary" href="#leaguePanel">CREAR MI LIGA</a></div><div class="hero-mark">FANTASY</div></section>
