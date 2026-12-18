@@ -1272,38 +1272,37 @@ async function finishInteractiveMatch(){
   const userPlayers=currentCareer.players.filter(p=>p.club_id===m.userClub.id);
   const won=(m.home.id===m.userClub.id?m.homeGoals>m.awayGoals:m.awayGoals>m.homeGoals);
   const drawn=m.homeGoals===m.awayGoals;
-  for(let i=0;i<userPlayers.length;i+=100){
-   const batch=userPlayers.slice(i,i+100);
-   for(const p of batch){
-    const played=(m.tactics?.lineup?.slots||[]).some(s=>s.player_id===p.id);
-    const medicalRecovery=Number(getClubInfrastructure(currentCareer.managerClub.id).medical||0)*2;
+  const lineupIds=new Set((m.tactics?.lineup?.slots||[]).map(slot=>slot.player_id));
+  const infrastructure=getClubInfrastructure(currentCareer.managerClub.id);
+  const medicalRecovery=Number(infrastructure.medical||0)*2;
+  const trainingBoost=1+(Number(infrastructure.training||0)*0.08)+(Number(infrastructure.academy||0)*0.04);
+  const targets={technical:["dribbling","passing","ball_control"],physical:["pace","stamina","strength"],attacking:["shooting","positioning","dribbling"],defensive:["defending","strength","positioning"],tactical:["passing","positioning","defending"],goalkeeping:["reflexes","handling","diving"],balanced:["passing","ball_control","stamina"]};
+  for(let i=0;i<userPlayers.length;i+=10){
+   const batch=userPlayers.slice(i,i+10);
+   await Promise.all(batch.map(async p=>{
+    const played=lineupIds.has(p.id);
     const fitness=Math.max(35,Math.min(100,Number(p.fitness??100)-(played?7:2)+medicalRecovery));
     const morale=Math.max(20,Math.min(100,Number(p.morale??75)+(won?4:drawn?1:-4)+(played?1:0)));
     const update={fitness,morale};
-    {
-     const development={...(p.development||{})};
-     const infrastructure=getClubInfrastructure(currentCareer.managerClub.id);
-     const trainingBoost=1+(Number(infrastructure.training||0)*0.08)+(Number(infrastructure.academy||0)*0.04);
-     const age=Number(p.age)||25,eligible=age<=30;
-     const pace=age<=23?18:age<=27?12:age<=30?7:0;
-     const points=Number(development.progress_points||0)+(eligible?Math.round((played?pace:Math.max(3,pace*.55))*trainingBoost):0);
-     const attrs={...(development.attributes||buildPlayerAttributes(p))};
-     if(points>=100&&eligible){
-      const focus=development.training_focus||"balanced";
-      const targets={technical:["dribbling","passing","ball_control"],physical:["pace","stamina","strength"],attacking:["shooting","positioning","dribbling"],defensive:["defending","strength","positioning"],tactical:["passing","positioning","defending"],goalkeeping:["reflexes","handling","diving"],balanced:["passing","ball_control","stamina"]};
-      const choices=targets[focus]||targets.balanced;
-      const chosen=choices[stableSeed(p.id||p.player_name+currentCareer.save.season)%choices.length];
-      attrs[chosen]=Math.min(99,Number(attrs[chosen]||50)+1);
-      if(age<=23&&Number(p.current_overall)>0&&Number(p.potential)>Number(p.current_overall))update.current_overall=Math.min(Number(p.potential),Number(p.current_overall)+1);
-      development.progress_points=points-100;
-     }else development.progress_points=points;
-     development.attributes=attrs;
-     update.development=development;
-    }
+    const development={...(p.development||{})};
+    const age=Number(p.age)||25,eligible=age<=30;
+    const pace=age<=23?18:age<=27?12:age<=30?7:0;
+    const points=Number(development.progress_points||0)+(eligible?Math.round((played?pace:Math.max(3,pace*.55))*trainingBoost):0);
+    const attrs={...(development.attributes||buildPlayerAttributes(p))};
+    if(points>=100&&eligible){
+     const focus=development.training_focus||"balanced";
+     const choices=targets[focus]||targets.balanced;
+     const chosen=choices[stableSeed(p.id||p.player_name+currentCareer.save.season)%choices.length];
+     attrs[chosen]=Math.min(99,Number(attrs[chosen]||50)+1);
+     if(age<=23&&Number(p.current_overall)>0&&Number(p.potential)>Number(p.current_overall))update.current_overall=Math.min(Number(p.potential),Number(p.current_overall)+1);
+     development.progress_points=points-100;
+    }else development.progress_points=points;
+    development.attributes=attrs;
+    update.development=development;
     const {error}=await db.from("career_save_players").update(update).eq("id",p.id);
     if(error)throw new Error("No se pudo actualizar el estado y desarrollo de la plantilla: "+error.message);
     Object.assign(p,update);p.morale=morale;p.fitness=fitness;
-   }
+   }));
   }
   const simulated=await simulateOtherMatchesInRound(m.fixture,updateClub);
   const seasonTransition=await advanceSeasonIfComplete();
