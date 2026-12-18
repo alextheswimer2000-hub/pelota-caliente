@@ -77,18 +77,18 @@ function render(matches,source){
 function staticForDay(date){const key=keyOf(date);return schedule.filter(m=>{const d=new Date(getDate(m));return !Number.isNaN(d.getTime())&&keyOf(d)===key}).map(normalizeStatic)}
 async function load(){
  const seq=++request,day=keyOf(selected),root=$("matches");root.innerHTML='<div class="empty">Actualizando partidos de la jornada…</div>';
- let apiMatches=null,source="";
+ let apiMatches=null,source="",providerUnavailable=false;
  try{
   const response=await fetch(API+"?date="+encodeURIComponent(day),{headers:{apikey:KEY,Accept:"application/json"},cache:"no-store"});
   const data=await response.json().catch(()=>({}));
-  if(response.ok){apiMatches=Array.isArray(data.fixtures)?data.fixtures:Array.isArray(data.data)?data.data:[];source="Datos en directo · SportAPI"}
+  if(response.ok){apiMatches=Array.isArray(data.fixtures)?data.fixtures:Array.isArray(data.data)?data.data:[];source="Datos en directo · SportAPI"}else{providerUnavailable=true}
  }catch(_){}
  if(seq!==request)return;
  const fallback=staticForDay(selected);
  const combined=apiMatches&&apiMatches.length?apiMatches:fallback;
  const dedup=new Map();combined.forEach(m=>{const id=m.id||m.fixture_id||[getHome(m),getAway(m),getDate(m)].join("|");dedup.set(String(id),m)});
  const matches=[...dedup.values()].sort((a,b)=>(Date.parse(getDate(a))||0)-(Date.parse(getDate(b))||0));
- if(!source)source="Calendario publicado · "+(fallback.length?"datos deportivos sincronizados":"sin conexión al proveedor en directo");
+ if(!source)source=providerUnavailable?"Marcador en directo no disponible · calendario de respaldo (puede estar desactualizado)":"Calendario publicado · "+(fallback.length?"datos deportivos sincronizados":"sin conexión al proveedor en directo");
  else if(!apiMatches.length&&fallback.length)source="Calendario publicado · SportAPI no ha devuelto encuentros para esta fecha";
  render(matches,source);renderPicker();
 }
