@@ -91,7 +91,7 @@ async function load(){
     $("historyNote").textContent="Todavía no hay historial por partido disponible para este futbolista. Se mostrará cuando la sincronización incorpore sus encuentros.";
     $("historySection").hidden=false;
    }
-  }catch(e){console.warn("Historial por partido no disponible",e)}
+  }catch(e){console.warn("Historial por partido no disponible",e);$("historyNote").textContent="No se ha podido cargar el historial por partido en este momento."; $("historySection").hidden=false}
   try{
    const statsUrl=SUPABASE_URL+"/rest/v1/career_player_season_stats?"+new URLSearchParams({
     select:"competition_slug,season,appearances,minutes,goals,assists,expected_goals,expected_assists,average_rating,raw_totals,source_updated_at",
