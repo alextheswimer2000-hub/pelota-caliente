@@ -33,6 +33,14 @@ class CompetitionResolutionTests(unittest.TestCase):
         league = {"id": "l_3kyHLd", "name": "LaLiga2", "country_code": "ES"}
         self.assertEqual(sync.resolve_competition([league], "laliga2"), league)
 
+    def test_resolves_efl_league_one(self):
+        league = {"id": "l_league_one", "name": "League One", "country_code": "ENG"}
+        self.assertEqual(sync.resolve_competition([league], "leagueone"), league)
+
+    def test_resolves_sky_bet_league_one_with_gb_code(self):
+        league = {"id": "l_league_one", "name": "Sky Bet League One", "country_code": "GB"}
+        self.assertEqual(sync.resolve_competition([league], "leagueone"), league)
+
     def test_resolves_bundesliga(self):
         league = {"id": "l_3hvsne", "name": "Bundesliga", "country_code": "GER"}
         self.assertEqual(sync.resolve_competition([league], "bundesliga"), league)
