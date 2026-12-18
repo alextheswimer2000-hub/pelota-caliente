@@ -114,6 +114,31 @@ def titulo_es_generico(titulo):
     return texto in titulos_genericos or len(texto) < 9
 
 
+def titular_probablemente_ingles(titulo):
+    """Descarta titulares claramente en inglés para no mezclarlos sin traducir."""
+    palabras = set(re.findall(r"\\b[a-z]+\\b", (titulo or "").lower()))
+    ingles = {
+        "the", "and", "for", "with", "from", "after", "before", "beats",
+        "winner", "seeking", "exit", "saturday", "gossip", "favourite",
+        "owner", "hits", "back", "two", "time", "breaking", "down",
+        "future", "now", "says", "will", "could", "would", "has", "have",
+        "are", "his", "her", "their", "than", "over", "under", "into",
+        "out", "report", "reports", "talks", "race", "sign", "signing",
+        "loan", "bid", "target", "wants", "reveals", "revealed", "claims",
+        "according", "tighten", "grip", "spot", "thrashing", "debutant"
+    }
+    espanol = {
+        "el", "la", "los", "las", "del", "de", "en", "con", "para", "por",
+        "una", "un", "que", "tras", "segun", "sobre", "contra", "como",
+        "hoy", "este", "esta", "estos", "estas", "su", "sus", "podria",
+        "sera", "fue", "han", "ha", "entre", "ante", "desde", "hasta",
+        "tambien", "pero", "mas", "y"
+    }
+    english_hits = len(palabras & ingles)
+    spanish_hits = len(palabras & espanol)
+    return english_hits >= 3 and english_hits >= spanish_hits + 2
+
+
 def fuente_publicacion(entrada, medio_predeterminado):
     """Usa el medio editor original cuando el RSS procede de Google News."""
     origen = entrada.get("source")
@@ -518,6 +543,9 @@ for fuente in FUENTES:
                 continue
             if titulo_es_generico(titulo):
                 print(f"Titular genérico descartado en {medio}: {titulo}")
+                continue
+            if titular_probablemente_ingles(titulo):
+                print(f"Titular en inglés descartado para mantener la portada en español: {titulo}")
                 continue
 
             # Solo admitimos enlaces web normales y titulares con contenido.
