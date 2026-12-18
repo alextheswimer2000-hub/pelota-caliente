@@ -40,8 +40,10 @@
    const tag=document.createElement("script");tag.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";tag.onload=()=>{window.dispatchEvent(new Event("pelota:supabase-ready"));boot();};tag.onerror=()=>{bootRequested=false;console.warn("No se pudo cargar el servicio de puntos.");};document.head.appendChild(tag);
   };
   if(immediate)run();
-  else if("requestIdleCallback" in window)window.requestIdleCallback(run,{timeout:8000});
-  else window.setTimeout(run,2500);
+  else window.setTimeout(()=>{
+   if("requestIdleCallback" in window)window.requestIdleCallback(run,{timeout:4000});
+   else run();
+  },6000);
  }
  window.addEventListener("pelota:need-supabase",()=>scheduleBoot(true));
  if(document.readyState==="complete")scheduleBoot();
