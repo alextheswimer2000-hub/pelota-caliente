@@ -121,11 +121,21 @@ def titular_probablemente_ingles(titulo):
         "the", "and", "for", "with", "from", "after", "before", "beats",
         "winner", "seeking", "exit", "saturday", "gossip", "favourite",
         "owner", "hits", "back", "two", "time", "breaking", "down",
-        "future", "now", "says", "will", "could", "would", "has", "have",
-        "are", "his", "her", "their", "than", "over", "under", "into",
-        "out", "report", "reports", "talks", "race", "sign", "signing",
-        "loan", "bid", "target", "wants", "reveals", "revealed", "claims",
-        "according", "tighten", "grip", "spot", "thrashing", "debutant"
+        "future", "now", "says", "said", "will", "could", "would", "has",
+        "have", "had", "are", "is", "was", "were", "his", "her", "their",
+        "than", "over", "under", "into", "out", "report", "reports",
+        "talks", "race", "sign", "signing", "loan", "bid", "target",
+        "wants", "reveals", "revealed", "claims", "according", "tighten",
+        "grip", "spot", "thrashing", "debutant", "earn", "earns", "earned",
+        "win", "wins", "won", "loss", "lose", "lost", "draw", "manager",
+        "boss", "coach", "brink", "leaving", "hire", "hires", "appointed",
+        "choice", "lead", "attacking", "play", "talent", "development",
+        "polite", "pleasant", "uninspiring", "new", "why", "as", "on",
+        "of", "to", "in", "at", "an", "a", "all", "both", "first", "last",
+        "head", "clash", "deal", "face", "faces", "beat", "ahead",
+        "behind", "home", "away", "star", "stars", "game", "match",
+        "season", "team", "club", "player", "players", "injury", "injured",
+        "return", "returns", "latest", "updates"
     }
     espanol = {
         "el", "la", "los", "las", "del", "de", "en", "con", "para", "por",
@@ -410,6 +420,16 @@ def clasificar_deporte(medio, titulo, enlace, categoria_base):
 
 def clasificar(medio, titulo, enlace, categoria_base):
     texto = " ".join((medio, titulo, enlace)).lower()
+    # Las competiciones africanas no deben confundirse con las competiciones UEFA.
+    if re.search(r"caf champions league|african champions league", texto):
+        return "internacional"
+
+    # Primero identificamos deportes no futbolísticos para evitar que una mención
+    # secundaria a LaLiga contamine una noticia de Fórmula 1, tenis o baloncesto.
+    deporte_detectado = clasificar_deporte(medio, titulo, enlace, categoria_base)
+    if deporte_detectado in ("formula1", "tenis", "baloncesto", "ciclismo", "motor"):
+        return deporte_detectado
+
     # La competición explícita tiene prioridad sobre los clubes mencionados.
     reglas = [
         ("champions", [r"champions league", r"liga de campeones", r"uefa champions"]),
@@ -440,10 +460,6 @@ def clasificar(medio, titulo, enlace, categoria_base):
     for categoria, patrones in clubes:
         if any(re.search(patron, texto) for patron in patrones):
             return categoria
-
-    deporte_detectado = clasificar_deporte(medio, titulo, enlace, categoria_base)
-    if deporte_detectado in ("formula1", "tenis", "baloncesto", "ciclismo", "motor"):
-        return deporte_detectado
 
     if categoria_base and categoria_base != "general":
         return categoria_base
