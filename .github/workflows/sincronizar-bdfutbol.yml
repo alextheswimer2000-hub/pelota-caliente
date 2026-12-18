@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "sincronizar_bdfutbol.py"
+      - "generar_particiones_calendario.py"
   schedule:
     - cron: "15 5 1,11,21 * *"
   workflow_dispatch:
@@ -47,12 +48,14 @@ jobs:
             exit 1
           fi
           python sincronizar_bdfutbol.py
+      - name: Generar calendarios diarios
+        run: python generar_particiones_calendario.py
       - name: Guardar calendario español
         run: |
           if [ -f datos_futbol_espanol.json ]; then
             git config user.name "Pelota Caliente Bot"
             git config user.email "actions@users.noreply.github.com"
-            git add datos_futbol_espanol.json
+            git add datos_futbol_espanol.json datos/partidos/
             if git diff --cached --quiet; then
               echo "Los datos españoles no han cambiado."
             else
