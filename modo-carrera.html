@@ -929,8 +929,11 @@ async function renderWorkspaceTab(tab){
    '<p class="workspace-note">Las medias y el potencial solo aparecen cuando existe una valoración autorizada y verificada. La forma física, moral y estadísticas se actualizan con la evolución de tu partida.</p>';
   const filterSquad=()=>{const q=$("squadSearch").value.trim().toLocaleLowerCase("es"),pos=$("squadPosition").value;let shown=0;content.querySelectorAll(".squad-card").forEach(el=>{const visible=el.dataset.name.includes(q)&&(!pos||el.dataset.position===pos);el.hidden=!visible;if(visible)shown++;});$("squadCount").textContent=shown+" jugadores";};
   $("squadSearch").addEventListener("input",filterSquad);$("squadPosition").addEventListener("change",filterSquad);
-  content.querySelectorAll("[data-player-sheet]").forEach(button=>button.addEventListener("click",()=>openPlayerSheet(button.dataset.playerSheet)));
-  const sellStarButton=content.querySelector("[data-sell-challenge-star]");if(sellStarButton)sellStarButton.addEventListener("click",sellChallengeStar);
+  $("squadCards").addEventListener("click",event=>{
+   const sheetButton=event.target.closest("[data-player-sheet]");
+   if(sheetButton){openPlayerSheet(sheetButton.dataset.playerSheet);return;}
+   if(event.target.closest("[data-sell-challenge-star]"))sellChallengeStar();
+  });
  }else if(tab==="academy"){
   const youth=players.filter(p=>["academy","newgen"].includes(p.development?.origin)).sort((a,b)=>(b.potential??0)-(a.potential??0));
   const young=players.filter(p=>(Number(p.age)||99)<=23&&p.potential!=null);
