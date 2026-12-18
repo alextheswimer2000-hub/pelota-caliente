@@ -26,6 +26,9 @@ class ExtractorArticulo(HTMLParser):
         self.meta = []
         self.en_title = False
         self.title_parts = []
+        self.en_jsonld = False
+        self.jsonld_actual = []
+        self.jsonld = []
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -36,6 +39,9 @@ class ExtractorArticulo(HTMLParser):
                 self.meta.append(contenido)
         if tag == "title":
             self.en_title = True
+        if tag == "script" and "ld+json" in attrs.get("type", "").lower():
+            self.en_jsonld = True
+            self.jsonld_actual = []
         if tag == "p":
             self.en_parrafo = True
             self.actual = []
@@ -44,12 +50,18 @@ class ExtractorArticulo(HTMLParser):
         limpio = re.sub(r"\s+", " ", data).strip()
         if not limpio:
             return
+        if self.en_jsonld:
+            self.jsonld_actual.append(data)
         if self.en_parrafo:
             self.actual.append(limpio)
         if self.en_title:
             self.title_parts.append(limpio)
 
     def handle_endtag(self, tag):
+        if tag == "script" and self.en_jsonld:
+            self.jsonld.append("".join(self.jsonld_actual))
+            self.jsonld_actual = []
+            self.en_jsonld = False
         if tag == "p" and self.en_parrafo:
             texto = re.sub(r"\s+", " ", " ".join(self.actual)).strip()
             if len(texto) >= 45:
@@ -88,6 +100,31 @@ def obtener_texto_original(url):
             vistos.add(clave)
             parrafos.append(parrafo)
     texto = "\n".join(parrafos)
+
+    # Algunos medios incluyen el cuerpo del artículo en datos estructurados JSON-LD.
+    textos_jsonld = []
+    def recoger_campos_articulo(objeto):
+        if isinstance(objeto, dict):
+            for clave, valor in objeto.items():
+                if clave.lower() in ("articlebody", "description") and isinstance(valor, str):
+                    limpio = re.sub(r"<[^>]+>", " ", valor)
+                    limpio = re.sub(r"\\s+", " ", limpio).strip()
+                    if len(limpio) >= 180:
+                        textos_jsonld.append(limpio)
+                elif isinstance(valor, (dict, list)):
+                    recoger_campos_articulo(valor)
+        elif isinstance(objeto, list):
+            for elemento in objeto:
+                recoger_campos_articulo(elemento)
+
+    for bloque in parser.jsonld:
+        try:
+            recoger_campos_articulo(json.loads(bloque))
+        except (json.JSONDecodeError, TypeError):
+            continue
+
+    if len(texto) < 450 and textos_jsonld:
+        texto = max(textos_jsonld, key=len) + "\n" + texto
     if len(texto) < 450:
         # La descripción meta solo se acepta como contenido de la página original,
         # nunca se utiliza el texto descriptivo del RSS.
@@ -129,7 +166,7 @@ Texto extraído de la publicación original:
         endpoint,
         headers={"Authorization": "Bearer " + CLOUDFLARE_API_TOKEN},
         json=payload,
-        timeout=(10, 45)
+        timeout=(8, 25)
     )
     respuesta.raise_for_status()
     datos = respuesta.json()
