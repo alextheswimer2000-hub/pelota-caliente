@@ -435,4 +435,8 @@ window.setInterval(()=>{if(!document.hidden)load()},5*60*1000);
  loadScores();window.setInterval(()=>{if(!document.hidden)loadScores()},60000);
 })();
 
+</script><script>
+if("serviceWorker" in navigator){
+ window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(error=>console.warn("No se pudo activar el modo sin conexión:",error)));
+}
 </script></body></html>
