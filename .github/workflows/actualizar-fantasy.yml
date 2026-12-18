@@ -49,7 +49,7 @@ jobs:
           if [ "$missing" -ne 0 ]; then
             exit 1
           fi
-      - name: Sincronizar jugadores, mercado e historial de equipos de cinco competiciones
+      - name: Sincronizar jugadores, mercado e historial de equipos de ocho competiciones
         env:
           PITCHAPI_API_KEY: ${{ secrets.PITCHAPI_API_KEY }}
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
