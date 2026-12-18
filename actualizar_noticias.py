@@ -139,7 +139,7 @@ def enlace_publicacion(enlace):
 
 def titular_breve(titulo, limite=130):
     """Evita titulares excesivamente largos sin reescribir la información."""
-    texto = re.sub(r"\\s+", " ", (titulo or "")).strip()
+    texto = re.sub(r"\s+", " ", (titulo or "")).strip()
     if len(texto) <= limite:
         return texto
     corte = texto.rfind(" ", 0, limite)
