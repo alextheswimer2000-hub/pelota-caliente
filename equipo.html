@@ -43,7 +43,7 @@ async function loadCompetition(link){
  $("status").textContent="Actualizando datos de "+(labels[link.competition_slug]||link.competition_slug)+"…";
  const [standingRes,playersRes]=await Promise.all([
   db.from("football_standings").select("position,played,won,drawn,lost,goals_for,goals_against,goal_difference,points,source,updated_at").eq("competition_slug",link.competition_slug).eq("season",link.season).eq("provider_club_id",club.provider_club_id).maybeSingle(),
-  db.from("career_players").select("id,name,position,nationality,photo_url,provider_player_id,metadata").eq("current_club_id",club.id).eq("active",true).order("name").limit(100)
+  db.from("career_players").select("id,name,position,nationality,photo_url,photo_rights_status,provider_player_id,metadata").eq("current_club_id",club.id).eq("active",true).order("name").limit(100)
  ]);
  if(standingRes.error)throw standingRes.error;
  if(playersRes.error)throw playersRes.error;
@@ -59,7 +59,7 @@ async function loadCompetition(link){
  const body=$("playersBody");body.replaceChildren();
  for(const p of players){
   const s=stats.get(p.id)||{},tr=el("tr"),td=el("td"),wrap=el("div","player"),avatar=el("div","avatar");
-  if(p.photo_url){const img=el("img");img.src=p.photo_url;img.alt="";img.loading="lazy";img.onerror=()=>{img.remove();avatar.textContent=initials(p.name)};avatar.append(img)}else avatar.textContent=initials(p.name);
+  if(p.photo_url&&p.photo_rights_status==="approved"){const img=el("img");img.src=p.photo_url;img.alt="";img.loading="lazy";img.onerror=()=>{img.remove();avatar.textContent=initials(p.name)};avatar.append(img)}else avatar.textContent=initials(p.name);
   const copy=el("div"),a=el("a","player-link",p.name);a.href="./jugador.html?id="+encodeURIComponent(p.id);const sub=el("small","",p.position||"Jugador");copy.append(a,sub);wrap.append(avatar,copy);td.append(wrap);tr.append(td);
   const raw=s.raw_totals||{},rawValue=(...keys)=>{for(const key of keys)if(raw[key]!==undefined&&raw[key]!==null)return raw[key];return null};[[s.appearances],[s.minutes],[s.goals],[s.assists],[rawValue("yellow_cards","yellow_card")],[rawValue("red_cards","red_card")],[rawValue("total_shots","shots")],[rawValue("shotsontarget","shots_on_target")],[s.expected_goals],[s.expected_assists],[s.average_rating]].forEach((v,i)=>tr.append(el("td","num",i>=8?decimal(v[0]):num(v[0]))));
   body.append(tr);
