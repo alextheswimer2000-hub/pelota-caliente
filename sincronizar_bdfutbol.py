@@ -64,6 +64,18 @@ def utc_kickoff(item):
         return f"{raw_date}T12:00:00+00:00"
 
 
+def logo_of(team):
+    if not isinstance(team, dict):
+        return None
+    for key in ("image_url", "logo_url", "crest_url", "crest", "badge", "logo", "image"):
+        value = team.get(key)
+        if isinstance(value, dict):
+            value = value.get("url") or value.get("src")
+        if isinstance(value, str) and value.startswith("https://"):
+            return value
+    return None
+
+
 def normalize(item, code, label):
     competition = item.get("competition") or {}
     home = item.get("home") or {}
@@ -81,8 +93,8 @@ def normalize(item, code, label):
         "estado": "FINISHED" if played else "SCHEDULED",
         "local": home.get("name") or "Por confirmar",
         "visitante": away.get("name") or "Por confirmar",
-        "escudo_local": None,
-        "escudo_visitante": None,
+        "escudo_local": logo_of(home),
+        "escudo_visitante": logo_of(away),
         "goles_local": hs,
         "goles_visitante": aw,
         "jornada": item.get("matchday") or item.get("round"),
@@ -153,7 +165,7 @@ def sync_spanish_standings():
                     "provider_club_id": str(club.get("id")) if isinstance(club, dict) and club.get("id") is not None else None,
                     "club_name": club_name,
                     "club_short_name": club.get("short_name") if isinstance(club, dict) else None,
-                    "logo_url": None,
+                    "logo_url": logo_of(club),
                     "played": int(item.get("played") or 0),
                     "won": int(item.get("wins") or 0),
                     "drawn": int(item.get("draws") or 0),
