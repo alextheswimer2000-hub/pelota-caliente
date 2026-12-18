@@ -56,6 +56,7 @@ async function load(){
  allRows=(statsRes.data||[]).map(s=>{const p=players.get(s.player_id);if(!p)return null;const raw=s.raw_totals||{};return {...s,player_id:p.id,name:p.name,position:p.position,club:clubs.get(p.current_club_id)||"",total_shots:raw.total_shots??raw.shots??null,"matchstats.headers.tackles":raw["matchstats.headers.tackles"]??null,recoveries:raw.recoveries??null,interceptions:raw.interceptions??null,clearances:raw.clearances??null,accurate_passes:raw.accurate_passes??null,chances_created:raw.chances_created??null}}).filter(Boolean);
  const latest=statsRes.data?.map(x=>x.source_updated_at).filter(Boolean).sort().at(-1);
  $("seasonLabel").textContent="Temporada 2026/2027";$("source").textContent="Fuente: PitchAPI · "+competitions[comp]+" · Temporada 2026/2027 · "+allRows.length+" registros de futbolistas"+(latest?" · Actualizado: "+new Date(latest).toLocaleString("es-ES"):"")+". Los datos ausentes no se estiman.";
+ const defensiveCoverage=allRows.filter(x=>x.recoveries!==null&&x.recoveries!==undefined).length;$("source").textContent+=" Cobertura de estadísticas defensivas: "+defensiveCoverage+" de "+allRows.length+" futbolistas con registro en esta competición.";
  render();setStatus("Estadísticas cargadas. Mostrando datos disponibles de "+competitions[comp]+".");
 }
 $("competition").addEventListener("change",()=>load().catch(e=>setStatus("No se pudieron cargar los datos: "+e.message,true)));
