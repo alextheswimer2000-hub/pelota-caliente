@@ -27,8 +27,8 @@
   };
   ["pointerdown","keydown","scroll","touchstart"].forEach(name=>document.addEventListener(name,()=>{lastActivity=Date.now();},{passive:true}));
   document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")lastActivity=Date.now();});
-  client.auth.getSession().then(({data})=>{userId=data.session?.user?.id||null;if(userId){lastActivity=Date.now();refresh(userId);}});
-  client.auth.onAuthStateChange((_event,session)=>{userId=session?.user?.id||null;if(userId){lastActivity=Date.now();refresh(userId);}else paint(0);});
+  client.auth.getSession().then(({data})=>{userId=data.session?.user?.id||null;if(userId){lastActivity=Date.now();refresh(userId);heartbeat();}});
+  client.auth.onAuthStateChange((_event,session)=>{userId=session?.user?.id||null;if(userId){lastActivity=Date.now();refresh(userId);heartbeat();}else paint(0);});
   window.setInterval(heartbeat,60000);
  }
  if(window.supabase?.createClient)boot();
