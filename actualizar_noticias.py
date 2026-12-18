@@ -553,6 +553,10 @@ for fuente in FUENTES:
                 "deporte": clasificar_deporte(medio, titular, enlace_original, fuente["categoria"]),
                 "tipo_contenido": "mercado_fichajes" if fuente["categoria"] == "fichajes" else "noticia"
             }
+            imagen = extraer_imagen(entrada, url)
+            if imagen:
+                noticia["imagen"] = imagen
+
             if resumen_propio:
                 noticia["resumen_propio"] = resumen_propio
             noticias.append(noticia)
