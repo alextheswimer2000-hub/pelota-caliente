@@ -31,13 +31,13 @@ async function load(){
  if(!id||!/^[0-9a-f-]{36}$/i.test(id)){$("status").textContent="No se ha indicado un identificador de jugador válido.";return}
  try{
   const headers={apikey:SUPABASE_KEY,Authorization:"Bearer "+SUPABASE_KEY};
-  const url=SUPABASE_URL+"/rest/v1/career_players?"+new URLSearchParams({select:"id,name,birth_date,nationality,position,secondary_positions,preferred_foot,height_cm,photo_url,current_club_id,metadata",id:"eq."+id,active:"eq.true",limit:"1"});
+  const url=SUPABASE_URL+"/rest/v1/career_players?"+new URLSearchParams({select:"id,name,birth_date,nationality,position,secondary_positions,preferred_foot,height_cm,photo_url,photo_rights_status,current_club_id,metadata",id:"eq."+id,active:"eq.true",limit:"1"});
   const response=await fetch(url,{headers});if(!response.ok)throw Error("No se pudo consultar la ficha.");
   const rows=await response.json();const p=rows[0];if(!p){$("status").textContent="No encontramos este jugador en el catálogo.";return}
   let club=null;if(p.current_club_id){const cr=await fetch(SUPABASE_URL+"/rest/v1/career_clubs?"+new URLSearchParams({select:"id,name,country_code",id:"eq."+p.current_club_id,limit:"1"}),{headers});if(cr.ok){const clubs=await cr.json();club=clubs[0]||null}}
   $("playerName").textContent=p.name;$("playerSubtitle").textContent=[positionName(p.position),club?.name].filter(Boolean).join(" · ")||"Ficha del catálogo";
   $("initials").textContent=(p.name||"PC").split(/\s+/).slice(0,2).map(x=>x[0]).join("").toUpperCase();
-  if(p.photo_url){const img=document.createElement("img");img.src=p.photo_url;img.alt="Fotografía de "+p.name;img.loading="lazy";img.onerror=()=>img.remove();$("photoWrap").replaceChildren(img)}
+  if(p.photo_url&&p.photo_rights_status==="approved"){const img=document.createElement("img");img.src=p.photo_url;img.alt="Fotografía de "+p.name;img.loading="lazy";img.onerror=()=>img.remove();$("photoWrap").replaceChildren(img)}
   const chips=[positionName(p.position),club?.name,countryName(p.nationality)].filter(Boolean);
   chips.forEach(t=>{const el=document.createElement("span");el.className="chip";el.textContent=t;$("chips").append(el)});
   addFact("Equipo actual",club?.name);addFact("Posición",positionName(p.position));addFact("Nacionalidad",countryName(p.nationality));addFact("Edad",ageFrom(p.birth_date)!==null?ageFrom(p.birth_date)+" años":(p.metadata?.age? p.metadata.age+" años":null));addFact("Fecha de nacimiento",p.birth_date?new Date(p.birth_date+"T00:00:00").toLocaleDateString("es-ES"):null);addFact("Altura",p.height_cm?p.height_cm+" cm":null);addFact("Pie preferido",p.preferred_foot);addFact("Dorsal",p.metadata?.shirt_number||null);
