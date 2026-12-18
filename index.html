@@ -504,9 +504,10 @@ async function runGlobalSearch(){
  if(normalized.length<2){status.textContent="Introduce un nombre válido para buscar.";return}
  status.textContent="Buscando noticias, equipos y jugadores…";
  try{
+  const tokens=normalized.split(" ").filter(Boolean),newsSource=window.__pelotaNoticias||[];
   const [catalog,news]=await Promise.all([
    searchGlobalCatalog(query,signal),
-   Promise.resolve((window.__pelotaNoticias||[]).map(n=>{const title=normalizeTeamText(n.titulo||""),body=normalizeTeamText([n.resumen_propio,n.medio,n.competicion].filter(Boolean).join(" "));const tokens=normalized.split(" ").filter(Boolean);const hits=tokens.filter(token=>(title+" "+body).includes(token)).length;const score=(tokens.length&&tokens.every(token=>title.includes(token))?8:0)+tokens.reduce((sum,token)=>sum+(title.includes(token)?3:body.includes(token)?1:0),0);return {n,hits,score}}).filter(x=>x.hits>0).sort((a,b)=>b.score-a.score||(Date.parse(b.n.fecha)||0)-(Date.parse(a.n.fecha)||0)).slice(0,8).map(({n})=>({title:n.titulo||"Noticia deportiva",detail:[n.medio,n.competicion,n.fecha?new Date(n.fecha).toLocaleDateString("es-ES"):""].filter(Boolean).join(" · "),href:safeLink(n.enlace),external:true})))
+   Promise.resolve(newsSource.map(n=>{const title=normalizeTeamText(n.titulo||""),body=normalizeTeamText([n.resumen_propio,n.medio,n.competicion].filter(Boolean).join(" "));const combined=title+" "+body;const hits=tokens.filter(token=>combined.includes(token)).length;const score=(tokens.length&&tokens.every(token=>title.includes(token))?8:0)+tokens.reduce((sum,token)=>sum+(title.includes(token)?3:body.includes(token)?1:0),0);return {n,hits,score}}).filter(x=>x.hits>0).sort((a,b)=>b.score-a.score||(Date.parse(b.n.fecha)||0)-(Date.parse(a.n.fecha)||0)).slice(0,8).map(({n})=>({title:n.titulo||"Noticia deportiva",detail:[n.medio,n.competicion,n.fecha?new Date(n.fecha).toLocaleDateString("es-ES"):""].filter(Boolean).join(" · "),href:safeLink(n.enlace),external:true})))
   ]);
   if(sequence!==globalSearchSequence)return;
   const teamItems=catalog.teams.map(t=>({title:t.name,detail:[t.short_name,t.country_code].filter(Boolean).join(" · "),href:"./equipos.html?buscar="+encodeURIComponent(t.name)}));
