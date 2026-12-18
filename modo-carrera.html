@@ -1002,6 +1002,7 @@ async function renderWorkspaceTab(tab){
   $("tFormation").addEventListener("change",()=>renderLineupBuilder(tactic,players));
   $("saveTactics").addEventListener("click",saveCareerTactics);
  }else if(tab==="market"){
+  const playersById=new Map(c.players.map(player=>[player.id,player]));
   const candidates=c.players.filter(p=>p.club_id!==club.id).sort((a,b)=>(b.current_overall??0)-(a.current_overall??0));
   content.innerHTML='<div class="panel-head"><h2>MERCADO DE JUGADORES</h2><span class="panel-kicker">'+candidates.length+' JUGADORES</span></div>'+
    '<div class="workspace-kpis"><div class="workspace-kpi"><small>PRESUPUESTO</small><b>'+formatMoney(club.budget)+'</b></div><div class="workspace-kpi"><small>LÍMITE SALARIAL</small><b>'+formatMoney(club.wage_budget)+'/sem.</b></div><div class="workspace-kpi"><small>PLANTILLA</small><b>'+c.players.filter(p=>p.club_id===club.id).length+'</b></div></div>'+
@@ -1009,8 +1010,8 @@ async function renderWorkspaceTab(tab){
    '<div class="workspace-scroll"><table class="workspace-table"><thead><tr><th>JUGADOR</th><th>CLUB</th><th>POS.</th><th>EDAD</th><th>MEDIA</th><th>VALOR SIM.</th><th>ACCIÓN</th></tr></thead><tbody>'+
    candidates.map(p=>'<tr><td><b>'+escapeHtml(p.player_name)+'</b></td><td>'+escapeHtml(clubById.get(p.club_id)?.club_name||"—")+'</td><td>'+escapeHtml(p.position||"—")+'</td><td>'+(p.age??"—")+'</td><td class="rating">'+(p.current_overall??"—")+'</td><td>'+formatMoney(estimatedPlayerValue(p))+'</td><td><button class="btn secondary" data-offer="'+p.id+'">NEGOCIAR</button></td></tr>').join("")+
    '</tbody></table></div>'+
-   (c.offers.length?'<h3>HISTORIAL DE NEGOCIACIONES</h3>'+c.offers.map(o=>'<p class="workspace-note">'+escapeHtml(c.players.find(p=>p.id===o.player_id)?.player_name||"Jugador")+' · '+formatMoney(o.fee)+' · '+escapeHtml(o.status.toUpperCase())+'</p>').join(""):"");
-  content.querySelectorAll("[data-offer]").forEach(button=>button.addEventListener("click",()=>makeTransferOffer(button.dataset.offer)));
+   (c.offers.length?'<h3>HISTORIAL DE NEGOCIACIONES</h3>'+c.offers.map(o=>'<p class="workspace-note">'+escapeHtml(playersById.get(o.player_id)?.player_name||"Jugador")+' · '+formatMoney(o.fee)+' · '+escapeHtml(o.status.toUpperCase())+'</p>').join(""):"");
+  content.querySelector(".workspace-table tbody").addEventListener("click",event=>{const button=event.target.closest("[data-offer]");if(button)makeTransferOffer(button.dataset.offer);});
  }else if(tab==="league"){
   const rows=standings();
   content.innerHTML='<div class="panel-head"><h2>CLASIFICACIÓN</h2><span class="panel-kicker">'+escapeHtml(competitionLabel(c.save.settings?.competition_slug))+' · '+escapeHtml(c.save.current_season)+'</span></div>'+
