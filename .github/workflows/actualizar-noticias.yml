@@ -69,9 +69,9 @@ jobs:
                 'Ejecución: ' + (process.env.GITHUB_SERVER_URL + '/' + context.repo.owner + '/' + context.repo.repo + '/actions/runs/' + context.runId)
               ].join('\n');
               if (issue) {
-                await github.rest.issues.update({ owner, repo, issue_number: issue.number, body });
+                await github.rest.issues.update({ owner, repo, issue_number: issue.number, body, assignees: [owner] });
               } else {
-                await github.rest.issues.create({ owner, repo, title, body });
+                await github.rest.issues.create({ owner, repo, title, body, assignees: [owner] });
               }
               core.summary.addHeading('Incidencias RSS detectadas', 2)
                 .addRaw(active.map(x => x.medio + ': ' + x.estado).join('\n'))
