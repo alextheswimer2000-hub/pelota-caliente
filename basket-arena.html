@@ -220,15 +220,23 @@ async function finishGame(){if(!running||finishBusy)return;running=false;finishB
   try{const check=await db.from('basketball_runs').select('completed_at,score,coins_awarded').eq('id',runId).maybeSingle();savedRun=check.data;checkError=check.error;}catch(check){checkError=check;}
   if(savedRun?.completed_at){
    showStatus('La partida ya estaba guardada. Tu progreso y monedas se han contabilizado correctamente.','success');
-   if(tournament?.status==="playing")resolveTournamentMatch();
-   await loadProfile();await loadLeaderboard(activeLeader,leaderTime);await loadDailyChallenges();await loadPersonalRecords();
-   finishBusy=false;$('start').disabled=false;$('start').textContent='VOLVER A JUGAR';renderTournament();return;
+   try{
+    if(tournament?.status==="playing")resolveTournamentMatch();
+    await loadProfile();await loadLeaderboard(activeLeader,leaderTime);await loadDailyChallenges();await loadPersonalRecords();
+   }catch(refreshError){showStatus('La partida está guardada. No se pudieron actualizar todos los paneles; vuelve a cargar la página para sincronizarlos.','error');}
+   finally{finishBusy=false;$('start').disabled=false;$('start').textContent='VOLVER A JUGAR';renderTournament();}
+   return;
   }
   showStatus('No se pudo confirmar el guardado'+(checkError?': comprueba tu conexión.':': '+error.message+' · Puedes volver a intentarlo.'),'error');
   finishBusy=false;$('start').disabled=false;$('start').textContent='VOLVER A JUGAR';renderTournament();return;
  }
  const bonusText=[data.precision_bonus?'+10 precisión':'',data.streak_bonus?'+'+data.streak_bonus+' racha':''].filter(Boolean).join(' · ');showStatus((data.cleared?'¡NIVEL SUPERADO! ':'Partida completada. ')+ '+'+data.coins_awarded+' monedas'+(bonusText?' ('+bonusText+')':'')+' · Saldo: '+data.coins_total+'. '+(data.cleared&&data.unlocked_difficulty!==difficulty?'Nueva dificultad desbloqueada: '+labels[data.unlocked_difficulty]+'.':''),data.cleared?'success':'');
- if(tournament?.status==="playing")resolveTournamentMatch();await loadProfile();await loadLeaderboard(activeLeader,leaderTime);await loadDailyChallenges();await loadPersonalRecords();finishBusy=false;$('start').disabled=false;$('start').textContent='VOLVER A JUGAR';renderTournament();}
+ try{
+  if(tournament?.status==="playing")resolveTournamentMatch();
+  await loadProfile();await loadLeaderboard(activeLeader,leaderTime);await loadDailyChallenges();await loadPersonalRecords();
+ }catch(refreshError){showStatus('Resultado guardado correctamente. Algún panel no se ha podido actualizar; recarga para sincronizarlo.','error');}
+ finally{finishBusy=false;$('start').disabled=false;$('start').textContent='VOLVER A JUGAR';renderTournament();}
+}
 async function loadProfile(){if(!user){profile=null;renderWallet();renderDailyChallenges(null);renderPersonalRecords([]);return;}const {data,error}=await db.from('basketball_profiles').select('coins,unlocked_difficulty,owned_balls,selected_ball').eq('user_id',user.id).maybeSingle();if(error){$('authStatus').textContent='No se pudo cargar el progreso: '+error.message;return;}profile=data||{coins:0,unlocked_difficulty:'easy',owned_balls:['classic'],selected_ball:'classic'};selectedBall=profile.selected_ball||'classic';renderWallet();renderDifficulty();renderShop();await Promise.all([loadDailyChallenges(),loadPersonalRecords()]);}
 async function loadDailyChallenges(){if(!user){renderDailyChallenges(null);return;}const {data,error}=await db.rpc('basketball_daily_status');if(error){$('dailyChallenges').innerHTML='<div class="empty">No se han podido cargar los retos diarios.</div>';return;}renderDailyChallenges(data);}
 function renderDailyChallenges(data){const tasks=[{id:'scorer',name:'Anotador',desc:'Consigue 8 canastas en una sola partida.',reward:20,progress:Math.min(8,data?.best_score||0),target:8},{id:'volume',name:'Manos calientes',desc:'Anota 15 canastas en total durante el día.',reward:25,progress:Math.min(15,data?.total_made||0),target:15},{id:'sniper',name:'Francotirador',desc:'Alcanza al menos un 60% de acierto con 5 o más tiros.',reward:30,progress:data?.sniper?1:0,target:1}];$('dailyDate').textContent=data?.challenge_date?new Date(data.challenge_date+'T12:00:00').toLocaleDateString('es-ES',{day:'2-digit',month:'short'}).toUpperCase():'CADA DÍA';const claimed=Array.isArray(data?.claimed)?data.claimed:[];$('dailyChallenges').innerHTML=tasks.map(t=>{const done=claimed.includes(t.id),ready=t.progress>=t.target,pct=t.id==='sniper'?(ready?100:0):Math.round(t.progress/t.target*100);return `<div class="daily-item"><div class="daily-head"><b>${t.name}</b><span class="daily-reward">🪙 +${t.reward}</span></div><p>${t.desc}</p><div class="daily-track"><i style="width:${pct}%"></i></div><div class="daily-foot"><small>${done?'RECOMPENSA RECLAMADA':ready?'¡COMPLETADO!':t.progress+'/'+t.target}</small><button class="daily-claim" data-claim="${t.id}" ${!ready||done?'disabled':''}>${done?'RECLAMADO':ready?'RECLAMAR':'EN PROGRESO'}</button></div></div>`;}).join('');$('dailyChallenges').querySelectorAll('[data-claim]').forEach(b=>b.addEventListener('click',()=>claimDaily(b.dataset.claim)));}
