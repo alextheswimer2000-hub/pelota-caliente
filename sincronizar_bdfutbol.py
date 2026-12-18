@@ -16,7 +16,7 @@ KEY = os.environ.get("BDFUTBOL_RAPIDAPI_KEY", "").strip()
 HOST = os.environ.get("BDFUTBOL_RAPIDAPI_HOST", "bdfutbol.p.rapidapi.com").strip()
 BASE = f"https://{HOST}"
 SEASON = os.environ.get("BDFUTBOL_SEASON", "2026")
-MAX_CALLS = 27
+MAX_CALLS = 18
 LIMIT = 50
 COMPETITIONS = [
     ("spain-1", "Primera División"),
@@ -186,10 +186,7 @@ def main():
     if not KEY:
         raise RuntimeError("Falta el secreto BDFUTBOL_RAPIDAPI_KEY en GitHub.")
     today = date.today()
-    windows = [
-        (today - timedelta(days=30), today),
-        (today + timedelta(days=1), today + timedelta(days=31)),
-    ]
+    windows = [(today - timedelta(days=30), today + timedelta(days=31))]
     rows, errors, successful = [], [], []
     seen = set()
 
@@ -200,8 +197,9 @@ def main():
         errors.append(f"Clasificaciones RFEF: {type(exc).__name__}: {exc}")
         print(f"AVISO: {errors[-1]}")
 
+    quota_limited = False
     for code, label in COMPETITIONS:
-        competition_ok = False
+        competition_complete = False
         for start, end in windows:
             page = 1
             while True:
@@ -221,20 +219,48 @@ def main():
                         if key and key not in seen:
                             seen.add(key)
                             rows.append(normalized)
-                    competition_ok = True
                     meta = payload.get("meta") or {}
                     pages = int(meta.get("pages") or 1)
                     if page >= pages or not batch:
+                        competition_complete = True
                         break
                     page += 1
                 except Exception as exc:
                     errors.append(f"{label} ({start} a {end}, página {page}): {type(exc).__name__}: {exc}")
                     print(f"AVISO: {errors[-1]}")
+                    if "429" in str(exc) or "límite de peticiones" in str(exc).casefold():
+                        quota_limited = True
                     break
-        if competition_ok:
+        if competition_complete:
             successful.append(code)
+        if quota_limited:
+            print("LÍMITE DE LA API: se detiene el resto de consultas para proteger la cuota.")
+            break
 
-    rows.sort(key=lambda x: x.get("fecha") or "")
+    # Conserva el calendario anterior cuando una competición no se pudo consultar.
+    previous = []
+    output_path = Path("datos_futbol_espanol.json")
+    if output_path.exists():
+        try:
+            previous_payload = json.loads(output_path.read_text(encoding="utf-8"))
+            previous = previous_payload.get("partidos", []) if isinstance(previous_payload, dict) else []
+        except (OSError, json.JSONDecodeError):
+            print("AVISO: no se pudo leer el calendario anterior; se conserva el archivo sin sobrescribirlo.")
+            raise
+    covered = set(successful)
+    window_start, window_end = windows[0]
+    merged = {}
+    for item in previous:
+        code = str(item.get("codigo_competicion") or "").removeprefix("BDF_")
+        raw_date = str(item.get("fecha") or "")[:10]
+        inside_window = bool(raw_date and window_start.isoformat() <= raw_date <= window_end.isoformat())
+        if code not in covered or not inside_window:
+            merged[str(item.get("id") or f"{code}:{raw_date}:{item.get('local')}:{item.get('visitante')}")] = item
+    for item in rows:
+        key = str(item.get("id") or "")
+        if key:
+            merged[key] = item
+    rows = sorted(merged.values(), key=lambda x: x.get("fecha") or "")
     output = {
         "ultima_actualizacion": datetime.now(ZoneInfo("UTC")).isoformat(),
         "proveedor": "BDFutbol vía RapidAPI",
@@ -244,9 +270,7 @@ def main():
         "errores": errors,
         "partidos": rows,
     }
-    Path("datos_futbol_espanol.json").write_text(
-        json.dumps(output, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
+    output_path.write_text(json.dumps(output, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"BDFutbol: {len(rows)} partidos; {calls} peticiones; {len(successful)} competiciones.")
     if not successful:
         raise RuntimeError("No se pudo consultar ninguna competición española.")
