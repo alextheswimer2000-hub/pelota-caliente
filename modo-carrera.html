@@ -1122,8 +1122,8 @@ async function simulateOtherMatchesInRound(userFixture,updateClub){
  const getRoundStrength=clubId=>{
   if(strengthByClub.has(clubId))return strengthByClub.get(clubId);
   const squad=playersByClub.get(clubId)||[];
-  const top=squad.slice().sort((a,b)=>playerMatchStrength(b)-playerMatchStrength(a)).slice(0,11);
-  const strength=top.length?top.reduce((total,player)=>total+playerMatchStrength(player),0)/top.length:60;
+  const rated=squad.map(player=>playerMatchStrength(player)).sort((a,b)=>b-a).slice(0,11);
+  const strength=rated.length?rated.reduce((total,value)=>total+value,0)/rated.length:60;
   strengthByClub.set(clubId,strength);
   return strength;
  };
@@ -1363,9 +1363,15 @@ function playerMatchStrength(player){
 }
 function positionalStrength(clubId){
  const squad=currentCareer.players.filter(p=>p.club_id===clubId);if(!squad.length)return 60;
- if(clubId===currentCareer.managerClub.id){const tactic=currentCareer.tactics.find(t=>t.club_id===clubId),ids=(tactic?.lineup?.slots||[]).map(s=>s.player_id).filter(Boolean),selected=squad.filter(p=>ids.includes(p.id));if(selected.length>=7)return selected.reduce((n,p)=>n+playerMatchStrength(p),0)/selected.length;}
- const top=squad.slice().sort((a,b)=>playerMatchStrength(b)-playerMatchStrength(a)).slice(0,11);
- return top.reduce((n,p)=>n+playerMatchStrength(p),0)/Math.max(1,top.length);
+ const rated=squad.map(player=>({player,strength:playerMatchStrength(player)}));
+ if(clubId===currentCareer.managerClub.id){
+  const tactic=currentCareer.tactics.find(t=>t.club_id===clubId),ids=new Set((tactic?.lineup?.slots||[]).map(slot=>slot.player_id).filter(Boolean));
+  const selected=rated.filter(item=>ids.has(item.player.id));
+  if(selected.length>=7)return selected.reduce((total,item)=>total+item.strength,0)/selected.length;
+ }
+ rated.sort((a,b)=>b.strength-a.strength);
+ const top=rated.slice(0,11);
+ return top.reduce((total,item)=>total+item.strength,0)/Math.max(1,top.length);
 }
 async function saveCareerTactics(){
  const club=currentCareer.managerClub;
