@@ -38,9 +38,12 @@
   if(!client||!userId||busy||!button||button.disabled)return;
   busy=true;button.disabled=true;button.textContent="GIRANDO…";
   setText("community-roulette-result","La suerte está echada…");
+  const wheel=el("community-wheel"),spinStarted=Date.now();
+  if(wheel){wheel.classList.remove("is-spinning");void wheel.offsetWidth;wheel.classList.add("is-spinning");}
   try{
    const {data,error}=await client.rpc("spin_community_daily_roulette");
    if(error)throw error;
+   await new Promise(resolve=>setTimeout(resolve,Math.max(0,1400-(Date.now()-spinStarted))));
    const reward=data?.reward||{},points=Number(data?.points_awarded)||0;
    setText("community-roulette-result",(reward.emoji||"🎁")+" "+(reward.label||points+" puntos")+" "+(data?.already_spun?"(ya conseguida hoy)":"¡Añadidos a tu monedero!"));
    button.textContent="TIRADA DE HOY UTILIZADA";
