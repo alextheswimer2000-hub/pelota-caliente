@@ -458,7 +458,7 @@ async function load(){try{const r=await fetch("./noticias.json",{cache:"no-cache
 
 const GLOBAL_SEARCH_URL="https://dhqyayfjthubyauxfndv.supabase.co";
 const GLOBAL_SEARCH_KEY="sb_publishable_s1ArZIg0iegOt8P9fMtosQ_6mXC48ls";
-let globalSearchTimer=null,globalSearchSequence=0;
+let globalSearchTimer=null,globalSearchSequence=0,globalSearchController=null;
 function globalSearchNode(tag,className,text){
  const node=document.createElement(tag);if(className)node.className=className;if(text!==undefined)node.textContent=text;return node;
 }
@@ -479,14 +479,14 @@ function globalSearchGroup(root,title,items,kind){
  });
  group.append(list);root.append(group);
 }
-async function searchGlobalCatalog(query){
+async function searchGlobalCatalog(query,signal){
  const headers={apikey:GLOBAL_SEARCH_KEY,Authorization:"Bearer "+GLOBAL_SEARCH_KEY};
  const term=query.replace(/[,*()]/g," ").trim().slice(0,60);
  const teamsParams=new URLSearchParams({select:"id,name,short_name,country_code",active:"eq.true",or:"(name.ilike.*"+term+"*,short_name.ilike.*"+term+"*)",limit:"8"});
  const playersParams=new URLSearchParams({select:"id,name,position,nationality,current_club_id",active:"eq.true",name:"ilike.*"+term+"*",limit:"8"});
  const [tr,pr]=await Promise.all([
-  fetch(GLOBAL_SEARCH_URL+"/rest/v1/career_clubs?"+teamsParams,{headers}),
-  fetch(GLOBAL_SEARCH_URL+"/rest/v1/career_players?"+playersParams,{headers})
+  fetch(GLOBAL_SEARCH_URL+"/rest/v1/career_clubs?"+teamsParams,{headers,signal}),
+  fetch(GLOBAL_SEARCH_URL+"/rest/v1/career_players?"+playersParams,{headers,signal})
  ]);
  if(!tr.ok||!pr.ok)throw Error("Catálogo no disponible");
  const [teams,players]=await Promise.all([tr.json(),pr.json()]);
@@ -496,13 +496,16 @@ async function runGlobalSearch(){
  const input=document.getElementById("busqueda-global-input"),status=document.getElementById("busqueda-global-status"),root=document.getElementById("busqueda-global-results");
  if(!input||!status||!root)return;
  const query=input.value.trim(),sequence=++globalSearchSequence;root.replaceChildren();
+ if(globalSearchController)globalSearchController.abort();
+ globalSearchController=new AbortController();
+ const signal=globalSearchController.signal;
  if(query.length<2){status.textContent="Escribe al menos dos letras para empezar.";return}
  const normalized=normalizeTeamText(query);
  if(normalized.length<2){status.textContent="Introduce un nombre válido para buscar.";return}
  status.textContent="Buscando noticias, equipos y jugadores…";
  try{
   const [catalog,news]=await Promise.all([
-   searchGlobalCatalog(query),
+   searchGlobalCatalog(query,signal),
    Promise.resolve((window.__pelotaNoticias||[]).map(n=>{const title=normalizeTeamText(n.titulo||""),body=normalizeTeamText([n.resumen_propio,n.medio,n.competicion].filter(Boolean).join(" "));const tokens=normalized.split(" ").filter(Boolean);const hits=tokens.filter(token=>(title+" "+body).includes(token)).length;const score=(tokens.length&&tokens.every(token=>title.includes(token))?8:0)+tokens.reduce((sum,token)=>sum+(title.includes(token)?3:body.includes(token)?1:0),0);return {n,hits,score}}).filter(x=>x.hits>0).sort((a,b)=>b.score-a.score||(Date.parse(b.n.fecha)||0)-(Date.parse(a.n.fecha)||0)).slice(0,8).map(({n})=>({title:n.titulo||"Noticia deportiva",detail:[n.medio,n.competicion,n.fecha?new Date(n.fecha).toLocaleDateString("es-ES"):""].filter(Boolean).join(" · "),href:safeLink(n.enlace),external:true})))
   ]);
   if(sequence!==globalSearchSequence)return;
@@ -522,7 +525,7 @@ async function runGlobalSearch(){
 }
 const globalSearchInput=document.getElementById("busqueda-global-input");
 if(globalSearchInput)globalSearchInput.addEventListener("input",()=>{
- clearTimeout(globalSearchTimer);globalSearchTimer=setTimeout(runGlobalSearch,280);
+ clearTimeout(globalSearchTimer);globalSearchSequence++;if(globalSearchController)globalSearchController.abort();globalSearchTimer=setTimeout(runGlobalSearch,280);
 });
 function applyGlobalSearchFilter(filter){
  document.querySelectorAll("#busqueda-global-results .global-result-group").forEach(group=>{group.hidden=filter!=="todos"&&group.dataset.kind!==filter});
