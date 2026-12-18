@@ -203,6 +203,8 @@ def main():
         (today - timedelta(days=30), today),
         (today + timedelta(days=1), today + timedelta(days=31)),
     ]
+    print("VENTANAS BDFUTBOL (máximo 31 días cada una):",
+          " | ".join(f"{start.isoformat()} a {end.isoformat()}" for start, end in windows))
     rows, errors, successful = [], [], []
     seen = set()
 
