@@ -878,6 +878,9 @@ async function openCareer(saveId){
   db.from("career_save_tactics").select("*").eq("save_id",saveId),
   db.from("career_save_transfer_offers").select("*").eq("save_id",saveId).order("created_at",{ascending:false}),
    ]);
+ // Si se ha abierto otra carrera o cambiado de sesión mientras cargaban las tablas,
+ // descartar esta respuesta antes de mostrar errores o intentar reparar sus datos.
+ if(requestToken!==careerOpenToken)return;
  const failed=[clubsResult,playersResult,fixturesResult,tacticsResult,offersResult].find(x=>x.error);
  if(failed){$("workspaceContent").textContent="No se pudo cargar el despacho: "+failed.error.message;return}
  let loadedFixtures=fixturesResult.data||[];
