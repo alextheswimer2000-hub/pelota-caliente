@@ -16,7 +16,7 @@ KEY = os.environ.get("BDFUTBOL_RAPIDAPI_KEY", "").strip()
 HOST = os.environ.get("BDFUTBOL_RAPIDAPI_HOST", "bdfutbol.p.rapidapi.com").strip()
 BASE = f"https://{HOST}"
 SEASON = os.environ.get("BDFUTBOL_SEASON", "2026")
-MAX_CALLS = 22
+MAX_CALLS = 90
 # Las URLs de escudos se aprovechan solo cuando la propia API las incluye.
 LIMIT = 50
 COMPETITIONS = [
@@ -198,12 +198,16 @@ def sync_spanish_standings():
 def main():
     if not KEY:
         raise RuntimeError("Falta el secreto BDFUTBOL_RAPIDAPI_KEY en GitHub.")
-    today = date.today()
-    windows = [
-        (today - timedelta(days=30), today),
-        (today + timedelta(days=1), today + timedelta(days=31)),
-    ]
-    print("VENTANAS BDFUTBOL (máximo 31 días cada una):",
+    calendar_year = int(os.getenv("CALENDAR_YEAR", SEASON))
+    year_start = date(calendar_year, 1, 1)
+    year_end = date(calendar_year, 12, 31)
+    windows = []
+    cursor = year_start
+    while cursor <= year_end:
+        window_end = min(cursor + timedelta(days=30), year_end)
+        windows.append((cursor, window_end))
+        cursor = window_end + timedelta(days=1)
+    print(f"CALENDARIO BDFUTBOL {calendar_year} · {len(windows)} ventanas (máximo 31 días):",
           " | ".join(f"{start.isoformat()} a {end.isoformat()}" for start, end in windows))
     rows, errors, successful = [], [], []
     seen = set()
@@ -266,15 +270,14 @@ def main():
         except (OSError, json.JSONDecodeError):
             print("AVISO: no se pudo leer el calendario anterior; se conserva el archivo sin sobrescribirlo.")
             raise
-    covered = set(successful)
-    window_start, window_end = windows[0]
     merged = {}
+    # El archivo es un histórico acumulado: nunca borramos temporadas anteriores
+    # ni partidos que el plan Basic no permita volver a consultar.
     for item in previous:
         code = str(item.get("codigo_competicion") or "").removeprefix("BDF_")
         raw_date = str(item.get("fecha") or "")[:10]
-        inside_window = bool(raw_date and window_start.isoformat() <= raw_date <= window_end.isoformat())
-        if code not in covered or not inside_window:
-            merged[str(item.get("id") or f"{code}:{raw_date}:{item.get('local')}:{item.get('visitante')}")] = item
+        key = str(item.get("id") or f"{code}:{raw_date}:{item.get('local')}:{item.get('visitante')}")
+        merged[key] = item
     for item in rows:
         key = str(item.get("id") or "")
         if key:
@@ -284,6 +287,8 @@ def main():
         "ultima_actualizacion": datetime.now(ZoneInfo("UTC")).isoformat(),
         "proveedor": "BDFutbol vía RapidAPI",
         "temporada": SEASON,
+        "anio_calendario_consultado": calendar_year,
+        "rango_consultado": {"desde": year_start.isoformat(), "hasta": year_end.isoformat()},
         "competiciones_consultadas": successful,
         "peticiones_realizadas": calls,
         "errores": errors,
