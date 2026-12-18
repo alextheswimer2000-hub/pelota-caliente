@@ -396,13 +396,14 @@ button{touch-action:manipulation}
 #careerWorkspace .planner-pitch-circle{position:absolute;left:50%;top:50%;width:7px;height:7px;background:#fff;border-radius:50%;transform:translate(-50%,-50%)}
 #careerWorkspace .planner-pitch-box{position:absolute;left:50%;width:48%;height:13%;border:2px solid #ffffff99;transform:translateX(-50%)}
 #careerWorkspace .planner-pitch-box-top{top:0;border-top:0}#careerWorkspace .planner-pitch-box-bottom{bottom:0;border-bottom:0}
-#careerWorkspace .planner-pitch-slots{position:absolute;inset:8px 8px;display:grid;grid-template-rows:repeat(4,minmax(0,1fr));gap:7px}
-#careerWorkspace .planner-slot-card{position:relative;display:grid;grid-template-columns:26px 35px minmax(0,1fr) 36px;align-items:center;gap:5px;width:min(100%,520px);justify-self:center;padding:5px 7px;border:1px solid #ffffff80;border-radius:7px;background:#f8fcf8ed;box-shadow:0 2px 6px #163c2a22}
-#careerWorkspace .planner-slot-card:nth-child(4n+1){margin-left:0}#careerWorkspace .planner-slot-card:nth-child(4n+2){margin-left:10%}#careerWorkspace .planner-slot-card:nth-child(4n+3){margin-left:-10%}
+#careerWorkspace .planner-pitch-slots{position:absolute;inset:9px 5px;display:flex;flex-direction:column;justify-content:space-around;gap:8px}
+#careerWorkspace .planner-pitch-row{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0}
+#careerWorkspace .planner-slot-card{display:grid;grid-template-columns:20px 28px 30px;grid-template-rows:auto auto;align-items:center;justify-content:center;gap:4px;flex:1 1 0;min-width:0;max-width:210px;padding:6px 5px;border:1px solid #ffffff80;border-radius:7px;background:#f8fcf8ed;box-shadow:0 2px 6px #163c2a22}
 #careerWorkspace .planner-slot-number{color:#789087;font-size:8px;font-weight:900}
 #careerWorkspace .planner-slot-position{color:#27634c;font-size:10px;font-weight:900}
-#careerWorkspace .planner-slot-rating{display:grid;place-items:center;min-height:28px;border-radius:5px;background:#245d50;color:#fff;font-size:14px}
-#careerWorkspace .planner-slot-card small{grid-column:3/5;color:#668078;font-size:7px}
+#careerWorkspace .planner-slot-rating{display:grid;place-items:center;min-height:25px;border-radius:5px;background:#245d50;color:#fff;font-size:13px}
+#careerWorkspace .planner-slot-card select{grid-column:1/-1;padding:5px 3px;font-size:9px}
+#careerWorkspace .planner-slot-card small{grid-column:1/-1;color:#668078;font-size:7px;text-align:center}
 #careerWorkspace .planner-section-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:17px 0 8px}
 #careerWorkspace .planner-section-head h3{margin:0}
 #careerWorkspace .planner-section-head span{font-size:9px;color:#6b858c}
@@ -1233,10 +1234,13 @@ function renderCareerSquadPlanner(c,club,players,content){
   normalise();
   const slots=getSlots(),used=new Set(selected.filter(Boolean));
   const options=(chosen,excluded)=>'<option value="">— Sin asignar —</option>'+sorted.filter(p=>!excluded.has(p.id)||p.id===chosen).map(p=>'<option value="'+p.id+'" '+(p.id===chosen?"selected":"")+'>'+escapeHtml(p.player_name)+' · '+escapeHtml(p.position||"—")+' · '+(p.current_overall??"—")+'</option>').join("");
-  const slotMarkup=slots.map((pos,index)=>{
-   const chosen=selected[index],group=pos==="POR"?"POR":pos==="DFC"?"DEF":pos==="DC"?"ATT":"MID";
-   const candidates=sorted.filter(p=>p.position===pos||p.secondary_positions?.includes(pos)||plannerPositionGroup(p.position)===group);
-   return '<label class="planner-slot-card"><span class="planner-slot-number">'+String(index+1).padStart(2,"0")+'</span><span class="planner-slot-position">'+pos+'</span><select data-planner-slot="'+index+'" aria-label="Jugador para posición '+pos+'">'+options(chosen,used)+'</select><strong class="planner-slot-rating">'+(players.find(p=>p.id===chosen)?.current_overall??"—")+'</strong><small>'+candidates.length+' opciones por posición</small></label>';
+  const slotMarkup=["ATT","MID","DEF","POR"].map(group=>{
+   const row=slots.map((pos,index)=>({pos,index})).filter(item=>plannerPositionGroup(item.pos)===group);
+   if(!row.length)return "";
+   return '<div class="planner-pitch-row planner-row-'+group.toLowerCase()+'">'+row.map(({pos,index})=>{
+    const chosen=selected[index],candidates=sorted.filter(p=>p.position===pos||p.secondary_positions?.includes(pos)||plannerPositionGroup(p.position)===group);
+    return '<label class="planner-slot-card"><span class="planner-slot-number">'+String(index+1).padStart(2,"0")+'</span><span class="planner-slot-position">'+pos+'</span><strong class="planner-slot-rating">'+(players.find(p=>p.id===chosen)?.current_overall??"—")+'</strong><select data-planner-slot="'+index+'" aria-label="Jugador para posición '+pos+'">'+options(chosen,used)+'</select><small>'+candidates.length+' opciones</small></label>';
+   }).join("")+'</div>';
   }).join("");
   const benchMarkup=Array.from({length:7},(_,i)=>{
    const chosen=bench[i]||"",excluded=new Set([...selected.filter(Boolean),...bench.filter(Boolean).filter((id,index)=>index!==i)]);
