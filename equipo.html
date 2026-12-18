@@ -96,12 +96,22 @@ function matchMetrics(row){
 async function loadTeamMatchHistory(link){
  const root=$("matchHistory");
  root.innerHTML='<div class="match-empty">Consultando resultados y estadísticas de cada encuentro…</div>';
- const {data,error}=await db.from("career_club_match_history")
-  .select("provider_match_id,match_date,round_label,team_side,team_name,opponent_name,score_for,score_against,match_status,team_stats,advanced_stats,source,source_type,source_updated_at")
-  .eq("club_id",club.id).eq("competition_slug",link.competition_slug).eq("season",link.season)
-  .order("match_date",{ascending:false}).range(0,99);
- if(error)throw error;
- const rows=data||[];
+ const rows=[],pageSize=1000;
+ for(let offset=0;offset<10000;offset+=pageSize){
+  let query=db.from("career_club_match_history")
+   .select("provider_match_id,match_date,round_label,team_side,team_name,opponent_name,score_for,score_against,match_status,team_stats,advanced_stats,source,source_type,source_updated_at")
+   .eq("competition_slug",link.competition_slug).eq("season",link.season)
+   .order("match_date",{ascending:false}).range(offset,offset+pageSize-1);
+  if(club.provider_club_id){
+   query=query.or("club_id.eq."+club.id+",provider_team_id.eq."+String(club.provider_club_id));
+  }else{
+   query=query.eq("club_id",club.id);
+  }
+  const {data,error}=await query;
+  if(error)throw error;
+  const batch=data||[];rows.push(...batch);
+  if(batch.length<pageSize)break;
+ }
  $("matchCount").textContent=rows.length+" encuentros registrados";
  root.replaceChildren();
  if(!rows.length){root.append(el("div","match-empty","Todavía no hay estadísticas de equipo por partido sincronizadas para esta competición y temporada. Cuando se ejecute la sincronización de PitchAPI aparecerán aquí los encuentros y sus métricas reales."));return}
@@ -114,8 +124,7 @@ async function loadTeamMatchHistory(link){
   const outcome=row.score_for===null||row.score_against===null?null:row.score_for>row.score_against?"VICTORIA":row.score_for<row.score_against?"DERROTA":"EMPATE";
   const result=el("span","match-outcome",outcome||"RESULTADO NO DISPONIBLE");
   result.style.color=outcome==="VICTORIA"?"#50d6a0":outcome==="DERROTA"?"#ff6574":"#ffbf47";
-  const metrics=el("div","match-metrics");
-  const available=matchMetrics(row);
+  const metrics=el("div","match-metrics"),available=matchMetrics(row);
   available.forEach(item=>{const box=el("div","match-metric");box.append(el("small","",item.label),el("strong","",item.value));metrics.append(box)});
   card.append(top,opponent,result);
   if(available.length)card.append(metrics);
@@ -125,6 +134,7 @@ async function loadTeamMatchHistory(link){
   root.append(card);
  });
 }
+
 
 function showStats(s){
  const root=$("teamStats");root.replaceChildren();
