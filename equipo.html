@@ -96,7 +96,7 @@ async function loadTeamMatchHistory(link){
   card.append(top,opponent,result);
   if(available.length)card.append(metrics);
   else card.append(el("div","match-foot","El resultado está registrado. El proveedor todavía no ha publicado métricas detalladas para este encuentro."));
-  card.append(el("div","match-foot","Fuente: "+(row.source||"PitchAPI")+" · Partido: "+row.provider_match_id));
+  card.append(el("div","match-foot","Fuente: "+(row.source||"PitchAPI")+" · Proveedor externo · Partido: "+row.provider_match_id));
   root.append(card);
  });
 }
@@ -149,7 +149,7 @@ async function loadCompetition(link){
  $("playerSearch").oninput=renderRoster;$("positionFilter").onchange=renderRoster;$("sortPlayers").onchange=renderRoster;
  renderRoster();
  const updateTimes=(statsRes.data||[]).map(x=>x.source_updated_at).filter(Boolean).sort(),latest=updateTimes.at(-1);
- $("sourceNote").textContent="Fuente: PitchAPI. Temporada "+link.season+". Estadísticas agregadas a partir de los partidos disponibles"+(latest?" · Actualizado: "+new Date(latest).toLocaleString("es-ES"):"")+". Las métricas no publicadas se muestran como «—».";
+ $("sourceNote").textContent="Fuente: PitchAPI (proveedor externo, no fuente oficial de la competición). Temporada "+link.season+". Estadísticas agregadas a partir de los partidos disponibles"+(latest?" · Actualizado: "+new Date(latest).toLocaleString("es-ES"):"")+". Las métricas no publicadas se muestran como «—».";
  $("status").textContent="Datos cargados para "+(labels[link.competition_slug]||link.competition_slug)+". La lista recoge futbolistas detectados en alineaciones de la temporada; no se presenta como plantilla oficial completa.";
 }
 function showError(e){$("status").textContent="No se han podido cargar todos los datos: "+(e?.message||"error desconocido");}
