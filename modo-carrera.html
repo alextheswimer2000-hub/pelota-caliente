@@ -1021,11 +1021,11 @@ async function renderWorkspaceTab(tab){
   const leaders=(key,min=0)=>seasonPlayers.filter(row=>Number(row.stats[key]||0)>=min).sort((a,b)=>Number(b.stats[key]||0)-Number(a.stats[key]||0)||Number(b.stats.appearances||0)-Number(a.stats.appearances||0)).slice(0,10);
   const table=(rows,key,format=value=>value)=>rows.length?'<div class="workspace-scroll"><table class="workspace-table"><thead><tr><th>#</th><th>JUGADOR</th><th>CLUB</th><th>PJ</th><th>REGISTRO</th></tr></thead><tbody>'+rows.map((row,i)=>'<tr><td>'+(i+1)+'</td><td><b>'+escapeHtml(row.player.player_name)+'</b></td><td>'+escapeHtml(clubById.get(row.player.club_id)?.club_name||"—")+'</td><td>'+(row.stats.appearances||0)+'</td><td class="rating">'+format(row.stats[key]||0)+'</td></tr>').join("")+'</tbody></table></div>':'<div class="empty">Todavía no hay estadísticas suficientes. Juega partidos para generar los primeros registros.</div>';
   const scorers=leaders("goals"),assisters=leaders("assists"),ratings=leaders("average_rating",3);
-  content.innerHTML='<div class="panel-head"><div><h2>ESTADÍSTICAS DE LA COMPETICIÓN</h2><span class="panel-kicker">'+escapeHtml(seasonKey)+' · PARTIDOS DISPUTADOS EN EL MOTOR INTERACTIVO</span></div></div>'+
+  content.innerHTML='<div class="panel-head"><div><h2>ESTADÍSTICAS DE LA COMPETICIÓN</h2><span class="panel-kicker">'+escapeHtml(seasonKey)+' · PARTIDOS DE TODA LA COMPETICIÓN</span></div></div>'+
    '<section class="panel"><div class="panel-head"><h2>🏆 PICHICHI</h2><span class="panel-kicker">MÁXIMOS GOLEADORES</span></div>'+table(scorers,"goals")+'</section>'+
    '<section class="panel"><div class="panel-head"><h2>🎯 MÁXIMOS ASISTENTES</h2><span class="panel-kicker">ASISTENCIAS</span></div>'+table(assisters,"assists")+'</section>'+
    '<section class="panel"><div class="panel-head"><h2>⭐ MEJORES VALORACIONES</h2><span class="panel-kicker">MÍNIMO 3 PARTIDOS</span></div>'+table(ratings,"average_rating",value=>Number(value).toFixed(2))+'</section>'+
-   '<p class="workspace-note">Las estadísticas individuales se registran en los partidos jugados con el motor interactivo. Los encuentros de jornada simulados automáticamente todavía no generan estadísticas individuales.</p>';
+   '<p class="workspace-note">Las estadísticas incluyen los partidos interactivos y los encuentros de jornada simulados automáticamente. Los futbolistas titulares de cada simulación reciben minutos, nota y sus goles, asistencias y tarjetas correspondientes.</p>';
  }else if(tab==="league"){
   const rows=standings();
   content.innerHTML='<div class="panel-head"><h2>CLASIFICACIÓN</h2><span class="panel-kicker">'+escapeHtml(competitionLabel(c.save.settings?.competition_slug))+' · '+escapeHtml(c.save.current_season)+'</span></div>'+
@@ -1158,17 +1158,13 @@ async function simulateOtherMatchesInRound(userFixture,updateClub){
  const getRoundRoster=clubId=>{
   if(rosterByClub.has(clubId))return rosterByClub.get(clubId);
   const squad=playersByClub.get(clubId)||[];
-  const roster=squad.slice().sort((a,b)=>playerMatchStrength(b)-playerMatchStrength(a)).slice(0,11);
+  const rated=squad.map(player=>({player,strength:playerMatchStrength(player)})).sort((a,b)=>b.strength-a.strength).slice(0,11);
+  const roster=rated.map(item=>item.player);
   rosterByClub.set(clubId,roster);
+  strengthByClub.set(clubId,rated.length? rated.reduce((total,item)=>total+item.strength,0)/rated.length:60);
   return roster;
  };
- const getRoundStrength=clubId=>{
-  if(strengthByClub.has(clubId))return strengthByClub.get(clubId);
-  const roster=getRoundRoster(clubId);
-  const strength=roster.length?roster.reduce((total,player)=>total+playerMatchStrength(player),0)/roster.length:60;
-  strengthByClub.set(clubId,strength);
-  return strength;
- };
+ const getRoundStrength=clubId=>{getRoundRoster(clubId);return strengthByClub.get(clubId)||60;};
  const pickFromRoster=(roster,excludeId=null)=>{
   const candidates=roster.filter(player=>player.id!==excludeId);
   if(!candidates.length)return null;
