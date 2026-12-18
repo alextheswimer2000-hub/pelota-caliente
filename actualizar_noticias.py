@@ -106,6 +106,46 @@ def titulo_es_generico(titulo):
     return texto in titulos_genericos or len(texto) < 9
 
 
+def fuente_publicacion(entrada, medio_predeterminado):
+    """Usa el medio editor original cuando el RSS procede de Google News."""
+    origen = entrada.get("source")
+    if isinstance(origen, dict):
+        nombre = str(origen.get("title", "")).strip()
+        if nombre:
+            return nombre[:100]
+    return medio_predeterminado
+
+
+def enlace_publicacion(enlace):
+    """Resuelve enlaces de Google News hacia la publicación de origen."""
+    try:
+        host = (urlparse(enlace).hostname or "").lower()
+        if host not in ("news.google.com", "www.google.com"):
+            return enlace
+        respuesta = SESION.get(
+            enlace,
+            timeout=(3, 6),
+            allow_redirects=True,
+            headers={"User-Agent": "PelotaCaliente/1.0 (+https://alextheswimer2000-hub.github.io/pelota-caliente/)"}
+        )
+        destino = respuesta.url
+        host_final = (urlparse(destino).hostname or "").lower()
+        if host_final and host_final not in ("news.google.com", "www.google.com"):
+            return destino
+    except requests.RequestException:
+        pass
+    return enlace
+
+
+def titular_breve(titulo, limite=130):
+    """Evita titulares excesivamente largos sin reescribir la información."""
+    texto = re.sub(r"\\s+", " ", (titulo or "")).strip()
+    if len(texto) <= limite:
+        return texto
+    corte = texto.rfind(" ", 0, limite)
+    return texto[:corte if corte >= 70 else limite].rstrip(" ,;:-") + "…"
+
+
 def fecha_noticia(entrada):
     for campo in ("published", "updated", "created"):
         valor = entrada.get(campo)
@@ -364,22 +404,22 @@ for fuente in FUENTES:
             if clave:
                 titulares_vistos.add(clave)
 
-            imagen = extraer_imagen(entrada, url)
+            medio_publicacion = fuente_publicacion(entrada, medio)
+            enlace_original = enlace_publicacion(enlace)
+            titular = titular_breve(titulo)
 
             noticias.append({
-                "titulo": titulo,
-                "resumen": limpiar_resumen(entrada),
-                "medio": medio,
-                "enlace": enlace,
+                "titulo": titular,
+                "medio": medio_publicacion,
+                "enlace": enlace_original,
                 "fecha": fecha,
-                "imagen": imagen,
                 "competicion": clasificar(
                     medio,
-                    titulo,
-                    enlace,
+                    titular,
+                    enlace_original,
                     fuente["categoria"]
                 ),
-                "deporte": clasificar_deporte(medio, titulo, enlace, fuente["categoria"]),
+                "deporte": clasificar_deporte(medio, titular, enlace_original, fuente["categoria"]),
                 "tipo_contenido": "mercado_fichajes" if fuente["categoria"] == "fichajes" else "noticia"
             })
 
