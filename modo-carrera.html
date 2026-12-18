@@ -857,6 +857,11 @@ body.career-game-active #workspaceContent .squad-toolbar select{min-height:38px;
 .pc-lineup-player b{display:block;font-size:13px;line-height:1.15}
 .pc-lineup-player small{color:#c5bdad;font-size:11px}
 .pc-lineup-ovr{margin-left:auto;font-size:18px;font-weight:1000;color:#ffda8b}
+</style><style id="pc-start-menu">
+.pc-start-menu{display:grid;gap:12px;max-width:460px;margin-top:22px}
+.pc-start-menu button{display:flex;align-items:center;gap:14px;padding:16px 20px;border:1px solid #19e3b1;border-radius:14px;background:#0a1420d9;color:#fff;font-size:17px;font-weight:800;cursor:pointer;text-align:left}
+.pc-start-menu button:hover{background:#19e3b1;color:#04120d}
+.pc-start-menu .pc-start-icon{width:38px;height:38px;border:1px solid currentColor;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:0 0 38px}
 </style></head>
 <body>
 <div id="careerLandscapeGate" aria-live="polite"><div class="landscape-gate-card"><div class="landscape-phone">▯</div><b>GIRA TU MÓVIL</b><span>PELOTA CALIENTE · MODO CARRERA</span><p>Este universo se juega en horizontal. Gira el dispositivo para entrar al terreno de juego.</p></div></div>
@@ -883,6 +888,11 @@ body.career-game-active #workspaceContent .squad-toolbar select{min-height:38px;
   <h1>El fútbol se dirige<br><em>desde el banquillo.</em></h1>
   <p>Construye un proyecto deportivo desde el despacho del entrenador: controla la plantilla, prepara los partidos, negocia fichajes, sigue la evolución del equipo y toma decisiones que cambian la temporada.</p>
   <div class="hero-meta"><span class="tag">GESTIÓN DE CLUB</span><span class="tag">ANÁLISIS DE PLANTILLA</span><span class="tag">MERCADO Y CONTRATOS</span><span class="tag">DIRECCIÓN TÁCTICA</span></div>
+  <nav class="pc-start-menu" aria-label="Menú principal Modo Carrera">
+   <button type="button" data-pc-start="continue"><span class="pc-start-icon">›</span> Continuar</button>
+   <button type="button" data-pc-start="create"><span class="pc-start-icon">＋</span> Crear club</button>
+   <button type="button" data-pc-start="load"><span class="pc-start-icon">▤</span> Cargar partida</button>
+  </nav>
  </section>
  <section id="authPanel" class="panel">
   <div class="panel-head"><h2>Accede a tu carrera</h2><span class="panel-kicker">CUENTA PELOTA CALIENTE</span></div>
@@ -3278,5 +3288,11 @@ sync();})();
   window.scrollTo({top:0,behavior:"smooth"});
  });
 })();
+</script>
+<script>
+document.querySelectorAll("[data-pc-start]").forEach(function(b){b.addEventListener("click",function(){
+ var target=document.getElementById(b.dataset.pcStart==="create"?"crear-carrera":"mis-carreras")||document.getElementById("mis-carreras");
+ if(target)target.scrollIntoView({behavior:"smooth",block:"start"});
+});});
 </script>
 </body></html>
