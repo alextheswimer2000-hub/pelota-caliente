@@ -35,12 +35,18 @@ jobs:
       - name: Sincronizar calendario español
         env:
           BDFUTBOL_RAPIDAPI_KEY: ${{ secrets.BDFUTBOL_RAPIDAPI_KEY }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: |
           if [ -z "$BDFUTBOL_RAPIDAPI_KEY" ]; then
-            echo "Pendiente: configura el secreto BDFUTBOL_RAPIDAPI_KEY."
-          else
-            python sincronizar_bdfutbol.py
+            echo "::error::Falta el secreto BDFUTBOL_RAPIDAPI_KEY."
+            exit 1
           fi
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_SERVICE_ROLE_KEY" ]; then
+            echo "::error::Faltan los secretos de Supabase."
+            exit 1
+          fi
+          python sincronizar_bdfutbol.py
       - name: Guardar calendario español
         run: |
           if [ -f datos_futbol_espanol.json ]; then
