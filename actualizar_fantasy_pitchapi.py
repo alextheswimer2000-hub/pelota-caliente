@@ -523,12 +523,68 @@ def match_score(match: dict[str, Any], side: str) -> int | None:
 
 def sync_team_match_stats(slug: str, season_value: Any, finished: list[dict[str, Any]]) -> int:
     """Sincroniza partidos nuevos y refresca los encuentros recientes para recoger correcciones."""
-    clubs = supabase_request("career_clubs", "GET", {
-        "select": "id,provider_club_id",
-        "provider": "eq.pitchapi",
-    }) or []
-    club_ids = {str(x["provider_club_id"]): x["id"] for x in clubs if x.get("provider_club_id")}
     season_label = str(season_value.get("name") or season_value.get("label") or season_value.get("season") or season_value) if isinstance(season_value, dict) else str(season_value)
+
+    # Registrar automáticamente los clubes que aparecen en el calendario.
+    # Así las nuevas competiciones no dejan estadísticas huérfanas en club_id.
+    country_by_competition = {
+        "laliga": "ESP", "laliga2": "ESP",
+        "premier": "ENG", "championship": "ENG",
+        "bundesliga": "GER", "seriea": "ITA", "ligue1": "FRA",
+    }
+    team_catalog: dict[str, dict[str, Any]] = {}
+    for match in finished:
+        sides = match_team_sides(match)
+        if len(sides) != 2:
+            continue
+        for side in ("home", "away"):
+            team = sides[side]
+            team_id = str(team.get("id") or "")
+            team_name = str(team.get("name") or "").strip()
+            if team_id and team_name:
+                team_catalog[team_id] = {
+                    "provider": "pitchapi",
+                    "provider_club_id": team_id,
+                    "name": team_name,
+                    "short_name": team_name,
+                    "country_code": country_by_competition.get(slug),
+                    "active": True,
+                    "source_updated_at": datetime.now(timezone.utc).isoformat(),
+                }
+    if team_catalog:
+        supabase_request(
+            "career_clubs", "POST",
+            {"on_conflict": "provider,provider_club_id"},
+            list(team_catalog.values()),
+            "resolution=merge-duplicates,return=minimal",
+        )
+    club_ids: dict[str, str] = {}
+    team_id_list = list(team_catalog)
+    for offset in range(0, len(team_id_list), 100):
+        batch_ids = team_id_list[offset:offset + 100]
+        if not batch_ids:
+            continue
+        clubs = supabase_request("career_clubs", "GET", {
+            "select": "id,provider_club_id",
+            "provider": "eq.pitchapi",
+            "provider_club_id": f"in.({','.join(batch_ids)})",
+            "limit": "1000",
+        }) or []
+        club_ids.update({
+            str(x["provider_club_id"]): x["id"]
+            for x in clubs if x.get("provider_club_id")
+        })
+    club_links = [
+        {"club_id": club_id, "competition_slug": slug, "season": season_label}
+        for club_id in club_ids.values()
+    ]
+    if club_links:
+        supabase_request(
+            "career_club_competitions", "POST",
+            {"on_conflict": "club_id,competition_slug,season"},
+            club_links,
+            "resolution=merge-duplicates,return=minimal",
+        )
 
     # No volver a descargar el historial completo cada noche: consultamos los
     # partidos ya guardados y solo refrescamos los últimos siete días.
