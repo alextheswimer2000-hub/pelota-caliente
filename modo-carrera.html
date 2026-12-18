@@ -435,6 +435,35 @@ body.career-game-active #workspaceContent .workspace-table td{background:#142126
 }
 @media(prefers-reduced-motion:reduce){.landscape-phone{animation:none}}
 
+/* Retratos y tarjetas de plantilla con lenguaje visual de videojuego */
+body.career-game-active #workspaceContent .squad-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,285px),1fr));gap:12px}
+body.career-game-active #workspaceContent .squad-card{position:relative;overflow:hidden;border:1px solid #3b574a;border-radius:13px;background:linear-gradient(145deg,#20332e 0%,#152329 68%,#111b20 100%);box-shadow:0 8px 22px #0004;transition:transform .2s,border-color .2s}
+body.career-game-active #workspaceContent .squad-card:hover{transform:translateY(-3px);border-color:#9ac9a5}
+body.career-game-active #workspaceContent .squad-card-top{display:grid;grid-template-columns:88px minmax(0,1fr) 48px;gap:12px;align-items:center;padding:13px 13px 12px;background:linear-gradient(100deg,#294337,#1a2a2d)}
+body.career-game-active #workspaceContent .squad-avatar{width:88px;height:96px;display:grid;place-items:end center;overflow:hidden;border-radius:9px 9px 3px 3px;background:linear-gradient(160deg,#668d78,#253c38);border:1px solid #71977c}
+body.career-game-active #workspaceContent .squad-avatar img{width:100%;height:100%;object-fit:cover;object-position:center top}
+body.career-game-active #workspaceContent .squad-avatar .player-avatar{width:100%;height:100%}
+body.career-game-active #workspaceContent .squad-player-main small{color:#a7c7ae;font-size:9px;font-weight:900;letter-spacing:1px}
+body.career-game-active #workspaceContent .squad-player-main b{display:block;color:#f2f7f2;font:800 19px 'Barlow Condensed';line-height:1.15;margin:5px 0}
+body.career-game-active #workspaceContent .squad-player-main span{color:#a9bbb0;font-size:9px}
+body.career-game-active #workspaceContent .squad-overall{display:grid;place-items:center;align-content:center;min-height:48px;border-radius:8px;background:#d7eddb;color:#183025}
+body.career-game-active #workspaceContent .squad-overall strong{font:900 25px 'Barlow Condensed'}
+body.career-game-active #workspaceContent .squad-overall small{font-size:7px;font-weight:900}
+body.career-game-active #workspaceContent .squad-card-ratings{padding:10px 12px;border-bottom:1px solid #31453d}
+body.career-game-active #workspaceContent .squad-card-ratings b{color:#e6f0e8}
+body.career-game-active #workspaceContent .squad-meter-row{padding:9px 12px;color:#a8bdb0}
+body.career-game-active #workspaceContent .squad-card-actions{padding:0 12px 12px}
+body.career-game-active #workspaceContent .squad-toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+body.career-game-active #workspaceContent .squad-toolbar input,
+body.career-game-active #workspaceContent .squad-toolbar select{min-height:38px;border:1px solid #40594e;border-radius:8px;background:#17262a;color:#edf4ee}
+@media(max-width:680px) and (orientation:landscape){
+ body.career-game-active #workspaceContent .squad-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ body.career-game-active #workspaceContent .squad-card-top{grid-template-columns:62px minmax(0,1fr) 40px;gap:8px;padding:8px}
+ body.career-game-active #workspaceContent .squad-avatar{width:62px;height:68px}
+ body.career-game-active #workspaceContent .squad-player-main b{font-size:15px}
+ body.career-game-active #workspaceContent .squad-card-ratings{padding:7px}
+}
+
 </style>
 
 <style id="career-fluid-audio-ui">
