@@ -622,7 +622,6 @@ function connectAccountClient(){
  accountClient=window.__pcSupabaseClient||(window.__pcSupabaseClient=window.supabase.createClient(ACCOUNT_SUPABASE_URL,ACCOUNT_SUPABASE_KEY));
  accountClient.auth.getSession().then(({data})=>{if(data.session)accountSetSignedIn(data.session.user)});
  accountClient.auth.onAuthStateChange((_event,session)=>{if(session)accountSetSignedIn(session.user);else{accountOpen.innerHTML='<span class="account-trigger-icon">👤</span><span class="account-trigger-label">ACCEDER / CREAR CUENTA</span>';accountOpen.classList.remove("signed-in");}});
- loadFavoriteTeamOnHome();
 }
 accountOpen?.addEventListener("click",()=>{if(!accountClient)window.dispatchEvent(new Event("pelota:need-supabase"))});
 window.addEventListener("pelota:supabase-ready",connectAccountClient);
