@@ -204,16 +204,25 @@ def numeric_stat(stat: dict[str,Any]) -> float | None:
         return None
 
 def extract_player_stat_values(row: dict[str,Any]) -> dict[str,float]:
-    groups=row.get("stats") or row.get("statistics") or row.get("groups") or []
+    # PitchAPI publica grupos top_stats, attack, defense, duels y,
+    # ocasionalmente, physical_metrics. Algunas respuestas los incluyen
+    # directamente en la fila, no dentro de row["stats"].
+    groups=row.get("stats") or row.get("statistics") or row.get("groups")
+    if groups is None:
+        groups=[row.get(key) for key in
+            ("top_stats","attack","defense","duels","physical_metrics")
+            if row.get(key) is not None]
     if isinstance(groups,dict):
-        groups=list(groups.values())
+        groups=[groups]
     values={}
     if not isinstance(groups,list):
         return values
     for group in groups:
         if not isinstance(group,dict):
             continue
-        items=group.get("stats") or group.get("items") or group.get("values") or []
+        items=group.get("stats") or group.get("statistics") or group.get("items") or group.get("values")
+        if items is None and pick(group,"key","name") is not None:
+            items=[group]
         if isinstance(items,dict):
             items=list(items.values())
         if not isinstance(items,list):
@@ -221,8 +230,13 @@ def extract_player_stat_values(row: dict[str,Any]) -> dict[str,float]:
         for stat in items:
             if not isinstance(stat,dict):
                 continue
-            key=str(pick(stat,"key","name","id") or "").casefold().replace("-","_").replace(" ","_")
-            value=numeric_stat(stat)
+            # Algunas versiones envuelven cada métrica en {"stat": {...}}.
+            stat_data=stat.get("stat") if isinstance(stat.get("stat"),dict) else stat
+            raw_key=pick(stat,"key","name","id") or pick(stat_data,"key","name","id")
+            key=str(raw_key or "").casefold().replace("-","_").replace(" ","_")
+            value=numeric_stat(stat_data)
+            if value is None:
+                value=numeric_stat(stat)
             if value is None or not key:
                 continue
             values[key]=values.get(key,0.0)+value
