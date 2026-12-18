@@ -78,9 +78,21 @@ def main()->None:
                 team_records.append({"team":team,"venue":item.get("venue") or {},"group":group["name"],"league_id":group["id"]})
     if not team_records:
         raise RuntimeError("No se encontraron clubes de Primera RFEF.")
-    if len(team_records)>70:
-        raise RuntimeError(f"Se han encontrado {len(team_records)} equipos; superarían el margen diario gratuito de 100 llamadas.")
-    print(f"Clubes detectados: {len(team_records)}. Cada plantilla consume una petición.")
+    # Presupuesto del plan gratuito: 100 llamadas/día. Contamos la consulta
+    # de ligas, una consulta de equipos por grupo y una plantilla por club.
+    # Así permitimos importar los cinco grupos completos (sin cortar equipos).
+    estimated_requests = 1 + len(groups) + len(team_records)
+    daily_limit = int(os.getenv("API_FOOTBALL_DAILY_LIMIT", "100"))
+    if estimated_requests > daily_limit:
+        raise RuntimeError(
+            f"Primera RFEF completa necesita {estimated_requests} llamadas "
+            f"(límite configurado: {daily_limit}). No se importará una cobertura parcial."
+        )
+    print(
+        f"Clubes detectados: {len(team_records)}; grupos: {len(groups)}; "
+        f"llamadas estimadas: {estimated_requests}/{daily_limit}. "
+        "Se consultará una plantilla por club."
+    )
     competition={"slug":"primera-rfef","name":"Primera RFEF","country_code":"ESP","tier":3,
         "competition_type":"league","active":True,"provider":"api-football",
         "provider_competition_id":",".join(g["id"] for g in groups)}
