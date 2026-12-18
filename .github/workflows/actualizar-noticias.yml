@@ -13,8 +13,9 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: actualizar-noticias
-  cancel-in-progress: false
+  # Grupo renovado para no quedar bloqueados por ejecuciones antiguas.
+  group: actualizar-noticias-v2
+  cancel-in-progress: true
 
 permissions:
   contents: write
