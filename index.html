@@ -577,27 +577,39 @@ window.setInterval(()=>{if(!document.hidden)load()},5*60*1000);
  const base="https://dhqyayfjthubyauxfndv.supabase.co/functions/v1/live-scores";
  const key="sb_publishable_s1ArZIg0iegOt8P9fMtosQ_6mXC48ls";
  const esc=s=>String(s??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
- const stateLabel=s=>({LIVE:"EN JUEGO",HT:"DESCANSO",FT:"FINAL",AET:"PRÓRROGA",PEN:"PENALTIS",NS:"PRÓXIMO"}[String(s||"").toUpperCase()]||String(s||""));
- function fixtureCard(m){
-  const home=m.home_team||m.homeTeam||m.home?.name||"Local",away=m.away_team||m.awayTeam||m.away?.name||"Visitante";
-  const hs=m.home_score??m.goals?.home??"-",as=m.away_score??m.goals?.away??"-";
-  const status=m.status||m.status_short||"";
+ const stateLabel=s=>({LIVE:"EN JUEGO","1H":"EN JUEGO","2H":"EN JUEGO",INPLAY:"EN JUEGO",HT:"DESCANSO",FT:"FINAL",AET:"PRÓRROGA",PEN:"PENALTIS",NS:"PRÓXIMO",TIMED:"PRÓXIMO",SCHEDULED:"PRÓXIMO"}[String(s||"").toUpperCase()]||String(s||""));
+ function fixtureCard(m,allowEvents=true){
+  const home=m.home_team||m.homeTeam||m.home?.name||m.local||"Local",away=m.away_team||m.awayTeam||m.away?.name||m.visitante||"Visitante";
+  const hs=m.home_score??m.goals?.home??m.goles_local??"-",as=m.away_score??m.goals?.away??m.goles_visitante??"-";
+  const status=m.status||m.status_short||m.estado||"";
   const minute=m.minute||m.elapsed||"";
   const id=m.id||m.fixture_id;
-  return '<article class="live-match-card" style="padding:13px;margin:9px 0;border:1px solid var(--line);border-radius:12px;background:#ffffff06"><div style="display:flex;justify-content:space-between;gap:8px;font-size:10px;color:#ffbf47"><b>'+esc(m.league_name||m.competition||m.league?.name||"FÚTBOL")+'</b><span>'+esc(stateLabel(status))+(minute?" · "+esc(minute):"")+'</span></div><div style="display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin-top:12px;text-align:center"><b>'+esc(home)+'</b><strong style="font-size:22px">'+esc(hs)+' - '+esc(as)+'</strong><b>'+esc(away)+'</b></div><button type="button" class="live-match-events" data-fixture="'+esc(id)+'" style="margin-top:10px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#ffffff08;color:inherit;font-size:10px">VER ACONTECIMIENTOS</button><div class="live-match-timeline" id="live-events-'+esc(id)+'" hidden></div></article>';
+  const kickoff=m.fecha?new Date(m.fecha).toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Madrid"}):"";
+  const eventButton=allowEvents&&id?'<button type="button" class="live-match-events" data-fixture="'+esc(id)+'" style="margin-top:10px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#ffffff08;color:inherit;font-size:10px">VER ACONTECIMIENTOS</button><div class="live-match-timeline" id="live-events-'+esc(id)+'" hidden></div>':"";
+  return '<article class="live-match-card" style="padding:13px;margin:9px 0;border:1px solid var(--line);border-radius:12px;background:#ffffff06"><div style="display:flex;justify-content:space-between;gap:8px;font-size:10px;color:#ffbf47"><b>'+esc(m.league_name||m.competition||m.league?.name||m.competicion||"FÚTBOL")+'</b><span>'+esc(stateLabel(status))+(minute?" · "+esc(minute):kickoff?" · "+esc(kickoff):"")+'</span></div><div style="display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin-top:12px;text-align:center"><b>'+esc(home)+'</b><strong style="font-size:22px">'+esc(hs)+' - '+esc(as)+'</strong><b>'+esc(away)+'</b></div>'+eventButton+'</article>';
+ }
+ async function showScheduleFallback(message){
+  try{
+   const response=await fetch("./datos_proximos.json",{cache:"no-store"});
+   if(!response.ok)throw new Error("No se pudo cargar la programación.");
+   const data=await response.json(),matches=Array.isArray(data.partidos)?data.partidos:[];
+   if(!matches.length){box.textContent="Los marcadores en directo no están disponibles y no hay programación reciente para mostrar.";return}
+   box.innerHTML=matches.slice(0,12).map(m=>fixtureCard(m,false)).join("")+'<p style="font-size:10px;color:#cbd5e1">Marcadores en directo temporalmente no disponibles. Mostramos la programación de partidos de Football-Data.org. '+esc(message||"")+'</p>';
+  }catch(error){box.textContent="Los marcadores en directo no están disponibles temporalmente. Vuelve a intentarlo más tarde."}
  }
  async function loadScores(){
   if(!box)return;
   try{
-   const response=await fetch(base+"?date="+new Date().toISOString().slice(0,10),{headers:{apikey:key,Accept:"application/json"}});
-   const data=await response.json();
-   if(!response.ok){box.textContent=data.error||"No se han podido consultar los resultados. El servicio puede estar temporalmente no disponible.";return}
+   const localDate=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Madrid",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+   const response=await fetch(base+"?date="+localDate,{headers:{apikey:key,Accept:"application/json"}});
+   const data=await response.json().catch(()=>({}));
+   if(!response.ok){await showScheduleFallback(data.error||"");return}
    const matches=Array.isArray(data.fixtures)?data.fixtures:Array.isArray(data.data)?data.data:[];
    const live=matches.filter(m=>["LIVE","1H","2H","HT","ET","PEN","INPLAY"].includes(String(m.status||m.status_short||"").toUpperCase()));
    const ordered=[...live,...matches.filter(m=>!live.includes(m))];
    if(!ordered.length){box.innerHTML='<p class="empty">No hay partidos programados para hoy.</p>';return}
-   box.innerHTML=ordered.map(fixtureCard).join("")+'<p style="font-size:9px;color:#929bad">Datos: SportAPI · Actualización automática cada 60 segundos.</p>';
-  }catch(e){box.textContent="No se ha podido conectar con el servicio de resultados. Reintentaremos automáticamente.";console.warn("Marcadores en directo:",e)}
+   box.innerHTML=ordered.map(m=>fixtureCard(m,true)).join("")+'<p style="font-size:9px;color:#929bad">Datos: SportAPI · Actualización automática cada 60 segundos.</p>';
+  }catch(e){console.warn("Marcadores en directo:",e);await showScheduleFallback("No se pudo conectar con SportAPI.")}
  }
  box?.addEventListener("click",async e=>{
   const button=e.target.closest(".live-match-events");if(!button)return;
