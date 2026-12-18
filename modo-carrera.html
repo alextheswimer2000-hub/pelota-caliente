@@ -2337,7 +2337,7 @@ async function finishInteractiveMatch(){
  const m=liveMatch;if(!m||m.finished||m.finishing)return;
  m.finishing=true;
  if(!m.fullTimeEventAdded){addMatchEvent("full_time",90,null,"🏁 Final del encuentro. "+m.home.club_name+" "+m.homeGoals+" - "+m.awayGoals+" "+m.away.club_name+".");m.fullTimeEventAdded=true;}
- const eventRows=m.events.filter(e=>["goal","yellow_card","chance","half_time","full_time","tactical"].includes(e.type)).map((e,index)=>({
+ const eventRows=m.events.filter(e=>["goal","yellow_card","chance","half_time","full_time","tactical","substitution"].includes(e.type)).map((e,index)=>({
   event_key:"event-"+index,
   save_id:currentCareer.save.id,fixture_id:m.fixture.id,minute:e.minute,event_type:e.type,club_id:e.clubId,
   player_id:e.playerId||null,secondary_player_id:e.secondaryPlayerId||null,
