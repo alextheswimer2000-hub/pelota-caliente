@@ -20,4 +20,4 @@ const today=new Date();const dates=[];for(let i=6;i>=0;i--){const d=new Date(tod
 $("updated").textContent="Última actualización del archivo: "+new Date(data.ultima_actualizacion).toLocaleString("es-ES",{dateStyle:"medium",timeStyle:"short"})}
 async function load(){ $("refresh").disabled=true;try{const r=await fetch("./noticias.json?stats="+Date.now(),{cache:"no-store"});if(!r.ok)throw Error("No se pudieron cargar las estadísticas.");render(await r.json())}catch(e){$("updated").textContent=e.message}finally{$("refresh").disabled=false}}
 $("refresh").addEventListener("click",load);load();
-</script></body></html>
+</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./community-points.js"></script></body></html>
