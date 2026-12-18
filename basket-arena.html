@@ -71,6 +71,14 @@ const levels=['easy','medium','hard'],labels={easy:'FÁCIL',medium:'MEDIO',hard:
 let audioContext=null,soundEnabled=false,musicEnabled=false,musicTimer=null,musicStep=0;let tournament=null;
 let user=null,profile=null,mode=30,difficulty='easy',runId=null,score=0,shots=0,misses=0,streak=0,bestStreak=0,remaining=30,running=false,ball=null,drag=null,raf=0,last=0,timer=null,elapsed=0,particles=[],hoopX=665,hoopY=206,activeLeader='easy',leaderTime=30,selectedBall='classic',finishBusy=false,shotFeedback=null,ballTrail=[],courtStyle=localStorage.getItem('basketArenaCourt')||'arena';
 const startX=480,startY=492,gravity=1120,hoopW=104;
+// La grada es estática: se prerenderiza una vez para evitar cientos de trazados por frame.
+const crowdLayer=document.createElement('canvas');crowdLayer.width=960;crowdLayer.height=170;
+const crowdCtx=crowdLayer.getContext('2d');
+for(let row=0;row<5;row++){
+ const y=row*34;crowdCtx.fillStyle=row%2?'#111d2a':'#182737';crowdCtx.fillRect(0,y,960,30);
+ crowdCtx.strokeStyle='#8296aa22';crowdCtx.lineWidth=2;crowdCtx.beginPath();crowdCtx.moveTo(0,y+29);crowdCtx.lineTo(960,y+29);crowdCtx.stroke();
+ for(let i=0;i<110;i++){const x=i*9+(row%2)*4,colors=['#d8e5f31f','#f3b86a2a','#e66b6b28','#6ab9d52b','#f4f4f41c'];crowdCtx.fillStyle=colors[(i*7+row*3)%colors.length];crowdCtx.beginPath();crowdCtx.arc(x,y+9+(i%3),2.6+(i%4)*.35,0,Math.PI*2);crowdCtx.fill();crowdCtx.fillStyle='#050a10';crowdCtx.fillRect(x-2,y+13,5,9);}
+}
 function targetFor(diff=difficulty,seconds=mode){return ({easy:5,medium:8,hard:11}[diff])*(seconds/30);}
 function levelRank(x){return levels.indexOf(x)+1;}
 function playSound(type){if(!soundEnabled||!audioContext)return;const now=audioContext.currentTime;const presets={shot:[190,105,.13,"sawtooth"],score:[660,990,.32,"sine"],miss:[220,115,.22,"triangle"],streak:[520,1180,.42,"sine"]};const p=presets[type]||presets.shot;const osc=audioContext.createOscillator(),gain=audioContext.createGain();osc.type=p[3];osc.frequency.setValueAtTime(p[0],now);osc.frequency.exponentialRampToValueAtTime(p[1],now+p[2]);gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(type==="score"||type==="streak"?.12:.055,now+.018);gain.gain.exponentialRampToValueAtTime(.0001,now+p[2]);osc.connect(gain);gain.connect(audioContext.destination);osc.start(now);osc.stop(now+p[2]+.03);if(type==="score"||type==="streak"){const second=audioContext.createOscillator(),g2=audioContext.createGain();second.type="sine";second.frequency.setValueAtTime(p[1]*1.25,now+.08);g2.gain.setValueAtTime(.0001,now+.08);g2.gain.linearRampToValueAtTime(.075,now+.11);g2.gain.exponentialRampToValueAtTime(.0001,now+.42);second.connect(g2);g2.connect(audioContext.destination);second.start(now+.08);second.stop(now+.44);}}
@@ -120,13 +128,8 @@ function drawCourt(ts=performance.now()){
   ctx.fillStyle='#050a11';ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(w,0);ctx.lineTo(w,76);ctx.quadraticCurveTo(480,25,0,76);ctx.closePath();ctx.fill();
  }
  for(let i=0;i<5;i++){const x=75+i*205;const light=ctx.createRadialGradient(x,58,4,x,58,185);light.addColorStop(0,'#f4f7ff2d');light.addColorStop(.22,'#d7eaff14');light.addColorStop(1,'#d7eaff00');ctx.fillStyle=light;ctx.fillRect(x-185,0,370,270);ctx.fillStyle='#f8fbff';ctx.shadowColor='#d7eaff';ctx.shadowBlur=16;ctx.fillRect(x-26,36,52,5);ctx.shadowBlur=0;}
- // Estructura de gradas y público.
- if(courtStyle!=='street')for(let row=0;row<5;row++){
-  const y=95+row*34;
-  ctx.fillStyle=row%2?'#111d2a':'#182737';ctx.fillRect(0,y,w,30);
-  ctx.strokeStyle='#8296aa22';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,y+29);ctx.lineTo(w,y+29);ctx.stroke();
-  for(let i=0;i<110;i++){const x=i*9+(row%2)*4;const colors=['#d8e5f31f','#f3b86a2a','#e66b6b28','#6ab9d52b','#f4f4f41c'];ctx.fillStyle=colors[(i*7+row*3)%colors.length];ctx.beginPath();ctx.arc(x,y+9+(i%3),2.6+(i%4)*.35,0,Math.PI*2);ctx.fill();ctx.fillStyle='#050a10';ctx.fillRect(x-2,y+13,5,9);}
- }
+ // Capa de público prerenderizada: dibujo ligero durante la partida.
+ if(courtStyle!=='street')ctx.drawImage(crowdLayer,0,95);
  // Marcador LED del pabellón.
  const led=ctx.createLinearGradient(0,0,w,0);led.addColorStop(0,'#b52f45');led.addColorStop(.5,'#253c52');led.addColorStop(1,'#b52f45');ctx.fillStyle=led;ctx.fillRect(0,265,w,12);
  ctx.fillStyle='#f7e7c2';ctx.font='900 9px DM Sans';ctx.textAlign='center';ctx.fillText('PELOTA CALIENTE  ·  '+palette.label,480,274);
@@ -188,6 +191,8 @@ function updateShotUI(){const pct=shots?Math.round(score/shots*100):0;$("shotsCo
 function coords(e){const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height};}
 canvas.addEventListener('pointerdown',e=>{if(!running||ball)return;const p=coords(e);if(p.y>startY-95){drag=p;canvas.setPointerCapture(e.pointerId);drawCourt();}});
 canvas.addEventListener('pointermove',e=>{if(drag){drag=coords(e);drawCourt();}});
+canvas.addEventListener('pointercancel',()=>{drag=null;if(running)drawCourt();});
+canvas.addEventListener('lostpointercapture',()=>{if(drag){drag=null;if(running)drawCourt();}});
 canvas.addEventListener('pointerup',e=>{if(!drag||!running)return;const p=coords(e),dy=Math.max(80,startY-p.y),vy=-Math.max(800,Math.min(1080,790+dy*.58)),disc=vy*vy-2*gravity*(startY-hoopY);const flight=(-vy+Math.sqrt(Math.max(100,disc)))/gravity;const aimX=Math.max(100,Math.min(860,p.x));const vx=(aimX-startX)/Math.max(.35,flight);ball={x:startX,y:startY,vx,vy,rot:0,r:23,checked:false,age:0};ballTrail=[];shotFeedback=null;playSound("shot");shots++;updateShotUI();drag=null;$('tip').textContent='¡Lanzamiento en el aire!';drawCourt();});
 function tick(ts){if(!running)return;const dt=Math.min((ts-last)/1000,.032);last=ts;elapsed+=dt;
  if(ball){const prevY=ball.y;ballTrail.push({x:ball.x,y:ball.y});if(ballTrail.length>9)ballTrail.shift();ball.x+=ball.vx*dt;ball.y+=ball.vy*dt;ball.vy+=gravity*dt;ball.rot+=dt*5;ball.age+=dt;
