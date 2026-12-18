@@ -36,7 +36,7 @@ jobs:
         run: |
           git config user.name "Pelota Caliente Bot"
           git config user.email "actions@users.noreply.github.com"
-          git add datos_deportivos.json datos_clasificaciones.json
+          git add datos_deportivos.json datos_proximos.json datos_clasificaciones.json
           if git diff --cached --quiet; then
             echo "Los datos no han cambiado."
           else
