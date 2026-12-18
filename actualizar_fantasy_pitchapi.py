@@ -509,17 +509,21 @@ def sync_team_match_stats(slug: str, season_value: Any, finished: list[dict[str,
     # No volver a descargar el historial completo cada noche: consultamos los
     # partidos ya guardados y solo refrescamos los últimos siete días.
     existing = supabase_request("career_club_match_stats", "GET", {
-        "select": "provider_match_id,match_date",
+        "select": "provider_match_id,provider_team_id,match_date",
         "provider": "eq.pitchapi",
         "competition_slug": f"eq.{slug}",
         "season": f"eq.{season_label}",
         "limit": "10000",
     }) or []
     existing_dates: dict[str, set[str]] = {}
+    existing_teams: dict[str, set[str]] = {}
     for row in existing:
         match_id = str(row.get("provider_match_id") or "")
         if match_id:
             existing_dates.setdefault(match_id, set()).add(str(row.get("match_date") or ""))
+            team_id = str(row.get("provider_team_id") or "")
+            if team_id:
+                existing_teams.setdefault(match_id, set()).add(team_id)
     refresh_after = (datetime.now(timezone.utc).date()).toordinal() - 7
 
     saved_rows: list[dict[str, Any]] = []
@@ -534,7 +538,8 @@ def sync_team_match_stats(slug: str, season_value: Any, finished: list[dict[str,
         stamp = match_timestamp(match)
         match_date = stamp[:10] if stamp else str(match.get("date") or "")[:10]
         prior_dates = existing_dates.get(match_id, set())
-        if len(prior_dates) >= 1 and "" not in prior_dates and match_date:
+        prior_teams = existing_teams.get(match_id, set())
+        if len(prior_teams) >= 2 and len(prior_dates) >= 1 and "" not in prior_dates and match_date:
             try:
                 if datetime.strptime(match_date, "%Y-%m-%d").date().toordinal() < refresh_after:
                     already_current += 1
