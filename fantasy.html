@@ -494,7 +494,15 @@ async function buyPlayer(row){
  try{
   const {error}=await db.rpc("buy_market_player",{p_team_id:teamId,p_listing_id:row.id});
   if(requestToken!==competitionLoadToken||team?.id!==teamId||competition!==competitionSlug)return;
-  if(error){message(error.message);return}
+  if(error){
+   try{
+    const isOwned=await verifyRosterMembership(teamId,playerId);
+    if(requestToken!==competitionLoadToken||team?.id!==teamId||competition!==competitionSlug)return;
+    if(isOwned){message("¡Fichaje confirmado en el servidor! Actualizando tu equipo…");await loadCompetition()}
+    else message(error.message||"No se pudo completar el fichaje.");
+   }catch(verifyError){message("El servidor devolvió un error y no se pudo comprobar el fichaje. No lo repitas todavía; recarga tu equipo cuando vuelva la conexión.");}
+   return;
+  }
   message("¡Fichaje realizado!");
   await loadCompetition();
  }catch(error){
@@ -517,7 +525,15 @@ async function sellPlayer(playerId){
  try{
   const {error}=await db.rpc("sell_fantasy_player",{p_team_id:teamId,p_player_id:playerId});
   if(requestToken!==competitionLoadToken||team?.id!==teamId||competition!==competitionSlug)return;
-  if(error){message(error.message);return}
+  if(error){
+   try{
+    const isOwned=await verifyRosterMembership(teamId,playerId);
+    if(requestToken!==competitionLoadToken||team?.id!==teamId||competition!==competitionSlug)return;
+    if(!isOwned){message("¡Venta confirmada en el servidor! Actualizando tu equipo…");await loadCompetition()}
+    else message(error.message||"No se pudo completar la venta.");
+   }catch(verifyError){message("El servidor devolvió un error y no se pudo comprobar la venta. No la repitas todavía; recarga tu equipo cuando vuelva la conexión.");}
+   return;
+  }
   message("Jugador vendido. Presupuesto actualizado.");
   await loadCompetition();
  }catch(error){
