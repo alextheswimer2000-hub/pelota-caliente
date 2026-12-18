@@ -81,7 +81,7 @@ async function load(){
  try{
   const response=await fetch(API+"?date="+encodeURIComponent(day),{headers:{apikey:KEY,Accept:"application/json"},cache:"no-store"});
   const data=await response.json().catch(()=>({}));
-  if(response.ok){apiMatches=Array.isArray(data.fixtures)?data.fixtures:Array.isArray(data.data)?data.data:[];const stamp=data.fetched_at?new Date(data.fetched_at).toLocaleString("es-ES",{dateStyle:"short",timeStyle:"short",timeZone:"Europe/Madrid"}):"hora no facilitada";source="Datos en directo · SportAPI · actualizado "+stamp}else{providerUnavailable=true}
+  if(response.ok){apiMatches=Array.isArray(data.fixtures)?data.fixtures:Array.isArray(data.data)?data.data:[];const stamp=data.fetched_at?new Date(data.fetched_at).toLocaleString("es-ES",{dateStyle:"short",timeStyle:"short",timeZone:"Europe/Madrid"}):"hora no facilitada";source=(data.stale?"Caché de respaldo · última actualización ":"Datos en directo · SportAPI · actualizado ")+stamp+(data.stale?" (puede estar desactualizada)":"")}else{providerUnavailable=true}
  }catch(_){}
  if(seq!==request)return;
  const fallback=staticForDay(selected);
