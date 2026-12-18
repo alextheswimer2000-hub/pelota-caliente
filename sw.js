@@ -22,7 +22,7 @@ const appPathFor=url=>{
  return "/"+path.slice(scopePath.length);
 };
 const cacheKeyFor=url=>new Request(url.origin+url.pathname,{method:"GET"});
-const isPartitionedData=path=>/^\\/datos\\/partidos\\/(?:football-data|bdfutbol)\\/(?:index|\\d{4}-\\d{2}-\\d{2})\\.json$/.test(path);
+const isPartitionedData=path=>/^\/datos\/partidos\/(?:football-data|bdfutbol)\/(?:index|\d{4}-\d{2}-\d{2})\.json$/.test(path);
 async function storeResponse(key,response){
  if(response&&response.ok){const cache=await caches.open(CACHE_NAME);await cache.put(key,response.clone())}
  return response;
