@@ -17,11 +17,11 @@ begin
  v_label := case when p_period='all_time' then 'Clasificación histórica'
   else 'Temporada '||to_char(v_start at time zone 'Europe/Madrid','YYYY-MM') end;
  with pairs as (
-  select m.id,m.created_at,m.player_one,m.player_two,r1.score score_one,r2.score score_two
+  select m.id,m.player_one,m.player_two,r1.score score_one,r2.score score_two,\n   greatest(r1.submitted_at,r2.submitted_at) as finished_at
   from public.basketball_duel_matches m
   join public.basketball_duel_results r1 on r1.match_id=m.id and r1.user_id=m.player_one
   join public.basketball_duel_results r2 on r2.match_id=m.id and r2.user_id=m.player_two
-  where m.status='completed' and (p_period='all_time' or (m.created_at>=v_start and m.created_at<v_end))
+  where m.status='completed' and (p_period='all_time' or (greatest(r1.submitted_at,r2.submitted_at)>=v_start and greatest(r1.submitted_at,r2.submitted_at)<v_end))
  ), player_rows as (
   select player_one user_id,score_one points_for,score_two points_against,
    case when score_one>score_two then 1 else 0 end wins,
