@@ -304,6 +304,15 @@ def main():
             json.dump(registro, archivo, ensure_ascii=False, indent=2)
             archivo.write("\n")
         if generados:
+            # Sincronizar los contadores con los resúmenes incorporados ahora.
+            noticias_actuales = datos.get("noticias", [])
+            datos["total_con_resumen_propio"] = sum(
+                1 for item in noticias_actuales if item.get("resumen_propio")
+            )
+            datos["pendientes_de_resumen"] = sum(
+                1 for item in noticias_actuales
+                if item.get("enlace") and not item.get("resumen_propio")
+            )
             with open("noticias.json", "w", encoding="utf-8") as archivo:
                 json.dump(datos, archivo, ensure_ascii=False, indent=2)
                 archivo.write("\n")
