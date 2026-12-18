@@ -282,6 +282,22 @@ def clasificar(medio, titulo, enlace, categoria_base):
     return "general"
 
 
+# Conservamos el último estado para detectar caídas y recuperaciones entre ejecuciones.
+try:
+    with open("noticias.json", "r", encoding="utf-8") as archivo_anterior:
+        datos_anteriores = json.load(archivo_anterior)
+except (OSError, json.JSONDecodeError):
+    datos_anteriores = {}
+
+estados_anteriores = {
+    item.get("medio"): item.get("estado")
+    for item in datos_anteriores.get("fuentes", [])
+    if isinstance(item, dict) and item.get("medio")
+}
+alertas_anteriores = datos_anteriores.get("historial_alertas", [])
+if not isinstance(alertas_anteriores, list):
+    alertas_anteriores = []
+
 noticias = []
 vistos = set()
 titulares_vistos = set()
@@ -389,6 +405,44 @@ for fuente in FUENTES:
         })
 
 
+# Detectamos incidencias nuevas y recuperaciones respecto a la ejecución anterior.
+ESTADOS_CON_INCIDENCIA = {
+    "Error", "RSS no válido", "Sin noticias o RSS no disponible",
+    "Sin titulares válidos"
+}
+alertas_nuevas = []
+for fuente_estado in estadisticas:
+    medio = fuente_estado.get("medio")
+    estado_actual = fuente_estado.get("estado", "Sin estado")
+    estado_anterior = estados_anteriores.get(medio)
+    if estado_actual in ESTADOS_CON_INCIDENCIA and estado_anterior not in ESTADOS_CON_INCIDENCIA:
+        alertas_nuevas.append({
+            "fecha": datetime.now(timezone.utc).isoformat(),
+            "tipo": "incidencia",
+            "medio": medio,
+            "estado": estado_actual,
+            "detalle": fuente_estado.get("detalle", "")
+        })
+    elif estado_actual == "Correcto" and estado_anterior in ESTADOS_CON_INCIDENCIA:
+        alertas_nuevas.append({
+            "fecha": datetime.now(timezone.utc).isoformat(),
+            "tipo": "recuperacion",
+            "medio": medio,
+            "estado": "Correcto",
+            "detalle": "La fuente vuelve a responder con noticias válidas."
+        })
+
+historial_alertas = (alertas_nuevas + alertas_anteriores)[:50]
+incidencias_activas = [
+    {
+        "medio": item.get("medio"),
+        "estado": item.get("estado"),
+        "detalle": item.get("detalle", "")
+    }
+    for item in estadisticas
+    if item.get("estado") in ESTADOS_CON_INCIDENCIA
+]
+
 # Conservamos únicamente noticias de los últimos 30 días.
 # Así el archivo público no acumula entradas antiguas indefinidamente.
 ahora = datetime.now(timezone.utc)
@@ -417,6 +471,8 @@ datos = {
     "duplicados_descartados": descartadas_duplicadas,
     "sin_fecha_descartadas": descartadas_sin_fecha,
     "fuentes": estadisticas,
+    "incidencias_activas": incidencias_activas,
+    "historial_alertas": historial_alertas,
     "noticias": noticias
 }
 
