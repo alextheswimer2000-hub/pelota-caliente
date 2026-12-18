@@ -1,10 +1,28 @@
 import json
 import re
 import requests
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
 import feedparser
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from urllib.parse import urljoin, urlparse
+
+
+SESION = requests.Session()
+REINTENTOS = Retry(
+    total=3,
+    connect=3,
+    read=2,
+    status=3,
+    backoff_factor=1.2,
+    status_forcelist=(429, 500, 502, 503, 504),
+    allowed_methods=frozenset(["GET"]),
+    respect_retry_after_header=True
+)
+ADAPTADOR = HTTPAdapter(max_retries=REINTENTOS, pool_connections=10, pool_maxsize=10)
+SESION.mount("https://", ADAPTADOR)
+SESION.mount("http://", ADAPTADOR)
 
 
 FUENTES = [
@@ -262,7 +280,7 @@ for fuente in FUENTES:
     url = fuente["url"]
 
     try:
-        respuesta = requests.get(url, timeout=20, headers={"User-Agent": "PelotaCalienteBot/1.0 (+https://github.com/alextheswimer2000-hub/pelota-caliente)"})
+        respuesta = SESION.get(url, timeout=25, headers={"User-Agent": "PelotaCalienteBot/1.0 (+https://github.com/alextheswimer2000-hub/pelota-caliente)"})
         respuesta.raise_for_status()
         feed = feedparser.parse(respuesta.content)
 
