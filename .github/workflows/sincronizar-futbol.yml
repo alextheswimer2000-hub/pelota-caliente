@@ -41,5 +41,16 @@ jobs:
             echo "Los datos no han cambiado."
           else
             git commit -m "Actualizar datos reales de fútbol"
-            git push
+            # Otro sincronizador puede publicar mientras este trabajo está ejecutándose.
+            # Reaplicamos nuestro commit sobre la última versión de main antes de subirlo.
+            for intento in 1 2 3; do
+              git pull --rebase origin main
+              if git push origin HEAD:main; then
+                exit 0
+              fi
+              echo "Reintentando publicación (intento $intento de 3)..."
+              sleep 2
+            done
+            echo "No se pudieron publicar los datos tras 3 intentos."
+            exit 1
           fi
