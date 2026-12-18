@@ -116,7 +116,7 @@ def titulo_es_generico(titulo):
 
 def titular_probablemente_ingles(titulo):
     """Descarta titulares claramente en inglés para no mezclarlos sin traducir."""
-    palabras = set(re.findall(r"\\b[a-z]+\\b", (titulo or "").lower()))
+    palabras = set(re.findall(r"\b[a-z]+\b", (titulo or "").lower()))
     ingles = {
         "the", "and", "for", "with", "from", "after", "before", "beats",
         "winner", "seeking", "exit", "saturday", "gossip", "favourite",
