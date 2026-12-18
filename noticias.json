@@ -1,8 +1,8 @@
 {
-  "ultima_actualizacion": "2026-12-18T08:56:13.563232+00:00",
+  "ultima_actualizacion": "2026-12-18T09:44:12.354987+00:00",
   "total_noticias": 100,
-  "total_con_imagen": 62,
-  "duplicados_descartados": 40,
+  "total_con_imagen": 100,
+  "duplicados_descartados": 36,
   "sin_fecha_descartadas": 0,
   "fuentes": [
     {
@@ -17,8 +17,9 @@
     },
     {
       "medio": "SPORT · Actualidad",
-      "noticias": 30,
-      "estado": "Correcto"
+      "noticias": 0,
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='news.google.com', port=443): Max retries exceeded with url: /rss/search?q=site%3Asport.es%2Fes%2F+f%C3%BAtbol&hl=es&gl=ES&ceid=ES%3Aes (Caused by ResponseError('too many 503 error responses'))"
     },
     {
       "medio": "Mundo Deportivo",
@@ -42,53 +43,62 @@
     },
     {
       "medio": "BBC Sport · Premier League",
-      "noticias": 19,
+      "noticias": 18,
       "estado": "Correcto"
     },
     {
       "medio": "Champions League · Actualidad internacional",
-      "noticias": 28,
-      "estado": "Correcto"
+      "noticias": 0,
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='news.google.com', port=443): Max retries exceeded with url: /rss/search?q=%22Champions+League%22+football&hl=es&gl=ES&ceid=ES%3Aes (Caused by ResponseError('too many 503 error responses'))"
     },
     {
       "medio": "Europa League · Actualidad internacional",
-      "noticias": 29,
-      "estado": "Correcto"
+      "noticias": 0,
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='news.google.com', port=443): Max retries exceeded with url: /rss/search?q=%22Europa+League%22+football&hl=es&gl=ES&ceid=ES%3Aes (Caused by ResponseError('too many 503 error responses'))"
     },
     {
       "medio": "Premier League · Actualidad internacional",
-      "noticias": 29,
-      "estado": "Correcto"
+      "noticias": 0,
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='news.google.com', port=443): Max retries exceeded with url: /rss/search?q=%22Premier+League%22+football&hl=es&gl=ES&ceid=ES%3Aes (Caused by ResponseError('too many 503 error responses'))"
     },
     {
       "medio": "LaLiga · Actualidad internacional",
-      "noticias": 30,
-      "estado": "Correcto"
+      "noticias": 0,
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='news.google.com', port=443): Max retries exceeded with url: /rss/search?q=LaLiga+futbol&hl=es&gl=ES&ceid=ES%3Aes (Caused by ResponseError('too many 503 error responses'))"
     },
     {
       "medio": "Serie A · Actualidad internacional",
-      "noticias": 30,
-      "estado": "Correcto"
+      "noticias": 0,
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='news.google.com', port=443): Max retries exceeded with url: /rss/search?q=%22Serie+A%22+football+Italy&hl=es&gl=ES&ceid=ES%3Aes (Caused by ResponseError('too many 503 error responses'))"
     },
     {
       "medio": "Bundesliga · Actualidad internacional",
-      "noticias": 30,
-      "estado": "Correcto"
+      "noticias": 0,
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='news.google.com', port=443): Max retries exceeded with url: /rss/search?q=Bundesliga+football&hl=es&gl=ES&ceid=ES%3Aes (Caused by ResponseError('too many 503 error responses'))"
     },
     {
       "medio": "Ligue 1 · Actualidad internacional",
-      "noticias": 30,
-      "estado": "Correcto"
+      "noticias": 0,
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='news.google.com', port=443): Max retries exceeded with url: /rss/search?q=%22Ligue+1%22+football&hl=es&gl=ES&ceid=ES%3Aes (Caused by ResponseError('too many 503 error responses'))"
     },
     {
       "medio": "Copa Libertadores · Actualidad internacional",
-      "noticias": 30,
-      "estado": "Correcto"
+      "noticias": 0,
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='news.google.com', port=443): Max retries exceeded with url: /rss/search?q=%22Copa+Libertadores%22+futbol&hl=es&gl=ES&ceid=ES%3Aes (Caused by ResponseError('too many 503 error responses'))"
     },
     {
       "medio": "MLS · Actualidad internacional",
-      "noticias": 29,
-      "estado": "Correcto"
+      "noticias": 0,
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='news.google.com', port=443): Max retries exceeded with url: /rss/search?q=MLS+football+soccer&hl=es&gl=ES&ceid=ES%3Aes (Caused by ResponseError('too many 503 error responses'))"
     },
     {
       "medio": "Sky Sports · Fútbol",
@@ -102,18 +112,21 @@
     },
     {
       "medio": "ESPN · Fútbol",
-      "noticias": 30,
-      "estado": "Correcto"
+      "noticias": 0,
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='news.google.com', port=443): Max retries exceeded with url: /rss/search?q=site%3Aespn.com%2Fsoccer&hl=en-US&gl=US&ceid=US%3Aen (Caused by ResponseError('too many 503 error responses'))"
     },
     {
       "medio": "ESPN · NBA",
-      "noticias": 30,
-      "estado": "Correcto"
+      "noticias": 0,
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='news.google.com', port=443): Max retries exceeded with url: /rss/search?q=site%3Aespn.com%2Fnba&hl=en-US&gl=US&ceid=US%3Aen (Caused by ResponseError('too many 503 error responses'))"
     },
     {
       "medio": "ESPN Deportes",
-      "noticias": 30,
-      "estado": "Correcto"
+      "noticias": 0,
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='news.google.com', port=443): Max retries exceeded with url: /rss/search?q=site%3Aespndeportes.espn.com&hl=es&gl=ES&ceid=ES%3Aes (Caused by ResponseError('too many 503 error responses'))"
     },
     {
       "medio": "Olé",
@@ -151,9 +164,343 @@
       "estado": "Correcto"
     }
   ],
-  "incidencias_activas": [],
-  "historial_alertas": [],
+  "incidencias_activas": [
+    {
+      "medio": "SPORT · Actualidad",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='news.google.com', port=443): Max retries exceeded with url: /rss/search?q=site%3Asport.es%2Fes%2F+f%C3%BAtbol&hl=es&gl=ES&ceid=ES%3Aes (Caused by ResponseError('too many 503 error responses'))"
+    },
+    {
+      "medio": "Champions League · Actualidad internacional",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='news.google.com', port=443): Max retries exceeded with url: /rss/search?q=%22Champions+League%22+football&hl=es&gl=ES&ceid=ES%3Aes (Caused by ResponseError('too many 503 error responses'))"
+    },
+    {
+      "medio": "Europa League · Actualidad internacional",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='news.google.com', port=443): Max retries exceeded with url: /rss/search?q=%22Europa+League%22+football&hl=es&gl=ES&ceid=ES%3Aes (Caused by ResponseError('too many 503 error responses'))"
+    },
+    {
+      "medio": "Premier League · Actualidad internacional",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='news.google.com', port=443): Max retries exceeded with url: /rss/search?q=%22Premier+League%22+football&hl=es&gl=ES&ceid=ES%3Aes (Caused by ResponseError('too many 503 error responses'))"
+    },
+    {
+      "medio": "LaLiga · Actualidad internacional",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='news.google.com', port=443): Max retries exceeded with url: /rss/search?q=LaLiga+futbol&hl=es&gl=ES&ceid=ES%3Aes (Caused by ResponseError('too many 503 error responses'))"
+    },
+    {
+      "medio": "Serie A · Actualidad internacional",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='news.google.com', port=443): Max retries exceeded with url: /rss/search?q=%22Serie+A%22+football+Italy&hl=es&gl=ES&ceid=ES%3Aes (Caused by ResponseError('too many 503 error responses'))"
+    },
+    {
+      "medio": "Bundesliga · Actualidad internacional",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='news.google.com', port=443): Max retries exceeded with url: /rss/search?q=Bundesliga+football&hl=es&gl=ES&ceid=ES%3Aes (Caused by ResponseError('too many 503 error responses'))"
+    },
+    {
+      "medio": "Ligue 1 · Actualidad internacional",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='news.google.com', port=443): Max retries exceeded with url: /rss/search?q=%22Ligue+1%22+football&hl=es&gl=ES&ceid=ES%3Aes (Caused by ResponseError('too many 503 error responses'))"
+    },
+    {
+      "medio": "Copa Libertadores · Actualidad internacional",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='news.google.com', port=443): Max retries exceeded with url: /rss/search?q=%22Copa+Libertadores%22+futbol&hl=es&gl=ES&ceid=ES%3Aes (Caused by ResponseError('too many 503 error responses'))"
+    },
+    {
+      "medio": "MLS · Actualidad internacional",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='news.google.com', port=443): Max retries exceeded with url: /rss/search?q=MLS+football+soccer&hl=es&gl=ES&ceid=ES%3Aes (Caused by ResponseError('too many 503 error responses'))"
+    },
+    {
+      "medio": "ESPN · Fútbol",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='news.google.com', port=443): Max retries exceeded with url: /rss/search?q=site%3Aespn.com%2Fsoccer&hl=en-US&gl=US&ceid=US%3Aen (Caused by ResponseError('too many 503 error responses'))"
+    },
+    {
+      "medio": "ESPN · NBA",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='news.google.com', port=443): Max retries exceeded with url: /rss/search?q=site%3Aespn.com%2Fnba&hl=en-US&gl=US&ceid=US%3Aen (Caused by ResponseError('too many 503 error responses'))"
+    },
+    {
+      "medio": "ESPN Deportes",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='news.google.com', port=443): Max retries exceeded with url: /rss/search?q=site%3Aespndeportes.espn.com&hl=es&gl=ES&ceid=ES%3Aes (Caused by ResponseError('too many 503 error responses'))"
+    }
+  ],
+  "historial_alertas": [
+    {
+      "fecha": "2026-12-18T09:44:12.354599+00:00",
+      "tipo": "incidencia",
+      "medio": "SPORT · Actualidad",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='news.google.com', port=443): Max retries exceeded with url: /rss/search?q=site%3Asport.es%2Fes%2F+f%C3%BAtbol&hl=es&gl=ES&ceid=ES%3Aes (Caused by ResponseError('too many 503 error responses'))"
+    },
+    {
+      "fecha": "2026-12-18T09:44:12.354609+00:00",
+      "tipo": "incidencia",
+      "medio": "Champions League · Actualidad internacional",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='news.google.com', port=443): Max retries exceeded with url: /rss/search?q=%22Champions+League%22+football&hl=es&gl=ES&ceid=ES%3Aes (Caused by ResponseError('too many 503 error responses'))"
+    },
+    {
+      "fecha": "2026-12-18T09:44:12.354613+00:00",
+      "tipo": "incidencia",
+      "medio": "Europa League · Actualidad internacional",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='news.google.com', port=443): Max retries exceeded with url: /rss/search?q=%22Europa+League%22+football&hl=es&gl=ES&ceid=ES%3Aes (Caused by ResponseError('too many 503 error responses'))"
+    },
+    {
+      "fecha": "2026-12-18T09:44:12.354616+00:00",
+      "tipo": "incidencia",
+      "medio": "Premier League · Actualidad internacional",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='news.google.com', port=443): Max retries exceeded with url: /rss/search?q=%22Premier+League%22+football&hl=es&gl=ES&ceid=ES%3Aes (Caused by ResponseError('too many 503 error responses'))"
+    },
+    {
+      "fecha": "2026-12-18T09:44:12.354619+00:00",
+      "tipo": "incidencia",
+      "medio": "LaLiga · Actualidad internacional",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='news.google.com', port=443): Max retries exceeded with url: /rss/search?q=LaLiga+futbol&hl=es&gl=ES&ceid=ES%3Aes (Caused by ResponseError('too many 503 error responses'))"
+    },
+    {
+      "fecha": "2026-12-18T09:44:12.354622+00:00",
+      "tipo": "incidencia",
+      "medio": "Serie A · Actualidad internacional",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='news.google.com', port=443): Max retries exceeded with url: /rss/search?q=%22Serie+A%22+football+Italy&hl=es&gl=ES&ceid=ES%3Aes (Caused by ResponseError('too many 503 error responses'))"
+    },
+    {
+      "fecha": "2026-12-18T09:44:12.354625+00:00",
+      "tipo": "incidencia",
+      "medio": "Bundesliga · Actualidad internacional",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='news.google.com', port=443): Max retries exceeded with url: /rss/search?q=Bundesliga+football&hl=es&gl=ES&ceid=ES%3Aes (Caused by ResponseError('too many 503 error responses'))"
+    },
+    {
+      "fecha": "2026-12-18T09:44:12.354627+00:00",
+      "tipo": "incidencia",
+      "medio": "Ligue 1 · Actualidad internacional",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='news.google.com', port=443): Max retries exceeded with url: /rss/search?q=%22Ligue+1%22+football&hl=es&gl=ES&ceid=ES%3Aes (Caused by ResponseError('too many 503 error responses'))"
+    },
+    {
+      "fecha": "2026-12-18T09:44:12.354630+00:00",
+      "tipo": "incidencia",
+      "medio": "Copa Libertadores · Actualidad internacional",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='news.google.com', port=443): Max retries exceeded with url: /rss/search?q=%22Copa+Libertadores%22+futbol&hl=es&gl=ES&ceid=ES%3Aes (Caused by ResponseError('too many 503 error responses'))"
+    },
+    {
+      "fecha": "2026-12-18T09:44:12.354632+00:00",
+      "tipo": "incidencia",
+      "medio": "MLS · Actualidad internacional",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='news.google.com', port=443): Max retries exceeded with url: /rss/search?q=MLS+football+soccer&hl=es&gl=ES&ceid=ES%3Aes (Caused by ResponseError('too many 503 error responses'))"
+    },
+    {
+      "fecha": "2026-12-18T09:44:12.354636+00:00",
+      "tipo": "incidencia",
+      "medio": "ESPN · Fútbol",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='news.google.com', port=443): Max retries exceeded with url: /rss/search?q=site%3Aespn.com%2Fsoccer&hl=en-US&gl=US&ceid=US%3Aen (Caused by ResponseError('too many 503 error responses'))"
+    },
+    {
+      "fecha": "2026-12-18T09:44:12.354639+00:00",
+      "tipo": "incidencia",
+      "medio": "ESPN · NBA",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='news.google.com', port=443): Max retries exceeded with url: /rss/search?q=site%3Aespn.com%2Fnba&hl=en-US&gl=US&ceid=US%3Aen (Caused by ResponseError('too many 503 error responses'))"
+    },
+    {
+      "fecha": "2026-12-18T09:44:12.354641+00:00",
+      "tipo": "incidencia",
+      "medio": "ESPN Deportes",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='news.google.com', port=443): Max retries exceeded with url: /rss/search?q=site%3Aespndeportes.espn.com&hl=es&gl=ES&ceid=ES%3Aes (Caused by ResponseError('too many 503 error responses'))"
+    }
+  ],
   "noticias": [
+    {
+      "titulo": "Detenido un directivo de la federación turca por supuesta implicación en apuestas ilegales",
+      "resumen": "Uno de los quince directivos de la Federación de Fútbol de Turquía fue detenido este viernes por supuesta vinculación con apuestas ilegales que habrían generado unos 12,6 millones de euros. El detenido, Tahir Ediz Kiray, es el responsable de la gestión de la selección absoluta de fútbol dentro de la federación turca.",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/internacional/20261218/1004264519/detenido-directivo-federacion-turca-supuesta-implicacion-apuestas-ilegales.html",
+      "fecha": "2026-12-18T09:27:24+00:00",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/18/6b24fc65dfdd9.jpeg",
+      "competicion": "internacional",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia"
+    },
+    {
+      "titulo": "Premier League news, Women’s Champions League draw and more: football – live",
+      "resumen": "⚽ News and previews heading into the weekend’s action ⚽ Premier League: 10 things to look out for | Mail John Jaidon Anthony scored last week at Fulham and has been an astute addition to the Brentford collective. It is a ruthless business. Anthony feels no bitterness towards Arsenal. He looks back fondly, picking out Kwame Ampadu as one of the coaches who guided him at youth level, but it was not easy for a talented kid to work out why his body was letting him down. Anthony went on trials and…",
+      "medio": "The Guardian · Fútbol",
+      "enlace": "https://www.theguardian.com/football/live/2026/dec/18/weekend-football-countdown-premier-league-latest-and-more-football-news-live",
+      "fecha": "2026-12-18T09:19:59+00:00",
+      "imagen": "https://i.guim.co.uk/img/media/e359c391df81f083e8e05f1db74f2389e8364d44/366_0_4075_3261/master/4075.jpg?width=140&quality=85&auto=format&fit=max&s=41978bf4800291fc80b8a2609a3e0578",
+      "competicion": "champions",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia"
+    },
+    {
+      "titulo": "EuroLeague official injury report confirms Round 18 lineup adjustments",
+      "resumen": "The latest injury updates ahead of the Round 18 finale in the 2026–27 EuroLeague Regular Season The post EuroLeague official injury report confirms Round 18 lineup adjustments appeared first on Eurohoops .",
+      "medio": "Eurohoops",
+      "enlace": "https://www.eurohoops.net/en/euroleague/2051694/injury-report-round-18-punter-questionable-hayes-davis-walker-out-vezenkov-returns-euroleague/",
+      "fecha": "2026-12-18T09:15:54+00:00",
+      "imagen": "https://images.eurohoops.net/2026/11/9b1ab5fd-vezenkov-real.jpg",
+      "competicion": "baloncesto",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia"
+    },
+    {
+      "titulo": "Araujo opens up on Barca struggles, sleeping tablets and Reds move",
+      "resumen": "Ronald Araujo's parents would wrap cloth bandages around his ankles to stop him being kicked, now he's becoming a favourite at Liverpool.",
+      "medio": "BBC Sport · Fútbol",
+      "enlace": "https://www.bbc.co.uk/sport/football/articles/cmewvvdgnk5ko?at_medium=RSS&at_campaign=rss",
+      "fecha": "2026-12-18T09:15:33+00:00",
+      "imagen": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e169/live/5f2b8070-f9fb-11f1-8fa1-a54610e984de.jpg",
+      "competicion": "general",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia"
+    },
+    {
+      "titulo": "Man City latest: Maresca to speak from 9.30am ahead of Hull game",
+      "resumen": "",
+      "medio": "Sky Sports · Fútbol",
+      "enlace": "https://www.skysports.com/football/live-blog/11095/13025499/man-city-transfer-news-rumours-and-gossip-live-updates-and-latest-on-deals-signings-loans-and-contracts",
+      "fecha": "2026-12-18T09:15:00+00:00",
+      "imagen": "https://e1.365dm.com/26/08/1920x1080/skysports-man-city-club-blog_7326702.jpg?20260820165453",
+      "competicion": "fichajes",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia"
+    },
+    {
+      "titulo": "La RFEF celebra la tradicional cena navideña con los medios de comunicación en un año histórico para el fútbol español",
+      "resumen": "La Real Federación Española de Fútbol (RFEF) celebró su tradicional cena navideña con los medios de comunicación que siguen la actualidad de las selecciones nacionales masculina y femenina. Fue un encuentro distendido que sirvió para celebrar un año especialmente significativo para el fútbol español.",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/20261218/1004264517/rfef-celebra-navidad-medios-comunicacion-ano-historico-futbol-espanol.html",
+      "fecha": "2026-12-18T09:12:52+00:00",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/18/6b24f8c726342.jpeg",
+      "competicion": "general",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia"
+    },
+    {
+      "titulo": "Partidos de hoy, viernes 18 de diciembre: agenda, horario y por dónde ver fútbol EN VIVO",
+      "resumen": "Hay actividad en la Serie A de Italia, con el Inter de Lautaro Martínez y la Lazio puntera en acción. Acá, la programación del día completa.",
+      "medio": "Olé",
+      "enlace": "https://www.ole.com.ar/agenda-deportiva/partidos-hoy-viernes-18-diciembre-hora-tv-ver-futbol-vivo_0_NYzI4SQR58.html",
+      "fecha": "2026-12-18T09:05:40+00:00",
+      "imagen": "https://www.ole.com.ar/images/2026/12/13/C17r6C5CK_1200x630__1.jpg",
+      "competicion": "argentina",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia"
+    },
+    {
+      "titulo": "Despedida de Carlos Tevez: hora, TV, lista de invitados y todos los detalles",
+      "resumen": "El Xeneize homenajeará al Apache este domingo en la Bombonera. Acá, todo lo que se sabe.",
+      "medio": "Olé",
+      "enlace": "https://www.ole.com.ar/boca-juniors/carlos-tevez-partido-despedida-dia-hora-tv-ver-tv-online-invitados-equipos_0_9bFcgGUZGQ.html",
+      "fecha": "2026-12-18T09:01:39+00:00",
+      "imagen": "https://www.ole.com.ar/images/2026/10/02/UBd1elGAs_1200x630__1.jpg",
+      "competicion": "argentina",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia"
+    },
+    {
+      "titulo": "Belgrano vs. River, por el Trofeo de Campeones: posibles formaciones, horario, TV y árbitros",
+      "resumen": "Los campeones del Apertura y el Clausura se enfrentan en Córdoba por un nuevo título. Acá, todos los detalles del partido.",
+      "medio": "Olé",
+      "enlace": "https://www.ole.com.ar/futbol-primera/belgrano-vs-river-trofeo-campeones-dia-hora-ver-tv-online-formaciones_0_6sgA2D6bC1.html",
+      "fecha": "2026-12-18T09:01:38+00:00",
+      "imagen": "https://www.ole.com.ar/images/2026/12/17/YwYGW1VfG_1200x630__1.jpg",
+      "competicion": "argentina",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia"
+    },
+    {
+      "titulo": "‘Leeds was a big learning point’: Jack Harrison on being valued and aiming high in MLS",
+      "resumen": "The revitalized winger has been at the heart of the New England Revolution’s inspired run to their first MLS Cup final since 2014 Upon signing with the New England Revolution this summer, Jack Harrison stated his hopes to add the team to the Boston area’s stable of title-winners. Surely he couldn’t have expected his first chance to follow through on that ambition to come so soon. In July, the Revs bolstered a squad already challenging for a top-four finish in the East by bringing the…",
+      "medio": "The Guardian · Fútbol",
+      "enlace": "https://www.theguardian.com/football/2026/dec/18/jack-harrison-new-england-revolution-mls-cup-leeds",
+      "fecha": "2026-12-18T09:00:03+00:00",
+      "imagen": "https://i.guim.co.uk/img/media/e3e920f0181d02448680e2120ce3288eb7d72718/733_0_3678_2942/master/3678.jpg?width=140&quality=85&auto=format&fit=max&s=b56d48f65fa3f1430916c0a07f42d1b2",
+      "competicion": "general",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia"
+    },
+    {
+      "titulo": "Man Utd need to play 'survival football' but will that work against Arsenal?",
+      "resumen": "Manchester United are one bad weekend away from sitting bottom of the Premier League come Christmas Day. The only way to guarantee they aren't, is to get a result away from home against the champions.",
+      "medio": "Sky Sports · Fútbol",
+      "enlace": "https://www.skysports.com/football/news/11095/13624047/should-mauricio-pochettino-wait-to-change-man-utd-style-of-play-until-after-arsenal-trip",
+      "fecha": "2026-12-18T09:00:00+00:00",
+      "imagen": "https://e1.365dm.com/26/12/1920x1080/skysports-premier-league-manchester-united_7435328.jpg?20261217103736",
+      "competicion": "premier",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia"
+    },
+    {
+      "titulo": "El Barça tiene un plan de venta con las camisetas almacenadas de marca propia",
+      "resumen": "El FC Barcelona tiene un plan de venta con las 140.000 equipaciones de marca propia que tenía guardadas en un almacén desde su elaboración en 2024, cuando su relación con Nike no pasaba por su mejor momento y el club llegó a anunciar la voluntad de romper el acuerdo que le unía con la multinacional. De cara a la temporada 2024-25, otras firmas deportivas no tenían tiempo de lanzar una línea en condiciones para la entidad azulgrana y se decidió hacer el máximo número de camisetas posibles de…",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261218/1004264508/barca-plan-venta-camisetas-marca-propia.html",
+      "fecha": "2026-12-18T08:59:11+00:00",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/16/6b226c3f5e6cb.jpeg",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia"
+    },
+    {
+      "titulo": "Endrick se 'saltó' al Real Madrid en Ávila",
+      "resumen": "Endrick soltó la bomba tras el partido entre Real Ávila y Real Madrid (1-3) de la Copa del Rey Mapfre. El brasileño dijo públicamente que quiere dejar el club blanco en este mercado de invierno. Una declaración que no fue fruto de un 'calentón'. El brasileño quería hablar y lo hizo.",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/real-madrid/20261218/1004264515/endrick-salto-real-madrid-avila.html",
+      "fecha": "2026-12-18T08:56:35+00:00",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/17/6b2459a9a0b71.jpeg",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia"
+    },
+    {
+      "titulo": "Los posibles rivales del Atlético en los octavos de final de la Copa del Rey Mapfre",
+      "resumen": "El Atlético de Madrid conocerá este viernes a su rival en los octavos de final de la Copa del Rey Mapfre . Un sorteo que se celebrará a partir de las 13 horas, y que volverá a ser condicionado para que a los equipos que jueguen la Supercopa le toque un rival de inferior categoría.La eliminatoria se disputará los días 5, 6 o 7 de enero. ",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/atletico-madrid/20261217/1004264395/posibles-rivales-atletico-octavos-final-copa-rey-mapfre.html",
+      "fecha": "2026-12-18T08:46:47+00:00",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/16/6b22f8edbb9dd.jpeg",
+      "competicion": "general",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia"
+    },
+    {
+      "titulo": "El Majadahonda quiere jugar los octavos en su estadio, sea cual sea el equipo de la Supercopa que le toque",
+      "resumen": "Este viernes el equipo madrileño del Rayo Majadahonda conocerá a su rival de octavos de final de la Copa del Rey,  rival que saldrá de uno de los cuatro equipos de la Supercopa de España después de que todos ellos hayan superado esta eliminatoria de dieciseisavos de final: Real Madrid , FC Barcelona , Atlético de Madrid y Real Sociedad . Esto es posible porque son solo tres los clubes de Primera RFEF que siguen adelante. Además del club madrileño están el Europa y Antequera.",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/copa-del-rey/20261218/1004264512/rayo-majadahonda-quiere-jugar-octavos-copa-estadio-sea-sea-equipo-supercopa-le-toque-vienes.html",
+      "fecha": "2026-12-18T08:44:15+00:00",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/18/6b24f2446e068.jpeg",
+      "competicion": "general",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia"
+    },
+    {
+      "titulo": "El Real Madrid sigue firme: Endrick no se va",
+      "resumen": "Endrick dijo públicamente en Ávila que quiere salir de l Real Madrid en este mercado de invierno. \"Yo quiero salir, quiero tener minutos, jugar... pero a ver lo que van a hacer. Tengo fe de que voy a poder salir y voy a poder jugar. Tengo fe en Dios y creo que todo va a salir bien. En enero o a final de diciembre quiero salir para poder jugar para así, poder volver a jugar a fútbol\", sentenció.",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/real-madrid/20261218/1004264509/real-madrid-sigue-firme-endrick-no.html",
+      "fecha": "2026-12-18T08:38:47+00:00",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/18/6b24eec011993.jpeg",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia"
+    },
     {
       "titulo": "Deportivo Madryn vs. Colón, por la final del reducido de la Primera Nacional: hora, cómo ver y probables formaciones",
       "resumen": "Luego de empatar en el choque de ida, Aurinegros y Sabaleros definirán el segundo ascenso en la Patagonia. Acá, todos los detalles de la revancha.",
@@ -166,7 +513,7 @@
       "tipo_contenido": "noticia"
     },
     {
-      "titulo": "Álvaro Benito señala el ejemplo para Endrick tras soltar la ‘bomba’: vivió una situación parecida y hoy es fundamental en el Madrid",
+      "titulo": "La reflexión de Álvaro Benito tras la ‘bomba’ de Endrick: el ejemplo que pone debe escucharlo todo el mundo",
       "resumen": "Álvaro Benito ofreció su opinión sobre lo ocurrido con el futbolista brasileño. Benito ejemplifica su situación con otro jugador del Real Madrid que vivió una situación parecida y hoy está triunfando.",
       "medio": "AS",
       "enlace": "https://as.com/futbol/videos/alvaro-benito-senala-el-ejemplo-para-endrick-tras-soltar-la-bomba-vivio-una-situacion-parecida-y-hoy-es-fundamental-en-el-madrid-f202612-v/",
@@ -184,28 +531,6 @@
       "fecha": "2026-12-18T08:30:00+00:00",
       "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2026/08/04/6a722aa74d81b.r_d.801-559-0.jpeg",
       "competicion": "general",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia"
-    },
-    {
-      "titulo": "Manolo Lama dice lo que todo el mundo piensa sobre la Copa del Rey: \"Es una vergüenza\" - SPORT",
-      "resumen": "Manolo Lama dice lo que todo el mundo piensa sobre la Copa del Rey: \"Es una vergüenza\"    SPORT",
-      "medio": "SPORT · Actualidad",
-      "enlace": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNeGZfbVhCUmhubTlKV214M0FBeEV4cWZfc1g3MVdCQnNiM0kxaVJXbTcwQUR2SFQ2dXFJVmdyR0hVbUZhMVZDUDZMbC04a3ZwNFlWRHJ4RUtYZ2FiSndSYjR3QzBKbnRxNzhZZjVSZndRcGwwWGxNcmhlQ004UHNsaHVtMzB3bkpCUjdMdmRuSmZwQdIBkgFBVV95cUxOVjZvdmxPRmloTDFVMzhlTHBhWEhiWmprX2RrU0pBU1VOT1h6cE9pN19EdkJYbWExZWxwemQxS1hiVTBtTGFycFhCVmlEMGxVU2p3UVlZM0hYU2kwWUNQclkxT2pWdENTUnhneDFMTUttbllaNmRCQzVYaXV0dUpBclM5NGR5M2NucW45b1l0NjBtdw?oc=5",
-      "fecha": "2026-12-18T08:23:39+00:00",
-      "imagen": null,
-      "competicion": "general",
-      "deporte": "deportes",
-      "tipo_contenido": "noticia"
-    },
-    {
-      "titulo": "Watch FSC 39 - London Live Stream Online | DAZN ES - DAZN",
-      "resumen": "Watch FSC 39 - London Live Stream Online | DAZN ES    DAZN",
-      "medio": "Bundesliga · Actualidad internacional",
-      "enlace": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNRTZHZFVjSlcwemQ0X3NVcTd5M3pEUXlHWGpmS1JiSDVQOWJOeDJzb3UwTXI0d0hJTGd4VTNGMUhabEVKNXFuVWkxWXhhOThVcnZTbzlZeW1LckVqUV9rTnY2VzkyTGlqQm13S1Mza21JQkRJcVhQTzRrM2pDQWpqSVZQaEloV2dKLWZKc0pn?oc=5",
-      "fecha": "2026-12-18T08:23:21+00:00",
-      "imagen": null,
-      "competicion": "bundesliga",
       "deporte": "futbol",
       "tipo_contenido": "noticia"
     },
@@ -331,28 +656,6 @@
       "tipo_contenido": "noticia"
     },
     {
-      "titulo": "Fútbol: LaLiga FC Futures 2026, en directo | 27/12 - RTVE.es",
-      "resumen": "Fútbol: LaLiga FC Futures 2026, en directo | 27/12    RTVE.es",
-      "medio": "LaLiga · Actualidad internacional",
-      "enlace": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQeDF5ZGhSZ0tCc2lteGtQaUZycEhvamNJLXY3bGF4M3dRV2trMDRWczBWWlRCM21lQUV2YWVidjVpRDQycGVLVzhlTUlRbVF5T3gwNEE1RjhLV2FPSXhSSkg5MDI1UjluZDZfazJ1MndKVXdSLVQ0OS1ybU1zX3N1bUV4YjJ2OExIa0E?oc=5",
-      "fecha": "2026-12-18T07:57:23+00:00",
-      "imagen": null,
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia"
-    },
-    {
-      "titulo": "La lucha por la Bundesliga contra el Bayern: por qué el Dortmund hace bien en no lanzar las campanas al vuelo - Goal.com",
-      "resumen": "La lucha por la Bundesliga contra el Bayern: por qué el Dortmund hace bien en no lanzar las campanas al vuelo    Goal.com",
-      "medio": "Bundesliga · Actualidad internacional",
-      "enlace": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxQT3VOLVpwNDBBNl9yanZ3S1dtMjVFWF9NeldqUVFmb3IwcUhzbDBVWnMwLUt1UzBOY2VPWGozQmU2aGV6Z001d0gtRGJaMnNhQnJnMUY5S2xQX3ZoaEp2RVVKLXo5Mzg4cjRkR3NQV3drMHNyblZhQ0FjbjVVZnpvUHRUWUJfczdlZGpHaUpabjRjLVRVV19jU2FJaG00c09lT25wNnNjWGxwbEpjNHlWbWlraTBKZ0RwRXhjMEVKdFhSV1gtbjBISnMzTTBONWZ3eHRpa1VRTGZwVDBWbW5xNExOdlhqU2pfOUJBcm5sdFotX00?oc=5",
-      "fecha": "2026-12-18T07:50:33+00:00",
-      "imagen": null,
-      "competicion": "bundesliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia"
-    },
-    {
       "titulo": "Robert Moreno, presentado con su nueva selección: \"Basaremos nuestro fútbol en avasallar al rival\"",
       "resumen": "Robert Moreno apostó este viernes por un estilo agresivo y \"que avasalle al rival\", en su rueda de prensa inaugural como seleccionador permanente del equipo nacional de Corea del Sur. \"Corea (del Sur) es un equipo excelente y fuerte, y considero que un conjunto así debe practicar un fútbol que tome la iniciativa y que avasalle al rival. Ese es el fútbol al que aspiramos\", dijo Moreno a la prensa, en declaraciones recogidas por la agencia surcoreana de noticias Yonhap.",
       "medio": "Mundo Deportivo",
@@ -360,17 +663,6 @@
       "fecha": "2026-12-18T07:47:20+00:00",
       "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/18/6b24e3e58ecfa.jpeg",
       "competicion": "internacional",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia"
-    },
-    {
-      "titulo": "Robert Moreno y su nuevo reto como seleccionador en Corea del Sur: \"Quiero avasallar al rival\" - MARCA",
-      "resumen": "Robert Moreno y su nuevo reto como seleccionador en Corea del Sur: \"Quiero avasallar al rival\"    MARCA",
-      "medio": "LaLiga · Actualidad internacional",
-      "enlace": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQemh5Y0hSNXNjaTIwVF9DRXpYYlk3RTVQVHdBTEV0WGNDWG1MTXdXNmJlQVU2MjZMWEdHcmlRTjB5R1pHOFNOOHhsbjUxU09TUmppbnNsSGluQUtEV0NkYWNtOElxdWk5Rk15dU9JSEt6aC1JRVFEaERwcllUXzkxcjFpTkoyeWhSbzBpWFFjYm55TWV1R2d4SDFiV0JJLWpWRVEzUjVMYmRYbEE4ZTlWZDJjZjlEb3fSAbcBQVVfeXFMTndaMllhOGVGa3JqMldNUmk3QloyTFpPY0F3VGhBZjUyZldaVlR1OWJpQVNzRjlZOXFBT1FnZGtsUnU0T20yVDBWUy13RHJPa29JY1p5ZWkzREh2RVpyVkFzcVlycWIxR3dOWWFfZ00xUkZpaTlJR05EZnpxeGEySzUyUExvNnFBSzJwYXFrVy11eTlwV192cDBkZkhqMGJUOXhldjUxV2M4dVhYWXlRbS1KdVFRM2dR?oc=5",
-      "fecha": "2026-12-18T07:44:00+00:00",
-      "imagen": null,
-      "competicion": "laliga",
       "deporte": "futbol",
       "tipo_contenido": "noticia"
     },
@@ -408,17 +700,6 @@
       "tipo_contenido": "noticia"
     },
     {
-      "titulo": "Se va uno de los tertulianos más emblemáticos de 'El Chiringuito' - SPORT",
-      "resumen": "Se va uno de los tertulianos más emblemáticos de 'El Chiringuito'    SPORT",
-      "medio": "SPORT · Actualidad",
-      "enlace": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQbW5qZy1GbmYzNm5OWVBxYXpSSHY0SU95dzJ6WEZncmNXTWFzdGl6NGJxbGk2R19kSnhMNFIwMlU0c3g1a04zcl80YTVUTUphZ3hwNmJfalRkOUkxT1ItS2psSDR5bjBpR09XRmJaeVU1dmktNlFYWkIzZTJqZlRvQ24ySGtFTVFVSjBqaWZNc1ZWTjVO0gGUAUFVX3lxTE81TVM3aldXVF9NZEJ3ZGhkNEZGTFI4MWtJNTU4VUNHYzQ5eHdpWEY0VEVqcE9hcFNjZDdMb254aVR1eERLRzlDTWZCV2o3dmJadGU4RUludW5HYjZfUXNKQnJIQVNPUmV6bFNoRHA3V1B3MDZ1MW9VUWJEOXVvam05Q1VLWTkzZkxGTjJ1c0RFcXFaNWs?oc=5",
-      "fecha": "2026-12-18T07:35:37+00:00",
-      "imagen": null,
-      "competicion": "general",
-      "deporte": "deportes",
-      "tipo_contenido": "noticia"
-    },
-    {
       "titulo": "¿Por qué ha pedido Endrick salir?",
       "resumen": "El brasileño tiene sus motivos. Cree que mostró su valía en Lyon y ahora se le está cortando la progresión. El ambiguo papel de Mou, clave.",
       "medio": "AS",
@@ -427,39 +708,6 @@
       "imagen": "https://vdmedia.as.com/mcv/diarioas/multimedia/20261217/1250938_224248_video_1200.mp4",
       "competicion": "general",
       "deporte": "futbol",
-      "tipo_contenido": "noticia"
-    },
-    {
-      "titulo": "El Madrid cierra la puerta a Endrick: \"No hay tema\" - SPORT",
-      "resumen": "El Madrid cierra la puerta a Endrick: \"No hay tema\"    SPORT",
-      "medio": "SPORT · Actualidad",
-      "enlace": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQX2pUVVVuYVd0UmpZSWMyWmEzM05sWjRfWE9fODg2RDFQSmd0Y1JHazhWREdNNVpKX1cyUm9DVVowMzdaa0RrcEJELXNtb2Y0SG9vYmZmUURTYUF0OXZaQWVSOWlUTEIxWFF4QldmdmQxbGNsbzBtSmtLR3o4ejdfVjhUQlhWMFBCS01qZ3pRV0vSAZABQVVfeXFMUG0yRnEtVEpHUGtaVTgxLUY1bTdZa0xFeGZabkwza0Q4Yk1OUW82LVNUQTNFUk41RUU0aVdxTzYzVjlzRUFEZWFuOFdOSUxtZk5hdVVWUW42Ujh3endJSy1uSW9CSktyTDZaOXdydmVJOU5Qa3pCV25wWlRuQnRPT1JETlF6YW9OSEZjUjZ3cGFG?oc=5",
-      "fecha": "2026-12-18T07:30:59+00:00",
-      "imagen": null,
-      "competicion": "general",
-      "deporte": "deportes",
-      "tipo_contenido": "noticia"
-    },
-    {
-      "titulo": "Jornada 17 de la Liga: horarios, resultados de los partidos y resumen - EL PAÍS",
-      "resumen": "Jornada 17 de la Liga: horarios, resultados de los partidos y resumen    EL PAÍS",
-      "medio": "LaLiga · Actualidad internacional",
-      "enlace": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNNnRZN0pWRWQyQVMxeHpSdGYyRldobmJKekpsdG1kczhCMk5Vd0xqNFhpajRyUWptR3V1VG9Ja2ZPU2x2ai1SYnVGNzRodE5pRUxXSEd0NC1SM1d3M2VaVUs0bkVMWVBhV0FxenJ6ZjVBVnZ6MThPWGQtTVFpdUVJZTNfMVgwWjdoczdadG1OTUJ3eEtET1NRc0QyWEtBSVhqSTlTdEhpYl9teEp2cEt5ZVNRNi1oVk1sNHfSAc4BQVVfeXFMT1cxaEpLeU1ycFV5cWZ1SVZSUkNjenB5MmtHY1VlcFJUVG8zeEFMUW9QTnJqcEswanQ4bjRpVURpbVlwaTlmeEIwbGtLVkQ3cEd5eE1QYjlqc25ydFhrUHZha1dKNjM2cWR2VTlkSU9ZV2Vha0VFUXVwckJSYzBPUXFiRkpZUGtUcHRZMWJuTE9wWV9BdWNXWnk4bzhYc2huYkx1UDY0Wkpaa2I0QVVwYlpBVVVCZkwyX2RSSkh3Mi01WW1uTUl5alBrc2RqUXc?oc=5",
-      "fecha": "2026-12-18T07:30:00+00:00",
-      "imagen": null,
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia"
-    },
-    {
-      "titulo": "El Manchester United se olvida de JJ Gabriel con el hijo de Wayne Rooney - SPORT",
-      "resumen": "El Manchester United se olvida de JJ Gabriel con el hijo de Wayne Rooney    SPORT",
-      "medio": "SPORT · Actualidad",
-      "enlace": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPUTctSHRNVkdIZnU3MjlXa3BiUVpTVDBqdkpmVTg2Y190eWRqMW5haXpocEV2WDMtd2U5S1dDZGxLMmJsNEM1UU9rQ1FiaEVVajh6LVVLaGxFZU5KUFdVbHRiQjR3SEJQNVBQZ0pKQVJub0wwV2FWanJoMlEzYkdPbmk2T0FsLXNGeVNaM3JENUYzNEdSRWFHMtIBmAFBVV95cUxQZXdKcWI3Q3VHWnZPOHpZVVBvUHZkWnppR2doZXhsbzFXNjBkcWdpZlRuMU16Z2hmVGwyZ1p3RTdPTUVxcVUwNU5JYVRPQ2x0LWJYbWVncklxMjhTdFpKTEp2WWY4VFhhOGpjU1Vmb1poZ2N3LUkzWE1mZ2Jzd3BBMHV2Z1BaWk1QQUNzMVRkYzNPSlJHejlPVQ?oc=5",
-      "fecha": "2026-12-18T07:26:36+00:00",
-      "imagen": null,
-      "competicion": "premier",
-      "deporte": "deportes",
       "tipo_contenido": "noticia"
     },
     {
@@ -529,17 +777,6 @@
       "tipo_contenido": "noticia"
     },
     {
-      "titulo": "Mercado de fichajes, hoy, en directo: última hora de FC Barcelona, Real Madrid y todas las altas y bajas de las grandes ligas - SPORT",
-      "resumen": "Mercado de fichajes, hoy, en directo: última hora de FC Barcelona, Real Madrid y todas las altas y bajas de las grandes ligas    SPORT",
-      "medio": "SPORT · Actualidad",
-      "enlace": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNT05EX250SlZiNExBRzNNTEIwY0Q2ZWpFamhMTVNmakcwMlJhRUxxcVhiMmJfWi0tOFk2MDBsZWg0eF9PV0E5ZThZYUN0NFY2ZlVJdDExaThQaTBadVIteVdidEJlQTVGOFlzc1A5dG9kZnh2U0ZZdWF0cjBGNl9xVnd3N2Qwb191bENqZWt4a2ZPWmplSDZlWl9YRdIBmwFBVV95cUxNWGw1YkQ4TXQzZ1lKRjM3MTI3aVdPaEpWOG83amloa0paVmx2UmdaVmI5OGhVVUZsSGl3NS1wRVA4aEtZNXA3S3pCWm54R3N0RTFZUVVYc214R29ITWhRVnY0SE5VN2ZWeU5oeG90NmFIX2FzdGtsSlVEMjAxbGU3QTBCYldzUWd0Q1Z5a2tjN1hTemZpNkVOQkZoUQ?oc=5",
-      "fecha": "2026-12-18T07:09:05+00:00",
-      "imagen": null,
-      "competicion": "fichajes",
-      "deporte": "deportes",
-      "tipo_contenido": "noticia"
-    },
-    {
       "titulo": "Mercado de fichajes, en directo: rumores, altas y bajas de LaLiga, Premier, Serie A...",
       "resumen": "Sigue en directo las últimas noticias sobre el mercado de fichajes del 18 de diciembre de 2026: bajas, altas...",
       "medio": "AS",
@@ -557,17 +794,6 @@
       "enlace": "https://www.mundodeportivo.com/futbol/laliga/20261218/1004264479/12-enero-conocera-nuevo-vicepresidente-laliga.html",
       "fecha": "2026-12-18T07:05:38+00:00",
       "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/18/6b24daf7211c1.jpeg",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia"
-    },
-    {
-      "titulo": "El 12 de enero se conocerá al nuevo vicepresidente de LaLiga - Mundo Deportivo",
-      "resumen": "El 12 de enero se conocerá al nuevo vicepresidente de LaLiga    Mundo Deportivo",
-      "medio": "LaLiga · Actualidad internacional",
-      "enlace": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOWHViRUtWNkMyaEVRRDRWZGNPNmEtb3dSUmRsanpXdUlieTdYNkZrQmM4T2NLWHY5T3ZWdmdKb3Eta1cta01CRlRkMVZHODYzRXg0LWh6c1N4Zkc2TUM0WEhCOGJHZkZWWlozNFdSZlpDSGUwN1VHc255ZlBHV1VUUk1SRTRrcEFYTzdmVDlmQ21uZFlJeFBJMXNlbHNQLTRKc0pyUTl6Y0NHRUItWlZTY3FwWGNMQQ?oc=5",
-      "fecha": "2026-12-18T07:05:38+00:00",
-      "imagen": null,
       "competicion": "laliga",
       "deporte": "futbol",
       "tipo_contenido": "noticia"
@@ -628,17 +854,6 @@
       "tipo_contenido": "noticia"
     },
     {
-      "titulo": "Copa del Rey 2026-2027: pichichi y máximo asistente tras la jornada de dieciseisavos - La Vanguardia",
-      "resumen": "Copa del Rey 2026-2027: pichichi y máximo asistente tras la jornada de dieciseisavos    La Vanguardia",
-      "medio": "LaLiga · Actualidad internacional",
-      "enlace": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPVFhuTWVYOEwwVl9VZmEyTUFJZ29pRWFiQnM3T0hoVkVNYl95WWZWQlpfUVFrQWY5ZVNLWUhYM2x5SThNeXRNaXZ5QVM1VTJ4UHRtZjlQTlpUeENEUFpvT0dUZGROSVpFQjBaa01WY1ctQmpEX2RWeTNEbkRVVC0wcUJDYXplamlyTHo5QWFqQlJVdWE5UHhraXNaQ2pOU2p1TzJZV2ZJV2Q3TE1FTTZvU2VpLUhBYm9URWp0WWtSZw?oc=5",
-      "fecha": "2026-12-18T06:30:00+00:00",
-      "imagen": null,
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia"
-    },
-    {
       "titulo": "Jokic admits being ‘sad’ over Gordon’s exit: “In our family”",
       "resumen": "Reacting to the departure of Aaron Gordon, Nikola Jokic calls the trade a shock and cherishes their memories The post Jokic admits being ‘sad’ over Gordon’s exit: “In our family” appeared first on Eurohoops .",
       "medio": "Eurohoops",
@@ -647,17 +862,6 @@
       "imagen": "https://images.eurohoops.net/2023/02/b0445e8e-aaron-gordon-nikola-jokic-625x375.jpg",
       "competicion": "nba",
       "deporte": "baloncesto",
-      "tipo_contenido": "noticia"
-    },
-    {
-      "titulo": "Posibles alineaciones del Valencia CF y Espanyol en la jornada 17 de LALIGA - El Desmarque",
-      "resumen": "Posibles alineaciones del Valencia CF y Espanyol en la jornada 17 de LALIGA    El Desmarque",
-      "medio": "LaLiga · Actualidad internacional",
-      "enlace": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQUU1DNG1YenlaRVloQ3hra2JyT1k4ZnE2Ykk2M2Z1bVc1blV4Y19ScmF6aDVEVlVycVhjV3JacURRUmlhcXNIcmh5Z2o1bUthMXNRQldMMWlFX0YxdWViOERUc20xdkRCYlBqaEJoQnpfeTJzc2FsVW5ES2VYT3BuWmd0dUpQbE5DXzJrUEhmREJLNjF1ZjVqS2lwUkVqOGYtQ2QwWjk3ZDVuNjdaeXNweEM5SE1zdw?oc=5",
-      "fecha": "2026-12-18T06:17:46+00:00",
-      "imagen": null,
-      "competicion": "laliga",
-      "deporte": "futbol",
       "tipo_contenido": "noticia"
     },
     {
@@ -683,24 +887,13 @@
       "tipo_contenido": "noticia"
     },
     {
-      "titulo": "Partidos de hoy de fútbol: horario y dónde ver por TV - Mundo Deportivo",
-      "resumen": "Partidos de hoy de fútbol: horario y dónde ver por TV    Mundo Deportivo",
-      "medio": "LaLiga · Actualidad internacional",
-      "enlace": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNZm1ZZUtZeTRpSFExUFF1clUyRDBKalhoMjRjVFJXOWZwbnZWQko5bjZuNnNFWG85Wm5UajZTdDhpcHg2dUJQRTdJbnB3V3JDSGJ4ZjN0Tmhud3MxYVZtNXVieHR0ZWU3N3haWFJNLXRGczJTTWQ4QzRaU19NSkJDTU5pM1VLOU9aNFFaTmFINm5QRXM4OVBySV9KbHRMMWlqUllQYUJBR04wdw?oc=5",
-      "fecha": "2026-12-18T06:05:00+00:00",
-      "imagen": null,
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia"
-    },
-    {
-      "titulo": "¿A qué hora es el sorteo de los octavos de final de la Copa del Rey 2026/27 hoy? Horario, equipos clasificados y dónde ver gratis por TV y en directo - SPORT",
-      "resumen": "¿A qué hora es el sorteo de los octavos de final de la Copa del Rey 2026/27 hoy? Horario, equipos clasificados y dónde ver gratis por TV y en directo    SPORT",
-      "medio": "SPORT · Actualidad",
-      "enlace": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOQ0xfbU5CNm9oNURSS3FuSDVLcjZLYTY3RlNKUktUb1J2VG02RXNtOEVwS1dET0pGbFRtV08tT1RYX1Bka203WVVQTjZlQkRYQVJpcGFkWTJvYVNjamw5RWliZURram5aLTdVc0JPc3g1NHZHOE80VHJtZVh5N0NXRk5hSjdmM3RpczBBM1JNVVdrQW_SAZMBQVVfeXFMTTNMczNkaTdzWDlZZDNJSzNFZnFGZklqSi1nRndCRnVqVXpqWGhLQVNYazdBX3VjUjRaQTNNZXZtQ2ZlTU9CUnNKRVlTTnpzeU1PTGJYNVA0TzdPWG0ycGtWdXNSZ21HOTJEQjJwYTBiRGRmSkV2S04zOW1UTnBjck9Wakozc3d1WmFHSFVsbWhRRnc4?oc=5",
-      "fecha": "2026-12-18T06:00:48+00:00",
-      "imagen": null,
-      "competicion": "general",
+      "titulo": "Swim England delays historical safeguarding review after missing cases",
+      "resumen": "Swim England widens a review after cases missed include a coach who had sex with two teenage girls.",
+      "medio": "BBC Sport · Deportes",
+      "enlace": "https://www.bbc.co.uk/news/articles/cm2l5pv8zg7ro?at_medium=RSS&at_campaign=rss",
+      "fecha": "2026-12-18T06:14:58+00:00",
+      "imagen": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/2c37/live/b090d4d0-f3c3-11f1-aa6d-cfaee771ca81.png",
+      "competicion": "deportes",
       "deporte": "deportes",
       "tipo_contenido": "noticia"
     },
@@ -782,193 +975,6 @@
       "tipo_contenido": "noticia"
     },
     {
-      "titulo": "Damm y Europa van siempre de la mano",
-      "resumen": "Con motivo del 150 Aniversario de Damm , representantes del Club Esportiu Europa y de la cervecera celebraron un encuentro institucional en la Antigua Fábrica Estrella Damm de Barcelona.",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/20261218/1004264346/damm-europa-siempre-mano.html",
-      "fecha": "2026-12-18T06:00:00+00:00",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/17/6b2420c343259.jpeg",
-      "competicion": "general",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia"
-    },
-    {
-      "titulo": "Los octavos de final de la Copa de la Reina arrancan este viernes",
-      "resumen": "El Deportivo A Coruña-Athletic y el Badalona Women-Sevilla darán este viernes por la noche el pistoletazo de salida a los octavos de final de la Copa de la Reina , que se disputan a partido único.",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/femenino/20261218/1004264308/octavos-final-copa-reina-arrancan-viernes.html",
-      "fecha": "2026-12-18T06:00:00+00:00",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/05/17/6a08ef4934283.jpeg",
-      "competicion": "general",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia"
-    },
-    {
-      "titulo": "Una derrota del Barça en 30 años ante la Real Sociedad en casa",
-      "resumen": "El FC Barcelona cerrará el año 2026 enfrentándose a la Real Sociedad en el Spotify Camp Nou. El partido contra el conjunto txuri-urdin pondrá el broche de oro a un 2026 notable para los azulgranas, que conquistaron LaLiga y la Supercopa de España. En caso de que los culés puedan ganar este fin de semana, el Barça arrancaría el 2027, como mínimo, a ocho puntos del Real Madrid , siga gana el duelo ante el Deportivo este domingo.",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261218/1004264179/derrota-barca-30-anos-real-sociedad-casa.html",
-      "fecha": "2026-12-18T06:00:00+00:00",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/17/6b23caadeaed9.jpeg",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia"
-    },
-    {
-      "titulo": "Flick tiene su ley",
-      "resumen": "A la hora de la verdad Flick no busca quedar bien con nadie. Si Joan Garcia está listo para jugar pues será titular en la Copa también, independientemente de la ley no oficial que impone la idea de un segundo portero para esa competición. Y si le preguntas por más minutos de Gabriel Jesus responde con estadísticas de Raphinha sin herir a nadie. El técnico alemán empleó firmemente en Zaragoza una manera de actuar que dejará sin efecto de sorpresa cualquier próxima alineación en el tornero del…",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261218/1004264051/flick-ley.html",
-      "fecha": "2026-12-18T06:00:00+00:00",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/images/default.jpg",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia"
-    },
-    {
-      "titulo": "Joel Embiid shines with 30, declares 'I'm not getting traded' after Sixers' win - ESPN",
-      "resumen": "Joel Embiid shines with 30, declares 'I'm not getting traded' after Sixers' win    ESPN",
-      "medio": "ESPN · NBA",
-      "enlace": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQX1ZwWTdZcEFCTzV2QXQ1RHJ3RDhCUldhR0NFLUd5WTZoZHhsZ1BJdVVWVFgzalpaV2U1YzNrN0c5YUdveFdYcFdwV05RczRpbjVIR2swTzg5QTVuLVhGa0N5eV9CemFuTVFMVTBwb0JlSzE4YUtPUnFuVkRYZmxBUjBmTW5kMGJxQ2tKa1hWTGtXMXMtbkFHaERoVQ?oc=5",
-      "fecha": "2026-12-18T05:57:29+00:00",
-      "imagen": null,
-      "competicion": "nba",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia"
-    },
-    {
-      "titulo": "Netflix confirma haber llegado a un acuerdo con FIFA para el Mundial 2030 y 2034: su mayor apuesta deportiva y la más costosa de su historia",
-      "resumen": "Netflix confirmó haber obtenido los derechos de transmisión en Estados Unidos de las dos próximas Copas del Mundo de fútbol, en 2030 y 2034, en el marco de un acuerdo con la FIFA que rondaría los cuatro mil millones de dólares (3.000.725.000 euros). El gigante del streaming precisó que el pacto abarca los derechos de transmisión en Estados Unidos, tanto en inglés como en español, y que los 104 partidos de cada torneo se emitirán en directo. ",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/mundial/20261218/1004264467/netflix-fifa-confirman-haber-llegado-acuerdo-mundial-2030-2034.html",
-      "fecha": "2026-12-18T05:49:24+00:00",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/18/6b24c8cfd43c0.jpeg",
-      "competicion": "internacional",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia"
-    },
-    {
-      "titulo": "La Real Sociedad conoce hoy su rival en octavos con alta probabilidad de que sea un Primera RFEF",
-      "resumen": "La Real Sociedad conocerá este viernes su camino en los octavos de final de la Copa del Rey 2026-27. El sorteo tendrá lugar a las 13:00 en el Salón Luis Aragonés de la Ciudad del Fútbol de Las Rozas, en una cita en la que el conjunto donostiarra volverá a partir con ventaja en el reparto de cruces.",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/real-sociedad/20261218/1004264422/real-sociedad-conoce-hoy-rival-octavos-alta-probabilidad-sea-primera-rfef.html",
-      "fecha": "2026-12-18T05:40:00+00:00",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/16/6b22f4a65dcdf.jpeg",
-      "competicion": "general",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia"
-    },
-    {
-      "titulo": "Una 'mini palanca' para el Barça con las camisetas - SPORT",
-      "resumen": "Una 'mini palanca' para el Barça con las camisetas    SPORT",
-      "medio": "SPORT · Actualidad",
-      "enlace": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNM0xaMW9zaEtrTkNDdTlVSTFNSWxQcW5YbGxMX0hkUGlOYmRVYy00SUh6Q0pKdHEzZC1BV2J0cjAxazNVTW5RRUZkdlJ6UGZzM2ZsS3FZVG10ZENXZmpDM29DcVBOSmhKOWt4UU43cnB5RmoyNXlfM25aamVWTThsY29zTQ?oc=5",
-      "fecha": "2026-12-18T05:30:39+00:00",
-      "imagen": null,
-      "competicion": "laliga",
-      "deporte": "deportes",
-      "tipo_contenido": "noticia"
-    },
-    {
-      "titulo": "Luis Enrique encuentra oro: el fichaje del PSG es Quentin Ndjantou - SPORT",
-      "resumen": "Luis Enrique encuentra oro: el fichaje del PSG es Quentin Ndjantou    SPORT",
-      "medio": "SPORT · Actualidad",
-      "enlace": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQaUl2dVhYdE4zQzBpMm5mYlFkMnpUUXg5Y0lmVzN6a3hRQ2w0VndGWERXREtaM1JsSDdsWmZJbV9YOUFGT1hxbk96WXRkTlZWV3RnUVhrY1NnN0FSb2piZWkyNk4xS0pnR3RsUzBJQXhxR2R6MnlFNW1HUlk4XzZrM3RDZ2hSTGxhVi1TeXJRZC1oVUdTV0t3YTVqUXdPSlHSAZ8BQVVfeXFMTXRTek5sMGJMRHdaVDN2bU1uOWwxckRaWThISTJPeTdmZFdQbnNCLVhXaTZDaDdaald3eFQ3NC1ibkFXeXptQkJlMlNGYkFzM1NDTG5md2twZ3F3eEoyOERhZnhSRlhvTFZtNkJjcTl5a21BNFItU3dMVmtBYmd6RXJSSU04em1XRmswN1daUkp2SEpCZ3E1a2pxaTlHemRv?oc=5",
-      "fecha": "2026-12-18T05:30:38+00:00",
-      "imagen": null,
-      "competicion": "fichajes",
-      "deporte": "deportes",
-      "tipo_contenido": "noticia"
-    },
-    {
-      "titulo": "Nijstad reconoce contactos con el Barça y se deja querer - SPORT",
-      "resumen": "Nijstad reconoce contactos con el Barça y se deja querer    SPORT",
-      "medio": "SPORT · Actualidad",
-      "enlace": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQejFZci0yaWJ2V3kwZEtCYU84Y1RwdVBsNlY0NUduMVViUnFIUlRwY2U4UUhRSl9BMTNaR0M4WkhnRjZiMzBSdGZCak9xZjFMOWNiMW9qS3V3aFY1S0duUFpGSFA1N1hoeG9INVhXajlGXzBYSklzNlFlWG53SklSc1NIVW5UazFrTExrUFJHbDZiVVB3V3hIMS10SnhocEFmNnFR0gGjAUFVX3lxTE12OXdtUDF0a2VjRWQ3d1pQdXZNdkJLSEpMM2hGRFk0QnBXSjBIRUZyYWJXOUdma3RGdkY1aWNhZlJyMUZ5Q0pPeC1TOUwxYkVoYlhiUjI5NlktenZ1dThJNXpKM3pTYnZBU1dfT3Q5OEdMUmd0Z0p0Tl9CLWtZRjZZbW9KTjRsMFB6MDgtTDVIUi02NmthNnhnNWQycHItUDVJNlE?oc=5",
-      "fecha": "2026-12-18T05:30:38+00:00",
-      "imagen": null,
-      "competicion": "laliga",
-      "deporte": "deportes",
-      "tipo_contenido": "noticia"
-    },
-    {
-      "titulo": "Hansi Flick tiene un dilema con Pedri - SPORT",
-      "resumen": "",
-      "medio": "SPORT · Actualidad",
-      "enlace": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQcm02OWQ3UVdCalQzUUYyZkJQbFgyNTh2WVRPeFlPUGtQeG5aTllVMzJWRkVvMUR0SHIxX1J5U2tyME50amlhSHVJYUUzLUFWVWlHaS14S1ladVBNLWI4YjE1S19qZHhxRTdJbl9rcDJHNy1nbm1ySGVCUDFPVVZMZkw2aWpxTEQ5YXVUbFlERVMyN1ZfNFk5bkVCbFN1RGM?oc=5",
-      "fecha": "2026-12-18T05:30:38+00:00",
-      "imagen": null,
-      "competicion": "general",
-      "deporte": "deportes",
-      "tipo_contenido": "noticia"
-    },
-    {
-      "titulo": "Pau Bergés, el 'Gerard Martín' del Juvenil B que ya ha debutado con Belletti en el Barça Atlètic - SPORT",
-      "resumen": "Pau Bergés, el 'Gerard Martín' del Juvenil B que ya ha debutado con Belletti en el Barça Atlètic    SPORT",
-      "medio": "SPORT · Actualidad",
-      "enlace": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNZk94bFdUVTdodU9zUnJ0SWdsQ05jRFdrY2hPeW5SdkVUYktWSXlQM0hXd01ibEtqVDJLc1QwYk5jcXJGck1VWmpVZEpZZGZIbGlYeWhpaUJFSGRIYkRVNF9Vemc4b0s5SS00ZElQZGJRUGg4OW1CT2p5RkhLZzlfMzY5WHhxMC0zQ3ZRa0ZMUmhpSlhQWU8zV9IBmAFBVV95cUxPYmJsTHdUaEtkZmpHWnByNGRjYzhEZjRvY2t0eFVzekxjRVhsb0xYcGRxeUVmdHBXeVlydmdKMVhlLWtmdU15cVp1MXB6alhQVFBkWkZpM2R1bVpsSzBYaGthWlpCX3F0NDVobm9JcFNZSTNwV1R4blJvaGJDRFBNa2hOUDl5N0ZEU191VmdTWDdpMm9CeFdVYQ?oc=5",
-      "fecha": "2026-12-18T05:30:36+00:00",
-      "imagen": null,
-      "competicion": "laliga",
-      "deporte": "deportes",
-      "tipo_contenido": "noticia"
-    },
-    {
-      "titulo": "Enzo y Luca Pérez Carrasco: los hermanos de moda en La Masia - SPORT",
-      "resumen": "Enzo y Luca Pérez Carrasco: los hermanos de moda en La Masia    SPORT",
-      "medio": "SPORT · Actualidad",
-      "enlace": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPVkFLMVZhZ25oNm5PYnZNUlhvcXZ1YlpPYVd5UGhZYTFnN19KenNjYjd3SG5LbW5PWGNhR1gxUjFrcVVCRTQzNlBkbjRJZUFPcG1NaU42OWlCVGZaYU1kZGhhQTV3VUdZdENsU3JtQWQtYUVacTJwUlE0ZEt2UV9yejdTY1JPeVRGeTN2NjR6V0FrLVZMTWxKYmNn0gGaAUFVX3lxTFBjbldfMU1XeUdPU3BiZ1pSZnRsNlgyOE94SkdkZHlCd2hzS0xiTGF6T2M5MHFSNnVIUlJqOW9EdktIaHZwRnB3ZXhGTnI3SGhWYWNvOE9aY2hrang1VW84QldtU1Q4TUlseG9ReG5OeHlJVWE5Y2VlTlJYamV3c243SlV0RFl6RWVUT3BHRzlVRkNfaWhxYmN0aFE?oc=5",
-      "fecha": "2026-12-18T05:30:36+00:00",
-      "imagen": null,
-      "competicion": "general",
-      "deporte": "deportes",
-      "tipo_contenido": "noticia"
-    },
-    {
-      "titulo": "Los inventos de Flick y los dineros de Laporta - SPORT",
-      "resumen": "Los inventos de Flick y los dineros de Laporta    SPORT",
-      "medio": "SPORT · Actualidad",
-      "enlace": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOWlpJejZsRnVNbzZuZGU4T1VTaE9lMzNUUDBGc1JIeU4xZjNRVlpkZnpuNC1KbkotRlFrZVNWZF9DSjMyM3pKMExBRzJDSU9jS18yNUUweUs0VUZTLWxiOVRjUHRqZ3NYUkNiaHRLYzJsb21MdnFTaVVkZkZXaTl0THZzSFBBVEJJ0gGIAUFVX3lxTFB6SjJWNjNYNFhzLTlBNjA3bjVUZHZxem5OYm9xZmRoT2pFV05nT3Juc3NGS0E1Ym1JSERYYUgxM2drVVp6a3FNcjJiUDlkNHpZaDloeDlCeUM2QXNyRjEwNmUyMGktOHhnRXJBd2N4YVkzN3QyOWtIYW9oaDR1VWlOS24zMFpzbGU?oc=5",
-      "fecha": "2026-12-18T05:30:34+00:00",
-      "imagen": null,
-      "competicion": "general",
-      "deporte": "deportes",
-      "tipo_contenido": "noticia"
-    },
-    {
-      "titulo": "Estadísticas del partido Hawks 122-115 Nuggets (17 de Dic., 2026) - ESPN Deportes",
-      "resumen": "Estadísticas del partido Hawks 122-115 Nuggets (17 de Dic., 2026)    ESPN Deportes",
-      "medio": "ESPN Deportes",
-      "enlace": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1jeHkzc3ZVSklXUUpUZGhSeVpaSE5ib0pxc0pMMjNiellVYnRWaVpxMHVYb2pfcm5fNmJVYU1mWTJrSkdnNllKaEJOZzZPSGw5dm1ELTkwemlLeVVGQkZvM1E2UlVKUVRVSnJjQVdEYTJreWJoMkRrbHd3?oc=5",
-      "fecha": "2026-12-18T05:21:11+00:00",
-      "imagen": null,
-      "competicion": "deportes",
-      "deporte": "deportes",
-      "tipo_contenido": "noticia"
-    },
-    {
-      "titulo": "Belletti, pendiente de la enfermería antes de vacaciones",
-      "resumen": "El Barça Atlètic disputará el domingo el último partido del año en el campo del colista, el Calamocha . Tras el trabajado empate ante el Reus, en el que el filial azulgrana compitió toda la segunda mitad con uno menos, el conjunto de Belletti quiere ganar para no dejar escapar al Espanyol B , líder con dos puntos más.",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261218/1004264317/belletti-pendiente-enfermeria-vacaciones.html",
-      "fecha": "2026-12-18T05:10:00+00:00",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/17/6b241526cc055.jpeg",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia"
-    },
-    {
-      "titulo": "Hawks 122-115 Nuggets (Dec 17, 2026) Game Recap - ESPN",
-      "resumen": "Hawks 122-115 Nuggets (Dec 17, 2026) Game Recap    ESPN",
-      "medio": "ESPN · NBA",
-      "enlace": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE8ya3ZyZWNld245QWZGMHU1VHN0R2dEbHNINThXM0xtRUFiY1U4akRBYTFiSGgzTVBGbm1scU81VkU5RmpRbHFxWG16RGVaUTBnYUJsSmtuNXk2ZGs?oc=5",
-      "fecha": "2026-12-18T04:52:30+00:00",
-      "imagen": null,
-      "competicion": "nba",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia"
-    },
-    {
       "titulo": "NBA expansion draft rules for Seattle, Las Vegas arrival",
       "resumen": "A new NBA proposal lets teams protect full rosters using second-round picks and ends contract waivers for incoming expansion teams The post NBA expansion draft rules for Seattle, Las Vegas arrival appeared first on Eurohoops .",
       "medio": "Eurohoops",
@@ -1013,61 +1019,6 @@
       "tipo_contenido": "noticia"
     },
     {
-      "titulo": "Videos & resúmenes: FC Bayern vs. Bremen - Bundesliga 26/27 - FC Bayern",
-      "resumen": "Videos & resúmenes: FC Bayern vs. Bremen - Bundesliga 26/27    FC Bayern",
-      "medio": "Bundesliga · Actualidad internacional",
-      "enlace": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNdDM4OWxiN3VqQVJnWlNyTWI2dlNlODVzamhmRTAzVTV2Q1RJRUZLSjdvZTNhNnRBaXhrcEpUNFprVXZ2UWVsUVJ6ZFVNM25DeUV1UXZtdG5fMkhlekdCNS14eEF6Z2h5MnRYU1FYSWQtNlkxZzVuUTE1X1JfX09tOGRXbTJnUXIybkx2cGR0bjBtZ3N6cDVYcFNCa0tQNHZaT3F6VFZCQTM5cjg5a0FxS2xEWQ?oc=5",
-      "fecha": "2026-12-18T04:12:43+00:00",
-      "imagen": null,
-      "competicion": "bundesliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia"
-    },
-    {
-      "titulo": "Cinco futbolistas que están sorprendiendo a todos en la Ligue 1 - beIN SPORTS",
-      "resumen": "Cinco futbolistas que están sorprendiendo a todos en la Ligue 1    beIN SPORTS",
-      "medio": "Ligue 1 · Actualidad internacional",
-      "enlace": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOQjBvakJOUVE2bEtUdm9MYk9kUjAzRzRlVHk5VEVJbnNkN2RZazc1aXBNM1VoY3VnZ1NJY2E1TzVBQWs0ZXp2UzNxV2s4NWdtQlFQcVhzZ21NTkRGNzhXQ1RDcHZfR01DQTVLMGhWdmFLbl9FZGZrRnRSMGFZeXhzYVNqVzhvdDVLUTR4N1hDVWNBVmVQcUZINlJqMlJzOTk1N2w3Nk85WGdaMkRTbWM2UWNvdEpOMWE1d2JrTWRRdW5QLWU5dnhZdDFFd0NlaWpkWHNTS093cjdmUFVZ?oc=5",
-      "fecha": "2026-12-18T03:27:00+00:00",
-      "imagen": null,
-      "competicion": "ligue1",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia"
-    },
-    {
-      "titulo": "Resumen del partido 76ers 111-108 Mavericks (17 de Dic., 2026) - ESPN Deportes",
-      "resumen": "Resumen del partido 76ers 111-108 Mavericks (17 de Dic., 2026)    ESPN Deportes",
-      "medio": "ESPN Deportes",
-      "enlace": "https://news.google.com/rss/articles/CBMifEFVX3lxTE53QlAyYks3QkE3U1VNSGs1WE5wdWpYNkNZRTNYRTlvWlQyOV8wTkJpdS1pWFljTmRVdV9wOFd1cGowdlM2MWZaVGtIblAzQnAzNDItbGRZQzRaODZfYWRKbGlkcTU5RU5SQzNhZXRsZWVLYUJfOHFYcnFkYzY?oc=5",
-      "fecha": "2026-12-18T03:20:54+00:00",
-      "imagen": null,
-      "competicion": "deportes",
-      "deporte": "deportes",
-      "tipo_contenido": "noticia"
-    },
-    {
-      "titulo": "La estadística que pone al Vancouver Whitecaps como favorito sobre New England Revolution en la MLS Cup 2026 - AS México",
-      "resumen": "La estadística que pone al Vancouver Whitecaps como favorito sobre New England Revolution en la MLS Cup 2026    AS México",
-      "medio": "MLS · Actualidad internacional",
-      "enlace": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOX3BfamFjbWdsV3lzcnNnMVRtREFBQzFpcW5fY21iUVVaNkxWdm9hc0FJS1MyWmNPbGdBd1ZuXzlHYTRFdHpTMmx4YkUzbnVrb0xxOUx0OHM3ekpiYU5KbmJOQjM3NW5sRUtmcUpGcE5xX0JVUFVRR3VzME50bzAtaEVheUtGdnQ2MlpMVkdvUGxwR0hacEsxeWVKc1FoY2tjYVg0cUZJSm1KbUhhRGhmSWk0MDZINTRTT0hHa1FZWm9nSXdsZkxVSnpOaFFtTVZrNEVOUUpXX1lNQjcyUDlTNm1R0gH2AUFVX3lxTFBXRUZRb0s5M2ZNOUk2THQ1LTdHQ2NNVy0yRjV5TnJLVjVBRVlDX3g3NWE3ZTlOZElfc29ORFZlSnFQSGwyUmM5dDg4NzFFaDZGQlU2UDhJSkthZWw0aXZhM2ROZDBUZjFpMkZ4RVVvcndLMy04ME1KcXh3MjFBdFNEREl3dndmTHAzV25KRzRKYTdldWlrSVRON09LTkZ3dm5ibFdaSEJhQmlFem9TNjl5cWxhTnNpcll1S2hZSEV4LXNlbGRYMm1vM0Nsa2dYc0RXMmVYSXNmTC12M240SkRGcTFqeDVuLVRmQlhzcndtTHU2djVsZw?oc=5",
-      "fecha": "2026-12-18T03:06:55+00:00",
-      "imagen": null,
-      "competicion": "internacional",
-      "deporte": "deportes",
-      "tipo_contenido": "noticia"
-    },
-    {
-      "titulo": "Trail Blazers 108-100 Pacers (Dec 17, 2026) Game Recap - ESPN",
-      "resumen": "Trail Blazers 108-100 Pacers (Dec 17, 2026) Game Recap    ESPN",
-      "medio": "ESPN · NBA",
-      "enlace": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5SaF9kWFFBUHc4ZVRKYkI1N2pVRGtfRmpldUF3eGNVQldNRS1GV0xtMDZFMC1NeGpqT05ycmwySUpTVHVlcUtCZFZwSHlUV0d3cmhUX3NLQWg2T2M?oc=5",
-      "fecha": "2026-12-18T03:02:31+00:00",
-      "imagen": null,
-      "competicion": "nba",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia"
-    },
-    {
       "titulo": "Cuatro años de la tercera estrella: el Mundial que nos cambió para siempre",
       "resumen": "Cuatro años y parece que fue ayer. La atajada de Dibu, el penal eterno de Montiel y el mundo que se convirtió en un lugar más justo con Messi levantando la Copa del Mundo.",
       "medio": "Olé",
@@ -1075,28 +1026,6 @@
       "fecha": "2026-12-18T03:01:33+00:00",
       "imagen": "https://www.ole.com.ar/images/2026/08/31/txHEjgv5T_1200x630__1.jpg",
       "competicion": "argentina",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia"
-    },
-    {
-      "titulo": "Nuggets' David Adelman feels sting of trading away 'friend' Aaron Gordon - ESPN",
-      "resumen": "Nuggets' David Adelman feels sting of trading away 'friend' Aaron Gordon    ESPN",
-      "medio": "ESPN · NBA",
-      "enlace": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQN0lOTE5yRVJISmVNRFVSNWdiOGF3bzJrMm4wXzFIeExPN1ZmVVN2UDVsZWxVWF9heVJPdTdXQ1V2MHJPc21OazloUDNhWXdHbzh4LWp4eUw0dlQxVUlWcmpKaXh2Umhhb2lrd1ctT3l2SE5MWDBrOExBc2t6S1VOWmdZMWo3VXlpWTVPLW9ISVdDMGFpVE5YNXYxdl8yNjZQT3J6dkI1OA?oc=5",
-      "fecha": "2026-12-18T01:55:00+00:00",
-      "imagen": null,
-      "competicion": "nba",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia"
-    },
-    {
-      "titulo": "Pronósticos LaLiga EA Sports - Betfair",
-      "resumen": "",
-      "medio": "LaLiga · Actualidad internacional",
-      "enlace": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE85WDJ3N1Qxa0xjQjZEc3lPV2xiTXVLRXJxcUN0ZFhDcDd5cEk3NlMtQWhtTzNMSFdBR1FlamNxRTFfTWx4NjU2Xy1xWTl6QzBXOGVMUA?oc=5",
-      "fecha": "2026-12-18T01:42:21+00:00",
-      "imagen": null,
-      "competicion": "laliga",
       "deporte": "futbol",
       "tipo_contenido": "noticia"
     },
@@ -1123,28 +1052,6 @@
       "tipo_contenido": "noticia"
     },
     {
-      "titulo": "Fleetwood Town 0-4 Everton (Dec 17, 2026) Game Analysis - ESPN",
-      "resumen": "Fleetwood Town 0-4 Everton (Dec 17, 2026) Game Analysis    ESPN",
-      "medio": "ESPN · Fútbol",
-      "enlace": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5DRnhSN3p2Zkt4cjN0Y1JEUmdPVWs2ckJpMld0bGdsdUlpc1gxazlOdWdFMko3eC1MbWF3blF5Mi02bEQ4VU1xem1DT0JWeUZYRnF1ZDEwZk1oQnh4NDVaM3RZdw?oc=5",
-      "fecha": "2026-12-18T01:22:41+00:00",
-      "imagen": null,
-      "competicion": "general",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia"
-    },
-    {
-      "titulo": "FIFA confirms Netflix U.S. broadcast rights for 2030, '34 World Cups - ESPN",
-      "resumen": "FIFA confirms Netflix U.S. broadcast rights for 2030, '34 World Cups    ESPN",
-      "medio": "ESPN · Fútbol",
-      "enlace": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQckh1d0h4R0tMNVhWQ1U5UWk1dkFRT281ZlViUVl0Z3RqVUYtMzN0MWtvM24zQkN2eFJWcUpfLXNILTYxZGhsVHg3ZWdXRVFGclpVdnVJT0NyUGp4eV9vZUV3R2JSV2ZsS0lsbC1uUE0xd0JPYWlZbS05T1UtOGlVN0c1TV9peTlvcTZoXzB1QkI1QkU2WC11MlhB?oc=5",
-      "fecha": "2026-12-18T01:12:00+00:00",
-      "imagen": null,
-      "competicion": "general",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia"
-    },
-    {
       "titulo": "Este si el el Marco (Ruben) final",
       "resumen": "El delantero resolvió no renovar su contrato con Rosario Central y, a los 40 años, se retira del fútbol por tercera vez consecutiva. Cumplió el sueño de jugar con Ángel Di María.",
       "medio": "Olé",
@@ -1167,17 +1074,6 @@
       "tipo_contenido": "noticia"
     },
     {
-      "titulo": "NBA to hold preseason games in Doha amid Europe league ambitions - ESPN",
-      "resumen": "NBA to hold preseason games in Doha amid Europe league ambitions    ESPN",
-      "medio": "ESPN · NBA",
-      "enlace": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNQTU5anBpb0liamkxeVNaUHhReEJzbE9ldUEzYzN2QjhjY09JampFX3VMTUMzdE9ra1kwcUREOWJqdG5xUmxmdEdTNWQzWmJqbURKalkzZkFVVlhpX0FzVTExZW1fdlRLc2p3WmdwSVl4Nzl0aEhyZndyQWZTd1hlOWRlYXl1TXVwWkVxVVYzR3JHelRpYUVHNllhMjRvN2FZaUp1NkR3?oc=5",
-      "fecha": "2026-12-18T01:03:00+00:00",
-      "imagen": null,
-      "competicion": "nba",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia"
-    },
-    {
       "titulo": "Una brecha histórica",
       "resumen": "El equipo de Pablo Hernández aventaja en once puntos al tercer clasificado, récord de Segunda a estas alturas y regresa a los octavos de Copa 35 años después.",
       "medio": "AS",
@@ -1189,17 +1085,6 @@
       "tipo_contenido": "noticia"
     },
     {
-      "titulo": "Lewandowski preferiría jugar para el Bayern Múnich que para el Atlas - La Opinión",
-      "resumen": "Lewandowski preferiría jugar para el Bayern Múnich que para el Atlas    La Opinión",
-      "medio": "MLS · Actualidad internacional",
-      "enlace": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOYnhOYXNIX0hSQzczUUQxV3B4MTU2ZlhRdTEydnBWVXA4UGloc2hpSXlFOWZidENqVVVSQzN1QWV1LTFfUXJQSU5rSDkwejNWSHNWX0cwc0RqOVEyOW1MbWpDQVFmbm5TWkZ5NVlvZG1WeGdaWEU1QlNnZXlvdlk5MXpHVl8xcDZyVXBBcVZaX3gwWW40M09VT3FqczVZS1F2dkhwYQ?oc=5",
-      "fecha": "2026-12-18T00:34:00+00:00",
-      "imagen": null,
-      "competicion": "internacional",
-      "deporte": "deportes",
-      "tipo_contenido": "noticia"
-    },
-    {
       "titulo": "Fue una de las revelaciones del Mundial y sorprendió con el próximo paso en su carrera",
       "resumen": "Una de las figuras que tuvo la cita mundialista tomó una determinación en torno a su futuro durante las últimas horas.",
       "medio": "Olé",
@@ -1207,28 +1092,6 @@
       "fecha": "2026-12-18T00:19:36+00:00",
       "imagen": "https://www.ole.com.ar/images/2026/07/04/pC_uPOr6a_1200x630__1.jpg",
       "competicion": "argentina",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia"
-    },
-    {
-      "titulo": "Real Madrid no tiene problemas en la Copa del Rey - TUDN",
-      "resumen": "Real Madrid no tiene problemas en la Copa del Rey    TUDN",
-      "medio": "LaLiga · Actualidad internacional",
-      "enlace": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPb1JCZEJuakVhbzJVVnVxZlV3bzFGTEFmMlFpcFZPSUpmei1ZdmkzTm11aGJJaThCRENWVDJycExNaHBOb2s2SDk0aF9MUU1QcWxjOWplTWpDakZoWG4yUDNQRS1iTVFOMUh3eW5YdzFfcHpjTW54cTk5eTFTN05HcjhuSXo0eEp6QktWSHAwd3o3eWZHeXc?oc=5",
-      "fecha": "2026-12-18T00:12:00+00:00",
-      "imagen": null,
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia"
-    },
-    {
-      "titulo": "Schalke vs. Gladbach! Der Bundesliga-Abstiegskracher! Die Analyse mit @steini. - OneFootball",
-      "resumen": "Schalke vs. Gladbach! Der Bundesliga-Abstiegskracher! Die Analyse mit @steini.    OneFootball",
-      "medio": "Bundesliga · Actualidad internacional",
-      "enlace": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQdUJ6OUpXZzNYY1lRRXVYeWFvNlo5cHdqcmFWZmppeFpLN3MxSUlERDVyMUYyajFXQk5qbDIzUDNPOE9IekFubWdrRGJIcG42WnBHUEJvc2E5QllubTM3YV81YTNNWWFfYzlYb0NNT2NSamhIdWc1RUV0aENuNnNITW5xV1pjcGM5bV9YdTBETnhFUFpNNUtTVkFVUnYxb0NOY0JjUmJ2TG13djZBUHBvQ3h4MjJMUQ?oc=5",
-      "fecha": "2026-12-18T00:08:05+00:00",
-      "imagen": null,
-      "competicion": "bundesliga",
       "deporte": "futbol",
       "tipo_contenido": "noticia"
     },
@@ -1252,6 +1115,314 @@
       "imagen": "https://images.eurohoops.net/2026/09/be6559dd-pedro-martinez-olympiacos-real-madrid-supercup-final.jpg",
       "competicion": "baloncesto",
       "deporte": "baloncesto",
+      "tipo_contenido": "noticia"
+    },
+    {
+      "titulo": "Papers: Man Utd consider ex-Inter chief Ausilio for sporting director role",
+      "resumen": "The top stories and transfer rumours from Friday's newspapers...",
+      "medio": "Sky Sports · Fútbol",
+      "enlace": "https://www.skysports.com/football/news/11095/13625170/man-utd-transfer-news-former-inter-milan-chief-piero-ausilio-among-names-considered-for-sporting-director-role-paper-talk",
+      "fecha": "2026-12-17T23:52:00+00:00",
+      "imagen": "https://e2.365dm.com/26/08/1920x1080/skysports-paper-talk-football_7317647.jpg?20260809160824",
+      "competicion": "fichajes",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia"
+    },
+    {
+      "titulo": "Third seed Price knocked out of World Championship",
+      "resumen": "Gerwyn Price suffers the biggest shock of the PDC World Championship so far - suffering an opening-round exit after an under-par performance against Australian Raymond Smith.",
+      "medio": "BBC Sport · Deportes",
+      "enlace": "https://www.bbc.co.uk/sport/darts/articles/ckpdwwj6jqy3o?at_medium=RSS&at_campaign=rss",
+      "fecha": "2026-12-17T23:16:12+00:00",
+      "imagen": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/a7bc/live/0439ddc0-fa68-11f1-857b-116d6e26972c.jpg",
+      "competicion": "deportes",
+      "deporte": "deportes",
+      "tipo_contenido": "noticia"
+    },
+    {
+      "titulo": "Vrancken's Hearts keep believing to secure landmark win",
+      "resumen": "Wouter Vrancken lavishes praise on his Hearts players for their belief as they secure a Conference League play-off tie in February.",
+      "medio": "BBC Sport · Fútbol",
+      "enlace": "https://www.bbc.co.uk/sport/football/articles/cw1mdd3m1mj8o?at_medium=RSS&at_campaign=rss",
+      "fecha": "2026-12-17T23:14:55+00:00",
+      "imagen": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/3bfa/live/894354b0-fa68-11f1-8b0a-d9efddd337e5.jpg",
+      "competicion": "general",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia"
+    },
+    {
+      "titulo": "Míchel: “La expulsión de Tolu no entra dentro de nuestra filosofía”",
+      "resumen": "El técnico vallecano se mostró abiertamente enfadado por la acción de su delantero, que, según confesó, se disculpó con el resto de sus compañeros.",
+      "medio": "AS",
+      "enlace": "https://as.com/futbol/uefa/michel-la-expulsion-de-tolu-no-entra-dentro-de-nuestra-filosofia-f202612-n/",
+      "fecha": "2026-12-17T23:11:44+00:00",
+      "imagen": "https://img.asmedia.epimg.net/resizer/v2/YUJF6DSQBFJT5KRPU6ZDBTM5HI.jpg?auth=8617aa441356f22cc393521bfad3abd1cd607810c5f50b029f0a23436311270c",
+      "competicion": "general",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia"
+    },
+    {
+      "titulo": "Netflix wins US rights for 2030 & 2034 World Cups",
+      "resumen": "Netflix wins the rights to show the 2030 and 2034 men's World Cups in the United States.",
+      "medio": "BBC Sport · Fútbol",
+      "enlace": "https://www.bbc.co.uk/sport/football/articles/cmy9771elvwjo?at_medium=RSS&at_campaign=rss",
+      "fecha": "2026-12-17T23:09:32+00:00",
+      "imagen": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/6985/live/ca0f5de0-fa6d-11f1-b251-97881f74b4c7.jpg",
+      "competicion": "general",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia"
+    },
+    {
+      "titulo": "🚨🤯💣 “I WANT TO LEAVE!” BIG BOMBA! PHIL FODEN DEAL, SCHLOTTERBACK & MAN UNITED, LEWANDOWSKI, ENDRICK…",
+      "resumen": "",
+      "medio": "Fabrizio Romano (YouTube)",
+      "enlace": "https://www.youtube.com/watch?v=RuS_g5bYT6c",
+      "fecha": "2026-12-17T23:05:08+00:00",
+      "imagen": "https://www.youtube.com/v/RuS_g5bYT6c?version=3",
+      "competicion": "fichajes",
+      "deporte": "futbol",
+      "tipo_contenido": "mercado_fichajes"
+    },
+    {
+      "titulo": "Transfer Centre LIVE! Arsenal's hopes of signing Nusa dealt blow",
+      "resumen": "",
+      "medio": "Sky Sports · Fútbol",
+      "enlace": "https://www.skysports.com/football/live-blog/11095/12476234/transfer-centre-live-football-transfer-news-updates-and-rumours",
+      "fecha": "2026-12-17T22:58:00+00:00",
+      "imagen": "https://e2.365dm.com/26/11/1920x1080/skysports-antonio-nusa-nusa_7409043.jpg?20261117200316",
+      "competicion": "fichajes",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia"
+    },
+    {
+      "titulo": "El Madrid considera un pecado de juventud el acto de rebeldía de Endrick",
+      "resumen": "El brasileño asegura tras el partido de Ávila que quiere “salir”, pero la postura del Madrid es definitiva: Mourinho cuenta con él.",
+      "medio": "AS",
+      "enlace": "https://as.com/futbol/el-madrid-considera-un-pecado-de-juventud-el-acto-de-rebeldia-de-endrick-f202612-n/",
+      "fecha": "2026-12-17T22:54:20+00:00",
+      "imagen": "https://vdmedia.as.com/mcv/diarioas/multimedia/20261217/1250938_224248_video_1200.mp4",
+      "competicion": "general",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia"
+    },
+    {
+      "titulo": "Bordalás: “No siempre voy a poder sacar las cosas adelante con poco”",
+      "resumen": "El técnico del Getafe habló tras el partido del Ajax volviendo a recalcar que necesita fichajes: “Todos sabemos las necesidades y estoy convencido de que el club lo sabe”.",
+      "medio": "AS",
+      "enlace": "https://as.com/futbol/uefa/bordalas-no-siempre-voy-a-poder-sacar-las-cosas-adelante-con-poco-f202612-n/",
+      "fecha": "2026-12-17T22:45:38+00:00",
+      "imagen": "https://img.asmedia.epimg.net/resizer/v2/QGYF53FLXBJ6ZEB6UDBXR65TGY.jpg?auth=ffd65099bc5265d39c77a375474d8f3eb79372a4ba1bc74c67bb577b87bb33d2",
+      "competicion": "general",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia"
+    },
+    {
+      "titulo": "Endrick: “Quiero salir”",
+      "resumen": "El delantero brasileño del Real Madrid expresa su deseo de abandonar el club blanco y tener minutos tras el triunfo copero.",
+      "medio": "AS",
+      "enlace": "https://as.com/futbol/copa_del_rey/endrick-quiero-salir-f202612-n/",
+      "fecha": "2026-12-17T22:41:46+00:00",
+      "imagen": "https://vdmedia.as.com/mcv/diarioas/multimedia/20261217/1250938_224248_video_1200.mp4",
+      "competicion": "general",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia"
+    },
+    {
+      "titulo": "Sorteo de Copa del Rey 2026-27, octavos de final: equipos, normas, formato, condicionantes y cómo funciona",
+      "resumen": "Los bombos se completarán con cuatros equipos de la Supercopa, seis de Primera, tres de Segunda y tres de Primera RFEF. El sorteo, a las 13:00 horas.",
+      "medio": "AS",
+      "enlace": "https://as.com/futbol/copa_del_rey/sorteo-de-copa-del-rey-2026-27-octavos-de-final-equipos-normas-formato-condicionantes-y-como-funciona-f202612-n/",
+      "fecha": "2026-12-17T22:39:32+00:00",
+      "imagen": "https://img.asmedia.epimg.net/resizer/v2/M6JXTBRJYJN4NLCVSKJ5YIXNIE.jpg?auth=d94ec740ad18aa96bbb5931e204673499ff77b083f3a29edf86fbe99562073b0",
+      "competicion": "general",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia"
+    },
+    {
+      "titulo": "Ojo a lo que pasó justo antes de que Endrick soltara la bomba de que se quiere ir",
+      "resumen": "El jugador del Real Madrid atendió a los medios tras su buen partido contra el Ávila y las palabras de Mourinho. Expresó su deseo de esta manera en las entrañas del estadio abulense, pero sorprendió cómo se iba ya y reculó para soltar el anuncio.",
+      "medio": "AS",
+      "enlace": "https://as.com/futbol/videos/endrick-quiero-salir-f202612-v/",
+      "fecha": "2026-12-17T22:30:50+00:00",
+      "imagen": "https://vdmedia.as.com/mcv/diarioas/multimedia/20261217/1250938_224248_video_1200.mp4",
+      "competicion": "general",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia"
+    },
+    {
+      "titulo": "Man City to face Everton, Liverpool land Palace in EFL Cup semis",
+      "resumen": "Holders Manchester City will face Everton in the semi-finals of the Carabao Cup, with Liverpool taking on Crystal Palace.",
+      "medio": "BBC Sport · Fútbol",
+      "enlace": "https://www.bbc.co.uk/sport/football/articles/cklyeeld5eg3o?at_medium=RSS&at_campaign=rss",
+      "fecha": "2026-12-17T22:30:26+00:00",
+      "imagen": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/72ad/live/7f70b710-fa5a-11f1-8842-a7f17367fb32.jpg",
+      "competicion": "premier",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia"
+    },
+    {
+      "titulo": "Hearts win at Pafos to progress to Conference League play-offs",
+      "resumen": "A dominant Hearts side qualified for the Conference League play-offs with a 2-0 victory over Pafos in Cyprus.",
+      "medio": "Sky Sports · Fútbol",
+      "enlace": "https://www.skysports.com/football/pafos-vs-hearts/report/577988",
+      "fecha": "2026-12-17T22:30:00+00:00",
+      "imagen": "https://e1.365dm.com/26/12/1920x1080/skysports-hearts-heart_7436177.jpg?20261217223447",
+      "competicion": "conference",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia"
+    },
+    {
+      "titulo": "Panathinaikos 1-1 Brighton, Ajax 1-2 Getafe: Conference League: league phase finale – as it happened",
+      "resumen": "Brighton qualify for the last 16, while Hearts finish 24th to make the playoffs The Conference League is not the only bit of football happening this evening, Fleetwood Town are taking on Everton in an EFL Cup quarter-final. You can keep up to date: Kuopion Palloseura (KuPS) are the only club who have already been knocked out of the Conference League as they have just one point, making it mathematically impossible for them to reach the playoff spots. Others will be fighting for their survival…",
+      "medio": "The Guardian · Fútbol",
+      "enlace": "https://www.theguardian.com/football/live/2026/dec/17/conference-league-phase-finale-clockwatch-live-updates",
+      "fecha": "2026-12-17T22:22:46+00:00",
+      "imagen": "https://i.guim.co.uk/img/media/3ec1a8a9dc1919808f9f98cf8dfd2e96af6585c9/552_220_3127_2502/master/3127.jpg?width=140&quality=85&auto=format&fit=max&s=b61157b98d32782c3a807b29357d7a7f",
+      "competicion": "conference",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia"
+    },
+    {
+      "titulo": "Carabao Cup semis confirmed as four HUGE fixture pile-ups revealed",
+      "resumen": "An all-Merseyside Carabao Cup final is possible after Everton and Liverpool were kept apart in the semi-final draw.",
+      "medio": "Sky Sports · Fútbol",
+      "enlace": "https://www.skysports.com/football/news/11095/13624995/carabao-cup-semi-final-draw-everton-play-man-city-liverpool-draw-crystal-palace-in-last-four",
+      "fecha": "2026-12-17T22:21:00+00:00",
+      "imagen": "https://e0.365dm.com/26/08/1920x1080/skysports-carabao-cup-trophy_7311954.jpg?20260801184714",
+      "competicion": "premier",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia"
+    },
+    {
+      "titulo": "¿Cuándo es el sorteo del playoff de la Conference League para el Getafe, qué equipos participan y cuándo se disputan los partidos?",
+      "resumen": "El Getafe conocerá el rival que le toca en la eliminatoria en el sorteo de mediados de enero. Nordsjaelland o el Copenhague, el rival.",
+      "medio": "AS",
+      "enlace": "https://as.com/futbol/internacional/cuando-es-el-sorteo-del-playoff-de-la-conference-league-para-el-getafe-que-equipos-participan-y-cuando-se-disputan-los-partidos-f202612-n/",
+      "fecha": "2026-12-17T22:20:37+00:00",
+      "imagen": "https://img.asmedia.epimg.net/resizer/v2/BPSNJSGOBNPGXOZSLY4EMNOWC4.jpg?auth=f8dc8a90450c822fdac09af9f9d095a2354d557157bba90e9ce9dbf5658aaa53",
+      "competicion": "conference",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia"
+    },
+    {
+      "titulo": "Mourinho: “Respeto la Copa y a los pequeños: quieren jugar contra Vinicius, Bernardo...”",
+      "resumen": "El portugués destacó el compromiso de su equipo en Ávila y puso en valor el trabajo de Endrick, Vinicius... “Todo bien y para casa”, resumió.",
+      "medio": "AS",
+      "enlace": "https://as.com/futbol/copa_del_rey/mourinho-respeto-la-copa-y-a-los-pequenos-quieren-jugar-contra-vinicius-bernardo-f202612-n/",
+      "fecha": "2026-12-17T22:14:04+00:00",
+      "imagen": "https://vdmedia.as.com/mcv/diarioas/multimedia/20261217/1250917_221222_video_1200.mp4",
+      "competicion": "general",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia"
+    },
+    {
+      "titulo": "Talksport commentator Nicholas apologises for suicide remark",
+      "resumen": "Talksport commentator Mark Nicholas apologises after making a reference to suicide on the opening day of England's first Test in South Africa.",
+      "medio": "BBC Sport · Deportes",
+      "enlace": "https://www.bbc.co.uk/sport/cricket/articles/c9m2jjklrxe6o?at_medium=RSS&at_campaign=rss",
+      "fecha": "2026-12-17T22:05:43+00:00",
+      "imagen": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/7313/live/943147a0-fa19-11f1-a380-ff5aea4ad335.jpg",
+      "competicion": "deportes",
+      "deporte": "deportes",
+      "tipo_contenido": "noticia"
+    },
+    {
+      "titulo": "Bordalás, ¡qué leyenda!",
+      "resumen": "El Getafe se clasifica para playoff tras remontar al Ajax en el 83′ y el 87′. Tolu, delantero local, fue expulsado en el minuto 3. Romero marcó el tanto de la machada.",
+      "medio": "AS",
+      "enlace": "https://as.com/futbol/bordalas-que-leyenda-f202612-n/",
+      "fecha": "2026-12-17T22:03:46+00:00",
+      "imagen": "https://vdmedia.as.com/mcv/diarioas/multimedia/20261217/1250919_221410_video_1200.mp4",
+      "competicion": "general",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia"
+    },
+    {
+      "titulo": "Barry at the double as dominant Everton end Fleetwood’s Carabao Cup adventure",
+      "resumen": "The neutral was left disappointed as Everton breezed into the Carabao Cup semi-finals at the expense of the League Two side Fleetwood. It was professionalism personified from the Premier League side as they ensured there would be no repeat of the Cod Army’s heroics when they dumped out Arsenal in the last round . If the focus was on Fleetwood in the buildup, Everton were able to ruin the party with limited notice to reach the semi-finals of a major competition for the first time since 2016.…",
+      "medio": "The Guardian · Fútbol",
+      "enlace": "https://www.theguardian.com/football/2026/dec/17/fleetwood-everton-carabao-cup-quarter-final-match-report",
+      "fecha": "2026-12-17T21:57:43+00:00",
+      "imagen": "https://i.guim.co.uk/img/media/876921227ac5a1c2dbe10cccdfb5c4de9cb55fa4/0_0_3517_2815/master/3517.jpg?width=140&quality=85&auto=format&fit=max&s=834d09dd0f8b557b9521aafeb932dc9c",
+      "competicion": "general",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia"
+    },
+    {
+      "titulo": "A octavos a lo bestia",
+      "resumen": "El Athletic sigue siendo infalible ante rivales de categoría inferior. Set en blanco a un Granada que no compareció.",
+      "medio": "AS",
+      "enlace": "https://as.com/futbol/el-athletic-no-esta-para-sorpresas-f202612-n/",
+      "fecha": "2026-12-17T21:55:39+00:00",
+      "imagen": "https://vdmedia.as.com/mcv/diarioas/multimedia/20261217/1250940_224828_video_1200.mp4",
+      "competicion": "general",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia"
+    },
+    {
+      "titulo": "Barry scores twice as Everton ease into Carabao Cup semi-finals",
+      "resumen": "Thierno Barry scored twice as Everton cruised to a 4-0 win at Fleetwood Town to set up a Carabao Cup semi-final tie with holders Manchester City.",
+      "medio": "Sky Sports · Fútbol",
+      "enlace": "https://www.skysports.com/football/fleetwood-town-vs-everton/report/579049",
+      "fecha": "2026-12-17T21:55:00+00:00",
+      "imagen": "https://e2.365dm.com/26/12/1920x1080/skysports-thierno-barry-everton_7436069.jpg?20261217211405",
+      "competicion": "general",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia"
+    },
+    {
+      "titulo": "El Madrid no bromea en Ávila",
+      "resumen": "Sin brillo pero sin sufrimiento el equipo de Mourinho se mete en octavos con su equipo B. Goles de Dumfries, Espí y Vinicius. Asistencia de Endrick, que dice que quiere salir.",
+      "medio": "AS",
+      "enlace": "https://as.com/futbol/copa_del_rey/el-madrid-no-bromea-en-avila-f202612-n/",
+      "fecha": "2026-12-17T21:50:57+00:00",
+      "imagen": "https://vdmedia.as.com/mcv/diarioas/multimedia/20261217/1250931_223733_video_1200.mp4",
+      "competicion": "general",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia"
+    },
+    {
+      "titulo": "Aperribay: “No tenemos ninguna duda con la renovación de Oyarzabal”",
+      "resumen": "Aperribay evita hablar del mercado de invierno, asegura que le “encantaría” que siga Remiro y aborda la posible vuelta de Merino y Zubimendi a la Real.",
+      "medio": "AS",
+      "enlace": "https://as.com/futbol/primera/aperribay-no-tenemos-ninguna-duda-con-la-renovacion-de-oyarzabal-f202612-n/",
+      "fecha": "2026-12-17T21:34:16+00:00",
+      "imagen": "https://img.asmedia.epimg.net/resizer/v2/LQJPV7J37JDFVHOVBDNO43NWIM.jpeg?auth=a0abb30a08b124e502fb22124d0ba209c8605d8d21737359cbbea21644d584bc",
+      "competicion": "general",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia"
+    },
+    {
+      "titulo": "Brighton into Conference League last 16 after draw at Panathinaikos",
+      "resumen": "Brighton made it to the Conference League last 16 after a 1-1 draw at Panathinaikos.",
+      "medio": "Sky Sports · Fútbol",
+      "enlace": "https://www.skysports.com/football/panathinaikos-vs-brighton-and-hove-albion/report/577989",
+      "fecha": "2026-12-17T21:30:00+00:00",
+      "imagen": "https://e1.365dm.com/26/12/1920x1080/skysports-brighton-fc_7436047.jpg?20261217205531",
+      "competicion": "conference",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia"
+    },
+    {
+      "titulo": "Man Utd target defender Simakan - Friday's gossip",
+      "resumen": "Manchester United target defender Mohamed Simakan, but are likely to miss out on Jean-Philippe Mateta, while Juventus are also keen on Mateta, and Mateo Kovacic is on AC Milan's radar.",
+      "medio": "BBC Sport · Fútbol",
+      "enlace": "https://www.bbc.co.uk/sport/football/articles/cm9d77xzz644o?at_medium=RSS&at_campaign=rss",
+      "fecha": "2026-12-17T21:24:52+00:00",
+      "imagen": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/d124/live/1df07ba0-fa60-11f1-857b-116d6e26972c.png",
+      "competicion": "general",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia"
+    },
+    {
+      "titulo": "Chelsea latest: Blues prioritising summer window to recruit top targets",
+      "resumen": "",
+      "medio": "Sky Sports · Fútbol",
+      "enlace": "https://www.skysports.com/football/live-blog/11095/13025497/chelsea-transfer-news-rumours-and-gossip-live-updates-and-latest-on-deals-signings-loans-and-contracts",
+      "fecha": "2026-12-17T21:11:00+00:00",
+      "imagen": "https://e2.365dm.com/26/10/1920x1080/skysports-chelsea-transfer_7378358.jpg?20261016150829",
+      "competicion": "fichajes",
+      "deporte": "futbol",
       "tipo_contenido": "noticia"
     }
   ]
