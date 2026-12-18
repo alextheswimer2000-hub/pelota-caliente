@@ -3082,4 +3082,33 @@ renderWorkspaceTab=function(tab){
 }
 @media(prefers-reduced-motion:reduce){#careerWorkspace #workspaceContent .squad-card{transition:none}}
 </style>
+
+<style id="career-command-navigation-skin">
+body.career-game-active #careerWorkspace{background:radial-gradient(ellipse at 50% -20%,#263d35 0%,#111b20 48%,#0b1115 100%);border:0!important;padding:clamp(10px,1.5vw,20px)!important;color:#edf3ed}
+body.career-game-active #careerWorkspace>.panel-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:4px 2px 12px!important;margin:0 0 9px!important;border-bottom:1px solid #354b40!important}
+body.career-game-active #careerWorkspace>.panel-head h2{color:#f1f5ed!important;font:800 24px 'Barlow Condensed'!important;letter-spacing:1.2px}
+body.career-game-active #careerWorkspace>.panel-head .panel-kicker{color:#a7c3a5!important;font-size:8px;font-weight:900;letter-spacing:1.4px}
+body.career-game-active #careerWorkspace .workspace-tabs{display:flex;gap:6px;padding:8px 2px 11px;margin:0 0 12px;border-bottom:1px solid #35483e;background:transparent!important;scrollbar-width:thin}
+body.career-game-active #careerWorkspace .workspace-tabs button{position:relative;flex:0 0 auto;border:1px solid #3b5145!important;border-radius:6px!important;background:linear-gradient(180deg,#1d2b2a,#131d20)!important;color:#aebcaf!important;padding:9px 13px!important;font:800 8px Arial,sans-serif!important;letter-spacing:.8px;transition:background .16s,border-color .16s,color .16s}
+body.career-game-active #careerWorkspace .workspace-tabs button:hover{border-color:#77946e!important;color:#eff6ed!important}
+body.career-game-active #careerWorkspace .workspace-tabs button.active{border-color:#8ba979!important;background:linear-gradient(180deg,#496444,#2b4536)!important;color:#fff!important;box-shadow:inset 0 1px #c5d7a866,0 4px 12px #0003}
+body.career-game-active #careerWorkspace .workspace-tabs button.active:after{content:"";position:absolute;left:15%;right:15%;bottom:-12px;height:2px;background:#d6c77e;border-radius:2px}
+body.career-game-active #careerWorkspace #workspaceContent{min-height:0;color:#e8eee8}
+body.career-game-active #careerWorkspace #workspaceContent .panel{background:linear-gradient(145deg,#1b2a2a,#121b20)!important;border-color:#344b40!important;color:#e8eee8!important}
+body.career-game-active #careerWorkspace #workspaceContent .panel h2,body.career-game-active #careerWorkspace #workspaceContent .panel h3{color:#eef3eb!important}
+body.career-game-active #careerWorkspace #workspaceContent .workspace-note{color:#a4b4a8!important}
+body.career-game-active #careerWorkspace #workspaceContent .workspace-kpi{background:linear-gradient(145deg,#20312c,#142025)!important;border-color:#3a5143!important}
+body.career-game-active #careerWorkspace #workspaceContent .workspace-kpi small{color:#a8bba9!important}
+body.career-game-active #careerWorkspace #workspaceContent .workspace-kpi b{color:#f0f3e8!important}
+body.career-game-active #careerWorkspace .career-header-actions .btn{border-color:#526b56}
+@media(max-width:680px) and (orientation:landscape){
+ body.career-game-active #careerWorkspace{padding:7px 10px!important}
+ body.career-game-active #careerWorkspace>.panel-head{padding-bottom:6px!important;margin-bottom:4px!important}
+ body.career-game-active #careerWorkspace>.panel-head h2{font-size:19px!important}
+ body.career-game-active #careerWorkspace .workspace-tabs{gap:4px;padding:5px 0 8px;margin-bottom:7px}
+ body.career-game-active #careerWorkspace .workspace-tabs button{padding:7px 9px!important;font-size:7px!important}
+ body.career-game-active #careerWorkspace .workspace-tabs button.active:after{bottom:-9px}
+}
+@media(prefers-reduced-motion:reduce){body.career-game-active #careerWorkspace .workspace-tabs button{transition:none}}
+</style>
 </body></html>
