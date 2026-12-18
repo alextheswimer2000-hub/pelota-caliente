@@ -118,19 +118,17 @@ begin
   where r.division_rank=1 and r.season_start<v_prev and r.season_start>=(v_start-interval '7 months')::date
   group by r.season_start
  ) h;
- select coalesce(jsonb_agg(jsonb_build_object('username',p.username,'from',r.division,'to',x.division,
-  'rating',x.rating,'movement',case when
-   (case x.division when 'Bronce' then 1 when 'Plata' then 2 when 'Oro' then 3 when 'Platino' then 4 else 5 end)>
+ select coalesce(jsonb_agg(jsonb_build_object('username',p.username,'from',r.division,
+  'to',case when x.rating>=1700 then 'Élite' when x.rating>=1500 then 'Platino' when x.rating>=1300 then 'Oro'
+   when x.rating>=1100 then 'Plata' else 'Bronce' end,'rating',x.rating,
+  'movement',case when
+   (case when x.rating>=1700 then 5 when x.rating>=1500 then 4 when x.rating>=1300 then 3 when x.rating>=1100 then 2 else 1 end)>
    (case r.division when 'Bronce' then 1 when 'Plata' then 2 when 'Oro' then 3 when 'Platino' then 4 else 5 end)
-   then 'promotion' else 'relegation' end)
-  order by p.username),'[]'::jsonb)
- into v_changes
- from public.basketball_duel_elo_season_results r
- join public.basketball_duel_ratings x on x.user_id=r.user_id
- join public.profiles p on p.id=r.user_id
- where r.season_start=v_prev and
-  r.division<>case when x.rating>=1700 then 'Élite' when x.rating>=1500 then 'Platino'
-   when x.rating>=1300 then 'Oro' when x.rating>=1100 then 'Plata' else 'Bronce' end;
+   then 'promotion' else 'relegation' end) order by p.username),'[]'::jsonb)
+ into v_changes from public.basketball_duel_elo_season_results r
+ join public.basketball_duel_ratings x on x.user_id=r.user_id join public.profiles p on p.id=r.user_id
+ where r.season_start=v_prev and r.division<>case when x.rating>=1700 then 'Élite' when x.rating>=1500 then 'Platino'
+  when x.rating>=1300 then 'Oro' when x.rating>=1100 then 'Plata' else 'Bronce' end;
  select exists(select 1 from public.basketball_duel_elo_season_results where season_start=v_prev and user_id=v_user and claimed_at is null) into v_can_claim;
  return jsonb_build_object('season_start',v_start,'season_end',((v_start+interval '1 month')::date-1),
   'season_label',to_char(v_start,'YYYY-MM'),'my_rank',v_my_rank,'my_division',v_my_division,'my_rating',v_my_rating,
