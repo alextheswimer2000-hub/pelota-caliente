@@ -20,7 +20,7 @@ jobs:
     timeout-minutes: 10
     env:
       BDFUTBOL_RAPIDAPI_HOST: bdfutbol.p.rapidapi.com
-      BDFUTBOL_SEASON: "2026-27"
+      BDFUTBOL_SEASON: "2026"
     steps:
       - name: Descargar Pelota Caliente
         uses: actions/checkout@v4
