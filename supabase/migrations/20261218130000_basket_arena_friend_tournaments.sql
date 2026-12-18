@@ -208,10 +208,11 @@ begin
   update public.basketball_friend_tournament_players set status=case when user_id=v_winner then 'champion' else 'eliminated' end
   where tournament_id=v_tm.tournament_id;
   update public.basketball_friend_tournaments set status='completed',updated_at=now() where id=v_tm.tournament_id;
-  insert into public.basketball_profiles(user_id,coins) values(v_winner,100) on conflict(user_id) do update set coins=public.basketball_profiles.coins+100,updated_at=now();
+  insert into public.basketball_profiles(user_id,coins) select v_winner,reward_coins from public.basketball_friend_tournaments where id=v_tm.tournament_id on conflict(user_id) do update set coins=public.basketball_profiles.coins+excluded.coins,updated_at=now();
  end if;
  return new;
 end;$function$;
+
 
 drop trigger if exists basketball_friend_tournament_duel_complete on public.basketball_duel_matches;
 create trigger basketball_friend_tournament_duel_complete after update of status on public.basketball_duel_matches
