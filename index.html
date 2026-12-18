@@ -303,9 +303,26 @@ footer{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
  .live-chat-form input{font-size:16px!important;min-height:42px}
 }
 
-.account-trigger{gap:9px}
-.account-user-meta{display:grid;gap:3px;text-align:left;line-height:1.1}.account-favorite-crests{display:flex;align-items:center;gap:3px;max-width:118px;overflow:hidden}.account-favorite-crests img{width:19px;height:19px;object-fit:contain;filter:drop-shadow(0 1px 2px #0008)}.account-favorite-crests:empty{display:none}
-.account-user-name{font-size:10px;font-weight:1000;max-width:145px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.account-trigger{gap:9px;min-width:0;flex-shrink:1;touch-action:manipulation}
+.account-user-meta{display:grid;gap:4px;text-align:left;line-height:1.1;min-width:0}
+.account-user-identity{display:flex;align-items:center;gap:6px;min-width:0;max-width:100%}
+.account-favorite-crests{display:flex;align-items:center;gap:3px;max-width:118px;min-width:0;overflow:hidden;flex:0 1 auto}
+.account-favorite-crests img{display:block;width:19px;height:19px;flex:0 0 19px;object-fit:contain;filter:drop-shadow(0 1px 2px #0008)}
+.account-favorite-crests:empty{display:none}
+.account-user-name{font-size:10px;font-weight:1000;max-width:145px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.account-user-points{font-size:8px;letter-spacing:.8px;color:#ffe09a;font-weight:1000}
+@media(max-width:620px){
+ .top{gap:6px;min-width:0}.top-actions{gap:6px;min-width:0;max-width:58%}
+ .account-trigger{max-width:100%;min-width:0;padding:7px 8px;gap:6px}
+ .account-trigger-icon{width:27px;height:27px;font-size:16px}
+ .account-user-meta{min-width:0;max-width:100%}
+ .account-user-identity{gap:4px}
+ .account-user-name{max-width:clamp(54px,19vw,95px);font-size:9px}
+ .account-favorite-crests{max-width:clamp(36px,14vw,76px);gap:2px}
+ .account-favorite-crests img{width:16px;height:16px;flex-basis:16px}
+ .account-user-points{font-size:7px;letter-spacing:.4px}
+}
+@media(hover:none) and (pointer:coarse){.account-trigger{min-height:42px}}
 .account-user-points{font-size:8px;letter-spacing:.8px;color:#ffe09a;font-weight:1000}
 .account-user-points.point-earned{animation:point-earned-pop .55s ease;color:#fff}
 @keyframes point-earned-pop{0%{transform:scale(.8);opacity:.5}60%{transform:scale(1.14)}100%{transform:scale(1);opacity:1}}
@@ -625,7 +642,7 @@ function accountSetMode(mode){accountMode=mode;const signup=mode==="signup",rese
 function accountShow(){accountBackdrop.classList.add("open");accountBackdrop.setAttribute("aria-hidden","false");accountSetMode("signup");if(accountClient)accountClient.auth.getSession().then(({data})=>{if(data.session)accountSetSignedIn(data.session.user)});document.getElementById("account-email").focus()}
 function accountHide(){accountBackdrop.classList.remove("open");accountBackdrop.setAttribute("aria-hidden","true")}
 
-function accountSetSignedIn(user){const username=(user.user_metadata?.display_name||user.user_metadata?.username||"Aficionado").trim(),avatar=user.user_metadata?.avatar_choice||"⚽";accountOpen.innerHTML='<span class="account-trigger-icon"></span><span class="account-user-meta"><span class="account-user-name"></span><span class="account-user-points" id="account-user-points">0 PUNTOS</span><span class="account-favorite-crests" id="account-favorite-crests" aria-label="Escudos de tus equipos favoritos"></span></span>';accountOpen.querySelector(".account-trigger-icon").textContent=avatar;accountOpen.querySelector(".account-user-name").textContent=username;accountOpen.classList.add("signed-in");renderFavoriteTeamOnHome();loadFavoriteTeamOnHome();accountOpen.title="Tu perfil · "+username;document.getElementById("account-title").textContent="Tu perfil";document.getElementById("account-description").textContent="Tu nombre público y avatar se muestran en Pelota Caliente. El correo solo se utiliza para gestionar el acceso.";document.getElementById("account-name-wrap").hidden=true;document.getElementById("account-password-wrap").hidden=true;document.getElementById("account-submit").hidden=true;document.getElementById("account-mode").hidden=true;document.getElementById("account-reset").hidden=true;document.getElementById("account-resend").hidden=true;document.getElementById("account-logout").hidden=false;document.getElementById("account-profile-editor").hidden=false;document.getElementById("profile-username").value=username;document.getElementById("profile-avatar").value=avatar;accountNotice("Sesión iniciada correctamente.","success")}
+function accountSetSignedIn(user){const username=(user.user_metadata?.display_name||user.user_metadata?.username||"Aficionado").trim(),avatar=user.user_metadata?.avatar_choice||"⚽";accountOpen.innerHTML='<span class="account-trigger-icon"></span><span class="account-user-meta"><span class="account-user-identity"><span class="account-user-name"></span><span class="account-favorite-crests" id="account-favorite-crests" aria-label="Escudos de tus equipos favoritos"></span></span><span class="account-user-points" id="account-user-points">0 PUNTOS</span></span>';accountOpen.querySelector(".account-trigger-icon").textContent=avatar;accountOpen.querySelector(".account-user-name").textContent=username;accountOpen.classList.add("signed-in");renderFavoriteTeamOnHome();loadFavoriteTeamOnHome();accountOpen.title="Tu perfil · "+username;document.getElementById("account-title").textContent="Tu perfil";document.getElementById("account-description").textContent="Tu nombre público y avatar se muestran en Pelota Caliente. El correo solo se utiliza para gestionar el acceso.";document.getElementById("account-name-wrap").hidden=true;document.getElementById("account-password-wrap").hidden=true;document.getElementById("account-submit").hidden=true;document.getElementById("account-mode").hidden=true;document.getElementById("account-reset").hidden=true;document.getElementById("account-resend").hidden=true;document.getElementById("account-logout").hidden=false;document.getElementById("account-profile-editor").hidden=false;document.getElementById("profile-username").value=username;document.getElementById("profile-avatar").value=avatar;accountNotice("Sesión iniciada correctamente.","success")}
 accountOpen?.addEventListener("click",accountShow);document.getElementById("account-close")?.addEventListener("click",accountHide);accountBackdrop?.addEventListener("click",event=>{if(event.target===accountBackdrop)accountHide()});document.addEventListener("keydown",event=>{if(event.key==="Escape")accountHide()});
 document.getElementById("account-mode").addEventListener("click",()=>accountSetMode(accountMode==="signup"?"signin":"signup"));document.getElementById("account-reset").addEventListener("click",()=>accountSetMode("reset"));
 document.getElementById("account-profile-save")?.addEventListener("click",async()=>{if(!accountClient)return;const display_name=document.getElementById("profile-username").value.trim(),avatar_choice=document.getElementById("profile-avatar").value,button=document.getElementById("account-profile-save");if(display_name.length<3){accountNotice("El nombre público debe tener al menos 3 caracteres.","error");return;}button.disabled=true;button.textContent="GUARDANDO…";try{const {data,error}=await accountClient.auth.updateUser({data:{display_name,username:display_name,avatar_choice}});if(error)throw error;accountSetSignedIn(data.user);accountNotice("Perfil actualizado correctamente.","success");}catch(error){accountNotice(error.message||"No se pudo guardar el perfil.","error")}finally{button.disabled=false;button.textContent="GUARDAR MI PERFIL";}});
