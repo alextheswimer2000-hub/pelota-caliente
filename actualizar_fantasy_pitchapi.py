@@ -195,13 +195,13 @@ def resolve_competition(catalogue: list[dict[str, Any]], slug: str) -> dict[str,
         country = text_value(league.get("country")).casefold().strip()
         if slug == "laliga":
             name_ok = name in ("laliga", "la liga", "primera division", "laliga ea sports", "la liga ea sports")
-            country_ok = country_code == "ESP" or country in ("spain", "españa")
+            country_ok = country_code in ("ESP", "ES") or country in ("spain", "españa")
         elif slug == "laliga2":
             name_ok = name in ("laliga2", "laliga hypermotion", "la liga 2", "laliga 2", "segunda division", "segunda division española")
             country_ok = country_code == "ESP" or country in ("spain", "españa")
         elif slug == "premier":
             name_ok = name in ("premier league", "english premier league")
-            country_ok = country_code == "ENG" or country in ("england", "inglaterra")
+            country_ok = country_code in ("ENG", "GB", "GBR") or country in ("england", "inglaterra", "united kingdom", "uk")
         elif slug == "championship":
             name_ok = name in ("championship", "efl championship", "sky bet championship")
             country_ok = country_code == "ENG" or country in ("england", "inglaterra")
