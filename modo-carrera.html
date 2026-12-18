@@ -409,6 +409,14 @@ body{background:#0b0d12;color:#f5f7fb;font-family:'DM Sans',sans-serif}
 .match-sub-footnote{display:block;color:#a9b8ac;font-size:10px;margin-top:12px}
 @media(max-width:640px){.match-sub-columns{gap:7px}.match-sub-panel{padding:11px}.match-sub-player{gap:5px;padding:6px}.sub-player-face{width:28px;height:28px;flex-basis:28px}.sub-player-info strong{font-size:10px}.sub-player-info small{font-size:8px}}
 
+/* FATIGA Y RENDIMIENTO DINÁMICO DURANTE EL ENCUENTRO */
+.sub-stamina-track{height:4px;display:block;overflow:hidden;border-radius:8px;background:#ffffff20;margin-top:4px}
+.sub-stamina-track i{height:100%;display:block;border-radius:8px;background:linear-gradient(90deg,#e36d55,#e9c85d 48%,#8dd17b);transition:width .25s ease}
+.sub-stamina-value{font-size:10px;color:#d9e8d8;min-width:32px;text-align:right}
+.match-sub-player:has(.sub-stamina-value) .sub-player-info{gap:3px}
+.match-event.event-fatigue{border-left:3px solid #e4a34f}
+@media(prefers-reduced-motion:reduce){.sub-stamina-track i{transition:none!important}}
+
 </style>
 <style>
 .table-club-cell{display:flex;align-items:center;gap:9px;min-width:150px}
@@ -1942,6 +1950,36 @@ function addMatchEvent(type,minute,clubId,text,playerId=null,secondaryPlayerId=n
  liveMatch.events.push({type,minute,clubId,text,playerId,secondaryPlayerId,createdAt:Date.now()});
  if(type==="goal"){if(clubId===liveMatch.home.id)liveMatch.homeGoals++;else liveMatch.awayGoals++;}
 }
+function matchPlayerStamina(player){
+ const value=liveMatch?.staminaByPlayer?.get(String(player?.id));
+ return Math.max(0,Math.min(100,Number(value??100)));
+}
+function matchPlayerLiveStrength(player){
+ const base=playerMatchStrength(player),stamina=matchPlayerStamina(player);
+ const fatiguePenalty=Math.max(0,85-stamina)*.006;
+ return base*(1-fatiguePenalty);
+}
+function matchTeamLiveStrength(clubId){
+ const roster=liveMatch?.rostersByClub?.get(clubId)||[];
+ if(!roster.length)return 60;
+ return roster.reduce((sum,p)=>sum+matchPlayerLiveStrength(p),0)/roster.length;
+}
+function drainMatchStamina(minute){
+ const m=liveMatch;if(!m)return;
+ const highPressing=(m.tactics?.pressing||"medium")==="high";
+ for(const club of [m.home,m.away]){
+  const roster=m.rostersByClub.get(club.id)||[];
+  for(const player of roster){
+   const id=String(player.id),current=Number(m.staminaByPlayer.get(id)??100);
+   const drain=highPressing&&club.id===m.userClub.id?.39:.27;
+   m.staminaByPlayer.set(id,Math.max(35,current-drain));
+  }
+ }
+ if(minute===30||minute===60||minute===75){
+  const tired=(m.rostersByClub.get(m.userClub.id)||[]).filter(p=>matchPlayerStamina(p)<=70);
+  if(tired.length)addMatchEvent("fatigue",minute,m.userClub.id,"🥵 Cansancio: "+tired.slice(0,3).map(p=>p.player_name).join(", ")+(tired.length>3?" y "+(tired.length-3)+" más":"")+" están perdiendo frescura.");
+ }
+}
 function pickMatchPlayer(clubId,excludeId=null){
  const roster=liveMatch?.rostersByClub?.get(clubId)||[];
  const candidates=roster.filter(player=>player.id!==excludeId);
@@ -1981,7 +2019,7 @@ async function simulateNextMatch(){
  }
  liveMatch={fixture,home,away,userClub,minute:0,homeGoals:0,awayGoals:0,
   homeStrength:matchStrength(home.id,true),awayStrength:matchStrength(away.id,false),
-  momentum:0,tactics,rostersByClub,squadsByClub,substitutions:[],selectedSubOut:null,events:[],decisions:[],pending:null,finished:false,
+  momentum:0,tactics,rostersByClub,squadsByClub,staminaByPlayer:new Map([...new Set([...squadsByClub.values()].flat().map(p=>String(p.id)))].map(id=>[id,100])),substitutions:[],selectedSubOut:null,events:[],decisions:[],pending:null,finished:false,
   decisionMinutes:[45],finishing:false,fullTimeEventAdded:false,eventsPersisted:false,decisionsPersisted:false,fixturePersisted:false};
  addMatchEvent("chance",0,null,"El árbitro señala el inicio. ¡Comienza el partido!");
  liveMatchStarting=false;
@@ -2001,7 +2039,9 @@ async function completeSubstitution(playerId){
  const incoming=squad.find(p=>String(p.id)===String(playerId));
  if(!outgoing||!incoming||roster.some(p=>String(p.id)===String(playerId)))return;
  const index=roster.findIndex(p=>String(p.id)===String(m.selectedSubOut));
- roster[index]=incoming;m.substitutions.push({minute:m.minute,outgoingId:outgoing.id,incomingId:incoming.id,outgoingName:outgoing.player_name,incomingName:incoming.player_name});
+ roster[index]=incoming;
+ m.staminaByPlayer.set(String(incoming.id),Math.max(95,Number(m.staminaByPlayer.get(String(incoming.id))??100)));
+ m.substitutions.push({minute:m.minute,outgoingId:outgoing.id,incomingId:incoming.id,outgoingName:outgoing.player_name,incomingName:incoming.player_name});
  m.selectedSubOut=null;
  addMatchEvent("substitution",m.minute,m.userClub.id,"🔁 Cambio: "+outgoing.player_name+" sale; "+incoming.player_name+" entra.",incoming.id,outgoing.id);
  await renderLiveMatch();
@@ -2030,9 +2070,10 @@ async function renderLiveMatch(){
  const userSquad=m.squadsByClub.get(m.userClub.id)||userRoster;
  const bench=userSquad.filter(p=>!userRoster.some(starter=>String(starter.id)===String(p.id)));
  const playerRating=p=>Number(p.current_overall)||Number(p.overall)||0;
- const subPlayerCard=(p,action)=>'<button class="match-sub-player" data-'+action+'="'+escapeHtml(String(p.id))+'"><span class="sub-player-face">'+(p.photo_url?'<img src="'+escapeHtml(p.photo_url)+'" alt="" loading="lazy">':escapeHtml(String(p.player_name||"PC").split(/\s+/).slice(0,2).map(x=>x[0]||"").join("").toUpperCase()))+'</span><span class="sub-player-info"><strong>'+escapeHtml(p.player_name||"Jugador")+'</strong><small>'+escapeHtml(p.position||"—")+' · MED '+(playerRating(p)||"—")+'</small></span><b>'+(action==="sub-out"?"−":"+")+'</b></button>';
+ const subPlayerCard=(p,action)=>{const stamina=matchPlayerStamina(p),liveRating=Math.round(matchPlayerLiveStrength(p));return '<button class="match-sub-player" data-'+action+'="'+escapeHtml(String(p.id))+'"><span class="sub-player-face">'+(p.photo_url?'<img src="'+escapeHtml(p.photo_url)+'" alt="" loading="lazy">':escapeHtml(String(p.player_name||"PC").split(/\s+/).slice(0,2).map(x=>x[0]||"").join("").toUpperCase()))+'</span><span class="sub-player-info"><strong>'+escapeHtml(p.player_name||"Jugador")+'</strong><small>'+escapeHtml(p.position||"—")+' · MED '+(playerRating(p)||"—")+' · EN VIVO '+liveRating+'</small><span class="sub-stamina-track"><i style="width:'+stamina+'%"></i></span></span><b class="sub-stamina-value">'+Math.round(stamina)+'%</b></button>';};
+ const tiredCount=userRoster.filter(p=>matchPlayerStamina(p)<=70).length;
  const substitutionsLeft=Math.max(0,5-m.substitutions.length);
- const subPanel='<section class="match-sub-panel"><div class="match-sub-heading"><div><small>GESTIÓN DEL EQUIPO</small><h3>SUSTITUCIONES</h3></div><b>'+m.substitutions.length+'/5</b></div><p>'+(m.selectedSubOut?"Ahora elige quién entra por "+escapeHtml((userRoster.find(p=>String(p.id)===String(m.selectedSubOut))||{}).player_name||"el jugador seleccionado")+".":"Selecciona un titular para retirar y después elige un jugador del banquillo.")+'</p><div class="match-sub-columns"><div><h4>EN EL CAMPO</h4>'+(userRoster.map(p=>subPlayerCard(p,"sub-out")).join("")||'<small>Sin jugadores disponibles</small>')+'</div><div><h4>BANQUILLO</h4>'+(bench.map(p=>subPlayerCard(p,"sub-in")).join("")||'<small>No quedan suplentes</small>')+'</div></div>'+(m.selectedSubOut?'<button class="btn btn-secondary" id="cancelSubstitution">CANCELAR SELECCIÓN</button>':"")+'<small class="match-sub-footnote">'+(substitutionsLeft?'Puedes realizar '+substitutionsLeft+' cambios más durante el partido.':'Has agotado las cinco sustituciones.')+'</small></section>';
+ const subPanel='<section class="match-sub-panel"><div class="match-sub-heading"><div><small>GESTIÓN DEL EQUIPO</small><h3>SUSTITUCIONES</h3></div><b>'+m.substitutions.length+'/5</b></div><p>'+(m.selectedSubOut?"Ahora elige quién entra por "+escapeHtml((userRoster.find(p=>String(p.id)===String(m.selectedSubOut))||{}).player_name||"el jugador seleccionado")+".":"Selecciona un titular para retirar y después elige un jugador del banquillo.")+'</p><div class="match-sub-columns"><div><h4>EN EL CAMPO</h4>'+(userRoster.map(p=>subPlayerCard(p,"sub-out")).join("")||'<small>Sin jugadores disponibles</small>')+'</div><div><h4>BANQUILLO</h4>'+(bench.map(p=>subPlayerCard(p,"sub-in")).join("")||'<small>No quedan suplentes</small>')+'</div></div>'+(m.selectedSubOut?'<button class="btn btn-secondary" id="cancelSubstitution">CANCELAR SELECCIÓN</button>':"")+' <small class="match-sub-footnote">'+(tiredCount?tiredCount+' jugadores están por debajo del 70% de energía. ':'')+(substitutionsLeft?'Puedes realizar '+substitutionsLeft+' cambios más durante el partido.':'Has agotado las cinco sustituciones.')+'</small></section>';
  const crestHome=clubCrestMarkup(m.home),crestAway=clubCrestMarkup(m.away);
  const matchDate=m.fixture?.kickoff_at?new Date(m.fixture.kickoff_at).toLocaleDateString("es-ES",{day:"2-digit",month:"long",year:"numeric"}):"JORNADA OFICIAL";
  const lineupFaces=club=>((m.rostersByClub.get(club.id)||[]).slice(0,5).map(p=>'<div class="broadcast-player">'+(p.photo_url?'<img src="'+escapeHtml(p.photo_url)+'" alt="" loading="lazy">':(playerAvatar(p)||'<span>'+escapeHtml(String(p.player_name||"PC").split(/\\s+/).slice(0,2).map(x=>x[0]||"").join("").toUpperCase())+'</span>'))+'<small>'+escapeHtml(p.player_name)+'</small></div>').join(""));
@@ -2053,8 +2094,9 @@ function generateMatchInterval(minute){
  const homeTactic=m.tactics||{},mentality=homeTactic.mentality||"balanced",pressing=homeTactic.pressing||"medium";
  const tacticalBoost=((mentality==="attacking" || mentality==="positive") ? 0.014 : 0) + (pressing==="high" ? 0.006 : 0);
  const homeMomentum=(homeUser?m.momentum:-m.momentum);
- const homeChance=Math.max(.018,Math.min(.13,.055+(m.homeStrength-m.awayStrength)*.0012+homeMomentum*.018+(homeUser?tacticalBoost:0)));
- const awayChance=Math.max(.018,Math.min(.13,.052+(m.awayStrength-m.homeStrength)*.0012-homeMomentum*.012+(!homeUser?tacticalBoost:0)));
+ const liveHomeStrength=matchTeamLiveStrength(m.home.id),liveAwayStrength=matchTeamLiveStrength(m.away.id);
+ const homeChance=Math.max(.018,Math.min(.13,.055+(liveHomeStrength-liveAwayStrength)*.0012+homeMomentum*.018+(homeUser?tacticalBoost:0)));
+ const awayChance=Math.max(.018,Math.min(.13,.052+(liveAwayStrength-liveHomeStrength)*.0012-homeMomentum*.012+(!homeUser?tacticalBoost:0)));
  if(Math.random()<homeChance){
   const scorer=pickMatchPlayer(m.home.id),assist=Math.random()<.68?pickMatchPlayer(m.home.id,scorer?.id):null;
   const scorerText=scorer?" · "+scorer.player_name+(assist?" (asistencia: "+assist.player_name+")":""):"";
@@ -2097,6 +2139,7 @@ function startMatchClock(){
   try{
    if(!$("workspaceContent")?.querySelector(".match-broadcast"))return;
    m.minute=Math.min(90,m.minute+1);
+   drainMatchStamina(m.minute);
    generateMatchInterval(m.minute);
    if(m.minute===45){
     addMatchEvent("half_time",45,null,"⏸️ DESCANSO. Los equipos se marchan a vestuarios.");
