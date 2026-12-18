@@ -370,6 +370,25 @@ body{background:#0b0d12;color:#f5f7fb;font-family:'DM Sans',sans-serif}
 @keyframes pcShotLabel{0%,20%{opacity:0;transform:translateY(5px)}38%,72%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-4px)}}
 @media(prefers-reduced-motion:reduce){.pitch-attack-play .shot-arc,.pitch-attack-play .shot-target,.pitch-attack-play .shot-keeper,.pitch-attack-play .shot-label{animation:none!important;opacity:1}}
 
+
+/* ACCIONES DEFENSIVAS: ENTRADAS, INTERCEPCIONES Y PARADAS */
+.pitch-defence-play,.pitch-interception-play,.pitch-save-play{position:absolute;z-index:4;inset:10% 12%;pointer-events:none}
+.pitch-defence-play .defender-slide{position:absolute;left:36%;top:54%;width:30px;height:9px;border-radius:50%;background:#e8f0e7;border:2px solid #263d2b;transform:rotate(-25deg);animation:pcDefenderSlide .9s ease-out both}
+.pitch-defence-play .defence-ball{position:absolute;left:48%;top:48%;width:9px;height:9px;border-radius:50%;background:white;box-shadow:0 0 0 2px #17251b;animation:pcTackleBall .85s ease-out both}
+.pitch-defence-play>b,.pitch-interception-play>b,.pitch-save-play>b{position:absolute;left:50%;top:15%;transform:translateX(-50%);padding:5px 9px;border-radius:7px;background:#14251deF;color:#fff;font:900 10px 'Barlow Condensed';letter-spacing:1px;white-space:nowrap;box-shadow:0 3px 12px #0006;animation:pcDefenceLabel 1.5s ease-out both}
+@keyframes pcDefenderSlide{0%{left:10%;top:80%;opacity:0}25%{opacity:1}100%{left:55%;top:42%;transform:rotate(-25deg) scale(1.2)}}
+@keyframes pcTackleBall{0%{left:60%;top:40%}55%{left:44%;top:53%}100%{left:18%;top:72%}}
+.pitch-interception-play .intercept-player{position:absolute;left:62%;top:25%;width:12px;height:12px;border-radius:50%;background:#e8f2e7;border:2px solid #233b2a;animation:pcInterceptPlayer .9s ease-out both}
+.pitch-interception-play .intercept-ball{position:absolute;left:77%;top:34%;width:9px;height:9px;border-radius:50%;background:white;box-shadow:0 0 0 2px #17251b;animation:pcInterceptBall .9s ease-out both}
+@keyframes pcInterceptPlayer{0%{transform:translate(24px,0)}100%{transform:translate(-23px,20px)}}
+@keyframes pcInterceptBall{0%{transform:translate(0,0)}100%{transform:translate(-48px,38px)}}
+.pitch-save-play .save-keeper{position:absolute;right:9%;top:32%;width:12px;height:23px;border-radius:8px;background:#f4c85d;transform-origin:center;animation:pcKeeperSave .95s ease-out both}
+.pitch-save-play .save-ball{position:absolute;right:23%;top:28%;width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #17251b;animation:pcSavedBall .95s ease-out both}
+@keyframes pcKeeperSave{0%{transform:rotate(0) translateY(0)}45%{transform:rotate(-65deg) translate(-18px,-8px)}100%{transform:rotate(-75deg) translate(-20px,-8px)}}
+@keyframes pcSavedBall{0%{right:23%;top:28%}55%{right:12%;top:30%}100%{right:3%;top:46%}}
+@keyframes pcDefenceLabel{0%,100%{opacity:0;top:24%}15%,75%{opacity:1;top:15%}}
+@media(prefers-reduced-motion:reduce){.pitch-defence-play *,.pitch-interception-play *,.pitch-save-play *,.pitch-defence-play>b,.pitch-interception-play>b,.pitch-save-play>b{animation:none!important}}
+
 </style>
 <style>
 .table-club-cell{display:flex;align-items:center;gap:9px;min-width:150px}
@@ -1966,7 +1985,7 @@ async function renderLiveMatch(){
  const momentPlayerFace=player=>player?(player.photo_url?'<img class="moment-player-photo" src="'+escapeHtml(player.photo_url)+'" alt="" loading="lazy">':'<span class="moment-player-initials">'+escapeHtml(String(player.player_name||"PC").split(/\\s+/).slice(0,2).map(x=>x[0]||"").join("").toUpperCase())+'</span>'):"";
  const celebrationFigure=latestMoment?.type==="goal"&&momentScorer?'<div class="pitch-celebration-figure">'+momentPlayerFace(momentScorer)+'<span>¡SÍÍÍ!</span></div>':"";
  const livePitchMotion=!m.finished&&!m.pending?'<div class="pitch-live-ball"></div><div class="pitch-runner pitch-runner-one"></div><div class="pitch-runner pitch-runner-two"></div>':"";
- const momentPlayVisual=latestMoment?.type==="chance" ? '<div class="pitch-attack-play '+(latestMoment.clubId===m.away.id?"attack-away":"attack-home")+'"><span class="attack-runner"></span><span class="attack-ball"></span><span class="attack-trail"></span><span class="shot-arc"></span><span class="shot-target"></span><span class="shot-keeper"></span><span class="shot-label">¡DISPARO!</span></div>' : latestMoment?.type==="yellow_card" ? '<div class="pitch-referee-play"><span>🟨</span><small>FALTA · '+escapeHtml(momentTeam)+'</small></div>' : "";
+ const momentPlayVisual=latestMoment?.type==="chance" ? '<div class="pitch-attack-play '+(latestMoment.clubId===m.away.id?"attack-away":"attack-home")+'"><span class="attack-runner"></span><span class="attack-ball"></span><span class="attack-trail"></span><span class="shot-arc"></span><span class="shot-target"></span><span class="shot-keeper"></span><span class="shot-label">¡DISPARO!</span></div>' : latestMoment?.type==="yellow_card" ? '<div class="pitch-referee-play"><span>🟨</span><small>FALTA · '+escapeHtml(momentTeam)+'</small></div>' : latestMoment?.type==="tackle" ? '<div class="pitch-defence-play"><span class="defender-slide"></span><span class="defence-ball"></span><b>¡ENTRADA!</b></div>' : latestMoment?.type==="interception" ? '<div class="pitch-interception-play"><span class="intercept-player"></span><span class="intercept-ball"></span><b>¡INTERCEPTACIÓN!</b></div>' : latestMoment?.type==="save" ? '<div class="pitch-save-play"><span class="save-keeper"></span><span class="save-ball"></span><b>¡PARADÓN!</b></div>' : "";
 
  const crestHome=clubCrestMarkup(m.home),crestAway=clubCrestMarkup(m.away);
  const matchDate=m.fixture?.kickoff_at?new Date(m.fixture.kickoff_at).toLocaleDateString("es-ES",{day:"2-digit",month:"long",year:"numeric"}):"JORNADA OFICIAL";
@@ -1996,7 +2015,15 @@ function generateMatchInterval(minute){
   const scorerText=scorer?" · "+scorer.player_name+(assist?" (asistencia: "+assist.player_name+")":""):"";
   addMatchEvent("goal",minute,m.away.id,"⚽ ¡GOOOL de "+m.away.club_name+"!"+scorerText,scorer?.id||null,assist?.id||null);
  }else if(Math.random()<.18)addMatchEvent("chance",minute,m.away.id,"Ocasión para "+m.away.club_name+".");
- if(Math.random()<.018){const cardClub=Math.random()<.5?m.home.id:m.away.id,cardPlayer=pickMatchPlayer(cardClub);addMatchEvent("yellow_card",minute,cardClub,"🟨 Tarjeta amarilla"+(cardPlayer?" para "+cardPlayer.player_name:"")+".",cardPlayer?.id||null);}
+ if(Math.random()<.018){const cardClub=Math.random()<.5?m.home.id:m.away.id,cardPlayer=pickMatchPlayer(cardClub);addMatchEvent("yellow_card",minute,cardClub,"🟨 Tarjeta amarilla"+(cardPlayer?" para "+cardPlayer.player_name:"")+".",cardPlayer?.id||null);} if(Math.random()<.11){
+  const defenceClub=Math.random()<.5?m.home.id:m.away.id,defender=pickMatchPlayer(defenceClub);
+  const eventType=Math.random()<.56?"tackle":"interception";
+  addMatchEvent(eventType,minute,defenceClub,eventType==="tackle"?"🛡️ Entrada defensiva de "+(defender?.player_name||"un defensor")+".":"🧠 Interceptación de "+(defender?.player_name||"un defensor")+".",defender?.id||null);
+ }
+ if(Math.random()<.035){
+  const defendingClub=Math.random()<.5?m.home.id:m.away.id,keeper=(m.rostersByClub.get(defendingClub)||[]).find(p=>/POR|GK|PORTERO/i.test(p.position||""))||pickMatchPlayer(defendingClub);
+  addMatchEvent("save",minute,defendingClub,"🧤 ¡Parada de "+(keeper?.player_name||"el guardameta")+"!",keeper?.id||null);
+ }
 }
 function decisionFor(minute){
  const title=minute===45?"DECISIÓN DEL DESCANSO":"DECISIÓN TÁCTICA · MINUTO "+minute;
