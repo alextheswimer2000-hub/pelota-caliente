@@ -43,12 +43,14 @@ function decimal(v){return v===null||v===undefined?"—":Number(v).toLocaleStrin
 function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n}
 
 const metricLabels={
- possession:"Posesión",possession_pct:"Posesión",shots:"Tiros",total_shots:"Tiros totales","shots on target":"Tiros a puerta",
- shots_on_target:"Tiros a puerta",corners:"Córneres",fouls:"Faltas",offsides:"Fueras de juego",
- yellow_cards:"Tarjetas amarillas",red_cards:"Tarjetas rojas",pass_accuracy:"Precisión de pase",
- passes:"Pases",accurate_passes:"Pases precisos",expected_goals:"Goles esperados (xG)",
- xg:"Goles esperados (xG)",big_chances:"Grandes ocasiones",xt_total:"Valor de posesión (xT)",
- ppda:"PPDA",field_tilt:"Dominio territorial"
+ possession:"Posesión",possession_pct:"Posesión","ball possession":"Posesión",ballpossesion:"Posesión",
+ shots:"Tiros",total_shots:"Tiros totales","shots on target":"Tiros a puerta",shots_on_target:"Tiros a puerta",
+ shotsofftarget:"Tiros fuera","shots off target":"Tiros fuera",corners:"Córneres",fouls:"Faltas",
+ offsides:"Fueras de juego",yellow_cards:"Tarjetas amarillas",red_cards:"Tarjetas rojas",
+ pass_accuracy:"Precisión de pase",passes:"Pases",accurate_passes:"Pases precisos",
+ expected_goals:"Goles esperados (xG)",xg:"Goles esperados (xG)",big_chances:"Grandes ocasiones",
+ xt_total:"Valor de posesión (xT)",ppda:"PPDA",field_tilt:"Dominio territorial",
+ progressive_passes:"Pases progresivos",key_passes:"Pases clave",box_entries:"Entradas al área"
 };
 function friendlyMetric(path){
  const key=String(path).split(".").pop().toLowerCase();
@@ -90,8 +92,18 @@ function matchMetrics(row){
  else if(advanced&&typeof advanced==="object")advancedTeam=advanced[side]||advanced;
  if(advancedTeam?.data)advancedTeam=advancedTeam.data;
  collectSideMetrics(advancedTeam,side,metrics,new Set(metrics.map(x=>x.label.toLowerCase())));
- const wanted=/possession|posesión|shots|shot|tiro|corner|córner|foul|falta|offside|fuera de juego|yellow|amarilla|red card|tarjeta roja|pass|pase|expected goals|xg|big chance|ocasión|xt|ppda|territor/i;
- return metrics.filter(x=>wanted.test(x.label)).slice(0,8);
+ const wanted=/possession|posesión|shots|shot|tiro|corner|córner|foul|falta|offside|fuera de juego|yellow|amarilla|red card|tarjeta roja|pass|pase|expected goals|xg|big chance|ocasión|xt|ppda|territor|box entr/i;
+ const priority=[
+  /possession|posesión/,/total shots|shots$|tiros/,/shots on target|tiros a puerta/,
+  /expected goals|\bxg\b/,/corner|córner/,/pass accuracy|precisión de pase/,
+  /accurate passes|pases precisos/,/foul|falta/,/yellow|amarilla/,/red card|tarjeta roja/,
+  /ppda/,/xt|valor de posesión/,/field tilt|dominio territorial/,/progressive pass|pases progresivos/,
+  /key pass|pases clave/,/box entr|entradas al área/,/offside|fuera de juego/
+ ];
+ return metrics.filter(x=>wanted.test(x.label))
+  .map((metric,index)=>({metric,index,rank:priority.findIndex(pattern=>pattern.test(metric.label))}))
+  .sort((a,b)=>(a.rank<0?priority.length:a.rank)-(b.rank<0?priority.length:b.rank)||a.index-b.index)
+  .slice(0,12).map(x=>x.metric);
 }
 async function loadTeamMatchHistory(link){
  const root=$("matchHistory");
