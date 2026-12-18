@@ -659,7 +659,7 @@ window.setInterval(()=>{if(!document.hidden)load()},5*60*1000);
   const score=played?esc(hs)+" - "+esc(as):"VS";
   const logos=(team)=>team.logo?'<img src="'+esc(team.logo)+'" alt="" loading="lazy" decoding="async">':"";
   const eventButton=allowEvents&&id?'<button type="button" class="live-match-events" data-fixture="'+esc(id)+'" style="margin-top:10px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#ffffff08;color:inherit;font-size:9px">VER ACONTECIMIENTOS</button><div class="live-match-timeline" id="live-events-'+esc(id)+'" hidden></div>':"";
-  const detail=live&&minute?esc(minute)+"′ · "+statusLabel(status):statusLabel(status)+" · "+matchTime(m);
+  const detail=live&&minute?esc(minute)+"′ · EN JUEGO":statusLabel(status);
   return '<article class="live-match-card'+(live?' is-live':'')+'" style="padding:13px;margin:9px 0;border:1px solid var(--line);border-radius:12px;background:#ffffff06"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:10px;color:#ffbf47"><span class="live-state">'+esc(detail)+'</span><span style="font-size:9px;color:var(--muted)">'+(live?'● EN DIRECTO':esc(matchTime(m)))+'</span></div><div style="display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;margin-top:12px;text-align:center"><div class="live-team">'+logos(home)+'<span>'+esc(home.name)+'</span></div><strong class="live-score-value">'+score+'</strong><div class="live-team">'+logos(away)+'<span>'+esc(away.name)+'</span></div></div>'+eventButton+'</article>';
  }
  function renderMatches(matches,allowEvents=true,sourceNote=""){
@@ -739,7 +739,7 @@ window.setInterval(()=>{if(!document.hidden)load()},5*60*1000);
  updateDayNav();
  loadScores(true);
  window.setInterval(()=>{if(!document.hidden)loadScores()},60000);
-})();;
+})();
 
 </script><script>
 if("serviceWorker" in navigator){
