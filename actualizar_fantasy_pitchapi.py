@@ -18,15 +18,18 @@ from typing import Any
 import requests
 
 PITCH_BASE = "https://api.pitchapi.dev/v1"
+# Priorizar las dos competiciones europeas que aún no tienen historial
+# cargado. Si el proveedor agota la cuota a mitad de ejecución, no se quedan
+# otra vez al final de la cola.
 COMPETITIONS = {
+    "seriea": {"names": ("serie a", "serie a enilive", "italian serie a"), "country": ("italy", "italia"), "country_codes": ("ITA", "IT")},
+    "leagueone": {"names": ("league one", "efl league one", "sky bet league one"), "country": ("england", "inglaterra"), "country_codes": ("ENG", "GB")},
     "laliga": {"names": ("laliga", "primera division", "la liga"), "country": ("spain", "españa"), "country_codes": ("ESP", "ES")},
     "premier": {"names": ("premier league",), "country": ("england", "inglaterra"), "country_codes": ("ENG", "GB")},
     "champions": {"names": ("uefa champions league", "champions league"), "country": ("uefa", "europe", ""), "country_codes": ("UEFA", "")},
     "laliga2": {"names": ("laliga2", "laliga hypermotion", "laliga 2", "segunda division", "segunda division española"), "country": ("spain", "españa"), "country_codes": ("ESP", "ES")},
     "championship": {"names": ("championship", "efl championship", "sky bet championship"), "country": ("england", "inglaterra"), "country_codes": ("ENG", "GB")},
-    "leagueone": {"names": ("league one", "efl league one", "sky bet league one"), "country": ("england", "inglaterra"), "country_codes": ("ENG", "GB")},
     "bundesliga": {"names": ("bundesliga", "1. bundesliga", "1 bundesliga", "german bundesliga"), "country": ("germany", "deutschland", "alemania"), "country_codes": ("GER", "DE")},
-    "seriea": {"names": ("serie a", "serie a enilive", "italian serie a"), "country": ("italy", "italia"), "country_codes": ("ITA", "IT")},
     "ligue1": {"names": ("ligue 1", "ligue 1 mcdonald's", "ligue 1 mcdonalds", "french ligue 1"), "country": ("france", "francia"), "country_codes": ("FRA", "FR")},
 }
 POSITIONS = {
@@ -144,9 +147,26 @@ def pitch_get(path: str, params: dict[str, Any] | None = None) -> Any:
         timeout=35,
     )
     if response.status_code == 429:
+        try:
+            error_payload = response.json().get("error", {})
+        except (ValueError, AttributeError):
+            error_payload = {}
+        error_code = str(error_payload.get("code", "")).upper()
+        detail = response.text[:500]
+        if error_code == "DAILY_QUOTA_EXCEEDED":
+            raise RuntimeError(
+                f"PitchAPI ha agotado la cuota diaria en {path}. "
+                "La sincronización se detiene sin esperar horas; se reintentará "
+                f"en la siguiente ventana diaria. Detalle: {detail}"
+            )
         wait = int(response.headers.get("Retry-After", "5"))
+        if wait > 60:
+            raise RuntimeError(
+                f"PitchAPI devuelve 429 con espera de {wait}s en {path}; "
+                "se detiene esta ejecución para no bloquear GitHub Actions."
+            )
         print(f"PitchAPI limita temporalmente las peticiones; espero {wait}s.")
-        time.sleep(min(wait, 60))
+        time.sleep(wait)
         wait_for_pitch_quota()
         response = SESSION.get(
             f"{PITCH_BASE}{path}", headers={"X-API-KEY": PITCH_KEY},
