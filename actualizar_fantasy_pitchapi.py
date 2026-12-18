@@ -22,6 +22,8 @@ COMPETITIONS = {
     "laliga": {"names": ("laliga", "primera division", "la liga"), "country": ("spain", "españa"), "country_codes": ("ESP", "ES")},
     "premier": {"names": ("premier league",), "country": ("england", "inglaterra"), "country_codes": ("ENG", "GB")},
     "champions": {"names": ("uefa champions league", "champions league"), "country": ("uefa", "europe", ""), "country_codes": ("UEFA", "")},
+    "laliga2": {"names": ("laliga hypermotion", "laliga 2", "segunda division", "segunda division española"), "country": ("spain", "españa"), "country_codes": ("ESP", "ES")},
+    "championship": {"names": ("championship", "efl championship", "sky bet championship"), "country": ("england", "inglaterra"), "country_codes": ("ENG", "GB")},
 }
 POSITIONS = {
     "goalkeeper": "POR", "goal keeper": "POR", "keeper": "POR", "goalie": "POR",
@@ -194,8 +196,14 @@ def resolve_competition(catalogue: list[dict[str, Any]], slug: str) -> dict[str,
         if slug == "laliga":
             name_ok = name in ("laliga", "la liga", "primera division", "laliga ea sports", "la liga ea sports")
             country_ok = country_code == "ESP" or country in ("spain", "españa")
+        elif slug == "laliga2":
+            name_ok = name in ("laliga hypermotion", "la liga 2", "laliga 2", "segunda division", "segunda division española")
+            country_ok = country_code == "ESP" or country in ("spain", "españa")
         elif slug == "premier":
             name_ok = name in ("premier league", "english premier league")
+            country_ok = country_code == "ENG" or country in ("england", "inglaterra")
+        elif slug == "championship":
+            name_ok = name in ("championship", "efl championship", "sky bet championship")
             country_ok = country_code == "ENG" or country in ("england", "inglaterra")
         else:
             name_ok = name in ("uefa champions league", "champions league")
