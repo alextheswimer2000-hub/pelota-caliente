@@ -1505,7 +1505,17 @@ async function finishInteractiveMatch(){
   const infrastructure=getClubInfrastructure(currentCareer.managerClub.id);
   const medicalRecovery=Number(infrastructure.medical||0)*2;
   const trainingBoost=1+(Number(infrastructure.training||0)*0.08)+(Number(infrastructure.academy||0)*0.04);
-  const targets={technical:["dribbling","passing","ball_control"],physical:["pace","stamina","strength"],attacking:["shooting","positioning","dribbling"],defensive:["defending","strength","positioning"],tactical:["passing","positioning","defending"],goalkeeping:["reflexes","handling","diving"],balanced:["passing","ball_control","stamina"]};
+  const targets={
+   balanced:["passing","ball_control","stamina"],
+   technical:["dribbling","passing","ball_control"],
+   physical:["pace","stamina","strength","physical"],
+   tactical:["passing","positioning","defending"],
+   goalkeeping:["reflexes","handling","diving"],
+   pace:["pace","stamina"],strength:["strength","physical"],stamina:["stamina","physical"],
+   shooting:["shooting","positioning"],passing:["passing","ball_control"],
+   dribbling:["dribbling","ball_control"],defending:["defending","positioning"],
+   attacking:["shooting","positioning","dribbling"],defensive:["defending","strength","positioning"]
+  };
   for(let i=0;i<userPlayers.length;i+=10){
    const batch=userPlayers.slice(i,i+10);
    await Promise.all(batch.map(async p=>{
@@ -1534,14 +1544,20 @@ async function finishInteractiveMatch(){
     const pace=age<=23?18:age<=27?12:age<=30?7:0;
     const points=Number(development.progress_points||0)+(eligible?Math.round((played?pace:Math.max(3,pace*.55))*trainingBoost):0);
     const attrs={...(development.attributes||buildPlayerAttributes(p))};
-    if(points>=100&&eligible){
-     const focus=development.training_focus||"balanced";
-     const choices=targets[focus]||targets.balanced;
-     const chosen=choices[stableSeed(p.id||p.player_name+currentCareer.save.season)%choices.length];
+    const growthLevels=eligible?Math.floor(points/100):0;
+    const focus=development.training_focus||"balanced";
+    const choices=targets[focus]||targets.balanced;
+    const previousGrowth=Number(development.attributeGrowthCount||0);
+    for(let level=0;level<growthLevels;level++){
+     const salt=previousGrowth+level;
+     const chosen=choices[stableSeed(String(p.id||p.player_name)+"|"+seasonKey+"|"+salt)%choices.length];
      attrs[chosen]=Math.min(99,Number(attrs[chosen]||50)+1);
-     if(age<=23&&Number(p.current_overall)>0&&Number(p.potential)>Number(p.current_overall))update.current_overall=Math.min(Number(p.potential),Number(p.current_overall)+1);
-     development.progress_points=points-100;
-    }else development.progress_points=points;
+    }
+    if(growthLevels>0&&age<=23&&Number(p.current_overall)>0&&Number(p.potential)>Number(p.current_overall)){
+     update.current_overall=Math.min(Number(p.potential),Number(p.current_overall)+growthLevels);
+    }
+    development.attributeGrowthCount=previousGrowth+growthLevels;
+    development.progress_points=points-growthLevels*100;
     development.attributes=attrs;
     development.careerMatchIds=[...(development.careerMatchIds||[]),m.fixture.id].slice(-2000);
     update.development=development;
