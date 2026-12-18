@@ -1518,12 +1518,14 @@ async function finishInteractiveMatch(){
   };
   for(let i=0;i<userPlayers.length;i+=10){
    const batch=userPlayers.slice(i,i+10);
-   await Promise.all(batch.map(async p=>{
+   const batchResults=await Promise.allSettled(batch.map(async p=>{
+    const development={...(p.development||{})};
+    // Un jugador ya actualizado no vuelve a recibir carga, estadísticas ni progresión si se reintenta el cierre.
+    if((development.careerMatchIds||[]).includes(m.fixture.id))return;
     const played=lineupIds.has(p.id);
     const fitness=Math.max(35,Math.min(100,Number(p.fitness??100)-(played?7:2)+medicalRecovery));
     const morale=Math.max(20,Math.min(100,Number(p.morale??75)+(won?4:drawn?1:-4)+(played?1:0)));
     const update={fitness,morale};
-    const development={...(p.development||{})};
     const seasonKey=String(currentCareer.save.current_season||currentCareer.save.season||"Temporada actual");
     const seasonStats=[...(development.careerStats||[])];
     const statsIndex=seasonStats.findIndex(row=>row.season===seasonKey);
@@ -1569,6 +1571,8 @@ async function finishInteractiveMatch(){
     }else Object.assign(p,update);
     p.morale=Number(p.morale??morale);p.fitness=Number(p.fitness??fitness);
    }));
+   const failedPlayer=batchResults.find(result=>result.status==="rejected");
+   if(failedPlayer)throw failedPlayer.reason;
   }
   for(const [clubId,roster] of (m.rostersByClub||new Map()).entries()){
    if(clubId===m.userClub.id)continue;
