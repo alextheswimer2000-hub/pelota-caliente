@@ -57,7 +57,7 @@ def limpiar_resumen(entrada):
 
 def titulo_es_generico(titulo):
     """Evita publicar nombres de secciones o páginas como si fueran noticias."""
-    texto = re.sub(r"\\s+", " ", (titulo or "")).strip().lower()
+    texto = re.sub(r"\s+", " ", (titulo or "")).strip().lower()
     titulos_genericos = {
         "premier league", "nba", "football", "basketball",
         "fútbol", "futbol", "baloncesto", "deportes",
