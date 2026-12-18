@@ -1187,6 +1187,7 @@ $("resendConfirmation").addEventListener("click",async()=>{
  finally{button.disabled=false}
 });
 $("logout").addEventListener("click",async()=>{await db.auth.signOut()});
+db.auth.getSession().then(({data})=>{if(data?.session&&!session){session=data.session;renderAuth();loadSaves();loadCompetitions();}});
 db.auth.onAuthStateChange((_event,s)=>{session=s;savesLoadToken++;competitionsLoadToken++;careerOpenToken++;clubsLoadToken++;previewLoadToken++;renderAuth();if(s)setTimeout(()=>{if(session?.user?.id===s.user.id){loadSaves();loadCompetitions()}},0);else{$("saveList").innerHTML='<div class="empty">Inicia sesión para ver y crear tus carreras.</div>';$("careerCompetition").disabled=true;$("careerClub").disabled=true;$("clubPreview").textContent="Inicia sesión para consultar las plantillas.";currentCareer=null;$("careerWorkspace").classList.add("hidden")}});
 const CAREER_IMPORT_ADMIN_ID="6f0c1874-27b5-4634-96aa-cb9006778b31";
 function renderAuth(){
