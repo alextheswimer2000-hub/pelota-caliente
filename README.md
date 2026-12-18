@@ -4,7 +4,7 @@ Periódico digital independiente de fútbol y baloncesto.
 
 ## Qué incluye
 - Portada adaptable a móvil y escritorio.
-- Recogida automática de noticias RSS mediante GitHub Actions cada 30 minutos.
+- Recogida automática de noticias RSS mediante GitHub Actions cada 15 minutos.
 - Fuentes iniciales: Marca, AS, SPORT, Mundo Deportivo, BBC Sport, Sky Sports, Marca Internacional, Olé, Liga MX, ESPN NBA y Eurohoops.
 - Secciones preparadas para clasificaciones, estadísticas, calendario, pronósticos y participación de lectores.
 - Metadatos SEO, robots.txt, sitemap.xml y manifiesto web.
@@ -63,3 +63,10 @@ El catálogo se sincroniza mediante `sincronizar_catalogo_carrera.py` y el workf
 ## Mejoras de Basket Arena
 - Escenario de pabellón con gradas, focos, marcador LED, pista de parquet con vetas y reflejos, tablero de cristal, aro con profundidad y red trenzada.
 - Se conserva el sistema de lanzamiento, movimiento de canasta, progresión, tienda, monedas y clasificación.
+
+
+## Contacto y transparencia
+- Contacto comercial y editorial: Pelotacaliente.contacto@gmail.com.
+- Página pública de contacto: `contacto.html`.
+- Criterios de fuentes, atribución, rumores y pronósticos: `criterios-editoriales.html`.
+- El sitemap incluye las páginas públicas principales.
