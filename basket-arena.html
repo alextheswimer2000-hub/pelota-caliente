@@ -276,7 +276,15 @@ window.addEventListener('blur',()=>{
  if(drag){drag=null;if(running)drawCourt();}
 });
 document.addEventListener('visibilitychange',()=>{
- if(document.hidden&&drag){drag=null;if(running)drawCourt();}
+ if(document.hidden){
+  if(drag){drag=null;if(running)drawCourt();}
+  // No mantener un metrónomo de audio ejecutándose en segundo plano.
+  if(musicTimer){clearInterval(musicTimer);musicTimer=null;musicEnabled=false;}
+  $('musicToggle').textContent='♫ MÚSICA';
+  $('musicToggle').classList.remove('on');
+  $('musicToggle').setAttribute('aria-pressed','false');
+  if(audioContext?.state==='running')audioContext.suspend().catch(()=>{});
+ }
 });
 canvas.addEventListener('pointerdown',e=>{
  if(e.pointerType==='touch')e.preventDefault();
