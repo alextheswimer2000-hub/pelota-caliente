@@ -1824,7 +1824,12 @@ async function renderWorkspaceTab(tab){
   const recentMarkup=recentFixtures.length?recentFixtures.map(f=>{const home=f.home_club_id===club.id,opp=clubById.get(home?f.away_club_id:f.home_club_id),gf=Number(home?f.home_score:f.away_score),ga=Number(home?f.away_score:f.home_score);return '<article class="career-recent-result"><div><small>'+escapeHtml(f.round_label||"JORNADA")+'</small><b>'+escapeHtml(opp?.club_name||"Rival")+'</b><span>'+new Date(f.kickoff_at).toLocaleDateString("es-ES",{day:"2-digit",month:"short"})+'</span></div><strong class="'+(gf>ga?"result-win":gf===ga?"result-draw":"result-loss")+'">'+gf+' - '+ga+'</strong></article>';}).join(""):'<div class="career-recent-empty">Cuando juegues tus primeros partidos, aquí aparecerán los resultados y la evolución de tu equipo.</div>';
   const miniRows=[...tableNow.slice(0,3)];if(clubRank>=3&&clubRank<tableNow.length)miniRows.push(tableNow[clubRank]);
   const miniTable=miniRows.length?miniRows.map(row=>{const rank=tableNow.findIndex(x=>x.id===row.id)+1;return '<div class="career-mini-league-row '+(row.id===club.id?'is-user':'')+'"><span>'+rank+'</span>'+clubCrestMarkup(row)+'<b>'+escapeHtml(row.club_name)+'</b><strong>'+Number(row.points||0)+' pts</strong></div>';}).join(""):'<div class="career-recent-empty">La clasificación aparecerá cuando haya equipos cargados.</div>';
-  content.innerHTML='<section class="career-game-hero">'+
+  const pcGameDate=c.save.game_date?new Date(c.save.game_date+"T12:00:00Z").toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long",year:"numeric"}):"";
+  const pcChallenge=c.save.settings?.challenge,pcObjective=pcChallenge?.active?challengeRulesFor(pcChallenge).objectivePosition:null;
+  const pcObjectiveText=pcObjective?("Terminar entre los "+pcObjective+" primeros"):"Sin objetivo de directiva activo";
+  const pcObjectiveState=pcObjective&&clubRank>=0?(clubRank+1<=pcObjective?"EN CAMINO ✓":"FUERA DE OBJETIVO ⚠"):"";
+  const pcHub='<section class="pc-hub-strip"><div class="pc-hub-date"><small>'+escapeHtml((c.save.current_season||"TEMPORADA").toString().toUpperCase())+'</small><b>'+escapeHtml(pcGameDate)+'</b></div><div class="pc-hub-objective"><small>OBJETIVO DE LA DIRECTIVA</small><b>'+escapeHtml(pcObjectiveText)+'</b>'+(pcObjectiveState?'<span>'+pcObjectiveState+'</span>':'')+'</div><button class="btn pc-continue" id="pcContinue" type="button">'+(next?"CONTINUAR ▶":"VER CALENDARIO ▶")+'</button></section>';
+  content.innerHTML=pcHub+'<section class="career-game-hero">'+
    '<div class="career-game-hero-copy"><span class="career-eyebrow">CENTRO DE MANDO · '+escapeHtml(c.save.current_season||"TEMPORADA")+'</span><h2>BIENVENIDO A<br><em>'+escapeHtml(club.club_name||c.save.save_name)+'</em></h2><p>Tu club. Tu vestuario. Tu historia. Cada decisión cuenta.</p><div class="career-game-hero-actions"><button class="btn" data-go-tab="squad">ENTRAR EN LA PLANTILLA</button><button class="btn secondary" data-go-tab="tactics">PREPARAR EQUIPO</button></div></div>'+
    '<div class="career-game-hero-stadium"><div class="career-stadium-lights"></div><div class="career-stadium-crowd"></div><div class="career-stadium-pitch"><i></i><b></b></div><div class="career-stadium-caption"><strong>'+escapeHtml(club.club_name||c.save.save_name)+'</strong><span>EL CAMINO EMPIEZA AQUÍ</span></div></div></section>'+
    '<div class="career-game-dashboard">'+
@@ -1836,6 +1841,7 @@ async function renderWorkspaceTab(tab){
    '<section class="career-players-feature"><div class="career-feature-head"><span>LOS PROTAGONISTAS</span><button class="career-text-link" data-go-tab="squad">VER TODA LA PLANTILLA →</button></div><div class="career-hero-player-strip">'+(playerStrip||'<p class="workspace-note">La plantilla aparecerá aquí cuando esté cargada.</p>')+'</div></section>'+
    '<div class="career-shortcuts"><button data-go-tab="inbox"><b>✉</b><span>DESPACHO</span></button><button data-go-tab="planner"><b>▦</b><span>ONCE Y BANQUILLO</span></button><button data-go-tab="market"><b>⇄</b><span>FICHAJES</span></button><button data-go-tab="calendar"><b>▣</b><span>CALENDARIO</span></button></div>';
   $("playNext")?.addEventListener("click",simulateNextMatch);
+  $("pcContinue")?.addEventListener("click",()=>{const play=$("playNext");if(play)play.scrollIntoView({behavior:"smooth",block:"center"});else renderWorkspaceTab("calendar");});
   content.querySelectorAll("[data-go-tab]").forEach(b=>b.addEventListener("click",()=>renderWorkspaceTab(b.dataset.goTab)));
   content.querySelectorAll("[data-player-sheet]").forEach(b=>b.addEventListener("click",()=>openPlayerSheet(b.dataset.playerSheet)));
  }else if(tab==="squad"){
@@ -3146,6 +3152,12 @@ body.career-game-active #careerWorkspace .career-header-actions .btn{border-colo
 @media(prefers-reduced-motion:reduce){body.career-game-active #careerWorkspace .workspace-tabs button{transition:none}}
 </style>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}</script><style id="pc-app-nav-style">
+.pc-hub-strip{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:linear-gradient(120deg,#171c28,#12161f);border:1px solid #293142;border-radius:14px;padding:14px 16px;margin-bottom:16px}
+.pc-hub-strip small{display:block;font-size:10px;letter-spacing:1.4px;color:#a2aaba;font-weight:900}
+.pc-hub-strip b{font-size:15px;text-transform:capitalize}
+.pc-hub-objective span{display:block;font-size:11px;font-weight:900;color:#ffbf47;margin-top:2px}
+.pc-continue{min-height:48px;padding:12px 22px;font-size:14px}
+@media(max-width:640px){.pc-continue{width:100%}}
 #pcBottomNav{display:none}
 @media(max-width:820px){
  #pcBottomNav{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;grid-template-columns:repeat(5,1fr);background:#0d1119f2;backdrop-filter:blur(14px);border-top:1px solid #293142;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
