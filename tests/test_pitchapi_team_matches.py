@@ -33,6 +33,18 @@ class CompetitionResolutionTests(unittest.TestCase):
         league = {"id": "l_3kyHLd", "name": "LaLiga2", "country_code": "ES"}
         self.assertEqual(sync.resolve_competition([league], "laliga2"), league)
 
+    def test_resolves_bundesliga(self):
+        league = {"id": "l_3hvsne", "name": "Bundesliga", "country_code": "GER"}
+        self.assertEqual(sync.resolve_competition([league], "bundesliga"), league)
+
+    def test_resolves_serie_a(self):
+        league = {"id": "l_0ALvwF", "name": "Serie A", "country_code": "ITA"}
+        self.assertEqual(sync.resolve_competition([league], "seriea"), league)
+
+    def test_resolves_ligue_1(self):
+        league = {"id": "l_3FJFUl", "name": "Ligue 1", "country_code": "FRA"}
+        self.assertEqual(sync.resolve_competition([league], "ligue1"), league)
+
 
 class MatchPayloadTests(unittest.TestCase):
     def setUp(self):
