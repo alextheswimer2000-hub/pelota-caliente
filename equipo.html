@@ -113,7 +113,8 @@ async function loadCompetition(link){
   db.from("football_standings").select("position,played,won,drawn,lost,goals_for,goals_against,goal_difference,points,source,updated_at").eq("competition_slug",link.competition_slug).eq("season",link.season).eq("provider_club_id",club.provider_club_id).maybeSingle(),
   db.from("career_players").select("id,name,position,nationality,photo_url,photo_rights_status,provider_player_id,metadata").eq("current_club_id",club.id).eq("active",true).order("name").limit(100)
  ]);
- await loadTeamMatchHistory(link);\n if(standingRes.error)throw standingRes.error;
+ await loadTeamMatchHistory(link);
+ if(standingRes.error)throw standingRes.error;
  if(playersRes.error)throw playersRes.error;
  showStats(standingRes.data);
  const players=playersRes.data||[];
