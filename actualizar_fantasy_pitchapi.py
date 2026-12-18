@@ -250,6 +250,100 @@ def number(value: Any) -> float:
         return 0.0
 
 
+def first_stat(stats: dict[str, Any], aliases: tuple[str, ...]) -> tuple[bool, float]:
+    for alias in aliases:
+        if alias in stats and stats[alias] is not None:
+            return True, number(stats[alias])
+    return False, 0.0
+
+
+def calculate_match_points(position: str | None, stats: dict[str, Any]) -> dict[str, Any] | None:
+    """Puntuación conservadora: solo puntúa métricas explícitas recibidas del proveedor."""
+    if not isinstance(stats, dict):
+        return None
+    pos = position or ""
+    breakdown: dict[str, float] = {}
+    total = 0.0
+    has_minutes, minutes = first_stat(stats, ("minutes", "minutes_played", "playing_time", "minutes played"))
+    if has_minutes and minutes > 0:
+        breakdown["participation"] = 2.0
+        total += 2.0
+        if minutes >= 60:
+            breakdown["minutes_60_plus"] = 1.0
+            total += 1.0
+    has_goals, goals = first_stat(stats, ("goals", "total_goals", "goal"))
+    if has_goals and goals:
+        per_goal = {"POR": 6.0, "DEF": 6.0, "MED": 5.0, "DEL": 4.0}.get(pos, 4.0)
+        breakdown["goals"] = goals * per_goal
+        total += goals * per_goal
+    has_assists, assists = first_stat(stats, ("assists", "goal_assist", "goal_assists"))
+    if has_assists and assists:
+        breakdown["assists"] = assists * 3.0
+        total += assists * 3.0
+    has_yellow, yellow = first_stat(stats, ("yellow_cards", "yellow_card"))
+    if has_yellow and yellow:
+        breakdown["yellow_cards"] = yellow * -1.0
+        total -= yellow
+    has_red, red = first_stat(stats, ("red_cards", "red_card"))
+    if has_red and red:
+        breakdown["red_cards"] = red * -3.0
+        total -= red * 3.0
+    has_own, own = first_stat(stats, ("own_goals", "own_goal"))
+    if has_own and own:
+        breakdown["own_goals"] = own * -2.0
+        total -= own * 2.0
+    has_saves, saves = first_stat(stats, ("saves", "goalkeeper_saves", "total_saves"))
+    if pos == "POR" and has_saves and saves >= 3:
+        save_points = float(int(saves // 3))
+        breakdown["saves"] = save_points
+        total += save_points
+    has_penalty_save, penalty_save = first_stat(stats, ("penalty_saves", "penalties_saved"))
+    if pos == "POR" and has_penalty_save and penalty_save:
+        breakdown["penalty_saves"] = penalty_save * 5.0
+        total += penalty_save * 5.0
+    has_penalty_miss, penalty_miss = first_stat(stats, ("penalties_missed", "penalty_missed"))
+    if has_penalty_miss and penalty_miss:
+        breakdown["penalties_missed"] = penalty_miss * -2.0
+        total -= penalty_miss * 2.0
+    has_clean, clean = first_stat(stats, ("clean_sheets", "clean_sheet"))
+    if pos in ("POR", "DEF") and has_clean and clean:
+        breakdown["clean_sheets"] = clean * 4.0
+        total += clean * 4.0
+    if not breakdown:
+        return None
+    breakdown["total"] = round(total, 2)
+    return {"points": round(total, 2), "breakdown": breakdown}
+
+
+def match_round_label(match: dict[str, Any]) -> str:
+    for key in ("round_label", "matchweek", "week", "round_name", "round", "stage"):
+        value = match.get(key)
+        if value is not None and text_value(value).strip():
+            label = text_value(value).strip()
+            if key in ("matchweek", "week") and label.isdigit():
+                return f"Jornada {label}"
+            return label[:100]
+    stamp = match_timestamp(match)
+    return f"Partido {stamp[:10]}" if stamp else f"Partido {str(match.get('id') or 'sin-fecha')}"
+
+
+def match_timestamp(match: dict[str, Any]) -> str | None:
+    for key in ("time_utc", "date", "kickoff_at", "start_time", "datetime"):
+        value = match.get(key)
+        if not value:
+            continue
+        if isinstance(value, dict):
+            value = value.get("utc") or value.get("date") or value.get("value")
+        try:
+            parsed = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+            if parsed.tzinfo is None:
+                parsed = parsed.replace(tzinfo=timezone.utc)
+            return parsed.astimezone(timezone.utc).isoformat()
+        except (TypeError, ValueError):
+            continue
+    return None
+
+
 def collect_player_stats(payload: Any) -> list[dict[str, Any]]:
     found: dict[str, dict[str, Any]] = {}
 
@@ -433,6 +527,8 @@ def main() -> None:
         # sin consumir cientos de llamadas. Estos acumulados son de los últimos
         # partidos disponibles, no estadísticas completas de temporada.
         recent_matches = finished[:8]
+        match_points_pending: list[dict[str, Any]] = []
+        round_windows: dict[str, dict[str, str | None]] = {}
         print(f"{slug}: analizando {len(recent_matches)} partidos recientes de {len(finished)} disputados.")
         for match in recent_matches:
             match_id = match.get("id")
@@ -443,8 +539,27 @@ def main() -> None:
             except RuntimeError as exc:
                 print(f"Aviso: estadísticas no disponibles para {match_id}: {exc}")
                 continue
-            for item in collect_player_stats(match_stats):
+            match_label = match_round_label(match)
+            match_start = match_timestamp(match)
+            window = round_windows.setdefault(match_label, {"starts_at": None, "ends_at": None})
+            if match_start:
+                if not window["starts_at"] or match_start < window["starts_at"]:
+                    window["starts_at"] = match_start
+                if not window["ends_at"] or match_start > window["ends_at"]:
+                    window["ends_at"] = match_start
+            match_items = collect_player_stats(match_stats)
+            for item in match_items:
                 pid = item["provider_player_id"]
+                scored = calculate_match_points(item.get("position"), item.get("raw_stats", {}))
+                if scored:
+                    match_points_pending.append({
+                        "provider_player_id": pid,
+                        "match_provider_id": str(match_id),
+                        "round_label": match_label,
+                        "points": scored["points"],
+                        "breakdown": scored["breakdown"],
+                        "is_final": True,
+                    })
                 target = player_pool.setdefault(pid, item.copy())
                 if item.get("club_name"):
                     target["club_name"] = item["club_name"]
@@ -573,10 +688,17 @@ def main() -> None:
         for start in range(0, len(player_rows), 100):
             supabase_request("players", "POST", {"on_conflict": "provider,provider_player_id"},
                              player_rows[start:start + 100], "resolution=merge-duplicates,return=minimal")
-        ids = supabase_request("players", "GET", {
-            "select": "id,provider_player_id", "provider": "eq.pitchapi",
-            "provider_player_id": "in.(" + ",".join(p["provider_player_id"] for p in player_rows) + ")",
-        }) or []
+        provider_ids = sorted(
+            {p["provider_player_id"] for p in player_rows}
+            | {p["provider_player_id"] for p in match_points_pending}
+        )
+        ids = []
+        for start in range(0, len(provider_ids), 100):
+            batch = provider_ids[start:start + 100]
+            ids.extend(supabase_request("players", "GET", {
+                "select": "id,provider_player_id", "provider": "eq.pitchapi",
+                "provider_player_id": "in.(" + ",".join(batch) + ")",
+            }) or [])
         id_map = {p["provider_player_id"]: p["id"] for p in ids}
         competition_rows = [
             {"competition_slug": slug, "player_id": id_map[p["provider_player_id"]]}
@@ -594,6 +716,47 @@ def main() -> None:
         for start in range(0, len(resolved_stats), 100):
             supabase_request("player_season_stats", "POST", {"on_conflict": "competition_slug,player_id,season"},
                              resolved_stats[start:start + 100], "resolution=merge-duplicates,return=minimal")
+
+        # Guardar jornadas y puntos por partido. Solo se escriben métricas explícitas
+        # devueltas por PitchAPI; no se fabrican minutos, asistencias ni porterías a cero.
+        round_rows = []
+        for label, window in round_windows.items():
+            round_rows.append({
+                "competition_slug": slug,
+                "round_label": label,
+                "starts_at": window["starts_at"],
+                "ends_at": window["ends_at"],
+                "status": "finished",
+            })
+        if round_rows:
+            for start in range(0, len(round_rows), 100):
+                supabase_request(
+                    "fantasy_rounds", "POST",
+                    {"on_conflict": "competition_slug,round_label"},
+                    round_rows[start:start + 100],
+                    "resolution=merge-duplicates,return=minimal",
+                )
+        points_rows = []
+        for pending in match_points_pending:
+            player_id = id_map.get(pending["provider_player_id"])
+            if player_id:
+                points_rows.append({
+                    "competition_slug": slug,
+                    "player_id": player_id,
+                    "match_provider_id": pending["match_provider_id"],
+                    "round_label": pending["round_label"],
+                    "points": pending["points"],
+                    "breakdown": pending["breakdown"],
+                    "is_final": True,
+                })
+        for start in range(0, len(points_rows), 100):
+            supabase_request(
+                "player_match_points", "POST",
+                {"on_conflict": "competition_slug,player_id,match_provider_id"},
+                points_rows[start:start + 100],
+                "resolution=merge-duplicates,return=minimal",
+            )
+        print(f"{slug}: {len(round_rows)} jornadas registradas y {len(points_rows)} puntuaciones de partido guardadas.")
 
         # Mercado global compartido: diez futbolistas aleatorios y precios internos
         # estimados con la muestra reciente de partidos disponible (no valor real de traspaso). Las ofertas vendidas no se reabren.
@@ -629,7 +792,7 @@ def main() -> None:
                              listings, "resolution=merge-duplicates,return=minimal")
         print(f"{slug}: {len(player_rows)} futbolistas, {len(resolved_stats)} fichas de temporada, {len(offers)} nuevas ofertas.")
 
-    print("Sincronización PitchAPI finalizada. No se han calculado puntos Fantasy: falta validar las claves de estadísticas del proveedor con datos reales.")
+    print("Sincronización PitchAPI finalizada: mercado, estadísticas de temporada y puntuaciones de partido sincronizados cuando el proveedor aporta métricas reconocidas.")
 
 
 if __name__ == "__main__":
