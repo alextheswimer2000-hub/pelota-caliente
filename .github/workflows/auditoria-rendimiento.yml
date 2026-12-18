@@ -1,15 +1,5 @@
 name: Auditoría Lighthouse de rendimiento
 on:
-  push:
-    branches: [main]
-    paths:
-      - ".github/workflows/auditoria-rendimiento.yml"
-      - "calendario.html"
-      - "index.html"
-      - "fantasy.html"
-      - "modo-carrera.html"
-      - "basket-arena.html"
-      - "sw.js"
   schedule:
     - cron: "30 5 * * 0"
   workflow_dispatch:
@@ -17,7 +7,7 @@ permissions:
   contents: read
 concurrency:
   group: lighthouse-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   lighthouse:
     name: "${{ matrix.page }} · ${{ matrix.device }}"
@@ -25,7 +15,7 @@ jobs:
     timeout-minutes: 20
     strategy:
       fail-fast: false
-      max-parallel: 4
+      max-parallel: 2
       matrix:
         page: [portada, calendario, fantasy, modo-carrera, basket-arena]
         device: [mobile, desktop]
