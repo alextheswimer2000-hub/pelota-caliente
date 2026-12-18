@@ -386,24 +386,29 @@ async function loadLeagues(){
 async function joinPublicLeague(){
  if(!session){$("publicLeagueStatus").textContent="Inicia sesión para entrar en la Liga Global.";return}
  if(!team){$("publicLeagueStatus").textContent="Estamos preparando tu equipo. Espera un momento.";return}
+ const requestToken=competitionLoadToken,teamId=team.id,competitionSlug=competition;
  const button=$("joinPublicLeague");
  button.disabled=true;
  button.textContent="CONECTANDO…";
  $("publicLeagueStatus").textContent="Buscando la Liga Global de "+competitions[competition]+"…";
- const {data,error}=await db.rpc("join_public_fantasy_league",{p_team_id:team.id});
+ const {data,error}=await db.rpc("join_public_fantasy_league",{p_team_id:teamId});
  button.disabled=false;
  button.textContent="UNIRME A LA LIGA GLOBAL ↗";
+ if(requestToken!==competitionLoadToken||team?.id!==teamId||competition!==competitionSlug)return;
  if(error){$("publicLeagueStatus").textContent="No se pudo completar la inscripción: "+error.message;return}
  $("publicLeagueStatus").textContent="¡Ya compites en "+(data.league_name||"la Liga Global")+"! Tu equipo está inscrito.";
  await loadLeagues();
+ if(requestToken!==competitionLoadToken||team?.id!==teamId||competition!==competitionSlug)return;
  await loadStandings(data.league_id,data.league_name||"Liga Global");
 }
 async function createLeague(){
  if(!session){$("leagueMsg").textContent="Inicia sesión para crear una liga.";return}if(!team){$("leagueMsg").textContent="Selecciona una competición para crear tu liga.";return}
+ const requestToken=competitionLoadToken,teamId=team.id,competitionSlug=competition;
  const name=$("leagueName").value.trim();
  if(name.length<3){$("leagueMsg").textContent="El nombre debe tener al menos 3 caracteres.";return}
  $("leagueMsg").textContent="Creando liga…";
- const {data,error}=await db.rpc("create_fantasy_league",{p_team_id:team.id,p_name:name,p_is_public:false});
+ const {data,error}=await db.rpc("create_fantasy_league",{p_team_id:teamId,p_name:name,p_is_public:false});
+ if(requestToken!==competitionLoadToken||team?.id!==teamId||competition!==competitionSlug)return;
  if(error){$("leagueMsg").textContent="No se pudo crear: "+error.message;return}
  $("leagueName").value="";
  $("leagueMsg").textContent="¡Liga creada! Código de invitación: "+(data.invite_code||"");
@@ -411,10 +416,12 @@ async function createLeague(){
 }
 async function joinLeague(){
  if(!session){$("leagueMsg").textContent="Inicia sesión para unirte a una liga.";return}if(!team){$("leagueMsg").textContent="Selecciona una competición para unirte a una liga.";return}
+ const requestToken=competitionLoadToken,teamId=team.id,competitionSlug=competition;
  const code=$("inviteCode").value.trim().toUpperCase();
  if(!code){$("leagueMsg").textContent="Introduce un código de invitación.";return}
  $("leagueMsg").textContent="Comprobando invitación…";
- const {data,error}=await db.rpc("join_fantasy_league",{p_invite_code:code,p_team_id:team.id});
+ const {data,error}=await db.rpc("join_fantasy_league",{p_invite_code:code,p_team_id:teamId});
+ if(requestToken!==competitionLoadToken||team?.id!==teamId||competition!==competitionSlug)return;
  if(error){$("leagueMsg").textContent="No se pudo entrar: "+error.message;return}
  $("inviteCode").value="";
  $("leagueMsg").textContent="¡Te has unido a "+(data.league_name||"la liga")+"!";
