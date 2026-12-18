@@ -314,6 +314,18 @@ body{background:#0b0d12;color:#f5f7fb;font-family:'DM Sans',sans-serif}
 .moment-assist{font-size:8px;color:#d9e8dc;font-weight:800;letter-spacing:.3px;border-top:1px solid #ffffff2b;padding-top:5px;width:100%;text-align:center}
 @media(max-width:680px){.pitch-action.moment-goal{min-width:160px;padding:8px 10px}.moment-player-photo,.moment-player-initials{width:34px;height:34px;flex-basis:34px}}
 
+
+/* CELEBRACIÓN Y REPETICIÓN GRÁFICA */
+.pitch-action.moment-goal{min-width:205px;padding:9px 14px;overflow:hidden}
+.pitch-action.moment-goal:before{content:"";position:absolute;inset:-40% -70%;background:linear-gradient(110deg,transparent 42%,#c6ffd633 49%,#fff8 50%,#c6ffd633 51%,transparent 58%);transform:translateX(-70%);animation:pcReplaySweep 1.25s ease-out both}
+.pitch-action.moment-goal>*{position:relative;z-index:1}
+.moment-replay-tag{font-size:7px;letter-spacing:1px;color:#a6f2b5;font-weight:1000}
+.moment-celebration{font-size:15px;letter-spacing:3px;line-height:1;animation:pcCelebrate .65s ease-out both}
+@keyframes pcReplaySweep{to{transform:translateX(70%)}}
+@keyframes pcCelebrate{0%{opacity:0;transform:translateY(8px) scale(.7)}55%{opacity:1;transform:translateY(-2px) scale(1.15)}100%{opacity:1;transform:translateY(0) scale(1)}}
+.broadcast-stadium:has(.pitch-action.moment-goal) .broadcast-lights{background:radial-gradient(ellipse at 50% 45%,#c7ffb52b,transparent 54%),linear-gradient(115deg,transparent 15%,#f2ffe933 35%,transparent 48%),linear-gradient(245deg,transparent 15%,#f2ffe933 35%,transparent 48%)}
+@media(prefers-reduced-motion:reduce){.pitch-action.moment-goal:before,.moment-celebration{animation:none!important}}
+
 </style>
 <style>
 .table-club-cell{display:flex;align-items:center;gap:9px;min-width:150px}
@@ -1844,7 +1856,7 @@ function poisson(lambda){
 }
 let liveMatch=null,liveMatchStarting=false;
 function addMatchEvent(type,minute,clubId,text,playerId=null,secondaryPlayerId=null){
- liveMatch.events.push({type,minute,clubId,text,playerId,secondaryPlayerId});
+ liveMatch.events.push({type,minute,clubId,text,playerId,secondaryPlayerId,createdAt:Date.now()});
  if(type==="goal"){if(clubId===liveMatch.home.id)liveMatch.homeGoals++;else liveMatch.awayGoals++;}
 }
 function pickMatchPlayer(clubId,excludeId=null){
@@ -1900,7 +1912,7 @@ async function renderLiveMatch(){
  if(m.pending){
   decision='<div class="match-decision"><h3>'+m.pending.title+'</h3><p class="workspace-note">'+m.pending.prompt+'</p><div class="match-choice">'+m.pending.options.map(o=>'<button data-match-choice="'+o.id+'"><strong>'+escapeHtml(o.label)+'</strong><small>'+escapeHtml(o.description||"")+'</small></button>').join("")+'</div></div>';
  }
- const latestMoment=[...m.events].reverse().find(e=>["goal","chance","yellow_card","half_time","full_time"].includes(e.type));
+ const latestMoment=[...m.events].reverse().find(e=>["goal","chance","yellow_card","half_time","full_time"].includes(e.type)&&(!e.createdAt||Date.now()-e.createdAt<4200));
  const momentClass=latestMoment?.type==="goal"?"moment-goal":latestMoment?.type==="chance"?"moment-chance":latestMoment?.type==="yellow_card"?"moment-card":latestMoment?.type==="half_time"?"moment-break":"";
  const momentLabel=latestMoment?.type==="goal"?"¡GOOOOOOL!":latestMoment?.type==="chance"?"¡OCASIÓN!":latestMoment?.type==="yellow_card"?"TARJETA AMARILLA":latestMoment?.type==="half_time"?"DESCANSO":latestMoment?.type==="full_time"?"FINAL DEL PARTIDO":"";
  const momentTeam=latestMoment?.clubId===m.home.id?m.home.club_name:latestMoment?.clubId===m.away.id?m.away.club_name:"";
@@ -1911,7 +1923,7 @@ async function renderLiveMatch(){
  const crestHome=clubCrestMarkup(m.home),crestAway=clubCrestMarkup(m.away);
  const matchDate=m.fixture?.kickoff_at?new Date(m.fixture.kickoff_at).toLocaleDateString("es-ES",{day:"2-digit",month:"long",year:"numeric"}):"JORNADA OFICIAL";
  const lineupFaces=club=>((m.rostersByClub.get(club.id)||[]).slice(0,5).map(p=>'<div class="broadcast-player">'+(p.photo_url?'<img src="'+escapeHtml(p.photo_url)+'" alt="" loading="lazy">':(playerAvatar(p)||'<span>'+escapeHtml(String(p.player_name||"PC").split(/\\s+/).slice(0,2).map(x=>x[0]||"").join("").toUpperCase())+'</span>'))+'<small>'+escapeHtml(p.player_name)+'</small></div>').join(""));
- const broadcast='<section class="match-broadcast"><div class="broadcast-topline"><span>PELOTA CALIENTE · MATCHDAY</span><b>'+escapeHtml(matchDate)+'</b></div><div class="broadcast-stadium"><div class="broadcast-lights"></div><div class="broadcast-stands"></div><div class="broadcast-pitch"><i class="pitch-midline"></i><i class="pitch-circle"></i><i class="pitch-box pitch-box-left"></i><i class="pitch-box pitch-box-right"></i><span class="pitch-brand">PC</span><div class="pitch-action '+momentClass+'"><b>'+momentLabel+'</b><span>'+escapeHtml(momentTeam)+'</span>'+(latestMoment?.type==="goal"?(momentScorer?'<div class="moment-scorer">'+momentPlayerFace(momentScorer)+'<span><strong>'+escapeHtml(momentScorer.player_name)+'</strong><small>GOLEADOR · '+escapeHtml(momentTeam)+'</small></span></div>':'<i>⚽</i>')+(momentAssist?'<div class="moment-assist">ASISTENCIA · '+escapeHtml(momentAssist.player_name)+'</div>':''):'')+(latestMoment?.type==="chance"?"<i>◉</i>":latestMoment?.type==="yellow_card"?"<i>🟨</i>":"")+'</div></div><div class="broadcast-versus"><div class="broadcast-club">'+crestHome+'<b>'+escapeHtml(m.home.club_name)+'</b><small>'+(homeUser?"TU EQUIPO":"LOCAL")+'</small></div><div class="broadcast-score"><strong>'+m.homeGoals+' <i>:</i> '+m.awayGoals+'</strong><span>'+(m.finished?"FINAL":m.minute+"'")+'</span></div><div class="broadcast-club">'+crestAway+'<b>'+escapeHtml(m.away.club_name)+'</b><small>'+(!homeUser?"TU EQUIPO":"VISITANTE")+'</small></div></div></div><div class="broadcast-lineups"><div><small>JUGADORES DESTACADOS · '+escapeHtml(m.home.club_name)+'</small><div class="broadcast-players">'+lineupFaces(m.home)+'</div></div><div><small>JUGADORES DESTACADOS · '+escapeHtml(m.away.club_name)+'</small><div class="broadcast-players">'+lineupFaces(m.away)+'</div></div></div></section>';
+ const broadcast='<section class="match-broadcast"><div class="broadcast-topline"><span>PELOTA CALIENTE · MATCHDAY</span><b>'+escapeHtml(matchDate)+'</b></div><div class="broadcast-stadium"><div class="broadcast-lights"></div><div class="broadcast-stands"></div><div class="broadcast-pitch"><i class="pitch-midline"></i><i class="pitch-circle"></i><i class="pitch-box pitch-box-left"></i><i class="pitch-box pitch-box-right"></i><span class="pitch-brand">PC</span><div class="pitch-action '+momentClass+'"><b>'+momentLabel+'</b>'+(latestMoment?.type==="goal"?'<small class="moment-replay-tag">REPETICIÓN DEL GOL · '+latestMoment.minute+'’</small><span class="moment-celebration">⚽　✦　⚽</span>':'')+'<span>'+escapeHtml(momentTeam)+'</span>'+(latestMoment?.type==="goal"?(momentScorer?'<div class="moment-scorer">'+momentPlayerFace(momentScorer)+'<span><strong>'+escapeHtml(momentScorer.player_name)+'</strong><small>GOLEADOR · '+escapeHtml(momentTeam)+'</small></span></div>':'<i>⚽</i>')+(momentAssist?'<div class="moment-assist">ASISTENCIA · '+escapeHtml(momentAssist.player_name)+'</div>':''):'')+(latestMoment?.type==="chance"?"<i>◉</i>":latestMoment?.type==="yellow_card"?"<i>🟨</i>":"")+'</div></div><div class="broadcast-versus"><div class="broadcast-club">'+crestHome+'<b>'+escapeHtml(m.home.club_name)+'</b><small>'+(homeUser?"TU EQUIPO":"LOCAL")+'</small></div><div class="broadcast-score"><strong>'+m.homeGoals+' <i>:</i> '+m.awayGoals+'</strong><span>'+(m.finished?"FINAL":m.minute+"'")+'</span></div><div class="broadcast-club">'+crestAway+'<b>'+escapeHtml(m.away.club_name)+'</b><small>'+(!homeUser?"TU EQUIPO":"VISITANTE")+'</small></div></div></div><div class="broadcast-lineups"><div><small>JUGADORES DESTACADOS · '+escapeHtml(m.home.club_name)+'</small><div class="broadcast-players">'+lineupFaces(m.home)+'</div></div><div><small>JUGADORES DESTACADOS · '+escapeHtml(m.away.club_name)+'</small><div class="broadcast-players">'+lineupFaces(m.away)+'</div></div></div></section>';
  $("workspaceContent").innerHTML=broadcast+
   (decision||'<div class="match-live-status"><span class="live-pulse"></span><b>EN DIRECTO</b><span>Simulación automática · minuto a minuto</span><em>90 MIN</em></div>')+
   '<div class="panel"><div class="panel-head"><h2>CRÓNICA DEL PARTIDO</h2><span class="panel-kicker">DIRECTO · MOTOR PC MATCH 2.0</span></div><div class="match-feed">'+(eventMarkup||'<div class="empty">El partido está a punto de comenzar.</div>')+'</div></div>'+
