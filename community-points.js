@@ -11,6 +11,8 @@
   let userId=null,lastActivity=Date.now(),busy=false;
   const paint=points=>{const el=document.getElementById("account-user-points");if(el)el.textContent=Number(points||0)+" PUNTOS";};
   const refresh=async id=>{if(!id)return;const {data,error}=await client.from("user_point_wallets").select("points").eq("user_id",id).maybeSingle();if(!error)paint(data?.points||0);};
+  window.__pcRefreshPoints=()=>{if(userId){refresh(userId);heartbeat();}};
+  window.addEventListener("pelota:refresh-points",()=>window.__pcRefreshPoints?.());
   const heartbeat=async()=>{
    if(!userId||busy||document.visibilityState!=="visible"||Date.now()-lastActivity>120000)return;
    busy=true;
