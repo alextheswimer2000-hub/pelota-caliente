@@ -22,6 +22,7 @@ const appPathFor=url=>{
  return "/"+path.slice(scopePath.length);
 };
 const cacheKeyFor=url=>new Request(url.origin+url.pathname,{method:"GET"});
+const isPartitionedData=path=>/^\\/datos\\/partidos\\/(?:football-data|bdfutbol)\\/(?:index|\\d{4}-\\d{2}-\\d{2})\\.json$/.test(path);
 async function storeResponse(key,response){
  if(response&&response.ok){const cache=await caches.open(CACHE_NAME);await cache.put(key,response.clone())}
  return response;
@@ -39,7 +40,7 @@ self.addEventListener("fetch",event=>{
  if(request.method!=="GET")return;
  const url=new URL(request.url);
  if(url.origin!==self.location.origin)return;
- if(DATA_FILES.has(appPathFor(url))){
+ if(DATA_FILES.has(appPathFor(url))||isPartitionedData(appPathFor(url))){
   const key=cacheKeyFor(url);
   event.respondWith((async()=>{
    try{return await storeResponse(key,await fetch(request))}
