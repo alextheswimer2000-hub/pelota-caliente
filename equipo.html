@@ -96,22 +96,28 @@ function matchMetrics(row){
 async function loadTeamMatchHistory(link){
  const root=$("matchHistory");
  root.innerHTML='<div class="match-empty">Consultando resultados y estadísticas de cada encuentro…</div>';
- const rows=[],pageSize=1000;
- for(let offset=0;offset<10000;offset+=pageSize){
-  let query=db.from("career_club_match_history")
-   .select("provider_match_id,match_date,round_label,team_side,team_name,opponent_name,score_for,score_against,match_status,team_stats,advanced_stats,source,source_type,source_updated_at")
-   .eq("competition_slug",link.competition_slug).eq("season",link.season)
-   .order("match_date",{ascending:false}).range(offset,offset+pageSize-1);
-  if(club.provider_club_id){
-   query=query.or("club_id.eq."+club.id+",provider_team_id.eq."+String(club.provider_club_id));
-  }else{
-   query=query.eq("club_id",club.id);
+ const pageSize=1000,selectFields="id,provider_match_id,provider_team_id,club_id,match_date,round_label,team_side,team_name,opponent_name,score_for,score_against,match_status,team_stats,advanced_stats,source,source_type,source_updated_at";
+ async function fetchHistoryBy(column,value){
+  const found=[];
+  for(let offset=0;offset<10000;offset+=pageSize){
+   const {data,error}=await db.from("career_club_match_history")
+    .select(selectFields).eq("competition_slug",link.competition_slug)
+    .eq("season",link.season).eq(column,value)
+    .order("match_date",{ascending:false}).range(offset,offset+pageSize-1);
+   if(error)throw error;
+   const batch=data||[];found.push(...batch);
+   if(batch.length<pageSize)break;
   }
-  const {data,error}=await query;
-  if(error)throw error;
-  const batch=data||[];rows.push(...batch);
-  if(batch.length<pageSize)break;
+  return found;
  }
+ // Filtros independientes: no interpolar IDs externos dentro de expresiones .or().
+ const [byClub,byProvider]=await Promise.all([
+  fetchHistoryBy("club_id",club.id),
+  club.provider_club_id?fetchHistoryBy("provider_team_id",String(club.provider_club_id)):Promise.resolve([])
+ ]);
+ const unique=new Map();
+ [...byClub,...byProvider].forEach(row=>unique.set(row.id||[row.provider_match_id,row.provider_team_id].join(":"),row));
+ const rows=[...unique.values()].sort((a,b)=>String(b.match_date||"").localeCompare(String(a.match_date||"")));
  $("matchCount").textContent=rows.length+" encuentros registrados";
  root.replaceChildren();
  if(!rows.length){root.append(el("div","match-empty","Todavía no hay estadísticas de equipo por partido sincronizadas para esta competición y temporada. Cuando se ejecute la sincronización de PitchAPI aparecerán aquí los encuentros y sus métricas reales."));return}
