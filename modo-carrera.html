@@ -358,7 +358,7 @@ body{background:#0b0d12;color:#f5f7fb;font-family:'DM Sans',sans-serif}
    <div class="field"><label for="password">CONTRASEÑA</label><input id="password" type="password" autocomplete="current-password" placeholder="Mínimo 6 caracteres"></div>
    <div style="display:flex;gap:7px"><button class="btn" id="login">ENTRAR</button><button class="btn secondary" id="signup">REGISTRARME</button></div>
   </div>
-  <p class="auth-note">Puedes usar la misma cuenta de Pelota Caliente Fantasy.</p><div class="status" id="authMsg" aria-live="polite"></div>
+  <p class="auth-note">Puedes usar la misma cuenta de Pelota Caliente Fantasy. Si te registras, revisa tu correo para confirmar la dirección.</p><div class="status" id="authMsg" aria-live="polite"></div><div class="auth-actions" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px"><button class="btn secondary" id="resendConfirmation" type="button" hidden>REENVIAR CONFIRMACIÓN</button><button class="btn secondary" id="resetPassword" type="button">HE OLVIDADO MI CONTRASEÑA</button></div>
  </section>
  <section id="accountPanel" class="panel hidden">
   <div class="panel-head"><h2>Tu despacho</h2><button class="btn secondary" id="logout">CERRAR SESIÓN</button></div>
@@ -427,17 +427,45 @@ const $=id=>document.getElementById(id);
 let session=null;
 let careerCompetitions=[],selectedCompetition=null,selectedClub=null,selectedSeason=null,selectedPlayers=[],selectedRatings={},availableClubs=[],currentCareer=null;
 function authMessage(t){$("authMsg").textContent=t}
+let pendingAuthEmail="";
 async function authAction(kind){
  const email=$("email").value.trim(),password=$("password").value;
- if(!email||password.length<6){authMessage("Introduce un correo y una contraseña de al menos 6 caracteres.");return}
+ if(!email){authMessage("Introduce tu correo electrónico.");return}
+ if(kind!=="reset"&&password.length<6){authMessage("Introduce una contraseña de al menos 6 caracteres.");return}
  authMessage("Conectando…");
- const result=kind==="signup"?await db.auth.signUp({email,password,options:{emailRedirectTo:"https://alextheswimer2000-hub.github.io/pelota-caliente/modo-carrera.html"}}):await db.auth.signInWithPassword({email,password});
- if(result.error){authMessage(result.error.message);return}
- if(kind==="signup"&&!result.data.session){authMessage("Cuenta creada. Confirma el correo y después inicia sesión.");return}
- authMessage("Sesión iniciada.");
+ try{
+  if(kind==="signup"){
+   const {data,error}=await db.auth.signUp({email,password,options:{emailRedirectTo:"https://alextheswimer2000-hub.github.io/pelota-caliente/modo-carrera.html"}});
+   if(error)throw error;
+   if(!data.session){pendingAuthEmail=email;$("resendConfirmation").hidden=false;authMessage("Registro iniciado. Hemos solicitado el correo de confirmación. Revisa Recibidos, Spam y Promociones; después vuelve aquí e inicia sesión.");return}
+  }else if(kind==="reset"){
+   const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:"https://alextheswimer2000-hub.github.io/pelota-caliente/modo-carrera.html"});
+   if(error)throw error;
+   authMessage("Si el correo está registrado, recibirás un enlace para restablecer la contraseña. Revisa también Spam y Promociones.");return;
+  }else{
+   const {error}=await db.auth.signInWithPassword({email,password});
+   if(error)throw error;
+  }
+  authMessage("Sesión iniciada.");
+ }catch(error){
+  const message=error.message||"No se ha podido completar la solicitud.";
+  authMessage(message.toLowerCase().includes("rate limit")?"El servicio de correo está temporalmente limitado. Espera un poco antes de solicitar otro mensaje.":message);
+ }
 }
 $("login").addEventListener("click",()=>authAction("login"));
 $("signup").addEventListener("click",()=>authAction("signup"));
+$("resetPassword").addEventListener("click",()=>authAction("reset"));
+$("resendConfirmation").addEventListener("click",async()=>{
+ if(!pendingAuthEmail){pendingAuthEmail=$("email").value.trim()}
+ if(!pendingAuthEmail){authMessage("Escribe primero el correo con el que te has registrado.");return}
+ const button=$("resendConfirmation");button.disabled=true;
+ try{
+  const {error}=await db.auth.resend({type:"signup",email:pendingAuthEmail,options:{emailRedirectTo:"https://alextheswimer2000-hub.github.io/pelota-caliente/modo-carrera.html"}});
+  if(error)throw error;
+  authMessage("Hemos solicitado otro correo de confirmación. Si no llega, revisa Spam y espera antes de volver a intentarlo.");
+ }catch(error){authMessage(error.message||"No se ha podido reenviar el correo.")}
+ finally{button.disabled=false}
+});
 $("logout").addEventListener("click",async()=>{await db.auth.signOut()});
 db.auth.onAuthStateChange((_event,s)=>{session=s;renderAuth();if(s)setTimeout(()=>{loadSaves();loadCompetitions()},0);else{$("saveList").innerHTML='<div class="empty">Inicia sesión para ver y crear tus carreras.</div>';$("careerCompetition").disabled=true;$("careerClub").disabled=true;$("clubPreview").textContent="Inicia sesión para consultar las plantillas."}});
 function renderAuth(){
