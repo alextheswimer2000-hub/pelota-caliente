@@ -6,7 +6,7 @@ on:
       - "sincronizar_futbol.py"
       - ".github/workflows/sincronizar-futbol.yml"
   schedule:
-    - cron: "23 3 * * *"
+    - cron: "23 */6 * * *"
   workflow_dispatch:
 permissions:
   contents: write
