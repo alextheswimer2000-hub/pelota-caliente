@@ -15,7 +15,7 @@ const DATA_FILES=new Set([
  "/resumenes_editoriales.json"
 ]);
 const cacheKeyFor=url=>new Request(url.origin+url.pathname,{method:"GET"});
-async function storeResponse(cache,key,response){
+async function storeResponse(key,response){
  if(response&&response.ok){const cache=await caches.open(CACHE_NAME);await cache.put(key,response.clone())}
  return response;
 }
@@ -35,26 +35,24 @@ self.addEventListener("fetch",event=>{
  if(DATA_FILES.has(url.pathname)){
   const key=cacheKeyFor(url);
   event.respondWith((async()=>{
-   try{return await storeResponse(key,key,await fetch(request))}
+   try{return await storeResponse(key,await fetch(request))}
    catch(error){const cached=await caches.match(key);return cached||new Response(JSON.stringify({partidos:[],error:"Datos temporalmente no disponibles"}),{status:503,headers:{"Content-Type":"application/json"}})}
   })());
   return;
  }
  if(request.mode==="navigate"){
+  const update=fetch(request).then(response=>storeResponse(request,response)).catch(()=>null);
+  event.waitUntil(update);
   event.respondWith((async()=>{
    const cached=await caches.match(request);
-   const update=fetch(request).then(response=>storeResponse(request,request,response)).catch(()=>null);
-   if(cached){event.waitUntil(update);return cached}
-   return await update||await caches.match("./index.html")||Response.error();
+   return cached||await update||await caches.match("./index.html")||Response.error();
   })());
   return;
  }
+ const refresh=fetch(request).then(response=>storeResponse(request,response)).catch(()=>null);
  event.respondWith((async()=>{
   const cached=await caches.match(request);
-  if(cached){
-   event.waitUntil(fetch(request).then(response=>storeResponse(request,request,response)).catch(()=>null));
-   return cached;
-  }
-  return await storeResponse(request,request,await fetch(request));
+  if(cached){event.waitUntil(refresh);return cached}
+  return await refresh||Response.error();
  })());
 });
