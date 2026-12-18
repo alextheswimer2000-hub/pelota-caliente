@@ -173,6 +173,26 @@ def main():
     Path("datos_deportivos.json").write_text(
         json.dumps(matches_doc, ensure_ascii=False, indent=2), encoding="utf-8"
     )
+    upcoming = []
+    excluded_statuses = {"FINISHED", "CANCELLED", "POSTPONED", "ABANDONED", "AWARDED"}
+    for match in matches:
+        try:
+            kickoff = datetime.fromisoformat(str(match.get("fecha", "")).replace("Z", "+00:00"))
+        except (TypeError, ValueError):
+            continue
+        if kickoff >= now and str(match.get("estado", "")).upper() not in excluded_statuses:
+            upcoming.append(match)
+    upcoming.sort(key=lambda item: item.get("fecha") or "")
+    upcoming_doc = {
+        "ultima_actualizacion": updated,
+        "proveedor": "Football-Data.org",
+        "total_partidos_disponibles": len(upcoming),
+        "partidos": upcoming[:12],
+    }
+    Path("datos_proximos.json").write_text(
+        json.dumps(upcoming_doc, ensure_ascii=False, separators=(",", ":")),
+        encoding="utf-8",
+    )
     Path("datos_clasificaciones.json").write_text(
         json.dumps(tables_doc, ensure_ascii=False, indent=2), encoding="utf-8"
     )
