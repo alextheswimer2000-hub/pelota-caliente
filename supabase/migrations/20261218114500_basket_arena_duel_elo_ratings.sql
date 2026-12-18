@@ -76,8 +76,9 @@ begin
   update public.basketball_duel_matches set status='completed' where id=p_match_id;
   return jsonb_build_object('submitted',true,'completed',true,'my_score',p_score,
    'player_one_score',v_a,'player_two_score',v_b,'winner_id',v_winner,'draw',v_winner is null,
-   'rating_updated',true,'player_one_rating',greatest(100,v_rating_a+v_delta_a),
-   'player_two_rating',greatest(100,v_rating_b+v_delta_b));
+   'rating_updated',true,
+   'my_rating',case when v_uid=v_m.player_one then greatest(100,v_rating_a+v_delta_a) else greatest(100,v_rating_b+v_delta_b) end,
+   'my_rating_delta',case when v_uid=v_m.player_one then greatest(100,v_rating_a+v_delta_a)-v_rating_a else greatest(100,v_rating_b+v_delta_b)-v_rating_b end);
  end if;
  return jsonb_build_object('submitted',true,'completed',false,'waiting_for_opponent',true,'my_score',p_score);
 end;$function$;
