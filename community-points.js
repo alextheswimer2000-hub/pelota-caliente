@@ -7,7 +7,7 @@
  const KEY="sb_publishable_s1ArZIg0iegOt8P9fMtosQ_6mXC48ls";
  function boot(){
   if(!window.supabase?.createClient)return;
-  const client=window.supabase.createClient(URL,KEY);
+  const client=window.__pcSupabaseClient||(window.__pcSupabaseClient=window.supabase.createClient(URL,KEY));
   let userId=null,lastActivity=Date.now(),busy=false;
   const paint=points=>{const el=document.getElementById("account-user-points");if(el)el.textContent=Number(points||0)+" PUNTOS";};
   const refresh=async id=>{if(!id)return;const {data,error}=await client.from("user_point_wallets").select("points").eq("user_id",id).maybeSingle();if(!error)paint(data?.points||0);};
@@ -31,14 +31,19 @@
   client.auth.onAuthStateChange((_event,session)=>{userId=session?.user?.id||null;if(userId){lastActivity=Date.now();refresh(userId);heartbeat();}else paint(0);});
   window.setInterval(heartbeat,60000);
  }
- function scheduleBoot(){
+ let bootRequested=false;
+ function scheduleBoot(immediate=false){
+  if(bootRequested)return;
+  bootRequested=true;
   const run=()=>{
-   if(window.supabase?.createClient){boot();return;}
-   const tag=document.createElement("script");tag.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";tag.onload=()=>{window.dispatchEvent(new Event("pelota:supabase-ready"));boot();};tag.onerror=()=>console.warn("No se pudo cargar el servicio de puntos.");document.head.appendChild(tag);
+   if(window.supabase?.createClient){window.dispatchEvent(new Event("pelota:supabase-ready"));boot();return;}
+   const tag=document.createElement("script");tag.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";tag.onload=()=>{window.dispatchEvent(new Event("pelota:supabase-ready"));boot();};tag.onerror=()=>{bootRequested=false;console.warn("No se pudo cargar el servicio de puntos.");};document.head.appendChild(tag);
   };
-  if("requestIdleCallback" in window)window.requestIdleCallback(run,{timeout:2500});
-  else window.setTimeout(run,350);
+  if(immediate)run();
+  else if("requestIdleCallback" in window)window.requestIdleCallback(run,{timeout:8000});
+  else window.setTimeout(run,2500);
  }
+ window.addEventListener("pelota:need-supabase",()=>scheduleBoot(true));
  if(document.readyState==="complete")scheduleBoot();
- else window.addEventListener("load",scheduleBoot,{once:true});
+ else window.addEventListener("load",()=>scheduleBoot(),{once:true});
 })();
