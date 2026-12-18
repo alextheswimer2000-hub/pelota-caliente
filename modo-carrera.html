@@ -1839,7 +1839,7 @@ async function renderWorkspaceTab(tab){
    '<section class="career-form-panel"><div class="career-form-heading"><div><span class="career-eyebrow">ESTADO DE FORMA</span><h3>Últimos resultados</h3></div><div class="career-form-dots">'+formMarkup+'</div></div><div class="career-recent-results">'+recentMarkup+'</div><button class="career-text-link" data-go-tab="calendar">CONSULTAR CALENDARIO →</button></section>'+
    '<section class="career-mini-league"><div class="career-feature-head"><span>ASÍ VA LA LIGA</span><button class="career-text-link" data-go-tab="league">CLASIFICACIÓN COMPLETA →</button></div><div class="career-mini-league-list">'+miniTable+'</div></section>'+
    '<section class="career-players-feature"><div class="career-feature-head"><span>LOS PROTAGONISTAS</span><button class="career-text-link" data-go-tab="squad">VER TODA LA PLANTILLA →</button></div><div class="career-hero-player-strip">'+(playerStrip||'<p class="workspace-note">La plantilla aparecerá aquí cuando esté cargada.</p>')+'</div></section>'+
-   '<div class="career-shortcuts"><button data-go-tab="inbox"><b>✉</b><span>DESPACHO</span></button><button data-go-tab="planner"><b>▦</b><span>ONCE Y BANQUILLO</span></button><button data-go-tab="market"><b>⇄</b><span>FICHAJES</span></button><button data-go-tab="calendar"><b>▣</b><span>CALENDARIO</span></button></div>';
+   '<div class="career-shortcuts"><button data-go-tab="inbox"><b>✉</b><span>DESPACHO</span></button><button data-go-tab="planner"><b>▦</b><span>ONCE Y BANQUILLO</span></button><button data-go-tab="market"><b>⇄</b><span>FICHAJES</span></button><button data-go-tab="calendar"><b>▣</b><span>CALENDARIO</span></button></div>+'<div class="career-shortcuts"><button data-go-tab="training"><b>🏃</b><span>ENTRENAMIENTO</span></button><button data-go-tab="academy"><b>🌱</b><span>CANTERA</span></button><button data-go-tab="facilities"><b>🏟</b><span>INSTALACIONES</span></button><button data-go-tab="contracts"><b>✍</b><span>CONTRATOS</span></button></div>';
   $("playNext")?.addEventListener("click",simulateNextMatch);
   $("pcContinue")?.addEventListener("click",()=>{const play=$("playNext");if(play)play.scrollIntoView({behavior:"smooth",block:"center"});else renderWorkspaceTab("calendar");});
   content.querySelectorAll("[data-go-tab]").forEach(b=>b.addEventListener("click",()=>renderWorkspaceTab(b.dataset.goTab)));
@@ -3158,6 +3158,7 @@ body.career-game-active #careerWorkspace .career-header-actions .btn{border-colo
 .pc-hub-objective span{display:block;font-size:11px;font-weight:900;color:#ffbf47;margin-top:2px}
 .pc-continue{min-height:48px;padding:12px 22px;font-size:14px}
 @media(max-width:640px){.pc-continue{width:100%}}
+@media(max-width:820px){.workspace-tabs{position:sticky;top:0;z-index:30;background:#0d1119f2;backdrop-filter:blur(12px);overflow-x:auto;flex-wrap:nowrap;padding:8px 4px}.workspace-tabs button{flex:0 0 auto;min-height:44px}}
 #pcBottomNav{display:none}
 @media(max-width:820px){
  #pcBottomNav{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;grid-template-columns:repeat(5,1fr);background:#0d1119f2;backdrop-filter:blur(14px);border-top:1px solid #293142;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
@@ -3184,7 +3185,7 @@ const sync=()=>{const open=!ws.classList.contains("hidden");bar.classList.toggle
  bar.querySelectorAll("button").forEach(b=>b.classList.toggle("active",b.dataset.pcTab===active&&!b.dataset.pcPlay));};
 new MutationObserver(sync).observe(ws,{attributes:true,attributeFilter:["class"]});
 new MutationObserver(sync).observe(document.getElementById("workspaceTabs"),{attributes:true,subtree:true,attributeFilter:["class"]});
-bar.addEventListener("click",e=>{const btn=e.target.closest("button[data-pc-tab]");if(!btn)return;
+bar.addEventListener("click",e=>{const btn=e.target.closest("button[data-pc-tab]");if(!btn)return;if(navigator.vibrate)navigator.vibrate(12);
  document.querySelector('#workspaceTabs button[data-tab="'+btn.dataset.pcTab+'"]')?.click();
  window.scrollTo({top:ws.offsetTop-70,behavior:"smooth"});
  if(btn.dataset.pcPlay)setTimeout(()=>document.getElementById("playNext")?.scrollIntoView({behavior:"smooth",block:"center"}),350);});
