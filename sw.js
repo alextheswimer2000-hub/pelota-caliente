@@ -5,7 +5,12 @@ const APP_SHELL=[
  "./manifest.json",
  "./icon.svg",
  "./cookie-consent.js",
- "./community-points.js"
+ "./community-points.js",
+ "./juegos.html",
+ "./basket-arena.html",
+ "./fantasy.html",
+ "./marcadores.html",
+ "./clasificaciones.html"
 ];
 const DATA_FILES=new Set([
  "/noticias.json",
