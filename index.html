@@ -848,7 +848,9 @@ window.addEventListener("pelota:supabase-ready",connectLiveChat);if(accountClien
    nextLiveRetryAt=0;
    const matches=Array.isArray(data.fixtures)?data.fixtures:Array.isArray(data.data)?data.data:[];
    const stamp=data.fetched_at?new Date(data.fetched_at).toLocaleString("es-ES",{dateStyle:"short",timeStyle:"short",timeZone:"Europe/Madrid"}):"hora no facilitada";
-   renderMatches(matches,true,'<p style="font-size:9px;color:#929bad;margin-top:12px">Datos: SportAPI · última respuesta: '+esc(stamp)+'. Consulta automática cada 60 segundos.</p>');
+   const sourceLabel=data.stale?"Caché de respaldo · última actualización: ":"Datos: SportAPI · última respuesta: ";
+   const staleNote=data.stale?" · puede estar desactualizada.":"";
+   renderMatches(matches,true,'<p style="font-size:9px;color:#929bad;margin-top:12px">'+sourceLabel+esc(stamp)+staleNote+' Consulta automática cada 60 segundos.</p>');
   }catch(e){
    if(token!==requestToken)return;
    console.warn("Marcadores en directo:",e);
