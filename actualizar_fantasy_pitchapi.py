@@ -548,7 +548,16 @@ def main() -> None:
                 if not window["ends_at"] or match_start > window["ends_at"]:
                     window["ends_at"] = match_start
             match_items = collect_player_stats(match_stats)
+            # Relacionar el ID de equipo de cada futbolista con los nombres
+            # oficiales incluidos en el calendario del mismo encuentro.
+            # Nunca asignar un club por intuición ni por coincidencia de nombre.
+            match_teams = match_team_names(match)
             for item in match_items:
+                team_id = item.get("team_id")
+                if team_id and not item.get("club_name"):
+                    verified_club = match_teams.get(str(team_id))
+                    if verified_club:
+                        item["club_name"] = verified_club
                 pid = item["provider_player_id"]
                 scored = calculate_match_points(item.get("position"), item.get("raw_stats", {}))
                 if scored:
