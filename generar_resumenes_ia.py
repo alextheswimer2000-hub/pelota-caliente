@@ -8,8 +8,9 @@ from urllib.parse import urlparse
 import requests
 
 
-API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
-MODELO = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite").strip()
+CLOUDFLARE_ACCOUNT_ID = os.getenv("CLOUDFLARE_ACCOUNT_ID", "").strip()
+CLOUDFLARE_API_TOKEN = os.getenv("CLOUDFLARE_API_TOKEN", "").strip()
+MODELO = os.getenv("CLOUDFLARE_AI_MODEL", "@cf/zai-org/glm-4.7-flash").strip()
 MAX_RESUMENES_POR_EJECUCION = int(os.getenv("MAX_RESUMENES_IA", "6"))
 TIMEOUT = (8, 25)
 
@@ -97,8 +98,8 @@ def obtener_texto_original(url):
 
 def generar_resumen(titulo, medio, url, texto_original):
     endpoint = (
-        "https://generativelanguage.googleapis.com/v1beta/models/"
-        + MODELO + ":generateContent"
+        "https://api.cloudflare.com/client/v4/accounts/"
+        + CLOUDFLARE_ACCOUNT_ID + "/ai/run/" + MODELO
     )
     prompt = f"""Eres el redactor de Pelota Caliente, un periódico deportivo en español de España.
 Redacta un resumen editorial ORIGINAL de 2 o 3 frases (entre 80 y 450 caracteres).
@@ -116,26 +117,24 @@ Texto extraído de la publicación original:
 {texto_original}
 """
     payload = {
-        "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {
-            "temperature": 0.2,
-            "maxOutputTokens": 180
-        }
+        "messages": [
+            {"role": "system", "content": "Eres un redactor deportivo riguroso. No inventes hechos."},
+            {"role": "user", "content": prompt}
+        ],
+        "max_tokens": 220,
+        "temperature": 0.2
     }
     respuesta = requests.post(
         endpoint,
-        params={"key": API_KEY},
+        headers={"Authorization": "Bearer " + CLOUDFLARE_API_TOKEN},
         json=payload,
-        timeout=(10, 35)
+        timeout=(10, 45)
     )
     respuesta.raise_for_status()
     datos = respuesta.json()
-    texto = " ".join(
-        parte.get("text", "")
-        for candidato in datos.get("candidates", [])
-        for parte in candidato.get("content", {}).get("parts", [])
-        if isinstance(parte, dict)
-    ).strip()
+    if not datos.get("success", False):
+        raise ValueError(str(datos.get("errors", "Cloudflare AI no ha confirmado la generación"))[:300])
+    texto = str(datos.get("result", {}).get("response", "")).strip()
     texto = re.sub(r"\s+", " ", texto).strip(" \"'\n")
     if texto.upper() == "NO_PUBLICABLE":
         return ""
@@ -147,8 +146,8 @@ Texto extraído de la publicación original:
 
 
 def main():
-    if not API_KEY:
-        print("GEMINI_API_KEY no está configurada. Se mantiene la cola editorial sin inventar resúmenes.")
+    if not CLOUDFLARE_ACCOUNT_ID or not CLOUDFLARE_API_TOKEN:
+        print("Faltan CLOUDFLARE_ACCOUNT_ID o CLOUDFLARE_API_TOKEN. Se mantiene la cola editorial.")
         return
 
     with open("noticias.json", "r", encoding="utf-8") as archivo:
