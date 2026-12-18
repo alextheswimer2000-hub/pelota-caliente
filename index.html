@@ -309,17 +309,23 @@ footer{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
 .account-user-points{font-size:8px;letter-spacing:.8px;color:#ffe09a;font-weight:1000}
 .account-user-points.point-earned{animation:point-earned-pop .55s ease;color:#fff}
 @keyframes point-earned-pop{0%{transform:scale(.8);opacity:.5}60%{transform:scale(1.14)}100%{transform:scale(1);opacity:1}}
-/* Accesos secundarios: se conservan todos los juegos y secciones fuera del menú principal. */
-.nav-extras{max-width:1180px;margin:0 auto;padding:0 22px 11px;display:flex;align-items:center;gap:15px;overflow-x:auto;white-space:nowrap;scrollbar-width:thin;scrollbar-color:#566176 transparent}
-.nav-extras span{flex:none;color:var(--gold);font-size:9px;font-weight:1000;letter-spacing:1px}
-.nav-extras a{flex:none;color:#aeb8c8;font-size:9px;font-weight:800;letter-spacing:.55px;padding:5px 0}
-.nav-extras a:hover{color:var(--gold)}
-@media(max-width:560px){.nav-extras{padding:0 14px 10px;gap:13px}}
+/* Menú desplegable de juegos y acceso directo al calendario. */
+nav{overflow:visible}
+.nav{overflow:visible;flex-wrap:wrap;align-items:center;gap:18px}
+.nav-games{position:relative;flex:none}
+.nav-games summary{list-style:none;cursor:pointer;padding:7px 0;color:#c5ccda;font-size:10px;font-weight:900;letter-spacing:.7px;white-space:nowrap}
+.nav-games summary::-webkit-details-marker{display:none}
+.nav-games summary span{color:var(--gold);font-size:11px;margin-left:3px}
+.nav-games[open] summary,.nav-games summary:hover{color:var(--gold)}
+.nav-games-menu{position:absolute;top:calc(100% + 10px);left:0;z-index:50;display:grid;min-width:190px;padding:7px;border:1px solid #39465b;border-radius:6px;background:#111722;box-shadow:0 14px 35px #000b}
+.nav-games-menu a{display:block;padding:11px 12px;border-radius:4px;color:#e5eaf2;font-size:11px;font-weight:800;white-space:nowrap}
+.nav-games-menu a:hover,.nav-games-menu a:focus-visible{background:#ffffff0d;color:var(--gold)}
+@media(max-width:560px){.nav{gap:12px;padding:12px 14px;white-space:normal}.nav-games-menu{left:auto;right:0}}
 </style></head>
 <body>
 <a class="skip-link" href="#contenido">Saltar al contenido</a>
 <header><div class="top"><div class="brand">PELOTA <b>CALIENTE</b></div><div class="top-actions"><div class="live">● PASIÓN POR EL DEPORTE</div><button class="account-trigger" id="account-open" type="button"><span class="account-trigger-icon">👤</span><span class="account-trigger-label">ACCEDER / CREAR CUENTA</span></button></div></div>
-<nav aria-label="Navegación principal"><div class="nav"><a href="#ultimas">ÚLTIMA HORA</a><a href="#mercado">FICHAJES</a><a href="#futbol">FÚTBOL</a><a class="standings-nav" href="./clasificaciones.html">CLASIFICACIONES</a><a href="#baloncesto">BALONCESTO</a><a href="./contacto.html">CONTACTO</a></div><div class="nav-extras" aria-label="Más apartados"><span>EXPLORAR:</span><a href="./modo-carrera.html">MODO CARRERA</a><a href="./fantasy.html">FANTASY</a><a href="./basket-arena.html">BASKET ARENA</a><a href="./calendario.html">CALENDARIO</a><a href="./juegos.html">TODOS LOS JUEGOS</a><a href="./equipos.html">EQUIPOS</a><a href="#nba">NBA</a><a href="#partidos">PARTIDOS</a><a href="#pronosticos">PRONÓSTICOS</a><a href="#estadisticas">ESTADÍSTICAS</a><a href="#deportes">MÁS DEPORTES</a></div></nav></header>
+<nav aria-label="Navegación principal"><div class="nav"><a href="#ultimas">ÚLTIMA HORA</a><a href="#mercado">FICHAJES</a><a href="#futbol">FÚTBOL</a><a class="standings-nav" href="./clasificaciones.html">CLASIFICACIONES</a><a href="#baloncesto">BALONCESTO</a><a href="./calendario.html">CALENDARIO</a><details class="nav-games"><summary>JUEGOS <span aria-hidden="true">▾</span></summary><div class="nav-games-menu"><a href="./basket-arena.html">🏀 Basket Arena</a><a href="./modo-carrera.html">⚽ Modo Carrera</a><a href="./fantasy.html">🏆 Fantasy</a></div></details><a href="./contacto.html">CONTACTO</a></div></nav></header>
 <div class="account-backdrop" id="account-backdrop" role="dialog" aria-modal="true" aria-labelledby="account-title">
  <section class="account-dialog">
   <button class="account-close" id="account-close" type="button" aria-label="Cerrar">✕</button>
