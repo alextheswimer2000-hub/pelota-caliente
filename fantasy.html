@@ -269,7 +269,7 @@ const SUPABASE_URL="https://dhqyayfjthubyauxfndv.supabase.co";
 const SUPABASE_KEY="sb_publishable_s1ArZIg0iegOt8P9fMtosQ_6mXC48ls";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const competitions={laliga:"LaLiga",premier:"Premier League",champions:"Champions League"};
-let competition="laliga",session=null,team=null,marketRows=[],rosterRows=[],marketStats=[],marketValues=[],transferRows=[],comparePlayerIds=new Set(),competitionLoadToken=0,fantasyRounds=[],fantasyMatchPoints=[],teamSettingsNeedsSave=false;
+let competition="laliga",session=null,team=null,marketRows=[],rosterRows=[],marketStats=[],marketValues=[],transferRows=[],comparePlayerIds=new Set(),competitionLoadToken=0,standingsLoadToken=0,fantasyRounds=[],fantasyMatchPoints=[],teamSettingsNeedsSave=false;
 const busyTransfers=new Set();
 const $=id=>document.getElementById(id);
 function money(v){return Number(v||0).toLocaleString("es-ES",{minimumFractionDigits:1,maximumFractionDigits:1})+" M€"}
@@ -376,6 +376,7 @@ function renderSquad(){const box=$("squad");box.replaceChildren();const formatio
 
 async function loadLeagues(){
  const box=$("myLeagues"),standings=$("leagueStandings"),requestToken=competitionLoadToken,teamId=team?.id,competitionSlug=competition;
+ standingsLoadToken++;
  standings.replaceChildren();
  if(!session||!team){box.replaceChildren(node("div","empty","Inicia sesión y selecciona una competición para gestionar tus ligas."));return}
  box.replaceChildren(node("div","empty","Cargando tus ligas…"));
@@ -443,14 +444,20 @@ async function joinLeague(){
  await loadLeagues();
 }
 async function loadStandings(leagueId,leagueName){
- const box=$("leagueStandings"),requestToken=competitionLoadToken,teamId=team?.id,competitionSlug=competition;box.replaceChildren(node("div","empty","Cargando clasificación…"));
- const {data,error}=await db.rpc("get_fantasy_league_standings",{p_league_id:leagueId});
- if(requestToken!==competitionLoadToken||team?.id!==teamId||competition!==competitionSlug)return;
- if(error){box.replaceChildren(node("div","empty","No se pudo cargar la clasificación: "+error.message));return}
- const title=node("h3","","Clasificación · "+leagueName);title.style.fontSize="14px";
- box.replaceChildren(title);
- if(!data?.length){box.append(node("div","empty","Esta liga todavía no tiene participantes."));return}
- data.forEach((entry,index)=>{const row=node("div","rank-row");row.append(node("span","",(index+1)+". "+entry.team_name),node("strong","",Number(entry.total_points||0).toLocaleString("es-ES")+" puntos"));box.append(row)});
+ const box=$("leagueStandings"),requestToken=competitionLoadToken,standingsRequest=++standingsLoadToken,teamId=team?.id,competitionSlug=competition;
+ box.replaceChildren(node("div","empty","Cargando clasificación…"));
+ try{
+  const {data,error}=await db.rpc("get_fantasy_league_standings",{p_league_id:leagueId});
+  if(requestToken!==competitionLoadToken||standingsRequest!==standingsLoadToken||team?.id!==teamId||competition!==competitionSlug)return;
+  if(error){box.replaceChildren(node("div","empty","No se pudo cargar la clasificación: "+error.message));return}
+  const title=node("h3","","Clasificación · "+leagueName);title.style.fontSize="14px";
+  box.replaceChildren(title);
+  if(!data?.length){box.append(node("div","empty","Esta liga todavía no tiene participantes."));return}
+  data.forEach((entry,index)=>{const row=node("div","rank-row");row.append(node("span","",(index+1)+". "+entry.team_name),node("strong","",Number(entry.total_points||0).toLocaleString("es-ES")+" puntos"));box.append(row)});
+ }catch(error){
+  if(requestToken===competitionLoadToken&&standingsRequest===standingsLoadToken&&team?.id===teamId&&competition===competitionSlug)
+   box.replaceChildren(node("div","empty","No se pudo cargar la clasificación. Comprueba tu conexión e inténtalo de nuevo."));
+ }
 }
 
 async function buyPlayer(row){
