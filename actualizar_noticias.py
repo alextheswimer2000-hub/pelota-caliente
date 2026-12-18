@@ -85,6 +85,15 @@ def limpiar_resumen(entrada):
     return ""
 
 
+def clave_titulo(titulo):
+    """Normaliza titulares para detectar duplicados entre medios."""
+    import unicodedata
+    texto = unicodedata.normalize("NFKD", (titulo or "").lower())
+    texto = "".join(c for c in texto if not unicodedata.combining(c))
+    texto = re.sub(r"\b(ultima hora|en directo|video|vídeo|oficial)\b", " ", texto)
+    return re.sub(r"[^a-z0-9]+", " ", texto).strip()
+
+
 def titulo_es_generico(titulo):
     """Evita publicar nombres de secciones o páginas como si fueran noticias."""
     texto = re.sub(r"\s+", " ", (titulo or "")).strip().lower()
@@ -273,6 +282,8 @@ def clasificar(medio, titulo, enlace, categoria_base):
 
 noticias = []
 vistos = set()
+titulares_vistos = set()
+descartadas_duplicadas = 0
 estadisticas = []
 
 for fuente in FUENTES:
@@ -320,10 +331,14 @@ for fuente in FUENTES:
             destino = urlparse(enlace)
             if destino.scheme not in ("http", "https") or not destino.netloc:
                 continue
-            if enlace in vistos:
+            clave = clave_titulo(titulo)
+            if enlace in vistos or (clave and clave in titulares_vistos):
+                descartadas_duplicadas += 1
                 continue
 
             vistos.add(enlace)
+            if clave:
+                titulares_vistos.add(clave)
 
             imagen = extraer_imagen(entrada, url)
 
@@ -376,6 +391,7 @@ datos = {
     "total_con_imagen": sum(
         1 for noticia in noticias if noticia["imagen"]
     ),
+    "duplicados_descartados": descartadas_duplicadas,
     "fuentes": estadisticas,
     "noticias": noticias
 }
