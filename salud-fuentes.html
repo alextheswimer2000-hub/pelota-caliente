@@ -12,7 +12,7 @@
 <body><header><div class="top"><a class="brand" href="./">PELOTA <b>CALIENTE</b></a><a class="back" href="./">← VOLVER A PORTADA</a></div></header>
 <main class="wrap"><section class="hero"><div class="eyebrow">TRANSPARENCIA EDITORIAL</div><h1>Salud de las fuentes</h1><p>Comprueba cuándo se actualizaron las noticias, cuántas fuentes responden y si hay incidencias en los canales RSS.</p><div id="updated" class="muted">Consultando estado…</div></section>
 <section class="stats" aria-label="Resumen"><article class="stat"><span>NOTICIAS PUBLICADAS</span><strong id="total">—</strong></article><article class="stat"><span>FUENTES CORRECTAS</span><strong id="working">—</strong></article><article class="stat"><span>FUENTES CON INCIDENCIAS</span><strong id="issues">—</strong></article><article class="stat"><span>SIN FECHA DESCARTADAS</span><strong id="undated">—</strong></article></section>
-<h2 class="section-title">Estado por fuente</h2><div id="sources" class="source-list"><p class="muted">Cargando fuentes…</p></div><p class="footer">Este panel muestra el último informe generado por el sistema automático. Una fuente marcada como correcta ha respondido en la última ejecución; no implica que publique noticias nuevas en cada revisión. <button id="refresh" type="button">ACTUALIZAR ESTADO</button></p></main>
+<h2 class="section-title">Incidencias activas</h2><div id="active-alerts" class="source-list"><p class="muted">Cargando alertas…</p></div><h2 class="section-title">Cambios recientes</h2><div id="alert-history" class="source-list"><p class="muted">Cargando historial…</p></div><h2 class="section-title">Estado por fuente</h2><div id="sources" class="source-list"><p class="muted">Cargando fuentes…</p></div><p class="footer">Este panel muestra el último informe generado por el sistema automático. Una fuente marcada como correcta ha respondido en la última ejecución; no implica que publique noticias nuevas en cada revisión. <button id="refresh" type="button">ACTUALIZAR ESTADO</button></p></main>
 <script>
 const $=id=>document.getElementById(id);
 function dateText(value){const d=new Date(value);return Number.isNaN(d.getTime())?"Fecha no disponible":d.toLocaleString("es-ES",{dateStyle:"medium",timeStyle:"short"})}
@@ -27,6 +27,14 @@ function render(data){
  const updated=new Date(data.ultima_actualizacion),age=Date.now()-updated.getTime();
  $("updated").textContent="Última ejecución: "+dateText(data.ultima_actualizacion)+" · "+(age>45*60*1000?"La actualización lleva más de 45 minutos sin renovarse.": "Actualización reciente.");
  $("updated").className=age>45*60*1000?"muted warn":"muted ok";
+ const active=$("active-alerts");active.replaceChildren();
+ const current=Array.isArray(data.incidencias_activas)?data.incidencias_activas:[];
+ if(!current.length){const ok=document.createElement("article");ok.className="source";ok.textContent="No hay incidencias activas detectadas en la última ejecución.";active.append(ok)}
+ current.forEach(item=>{const card=document.createElement("article");card.className="source";const head=document.createElement("div");head.className="source-head";const name=document.createElement("h3");name.textContent=item.medio||"Fuente";const status=document.createElement("span");status.className="pill warn";status.textContent=item.estado||"Incidencia";head.append(name,status);card.append(head);if(item.detalle){const detail=document.createElement("p");detail.className="muted";detail.textContent=item.detalle;card.append(detail)}active.append(card)});
+ const history=$("alert-history");history.replaceChildren();
+ const events=Array.isArray(data.historial_alertas)?data.historial_alertas:[];
+ if(!events.length){history.textContent="Todavía no hay cambios de estado registrados desde que se activó el sistema de alertas."}
+ events.slice(0,20).forEach(item=>{const card=document.createElement("article");card.className="source";const head=document.createElement("div");head.className="source-head";const name=document.createElement("h3");name.textContent=item.medio||"Fuente";const status=document.createElement("span");status.className="pill "+(item.tipo==="recuperacion"?"ok":"warn");status.textContent=item.tipo==="recuperacion"?"RECUPERADA":"INCIDENCIA";head.append(name,status);card.append(head);const detail=document.createElement("small");detail.textContent=dateText(item.fecha)+" · "+(item.estado||"");card.append(detail);history.append(card)});
  const root=$("sources");root.replaceChildren();
  sources.forEach(item=>{
   const card=document.createElement("article");card.className="source";
