@@ -756,7 +756,12 @@ def main() -> None:
                 points_rows[start:start + 100],
                 "resolution=merge-duplicates,return=minimal",
             )
-        print(f"{slug}: {len(round_rows)} jornadas registradas y {len(points_rows)} puntuaciones de partido guardadas.")
+        supabase_request(
+            "rpc/recalculate_fantasy_points", "POST",
+            body={"p_competition_slug": slug},
+            prefer="return=minimal",
+        )
+        print(f"{slug}: {len(round_rows)} jornadas registradas, {len(points_rows)} puntuaciones guardadas y clasificaciones recalculadas.")
 
         # Mercado global compartido: diez futbolistas aleatorios y precios internos
         # estimados con la muestra reciente de partidos disponible (no valor real de traspaso). Las ofertas vendidas no se reabren.
