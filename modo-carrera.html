@@ -847,6 +847,16 @@ body.career-game-active #workspaceContent .squad-toolbar select{min-height:38px;
 .career-hero-player-fallback{display:flex;height:100%;align-items:center;justify-content:center;font-size:44px;font-weight:1000;color:#ffda8b}
 .career-hero-player-info{display:grid;gap:2px;margin-top:10px}
 .career-hero-player-info b{font-size:15px;line-height:1.15}
+</style><style id="pc-lineup-panel-style">
+.pc-lineup-panel{margin:18px 0;border:1px solid #6c5935;border-radius:18px;padding:16px;background:linear-gradient(160deg,#1d160f,#101623 60%)}
+.pc-lineup-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.pc-lineup-head h3{margin:0;font-size:18px;letter-spacing:.5px}
+.pc-lineup-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.pc-lineup-player{display:flex;align-items:center;gap:10px;border:1px solid #ffffff1f;border-radius:12px;padding:8px;background:#ffffff08;color:#fff;text-align:left}
+.pc-lineup-player img,.pc-lineup-fallback{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:top;background:#26314a;display:flex;align-items:center;justify-content:center;font-weight:1000;color:#ffda8b;flex:0 0 44px}
+.pc-lineup-player b{display:block;font-size:13px;line-height:1.15}
+.pc-lineup-player small{color:#c5bdad;font-size:11px}
+.pc-lineup-ovr{margin-left:auto;font-size:18px;font-weight:1000;color:#ffda8b}
 </style></head>
 <body>
 <div id="careerLandscapeGate" aria-live="polite"><div class="landscape-gate-card"><div class="landscape-phone">▯</div><b>GIRA TU MÓVIL</b><span>PELOTA CALIENTE · MODO CARRERA</span><p>Este universo se juega en horizontal. Gira el dispositivo para entrar al terreno de juego.</p></div></div>
@@ -1855,6 +1865,14 @@ async function renderWorkspaceTab(tab){
   $("pcContinue")?.addEventListener("click",()=>{const play=$("playNext");if(play)play.scrollIntoView({behavior:"smooth",block:"center"});else renderWorkspaceTab("calendar");});
   const pcStars=content.querySelector(".career-players-feature"),pcHero=content.querySelector(".career-game-hero");
   if(pcStars&&pcHero)pcHero.after(pcStars);
+  const pcXI=[...players].sort((a,b)=>(b.current_overall??0)-(a.current_overall??0)).slice(0,11);
+  if(pcXI.length&&pcStars){
+   const panel=document.createElement("section");panel.className="pc-lineup-panel";
+   panel.innerHTML='<div class="pc-lineup-head"><h3>⚽ TU ONCE · PLANTILLA</h3><button class="career-text-link" data-go-tab="planner">EDITAR ALINEACIÓN →</button></div><div class="pc-lineup-grid">'+
+    pcXI.map(p=>'<button class="pc-lineup-player" type="button" data-player-sheet="'+p.id+'">'+(p.photo_url?'<img src="'+escapeHtml(p.photo_url)+'" alt="" loading="lazy" onerror="this.outerHTML=\'<span class=&quot;pc-lineup-fallback&quot;>'+escapeHtml(playerInitials(p))+'</span>\'">':'<span class="pc-lineup-fallback">'+escapeHtml(playerInitials(p))+'</span>')+'<span><b>'+escapeHtml(p.player_name||"Jugador")+'</b><small>'+escapeHtml(p.position||"")+'</small></span><span class="pc-lineup-ovr">'+(p.current_overall??"—")+'</span></button>').join("")+"</div>";
+   pcStars.after(panel);
+   panel.querySelector("[data-go-tab]")?.addEventListener("click",()=>renderWorkspaceTab("planner"));
+  }
   content.querySelectorAll("[data-go-tab]").forEach(b=>b.addEventListener("click",()=>renderWorkspaceTab(b.dataset.goTab)));
   content.querySelectorAll("[data-player-sheet]").forEach(b=>b.addEventListener("click",()=>openPlayerSheet(b.dataset.playerSheet)));
  }else if(tab==="squad"){
