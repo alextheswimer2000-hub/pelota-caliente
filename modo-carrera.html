@@ -1297,8 +1297,11 @@ async function simulateOtherMatchesInRound(userFixture,updateClub){
      development.careerStats=seasonStats.slice(-12);
      development.careerMatchIds=[...applied,fixture.id].slice(-2000);
      const {error:playerError}=await db.from("career_save_players").update({development}).eq("id",player.id).eq("save_id",currentCareer.save.id);
-     if(playerError)throw new Error("No se pudieron guardar las estadísticas de "+player.player_name+": "+playerError.message);
-     player.development=development;
+     if(playerError){
+      const {data:latest}=await db.from("career_save_players").select("development").eq("id",player.id).eq("save_id",currentCareer.save.id).maybeSingle();
+      if(!latest?.development?.careerMatchIds?.includes(fixture.id))throw new Error("No se pudieron guardar las estadísticas de "+player.player_name+": "+playerError.message);
+      player.development=latest.development;
+     }else player.development=development;
     }));
    }
   }
@@ -1516,10 +1519,15 @@ async function finishInteractiveMatch(){
      development.progress_points=points-100;
     }else development.progress_points=points;
     development.attributes=attrs;
+    development.careerMatchIds=[...(development.careerMatchIds||[]),m.fixture.id].slice(-2000);
     update.development=development;
-    const {error}=await db.from("career_save_players").update(update).eq("id",p.id);
-    if(error)throw new Error("No se pudo actualizar el estado y desarrollo de la plantilla: "+error.message);
-    Object.assign(p,update);p.morale=morale;p.fitness=fitness;
+    const {error}=await db.from("career_save_players").update(update).eq("id",p.id).eq("save_id",currentCareer.save.id);
+    if(error){
+     const {data:latest}=await db.from("career_save_players").select("fitness,morale,current_overall,development").eq("id",p.id).eq("save_id",currentCareer.save.id).maybeSingle();
+     if(!latest?.development?.careerMatchIds?.includes(m.fixture.id))throw new Error("No se pudo actualizar el estado y desarrollo de la plantilla: "+error.message);
+     Object.assign(p,latest);
+    }else Object.assign(p,update);
+    p.morale=Number(p.morale??morale);p.fitness=Number(p.fitness??fitness);
    }));
   }
   for(const [clubId,roster] of (m.rostersByClub||new Map()).entries()){
