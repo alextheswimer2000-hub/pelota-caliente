@@ -7,7 +7,7 @@ on:
       - "sincronizar_bdfutbol.py"
       - ".github/workflows/sincronizar-bdfutbol.yml"
   schedule:
-    - cron: "15 5 1,11,21 * *"
+    - cron: "15 5 1 * *"
   workflow_dispatch:
 permissions:
   contents: write
@@ -17,7 +17,7 @@ concurrency:
 jobs:
   actualizar:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     env:
       BDFUTBOL_RAPIDAPI_HOST: bdfutbol.p.rapidapi.com
       BDFUTBOL_SEASON: "2026"
