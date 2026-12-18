@@ -874,6 +874,12 @@ body.career-game-active #workspaceContent .squad-toolbar select{min-height:38px;
 .pc-tasks{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 12px;margin:14px 0}
 .pc-tasks button{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:12px 16px;border:1px solid #19e3b166;border-radius:999px;background:#0a1420;color:#fff;font-weight:800;cursor:pointer}
 .pc-tasks button:hover{background:#19e3b1;color:#04120d}
+</style><style id="pc-card-tiers">
+.pc-tier-bronze{border-color:#b0763c!important;background:linear-gradient(160deg,#3a2413,#17100a 60%)!important}
+.pc-tier-silver{border-color:#c9d4e0!important;background:linear-gradient(160deg,#39424f,#141a22 60%)!important}
+.pc-tier-gold{border-color:#ffcf4d!important;background:linear-gradient(160deg,#4a3608,#1c1503 60%)!important;box-shadow:0 14px 34px #ffbf4733}
+.pc-tier-elite{border-color:#b06bff!important;background:linear-gradient(160deg,#341257,#120826 60%)!important;box-shadow:0 14px 38px #8b3dff44}
+.pc-tier-icon{border-color:#ffe98a!important;background:linear-gradient(150deg,#6b4e00,#241a00 45%,#3d2c6b)!important;box-shadow:0 16px 44px #ffd94d55}
 </style></head>
 <body>
 <div id="careerLandscapeGate" aria-live="polite"><div class="landscape-gate-card"><div class="landscape-phone">▯</div><b>GIRA TU MÓVIL</b><span>PELOTA CALIENTE · MODO CARRERA</span><p>Este universo se juega en horizontal. Gira el dispositivo para entrar al terreno de juego.</p></div></div>
@@ -1899,6 +1905,9 @@ async function renderWorkspaceTab(tab){
    panel.innerHTML='<div class="pc-lineup-head"><h3>⚽ TU ONCE · PLANTILLA</h3><button class="career-text-link" data-go-tab="planner">EDITAR ALINEACIÓN →</button></div><div class="pc-lineup-grid">'+
     pcXI.map(p=>'<button class="pc-lineup-player" type="button" data-player-sheet="'+p.id+'">'+(p.photo_url?'<img src="'+escapeHtml(p.photo_url)+'" alt="" loading="lazy" onerror="this.outerHTML=\'<span class=&quot;pc-lineup-fallback&quot;>'+escapeHtml(playerInitials(p))+'</span>\'">':'<span class="pc-lineup-fallback">'+escapeHtml(playerInitials(p))+'</span>')+'<span><b>'+escapeHtml(p.player_name||"Jugador")+'</b><small>'+escapeHtml(p.position||"")+'</small></span><span class="pc-lineup-ovr">'+(p.current_overall??"—")+'</span></button>').join("")+"</div>";
    pcStars.after(panel);
+   const pcTier=o=>o>=90?"pc-tier-icon":o>=85?"pc-tier-elite":o>=75?"pc-tier-gold":o>=65?"pc-tier-silver":"pc-tier-bronze";
+   panel.querySelectorAll(".pc-lineup-player").forEach((el,i)=>el.classList.add(pcTier(Number(pcXI[i]?.current_overall)||0)));
+   content.querySelectorAll(".career-hero-player").forEach((el,i)=>el.classList.add(pcTier(Number(clubPlayers[i]?.current_overall)||0)));
    const pcBest=pcXI[0];
    if(pcBest){
     const foco=document.createElement("section");foco.className="pc-foco";
