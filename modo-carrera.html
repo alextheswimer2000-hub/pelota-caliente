@@ -2543,8 +2543,8 @@ async function finishInteractiveMatch(){
   if(!seasonTransition?.advanced&&!seasonTransition?.completed)await db.from("career_saves").update({game_date:m.fixture.kickoff_at.slice(0,10)}).eq("id",currentCareer.save.id);
   const transitionText=seasonTransition?.completed?" La carrera ha completado sus "+seasonTransition.horizon+" temporadas.":seasonTransition?.advanced?" Comienza "+seasonTransition.season+": han llegado nuevas generaciones de futbolistas y se han actualizado las plantillas.":"";
   m.finished=true;m.finishing=false;
-  const topPerformers=userMatchPerformances.slice(0,3).map((item,index)=>(index+1)+". "+item.player.player_name+" · "+item.rating.toFixed(1)+"/10 ("+item.minutes+" min)").join("\\n");
-  alert("Final: "+m.home.club_name+" "+m.homeGoals+" - "+m.awayGoals+" "+m.away.club_name+".\\n\\n"+(matchMvp?"🏆 MVP: "+matchMvp.player.player_name+" · "+matchMvp.rating.toFixed(1)+"/10\\n":"")+(topPerformers?"MEJORES VALORACIONES\\n"+topPerformers+"\\n\\n":"")+"También se han simulado "+simulated+" partidos de la jornada y actualizado la clasificación."+transitionText);
+  const playerReport=userMatchPerformances.map(item=>item.player.player_name+" · "+item.rating.toFixed(1)+"/10 · "+item.minutes+"’ · G "+item.goals+" · A "+item.assists+" · Entradas "+item.tackles+" · Intercepciones "+item.interceptions+" · Paradas "+item.saves+" · Amarillas "+item.yellows).join("\\n");
+  alert("Final: "+m.home.club_name+" "+m.homeGoals+" - "+m.awayGoals+" "+m.away.club_name+".\\n\\n"+(matchMvp?"🏆 MVP: "+matchMvp.player.player_name+" · "+matchMvp.rating.toFixed(1)+"/10\\n\\n":"")+(playerReport?"VALORACIONES Y ESTADÍSTICAS INDIVIDUALES\\n"+playerReport+"\\n\\n":"No hubo participaciones registradas.\\n\\n")+"También se han simulado "+simulated+" partidos de la jornada y actualizado la clasificación."+transitionText);
   liveMatch=null;await openCareer(currentCareer.save.id);
  }catch(error){m.finishing=false;await renderLiveMatch();alert("El resultado está guardado, pero faltan actualizaciones de la jornada. Puedes reintentar sin duplicar los resultados ya procesados: "+error.message);}
 }
