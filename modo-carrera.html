@@ -369,6 +369,72 @@ button{touch-action:manipulation}
 #careerWorkspace .planner-shortfall{color:#a46b2d}#careerWorkspace .planner-covered{color:#287453}
 @media(max-width:620px){#careerWorkspace .planner-player-list{grid-template-columns:1fr}}
 @media(max-width:950px) and (orientation:landscape) and (max-height:700px){#careerWorkspace .planner-player-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* MODO CARRERA · PRESENTACIÓN INMERSIVA TIPO JUEGO */
+#careerLandscapeGate{display:none}
+body.career-game-active{overflow:hidden;background:#080e12}
+body.career-game-active .sidebar,
+body.career-game-active .main>.topbar,
+body.career-game-active .main>.hero,
+body.career-game-active #authPanel,
+body.career-game-active #accountPanel,
+body.career-game-active #nueva-carrera,
+body.career-game-active #mis-carreras,
+body.career-game-active #modulos{display:none!important}
+body.career-game-active .main{margin:0!important;width:100%!important;max-width:none!important;padding:0!important;height:100dvh;overflow:hidden}
+body.career-game-active #careerWorkspace{display:flex!important;position:fixed;inset:0;z-index:100;width:100vw;height:100dvh;max-width:none;margin:0;padding:clamp(8px,1.3vw,20px);overflow:hidden;flex-direction:column;gap:10px;border:0;border-radius:0;background:radial-gradient(ellipse at 82% 0%,#263d35 0%,#111d22 38%,#080e13 100%);box-shadow:none}
+body.career-game-active #careerWorkspace>.panel-head{flex:0 0 auto;min-height:44px;margin:0;padding:0 4px 8px;border:0;align-items:center}
+body.career-game-active #workspaceTitle{font:900 clamp(20px,2.4vw,32px) 'Barlow Condensed';letter-spacing:1.5px;color:#f5f8f6}
+body.career-game-active #workspaceSubtitle{font-size:9px;letter-spacing:1.4px;color:#a6c1b1}
+body.career-game-active #careerWorkspace .career-header-actions{gap:7px}
+body.career-game-active #careerWorkspace .career-header-actions .btn{min-height:34px}
+body.career-game-active #careerClubHeader{flex:0 0 auto;margin:0;padding:clamp(8px,1vw,14px);border:1px solid #536e59;border-radius:12px;background:linear-gradient(105deg,#263f32,#17272a 55%,#202e39);box-shadow:0 8px 26px #0004}
+body.career-game-active #careerWorkspace .career-club-crest{width:55px;height:62px;flex-basis:55px;font-size:23px}
+body.career-game-active #careerWorkspace .career-club-identity strong{font-size:clamp(19px,2vw,27px)}
+body.career-game-active #careerWorkspace .career-club-metric b{font-size:clamp(18px,2vw,26px)}
+body.career-game-active #workspaceTabs{display:flex;flex:0 0 auto;gap:6px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:2px 0 7px;white-space:nowrap}
+body.career-game-active #workspaceTabs::-webkit-scrollbar{display:none}
+body.career-game-active #workspaceTabs button{flex:0 0 auto;border:1px solid #344b43;border-radius:8px;background:#172329;color:#a9bbb2;padding:10px 15px;font:800 10px 'DM Sans';letter-spacing:.6px;transition:background .18s,border-color .18s,transform .18s}
+body.career-game-active #workspaceTabs button.active{background:linear-gradient(135deg,#d6f1dc,#8fbea0);border-color:#d6f1dc;color:#13271e;box-shadow:0 4px 16px #91c6a033}
+body.career-game-active #workspaceTabs button:active{transform:scale(.97)}
+body.career-game-active #workspaceContent{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 2px 14px;scrollbar-color:#506c5a transparent}
+body.career-game-active #workspaceContent>.panel-head{border-bottom:1px solid #31443c;padding-bottom:9px}
+body.career-game-active #workspaceContent .panel{border:1px solid #334b42;border-radius:12px;background:linear-gradient(145deg,#17252a,#10191e);box-shadow:0 7px 22px #0003}
+body.career-game-active #workspaceContent .module{border:1px solid #344d43;border-radius:10px;background:#17262a;padding:14px;transition:transform .18s,border-color .18s}
+body.career-game-active #workspaceContent .module:active{transform:scale(.99)}
+body.career-game-active #workspaceContent .workspace-kpi{border:1px solid #344d43;border-radius:10px;background:linear-gradient(145deg,#1b302c,#142127);padding:13px}
+body.career-game-active #workspaceContent .workspace-kpi b{font-size:clamp(22px,2.8vw,34px);color:#eaf4ed}
+body.career-game-active #workspaceContent .fixture-row{border:1px solid #45614e;border-radius:14px;background:linear-gradient(100deg,#1b3429,#17252d);padding:clamp(18px,3vw,36px);min-height:130px}
+body.career-game-active #workspaceContent .score{font:900 clamp(28px,5vw,54px) 'Barlow Condensed';color:#f3d48b}
+body.career-game-active #workspaceContent .workspace-table{border-radius:10px;overflow:hidden}
+body.career-game-active #workspaceContent .workspace-table th{background:#263c35;color:#cfe0d3}
+body.career-game-active #workspaceContent .workspace-table td{background:#142126;border-color:#2b3d3c}
+#careerLandscapeGate{position:fixed;inset:0;z-index:9999;background:radial-gradient(ellipse at 50% 25%,#263e35,#080e12 70%);color:#f4f8f4;align-items:center;justify-content:center;text-align:center;padding:24px}
+#careerLandscapeGate .landscape-gate-card{max-width:330px;display:flex;flex-direction:column;align-items:center;gap:13px}
+.landscape-phone{font-size:58px;line-height:1;color:#d4efdc;transform:rotate(90deg);animation:turnPhone 1.8s ease-in-out infinite alternate}
+#careerLandscapeGate b{font:900 29px 'Barlow Condensed';letter-spacing:2px}
+#careerLandscapeGate span{font-size:9px;letter-spacing:2px;color:#9ebba7}
+#careerLandscapeGate p{font-size:13px;line-height:1.6;color:#c2d0c7}
+@keyframes turnPhone{from{transform:rotate(0)}to{transform:rotate(90deg)}}
+@media(orientation:portrait){body.career-game-active #careerLandscapeGate{display:flex}}
+@media(orientation:landscape) and (max-height:620px){
+ body.career-game-active #careerWorkspace{gap:6px;padding:7px 12px}
+ body.career-game-active #careerWorkspace>.panel-head{min-height:34px;padding-bottom:3px}
+ body.career-game-active #careerClubHeader{padding:6px 9px}
+ body.career-game-active #careerWorkspace .career-club-crest{width:40px;height:46px;flex-basis:40px}
+ body.career-game-active #workspaceTabs button{padding:7px 11px;font-size:9px}
+}
+@media(max-width:680px) and (orientation:landscape){
+ body.career-game-active #careerWorkspace .career-club-header{grid-template-columns:minmax(150px,1.25fr) repeat(3,minmax(65px,.6fr)) minmax(125px,1fr);gap:3px}
+ body.career-game-active #careerWorkspace .career-club-identity{padding:2px 4px;gap:6px}
+ body.career-game-active #careerWorkspace .career-club-identity strong{font-size:16px}
+ body.career-game-active #careerWorkspace .career-club-metric{padding:4px 5px}
+ body.career-game-active #careerWorkspace .career-club-metric b{font-size:17px}
+ body.career-game-active #careerWorkspace .career-club-metric:nth-of-type(5){display:none}
+ body.career-game-active #careerWorkspace .career-club-next{padding:3px 4px}
+}
+@media(prefers-reduced-motion:reduce){.landscape-phone{animation:none}}
+
 </style>
 
 <style id="career-fluid-audio-ui">
@@ -480,6 +546,7 @@ button{touch-action:manipulation}
 </style>
 </head>
 <body>
+<div id="careerLandscapeGate" aria-live="polite"><div class="landscape-gate-card"><div class="landscape-phone">▯</div><b>GIRA TU MÓVIL</b><span>PELOTA CALIENTE · MODO CARRERA</span><p>Este universo se juega en horizontal. Gira el dispositivo para entrar al terreno de juego.</p></div></div>
 <aside class="sidebar">
  <div class="brand pc-brand"><div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" role="img"><path d="M17 25 24 7l8 13L43 5l5 22-8 9H19Z" fill="#ffbf47"/><circle cx="32" cy="32" r="17" fill="#f5f7fb" stroke="#ff3548" stroke-width="3"/><path d="m32 21 7 5-3 9h-8l-3-9Z" fill="#141821"/><path d="M8 44h48l-7 10H15Z" fill="#ff3548"/><text x="32" y="51" text-anchor="middle" fill="#fff" font-size="14" font-weight="900" font-family="Arial">PC</text></svg></div><div><strong>PELOTA <b>CALIENTE</b></strong><small>MODO CARRERA</small></div></div>
  <div class="nav-label">CENTRO DE CARRERA</div>
@@ -1176,7 +1243,7 @@ async function createCareer(){
  }
 }
 let activeWorkspaceTab="overview";
-$("closeWorkspace").addEventListener("click",()=>{careerMusicEngine.stop();$("careerMusicToggle").textContent="♫ Música OFF";$("careerMusicToggle").setAttribute("aria-pressed","false");$("careerWorkspace").classList.add("hidden");currentCareer=null});
+$("closeWorkspace").addEventListener("click",()=>{careerMusicEngine.stop();$("careerMusicToggle").textContent="♫ Música OFF";$("careerMusicToggle").setAttribute("aria-pressed","false");$("careerWorkspace").classList.add("hidden");document.body.classList.remove("career-game-active");try{screen.orientation?.unlock?.()}catch(_){}currentCareer=null});
 $("workspaceTabs").addEventListener("click",event=>{
  const button=event.target.closest("button[data-tab]");if(!button)return;
  renderWorkspaceTab(button.dataset.tab);
@@ -1195,6 +1262,8 @@ async function loadAllCareerRows(table,saveId,orderColumn){
 }
 async function openCareer(saveId){
  const requestToken=++careerOpenToken;
+ document.body.classList.add("career-game-active");
+ try{if(screen.orientation?.lock)await screen.orientation.lock("landscape")}catch(_){}
  $("careerWorkspace").classList.remove("hidden");
  $("workspaceContent").innerHTML='<div class="empty">Abriendo el despacho y cargando los datos del club…</div>';
  const [saveResult,clubsResult,playersResult,fixturesResult,tacticsResult,offersResult]=await Promise.all([
