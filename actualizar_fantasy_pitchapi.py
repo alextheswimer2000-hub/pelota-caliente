@@ -102,6 +102,19 @@ def normalize_bench_position(value: Any) -> str | None:
 
 SESSION = requests.Session()
 SESSION.headers.update({"User-Agent": "PelotaCalienteFantasy/1.0"})
+# PitchAPI publica un límite de 600 peticiones por minuto en el plan gratuito.
+# Dejamos margen para no consumir la cuota en ráfagas al sincronizar historiales.
+PITCH_MIN_INTERVAL_SECONDS = 0.11
+LAST_PITCH_REQUEST_AT = 0.0
+
+
+def wait_for_pitch_quota() -> None:
+    global LAST_PITCH_REQUEST_AT
+    elapsed = time.monotonic() - LAST_PITCH_REQUEST_AT
+    remaining = PITCH_MIN_INTERVAL_SECONDS - elapsed
+    if remaining > 0:
+        time.sleep(remaining)
+    LAST_PITCH_REQUEST_AT = time.monotonic()
 
 
 def require_env(name: str) -> str:
@@ -117,6 +130,7 @@ SUPABASE_KEY = require_env("SUPABASE_SERVICE_ROLE_KEY")
 
 
 def pitch_get(path: str, params: dict[str, Any] | None = None) -> Any:
+    wait_for_pitch_quota()
     response = SESSION.get(
         f"{PITCH_BASE}{path}",
         headers={"X-API-KEY": PITCH_KEY},
@@ -127,6 +141,7 @@ def pitch_get(path: str, params: dict[str, Any] | None = None) -> Any:
         wait = int(response.headers.get("Retry-After", "5"))
         print(f"PitchAPI limita temporalmente las peticiones; espero {wait}s.")
         time.sleep(min(wait, 60))
+        wait_for_pitch_quota()
         response = SESSION.get(
             f"{PITCH_BASE}{path}", headers={"X-API-KEY": PITCH_KEY},
             params=params, timeout=35,
@@ -503,11 +518,11 @@ def sync_team_match_stats(slug: str, season_value: Any, finished: list[dict[str,
         advanced_stats = None
         try:
             team_stats = pitch_get(f"/matches/{match_id}/stats")
-        except RuntimeError as exc:
+        except (RuntimeError, requests.RequestException) as exc:
             print(f"Aviso: estadísticas de equipo no disponibles para {match_id}: {exc}")
         try:
             advanced_stats = pitch_get(f"/matches/{match_id}/advanced")
-        except RuntimeError as exc:
+        except (RuntimeError, requests.RequestException) as exc:
             print(f"Aviso: analítica avanzada no disponible para {match_id}: {exc}")
         if team_stats is None and advanced_stats is None:
             skipped += 1
