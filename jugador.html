@@ -5,7 +5,7 @@
 :root{color-scheme:dark;--bg:#0b0d12;--panel:#141821;--line:#293142;--red:#ff3548;--gold:#ffbf47;--txt:#f5f7fb;--muted:#a2aaba;--green:#50d6a0}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#38202a66,transparent 35%),var(--bg);color:var(--txt);font-family:Inter,Arial,sans-serif}a{color:inherit;text-decoration:none}header{position:sticky;top:0;z-index:5;background:#10131bea;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}.top{max-width:1120px;margin:auto;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:1000;font-size:21px;letter-spacing:-1px}.brand b{color:var(--red)}.back{font-size:11px;color:#c5ccda;font-weight:900}main{max-width:1050px;margin:auto;padding:28px 20px 65px}.hero{position:relative;display:grid;grid-template-columns:230px 1fr;gap:30px;align-items:center;overflow:hidden;padding:28px;border:1px solid #55313b;border-radius:18px;background:radial-gradient(circle at 85% 20%,#ff354822,transparent 28%),linear-gradient(120deg,#24151d,#151923 70%)}.photo-wrap{height:260px;display:grid;place-items:end center;overflow:hidden;border-radius:13px;background:linear-gradient(145deg,#293344,#141a24);border:1px solid #475064}.photo-wrap img{width:100%;height:100%;object-fit:contain;object-position:center bottom}.photo-placeholder{font-size:75px;color:#ffcf77;font-weight:1000}.eyebrow{font-size:9px;color:var(--red);font-weight:1000;letter-spacing:2px}.hero h1{font-size:clamp(32px,5vw,54px);line-height:1.04;margin:10px 0}.subtitle{color:#c0c6d2;font-size:13px;line-height:1.7}.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.chip{padding:8px 11px;border:1px solid #465064;border-radius:30px;background:#ffffff08;font-size:10px;font-weight:900;color:#e5e9f1}.section{margin-top:27px}.section h2{font-size:19px;border-bottom:1px solid var(--line);padding-bottom:12px}.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.fact{padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}.fact small{display:block;color:var(--muted);font-size:9px;letter-spacing:1px;font-weight:900;text-transform:uppercase}.fact strong{display:block;margin-top:8px;font-size:15px}.team-link{display:inline-flex;margin-top:16px;padding:11px 14px;border:1px solid #6c5935;border-radius:9px;color:#ffda8b;background:#282219;font-size:10px;font-weight:1000}.news{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.news-card{padding:15px;border:1px solid var(--line);border-radius:11px;background:var(--panel)}.news-card strong{font-size:12px;line-height:1.5}.news-card small{display:block;margin-top:9px;color:var(--muted);font-size:9px}.note,.empty{padding:17px;border:1px dashed #465064;border-radius:11px;color:var(--muted);font-size:11px;line-height:1.6}.status{color:var(--muted);font-size:11px;line-height:1.6}
 @media(max-width:650px){.top{padding:14px}.brand{font-size:18px}main{padding:17px 12px 45px}.hero{grid-template-columns:105px 1fr;gap:15px;padding:16px}.photo-wrap{height:145px}.hero h1{font-size:27px}.subtitle{font-size:11px}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.news{grid-template-columns:1fr}}
-.history-filter{display:grid;gap:7px;max-width:320px;margin:12px 0;color:var(--muted);font-size:9px;font-weight:900;letter-spacing:1px}.history-filter select{background:#111923;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:12px}.history-chart{height:250px;position:relative;background:#111923;border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0 16px}.history-table-wrap{overflow:auto}.history-table{width:100%;border-collapse:collapse;min-width:460px}.history-table th,.history-table td{padding:10px;border-bottom:1px solid var(--line);font-size:10px;text-align:right}.history-table th:first-child,.history-table td:first-child{text-align:left}.history-table th{color:var(--muted);font-size:9px}@media(max-width:600px){.history-chart{height:220px;padding:8px}}</style></head><body>
+.history-filters{display:grid;grid-template-columns:repeat(2,minmax(0,320px));gap:12px}.history-filter{display:grid;gap:7px;max-width:320px;margin:12px 0;color:var(--muted);font-size:9px;font-weight:900;letter-spacing:1px}.history-filter select{background:#111923;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:12px}.history-chart{height:250px;position:relative;background:#111923;border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0 16px}.history-table-wrap{overflow:auto}.history-table{width:100%;border-collapse:collapse;min-width:460px}.history-table th,.history-table td{padding:10px;border-bottom:1px solid var(--line);font-size:10px;text-align:right}.history-table th:first-child,.history-table td:first-child{text-align:left}.history-table th{color:var(--muted);font-size:9px}@media(max-width:600px){.history-filters{grid-template-columns:1fr}.history-chart{height:220px;padding:8px}}</style></head><body>
 <header><div class="top"><div class="brand">PELOTA <b>CALIENTE</b> / JUGADOR</div><a class="back" href="./index.html">← PORTADA</a></div></header>
 <main>
  <div class="status" id="status">Cargando ficha del futbolista…</div>
@@ -19,9 +19,14 @@
  <section class="section" id="historySection" hidden>
   <h2>Evolución por partido</h2>
   <p class="status" id="historyNote">Historial individual de encuentros disponible.</p>
-  <label class="history-filter" for="historyMetric">MÉTRICA DEL GRÁFICO
-   <select id="historyMetric"><option value="rating">Valoración</option><option value="goals">Goles</option><option value="assists">Asistencias</option><option value="minutes">Minutos</option><option value="expected_goals">xG</option></select>
-  </label>
+  <div class="history-filters">
+   <label class="history-filter" for="historyCompetition">COMPETICIÓN
+    <select id="historyCompetition"><option value="">Todas las competiciones</option></select>
+   </label>
+   <label class="history-filter" for="historyMetric">MÉTRICA DEL GRÁFICO
+    <select id="historyMetric"><option value="rating">Valoración</option><option value="goals">Goles</option><option value="assists">Asistencias</option><option value="minutes">Minutos</option><option value="expected_goals">xG</option></select>
+   </label>
+  </div>
   <div class="history-chart"><canvas id="playerHistoryChart" aria-label="Evolución estadística por partido"></canvas></div>
   <div class="history-table-wrap"><table class="history-table"><thead><tr><th>PARTIDO / FECHA</th><th>MIN</th><th>GOL</th><th>ASI</th><th>VAL.</th></tr></thead><tbody id="historyRows"></tbody></table></div>
  </section>
@@ -65,18 +70,22 @@ async function load(){
    const history=await hr.json();
    if(history.length){
     const labels=history.map(x=>x.round_label||x.match_date||"Partido"),metricLabels={rating:"Valoración",goals:"Goles",assists:"Asistencias",minutes:"Minutos",expected_goals:"xG"};
+    const competitionNames={laliga:"LaLiga",laliga2:"LaLiga 2",premier:"Premier League",championship:"Championship",champions:"Champions League"};
+    const compSelect=$("historyCompetition"),comps=[...new Set(history.map(x=>x.competition_slug))];
+    comps.forEach(slug=>compSelect.add(new Option(competitionNames[slug]||slug,slug)));
     let chart=null;
+    const filteredHistory=()=>{const comp=compSelect.value;return history.filter(x=>!comp||x.competition_slug===comp)};
     const drawHistory=()=>{
-     const metric=$("historyMetric").value,values=history.map(x=>x[metric]===null||x[metric]===undefined?null:Number(x[metric]));
+     const data=filteredHistory(),metric=$("historyMetric").value,labels=data.map(x=>x.round_label||x.match_date||"Partido"),values=data.map(x=>x[metric]===null||x[metric]===undefined?null:Number(x[metric]));
      if(chart)chart.destroy();
      const ctx=$("playerHistoryChart").getContext("2d");
      chart=new Chart(ctx,{type:"line",data:{labels,datasets:[{label:metricLabels[metric],data:values,borderColor:"#e5b84b",backgroundColor:"rgba(229,184,75,.14)",borderWidth:2,pointRadius:4,pointBackgroundColor:"#e5b84b",tension:.25,spanGaps:false,fill:true}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>metricLabels[metric]+": "+(ctx.parsed.y===null?"Sin dato":ctx.parsed.y)}}},scales:{x:{ticks:{color:"#9ba8ba",maxRotation:35,minRotation:0},grid:{color:"rgba(155,168,186,.08)"}},y:{beginAtZero:true,ticks:{color:"#9ba8ba"},grid:{color:"rgba(155,168,186,.12)"}}}}});
+     const rows=$("historyRows");rows.replaceChildren();
+     data.slice().reverse().forEach(x=>{const tr=document.createElement("tr"),first=document.createElement("td");first.textContent=(competitionNames[x.competition_slug]||x.competition_slug)+" · "+(x.round_label||"Partido")+(x.match_date?" · "+new Date(x.match_date+"T00:00:00").toLocaleDateString("es-ES"):"");tr.append(first);[x.minutes,x.goals,x.assists,x.rating].forEach(v=>{const td=document.createElement("td");td.textContent=v===null||v===undefined?"—":String(v);tr.append(td)});rows.append(tr)});
+     const finalCount=data.filter(x=>x.rating!==null||x.goals!==null||x.assists!==null||x.minutes!==null).length;
+     $("historyNote").textContent=data.length+" registros de partido disponibles; "+finalCount+" con alguna métrica. La evolución se limita a los encuentros guardados por el proveedor y no representa toda la temporada si faltan partidos.";
     };
-    $("historyMetric").addEventListener("change",drawHistory);drawHistory();
-    const rows=$("historyRows");
-    history.slice().reverse().forEach(x=>{const tr=document.createElement("tr"),first=document.createElement("td");first.textContent=(x.round_label||"Partido")+(x.match_date?" · "+new Date(x.match_date+"T00:00:00").toLocaleDateString("es-ES"):"");tr.append(first);[x.minutes,x.goals,x.assists,x.rating].forEach(v=>{const td=document.createElement("td");td.textContent=v===null||v===undefined?"—":String(v);tr.append(td)});rows.append(tr)});
-    const finalCount=history.filter(x=>x.rating!==null||x.goals!==null||x.assists!==null||x.minutes!==null).length;
-    $("historyNote").textContent=history.length+" registros de partido disponibles; "+finalCount+" con alguna métrica. La evolución se limita a los encuentros guardados por el proveedor y no representa toda la temporada si faltan partidos.";
+    $("historyMetric").addEventListener("change",drawHistory);compSelect.addEventListener("change",drawHistory);drawHistory();
     $("historySection").hidden=false;
    }else{
     $("historyNote").textContent="Todavía no hay historial por partido disponible para este futbolista. Se mostrará cuando la sincronización incorpore sus encuentros.";
