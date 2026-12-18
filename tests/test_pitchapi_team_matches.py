@@ -47,6 +47,17 @@ class MatchPayloadTests(unittest.TestCase):
         self.assertEqual(sync.match_score(match, "home"), 2)
         self.assertEqual(sync.match_score(match, "away"), 0)
 
+
+    def test_preserves_zero_in_nested_home_score(self):
+        match = {"score": {"home": {"total": 0}, "away": {"total": 2}}}
+        self.assertEqual(sync.match_score(match, "home"), 0)
+        self.assertEqual(sync.match_score(match, "away"), 2)
+
+    def test_preserves_zero_in_nested_away_score(self):
+        match = {"score": {"home": {"total": 1}, "away": {"score": 0}}}
+        self.assertEqual(sync.match_score(match, "home"), 1)
+        self.assertEqual(sync.match_score(match, "away"), 0)
+
     def test_uses_documented_round_name(self):
         self.assertEqual(sync.match_round_label(self.match), "11")
 
