@@ -41,6 +41,7 @@ Solo se puntúan estadísticas reconocidas y explícitas del proveedor. No se in
 - `schema.sql`: esquema completo para una instalación nueva.
 - `migrations/`: cambios incrementales aplicados al proyecto conectado.
 - La migración `20261218010000_fantasy_lineups_and_scoring.sql` crea los ajustes persistentes, sus políticas RLS y el recálculo seguro de puntos.
+- La migración `20261218020000_fantasy_recalculate_on_points_change.sql` recalcula automáticamente los totales y las clasificaciones al insertar, corregir o eliminar puntos de partido; usa triggers por sentencia para evitar recálculos repetidos durante importaciones masivas.
 - La función `recalculate_fantasy_points` solo es ejecutable por `service_role`; la página web no puede modificar directamente las puntuaciones globales.
 
 ## Estado y límites conocidos
