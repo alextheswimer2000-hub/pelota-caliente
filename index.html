@@ -929,4 +929,9 @@ if("serviceWorker" in navigator){
 function t(o){d.classList.toggle("open",o);k.classList.toggle("open",o)}
 b.addEventListener("click",function(){t(true)});k.addEventListener("click",function(){t(false)});})();
 </script>
+<script>
+(function(){var pages=["modo-carrera.html","fantasy.html","basket-arena.html","marcadores.html"];
+function prefetch(){pages.forEach(function(p){var l=document.createElement("link");l.rel="prefetch";l.href="./"+p;document.head.appendChild(l);});}
+if("requestIdleCallback" in window)requestIdleCallback(prefetch,{timeout:4000});else setTimeout(prefetch,2500);})();
+</script>
 </body></html></html>
