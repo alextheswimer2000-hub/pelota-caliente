@@ -20,7 +20,7 @@ function setStatus(s,error=false){$("status").textContent=s;$("status").classLis
 async function loadRoundRankings(){
  const comp=$("competition").value,root=$("roundBody"),selector=$("roundSelect");
  root.innerHTML='<tr><td colspan="6" class="empty">Consultando historial por partido…</td></tr>';
- const {data,error}=await db.from("career_player_match_rankings").select("player_id,player_name,competition_slug,season,match_date,round_label,minutes,goals,assists,rating,expected_goals,expected_assists").eq("competition_slug",comp).eq("season","2026/2027").order("match_date",{ascending:false}).range(0,4999);
+ const {data,error}=await db.from("career_player_match_rankings").select("player_id,player_name,competition_slug,season,match_date,round_label,minutes,goals,assists,rating,expected_goals,expected_assists,goals_rank,assists_rank,rating_rank").eq("competition_slug",comp).eq("season","2026/2027").order("match_date",{ascending:false}).range(0,4999);
  if(error)throw error;
  roundRows=data||[];
  const groups=[...new Map(roundRows.filter(x=>x.match_date).map(x=>[x.match_date,{value:x.match_date,label:x.round_label||new Date(x.match_date+"T00:00:00").toLocaleDateString("es-ES")+" · "+x.match_date}])).values()];
@@ -33,10 +33,10 @@ async function loadRoundRankings(){
 }
 function renderRoundRanking(){
  const date=$("roundSelect").value,metric=$("roundMetric").value,root=$("roundBody");
- const rows=roundRows.filter(x=>x.match_date===date&&x[metric]!==null&&x[metric]!==undefined).sort((a,b)=>Number(b[metric])-Number(a[metric])||a.player_name.localeCompare(b.player_name,"es"));
+ const rankField=({goals:"goals_rank",assists:"assists_rank",rating:"rating_rank"})[metric];\n const rows=roundRows.filter(x=>x.match_date===date&&x[metric]!==null&&x[metric]!==undefined&&(!rankField||x[rankField]!==null)).sort((a,b)=>(rankField?(Number(a[rankField])-Number(b[rankField])):(Number(b[metric])-Number(a[metric])))||a.player_name.localeCompare(b.player_name,"es"));
  root.replaceChildren();
  if(!rows.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=6;td.className="empty";td.textContent="No hay valores disponibles para esta métrica en la fecha seleccionada.";tr.append(td);root.append(tr);return}
- rows.slice(0,30).forEach((p,i)=>{const tr=document.createElement("tr");[i+1].forEach(v=>{const td=document.createElement("td");td.className="rank";td.textContent=v;tr.append(td)});const name=document.createElement("td"),a=document.createElement("a");a.className="player";a.href="./jugador.html?id="+encodeURIComponent(p.player_id);a.textContent=p.player_name;name.append(a);tr.append(name);[p.minutes,p.goals,p.assists,p.rating].forEach(v=>{const td=document.createElement("td");td.className="num";td.textContent=fmt(v);tr.append(td)});root.append(tr)});
+ rows.slice(0,30).forEach((p,i)=>{const tr=document.createElement("tr");const rankValue=rankField?p[rankField]:i+1;[rankValue].forEach(v=>{const td=document.createElement("td");td.className="rank";td.textContent=v;tr.append(td)});const name=document.createElement("td"),a=document.createElement("a");a.className="player";a.href="./jugador.html?id="+encodeURIComponent(p.player_id);a.textContent=p.player_name;name.append(a);tr.append(name);[p.minutes,p.goals,p.assists,p.rating].forEach(v=>{const td=document.createElement("td");td.className="num";td.textContent=fmt(v);tr.append(td)});root.append(tr)});
 }
 \nfunction currentRows(){const pos=$("position").value,q=$("search").value.trim().toLocaleLowerCase("es");return allRows.filter(x=>(!pos||x.position===pos)&&(!q||x.name.toLocaleLowerCase("es").includes(q)||String(x.club||"").toLocaleLowerCase("es").includes(q)))}
 function render(){
