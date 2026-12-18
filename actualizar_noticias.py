@@ -243,6 +243,17 @@ for fuente in FUENTES:
         respuesta.raise_for_status()
         feed = feedparser.parse(respuesta.content)
 
+        if getattr(feed, "bozo", False) and not feed.entries:
+            detalle = str(getattr(feed, "bozo_exception", "RSS inválido"))[:220]
+            print(f"RSS mal formado en {medio}: {detalle}")
+            estadisticas.append({
+                "medio": medio,
+                "noticias": 0,
+                "estado": "RSS no válido",
+                "detalle": detalle
+            })
+            continue
+
         if not feed.entries:
             print(f"Sin noticias: {medio}")
             estadisticas.append({
@@ -294,13 +305,14 @@ for fuente in FUENTES:
 
             contador += 1
 
+        estado = "Correcto" if contador else "Sin titulares válidos"
         estadisticas.append({
             "medio": medio,
             "noticias": contador,
-            "estado": "Correcto"
+            "estado": estado
         })
 
-        print(f"{medio}: {contador} noticias")
+        print(f"{medio}: {contador} noticias válidas ({estado})")
 
     except Exception as error:
         print(f"Error en {medio}: {error}")
@@ -308,7 +320,8 @@ for fuente in FUENTES:
         estadisticas.append({
             "medio": medio,
             "noticias": 0,
-            "estado": "Error"
+            "estado": "Error",
+            "detalle": str(error)[:220]
         })
 
 
