@@ -393,6 +393,19 @@ body{background:#0b0d12;color:#f5f7fb;font-family:'DM Sans',sans-serif}
 .calendar-scope-switch button{border:1px solid var(--line,rgba(255,255,255,.15));background:transparent;color:inherit;border-radius:9px;padding:10px 13px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
 .calendar-scope-switch button.active{background:var(--accent,rgba(120,170,130,.2));border-color:var(--accent,#79a985)}
 .calendar-scope-switch button:disabled{opacity:.45;cursor:not-allowed}
+
+/* Accesibilidad y respuesta táctil en móviles. */
+button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
+button{touch-action:manipulation}
+@media(prefers-reduced-motion:reduce){
+ html:focus-within{scroll-behavior:auto}
+ *,*::before,*::after{
+  scroll-behavior:auto!important;
+  animation-duration:.01ms!important;
+  animation-iteration-count:1!important;
+  transition-duration:.01ms!important;
+ }
+}
 </style>
 </head>
 <body>
