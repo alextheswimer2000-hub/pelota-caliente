@@ -289,6 +289,14 @@ footer{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
 .global-search-status{line-height:1.55}
 @media(max-width:420px){.global-search-filters{gap:6px}.global-search-filter{min-height:32px;padding:7px 10px;font-size:9px}}
 
+
+/* Chat móvil: evitar zoom automático al enfocar y mantener el panel estable */
+.live-chat-panel{height:min(460px,calc(100vh - 100px));max-height:calc(100vh - 100px);flex-shrink:0}
+.live-chat-form input{font-size:16px;line-height:1.35;transform:none}
+@media(max-width:620px){
+ .live-chat-panel{height:min(460px,calc(100vh - 100px));bottom:72px}
+ .live-chat-form input{font-size:16px!important;min-height:42px}
+}
 </style></head>
 <body>
 <a class="skip-link" href="#contenido">Saltar al contenido</a>
