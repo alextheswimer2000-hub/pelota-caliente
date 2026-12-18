@@ -566,4 +566,31 @@ async function sellPlayer(playerId){
 $("formationSelect").addEventListener("change",()=>{renderSquad();const tag=$("formationSelect").value;const label=$("pitchFormationLabel");if(label)label.textContent="ESQUEMA "+tag;saveTeamSettings()});$("tacticStyle").addEventListener("change",saveTactics);$("tacticIntensity").addEventListener("change",saveTactics);$("captainSelect").addEventListener("change",saveCaptain);let marketSearchTimer=null;$("marketSearch").addEventListener("input",()=>{clearTimeout(marketSearchTimer);marketSearchTimer=setTimeout(renderMarket,120)});$("positionFilter").addEventListener("change",renderMarket);$("marketSort").addEventListener("change",renderMarket);$("marketQuickFilters").addEventListener("click",e=>{const button=e.target.closest("[data-market-position]");if(!button)return;$("positionFilter").value=button.dataset.marketPosition;renderMarket()});$("clearMarketFilters").addEventListener("click",()=>{$("marketSearch").value="";$("positionFilter").value="";$("marketSort").value="featured";renderMarket();$("marketSearch").focus()});$("saveTeamName").addEventListener("click",async()=>{if(!team)return;const name=$("teamNameInput").value.trim();if(name.length<3){message("El nombre debe tener al menos 3 caracteres.");return}const {error}=await db.from("fantasy_teams").update({team_name:name}).eq("id",team.id);if(error){message("No se pudo guardar: "+error.message);return}team.team_name=name;message("Nombre de equipo actualizado.")});$("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-league]");if(!b)return;competition=b.dataset.league;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));team=null;marketRows=[];rosterRows=[];renderAll();if(session)loadCompetition()});
 (async()=>{const {data}=await db.auth.getSession();session=data.session;renderAuth();if(session)await loadCompetition();else renderAll()})();
 });
-</script><script defer src="./cookie-consent.js"></script><script defer src="./integraciones-futuras.js"></script><script defer src="./community-points.js"></script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}</script></body></html>
+</script><script defer src="./cookie-consent.js"></script><script defer src="./integraciones-futuras.js"></script><script defer src="./community-points.js"></script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}</script><style id="pc-drawer-style">
+#pcDrawerBtn{position:fixed;top:14px;left:14px;z-index:1200;width:48px;height:48px;border-radius:50%;border:1px solid #ffffff33;background:#0d1420e6;color:#fff;font-size:20px;cursor:pointer;backdrop-filter:blur(8px)}
+#pcDrawerBackdrop{position:fixed;inset:0;z-index:1201;background:#04070cd9;backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .25s}
+#pcDrawerBackdrop.open{opacity:1;pointer-events:auto}
+#pcDrawer{position:fixed;top:0;left:0;bottom:0;z-index:1202;width:min(320px,84vw);background:linear-gradient(180deg,#0a1220,#070d18);border-right:2px solid #19e3b1;transform:translateX(-105%);transition:transform .28s ease;padding:22px 0;overflow-y:auto}
+#pcDrawer.open{transform:none}
+#pcDrawer h3{margin:0 22px 16px;font-size:20px;color:#fff}
+#pcDrawer a{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;color:#e8eef7;font-size:17px;font-weight:700;text-decoration:none}
+#pcDrawer a:hover{background:#19e3b1;color:#04120d}
+</style>
+<button id="pcDrawerBtn" type="button" aria-label="Abrir menú">☰</button>
+<div id="pcDrawerBackdrop"></div>
+<nav id="pcDrawer" aria-label="Menú Pelota Caliente">
+<h3>🔥 Pelota Caliente</h3>
+<a href="./index.html">Inicio <span>🏠</span></a>
+<a href="./modo-carrera.html">Modo Carrera <span>♟</span></a>
+<a href="./fantasy.html">Fantasy <span>⭐</span></a>
+<a href="./basket-arena.html">Basket Arena <span>🏀</span></a>
+<a href="./juegos.html">Juegos <span>🎮</span></a>
+<a href="./marcadores.html">Marcadores <span>⚽</span></a>
+<a href="./clasificaciones.html">Clasificaciones <span>🏆</span></a>
+</nav>
+<script>
+(function(){var b=document.getElementById("pcDrawerBtn"),d=document.getElementById("pcDrawer"),k=document.getElementById("pcDrawerBackdrop");
+function t(o){d.classList.toggle("open",o);k.classList.toggle("open",o)}
+b.addEventListener("click",function(){t(true)});k.addEventListener("click",function(){t(false)});})();
+</script>
+</body></html>
