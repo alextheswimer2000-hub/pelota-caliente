@@ -96,6 +96,25 @@ def sb(table:str,method:str="GET",params:dict[str,str]|None=None,body:Any=None,p
  if not r.ok: raise RuntimeError(f"Supabase {r.status_code} {table}: {r.text[:700]}")
  return r.json() if r.text.strip() else None
 
+def probe_logo_delivery(clubs:dict[str,dict[str,Any]])->None:
+ # Comprueba cinco escudos reales sin consumir cuota de PitchAPI.
+ samples={"Barcelona","Real Madrid","Atlético Madrid","Manchester City","Liverpool"}
+ for club in clubs.values():
+  if club.get("name") not in samples:
+   continue
+  url=club.get("logo_url")
+  if not url:
+   print("PRUEBA ESCUDO:",club.get("name"),"sin URL")
+   continue
+  try:
+   response=requests.get(url,headers={"User-Agent":"PelotaCalienteLogoCheck/1.0"},stream=True,timeout=15)
+   content_type=response.headers.get("Content-Type","")
+   print("PRUEBA ESCUDO:",club.get("name"),"HTTP",response.status_code,"tipo",content_type,"URL",url)
+   response.close()
+  except requests.RequestException as exc:
+   print("PRUEBA ESCUDO:",club.get("name"),"ERROR",str(exc)[:180])
+
+
 def main()->None:
  catalogue=rows(pitch("/leagues"),("leagues","items","results"))
  if not catalogue: raise RuntimeError("PitchAPI devolvió un catálogo vacío.")
@@ -175,6 +194,7 @@ def main()->None:
  for row in all_rows:
   row["logo_url"]=logo_by_id.get(row.get("provider_club_id")) or row.get("logo_url")
  print(f"ESCUDOS CON CDN OFICIAL ACTUAL: {logo_ok}/{len(club_catalog)} mediante /v1/teams/{{id}}.")
+ probe_logo_delivery(club_catalog)
  # Publicación por competición/temporada: primero borrar y luego insertar el lote completo.
  groups={}
  for row in all_rows: groups.setdefault((row["competition_slug"],row["season"]),[]).append(row)
