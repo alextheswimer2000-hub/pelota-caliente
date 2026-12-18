@@ -76,7 +76,7 @@ function render(matches,source){
 }
 function staticForDay(date){const key=keyOf(date);return schedule.filter(m=>{const d=new Date(getDate(m));return !Number.isNaN(d.getTime())&&keyOf(d)===key}).map(normalizeStatic)}
 async function load(){
- const seq=++request,day=keyOf(selected),root=$("matches");root.innerHTML='<div class="empty">Actualizando partidos de la jornada…</div>';
+ const seq=++request,day=keyOf(selected),root=$("matches");if(!root.children.length)root.innerHTML='<div class="empty">Actualizando partidos de la jornada…</div>';
  const partitionPromise=partitionMode?loadPartitionedSchedule(day):Promise.resolve(null);
  let apiMatches=null,source="",providerUnavailable=false;
  try{
@@ -114,7 +114,7 @@ async function init(){
   const [a,b]=await Promise.all([fetch("./datos/partidos/football-data/index.json",{cache:"no-cache"}),fetch("./datos/partidos/bdfutbol/index.json",{cache:"no-cache"})]);
   if(a.ok&&b.ok){partitionIndexes={"football-data":await a.json(),"bdfutbol":await b.json()};partitionMode=true}
   else{
-   const [legacyA,legacyB]=await Promise.all([fetch("./datos_deportivos.json",{cache:"no-store"}),fetch("./datos_futbol_espanol.json",{cache:"no-store"})]);
+   const [legacyA,legacyB]=await Promise.all([fetch("./datos_deportivos.json"),fetch("./datos_futbol_espanol.json")]);
    const ja=legacyA.ok?await legacyA.json():{},jb=legacyB.ok?await legacyB.json():{};
    schedule=[...(ja.partidos||[]),...(jb.partidos||[])];scheduleUpdatedAt=ja.ultima_actualizacion||jb.ultima_actualizacion||"";scheduleReady=true;
   }
