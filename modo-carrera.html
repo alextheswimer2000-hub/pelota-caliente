@@ -1305,9 +1305,9 @@ async function simulateOtherMatchesInRound(userFixture,updateClub){
     }));
    }
   }
+  await updateClub(home,hg,ag,fixture.id);await updateClub(away,ag,hg,fixture.id);
   const {error}=await db.from("career_save_fixtures").update({status:"finished",home_score:hg,away_score:ag,match_state}).eq("id",fixture.id).eq("save_id",currentCareer.save.id);
   if(error)throw new Error("No se pudo cerrar el partido simulado: "+error.message);
-  await updateClub(home,hg,ag,fixture.id);await updateClub(away,ag,hg,fixture.id);
   fixture.status="finished";fixture.home_score=hg;fixture.away_score=ag;fixture.match_state=matchState;count++;
  }
  return count;
