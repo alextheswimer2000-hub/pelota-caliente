@@ -1122,7 +1122,7 @@ async function chooseMatchDecision(id){
  addMatchEvent("tactical",m.minute,m.userClub.id,"📋 Decisión del entrenador: "+option.label+".");
  m.pending=null;await renderLiveMatch();
 }
-async async function advanceMatch(){
+async function advanceMatch(){
  const m=liveMatch;if(!m||m.pending||m.finished)return;
  const next=Math.min(90,m.minute+5);
  for(let minute=m.minute+5;minute<=next;minute+=5)generateMatchInterval(minute);
