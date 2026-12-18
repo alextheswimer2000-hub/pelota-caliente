@@ -11,7 +11,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: publicar-datos-deportivos
+  group: publicar-calendario-internacional
   cancel-in-progress: false
 jobs:
   actualizar:
