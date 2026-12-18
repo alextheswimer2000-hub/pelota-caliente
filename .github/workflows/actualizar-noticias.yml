@@ -1,6 +1,11 @@
 name: Actualizar noticias de fútbol
 
 on:
+  push:
+    paths:
+      - "actualizar_noticias.py"
+      - "requirements.txt"
+      - ".github/workflows/actualizar-noticias.yml"
   schedule:
     - cron: "*/15 * * * *"
   workflow_dispatch:
