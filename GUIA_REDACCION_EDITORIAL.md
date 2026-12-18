@@ -1,0 +1,38 @@
+# Flujo de redacción editorial de Pelota Caliente
+
+## Objetivo
+Publicar resúmenes propios de 2–3 frases, redactados en español y basados en la publicación original enlazada. No se copian descripciones de RSS ni párrafos de otros medios.
+
+## Cómo incorporar un resumen
+1. Abre `cola_editorial.json` y elige una noticia pendiente.
+2. Abre el enlace original y contrasta los datos relevantes. Si el artículo no es accesible o no aporta información suficiente, no redactes ni publiques un resumen.
+3. Escribe 2–3 frases originales, normalmente entre 80 y 450 caracteres. Distingue hechos confirmados de rumores y atribuye las declaraciones cuando corresponda.
+4. En `resumenes_editoriales.json`, añade un objeto dentro de `resumenes` con el enlace exacto y el texto aprobado:
+
+```json
+{
+  "resumenes": [
+    {
+      "enlace": "https://medio-original.example/noticia",
+      "resumen_propio": "Resumen original de dos o tres frases, redactado tras contrastar la publicación."
+    }
+  ]
+}
+```
+
+5. Guarda el cambio en la rama `main`. El flujo de GitHub Actions volverá a sincronizar las noticias y aplicará el resumen a la tarjeta correspondiente.
+6. Comprueba la ejecución de «Actualizar noticias de fútbol» en la pestaña Actions. Si falla, no des por publicado el resumen.
+
+## Criterios de calidad
+- No copiar ni parafrasear frase por frase el texto del medio.
+- No añadir cifras, fechas, lesiones, declaraciones o acuerdos que no estén confirmados en la fuente.
+- Mantener la atribución y el estado de confirmación: un rumor no se convierte en noticia oficial.
+- No usar frases vacías como «gran noticia para el equipo».
+- Si hay versiones contradictorias, indicarlo expresamente y no presentar una versión como definitiva.
+- Mantener el resumen breve, claro y útil: qué ha ocurrido, a quién afecta y por qué importa.
+
+## Automatización y límites
+- El recolector crea automáticamente una cola de hasta 20 noticias sin resumen en `cola_editorial.json`.
+- El registro `resumenes_editoriales.json` es la fuente de verdad para los resúmenes aprobados.
+- Los resúmenes se conservan al actualizar los RSS mientras se mantenga el mismo enlace original.
+- La cola no redacta automáticamente: no hay un modelo de IA externo ni una API de pago conectados.
