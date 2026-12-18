@@ -1163,7 +1163,7 @@ async function renderLiveMatch(){
  const eventMarkup=[...m.events].reverse().map(e=>'<div class="match-event '+(e.type==="goal"?"goal":"")+'"><b>'+e.minute+'’</b><span>'+escapeHtml(e.text)+'</span></div>').join("");
  let decision="";
  if(m.pending){
-  decision='<div class="match-decision"><h3>'+m.pending.title+'</h3><p class="workspace-note">'+m.pending.prompt+'</p><div class="match-choice">'+m.pending.options.map(o=>'<button data-match-choice="'+o.id+'">'+o.label+'</button>').join("")+'</div></div>';
+  decision='<div class="match-decision"><h3>'+m.pending.title+'</h3><p class="workspace-note">'+m.pending.prompt+'</p><div class="match-choice">'+m.pending.options.map(o=>'<button data-match-choice="'+o.id+'"><strong>'+escapeHtml(o.label)+'</strong><small>'+escapeHtml(o.description||"")+'</small></button>').join("")+'</div></div>';
  }
  $("workspaceContent").innerHTML=
   '<div class="match-scoreboard"><div><div class="match-team">'+escapeHtml(m.home.club_name)+'</div><div class="match-clock">'+(homeUser?"TU EQUIPO":"LOCAL")+'</div></div><div style="text-align:center"><div class="match-result">'+m.homeGoals+' - '+m.awayGoals+'</div><div class="match-clock">'+(m.finished?"FINAL":m.minute+"'")+'</div></div><div><div class="match-team away">'+escapeHtml(m.away.club_name)+'</div><div class="match-clock" style="text-align:right">'+(!homeUser?"TU EQUIPO":"VISITANTE")+'</div></div></div>'+
@@ -1461,7 +1461,8 @@ async function finishInteractiveMatch(){
   const userPlayers=currentCareer.players.filter(p=>p.club_id===m.userClub.id);
   const won=(m.home.id===m.userClub.id?m.homeGoals>m.awayGoals:m.awayGoals>m.homeGoals);
   const drawn=m.homeGoals===m.awayGoals;
-  const lineupIds=new Set((m.tactics?.lineup?.slots||[]).map(slot=>slot.player_id));
+  // La participación real se calcula con el once que el motor utilizó, incluido el once automático de emergencia.
+  const lineupIds=new Set((m.rostersByClub?.get(m.userClub.id)||[]).map(player=>player.id));
   const infrastructure=getClubInfrastructure(currentCareer.managerClub.id);
   const medicalRecovery=Number(infrastructure.medical||0)*2;
   const trainingBoost=1+(Number(infrastructure.training||0)*0.08)+(Number(infrastructure.academy||0)*0.04);
@@ -1566,7 +1567,8 @@ function playerMatchStrength(player){
  const rating=Number(player.current_overall)||60;
  const fitness=Math.max(0,Math.min(100,Number(player.fitness??100)));
  const morale=Math.max(0,Math.min(100,Number(player.morale??75)));
- return rating+(fitness-75)*.035+(morale-70)*.018;
+ const injuryPenalty=player.injury_status&&player.injury_status!=="fit"?10:0;
+ return rating+(fitness-75)*.035+(morale-70)*.018-injuryPenalty;
 }
 function positionalStrength(clubId){
  const squad=currentCareer.players.filter(p=>p.club_id===clubId);if(!squad.length)return 60;
