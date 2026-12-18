@@ -51,8 +51,10 @@ def api(path, params=None):
 def main():
     now = datetime.now(timezone.utc)
     calendar_year = int(os.getenv("CALENDAR_YEAR", str(now.year)))
+# Cubre el año natural actual y el siguiente para incluir el tramo completo
+    # de la temporada europea (por ejemplo, agosto 2026 a mayo 2027).
     date_from = f"{calendar_year}-01-01"
-    date_to = f"{calendar_year}-12-31"
+    date_to = f"{calendar_year + 1}-12-31"
     seasons = (calendar_year - 1, calendar_year)
     matches, tables, available = [], [], []
     errors = []
@@ -151,6 +153,7 @@ def main():
     matches_doc = {
         "ultima_actualizacion": updated,
         "anio_calendario_consultado": calendar_year,
+        "temporadas_consultadas": list(seasons),
         "rango_consultado": {"desde": date_from, "hasta": date_to},
         "proveedor": "Football-Data.org",
         "retraso": "Los datos del plan gratuito pueden llegar con retraso; no es marcador en directo.",
