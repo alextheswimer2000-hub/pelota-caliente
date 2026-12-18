@@ -1576,8 +1576,16 @@ function playerAttributeMarkup(player){
  return '<div class="player-attributes-grid">'+groups.map(([label,key])=>{const v=Math.max(1,Math.min(99,Number(attrs[key]??50)));return '<div class="player-attribute"><div><span>'+label+'</span><b>'+v+'</b></div><i><span style="width:'+v+'%"></span></i></div>';}).join("")+'</div><p class="player-attributes-note">Atributos de simulación del juego; no son estadísticas oficiales de EA FC.</p>';
 }
 function openPlayerSheet(playerId){
- const host=$("playerSheetHost"),p=currentCareer?.players.find(x=>x.id===playerId);if(!host||!p)return;
- const stat=currentCareer.stats.find(x=>x.player_id===p.source_player_id),moves=currentCareer.offers.filter(x=>x.player_id===p.id||x.player_id===p.source_player_id).slice().reverse();
+ const host=$("playerSheetHost");if(!host||!currentCareer)return;
+ let indexes=currentCareer._playerSheetIndexes;
+ if(!indexes||indexes.playersRef!==currentCareer.players||indexes.statsRef!==currentCareer.stats){
+  const playersById=new Map(currentCareer.players.map(player=>[player.id,player])),statsByPlayer=new Map();
+  currentCareer.stats.forEach(stat=>{if(!statsByPlayer.has(stat.player_id))statsByPlayer.set(stat.player_id,stat);});
+  indexes={playersRef:currentCareer.players,statsRef:currentCareer.stats,playersById,statsByPlayer};
+  currentCareer._playerSheetIndexes=indexes;
+ }
+ const p=indexes.playersById.get(playerId);if(!p)return;
+ const stat=indexes.statsByPlayer.get(p.source_player_id),moves=currentCareer.offers.filter(x=>x.player_id===p.id||x.player_id===p.source_player_id).slice().reverse();
  const date=p.contract_until?new Date(p.contract_until+"T12:00:00Z").toLocaleDateString("es-ES"):"Sin fecha";
  const origin=p.development?.origin==="academy"?"Cantera":p.development?.origin==="newgen"?"Nueva generación":p.is_user_created?"Creado por ti":"Plantilla inicial";
  const focus={balanced:"Equilibrado",technical:"Técnico",physical:"Físico",attacking:"Ofensivo",defensive:"Defensivo",goalkeeping:"Porteros"};
