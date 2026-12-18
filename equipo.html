@@ -131,9 +131,16 @@ async function loadTeamMatchHistory(link){
   const result=el("span","match-outcome",outcome||"RESULTADO NO DISPONIBLE");
   result.style.color=outcome==="VICTORIA"?"#50d6a0":outcome==="DERROTA"?"#ff6574":"#ffbf47";
   const metrics=el("div","match-metrics"),available=matchMetrics(row);
-  available.forEach(item=>{const box=el("div","match-metric");box.append(el("small","",item.label),el("strong","",item.value));metrics.append(box)});
+  const opponentSide=row.team_side==="home"?"away":"home";
+  const opponentRow={...row,team_side:opponentSide,advanced_stats:{...(row.advanced_stats||{}),side_index:opponentSide==="home"?0:1}};
+  const opponentMetrics=new Map(matchMetrics(opponentRow).map(item=>[item.label,item.value]));
+  available.forEach(item=>{
+   const box=el("div","match-metric"),rivalValue=opponentMetrics.get(item.label);
+   box.append(el("small","",item.label),el("strong","",item.value+(rivalValue!==undefined?" · "+rivalValue:"")));
+   metrics.append(box);
+  });
   card.append(top,opponent,result);
-  if(available.length)card.append(metrics);
+  if(available.length){card.append(metrics);card.append(el("div","match-foot","Métricas: equipo · rival."))}
   else card.append(el("div","match-foot","El resultado está registrado. No hay métricas detalladas disponibles para este encuentro en la fuente consultada."));
   const sourceKind=row.source_type==="official"?"Fuente oficial":"Proveedor externo";
   card.append(el("div","match-foot","Fuente: "+(row.source||"PitchAPI")+" · "+sourceKind+" · Partido: "+row.provider_match_id));
