@@ -1209,10 +1209,10 @@ function plannerPositionGroup(position){
  return "MID";
 }
 function renderCareerSquadPlanner(c,club,players,content){
- const tactic=c.tactics.find(t=>t.club_id===club.id)||{formation:"4-3-3",lineup:{slots:[]}};
- let formation=tactic.lineup?.formation||tactic.formation||"4-3-3";
- let selected=(tactic.lineup?.slots||[]).map(slot=>slot.player_id||"");
- let bench=(tactic.lineup?.bench||[]);
+ const savedPlanner=c.save.settings?.squad_planner||{};
+ let formation=savedPlanner.formation||"4-3-3";
+ let selected=(savedPlanner.slots||[]).map(slot=>slot.player_id||"");
+ let bench=(savedPlanner.bench||[]);
  const sorted=[...players].sort((a,b)=>(Number(b.current_overall)||0)-(Number(a.current_overall)||0)||a.player_name.localeCompare(b.player_name,"es"));
  const getSlots=()=>FORMATION_SLOTS[formation]||FORMATION_SLOTS["4-3-3"];
  const bestFor=(position,used)=>{
@@ -1274,12 +1274,11 @@ function renderCareerSquadPlanner(c,club,players,content){
    const button=content.querySelector("#plannerSave"),state=content.querySelector("#plannerSaveState");
    button.disabled=true;button.textContent="GUARDANDO…";state.textContent="GUARDANDO";
    try{
-    const row={save_id:c.save.id,club_id:club.id,tactic_name:"Táctica principal",formation:tactic.formation||"4-3-3",mentality:tactic.mentality||"balanced",build_up:tactic.build_up||"balanced",pressing:tactic.pressing||"medium",defensive_line:tactic.defensive_line||"standard",lineup:{...(tactic.lineup||{}),formation,slots:selected.map((player_id,slot)=>({slot,position:getSlots()[slot],player_id:player_id||null})).filter(slot=>slot.player_id),bench:bench.filter(Boolean)},instructions:tactic.instructions||{}};
-    const {error}=await db.from("career_save_tactics").upsert(row,{onConflict:"save_id,club_id,tactic_name"});
+    const plannerState={formation,slots:selected.map((player_id,slot)=>({slot,position:getSlots()[slot],player_id:player_id||null})).filter(slot=>slot.player_id),bench:bench.filter(Boolean),updated_at:new Date().toISOString()};
+    const nextSettings={...(c.save.settings||{}),squad_planner:plannerState};
+    const {error}=await db.from("career_saves").update({settings:nextSettings}).eq("id",c.save.id).eq("user_id",session.user.id);
     if(error)throw error;
-    const {data,error:readError}=await db.from("career_save_tactics").select("*").eq("save_id",c.save.id).eq("club_id",club.id);
-    if(readError)throw readError;
-    c.tactics=data||[];state.textContent="PLANIFICACIÓN GUARDADA";button.textContent="GUARDADO ✓";
+    c.save.settings=nextSettings;state.textContent="PLANIFICACIÓN GUARDADA";button.textContent="GUARDADO ✓";
    }catch(error){state.textContent="ERROR AL GUARDAR";alert("No se pudo guardar la planificación: "+error.message)}
    finally{button.disabled=false}
   });
