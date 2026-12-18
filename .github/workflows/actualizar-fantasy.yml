@@ -15,7 +15,7 @@ permissions:
 
 concurrency:
   group: fantasy-market-sync-v2
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   actualizar-mercado:
