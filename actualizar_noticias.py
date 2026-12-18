@@ -427,7 +427,7 @@ def clasificar(medio, titulo, enlace, categoria_base):
     # Primero identificamos deportes no futbolísticos para evitar que una mención
     # secundaria a LaLiga contamine una noticia de Fórmula 1, tenis o baloncesto.
     deporte_detectado = clasificar_deporte(medio, titulo, enlace, categoria_base)
-    if deporte_detectado in ("formula1", "tenis", "baloncesto", "ciclismo", "motor"):
+    if deporte_detectado in ("formula1", "tenis", "ciclismo", "motor"):
         return deporte_detectado
 
     # La competición explícita tiene prioridad sobre los clubes mencionados.
