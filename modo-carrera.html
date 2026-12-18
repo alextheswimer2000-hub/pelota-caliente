@@ -1030,9 +1030,17 @@ function poisson(lambda){
  const limit=Math.exp(-lambda);let k=0,p=1;do{k++;p*=Math.random()}while(p>limit&&k<10);return k-1;
 }
 let liveMatch=null;
-function addMatchEvent(type,minute,clubId,text){
- liveMatch.events.push({type,minute,clubId,text});
+function addMatchEvent(type,minute,clubId,text,playerId=null,secondaryPlayerId=null){
+ liveMatch.events.push({type,minute,clubId,text,playerId,secondaryPlayerId});
  if(type==="goal"){if(clubId===liveMatch.home.id)liveMatch.homeGoals++;else liveMatch.awayGoals++;}
+}
+function pickMatchPlayer(clubId,excludeId=null){
+ const roster=liveMatch?.rostersByClub?.get(clubId)||[];
+ const candidates=roster.filter(player=>player.id!==excludeId);
+ if(!candidates.length)return null;
+ const attackers=candidates.filter(player=>/DC|DEL|ED|EI|EXT|ST|FW|MCO|MP/i.test(player.position||""));
+ const pool=attackers.length&&Math.random()<.78?attackers:candidates;
+ return pool[Math.floor(Math.random()*pool.length)]||null;
 }
 function matchStrength(clubId,isHome=false){
  const base=positionalStrength(clubId);
@@ -1045,9 +1053,19 @@ async function simulateNextMatch(){
  const fixture=nextUserFixture();if(!fixture)return;
  const home=currentCareer.clubs.find(x=>x.id===fixture.home_club_id),away=currentCareer.clubs.find(x=>x.id===fixture.away_club_id);
  const userClub=currentCareer.managerClub;
+ const tactics=currentCareer.tactics.find(t=>t.club_id===userClub.id)||{};
+ const rostersByClub=new Map();
+ for(const club of [home,away]){
+  const squad=currentCareer.players.filter(player=>player.club_id===club.id);
+  if(club.id===userClub.id){
+   const selectedIds=new Set((tactics.lineup?.slots||[]).map(slot=>slot.player_id).filter(Boolean));
+   const selected=squad.filter(player=>selectedIds.has(player.id));
+   rostersByClub.set(club.id,selected.length>=7?selected:squad.slice().sort((a,b)=>(Number(b.current_overall)||0)-(Number(a.current_overall)||0)).slice(0,11));
+  }else rostersByClub.set(club.id,squad.slice().sort((a,b)=>(Number(b.current_overall)||0)-(Number(a.current_overall)||0)).slice(0,11));
+ }
  liveMatch={fixture,home,away,userClub,minute:0,homeGoals:0,awayGoals:0,
   homeStrength:matchStrength(home.id,true),awayStrength:matchStrength(away.id,false),
-  momentum:0,tactics:currentCareer.tactics.find(t=>t.club_id===userClub.id)||{},events:[],decisions:[],pending:null,finished:false,
+  momentum:0,tactics,rostersByClub,events:[],decisions:[],pending:null,finished:false,
   decisionMinutes:[20,45,65,80]};
  addMatchEvent("chance",0,null,"El árbitro señala el inicio. ¡Comienza el partido!");
  await renderLiveMatch();
@@ -1076,10 +1094,16 @@ function generateMatchInterval(minute){
  const homeMomentum=(homeUser?m.momentum:-m.momentum);
  const homeChance=Math.max(.018,Math.min(.13,.055+(m.homeStrength-m.awayStrength)*.0012+homeMomentum*.018+(homeUser?tacticalBoost:0)));
  const awayChance=Math.max(.018,Math.min(.13,.052+(m.awayStrength-m.homeStrength)*.0012-homeMomentum*.012+(!homeUser?tacticalBoost:0)));
- if(Math.random()<homeChance)addMatchEvent("goal",minute,m.home.id,"⚽ ¡GOOOL de "+m.home.club_name+"! El marcador se mueve.");
- else if(Math.random()<.19)addMatchEvent("chance",minute,m.home.id,"Llegada peligrosa de "+m.home.club_name+".");
- if(Math.random()<awayChance)addMatchEvent("goal",minute,m.away.id,"⚽ ¡GOOOL de "+m.away.club_name+"! Gol visitante.");
- else if(Math.random()<.18)addMatchEvent("chance",minute,m.away.id,"Ocasión para "+m.away.club_name+".");
+ if(Math.random()<homeChance){
+  const scorer=pickMatchPlayer(m.home.id),assist=Math.random()<.68?pickMatchPlayer(m.home.id,scorer?.id):null;
+  const scorerText=scorer?" · "+scorer.player_name+(assist?" (asistencia: "+assist.player_name+")":""):"";
+  addMatchEvent("goal",minute,m.home.id,"⚽ ¡GOOOL de "+m.home.club_name+"!"+scorerText,scorer?.id||null,assist?.id||null);
+ }else if(Math.random()<.19)addMatchEvent("chance",minute,m.home.id,"Llegada peligrosa de "+m.home.club_name+".");
+ if(Math.random()<awayChance){
+  const scorer=pickMatchPlayer(m.away.id),assist=Math.random()<.68?pickMatchPlayer(m.away.id,scorer?.id):null;
+  const scorerText=scorer?" · "+scorer.player_name+(assist?" (asistencia: "+assist.player_name+")":""):"";
+  addMatchEvent("goal",minute,m.away.id,"⚽ ¡GOOOL de "+m.away.club_name+"!"+scorerText,scorer?.id||null,assist?.id||null);
+ }else if(Math.random()<.18)addMatchEvent("chance",minute,m.away.id,"Ocasión para "+m.away.club_name+".");
  if(Math.random()<.018)addMatchEvent("yellow_card",minute,Math.random()<.5?m.home.id:m.away.id,"🟨 El árbitro muestra tarjeta amarilla.");
 }
 function decisionFor(minute){
@@ -1261,6 +1285,7 @@ async function finishInteractiveMatch(){
  m.finished=true;addMatchEvent("full_time",90,null,"🏁 Final del encuentro. "+m.home.club_name+" "+m.homeGoals+" - "+m.awayGoals+" "+m.away.club_name+".");
  const eventRows=m.events.filter(e=>["goal","yellow_card","chance","half_time","full_time","tactical"].includes(e.type)).map(e=>({
   save_id:currentCareer.save.id,fixture_id:m.fixture.id,minute:e.minute,event_type:e.type,club_id:e.clubId,
+  player_id:e.playerId||null,secondary_player_id:e.secondaryPlayerId||null,
   details:{text:e.text,home_score:m.homeGoals,away_score:m.awayGoals,engine:"pc-match-engine-2.0"}
  }));
  const decisionRows=m.decisions.map(d=>({save_id:currentCareer.save.id,fixture_id:m.fixture.id,minute:d.minute,decision_type:d.decision_type,prompt:d.prompt,options:d.options,selected_option:d.selected_option,applied_effects:d.applied_effects}));
