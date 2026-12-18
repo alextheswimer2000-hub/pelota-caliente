@@ -56,6 +56,7 @@ def main():
     date_from = f"{calendar_year}-01-01"
     date_to = f"{calendar_year + 1}-12-31"
     seasons = (calendar_year - 1, calendar_year)
+    print(f"RANGO DE CALENDARIO: {date_from} a {date_to} · temporadas {seasons[0]}/{seasons[1]}")
     matches, tables, available = [], [], []
     errors = []
 
