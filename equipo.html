@@ -83,7 +83,7 @@ async function loadCompetition(link){
  const byAssists=[...players].sort((a,b)=>(stats.get(b.id)?.assists||0)-(stats.get(a.id)?.assists||0))[0];
  const leaders=$("leaders");leaders.replaceChildren();
  [[byGoals,"MÁXIMO GOLEADOR","goals","goles"],[byAssists,"MÁXIMO ASISTENTE","assists","asistencias"]].forEach(([p,label,key,unit])=>{if(!p)return;const s=stats.get(p.id)||{},card=el("div","leader");card.append(el("small","",label),el("strong","",p.name),el("span","",num(s[key])+" "+unit));leaders.append(card)});
- ["playerSearch","positionFilter","sortPlayers"].forEach(id=>$(id).addEventListener(id==="playerSearch"?"input":"change",renderRoster));
+ $("playerSearch").oninput=renderRoster;$("positionFilter").onchange=renderRoster;$("sortPlayers").onchange=renderRoster;
  renderRoster();
  const updateTimes=(statsRes.data||[]).map(x=>x.source_updated_at).filter(Boolean).sort(),latest=updateTimes.at(-1);
  $("sourceNote").textContent="Fuente: PitchAPI. Temporada "+link.season+". Estadísticas agregadas a partir de los partidos disponibles"+(latest?" · Actualizado: "+new Date(latest).toLocaleString("es-ES"):"")+". Las métricas no publicadas se muestran como «—».";
