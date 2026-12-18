@@ -35,7 +35,8 @@ jobs:
             echo "Clave configurada: se preparará la importación de Primera RFEF."
           else
             echo "configured=false" >> "$GITHUB_OUTPUT"
-            echo "Primera RFEF queda pendiente: falta el secreto gratuito API_FOOTBALL_API_KEY."
+            echo "::error::No está disponible el secreto API_FOOTBALL_API_KEY para este repositorio/workflow. Revisa Settings > Secrets and variables > Actions y confirma el nombre exacto como secreto del repositorio o de una organización con acceso."
+            exit 1
           fi
       - name: Instalar requests
         if: steps.keycheck.outputs.configured == 'true'
