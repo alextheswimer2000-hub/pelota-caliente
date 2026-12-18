@@ -86,7 +86,8 @@ function render(){renderCalendarView()}$("viewAllTeams").onclick=()=>{calendarSc
 $("prev").onclick=()=>{month=new Date(month.getFullYear(),month.getMonth()-1,1);renderCalendarView()};$("next").onclick=()=>{month=new Date(month.getFullYear(),month.getMonth()+1,1);renderCalendarView()};$("today").onclick=()=>{const now=new Date();month=new Date(now.getFullYear(),now.getMonth(),1);selectedDay=now;renderCalendarView()};
 country.onchange=()=>{populateCompetitions();renderCalendarView()};comp.onchange=renderCalendarView;
 async function readJson(path){try{const r=await fetch(path+"?v="+Date.now());return r.ok?await r.json():null}catch(_){return null}}
-renderCalendarView();\nPromise.all([readJson("./datos_deportivos.json"),readJson("./datos_futbol_espanol.json")]).then(([mainData,spanishData])=>{
+renderCalendarView();
+Promise.all([readJson("./datos_deportivos.json"),readJson("./datos_futbol_espanol.json")]).then(([mainData,spanishData])=>{
  const base=mainData?.partidos||[],spanish=spanishData?.partidos||[];
  const bdfLaLiga=spanish.some(m=>m.codigo_competicion==="BDF_spain-1");
  all=[...base.filter(m=>!(bdfLaLiga&&m.codigo_competicion==="PD")),...spanish].sort((a,b)=>dateOf(a)-dateOf(b));
