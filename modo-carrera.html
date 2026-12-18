@@ -389,6 +389,26 @@ body{background:#0b0d12;color:#f5f7fb;font-family:'DM Sans',sans-serif}
 @keyframes pcDefenceLabel{0%,100%{opacity:0;top:24%}15%,75%{opacity:1;top:15%}}
 @media(prefers-reduced-motion:reduce){.pitch-defence-play *,.pitch-interception-play *,.pitch-save-play *,.pitch-defence-play>b,.pitch-interception-play>b,.pitch-save-play>b{animation:none!important}}
 
+/* BANQUILLO Y SUSTITUCIONES EN DIRECTO */
+.match-sub-panel{margin:14px 0;padding:16px;border:1px solid #ffffff20;border-radius:16px;background:linear-gradient(145deg,#17251f,#101914);color:#f4f7f3}
+.match-sub-heading{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.match-sub-heading small{font-size:9px;letter-spacing:1.6px;color:#a6c5a9;font-weight:900}
+.match-sub-heading h3{margin:3px 0;font-size:19px;letter-spacing:1px}
+.match-sub-heading>b{font-size:14px;color:#b8e4a8}
+.match-sub-panel>p{font-size:12px;color:#c3d0c5;margin:8px 0 14px}
+.match-sub-columns{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.match-sub-columns h4{font-size:10px;letter-spacing:1.3px;color:#a6c5a9;margin:0 0 8px}
+.match-sub-player{width:100%;display:flex;align-items:center;gap:9px;text-align:left;padding:7px;margin:4px 0;border:1px solid #ffffff18;border-radius:10px;background:#ffffff09;color:#fff;cursor:pointer}
+.match-sub-player:hover{border-color:#9bd27d;background:#9bd27d18}
+.sub-player-face{width:34px;height:34px;flex:0 0 34px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#40594a;font-size:10px;font-weight:900}
+.sub-player-face img{width:100%;height:100%;object-fit:cover}
+.sub-player-info{min-width:0;flex:1;display:grid;gap:2px}
+.sub-player-info strong{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sub-player-info small{font-size:9px;color:#b7c8b9}
+.match-sub-player>b{font-size:19px;color:#b8e4a8}
+.match-sub-footnote{display:block;color:#a9b8ac;font-size:10px;margin-top:12px}
+@media(max-width:640px){.match-sub-columns{gap:7px}.match-sub-panel{padding:11px}.match-sub-player{gap:5px;padding:6px}.sub-player-face{width:28px;height:28px;flex-basis:28px}.sub-player-info strong{font-size:10px}.sub-player-info small{font-size:8px}}
+
 </style>
 <style>
 .table-club-cell{display:flex;align-items:center;gap:9px;min-width:150px}
@@ -1949,23 +1969,42 @@ async function simulateNextMatch(){
   const squad=matchSquads.get(player.club_id);
   if(squad)squad.push(player);
  }
- const rostersByClub=new Map();
+ const rostersByClub=new Map(),squadsByClub=new Map();
  for(const club of [home,away]){
-  const squad=matchSquads.get(club.id)||[];
+  const squad=(matchSquads.get(club.id)||[]).slice().sort((a,b)=>(Number(b.current_overall)||0)-(Number(a.current_overall)||0));
+  squadsByClub.set(club.id,squad);
   if(club.id===userClub.id){
    const selectedIds=new Set((tactics.lineup?.slots||[]).map(slot=>slot.player_id).filter(Boolean));
    const selected=squad.filter(player=>selectedIds.has(player.id));
-   rostersByClub.set(club.id,selected.length>=7?selected:squad.slice().sort((a,b)=>(Number(b.current_overall)||0)-(Number(a.current_overall)||0)).slice(0,11));
-  }else rostersByClub.set(club.id,squad.slice().sort((a,b)=>(Number(b.current_overall)||0)-(Number(a.current_overall)||0)).slice(0,11));
+   rostersByClub.set(club.id,selected.length>=7?selected.slice(0,11):squad.slice(0,11));
+  }else rostersByClub.set(club.id,squad.slice(0,11));
  }
  liveMatch={fixture,home,away,userClub,minute:0,homeGoals:0,awayGoals:0,
   homeStrength:matchStrength(home.id,true),awayStrength:matchStrength(away.id,false),
-  momentum:0,tactics,rostersByClub,events:[],decisions:[],pending:null,finished:false,
+  momentum:0,tactics,rostersByClub,squadsByClub,substitutions:[],selectedSubOut:null,events:[],decisions:[],pending:null,finished:false,
   decisionMinutes:[45],finishing:false,fullTimeEventAdded:false,eventsPersisted:false,decisionsPersisted:false,fixturePersisted:false};
  addMatchEvent("chance",0,null,"El árbitro señala el inicio. ¡Comienza el partido!");
  liveMatchStarting=false;
  await renderLiveMatch();
  startMatchClock();
+}
+async function selectSubstitutionOut(playerId){
+ const m=liveMatch;if(!m||m.finished||m.pending||m.minute===0||m.minute>=90)return;
+ if(m.substitutions.length>=5)return;
+ if(!(m.rostersByClub.get(m.userClub.id)||[]).some(p=>String(p.id)===String(playerId)))return;
+ m.selectedSubOut=playerId;await renderLiveMatch();
+}
+async function completeSubstitution(playerId){
+ const m=liveMatch;if(!m||m.finished||m.pending||!m.selectedSubOut||m.substitutions.length>=5)return;
+ const roster=m.rostersByClub.get(m.userClub.id)||[],squad=m.squadsByClub.get(m.userClub.id)||[];
+ const outgoing=roster.find(p=>String(p.id)===String(m.selectedSubOut));
+ const incoming=squad.find(p=>String(p.id)===String(playerId));
+ if(!outgoing||!incoming||roster.some(p=>String(p.id)===String(playerId)))return;
+ const index=roster.findIndex(p=>String(p.id)===String(m.selectedSubOut));
+ roster[index]=incoming;m.substitutions.push({minute:m.minute,outgoingId:outgoing.id,incomingId:incoming.id,outgoingName:outgoing.player_name,incomingName:incoming.player_name});
+ m.selectedSubOut=null;
+ addMatchEvent("substitution",m.minute,m.userClub.id,"🔁 Cambio: "+outgoing.player_name+" sale; "+incoming.player_name+" entra.",incoming.id,outgoing.id);
+ await renderLiveMatch();
 }
 async function renderLiveMatch(){
  if(!liveMatch)return;
@@ -1987,6 +2026,13 @@ async function renderLiveMatch(){
  const livePitchMotion=!m.finished&&!m.pending?'<div class="pitch-live-ball"></div><div class="pitch-runner pitch-runner-one"></div><div class="pitch-runner pitch-runner-two"></div>':"";
  const momentPlayVisual=latestMoment?.type==="chance" ? '<div class="pitch-attack-play '+(latestMoment.clubId===m.away.id?"attack-away":"attack-home")+'"><span class="attack-runner"></span><span class="attack-ball"></span><span class="attack-trail"></span><span class="shot-arc"></span><span class="shot-target"></span><span class="shot-keeper"></span><span class="shot-label">¡DISPARO!</span></div>' : latestMoment?.type==="yellow_card" ? '<div class="pitch-referee-play"><span>🟨</span><small>FALTA · '+escapeHtml(momentTeam)+'</small></div>' : latestMoment?.type==="tackle" ? '<div class="pitch-defence-play"><span class="defender-slide"></span><span class="defence-ball"></span><b>¡ENTRADA!</b></div>' : latestMoment?.type==="interception" ? '<div class="pitch-interception-play"><span class="intercept-player"></span><span class="intercept-ball"></span><b>¡INTERCEPTACIÓN!</b></div>' : latestMoment?.type==="save" ? '<div class="pitch-save-play"><span class="save-keeper"></span><span class="save-ball"></span><b>¡PARADÓN!</b></div>' : "";
 
+ const userRoster=m.rostersByClub.get(m.userClub.id)||[];
+ const userSquad=m.squadsByClub.get(m.userClub.id)||userRoster;
+ const bench=userSquad.filter(p=>!userRoster.some(starter=>String(starter.id)===String(p.id)));
+ const playerRating=p=>Number(p.current_overall)||Number(p.overall)||0;
+ const subPlayerCard=(p,action)=>'<button class="match-sub-player" data-'+action+'="'+escapeHtml(String(p.id))+'"><span class="sub-player-face">'+(p.photo_url?'<img src="'+escapeHtml(p.photo_url)+'" alt="" loading="lazy">':escapeHtml(String(p.player_name||"PC").split(/\s+/).slice(0,2).map(x=>x[0]||"").join("").toUpperCase()))+'</span><span class="sub-player-info"><strong>'+escapeHtml(p.player_name||"Jugador")+'</strong><small>'+escapeHtml(p.position||"—")+' · MED '+(playerRating(p)||"—")+'</small></span><b>'+(action==="sub-out"?"−":"+")+'</b></button>';
+ const substitutionsLeft=Math.max(0,5-m.substitutions.length);
+ const subPanel='<section class="match-sub-panel"><div class="match-sub-heading"><div><small>GESTIÓN DEL EQUIPO</small><h3>SUSTITUCIONES</h3></div><b>'+m.substitutions.length+'/5</b></div><p>'+(m.selectedSubOut?"Ahora elige quién entra por "+escapeHtml((userRoster.find(p=>String(p.id)===String(m.selectedSubOut))||{}).player_name||"el jugador seleccionado")+".":"Selecciona un titular para retirar y después elige un jugador del banquillo.")+'</p><div class="match-sub-columns"><div><h4>EN EL CAMPO</h4>'+(userRoster.map(p=>subPlayerCard(p,"sub-out")).join("")||'<small>Sin jugadores disponibles</small>')+'</div><div><h4>BANQUILLO</h4>'+(bench.map(p=>subPlayerCard(p,"sub-in")).join("")||'<small>No quedan suplentes</small>')+'</div></div>'+(m.selectedSubOut?'<button class="btn btn-secondary" id="cancelSubstitution">CANCELAR SELECCIÓN</button>':"")+'<small class="match-sub-footnote">'+(substitutionsLeft?'Puedes realizar '+substitutionsLeft+' cambios más durante el partido.':'Has agotado las cinco sustituciones.')+'</small></section>';
  const crestHome=clubCrestMarkup(m.home),crestAway=clubCrestMarkup(m.away);
  const matchDate=m.fixture?.kickoff_at?new Date(m.fixture.kickoff_at).toLocaleDateString("es-ES",{day:"2-digit",month:"long",year:"numeric"}):"JORNADA OFICIAL";
  const lineupFaces=club=>((m.rostersByClub.get(club.id)||[]).slice(0,5).map(p=>'<div class="broadcast-player">'+(p.photo_url?'<img src="'+escapeHtml(p.photo_url)+'" alt="" loading="lazy">':(playerAvatar(p)||'<span>'+escapeHtml(String(p.player_name||"PC").split(/\\s+/).slice(0,2).map(x=>x[0]||"").join("").toUpperCase())+'</span>'))+'<small>'+escapeHtml(p.player_name)+'</small></div>').join(""));
@@ -1994,8 +2040,12 @@ async function renderLiveMatch(){
  $("workspaceContent").innerHTML=broadcast+
   (decision||'<div class="match-live-status"><span class="live-pulse"></span><b>EN DIRECTO</b><span>Simulación automática · minuto a minuto</span><em>90 MIN</em></div>')+
   '<div class="panel"><div class="panel-head"><h2>CRÓNICA DEL PARTIDO</h2><span class="panel-kicker">DIRECTO · MOTOR PC MATCH 2.0</span></div><div class="match-feed">'+(eventMarkup||'<div class="empty">El partido está a punto de comenzar.</div>')+'</div></div>'+
+  (!m.finished?subPanel:"")+
   (m.finished?'<div class="workspace-actions"><button class="btn" id="backOverview">VOLVER AL DESPACHO</button></div>':'');
  if(m.pending)$("workspaceContent").querySelectorAll("[data-match-choice]").forEach(b=>b.addEventListener("click",()=>chooseMatchDecision(b.dataset.matchChoice)));
+ $("workspaceContent").querySelectorAll("[data-sub-out]").forEach(b=>b.addEventListener("click",()=>selectSubstitutionOut(b.dataset.subOut)));
+ $("workspaceContent").querySelectorAll("[data-sub-in]").forEach(b=>b.addEventListener("click",()=>completeSubstitution(b.dataset.subIn)));
+ $("cancelSubstitution")?.addEventListener("click",()=>{m.selectedSubOut=null;renderLiveMatch();});
  $("backOverview")?.addEventListener("click",()=>openCareer(currentCareer.save.id));
 }
 function generateMatchInterval(minute){
