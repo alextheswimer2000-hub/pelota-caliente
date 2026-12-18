@@ -44,7 +44,7 @@ const getHomeScore=m=>m.home_score??m.goals?.home??m.goles_local;
 const getAwayScore=m=>m.away_score??m.goals?.away??m.goles_visitante;
 const getLeague=m=>m.league_name||m.competition||m.league?.name||m.competicion||"Otras competiciones";
 const getDate=m=>m.date||m.fixture_date||m.fecha||m.kickoff||"";
-let selected=parseDay(madridDate()),schedule=[],scheduleReady=false,scheduleUpdatedAt="",request=0,timer=null;
+let selected=parseDay(madridDate()),schedule=[],scheduleReady=false,scheduleUpdatedAt="",request=0,timer=null,partitionMode=false,partitionIndexes={};
 function normalizeStatic(m){return {...m,home_team:m.local,away_team:m.visitante,home_score:m.goles_local,away_score:m.goles_visitante,league_name:m.competicion,status:m.estado,date:m.fecha,home_logo:m.escudo_local,away_logo:m.escudo_visitante}}
 function safeImage(url,alt){if(!url)return null;const img=document.createElement("img");img.src=url;img.alt=alt;img.loading="lazy";img.onerror=()=>img.remove();return img}
 function clubNode(name,logo){const node=document.createElement("div");node.className="club";const img=safeImage(logo,"");if(img)node.append(img);const label=document.createElement("span");label.textContent=name;node.append(label);return node}
@@ -77,6 +77,7 @@ function render(matches,source){
 function staticForDay(date){const key=keyOf(date);return schedule.filter(m=>{const d=new Date(getDate(m));return !Number.isNaN(d.getTime())&&keyOf(d)===key}).map(normalizeStatic)}
 async function load(){
  const seq=++request,day=keyOf(selected),root=$("matches");root.innerHTML='<div class="empty">Actualizando partidos de la jornada…</div>';
+ const partitionPromise=partitionMode?loadPartitionedSchedule(day):Promise.resolve(null);
  let apiMatches=null,source="",providerUnavailable=false;
  try{
   const response=await fetch(API+"?date="+encodeURIComponent(day),{headers:{apikey:KEY,Accept:"application/json"},cache:"no-store"});
@@ -84,6 +85,9 @@ async function load(){
   if(response.ok){apiMatches=Array.isArray(data.fixtures)?data.fixtures:Array.isArray(data.data)?data.data:[];const stamp=data.fetched_at?new Date(data.fetched_at).toLocaleString("es-ES",{dateStyle:"short",timeStyle:"short",timeZone:"Europe/Madrid"}):"hora no facilitada";source=(data.stale?"Caché de respaldo · última actualización ":"Datos en directo · SportAPI · actualizado ")+stamp+(data.stale?" (puede estar desactualizada)":"")}else{providerUnavailable=true}
  }catch(_){}
  if(seq!==request)return;
+ const partitioned=await partitionPromise;
+ if(seq!==request)return;
+ if(partitioned){schedule=partitioned.matches;scheduleUpdatedAt=partitioned.updatedAt||scheduleUpdatedAt;}
  const fallback=staticForDay(selected);
  const combined=apiMatches&&apiMatches.length?apiMatches:fallback;
  const dedup=new Map();combined.forEach(m=>{const id=m.id||m.fixture_id||[getHome(m),getAway(m),getDate(m)].join("|");dedup.set(String(id),m)});
@@ -96,8 +100,25 @@ function choose(date){selected=new Date(date);selected.setHours(12,0,0,0);load()
 function move(delta){const d=new Date(selected);d.setDate(d.getDate()+delta);choose(d)}
 $("prev").addEventListener("click",()=>move(-1));$("next").addEventListener("click",()=>move(1));$("today").addEventListener("click",()=>choose(parseDay(madridDate())));
 let touchX=0;document.addEventListener("touchstart",e=>{touchX=e.changedTouches[0]?.clientX||0},{passive:true});document.addEventListener("touchend",e=>{const dx=(e.changedTouches[0]?.clientX||0)-touchX;if(Math.abs(dx)>75)move(dx<0?1:-1)},{passive:true});
+async function loadPartitionedSchedule(day){
+ const sources=["football-data","bdfutbol"];
+ const results=await Promise.all(sources.map(async source=>{
+  const index=partitionIndexes[source]||{};
+  if(!Array.isArray(index.dias)||!index.dias.includes(day))return {matches:[],updatedAt:index.ultima_actualizacion||""};
+  try{const response=await fetch("./datos/partidos/"+source+"/"+day+".json",{cache:"no-cache"});if(!response.ok)return {matches:[],updatedAt:index.ultima_actualizacion||""};const payload=await response.json();return {matches:Array.isArray(payload.partidos)?payload.partidos:[],updatedAt:payload.ultima_actualizacion||index.ultima_actualizacion||""}}catch(_){return {matches:[],updatedAt:index.ultima_actualizacion||""}}
+ }));
+ return {matches:results.flatMap(item=>item.matches),updatedAt:results.map(item=>item.updatedAt).filter(Boolean).sort().at(-1)||""};
+}
 async function init(){
- try{const [a,b]=await Promise.all([fetch("./datos_deportivos.json",{cache:"no-store"}),fetch("./datos_futbol_espanol.json",{cache:"no-store"})]);const ja=a.ok?await a.json():{},jb=b.ok?await b.json():{};schedule=[...(ja.partidos||[]),...(jb.partidos||[])];scheduleReady=true}catch(e){console.warn("No se pudo cargar el calendario local",e)}
+ try{
+  const [a,b]=await Promise.all([fetch("./datos/partidos/football-data/index.json",{cache:"no-cache"}),fetch("./datos/partidos/bdfutbol/index.json",{cache:"no-cache"})]);
+  if(a.ok&&b.ok){partitionIndexes={"football-data":await a.json(),"bdfutbol":await b.json()};partitionMode=true}
+  else{
+   const [legacyA,legacyB]=await Promise.all([fetch("./datos_deportivos.json",{cache:"no-store"}),fetch("./datos_futbol_espanol.json",{cache:"no-store"})]);
+   const ja=legacyA.ok?await legacyA.json():{},jb=legacyB.ok?await legacyB.json():{};
+   schedule=[...(ja.partidos||[]),...(jb.partidos||[])];scheduleUpdatedAt=ja.ultima_actualizacion||jb.ultima_actualizacion||"";scheduleReady=true;
+  }
+ }catch(e){console.warn("No se pudo cargar el calendario local",e)}
  await load();timer=window.setInterval(()=>{if(!document.hidden&&keyOf(selected)===madridDate())load()},60000);
 }
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&keyOf(selected)===madridDate())load()});
