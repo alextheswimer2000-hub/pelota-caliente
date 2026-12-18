@@ -78,7 +78,7 @@ jobs:
             ['SEO', score('seo')],
             ['LCP', val('largest-contentful-paint')],
             ['CLS', val('cumulative-layout-shift')],
-            ['INP/TBT de laboratorio', val('total-blocking-time')],
+            ['TBT de laboratorio', val('total-blocking-time')],
             ['FCP', val('first-contentful-paint')],
             ['Speed Index', val('speed-index')]
           ];
