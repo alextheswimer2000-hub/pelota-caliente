@@ -16,7 +16,8 @@ permissions:
 
 concurrency:
   group: fantasy-market-sync-v2
-  cancel-in-progress: false
+  # Evita que una sincronización antigua bloquee indefinidamente el código más reciente.
+  cancel-in-progress: true
 
 jobs:
   actualizar-mercado:
