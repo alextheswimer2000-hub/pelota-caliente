@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - "sincronizar_futbol.py"
+      - "generar_particiones_calendario.py"
       - ".github/workflows/sincronizar-futbol.yml"
   schedule:
     - cron: "17 */3 * * *"
@@ -45,7 +46,8 @@ jobs:
             git fetch origin main
             git reset --hard origin/main
             cp "$RUNNER_TEMP/football-data-output/"*.json .
-            git add datos_deportivos.json datos_proximos.json datos_clasificaciones.json
+            python generar_particiones_calendario.py
+            git add datos_deportivos.json datos_proximos.json datos_clasificaciones.json datos/partidos/
             if git diff --cached --quiet; then
               echo "Los datos no han cambiado."
               exit 0
