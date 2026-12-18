@@ -264,4 +264,25 @@ $('login').addEventListener('click',async()=>{const email=$('email').value.trim(
 db.auth.onAuthStateChange((_event,s)=>{user=s?.user||null;$('authBox').style.display=user?'none':'grid';$('authStatus').textContent=user?'Conectado como '+(user.user_metadata?.username||user.email):'Usa tu cuenta de Pelota Caliente para guardar monedas, balones y récords.';loadProfile();});
 db.auth.getSession().then(({data})=>{user=data.session?.user||null;$('authBox').style.display=user?'none':'grid';$('authStatus').textContent=user?'Conectado como '+(user.user_metadata?.username||user.email):'Usa tu cuenta de Pelota Caliente para guardar monedas, balones y récords.';loadProfile();});
 drawCourt();loadLeaderboard('easy',30);
+
+/* Mejoras de interacción móvil y limpieza de gestos. */
+canvas.style.touchAction='none';
+canvas.style.webkitTapHighlightColor='transparent';
+canvas.style.userSelect='none';
+canvas.style.webkitUserSelect='none';
+canvas.addEventListener('contextmenu',e=>e.preventDefault());
+canvas.addEventListener('dragstart',e=>e.preventDefault());
+window.addEventListener('blur',()=>{
+ if(drag){drag=null;if(running)drawCourt();}
+});
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden&&drag){drag=null;if(running)drawCourt();}
+});
+canvas.addEventListener('pointerdown',e=>{
+ if(e.pointerType==='touch')e.preventDefault();
+},{passive:false});
+canvas.addEventListener('pointermove',e=>{
+ if(drag&&e.pointerType==='touch')e.preventDefault();
+},{passive:false});
+
 </script><script src="./community-points.js"></script></body></html>
