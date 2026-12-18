@@ -1,0 +1,130 @@
+import "jsr:@supabase/functions-js/edge-runtime.d.ts";
+import { createClient } from "npm:@supabase/supabase-js@2";
+
+const ALLOWED_ORIGINS = new Set(["https://alextheswimer2000-hub.github.io"]);
+const corsHeaders = (origin: string | null) => ({
+  ...(origin && ALLOWED_ORIGINS.has(origin) ? { "Access-Control-Allow-Origin": origin } : {}),
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Methods": "GET, OPTIONS",
+  "Access-Control-Max-Age": "86400",
+  "Vary": "Origin",
+});
+
+const SUPABASE_URL = Deno.env.get("SUPABASE_URL") ?? "";
+let SECRET_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
+try {
+  const keys = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") ?? "{}");
+  SECRET_KEY = keys.default ?? SECRET_KEY;
+} catch (_error) {}
+const admin = SUPABASE_URL && SECRET_KEY
+  ? createClient(SUPABASE_URL, SECRET_KEY, { auth: { persistSession: false, autoRefreshToken: false } })
+  : null;
+
+function reply(body: unknown, status = 200, origin: string | null = null, cacheControl = "no-store", extraHeaders: Record<string, string> = {}) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: {
+      ...corsHeaders(origin),
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": cacheControl,
+      ...extraHeaders,
+    },
+  });
+}
+
+async function digest(value: string) {
+  const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
+  return Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, "0")).join("");
+}
+
+function staleReply(cache: any, origin: string | null) {
+  return reply(
+    { ...cache.payload, configured: true, source: "SportAPI", fetched_at: cache.fetched_at, stale: true, cache_hit: true },
+    200, origin, "public, max-age=5, s-maxage=10, stale-while-revalidate=30",
+  );
+}
+
+Deno.serve(async (req: Request) => {
+  const origin = req.headers.get("origin");
+  if (origin && !ALLOWED_ORIGINS.has(origin)) return reply({ error: "Origen no autorizado." }, 403, null);
+  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders(origin) });
+  if (req.method !== "GET") return reply({ error: "Método no permitido." }, 405, origin, "no-store", { Allow: "GET, OPTIONS" });
+  if (!admin) return reply({ error: "El servicio de caché no está configurado correctamente." }, 503, origin);
+
+  const url = new URL(req.url);
+  const fixtureId = url.searchParams.get("fixture");
+  const date = url.searchParams.get("date") || new Date().toISOString().slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return reply({ error: "Fecha no válida. Usa AAAA-MM-DD." }, 400, origin);
+  const parsedDate = new Date(`${date}T00:00:00.000Z`);
+  if (!Number.isFinite(parsedDate.getTime()) || parsedDate.toISOString().slice(0, 10) !== date) return reply({ error: "La fecha indicada no existe." }, 400, origin);
+  if (fixtureId && !/^\d{1,12}$/.test(fixtureId)) return reply({ error: "Identificador de partido no válido." }, 400, origin);
+
+  const ip = req.headers.get("cf-connecting-ip") || req.headers.get("x-real-ip") || req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+  const ipHash = await digest(ip);
+  const ipLimit = await admin.rpc("consume_live_scores_rate_limit", { p_key: `ip:${ipHash}`, p_limit: 120, p_window_seconds: 60 });
+  if (ipLimit.error) {
+    console.error("No se pudo validar el límite por IP:", ipLimit.error.message);
+    return reply({ error: "Servicio temporalmente no disponible." }, 503, origin);
+  }
+  if (ipLimit.data !== true) return reply({ error: "Demasiadas consultas. Espera un minuto antes de volver a intentarlo." }, 429, origin, "no-store", { "Retry-After": "60" });
+
+  const cacheKey = fixtureId ? `fixture:${fixtureId}` : `date:${date}`;
+  const cachedResult = await admin.rpc("get_live_scores_cache", { p_key: cacheKey });
+  if (cachedResult.error) {
+    console.error("No se pudo consultar la caché:", cachedResult.error.message);
+    return reply({ error: "No se pudo consultar el servicio de resultados." }, 503, origin);
+  }
+  const cached = cachedResult.data;
+  if (cached?.fresh === true && cached.payload) {
+    return reply({ ...cached.payload, cache_hit: true }, 200, origin, "public, max-age=5, s-maxage=10, stale-while-revalidate=30");
+  }
+
+  const globalLimit = await admin.rpc("consume_live_scores_rate_limit", { p_key: "upstream:global", p_limit: 30, p_window_seconds: 60 });
+  if (globalLimit.error) {
+    console.error("No se pudo validar el límite global:", globalLimit.error.message);
+    if (cached?.payload) return staleReply(cached, origin);
+    return reply({ error: "Servicio temporalmente no disponible." }, 503, origin);
+  }
+  if (globalLimit.data !== true) {
+    if (cached?.payload) return staleReply(cached, origin);
+    return reply({ error: "El proveedor está temporalmente ocupado. Inténtalo en unos segundos." }, 429, origin, "no-store", { "Retry-After": "60" });
+  }
+
+  const apiKey = Deno.env.get("SPORTAPI_API_KEY");
+  if (!apiKey) {
+    if (cached?.payload) return staleReply(cached, origin);
+    return reply({ error: "Falta configurar SPORTAPI_API_KEY en los secretos de Supabase.", configured: false }, 503, origin);
+  }
+
+  const endpoint = fixtureId ? `https://sportapi.ai/api/fixtures/${fixtureId}` : `https://sportapi.ai/api/fixtures/date/${date}`;
+  try {
+    const upstream = await fetch(endpoint, {
+      headers: { "X-Api-Key": apiKey, "Accept": "application/json" },
+      signal: AbortSignal.timeout(12000),
+    });
+    if (!upstream.ok) {
+      if (cached?.payload) return staleReply(cached, origin);
+      return reply({
+        error: upstream.status === 401 ? "La clave de SportAPI no es válida."
+          : upstream.status === 429 ? "Se ha alcanzado el límite de consultas de SportAPI."
+          : "El proveedor de resultados no está disponible temporalmente.",
+        provider_status: upstream.status,
+      }, upstream.status === 429 ? 429 : 502, origin, "no-store",
+      upstream.status === 429 ? { "Retry-After": "60" } : {});
+    }
+
+    const body = await upstream.json().catch(() => null);
+    const providerData = body && typeof body === "object" && !Array.isArray(body) ? body : { data: body };
+    const fetchedAt = new Date().toISOString();
+    const payload = { ...providerData, configured: true, source: "SportAPI", fetched_at: fetchedAt };
+    const saved = await admin.rpc("put_live_scores_cache", {
+      p_key: cacheKey, p_payload: payload, p_fetched_at: fetchedAt, p_ttl_seconds: 15,
+    });
+    if (saved.error) console.error("No se pudo guardar la caché:", saved.error.message);
+    return reply({ ...payload, cache_hit: false }, 200, origin, "public, max-age=5, s-maxage=10, stale-while-revalidate=30");
+  } catch (error) {
+    console.error("Error consultando SportAPI:", error instanceof Error ? error.message : "unknown");
+    if (cached?.payload) return staleReply(cached, origin);
+    return reply({ error: "No se ha podido conectar con el proveedor de resultados." }, 502, origin);
+  }
+});
