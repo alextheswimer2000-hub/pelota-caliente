@@ -40,6 +40,8 @@ Solo se puntúan estadísticas reconocidas y explícitas del proveedor. No se in
 
 - `schema.sql`: esquema completo para una instalación nueva.
 - `migrations/`: cambios incrementales aplicados al proyecto conectado.
+- La migración `20261218040000_career_match_event_retry_keys.sql` añade claves estables a eventos y decisiones del partido para que un reintento tras una respuesta de red perdida no duplique registros.
+- La migración `20261218050000_career_match_retry_keys_full_unique.sql` deja los índices de esas claves como índices únicos no parciales, compatibles con `ON CONFLICT` de PostgREST.
 - La migración `20261218030000_career_weekly_training_focus_validation.sql` amplía la validación del entrenamiento semanal para aceptar todos los enfoques individuales y colectivos del planificador.
 - La migración `20261218010000_fantasy_lineups_and_scoring.sql` crea los ajustes persistentes, sus políticas RLS y el recálculo seguro de puntos.
 - La migración `20261218020000_fantasy_recalculate_on_points_change.sql` recalcula automáticamente los totales y las clasificaciones al insertar, corregir o eliminar puntos de partido; usa triggers por sentencia para evitar recálculos repetidos durante importaciones masivas.
