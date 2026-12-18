@@ -169,31 +169,16 @@ def main()->None:
   print(f"{target['name']} {season}: {len(ranked)} clubes · {len(matches)} partidos en el feed.")
   time.sleep(.08)
  if not all_rows: raise RuntimeError("No se han obtenido clasificaciones; se conservan los datos anteriores.")
- # Resolver la imagen oficial de cada club mediante su endpoint de equipo.
- # La URL embebida en el feed de partidos puede ser una miniatura no pública.
- logo_ok=0
- for team_id,club in club_catalog.items():
-  if not team_id.startswith("t_"): continue
-  try:
-   detail=pitch(f"/teams/{team_id}")
-   image_url=pick(detail,"image_url","logo_url") if isinstance(detail,dict) else None
-   if image_url and str(image_url).startswith("https://"):
-    image_url=str(image_url)
-    # Solo damos por resuelto el escudo si la API devuelve la ruta CDN documentada.
-    if "cdn.pitchapi.dev/teams/" in image_url and "cdn.pitchapi.dev/images/teams/" not in image_url:
-     club["logo_url"]=image_url
-     logo_ok+=1
-    elif club.get("name") in {"Barcelona","Real Madrid","Atlético Madrid","Manchester City","Liverpool"}:
-     print("URL DE ESCUDO DEVUELTA POR /teams/{id}:",club.get("name"),image_url)
-   elif club.get("name") in {"Barcelona","Real Madrid","Atlético Madrid","Manchester City","Liverpool"}:
-    print("SIN URL DE ESCUDO EN /teams/{id}:",club.get("name"),str(detail)[:300])
-  except Exception as exc:
-   print("No se pudo resolver el escudo de",club.get("name"),":",str(exc)[:180])
+ # El feed de partidos ya trae image_url. El endpoint de cada club devolvía
+ # la misma URL antigua y añadía 178 peticiones innecesarias cada cuatro horas.
+ # Conservamos esa URL y comprobamos solo cinco ejemplos contra el CDN.
+ logo_ok=sum(1 for club in club_catalog.values()
+             if str(club.get("logo_url") or "").startswith("https://"))
  # Mantener exactamente la misma URL validada en la tabla de clasificación.
  logo_by_id={club["provider_club_id"]:club.get("logo_url") for club in club_catalog.values()}
  for row in all_rows:
   row["logo_url"]=logo_by_id.get(row.get("provider_club_id")) or row.get("logo_url")
- print(f"ESCUDOS CON CDN OFICIAL ACTUAL: {logo_ok}/{len(club_catalog)} mediante /v1/teams/{{id}}.")
+ print(f"ESCUDOS CON URL HTTPS RECIBIDA DEL FEED: {logo_ok}/{len(club_catalog)}.")
  probe_logo_delivery(club_catalog)
  # Publicación por competición/temporada: primero borrar y luego insertar el lote completo.
  groups={}
