@@ -22,7 +22,7 @@ COMPETITIONS = {
     "laliga": {"names": ("laliga", "primera division", "la liga"), "country": ("spain", "españa"), "country_codes": ("ESP", "ES")},
     "premier": {"names": ("premier league",), "country": ("england", "inglaterra"), "country_codes": ("ENG", "GB")},
     "champions": {"names": ("uefa champions league", "champions league"), "country": ("uefa", "europe", ""), "country_codes": ("UEFA", "")},
-    "laliga2": {"names": ("laliga hypermotion", "laliga 2", "segunda division", "segunda division española"), "country": ("spain", "españa"), "country_codes": ("ESP", "ES")},
+    "laliga2": {"names": ("laliga2", "laliga hypermotion", "laliga 2", "segunda division", "segunda division española"), "country": ("spain", "españa"), "country_codes": ("ESP", "ES")},
     "championship": {"names": ("championship", "efl championship", "sky bet championship"), "country": ("england", "inglaterra"), "country_codes": ("ENG", "GB")},
 }
 POSITIONS = {
