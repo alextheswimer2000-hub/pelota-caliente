@@ -28,7 +28,7 @@ function renderRoundRanking(){
 
 async function loadRoundRankings(comp,season){
  const rows=[],pageSize=1000;
- for(let offset=0;offset<10000;offset+=pageSize){
+ for(let offset=0;offset<20000;offset+=pageSize){
   const {data,error}=await db.from("career_player_match_rankings")
    .select("player_id,player_name,competition_slug,season,match_date,round_label,minutes,goals,assists,rating,expected_goals,expected_assists,goals_rank,assists_rank,rating_rank")
    .eq("competition_slug",comp).eq("season",season)
