@@ -76,7 +76,7 @@ function render(matches,source){
 }
 function staticForDay(date){const key=keyOf(date);return schedule.filter(m=>{const d=new Date(getDate(m));return !Number.isNaN(d.getTime())&&keyOf(d)===key}).map(normalizeStatic)}
 async function load(){
- const seq=++request,day=keyOf(selected),root=$("matches");root.innerHTML='<div class="empty">Actualizando partidos de la jornada…</div>';
+ const seq=++request,day=keyOf(selected),root=$("matches");if(!root.children.length)root.innerHTML='<div class="empty">Actualizando partidos de la jornada…</div>';
  let apiMatches=null,source="",providerUnavailable=false;
  try{
   const response=await fetch(API+"?date="+encodeURIComponent(day),{headers:{apikey:KEY,Accept:"application/json"},cache:"no-store"});
@@ -97,7 +97,7 @@ function move(delta){const d=new Date(selected);d.setDate(d.getDate()+delta);cho
 $("prev").addEventListener("click",()=>move(-1));$("next").addEventListener("click",()=>move(1));$("today").addEventListener("click",()=>choose(parseDay(madridDate())));
 let touchX=0;document.addEventListener("touchstart",e=>{touchX=e.changedTouches[0]?.clientX||0},{passive:true});document.addEventListener("touchend",e=>{const dx=(e.changedTouches[0]?.clientX||0)-touchX;if(Math.abs(dx)>75)move(dx<0?1:-1)},{passive:true});
 async function init(){
- try{const [a,b]=await Promise.all([fetch("./datos_deportivos.json",{cache:"no-store"}),fetch("./datos_futbol_espanol.json",{cache:"no-store"})]);const ja=a.ok?await a.json():{},jb=b.ok?await b.json():{};schedule=[...(ja.partidos||[]),...(jb.partidos||[])];scheduleReady=true}catch(e){console.warn("No se pudo cargar el calendario local",e)}
+ try{const [a,b]=await Promise.all([fetch("./datos_deportivos.json"),fetch("./datos_futbol_espanol.json")]);const ja=a.ok?await a.json():{},jb=b.ok?await b.json():{};schedule=[...(ja.partidos||[]),...(jb.partidos||[])];scheduleReady=true}catch(e){console.warn("No se pudo cargar el calendario local",e)}
  await load();timer=window.setInterval(()=>{if(!document.hidden&&keyOf(selected)===madridDate())load()},60000);
 }
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&keyOf(selected)===madridDate())load()});
