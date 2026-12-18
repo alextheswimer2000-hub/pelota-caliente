@@ -88,7 +88,11 @@
   window.PCConsent={
     get:()=>({...consent}),
     has:(category)=>category==="necessary"||!!consent?.[category],
-    onChange:(callback)=>document.addEventListener("pc:consent-change",e=>callback(e.detail))
+    onChange:(callback)=>document.addEventListener("pc:consent-change",e=>callback(e.detail)),
+    loadScript:(category,src)=>{
+      if(!["analytics","advertising"].includes(category)||!window.PCConsent.has(category)||typeof src!=="string"||!/^https:\/\//i.test(src))return false;
+      const script=document.createElement("script");script.src=src;script.async=true;script.dataset.consentCategory=category;document.head.appendChild(script);return true;
+    }
   };
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",render,{once:true});else render();
 })();
