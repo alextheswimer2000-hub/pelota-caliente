@@ -94,7 +94,7 @@ trophies as (
 elo_history as (
  select t.user_id,coalesce(jsonb_agg(jsonb_build_object(
  'date',h.created_at,'before',h.rating_before,'after',h.rating_after,'delta',h.rating_delta,'outcome',h.outcome
- ) order by h.created_at desc),'[]'::jsonb) entries
+ ) order by h.created_at desc) filter (where h.match_id is not null),'[]'::jsonb) entries
  from target t left join lateral (
   select * from public.basketball_duel_rating_history h where h.user_id=t.user_id
   order by h.created_at desc limit 12
@@ -104,7 +104,7 @@ season_history as (
  select t.user_id,coalesce(jsonb_agg(jsonb_build_object(
  'season',to_char(e.season_start,'YYYY-MM'),'division',e.division,'rank',e.division_rank,
  'rating',e.rating,'games',e.games,'wins',e.wins,'champion',e.is_champion
- ) order by e.season_start desc),'[]'::jsonb) entries
+ ) order by e.season_start desc) filter (where e.season_start is not null),'[]'::jsonb) entries
  from target t left join lateral (
   select * from public.basketball_duel_elo_season_results e where e.user_id=t.user_id
   order by e.season_start desc limit 12
@@ -114,7 +114,7 @@ personal_records as (
  select t.user_id,coalesce(jsonb_agg(jsonb_build_object(
  'score',x.score,'best_streak',x.best_streak,'difficulty',x.difficulty,
  'mode_seconds',x.mode_seconds,'date',x.created_at
- ) order by x.score desc,x.best_streak desc,x.created_at asc),'[]'::jsonb) entries
+ ) order by x.score desc,x.best_streak desc,x.created_at asc) filter (where x.id is not null),'[]'::jsonb) entries
  from target t left join lateral (
   select * from public.basketball_scores s where s.user_id=t.user_id
   order by s.score desc,s.best_streak desc,s.created_at asc limit 5
