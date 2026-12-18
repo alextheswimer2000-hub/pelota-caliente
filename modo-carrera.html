@@ -508,7 +508,7 @@ const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
 let session=null;
 // Tokens para descartar respuestas antiguas cuando se solapan cargas.
-let savesLoadToken=0,competitionsLoadToken=0,careerOpenToken=0;
+let savesLoadToken=0,competitionsLoadToken=0,careerOpenToken=0,clubsLoadToken=0,previewLoadToken=0;
 let careerCompetitions=[],selectedCompetition=null,selectedClub=null,selectedSeason=null,selectedPlayers=[],selectedRatings={},availableClubs=[],currentCareer=null;
 function authMessage(t){$("authMsg").textContent=t}
 let pendingAuthEmail="";
@@ -600,11 +600,13 @@ $("careerCompetition").addEventListener("change",loadClubs);
 $("careerClub").addEventListener("change",loadClubPreview);
 document.querySelectorAll('input[name="mode"]').forEach(r=>r.addEventListener("change",()=>$("playerCreation").classList.toggle("hidden",document.querySelector('input[name="mode"]:checked').value!=="player")));
 async function loadClubs(){
+ const requestToken=++clubsLoadToken;
  selectedCompetition=careerCompetitions.find(x=>x.slug===$("careerCompetition").value)||null;
  selectedClub=null;selectedPlayers=[];selectedRatings={};selectedSeason=null;
  $("careerClub").disabled=true;$("careerClub").replaceChildren(new Option("Cargando clubes…",""));
  $("clubPreview").textContent="Buscando clubes y plantillas…";if(!selectedCompetition)return;
  const {data,error}=await db.from("career_club_competitions").select("season,club:career_clubs(id,name,short_name,logo_url,logo_rights_status)").eq("competition_slug",selectedCompetition.slug).order("season",{ascending:false});
+ if(requestToken!==clubsLoadToken||selectedCompetition?.slug!==$("careerCompetition").value)return;
  if(error){$("clubPreview").textContent="No se pudieron cargar los clubes: "+error.message;return}
  const links=(data||[]).filter(x=>x.club);
  if(!links.length){$("careerClub").replaceChildren(new Option("Todavía no hay clubes importados",""));$("clubPreview").textContent="Estamos preparando los clubes de esta competición.";return}
@@ -622,17 +624,20 @@ function playerAge(birthDate){
  return age>=14&&age<=60?age:null;
 }
 async function loadClubPreview(){
- const id=$("careerClub").value;selectedClub=null;selectedPlayers=[];selectedRatings={};
+ const requestToken=++previewLoadToken,id=$("careerClub").value;selectedClub=null;selectedPlayers=[];selectedRatings={};
  if(!id){$("clubPreview").textContent="Selecciona un club para ver su plantilla.";return}
  const {data:club,error:clubError}=await db.from("career_clubs").select("id,name,short_name,logo_url,logo_rights_status").eq("id",id).single();
+ if(requestToken!==previewLoadToken||$("careerClub").value!==id)return;
  if(clubError){$("clubPreview").textContent="No se pudo cargar el club: "+clubError.message;return}
  selectedClub=club;$("clubPreview").textContent="Cargando plantilla de "+club.name+"…";
  const {data:players,error}=await db.from("career_players").select("id,name,position,nationality,birth_date,photo_url,photo_rights_status,secondary_positions,metadata").eq("current_club_id",id).eq("active",true).order("name");
+ if(requestToken!==previewLoadToken||$("careerClub").value!==id)return;
  if(error){$("clubPreview").textContent="No se pudo cargar la plantilla: "+error.message;return}
  selectedPlayers=players||[];
  if(selectedPlayers.length){
   const ids=selectedPlayers.map(p=>p.id);
   const {data:ratings}=await db.from("career_player_ratings").select("player_id,overall,potential,game_edition,rights_status,is_verified").in("player_id",ids).eq("game_edition","EA FC 26").eq("is_verified",true).in("rights_status",["licensed","permission","public_domain"]);
+  if(requestToken!==previewLoadToken||$("careerClub").value!==id)return;
   (ratings||[]).forEach(r=>selectedRatings[r.player_id]=r);
  }
  const wrap=document.createElement("div"),head=document.createElement("div");head.className="club-preview-head";
