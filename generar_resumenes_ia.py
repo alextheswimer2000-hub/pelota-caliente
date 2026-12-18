@@ -170,9 +170,18 @@ def main():
 
     generados = 0
     revisados = 0
-    # No recorremos toda la cola cuando una fuente bloquea la lectura.
-    # Cada ejecución revisa un lote pequeño y continúa en el siguiente ciclo.
-    lote = pendientes[:MAX_ARTICULOS_A_REVISAR]
+    progreso = registro.setdefault("progreso_revision", {})
+    ultima_url = progreso.get("ultima_url_revisada", "")
+    # Rotamos la cola entre ejecuciones para no atascar siempre los mismos
+    # ocho artículos cuando un medio bloquea la lectura automática.
+    inicio = 0
+    if ultima_url:
+        for indice, item in enumerate(pendientes):
+            if item.get("enlace") == ultima_url:
+                inicio = (indice + 1) % len(pendientes)
+                break
+    ordenados = pendientes[inicio:] + pendientes[:inicio]
+    lote = ordenados[:MAX_ARTICULOS_A_REVISAR]
     for noticia in lote:
         if generados >= MAX_RESUMENES_POR_EJECUCION:
             break
@@ -180,6 +189,7 @@ def main():
         titulo = noticia.get("titulo", "").strip()
         medio = noticia.get("medio", "").strip()
         url = noticia.get("enlace", "").strip()
+        progreso["ultima_url_revisada"] = url
         try:
             original, detalle = obtener_texto_original(url)
             if len(original) < 450:
@@ -206,7 +216,7 @@ def main():
         except (requests.RequestException, ValueError, KeyError) as error:
             print(f"No se pudo resumir {titulo}: {str(error)[:180]}")
 
-    if generados:
+    if generados or revisados:
         with open("resumenes_editoriales.json", "w", encoding="utf-8") as archivo:
             json.dump(registro, archivo, ensure_ascii=False, indent=2)
             archivo.write("\n")
