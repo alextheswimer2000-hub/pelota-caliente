@@ -190,14 +190,15 @@ def main():
     rows, errors, successful = [], [], []
     seen = set()
 
+    quota_limited = False
     try:
         total_standings = sync_spanish_standings()
         print(f"RFEF: {total_standings} equipos publicados en siete grupos.")
     except Exception as exc:
         errors.append(f"Clasificaciones RFEF: {type(exc).__name__}: {exc}")
         print(f"AVISO: {errors[-1]}")
-
-    quota_limited = False
+        if "429" in str(exc) or "límite de peticiones" in str(exc).casefold():
+            quota_limited = True
     for code, label in COMPETITIONS:
         competition_complete = False
         for start, end in windows:
