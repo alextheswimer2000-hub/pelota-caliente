@@ -309,60 +309,40 @@ if(globalSearchClear)globalSearchClear.addEventListener("click",()=>{
 });
 
 const FAVORITE_TEAM_KEY="pelota-caliente-favorite-team";
+const FAVORITE_TEAMS_KEY="pelota-caliente-favorite-teams";
 const FAVORITE_TEAM_SUPABASE_URL="https://dhqyayfjthubyauxfndv.supabase.co";
 const FAVORITE_TEAM_SUPABASE_KEY="sb_publishable_s1ArZIg0iegOt8P9fMtosQ_6mXC48ls";
-let favoriteTeamOnHome=null;
-function normalizeTeamText(value){return (value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("es").replace(/[^a-z0-9]+/g," ").trim()}
+let favoriteTeamsOnHome=[];
+function normalizeTeamText(value){return (value||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLocaleLowerCase("es").replace(/[^a-z0-9]+/g," ").trim()}
 function teamAliases(team){
- const raw=[team.name,team.short_name].filter(Boolean);
- const aliases=[];
- raw.forEach(value=>{
-  const normalized=normalizeTeamText(value);
-  if(normalized.length>=4)aliases.push(normalized);
-  const simplified=normalized.replace(/\b(cf|fc|sc|ac|sd|ud|cd|sad|club|de futbol|futbol club|football club)\b/g," ").replace(/\s+/g," ").trim();
-  if(simplified.length>=4)aliases.push(simplified);
- });
+ const raw=[team.name,team.short_name].filter(Boolean),aliases=[];
+ raw.forEach(value=>{const normalized=normalizeTeamText(value);if(normalized.length>=4)aliases.push(normalized);const simplified=normalized.replace(/\\b(cf|fc|sc|ac|sd|ud|cd|sad|club|de futbol|futbol club|football club)\\b/g," ").replace(/\\s+/g," ").trim();if(simplified.length>=4)aliases.push(simplified)});
  return [...new Set(aliases)];
 }
 function renderFavoriteTeamOnHome(){
- const title=document.getElementById("favorite-team-title");
- const status=document.getElementById("favorite-team-status");
- const root=document.getElementById("favorite-team-news");
- if(!title||!status||!root)return;
- root.replaceChildren();
- if(!favoriteTeamOnHome){
-  title.textContent="Tu equipo favorito, en primer plano";
-  status.textContent="Elige tu equipo para ver aquí las noticias que hablan de tu club.";
-  const empty=document.createElement("div");empty.className="favorite-team-empty";empty.textContent="Todavía no has seleccionado un equipo. Pulsa «Cambiar equipo» para elegirlo y personalizar tu portada.";root.append(empty);return;
- }
- const team=favoriteTeamOnHome;title.textContent=team.name;
- status.textContent="Noticias recientes que mencionan a tu equipo. Esta selección se basa en los titulares y resúmenes publicados; no inventamos noticias.";
- const aliases=teamAliases(team);
+ const title=document.getElementById("favorite-team-title"),status=document.getElementById("favorite-team-status"),root=document.getElementById("favorite-team-news");
+ if(!title||!status||!root)return;root.replaceChildren();
+ if(!favoriteTeamsOnHome.length){title.textContent="Tus equipos favoritos, en primer plano";status.textContent="Elige varios clubes para reunir aquí sus noticias.";const empty=document.createElement("div");empty.className="favorite-team-empty";empty.textContent="Todavía no has seleccionado equipos. Puedes elegir, por ejemplo, Real Madrid y Girona.";root.append(empty);return}
+ title.textContent=favoriteTeamsOnHome.map(t=>t.name).join(" · ");
+ status.textContent="Noticias recientes de todos tus equipos favoritos. Puedes seguir varios clubes a la vez.";
+ const teams=favoriteTeamsOnHome.map(team=>({team,aliases:teamAliases(team)}));
  const all=window.__pelotaNoticias||[];
- const related=all.filter(n=>{
-  const text=normalizeTeamText([n.titulo,n.resumen,n.competicion].filter(Boolean).join(" "));
-  return aliases.some(alias=>text.includes(alias));
- }).slice(0,6);
- if(!related.length){
-  const empty=document.createElement("div");empty.className="favorite-team-empty";empty.textContent="Todavía no hay noticias recientes que mencionen expresamente a "+team.name+". La sección se actualizará automáticamente cuando lleguen nuevas noticias sobre tu club.";root.append(empty);return;
- }
+ const related=all.filter(n=>{const text=normalizeTeamText([n.titulo,n.resumen,n.competicion].filter(Boolean).join(" "));return teams.some(x=>x.aliases.some(alias=>text.includes(alias)))}).slice(0,8);
+ if(!related.length){const empty=document.createElement("div");empty.className="favorite-team-empty";empty.textContent="Todavía no hay noticias recientes que mencionen expresamente a tus clubes. La sección se actualizará cuando lleguen nuevas noticias.";root.append(empty);return}
  related.forEach(n=>root.append(card(n)));
 }
 async function loadFavoriteTeamOnHome(){
- const id=localStorage.getItem(FAVORITE_TEAM_KEY);
- if(!id){renderFavoriteTeamOnHome();return;}
+ let ids=[];try{ids=JSON.parse(localStorage.getItem(FAVORITE_TEAMS_KEY)||"[]")}catch{}
+ if(!Array.isArray(ids)||!ids.length){const legacy=localStorage.getItem(FAVORITE_TEAM_KEY);if(legacy)ids=[legacy]}
+ ids=[...new Set(ids.filter(x=>typeof x==="string"))];
+ if(!ids.length){renderFavoriteTeamOnHome();return}
  try{
-  const url=FAVORITE_TEAM_SUPABASE_URL+"/rest/v1/career_clubs?id=eq."+encodeURIComponent(id)+"&select=id,name,short_name,country_code&active=eq.true&limit=1";
+  const filter=ids.map(id=>'"'+id+'"').join(",");
+  const url=FAVORITE_TEAM_SUPABASE_URL+"/rest/v1/career_clubs?id=in.("+encodeURIComponent(filter)+")&select=id,name,short_name,country_code&active=eq.true&limit=20";
   const response=await fetch(url,{headers:{apikey:FAVORITE_TEAM_SUPABASE_KEY,Authorization:"Bearer "+FAVORITE_TEAM_SUPABASE_KEY}});
-  if(!response.ok)throw new Error("No se pudo consultar el equipo guardado.");
-  const rows=await response.json();
-  favoriteTeamOnHome=rows&&rows.length?rows[0]:null;
-  renderFavoriteTeamOnHome();
- }catch(error){
-  const status=document.getElementById("favorite-team-status");
-  if(status)status.textContent="No se ha podido cargar tu equipo guardado. Puedes volver a seleccionarlo.";
-  console.warn("Equipo favorito no disponible en portada",error);
- }
+  if(!response.ok)throw new Error("No se pudieron consultar los equipos guardados.");
+  favoriteTeamsOnHome=await response.json();renderFavoriteTeamOnHome();
+ }catch(error){const status=document.getElementById("favorite-team-status");if(status)status.textContent="No se han podido cargar tus equipos guardados. Puedes volver a seleccionarlos.";console.warn("Equipos favoritos no disponibles en portada",error)}
 }
 
 document.getElementById("enviar").addEventListener("click",()=>{const p=document.getElementById("partido").value.trim(),m=document.getElementById("marcador").value.trim();const o=document.getElementById("opinion").value.trim();const av=document.getElementById("aviso");if(!p||!m){av.textContent="Indica el partido y tu marcador para preparar tu pronóstico.";return}av.textContent="Pronóstico preparado. El muro público aún no está conectado; no se ha publicado ni enviado.";});
