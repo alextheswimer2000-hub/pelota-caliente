@@ -50,44 +50,54 @@ def api(path, params=None):
 
 def main():
     now = datetime.now(timezone.utc)
-    date_from = (now - timedelta(days=35)).date().isoformat()
-    date_to = (now + timedelta(days=90)).date().isoformat()
+    calendar_year = int(os.getenv("CALENDAR_YEAR", str(now.year)))
+    date_from = f"{calendar_year}-01-01"
+    date_to = f"{calendar_year}-12-31"
+    seasons = (calendar_year - 1, calendar_year)
     matches, tables, available = [], [], []
     errors = []
 
     for code, label, kind in COMPETITIONS:
-        try:
-            payload = api(f"/competitions/{code}/matches", {
-                "dateFrom": date_from, "dateTo": date_to
-            })
-            for item in payload.get("matches", []):
-                score = item.get("score") or {}
-                full = score.get("fullTime") or {}
-                home = item.get("homeTeam") or {}
-                away = item.get("awayTeam") or {}
-                matches.append({
-                    "id": item.get("id"),
-                    "competicion": (item.get("competition") or {}).get("name", label),
-                    "codigo_competicion": code,
-                    "tipo_competicion": kind,
-                    "fecha": item.get("utcDate"),
-                    "estado": item.get("status"),
-                    "local": home.get("name") or home.get("shortName") or "Por confirmar",
-                    "visitante": away.get("name") or away.get("shortName") or "Por confirmar",
-                    "escudo_local": home.get("crest"),
-                    "escudo_visitante": away.get("crest"),
-                    "goles_local": full.get("home"),
-                    "goles_visitante": full.get("away"),
-                    "jornada": item.get("matchday"),
-                    "estadio": (item.get("venue") or ""),
-                    "fuente": "Football-Data.org"
+        competition_ok = False
+        # Un año natural atraviesa dos temporadas deportivas: p. ej. enero-junio
+        # pertenece a la temporada iniciada el año anterior y agosto-diciembre a la actual.
+        for season_year in seasons:
+            try:
+                payload = api(f"/competitions/{code}/matches", {
+                    "season": season_year,
+                    "dateFrom": date_from,
+                    "dateTo": date_to
                 })
+                for item in payload.get("matches", []):
+                    score = item.get("score") or {}
+                    full = score.get("fullTime") or {}
+                    home = item.get("homeTeam") or {}
+                    away = item.get("awayTeam") or {}
+                    matches.append({
+                        "id": item.get("id"),
+                        "competicion": (item.get("competition") or {}).get("name", label),
+                        "codigo_competicion": code,
+                        "tipo_competicion": kind,
+                        "fecha": item.get("utcDate"),
+                        "estado": item.get("status"),
+                        "local": home.get("name") or home.get("shortName") or "Por confirmar",
+                        "visitante": away.get("name") or away.get("shortName") or "Por confirmar",
+                        "escudo_local": home.get("crest"),
+                        "escudo_visitante": away.get("crest"),
+                        "goles_local": full.get("home"),
+                        "goles_visitante": full.get("away"),
+                        "jornada": item.get("matchday"),
+                        "estadio": (item.get("venue") or ""),
+                        "fuente": "Football-Data.org"
+                    })
+                competition_ok = True
+            except Exception as exc:
+                errors.append(f"{code} temporada {season_year}: {type(exc).__name__}: {exc}")
+                print(f"AVISO {code} temporada {season_year}: {exc}")
+        if competition_ok:
             available.append(code)
-        except Exception as exc:
-            errors.append(f"{code} partidos: {type(exc).__name__}: {exc}")
-            print(f"AVISO {code} partidos: {exc}")
 
-        # Las tablas solo existen para competiciones con formato de liga.
+        # Las tablas son actuales; solo existen para competiciones con formato de liga.
         if kind == "Liga":
             try:
                 payload = api(f"/competitions/{code}/standings")
@@ -118,10 +128,30 @@ def main():
                 errors.append(f"{code} clasificación: {type(exc).__name__}: {exc}")
                 print(f"AVISO {code} clasificación: {exc}")
 
+    # Conserva el histórico ya descargado y actualiza por ID los partidos consultados.
+    previous_path = Path("datos_deportivos.json")
+    if previous_path.exists():
+        try:
+            previous_payload = json.loads(previous_path.read_text(encoding="utf-8"))
+            previous_matches = previous_payload.get("partidos", [])
+            merged = {}
+            for item in previous_matches + matches:
+                key = str(item.get("id") or (
+                    f"{item.get('codigo_competicion')}:{item.get('fecha')}:"
+                    f"{item.get('local')}:{item.get('visitante')}"
+                ))
+                merged[key] = item
+            matches = list(merged.values())
+        except (OSError, json.JSONDecodeError) as exc:
+            errors.append(f"Histórico anterior no fusionado: {type(exc).__name__}: {exc}")
+            print(f"AVISO: {errors[-1]}")
+
     matches.sort(key=lambda x: x.get("fecha") or "")
     updated = now.isoformat()
     matches_doc = {
         "ultima_actualizacion": updated,
+        "anio_calendario_consultado": calendar_year,
+        "rango_consultado": {"desde": date_from, "hasta": date_to},
         "proveedor": "Football-Data.org",
         "retraso": "Los datos del plan gratuito pueden llegar con retraso; no es marcador en directo.",
         "competiciones_consultadas": available,
