@@ -42,7 +42,7 @@ main{max-width:1180px;margin:auto;padding:22px 18px 55px}.hero{padding:25px 28px
 <div class="coverage" id="calendarCoverage">Calendario anual 2026 · Preparando competiciones y partidos…</div><div class="legend"><span><i class="dot"></i>Próximo partido</span><span><i class="dot done"></i>Finalizado</span><span><i class="dot fav"></i>Tu equipo</span></div><div class="month" id="monthGrid"></div><div class="list" id="matchList"></div></section>
 <div class="foot" id="updated">Cargando calendario…</div><div class="foot">Datos internacionales: <a href="https://www.football-data.org/" target="_blank" rel="noopener noreferrer">Football-Data.org</a>. Fútbol español: <a href="https://www.bdfutbol.com/" target="_blank" rel="noopener noreferrer">BDFutbol</a> vía RapidAPI. La vista diaria muestra todos los partidos disponibles de las competiciones seleccionadas. La cobertura futura depende de los calendarios publicados por cada proveedor; no es un marcador en directo.</div>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4"></script>
 <script>
 const $=id=>document.getElementById(id),root=$("monthGrid"),list=$("matchList"),comp=$("competition"),country=$("country");
 const todayDate=new Date();
