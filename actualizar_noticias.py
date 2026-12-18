@@ -16,6 +16,15 @@ FUENTES = [
     {"medio":"BBC Sport · Champions","url":"https://feeds.bbci.co.uk/sport/football/champions-league/rss.xml","categoria":"champions"},
     {"medio":"BBC Sport · Fútbol europeo","url":"https://feeds.bbci.co.uk/sport/football/european/rss.xml","categoria":"general"},
     {"medio":"BBC Sport · Premier League","url":"https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml","categoria":"premier"},
+    {"medio":"Champions League · Actualidad internacional","url":"https://news.google.com/rss/search?q=%22Champions+League%22+football&hl=es&gl=ES&ceid=ES%3Aes","categoria":"champions"},
+    {"medio":"Europa League · Actualidad internacional","url":"https://news.google.com/rss/search?q=%22Europa+League%22+football&hl=es&gl=ES&ceid=ES%3Aes","categoria":"europa-league"},
+    {"medio":"Premier League · Actualidad internacional","url":"https://news.google.com/rss/search?q=%22Premier+League%22+football&hl=es&gl=ES&ceid=ES%3Aes","categoria":"premier"},
+    {"medio":"LaLiga · Actualidad internacional","url":"https://news.google.com/rss/search?q=LaLiga+futbol&hl=es&gl=ES&ceid=ES%3Aes","categoria":"laliga"},
+    {"medio":"Serie A · Actualidad internacional","url":"https://news.google.com/rss/search?q=%22Serie+A%22+football+Italy&hl=es&gl=ES&ceid=ES%3Aes","categoria":"seriea"},
+    {"medio":"Bundesliga · Actualidad internacional","url":"https://news.google.com/rss/search?q=Bundesliga+football&hl=es&gl=ES&ceid=ES%3Aes","categoria":"bundesliga"},
+    {"medio":"Ligue 1 · Actualidad internacional","url":"https://news.google.com/rss/search?q=%22Ligue+1%22+football&hl=es&gl=ES&ceid=ES%3Aes","categoria":"ligue1"},
+    {"medio":"Copa Libertadores · Actualidad internacional","url":"https://news.google.com/rss/search?q=%22Copa+Libertadores%22+futbol&hl=es&gl=ES&ceid=ES%3Aes","categoria":"internacional"},
+    {"medio":"MLS · Actualidad internacional","url":"https://news.google.com/rss/search?q=MLS+football+soccer&hl=es&gl=ES&ceid=ES%3Aes","categoria":"internacional"},
     {"medio":"Sky Sports · Fútbol","url":"https://www.skysports.com/rss/11095","categoria":"general"},
     {"medio":"The Guardian · Fútbol","url":"https://www.theguardian.com/football/rss","categoria":"general"},
     {"medio":"ESPN · Fútbol","url":"https://news.google.com/rss/search?q=site%3Aespn.com%2Fsoccer&hl=en-US&gl=US&ceid=US%3Aen","categoria":"general"},
@@ -182,24 +191,38 @@ def extraer_imagen(entrada, base_url):
 
 
 def clasificar(medio, titulo, enlace, categoria_base):
-    texto = (medio + " " + titulo + " " + enlace).lower()
+    texto = " ".join((medio, titulo, enlace)).lower()
+    # La competición explícita tiene prioridad sobre los clubes mencionados.
     reglas = [
-        ("champions", ["champions league", "liga de campeones", "uefa champions", "champions"]),
-        ("europa-league", ["europa league", "uefa europa"]),
-        ("conference", ["conference league"]),
-        ("premier", ["premier league", "manchester city", "manchester united", "liverpool", "arsenal", "chelsea", "tottenham"]),
-        ("laliga", ["laliga", "la liga", "real madrid", "barcelona", "barça", "atlético de madrid", "atletico de madrid", "sevilla fc", "valencia cf", "real betis"]),
-        ("seriea", ["serie a", "inter de milan", "juventus", "ac milan", "napoles", "nápoles", "roma"]),
-        ("bundesliga", ["bundesliga", "bayern", "borussia dortmund", "bayer leverkusen"]),
-        ("ligue1", ["ligue 1", "paris saint-germain", "psg", "olympique"]),
-        ("argentina", ["liga argentina", "boca juniors", "river plate", "racing club", "independiente"]),
-        ("ligamx", ["liga mx", "club américa", "club america", "chivas", "tigres uanl", "monterrey"]),
-        ("nba", ["nba", "basketball", "baloncesto"]),
-        ("fichajes", ["fichaje", "fichajes", "here we go", "transfer", "mercato"])
+        ("champions", [r"champions league", r"liga de campeones", r"uefa champions"]),
+        ("europa-league", [r"europa league", r"uefa europa"]),
+        ("conference", [r"conference league"]),
+        ("premier", [r"premier league"]),
+        ("laliga", [r"laliga", r"la liga"]),
+        ("seriea", [r"serie a"]),
+        ("bundesliga", [r"bundesliga"]),
+        ("ligue1", [r"ligue 1"]),
+        ("argentina", [r"liga argentina", r"boca juniors", r"river plate"]),
+        ("ligamx", [r"liga mx", r"club america", r"chivas", r"tigres uanl"]),
+        ("nba", [r"\bnba\b"]),
+        ("fichajes", [r"fichaje", r"fichajes", r"here we go", r"transfer", r"mercato"])
     ]
-    for categoria, palabras in reglas:
-        if any(palabra in texto for palabra in palabras):
+    for categoria, patrones in reglas:
+        if any(re.search(patron, texto) for patron in patrones):
             return categoria
+
+    # En feeds generales, solo se asignan clubes inequívocos.
+    clubes = [
+        ("premier", [r"manchester city", r"manchester united", r"liverpool", r"arsenal", r"chelsea", r"tottenham"]),
+        ("laliga", [r"real madrid", r"barcelona", r"barça", r"atletico de madrid", r"atlético de madrid", r"sevilla fc", r"valencia cf", r"real betis"]),
+        ("seriea", [r"inter de milan", r"juventus", r"ac milan", r"napoli"]),
+        ("bundesliga", [r"bayern munich", r"borussia dortmund", r"bayer leverkusen"]),
+        ("ligue1", [r"paris saint.germain", r"\bpsg\b"])
+    ]
+    for categoria, patrones in clubes:
+        if any(re.search(patron, texto) for patron in patrones):
+            return categoria
+
     if categoria_base and categoria_base != "general":
         return categoria_base
     if "internacional" in texto or "mundial" in texto:
