@@ -34,7 +34,7 @@
  function scheduleBoot(){
   const run=()=>{
    if(window.supabase?.createClient){boot();return;}
-   const tag=document.createElement("script");tag.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";tag.onload=boot;document.head.appendChild(tag);
+   const tag=document.createElement("script");tag.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";tag.onload=()=>{window.dispatchEvent(new Event("pelota:supabase-ready"));boot();};tag.onerror=()=>console.warn("No se pudo cargar el servicio de puntos.");document.head.appendChild(tag);
   };
   if("requestIdleCallback" in window)window.requestIdleCallback(run,{timeout:2500});
   else window.setTimeout(run,350);
