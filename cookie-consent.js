@@ -13,6 +13,8 @@
     #pc-cookie-banner h2,#pc-cookie-settings h2{font-size:17px;margin:0 0 7px;color:#ffbf47}
     #pc-cookie-banner p,#pc-cookie-settings p{margin:0 0 12px;color:#c4ccda}
     #pc-cookie-banner a,#pc-cookie-settings a{color:#ffbf47;text-decoration:underline}
+    .pc-cookie-actions button.primary{background:#202a3a;color:#fff;border-color:#566176}
+    .pc-cookie-actions button:focus-visible,.pc-cookie-settings-trigger:focus-visible{outline:3px solid #ffbf47;outline-offset:3px}
     .pc-cookie-actions{display:flex;flex-wrap:wrap;gap:8px}
     .pc-cookie-actions button,.pc-cookie-settings-trigger{border:1px solid #566176;border-radius:7px;padding:10px 13px;background:#202a3a;color:#fff;font-weight:700;cursor:pointer}
     .pc-cookie-actions button.primary{background:#ffbf47;color:#171717;border-color:#ffbf47}
