@@ -1162,14 +1162,22 @@ async function chooseMatchDecision(id){
  m.pending=null;await renderLiveMatch();
 }
 async function advanceMatch(){
- const m=liveMatch;if(!m||m.pending||m.finished)return;
- const next=Math.min(90,m.minute+5);
- for(let minute=m.minute+5;minute<=next;minute+=5)generateMatchInterval(minute);
- m.minute=next;
- if(m.minute===45)addMatchEvent("half_time",45,null,"⏸️ Descanso. Los equipos se marchan a vestuarios.");
- if(m.decisionMinutes.includes(m.minute))m.pending=decisionFor(m.minute);
- if(m.minute>=90&&!m.pending){await finishInteractiveMatch();return;}
- await renderLiveMatch();
+ const m=liveMatch;if(!m||m.pending||m.finished||m.advancing)return;
+ m.advancing=true;
+ const advanceButton=$("advanceMatch");if(advanceButton){advanceButton.disabled=true;advanceButton.textContent="SIMULANDO…";}
+ try{
+  const next=Math.min(90,m.minute+5);
+  for(let minute=m.minute+5;minute<=next;minute+=5)generateMatchInterval(minute);
+  m.minute=next;
+  if(m.minute===45)addMatchEvent("half_time",45,null,"⏸️ Descanso. Los equipos se marchan a vestuarios.");
+  if(m.decisionMinutes.includes(m.minute))m.pending=decisionFor(m.minute);
+  if(m.minute>=90&&!m.pending){await finishInteractiveMatch();return;}
+  await renderLiveMatch();
+ }catch(error){
+  console.error("Error al avanzar el partido:",error);
+  addMatchEvent("system",m.minute,null,"No se pudo completar este avance. Inténtalo de nuevo.");
+  await renderLiveMatch();
+ }finally{m.advancing=false;}
 }
 async function simulateOtherMatchesInRound(userFixture,updateClub){
  const round=currentCareer.fixtures.filter(f=>f.id!==userFixture.id&&f.status==="scheduled"&&f.round_label===userFixture.round_label&&f.competition_slug===userFixture.competition_slug);
