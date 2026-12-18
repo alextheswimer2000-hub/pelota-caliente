@@ -1110,10 +1110,26 @@ async async function advanceMatch(){
 }
 async function simulateOtherMatchesInRound(userFixture,updateClub){
  const round=currentCareer.fixtures.filter(f=>f.id!==userFixture.id&&f.status==="scheduled"&&f.round_label===userFixture.round_label&&f.competition_slug===userFixture.competition_slug);
- let count=0;const byId=new Map(currentCareer.clubs.map(x=>[x.id,x]));
+ let count=0;
+ const byId=new Map(currentCareer.clubs.map(x=>[x.id,x]));
+ const playersByClub=new Map();
+ for(const player of currentCareer.players){
+  if(!player.club_id)continue;
+  if(!playersByClub.has(player.club_id))playersByClub.set(player.club_id,[]);
+  playersByClub.get(player.club_id).push(player);
+ }
+ const strengthByClub=new Map();
+ const getRoundStrength=clubId=>{
+  if(strengthByClub.has(clubId))return strengthByClub.get(clubId);
+  const squad=playersByClub.get(clubId)||[];
+  const top=squad.slice().sort((a,b)=>playerMatchStrength(b)-playerMatchStrength(a)).slice(0,11);
+  const strength=top.length?top.reduce((total,player)=>total+playerMatchStrength(player),0)/top.length:60;
+  strengthByClub.set(clubId,strength);
+  return strength;
+ };
  for(const fixture of round){
   const home=byId.get(fixture.home_club_id),away=byId.get(fixture.away_club_id);if(!home||!away)continue;
-  const hs=positionalStrength(home.id),as=positionalStrength(away.id),homeXg=Math.max(.35,Math.min(3.2,1.35+(hs-as)*.025+.18)),awayXg=Math.max(.25,Math.min(3,1.12+(as-hs)*.025));
+  const hs=getRoundStrength(home.id),as=getRoundStrength(away.id),homeXg=Math.max(.35,Math.min(3.2,1.35+(hs-as)*.025+.18)),awayXg=Math.max(.25,Math.min(3,1.12+(as-hs)*.025));
   const hg=poisson(homeXg),ag=poisson(awayXg);
   const {error}=await db.from("career_save_fixtures").update({status:"finished",home_score:hg,away_score:ag,match_state:{engine:"pc-round-sim-1.0",home_strength:hs,away_strength:as}}).eq("id",fixture.id);
   if(error)throw new Error("No se pudo simular un partido de la jornada: "+error.message);
