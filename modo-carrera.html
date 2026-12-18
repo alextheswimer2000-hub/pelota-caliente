@@ -1304,7 +1304,7 @@ async function simulateOtherMatchesInRound(userFixture,updateClub){
   }
   const {error}=await db.from("career_save_fixtures").update({status:"finished",home_score:hg,away_score:ag,match_state}).eq("id",fixture.id).eq("save_id",currentCareer.save.id);
   if(error)throw new Error("No se pudo cerrar el partido simulado: "+error.message);
-  await updateClub(home,hg,ag);await updateClub(away,ag,hg);
+  await updateClub(home,hg,ag,fixture.id);await updateClub(away,ag,hg,fixture.id);
   fixture.status="finished";fixture.home_score=hg;fixture.away_score=ag;fixture.match_state=matchState;count++;
  }
  return count;
@@ -1443,20 +1443,30 @@ async function finishInteractiveMatch(){
  if(!m.fixturePersisted){const {error:fixtureError}=await db.from("career_save_fixtures").update({status:"finished",home_score:m.homeGoals,away_score:m.awayGoals,match_state:{engine:"pc-match-engine-2.0",decisions:m.decisions,events:m.events}}).eq("id",m.fixture.id);
  if(fixtureError){m.finishing=false;await renderLiveMatch();alert("No se pudo guardar el resultado: "+fixtureError.message);return;}m.fixturePersisted=true;}
  m.finished=true;m.finishing=false;
- const updateClub=async(team,scored,conceded)=>{
-  const win=scored>conceded,draw=scored===conceded;
+ const updateClub=async(team,scored,conceded,fixtureId=m.fixture.id)=>{
   const isUserHome=team.id===m.userClub.id&&m.home.id===team.id;
   const infrastructure=getClubInfrastructure(currentCareer.managerClub.id);
   const gateRevenue=isUserHome?Math.round(stadiumCapacity(infrastructure.stadium)*0.58*18):0;
-  const nextBudget=Number(team.budget||0)+gateRevenue;
-  const {error}=await db.from("career_save_clubs").update({
-   played:(team.played||0)+1,wins:(team.wins||0)+(win?1:0),draws:(team.draws||0)+(draw?1:0),
-   losses:(team.losses||0)+(!win&&!draw?1:0),goals_for:(team.goals_for||0)+scored,
-   goals_against:(team.goals_against||0)+conceded,points:(team.points||0)+(win?3:draw?1:0),
-   ...(isUserHome?{budget:nextBudget}:{})
-  }).eq("id",team.id);
-  if(!error&&isUserHome){team.budget=nextBudget;currentCareer.managerClub.budget=nextBudget;}
-  if(error)throw new Error(error.message);
+  const {data:applied,error}=await db.rpc("career_apply_fixture_club_result",{
+   p_fixture_id:fixtureId,p_club_id:team.id,p_scored:scored,p_conceded:conceded,p_gate_revenue:gateRevenue
+  });
+  if(error)throw new Error("No se pudo actualizar la clasificación de "+team.club_name+": "+error.message);
+  if(applied===false){
+   const {data:latest,error:readError}=await db.from("career_save_clubs").select("*").eq("id",team.id).eq("save_id",currentCareer.save.id).single();
+   if(readError)throw new Error("No se pudo sincronizar la clasificación de "+team.club_name+": "+readError.message);
+   Object.assign(team,latest);
+  }else{
+   const win=scored>conceded,draw=scored===conceded;
+   team.played=Number(team.played||0)+1;
+   team.wins=Number(team.wins||0)+(win?1:0);
+   team.draws=Number(team.draws||0)+(draw?1:0);
+   team.losses=Number(team.losses||0)+(!win&&!draw?1:0);
+   team.goals_for=Number(team.goals_for||0)+scored;
+   team.goals_against=Number(team.goals_against||0)+conceded;
+   team.points=Number(team.points||0)+(win?3:draw?1:0);
+   team.budget=Number(team.budget||0)+gateRevenue;
+  }
+  if(isUserHome){currentCareer.managerClub.budget=Number(team.budget||0);}
  };
  try{
   await updateClub(m.home,m.homeGoals,m.awayGoals);await updateClub(m.away,m.awayGoals,m.homeGoals);
