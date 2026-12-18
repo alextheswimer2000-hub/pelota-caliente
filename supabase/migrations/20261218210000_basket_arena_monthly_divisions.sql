@@ -66,7 +66,6 @@ begin
  return jsonb_build_object('reward','monthlychamp','coins_awarded',150,'coins_total',v_coins,'score',v_score,'division',v_division);
 end; $function$
 
-
 CREATE OR REPLACE FUNCTION public.basketball_monthly_league_status()
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -115,12 +114,12 @@ begin
   select division,pos,n into v_prev_division,v_prev_rank,v_prev_size from ranked where user_id=v_user;
   v_division:=case
    when v_prev_division is null then 'bronze'
-   when v_prev_size>=5 and v_prev_rank<=3 and v_prev_division='bronze' then 'silver'
-   when v_prev_size>=5 and v_prev_rank<=3 and v_prev_division='silver' then 'gold'
-   when v_prev_size>=5 and v_prev_rank<=3 and v_prev_division='gold' then 'elite'
-   when v_prev_size>=5 and v_prev_rank>v_prev_size-3 and v_prev_division='elite' then 'gold'
-   when v_prev_size>=5 and v_prev_rank>v_prev_size-3 and v_prev_division='gold' then 'silver'
-   when v_prev_size>=5 and v_prev_rank>v_prev_size-3 and v_prev_division='silver' then 'bronze'
+   when v_prev_size>=6 and v_prev_rank<=3 and v_prev_division='bronze' then 'silver'
+   when v_prev_size>=6 and v_prev_rank<=3 and v_prev_division='silver' then 'gold'
+   when v_prev_size>=6 and v_prev_rank<=3 and v_prev_division='gold' then 'elite'
+   when v_prev_size>=6 and v_prev_rank>v_prev_size-3 and v_prev_division='elite' then 'gold'
+   when v_prev_size>=6 and v_prev_rank>v_prev_size-3 and v_prev_division='gold' then 'silver'
+   when v_prev_size>=6 and v_prev_rank>v_prev_size-3 and v_prev_division='silver' then 'bronze'
    else v_prev_division end;
   insert into public.basketball_monthly_leagues(user_id,season_start,division)
    values(v_user,v_start,v_division) on conflict(user_id,season_start) do nothing;
