@@ -16,18 +16,9 @@ jobs:
     timeout-minutes: 20
     strategy:
       fail-fast: false
+      max-parallel: 4
       matrix:
-        include:
-          - page: portada
-            path: ""
-          - page: calendario
-            path: "calendario.html"
-          - page: fantasy
-            path: "fantasy.html"
-          - page: modo-carrera
-            path: "modo-carrera.html"
-          - page: basket-arena
-            path: "basket-arena.html"
+        page: [portada, calendario, fantasy, modo-carrera, basket-arena]
         device: [mobile, desktop]
     steps:
       - name: Esperar a que GitHub Pages publique
@@ -43,11 +34,15 @@ jobs:
           google-chrome --version
       - name: Ejecutar auditoría
         env:
-          SITE_URL: https://alextheswimer2000-hub.github.io/pelota-caliente/${{ matrix.path }}
           DEVICE: ${{ matrix.device }}
           PAGE: ${{ matrix.page }}
         run: |
           mkdir -p reports
+          if [ "$PAGE" = "portada" ]; then
+            SITE_URL="https://alextheswimer2000-hub.github.io/pelota-caliente/"
+          else
+            SITE_URL="https://alextheswimer2000-hub.github.io/pelota-caliente/$PAGE.html"
+          fi
           if [ "$DEVICE" = "desktop" ]; then
             lighthouse "$SITE_URL" --preset=desktop --output=json --output-path="reports/$PAGE-$DEVICE.json" --chrome-flags="--headless --no-sandbox"
           else
