@@ -293,13 +293,27 @@ db.from("fantasy_player_market_values").select("player_id,current_value,previous
 async function loadFantasyScores(){
  const box=$("fantasyRoundBreakdown"),requestToken=competitionLoadToken,teamId=team?.id,competitionSlug=competition;
  if(!team){fantasyRounds=[];fantasyMatchPoints=[];renderFantasyScores();return}
- const [roundsRes,pointsRes]=await Promise.all([
-  db.from("fantasy_rounds").select("id,round_label,starts_at,ends_at,status").eq("competition_slug",competition).order("starts_at",{ascending:false,nullsFirst:false}).limit(40),
-  db.from("player_match_points").select("player_id,match_provider_id,round_label,points,breakdown,is_final,player:players(id,name,position,club_name,photo_url)").eq("competition_slug",competition).order("updated_at",{ascending:false}).limit(1500)
- ]);
- if(requestToken!==competitionLoadToken||team?.id!==teamId||competition!==competitionSlug)return;
- if(roundsRes.error||pointsRes.error){box.replaceChildren(node("div","empty","No se pudieron cargar las puntuaciones: "+(roundsRes.error||pointsRes.error).message));return}
- fantasyRounds=roundsRes.data||[];fantasyMatchPoints=pointsRes.data||[];renderFantasyScores();
+ const playerIds=[...new Set(rosterRows.filter(r=>r.player?.id).map(r=>String(r.player.id)))];
+ const roundsPromise=db.from("fantasy_rounds").select("id,round_label,starts_at,ends_at,status").eq("competition_slug",competition).order("starts_at",{ascending:false,nullsFirst:false}).limit(40);
+ try{
+  const roundsRes=await roundsPromise;
+  if(requestToken!==competitionLoadToken||team?.id!==teamId||competition!==competitionSlug)return;
+  if(roundsRes.error){box.replaceChildren(node("div","empty","No se pudieron cargar las jornadas: "+roundsRes.error.message));return}
+  const allPoints=[];
+  if(playerIds.length){
+   const pageSize=500;let from=0,hasMore=true;
+   while(hasMore){
+    const pointsRes=await db.from("player_match_points").select("player_id,match_provider_id,round_label,points,breakdown,is_final,player:players(id,name,position,club_name,photo_url)").eq("competition_slug",competition).in("player_id",playerIds).order("updated_at",{ascending:false}).range(from,from+pageSize-1);
+    if(requestToken!==competitionLoadToken||team?.id!==teamId||competition!==competitionSlug)return;
+    if(pointsRes.error){box.replaceChildren(node("div","empty","No se pudieron cargar las puntuaciones: "+pointsRes.error.message));return}
+    const batch=pointsRes.data||[];allPoints.push(...batch);hasMore=batch.length===pageSize;from+=pageSize;
+   }
+  }
+  if(requestToken!==competitionLoadToken||team?.id!==teamId||competition!==competitionSlug)return;
+  fantasyRounds=roundsRes.data||[];fantasyMatchPoints=allPoints;renderFantasyScores();
+ }catch(error){
+  if(requestToken===competitionLoadToken&&team?.id===teamId&&competition===competitionSlug)box.replaceChildren(node("div","empty","No se pudieron cargar las puntuaciones. Comprueba tu conexión e inténtalo de nuevo."));
+ }
 }
 function renderFantasyScores(){
  const select=$("fantasyRoundSelect"),box=$("fantasyRoundBreakdown"),totalEl=$("fantasyRoundTotal");
@@ -309,9 +323,10 @@ function renderFantasyScores(){
  select.disabled=false;
  fantasyRounds.forEach(round=>{const opt=node("option","",round.round_label+(round.status==="finished"?" · Finalizada":round.status==="live"?" · En directo":""));opt.value=round.round_label;select.append(opt)});
  select.value=fantasyRounds.some(r=>r.round_label===previous)?previous:fantasyRounds[0].round_label;
- const roundLabel=select.value,starters=new Set(Object.values(lineupAssignments||{}).map(String));
+ const roundLabel=select.value,starters=new Set(Object.values(lineupAssignments||{}).map(String)),pointsByPlayer=new Map();
+ fantasyMatchPoints.forEach(point=>{const key=String(point.player_id);if(!pointsByPlayer.has(key))pointsByPlayer.set(key,[]);pointsByPlayer.get(key).push(point)});
  const rows=rosterRows.filter(r=>r.player).map(r=>{
-  const player=r.player,playerPoints=fantasyMatchPoints.filter(p=>String(p.player_id)===String(player.id)&&p.round_label===roundLabel);
+  const player=r.player,playerPoints=(pointsByPlayer.get(String(player.id))||[]).filter(p=>p.round_label===roundLabel);
   const base=playerPoints.reduce((sum,p)=>sum+Number(p.points||0),0),isStarter=starters.has(String(player.id)),isCaptain=isStarter&&String(captainId)===String(player.id),style=tacticSettings.style||"balanced",intensity=tacticSettings.intensity||"normal";let tacticalFactor=1;if((style==="possession"&&player.position==="MED")||(style==="counter"&&player.position==="DEL")||(style==="pressing"&&["MED","DEL"].includes(player.position))||(style==="lowblock"&&["POR","DEF"].includes(player.position)))tacticalFactor=style==="pressing"?1.03:1.05;tacticalFactor*=intensity==="high" ? 1.02 : intensity==="calm" ? 0.98 : 1;const round2=value=>Math.sign(value)*Math.round(Math.abs(value)*100)/100,adjusted=playerPoints.reduce((sum,p)=>sum+round2(Number(p.points||0)*tacticalFactor),0),captainTotal=isCaptain?playerPoints.reduce((sum,p)=>sum+round2(Number(p.points||0)*tacticalFactor*1.5),0):adjusted,tacticalBonus=adjusted-base,captainBonus=captainTotal-adjusted;
   return {player,base,isStarter,isCaptain,captainBonus,tacticalBonus,total:isStarter?captainTotal:0,details:playerPoints};
  }).filter(r=>r.details.length);
