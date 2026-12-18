@@ -463,10 +463,25 @@ button{touch-action:manipulation}
 #careerWorkspace .market-actions [data-watch][aria-pressed="true"]{background:#edf5e9;border-color:#a9c8a4;color:#376746}
 @media(max-width:950px){#careerWorkspace .market-filters{grid-template-columns:repeat(2,minmax(0,1fr))}#careerWorkspace .market-filters>input[type=search]{grid-column:1/-1}}
 @media(max-width:560px){#careerWorkspace .market-filters{grid-template-columns:1fr 1fr;gap:6px}#careerWorkspace .market-actions{min-width:120px;flex-direction:column}#careerWorkspace .market-actions .btn{width:100%;font-size:9px}#careerWorkspace #marketTable{min-width:690px}}
-</style></head>
+</style>
+<style id="pelota-caliente-branding">
+.pc-brand{gap:11px!important;padding-bottom:24px!important;letter-spacing:.5px!important}
+.pc-brand .brand-mark{width:43px!important;height:43px!important;flex:0 0 43px!important;padding:0!important;border:1px solid #ffbf4788!important;border-radius:10px!important;background:linear-gradient(145deg,#25202a,#0b0d12)!important;box-shadow:0 5px 18px #ff354833!important;overflow:hidden}
+.pc-brand .brand-mark svg{display:block;width:100%;height:100%}
+.pc-brand strong{display:block;color:#f5f7fb;font-size:11px;font-weight:1000;letter-spacing:.7px;white-space:nowrap}
+.pc-brand strong b{color:#ff5968}
+.pc-brand small{display:block;color:#ffbf47!important;font-size:8px!important;letter-spacing:1.8px!important;margin-top:4px}
+.pc-topbrand{display:flex;align-items:center;gap:9px!important;letter-spacing:.7px!important}
+.pc-topbrand .pc-mini-mark{display:grid;place-items:center;width:27px;height:27px;border:1px solid #ffbf47;border-radius:6px;background:linear-gradient(145deg,#ff3548,#8e1428);color:#fff;font-size:11px;font-weight:1000;letter-spacing:-.5px;box-shadow:0 3px 12px #ff354833}
+.pc-topbrand>span:nth-child(2){font-size:11px}
+.pc-topbrand>span:nth-child(2) b{color:#ff5968}
+.pc-topbrand small{color:#a2aaba;font-size:8px;letter-spacing:1.3px;font-weight:800}
+@media(max-width:680px){.pc-brand strong{font-size:10px}.pc-topbrand small{display:none}}
+</style>
+</head>
 <body>
 <aside class="sidebar">
- <div class="brand"><div class="brand-mark">PC</div><div>PELOTA CALIENTE<small>MODO CARRERA</small></div></div>
+ <div class="brand pc-brand"><div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" role="img"><path d="M17 25 24 7l8 13L43 5l5 22-8 9H19Z" fill="#ffbf47"/><circle cx="32" cy="32" r="17" fill="#f5f7fb" stroke="#ff3548" stroke-width="3"/><path d="m32 21 7 5-3 9h-8l-3-9Z" fill="#141821"/><path d="M8 44h48l-7 10H15Z" fill="#ff3548"/><text x="32" y="51" text-anchor="middle" fill="#fff" font-size="14" font-weight="900" font-family="Arial">PC</text></svg></div><div><strong>PELOTA <b>CALIENTE</b></strong><small>MODO CARRERA</small></div></div>
  <div class="nav-label">CENTRO DE CARRERA</div>
  <nav class="nav">
   <a class="active" href="#inicio"><span>▦</span> Resumen</a>
@@ -482,7 +497,7 @@ button{touch-action:manipulation}
  <div class="side-foot"><b>EL FÚTBOL LO DECIDES TÚ</b><p>Construye un proyecto, toma decisiones y escribe tu propia historia temporada tras temporada.</p></div>
 </aside>
 <main class="main" id="inicio">
- <div class="topbar"><div class="topbrand">PELOTA <b>CALIENTE</b> <span style="color:#718297">/ CAREER HUB</span></div><div class="top-actions"><span class="career-season-chip">UNIVERSO VIVO · HASTA 30 TEMPORADAS</span><a href="./index.html">← Periódico</a><span class="user-pill" id="userLabel">Sin iniciar sesión</span></div></div>
+ <div class="topbar"><div class="topbrand pc-topbrand"><span class="pc-mini-mark">PC</span><span>PELOTA <b>CALIENTE</b></span><small>/ MODO CARRERA</small></div><div class="top-actions"><span class="career-season-chip">UNIVERSO VIVO · HASTA 30 TEMPORADAS</span><a href="./index.html">← Periódico</a><span class="user-pill" id="userLabel">Sin iniciar sesión</span></div></div>
  <section class="hero">
   <div class="eyebrow">CENTRO DE MANDO · TEMPORADA 2026/27</div>
   <h1>El fútbol se dirige<br><em>desde el banquillo.</em></h1>
