@@ -161,34 +161,41 @@ function drawGripHands(x,y,r,t,active){
  ctx.restore();
 }
 function shotPreview(){if(!drag)return;const dy=Math.max(80,startY-drag.y),vy=-Math.max(800,Math.min(1080,790+dy*.58)),disc=vy*vy-2*gravity*(startY-hoopY),flight=(-vy+Math.sqrt(Math.max(100,disc)))/gravity,aimX=Math.max(100,Math.min(860,drag.x)),vx=(aimX-startX)/Math.max(.35,flight);ctx.save();ctx.setLineDash([5,9]);ctx.lineWidth=3;ctx.strokeStyle="#77efbdcc";ctx.beginPath();for(let i=0;i<=24;i++){const t=flight*i/24,x=startX+vx*t,y=startY+vy*t+.5*gravity*t*t;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);}ctx.stroke();ctx.setLineDash([]);ctx.fillStyle="#77efbd";ctx.beginPath();ctx.arc(aimX,hoopY,5,0,Math.PI*2);ctx.fill();ctx.restore();}
+// Fondo estático cacheado por escenario: grada, techo, focos y marcador se pintan una sola vez.
+const courtBackgroundLayers={};
+function getCourtBackgroundLayer(style){
+ if(courtBackgroundLayers[style])return courtBackgroundLayers[style];
+ const layer=document.createElement('canvas');layer.width=960;layer.height=560;
+ const b=layer.getContext('2d');
+ const palettes={
+  arena:{sky:['#07101d','#14283c','#1b2630','#080d13'],accent:'#ff8b4e',label:'PABELLÓN'},
+  street:{sky:['#111b36','#35466b','#b46c55','#1a2030'],accent:'#72d5ff',label:'STREET'},
+  sunset:{sky:['#2a164b','#a94e65','#f0a45f','#30243a'],accent:'#ffd078',label:'ATARDECER'}
+ };
+ const palette=palettes[style]||palettes.arena;
+ const bg=b.createLinearGradient(0,0,0,560);palette.sky.forEach((color,i)=>bg.addColorStop(i/3,color));
+ b.fillStyle=bg;b.fillRect(0,0,960,560);
+ if(style==='street'){
+  for(let i=0;i<13;i++){const bw=38+(i*29)%55,bh=65+(i*47)%120,x=i*78-10;b.fillStyle=i%2?'#111b2dcc':'#202b42dd';b.fillRect(x,205-bh,bw,bh);for(let wy=218-bh;wy<195;wy+=18)for(let wx=x+8;wx<x+bw-5;wx+=14){b.fillStyle='#ffd88b55';b.fillRect(wx,wy,5,8);}}
+  b.fillStyle='#e7f2ff55';b.fillRect(0,260,960,3);
+ }else{
+  b.fillStyle='#050a11';b.beginPath();b.moveTo(0,0);b.lineTo(960,0);b.lineTo(960,76);b.quadraticCurveTo(480,25,0,76);b.closePath();b.fill();
+ }
+ for(let i=0;i<5;i++){const x=75+i*205;const light=b.createRadialGradient(x,58,4,x,58,185);light.addColorStop(0,'#f4f7ff2d');light.addColorStop(.22,'#d7eaff14');light.addColorStop(1,'#d7eaff00');b.fillStyle=light;b.fillRect(x-185,0,370,270);b.fillStyle='#f8fbff';b.shadowColor='#d7eaff';b.shadowBlur=16;b.fillRect(x-26,36,52,5);b.shadowBlur=0;}
+ if(style!=='street')b.drawImage(crowdLayer,0,95);
+ const led=b.createLinearGradient(0,0,960,0);led.addColorStop(0,'#b52f45');led.addColorStop(.5,'#253c52');led.addColorStop(1,'#b52f45');b.fillStyle=led;b.fillRect(0,265,960,12);
+ b.fillStyle='#f7e7c2';b.font='900 9px DM Sans';b.textAlign='center';b.fillText('PELOTA CALIENTE  ·  '+palette.label,480,274);
+ courtBackgroundLayers[style]=layer;return layer;
+}
+
 function drawCourt(ts=performance.now()){
  const w=canvas.width,h=canvas.height,t=ts/1000;
  const diffAmp={easy:38,medium:100,hard:175}[difficulty],speed={easy:.55,medium:1.0,hard:1.5}[difficulty];
  hoopX=665+Math.sin(t*speed)*diffAmp;
  hoopY=206+Math.sin(t*speed*.67)*({easy:3,medium:9,hard:16}[difficulty]);
  ctx.clearRect(0,0,w,h);
- // Gradas profundas, techo y focos de pabellón.
- const palettes={
-  arena:{sky:['#07101d','#14283c','#1b2630','#080d13'],floor:['#c17b48','#b46c3d','#98552f','#603625'],accent:'#ff8b4e',label:'PABELLÓN'},
-  street:{sky:['#111b36','#35466b','#b46c55','#1a2030'],floor:['#626b77','#454f5e','#303a49','#1c2531'],accent:'#72d5ff',label:'STREET'},
-  sunset:{sky:['#2a164b','#a94e65','#f0a45f','#30243a'],floor:['#d18b58','#b66d4c','#8d4e45','#452c3b'],accent:'#ffd078',label:'ATARDECER'}
- };
- const palette=palettes[courtStyle]||palettes.arena;
- const bg=ctx.createLinearGradient(0,0,0,h);
- palette.sky.forEach((color,i)=>bg.addColorStop(i/3,color));
- ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
- if(courtStyle==='street'){
-  for(let i=0;i<13;i++){const bw=38+(i*29)%55,bh=65+(i*47)%120,x=i*78-10;ctx.fillStyle=i%2?'#111b2dcc':'#202b42dd';ctx.fillRect(x,205-bh,bw,bh);for(let wy=218-bh;wy<195;wy+=18)for(let wx=x+8;wx<x+bw-5;wx+=14){ctx.fillStyle='#ffd88b55';ctx.fillRect(wx,wy,5,8);}}
-  ctx.fillStyle='#e7f2ff55';ctx.fillRect(0,260,w,3);
- }else{
-  ctx.fillStyle='#050a11';ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(w,0);ctx.lineTo(w,76);ctx.quadraticCurveTo(480,25,0,76);ctx.closePath();ctx.fill();
- }
- for(let i=0;i<5;i++){const x=75+i*205;const light=ctx.createRadialGradient(x,58,4,x,58,185);light.addColorStop(0,'#f4f7ff2d');light.addColorStop(.22,'#d7eaff14');light.addColorStop(1,'#d7eaff00');ctx.fillStyle=light;ctx.fillRect(x-185,0,370,270);ctx.fillStyle='#f8fbff';ctx.shadowColor='#d7eaff';ctx.shadowBlur=16;ctx.fillRect(x-26,36,52,5);ctx.shadowBlur=0;}
- // Capa de público prerenderizada: dibujo ligero durante la partida.
- if(courtStyle!=='street')ctx.drawImage(crowdLayer,0,95);
- // Marcador LED del pabellón.
- const led=ctx.createLinearGradient(0,0,w,0);led.addColorStop(0,'#b52f45');led.addColorStop(.5,'#253c52');led.addColorStop(1,'#b52f45');ctx.fillStyle=led;ctx.fillRect(0,265,w,12);
- ctx.fillStyle='#f7e7c2';ctx.font='900 9px DM Sans';ctx.textAlign='center';ctx.fillText('PELOTA CALIENTE  ·  '+palette.label,480,274);
+ // El escenario estático se reutiliza; solo se redibujan los elementos animados.
+ ctx.drawImage(getCourtBackgroundLayer(courtStyle),0,0);
  // Bruma de luz y reflejo del foco sobre la pista.
  const glow=ctx.createRadialGradient(hoopX+10,hoopY+45,10,hoopX+10,hoopY+45,280);glow.addColorStop(0,'#ffd58b28');glow.addColorStop(1,'#ffd58b00');ctx.fillStyle=glow;ctx.fillRect(0,270,w,h-270);
  // Parquet y líneas cacheados por escenario.
