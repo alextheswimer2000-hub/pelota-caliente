@@ -870,6 +870,10 @@ body.career-game-active #workspaceContent .squad-toolbar select{min-height:38px;
 .pc-foco small{display:block;color:#c5bdad;margin-top:2px}
 .pc-foco-ovr{margin-left:auto;text-align:center}
 .pc-foco-ovr strong{display:flex;width:64px;height:64px;border:3px solid #ffda8b;border-radius:50%;align-items:center;justify-content:center;font-size:24px;color:#ffda8b}
+</style><style id="pc-tasks-style">
+.pc-tasks{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 12px;margin:14px 0}
+.pc-tasks button{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:12px 16px;border:1px solid #19e3b166;border-radius:999px;background:#0a1420;color:#fff;font-weight:800;cursor:pointer}
+.pc-tasks button:hover{background:#19e3b1;color:#04120d}
 </style></head>
 <body>
 <div id="careerLandscapeGate" aria-live="polite"><div class="landscape-gate-card"><div class="landscape-phone">▯</div><b>GIRA TU MÓVIL</b><span>PELOTA CALIENTE · MODO CARRERA</span><p>Este universo se juega en horizontal. Gira el dispositivo para entrar al terreno de juego.</p></div></div>
@@ -1883,6 +1887,12 @@ async function renderWorkspaceTab(tab){
   $("pcContinue")?.addEventListener("click",()=>{const play=$("playNext");if(play)play.scrollIntoView({behavior:"smooth",block:"center"});else renderWorkspaceTab("calendar");});
   const pcStars=content.querySelector(".career-players-feature"),pcHero=content.querySelector(".career-game-hero");
   if(pcStars&&pcHero)pcHero.after(pcStars);
+  if(pcHero){
+   const tasks=document.createElement("nav");tasks.className="pc-tasks";tasks.setAttribute("aria-label","Tareas");
+   tasks.innerHTML='<button data-pc-task="market">🔭 Asignar cazatalentos</button><button data-pc-task="contracts">💰 Finanzas</button><button data-pc-task="stats">⭐ Equipo del mes</button><button data-pc-task="challenge">🎯 Objetivos</button><button data-pc-task="inbox">✉ Despacho</button>';
+   pcHero.before(tasks);
+   tasks.addEventListener("click",e=>{const b=e.target.closest("[data-pc-task]");if(b)renderWorkspaceTab(b.dataset.pcTask);});
+  }
   const pcXI=[...players].sort((a,b)=>(b.current_overall??0)-(a.current_overall??0)).slice(0,11);
   if(pcXI.length&&pcStars){
    const panel=document.createElement("section");panel.className="pc-lineup-panel";
