@@ -294,6 +294,7 @@ def main() -> None:
     player_competitions: set[tuple[str,str,str]] = set()
     club_competitions: set[tuple[str,str,str]] = set()
     season_stats: dict[tuple[str,str,str],dict[str,Any]] = {}
+    match_stats: list[dict[str,Any]] = []
     for comp in competitions:
         if comp.get("provider")!="pitchapi":
             continue
@@ -369,6 +370,30 @@ def main() -> None:
                     if not pid or pid not in all_players:
                         continue
                     values=extract_player_stat_values(stat_row)
+                    match_date=parse_date(pick(match,"time_utc","date","kickoff_at","datetime"))
+                    raw_round=pick(match,"round_name","round","matchday","match_day","week","round_number")
+                    round_text=text(raw_round).strip() if raw_round is not None else ""
+                    if round_text and round_text.isdigit():
+                        round_text=f"Jornada {round_text}"
+                    if not round_text and match_date:
+                        round_text=f"Partido {match_date}"
+                    match_stats.append({
+                        "provider_player_id":pid,
+                        "competition_slug":slug,
+                        "season":comp["season"],
+                        "provider_match_id":str(match_id),
+                        "match_date":match_date,
+                        "round_label":round_text or None,
+                        "minutes":int(stat_value(values,"minutes","minutes_played","mins") or 0),
+                        "goals":int(stat_value(values,"goals","goal","goals_scored") or 0),
+                        "assists":int(stat_value(values,"assists","assist") or 0),
+                        "expected_goals":stat_value(values,"xg","expected_goals"),
+                        "expected_assists":stat_value(values,"xa","expected_assists"),
+                        "rating":stat_value(values,"rating","match_rating","performance_rating"),
+                        "raw_stats":values,
+                        "source":"PitchAPI",
+                        "source_updated_at":now_iso()
+                    })
                     key=(pid,slug,comp["season"])
                     aggregate=season_stats.setdefault(key,{
                         "appearances":0,"minutes":0,"goals":0,"assists":0,
@@ -518,7 +543,17 @@ def main() -> None:
         sb_request("career_player_season_stats","POST",
             {"on_conflict":"player_id,competition_slug,season"},batch,
             "resolution=merge-duplicates,return=minimal")
-    print(f"IMPORTACIÓN COMPLETADA: {len(comp_rows)} competiciones; {len(club_map)} clubes; {len(player_map)} jugadores; {len(links)} relaciones; {len(stat_rows)} estadísticas de temporada.")
+    match_stat_rows=[]
+    for row in match_stats:
+        internal_id=player_map.get(row.pop("provider_player_id"))
+        if internal_id:
+            row["player_id"]=internal_id
+            match_stat_rows.append(row)
+    for batch in chunks(match_stat_rows,100):
+        sb_request("career_player_match_stats","POST",
+            {"on_conflict":"player_id,competition_slug,season,provider_match_id"},batch,
+            "resolution=merge-duplicates,return=minimal")
+    print(f"IMPORTACIÓN COMPLETADA: {len(comp_rows)} competiciones; {len(club_map)} clubes; {len(player_map)} jugadores; {len(links)} relaciones; {len(stat_rows)} estadísticas de temporada; {len(match_stat_rows)} registros por partido.")
     print("Las imágenes se almacenan con photo_rights_status=pending; no se deben mostrar como autorizadas hasta validar los derechos.")
     print("Primera RFEF queda registrada como pendiente: PitchAPI no la incluye en el catálogo actual.")
 
