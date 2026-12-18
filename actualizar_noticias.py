@@ -1,6 +1,7 @@
 import json
 import re
 import requests
+import time
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 import feedparser
@@ -23,6 +24,13 @@ REINTENTOS = Retry(
 ADAPTADOR = HTTPAdapter(max_retries=REINTENTOS, pool_connections=10, pool_maxsize=10)
 SESION.mount("https://", ADAPTADOR)
 SESION.mount("http://", ADAPTADOR)
+
+
+# Resolución limitada y cacheada de enlaces de Google News.
+ENLACES_RESUELTOS_GOOGLE = {}
+INTENTOS_RESOLUCION_GOOGLE = {}
+RESOLUCIONES_GOOGLE_ESTA_EJECUCION = 0
+MAX_RESOLUCIONES_GOOGLE_POR_EJECUCION = 4
 
 
 FUENTES = [
@@ -117,24 +125,87 @@ def fuente_publicacion(entrada, medio_predeterminado):
 
 
 def enlace_publicacion(enlace):
-    """Resuelve enlaces de Google News hacia la publicación de origen."""
+    """Resuelve enlaces actuales de Google News y conserva el resultado en caché."""
+    global RESOLUCIONES_GOOGLE_ESTA_EJECUCION
+
+    host = (urlparse(enlace).hostname or "").lower()
+    if host not in ("news.google.com", "www.google.com"):
+        return enlace
+    if enlace in ENLACES_RESUELTOS_GOOGLE:
+        return ENLACES_RESUELTOS_GOOGLE[enlace]
+    if RESOLUCIONES_GOOGLE_ESTA_EJECUCION >= MAX_RESOLUCIONES_GOOGLE_POR_EJECUCION:
+        return enlace
+
+    # Si Google bloqueó temporalmente una URL, esperamos 12 horas antes de reintentarla.
+    ultimo_intento = INTENTOS_RESOLUCION_GOOGLE.get(enlace)
+    if ultimo_intento:
+        try:
+            fecha_intento = datetime.fromisoformat(ultimo_intento.replace("Z", "+00:00"))
+            if (datetime.now(timezone.utc) - fecha_intento).total_seconds() < 43200:
+                return enlace
+        except (TypeError, ValueError):
+            pass
+
+    coincidencia = re.search(r"/(?:rss/)?articles/([^/?]+)", urlparse(enlace).path)
+    if not coincidencia:
+        return enlace
+
+    RESOLUCIONES_GOOGLE_ESTA_EJECUCION += 1
+    article_id = coincidencia.group(1)
+    cabeceras = {
+        "User-Agent": "Mozilla/5.0 (compatible; PelotaCalienteBot/1.0; +https://alextheswimer2000-hub.github.io/pelota-caliente/)",
+        "Accept": "text/html,application/xhtml+xml"
+    }
+
     try:
-        host = (urlparse(enlace).hostname or "").lower()
-        if host not in ("news.google.com", "www.google.com"):
-            return enlace
-        respuesta = SESION.get(
-            enlace,
-            timeout=(3, 6),
-            allow_redirects=True,
-            headers={"User-Agent": "PelotaCaliente/1.0 (+https://alextheswimer2000-hub.github.io/pelota-caliente/)"}
+        pagina = SESION.get(
+            "https://news.google.com/rss/articles/" + article_id,
+            timeout=(5, 15),
+            headers=cabeceras
         )
-        destino = respuesta.url
+        pagina.raise_for_status()
+        firma = re.search(r'data-n-a-sg="([^"]+)"', pagina.text)
+        marca_tiempo = re.search(r'data-n-a-ts="([^"]+)"', pagina.text)
+        if not firma or not marca_tiempo:
+            raise ValueError("Google no entregó la firma de resolución.")
+
+        solicitud = [
+            "garturlreq",
+            [["X", "X", ["X", "X"], None, None, 1, 1, "US:en", None, 1, None, None,
+              None, None, None, 0, 1], "X", "X", 1, [1, 1, 1], 1, 1, None, 0, 0, None, 0],
+            article_id,
+            int(marca_tiempo.group(1)),
+            firma.group(1)
+        ]
+        cuerpo = {
+            "f.req": json.dumps([[["Fbv4je", json.dumps(solicitud), None, "generic"]]])
+        }
+        respuesta = SESION.post(
+            "https://news.google.com/_/DotsSplashUi/data/batchexecute",
+            data=cuerpo,
+            headers={**cabeceras, "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"},
+            timeout=(5, 15)
+        )
+        respuesta.raise_for_status()
+        bloques = re.split(r"\r?\n\r?\n", respuesta.text, maxsplit=1)
+        if len(bloques) < 2:
+            raise ValueError("Respuesta de Google incompleta.")
+        carga = json.loads(json.loads(bloques[1])[0][2])
+        destino = str(carga[1]).strip()
         host_final = (urlparse(destino).hostname or "").lower()
-        if host_final and host_final not in ("news.google.com", "www.google.com"):
+
+        if urlparse(destino).scheme in ("http", "https") and host_final and not host_final.endswith("google.com"):
+            ENLACES_RESUELTOS_GOOGLE[enlace] = destino
+            print(f"Enlace Google News resuelto: {host_final}")
+            time.sleep(1)
             return destino
-    except requests.RequestException:
-        pass
-    return enlace
+
+        raise ValueError("Google no devolvió una URL de publicación externa.")
+    except (requests.RequestException, ValueError, IndexError, KeyError, TypeError) as error:
+        print(f"No se pudo resolver Google News: {str(error)[:160]}")
+        INTENTOS_RESOLUCION_GOOGLE[enlace] = datetime.now(timezone.utc).isoformat()
+        time.sleep(1)
+        return enlace
 
 
 def titular_breve(titulo, limite=130):
@@ -328,6 +399,13 @@ try:
         datos_anteriores = json.load(archivo_anterior)
 except (OSError, json.JSONDecodeError):
     datos_anteriores = {}
+
+ENLACES_RESUELTOS_GOOGLE = datos_anteriores.get("enlaces_resueltos_google", {})
+if not isinstance(ENLACES_RESUELTOS_GOOGLE, dict):
+    ENLACES_RESUELTOS_GOOGLE = {}
+INTENTOS_RESOLUCION_GOOGLE = datos_anteriores.get("intentos_resolucion_google", {})
+if not isinstance(INTENTOS_RESOLUCION_GOOGLE, dict):
+    INTENTOS_RESOLUCION_GOOGLE = {}
 
 estados_anteriores = {
     item.get("medio"): item.get("estado")
@@ -556,6 +634,8 @@ datos = {
     "fuentes": estadisticas,
     "incidencias_activas": incidencias_activas,
     "historial_alertas": historial_alertas,
+    "enlaces_resueltos_google": dict(list(ENLACES_RESUELTOS_GOOGLE.items())[-500:]),
+    "intentos_resolucion_google": dict(list(INTENTOS_RESOLUCION_GOOGLE.items())[-500:]),
     "noticias": noticias
 }
 
