@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - "actualizar_noticias.py"
+      - "resumenes_editoriales.json"
       - "requirements.txt"
       - ".github/workflows/actualizar-noticias.yml"
   schedule:
@@ -94,7 +95,7 @@ jobs:
         run: |
           git config user.name "Pelota Caliente Bot"
           git config user.email "bot@users.noreply.github.com"
-          git add noticias.json
+          git add noticias.json cola_editorial.json
           git commit -m "Actualizar noticias" || exit 0
           git fetch origin main
           if ! git rebase origin/main; then
