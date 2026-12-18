@@ -1,0 +1,34 @@
+name: Pruebas de integración PitchAPI
+
+on:
+  pull_request:
+    paths:
+      - "actualizar_fantasy_pitchapi.py"
+      - "tests/**"
+      - ".github/workflows/test-team-matches.yml"
+  push:
+    branches: [main]
+    paths:
+      - "actualizar_fantasy_pitchapi.py"
+      - "tests/**"
+      - ".github/workflows/test-team-matches.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test-team-matches:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar dependencia del sincronizador
+        run: python -m pip install requests
+      - name: Validar sintaxis
+        run: python -m py_compile actualizar_fantasy_pitchapi.py tests/test_pitchapi_team_matches.py
+      - name: Ejecutar pruebas de contrato
+        run: python -m unittest discover -s tests -p "test_*.py" -v
