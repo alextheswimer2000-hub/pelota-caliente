@@ -479,6 +479,13 @@ async function loadStandings(leagueId,leagueName){
  }
 }
 
+async function verifyRosterMembership(teamId,playerId){
+ const {data,error}=await db.from("team_players").select("id")
+  .eq("team_id",teamId).eq("player_id",playerId).maybeSingle();
+ if(error)throw error;
+ return !!data;
+}
+
 async function buyPlayer(row){
  if(!team||!row?.id)return;
  const teamId=team.id,playerId=row.player?.id||row.id,requestToken=competitionLoadToken,competitionSlug=competition,key="player:"+playerId;
@@ -493,11 +500,13 @@ async function buyPlayer(row){
  }catch(error){
   if(requestToken!==competitionLoadToken||team?.id!==teamId||competition!==competitionSlug)return;
   try{
-   await loadCompetition();
+   const isOwned=await verifyRosterMembership(teamId,playerId);
    if(requestToken!==competitionLoadToken||team?.id!==teamId||competition!==competitionSlug)return;
-   if(rosterRows.some(item=>String(item.player?.id)===String(playerId)))message("¡Fichaje completado! La conexión se interrumpió al recibir la confirmación, pero el jugador ya está en tu plantilla.");
-   else message("No se ha podido confirmar el fichaje. Tu plantilla se ha actualizado; comprueba el mercado antes de volver a intentarlo.");
-  }catch(refreshError){message("Se perdió la conexión durante el fichaje y no se pudo verificar el resultado. Recarga tu equipo antes de repetir la operación.");}
+   if(isOwned){
+    message("¡Fichaje confirmado en el servidor! Actualizando tu equipo…");
+    await loadCompetition();
+   }else message("El fichaje no aparece en tu plantilla. Comprueba el mercado y el presupuesto antes de volver a intentarlo.");
+  }catch(refreshError){message("No se pudo verificar el fichaje en el servidor. No repitas la operación todavía; recarga tu equipo cuando vuelva la conexión.");}
  }finally{busyTransfers.delete(key)}
 }
 async function sellPlayer(playerId){
@@ -514,11 +523,13 @@ async function sellPlayer(playerId){
  }catch(error){
   if(requestToken!==competitionLoadToken||team?.id!==teamId||competition!==competitionSlug)return;
   try{
-   await loadCompetition();
+   const isOwned=await verifyRosterMembership(teamId,playerId);
    if(requestToken!==competitionLoadToken||team?.id!==teamId||competition!==competitionSlug)return;
-   if(!rosterRows.some(item=>String(item.player?.id)===String(playerId)))message("Venta completada. La conexión perdió la confirmación, pero el jugador ya no está en tu plantilla y el presupuesto se ha sincronizado.");
-   else message("No se ha podido confirmar la venta. Tu plantilla se ha actualizado; comprueba el equipo antes de repetir la operación.");
-  }catch(refreshError){message("Se perdió la conexión durante la venta y no se pudo verificar el resultado. Recarga tu equipo antes de repetir la operación.");}
+   if(!isOwned){
+    message("¡Venta confirmada en el servidor! Actualizando tu equipo…");
+    await loadCompetition();
+   }else message("El jugador sigue en tu plantilla. Comprueba el presupuesto y el equipo antes de volver a intentarlo.");
+  }catch(refreshError){message("No se pudo verificar la venta en el servidor. No repitas la operación todavía; recarga tu equipo cuando vuelva la conexión.");}
  }finally{busyTransfers.delete(key)}
 }
 $("formationSelect").addEventListener("change",()=>{renderSquad();const tag=$("formationSelect").value;const label=$("pitchFormationLabel");if(label)label.textContent="ESQUEMA "+tag;saveTeamSettings()});$("tacticStyle").addEventListener("change",saveTactics);$("tacticIntensity").addEventListener("change",saveTactics);$("captainSelect").addEventListener("change",saveCaptain);$("marketSearch").addEventListener("input",renderMarket);$("positionFilter").addEventListener("change",renderMarket);$("marketSort").addEventListener("change",renderMarket);$("marketQuickFilters").addEventListener("click",e=>{const button=e.target.closest("[data-market-position]");if(!button)return;$("positionFilter").value=button.dataset.marketPosition;renderMarket()});$("clearMarketFilters").addEventListener("click",()=>{$("marketSearch").value="";$("positionFilter").value="";$("marketSort").value="featured";renderMarket();$("marketSearch").focus()});$("saveTeamName").addEventListener("click",async()=>{if(!team)return;const name=$("teamNameInput").value.trim();if(name.length<3){message("El nombre debe tener al menos 3 caracteres.");return}const {error}=await db.from("fantasy_teams").update({team_name:name}).eq("id",team.id);if(error){message("No se pudo guardar: "+error.message);return}team.team_name=name;message("Nombre de equipo actualizado.")});$("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-league]");if(!b)return;competition=b.dataset.league;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));team=null;marketRows=[];rosterRows=[];renderAll();if(session)loadCompetition()});
