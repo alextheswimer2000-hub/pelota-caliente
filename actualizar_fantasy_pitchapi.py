@@ -508,13 +508,22 @@ def sync_team_match_stats(slug: str, season_value: Any, finished: list[dict[str,
 
     # No volver a descargar el historial completo cada noche: consultamos los
     # partidos ya guardados y solo refrescamos los últimos siete días.
-    existing = supabase_request("career_club_match_stats", "GET", {
-        "select": "provider_match_id,provider_team_id,match_date",
-        "provider": "eq.pitchapi",
-        "competition_slug": f"eq.{slug}",
-        "season": f"eq.{season_label}",
-        "limit": "10000",
-    }) or []
+    # Paginar expresamente: el límite máximo de filas de PostgREST puede
+    # ser inferior a 10.000 aunque se solicite un limit mayor.
+    existing: list[dict[str, Any]] = []
+    page_size = 1000
+    for offset in range(0, 100000, page_size):
+        batch = supabase_request("career_club_match_stats", "GET", {
+            "select": "provider_match_id,provider_team_id,match_date",
+            "provider": "eq.pitchapi",
+            "competition_slug": f"eq.{slug}",
+            "season": f"eq.{season_label}",
+            "limit": str(page_size),
+            "offset": str(offset),
+        }) or []
+        existing.extend(batch)
+        if len(batch) < page_size:
+            break
     existing_dates: dict[str, set[str]] = {}
     existing_teams: dict[str, set[str]] = {}
     for row in existing:
