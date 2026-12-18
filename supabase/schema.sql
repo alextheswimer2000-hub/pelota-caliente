@@ -1071,3 +1071,9 @@ create trigger fantasy_points_recalculate_after_delete
 after delete on public.player_match_points
 referencing old table as old_rows
 for each statement execute function public.recalculate_fantasy_points_after_points_delete();
+
+ 
+create index if not exists team_players_player_id_idx
+  on public.team_players(player_id);
+create index if not exists league_members_team_id_idx
+  on public.league_members(team_id);
