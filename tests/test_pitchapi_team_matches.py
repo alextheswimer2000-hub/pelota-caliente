@@ -17,6 +17,10 @@ class CompetitionResolutionTests(unittest.TestCase):
         league = {"id": "l_3kyHLd", "name": "LaLiga Hypermotion", "country_code": "ESP"}
         self.assertEqual(sync.resolve_competition([league], "laliga2"), league)
 
+    def test_resolves_catalogue_slug_laliga2(self):
+        league = {"id": "l_3kyHLd", "name": "LaLiga2", "country_code": "ESP"}
+        self.assertEqual(sync.resolve_competition([league], "laliga2"), league)
+
     def test_resolves_efl_championship(self):
         league = {"id": "l_4DWyTT", "name": "Championship", "country_code": "ENG"}
         self.assertEqual(sync.resolve_competition([league], "championship"), league)
