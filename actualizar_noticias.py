@@ -10,20 +10,23 @@ from urllib.parse import urljoin, urlparse
 FUENTES = [
     {"medio":"Marca","url":"https://e00-marca.uecdn.es/rss/futbol/primera-division.xml","categoria":"laliga"},
     {"medio":"AS","url":"https://feeds.as.com/mrss-s/pages/as/site/as.com/section/futbol/portada/","categoria":"general"},
-    {"medio":"SPORT","url":"https://www.sport.es/es/rss/last-news/news.xml","categoria":"general"},
+    {"medio":"SPORT · Actualidad","url":"https://news.google.com/rss/search?q=site%3Asport.es%2Fes%2F+f%C3%BAtbol&hl=es&gl=ES&ceid=ES%3Aes","categoria":"general"},
     {"medio":"Mundo Deportivo","url":"https://www.mundodeportivo.com/rss/futbol.xml","categoria":"general"},
-    {"medio":"BBC Sport","url":"https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml","categoria":"premier"},
-    {"medio":"Sky Sports","url":"https://www.skysports.com/rss/11661","categoria":"premier"},
-    {"medio":"Marca Internacional","url":"https://e00-us-marca.uecdn.es/rss/soccer/premier-league.xml","categoria":"premier"},
+    {"medio":"BBC Sport · Fútbol","url":"https://feeds.bbci.co.uk/sport/football/rss.xml","categoria":"general"},
+    {"medio":"BBC Sport · Champions","url":"https://feeds.bbci.co.uk/sport/football/champions-league/rss.xml","categoria":"champions"},
+    {"medio":"BBC Sport · Fútbol europeo","url":"https://feeds.bbci.co.uk/sport/football/european/rss.xml","categoria":"general"},
+    {"medio":"BBC Sport · Premier League","url":"https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml","categoria":"premier"},
+    {"medio":"Sky Sports · Fútbol","url":"https://www.skysports.com/rss/11095","categoria":"general"},
+    {"medio":"The Guardian · Fútbol","url":"https://www.theguardian.com/football/rss","categoria":"general"},
+    {"medio":"ESPN · Fútbol","url":"https://news.google.com/rss/search?q=site%3Aespn.com%2Fsoccer&hl=en-US&gl=US&ceid=US%3Aen","categoria":"general"},
+    {"medio":"ESPN · NBA","url":"https://news.google.com/rss/search?q=site%3Aespn.com%2Fnba&hl=en-US&gl=US&ceid=US%3Aen","categoria":"nba"},
+    {"medio":"ESPN Deportes","url":"https://news.google.com/rss/search?q=site%3Aespndeportes.espn.com&hl=es&gl=ES&ceid=ES%3Aes","categoria":"deportes"},
     {"medio":"Olé","url":"https://www.ole.com.ar/rss/ultimas-noticias/","categoria":"argentina"},
     {"medio":"Liga MX","url":"https://e00-us-marca.uecdn.es/rss/soccer/liga-mx.xml","categoria":"ligamx"},
-    {"medio":"ESPN NBA","url":"https://www.espn.com/espn/rss/nba/news","categoria":"nba"},
-    {"medio":"ESPN Deportes","url":"https://www.espn.com/espn/rss/news","categoria":"deportes"},
     {"medio":"BBC Sport · Deportes","url":"https://feeds.bbci.co.uk/sport/rss.xml","categoria":"deportes"},
     {"medio":"BBC Sport · Baloncesto","url":"https://feeds.bbci.co.uk/sport/basketball/rss.xml","categoria":"baloncesto"},
     {"medio":"Eurohoops","url":"https://www.eurohoops.net/en/feed/","categoria":"baloncesto"},
     {"medio":"Fabrizio Romano (YouTube)","url":"https://www.youtube.com/feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng","categoria":"fichajes"},
-    {"medio":"Fabrizio Romano (Telegram)","url":"https://rsshub.app/telegram/channel/fabrizioromanotg","categoria":"fichajes"},
     {"medio":"Jijantes / Gerard Romero (YouTube)","url":"https://www.youtube.com/feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg","categoria":"general"}
 ]
 
@@ -180,36 +183,27 @@ def extraer_imagen(entrada, base_url):
 
 def clasificar(medio, titulo, enlace, categoria_base):
     texto = (medio + " " + titulo + " " + enlace).lower()
-
-    if categoria_base in ("premier", "argentina", "ligamx", "baloncesto", "nba", "deportes", "fichajes"):
-        return categoria_base
-
     reglas = [
-        ("fichajes", ["fichaje", "fichajes", "here we go", "transfer", "mercato"]),
-        ("champions", ["champions league", "liga de campeones", "uefa champions"]),
-        ("premier", ["premier league", "manchester city", "manchester united",
-                     "liverpool", "arsenal", "chelsea", "tottenham"]),
-        ("laliga", ["laliga", "la liga", "real madrid", "barcelona",
-                    "barça", "atlético de madrid", "atletico de madrid",
-                    "sevilla fc", "valencia cf", "real betis"]),
-        ("seriea", ["serie a", "inter de milan", "juventus", "ac milan",
-                    "napoles", "nápoles", "roma"]),
-        ("bundesliga", ["bundesliga", "bayern", "borussia dortmund",
-                        "bayer leverkusen"]),
+        ("champions", ["champions league", "liga de campeones", "uefa champions", "champions"]),
+        ("europa-league", ["europa league", "uefa europa"]),
+        ("conference", ["conference league"]),
+        ("premier", ["premier league", "manchester city", "manchester united", "liverpool", "arsenal", "chelsea", "tottenham"]),
+        ("laliga", ["laliga", "la liga", "real madrid", "barcelona", "barça", "atlético de madrid", "atletico de madrid", "sevilla fc", "valencia cf", "real betis"]),
+        ("seriea", ["serie a", "inter de milan", "juventus", "ac milan", "napoles", "nápoles", "roma"]),
+        ("bundesliga", ["bundesliga", "bayern", "borussia dortmund", "bayer leverkusen"]),
         ("ligue1", ["ligue 1", "paris saint-germain", "psg", "olympique"]),
-        ("argentina", ["liga argentina", "boca juniors", "river plate",
-                       "racing club", "independiente"]),
-        ("ligamx", ["liga mx", "club américa", "club america",
-                    "chivas", "tigres uanl", "monterrey"])
+        ("argentina", ["liga argentina", "boca juniors", "river plate", "racing club", "independiente"]),
+        ("ligamx", ["liga mx", "club américa", "club america", "chivas", "tigres uanl", "monterrey"]),
+        ("nba", ["nba", "basketball", "baloncesto"]),
+        ("fichajes", ["fichaje", "fichajes", "here we go", "transfer", "mercato"])
     ]
-
     for categoria, palabras in reglas:
         if any(palabra in texto for palabra in palabras):
             return categoria
-
+    if categoria_base and categoria_base != "general":
+        return categoria_base
     if "internacional" in texto or "mundial" in texto:
         return "internacional"
-
     return "general"
 
 
@@ -237,21 +231,20 @@ for fuente in FUENTES:
 
         contador = 0
 
-        for entrada in feed.entries[:15]:
+        for entrada in feed.entries[:30]:
             titulo = entrada.get("title", "").strip()
             enlace = entrada.get("link", "").strip()
 
             if not titulo or not enlace:
+                continue
+            if titulo_es_generico(titulo):
+                print(f"Titular genérico descartado en {medio}: {titulo}")
                 continue
 
             # Solo admitimos enlaces web normales y titulares con contenido.
             destino = urlparse(enlace)
             if destino.scheme not in ("http", "https") or not destino.netloc:
                 continue
-            if titulo_es_generico(titulo):
-                print(f"Titular genérico descartado en {medio}: {titulo}")
-                continue
-
             if enlace in vistos:
                 continue
 
