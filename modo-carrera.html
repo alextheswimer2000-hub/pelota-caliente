@@ -401,7 +401,7 @@ body{background:#0b0d12;color:#f5f7fb;font-family:'DM Sans',sans-serif}
   <div class="panel-head"><div><h2 id="workspaceTitle">DESPACHO DEL CLUB</h2><span class="panel-kicker" id="workspaceSubtitle">TU PROYECTO DEPORTIVO</span></div><button class="btn secondary" id="closeWorkspace">CERRAR</button></div>
   <div id="careerClubHeader" class="career-club-header" aria-live="polite"></div>
   <div class="workspace-tabs" id="workspaceTabs">
-   <button class="active" data-tab="overview">RESUMEN</button><button data-tab="inbox">DESPACHO</button><button data-tab="planner">PLANIFICADOR</button><button data-tab="squad">PLANTILLA</button><button data-tab="academy">CANTERA</button><button data-tab="facilities">INSTALACIONES</button><button data-tab="contracts">CONTRATOS</button><button data-tab="calendar">CALENDARIO DE PARTIDA</button><button data-tab="tactics">TÁCTICAS</button><button data-tab="market">MERCADO</button><button data-tab="league">CLASIFICACIÓN</button><button data-tab="challenge">DESAFÍO</button><button data-tab="training">ENTRENAMIENTO</button>
+   <button class="active" data-tab="overview">RESUMEN</button><button data-tab="inbox">DESPACHO</button><button data-tab="planner">PLANIFICADOR</button><button data-tab="squad">PLANTILLA</button><button data-tab="academy">CANTERA</button><button data-tab="facilities">INSTALACIONES</button><button data-tab="contracts">CONTRATOS</button><button data-tab="calendar">CALENDARIO DE PARTIDA</button><button data-tab="tactics">TÁCTICAS</button><button data-tab="market">MERCADO</button><button data-tab="league">CLASIFICACIÓN</button><button data-tab="stats">ESTADÍSTICAS</button><button data-tab="challenge">DESAFÍO</button><button data-tab="training">ENTRENAMIENTO</button>
   </div>
   <div id="workspaceContent" class="management-workspace"></div>
  </section>
@@ -1015,6 +1015,17 @@ async function renderWorkspaceTab(tab){
    '</tbody></table></div>'+
    (c.offers.length?'<h3>HISTORIAL DE NEGOCIACIONES</h3>'+c.offers.map(o=>'<p class="workspace-note">'+escapeHtml(playersById.get(o.player_id)?.player_name||"Jugador")+' · '+formatMoney(o.fee)+' · '+escapeHtml(o.status.toUpperCase())+'</p>').join(""):"");
   content.querySelector(".workspace-table tbody").addEventListener("click",event=>{const button=event.target.closest("[data-offer]");if(button)makeTransferOffer(button.dataset.offer);});
+ }else if(tab==="stats"){
+  const seasonKey=String(c.save.current_season||c.save.season||"Temporada actual");
+  const seasonPlayers=c.players.map(player=>({player,stats:(player.development?.careerStats||[]).find(row=>row.season===seasonKey)})).filter(row=>row.stats);
+  const leaders=(key,min=0)=>seasonPlayers.filter(row=>Number(row.stats[key]||0)>=min).sort((a,b)=>Number(b.stats[key]||0)-Number(a.stats[key]||0)||Number(b.stats.appearances||0)-Number(a.stats.appearances||0)).slice(0,10);
+  const table=(rows,key,format=value=>value)=>rows.length?'<div class="workspace-scroll"><table class="workspace-table"><thead><tr><th>#</th><th>JUGADOR</th><th>CLUB</th><th>PJ</th><th>REGISTRO</th></tr></thead><tbody>'+rows.map((row,i)=>'<tr><td>'+(i+1)+'</td><td><b>'+escapeHtml(row.player.player_name)+'</b></td><td>'+escapeHtml(clubById.get(row.player.club_id)?.club_name||"—")+'</td><td>'+(row.stats.appearances||0)+'</td><td class="rating">'+format(row.stats[key]||0)+'</td></tr>').join("")+'</tbody></table></div>':'<div class="empty">Todavía no hay estadísticas suficientes. Juega partidos para generar los primeros registros.</div>';
+  const scorers=leaders("goals"),assisters=leaders("assists"),ratings=leaders("average_rating",3);
+  content.innerHTML='<div class="panel-head"><div><h2>ESTADÍSTICAS DE LA COMPETICIÓN</h2><span class="panel-kicker">'+escapeHtml(seasonKey)+' · PARTIDOS DISPUTADOS EN EL MOTOR INTERACTIVO</span></div></div>'+
+   '<section class="panel"><div class="panel-head"><h2>🏆 PICHICHI</h2><span class="panel-kicker">MÁXIMOS GOLEADORES</span></div>'+table(scorers,"goals")+'</section>'+
+   '<section class="panel"><div class="panel-head"><h2>🎯 MÁXIMOS ASISTENTES</h2><span class="panel-kicker">ASISTENCIAS</span></div>'+table(assisters,"assists")+'</section>'+
+   '<section class="panel"><div class="panel-head"><h2>⭐ MEJORES VALORACIONES</h2><span class="panel-kicker">MÍNIMO 3 PARTIDOS</span></div>'+table(ratings,"average_rating",value=>Number(value).toFixed(2))+'</section>'+
+   '<p class="workspace-note">Las estadísticas individuales se registran en los partidos jugados con el motor interactivo. Los encuentros de jornada simulados automáticamente todavía no generan estadísticas individuales.</p>';
  }else if(tab==="league"){
   const rows=standings();
   content.innerHTML='<div class="panel-head"><h2>CLASIFICACIÓN</h2><span class="panel-kicker">'+escapeHtml(competitionLabel(c.save.settings?.competition_slug))+' · '+escapeHtml(c.save.current_season)+'</span></div>'+
@@ -1360,6 +1371,24 @@ async function finishInteractiveMatch(){
     if(error)throw new Error("No se pudo actualizar el estado y desarrollo de la plantilla: "+error.message);
     Object.assign(p,update);p.morale=morale;p.fitness=fitness;
    }));
+  }
+  for(const [clubId,roster] of (m.rostersByClub||new Map()).entries()){
+   if(clubId===m.userClub.id)continue;
+   for(let i=0;i<roster.length;i+=10){
+    await Promise.all(roster.slice(i,i+10).map(async player=>{
+     const development={...(player.development||{})},seasonKey=String(currentCareer.save.current_season||currentCareer.save.season||"Temporada actual"),seasonStats=[...(development.careerStats||[])],index=seasonStats.findIndex(row=>row.season===seasonKey);
+     const previous=index>=0?seasonStats[index]:{season:seasonKey,appearances:0,minutes:0,goals:0,assists:0,yellow_cards:0,average_rating:0};
+     const goals=m.events.filter(event=>event.type==="goal"&&event.playerId===player.id).length,assists=m.events.filter(event=>event.type==="goal"&&event.secondaryPlayerId===player.id).length,yellows=m.events.filter(event=>event.type==="yellow_card"&&event.playerId===player.id).length;
+     const teamWon=(clubId===m.home.id?m.homeGoals>m.awayGoals:m.awayGoals>m.homeGoals),teamDrawn=m.homeGoals===m.awayGoals;
+     const rating=Math.max(4,Math.min(10,6+(teamWon?.3:teamDrawn?.1:-.3)+goals*1.1+assists*.55)),appearances=Number(previous.appearances||0)+1;
+     const nextStats={season:seasonKey,appearances,minutes:Number(previous.minutes||0)+90,goals:Number(previous.goals||0)+goals,assists:Number(previous.assists||0)+assists,yellow_cards:Number(previous.yellow_cards||0)+yellows,average_rating:Number((((Number(previous.average_rating||0)*Number(previous.appearances||0))+rating)/appearances).toFixed(2))};
+     if(index>=0)seasonStats[index]=nextStats;else seasonStats.push(nextStats);
+     development.careerStats=seasonStats.slice(-12);
+     const {error}=await db.from("career_save_players").update({development}).eq("id",player.id).eq("save_id",currentCareer.save.id);
+     if(error)throw new Error("No se pudieron guardar las estadísticas de "+player.player_name+": "+error.message);
+     player.development=development;
+    }));
+   }
   }
   const simulated=await simulateOtherMatchesInRound(m.fixture,updateClub);
   const seasonTransition=await advanceSeasonIfComplete();
