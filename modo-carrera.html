@@ -507,6 +507,8 @@ const SUPABASE_KEY="sb_publishable_s1ArZIg0iegOt8P9fMtosQ_6mXC48ls";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
 let session=null;
+// Tokens para descartar respuestas antiguas cuando se solapan cargas.
+let savesLoadToken=0,competitionsLoadToken=0,careerOpenToken=0;
 let careerCompetitions=[],selectedCompetition=null,selectedClub=null,selectedSeason=null,selectedPlayers=[],selectedRatings={},availableClubs=[],currentCareer=null;
 function authMessage(t){$("authMsg").textContent=t}
 let pendingAuthEmail="";
@@ -549,7 +551,7 @@ $("resendConfirmation").addEventListener("click",async()=>{
  finally{button.disabled=false}
 });
 $("logout").addEventListener("click",async()=>{await db.auth.signOut()});
-db.auth.onAuthStateChange((_event,s)=>{session=s;renderAuth();if(s)setTimeout(()=>{loadSaves();loadCompetitions()},0);else{$("saveList").innerHTML='<div class="empty">Inicia sesión para ver y crear tus carreras.</div>';$("careerCompetition").disabled=true;$("careerClub").disabled=true;$("clubPreview").textContent="Inicia sesión para consultar las plantillas."}});
+db.auth.onAuthStateChange((_event,s)=>{session=s;savesLoadToken++;competitionsLoadToken++;careerOpenToken++;renderAuth();if(s)setTimeout(()=>{if(session?.user?.id===s.user.id){loadSaves();loadCompetitions()}},0);else{$("saveList").innerHTML='<div class="empty">Inicia sesión para ver y crear tus carreras.</div>';$("careerCompetition").disabled=true;$("careerClub").disabled=true;$("clubPreview").textContent="Inicia sesión para consultar las plantillas.";currentCareer=null;$("careerWorkspace").classList.add("hidden")}});
 function renderAuth(){
  $("authPanel").classList.toggle("hidden",!!session);
  $("accountPanel").classList.toggle("hidden",!session);
@@ -557,8 +559,10 @@ function renderAuth(){
 }
 async function loadSaves(){
  if(!session)return;
+ const requestToken=++savesLoadToken,userId=session.user.id;
  $("saveList").innerHTML='<div class="empty">Cargando tus partidas…</div>';
- const {data,error}=await db.from("career_saves").select("id,save_name,mode,start_season,current_season,game_date,status,difficulty,updated_at").eq("user_id",session.user.id).order("updated_at",{ascending:false});
+ const {data,error}=await db.from("career_saves").select("id,save_name,mode,start_season,current_season,game_date,status,difficulty,updated_at").eq("user_id",userId).order("updated_at",{ascending:false});
+ if(requestToken!==savesLoadToken||session?.user?.id!==userId)return;
  if(error){$("saveList").innerHTML='<div class="empty">No se pudieron cargar las partidas: '+escapeHtml(error.message)+'</div>';return}
  $("saveCount").textContent=(data||[]).length;
  $("saveList").replaceChildren();
@@ -578,9 +582,12 @@ async function loadSaves(){
 }
 function escapeHtml(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 async function loadCompetitions(){
+ const requestToken=++competitionsLoadToken,userId=session?.user?.id;
+ if(!userId)return;
  $("careerCompetition").disabled=true;$("careerClub").disabled=true;
  $("careerCompetition").replaceChildren(new Option("Cargando competiciones…",""));
  const {data,error}=await db.from("career_competitions").select("slug,name,country_code,tier,competition_type,active").order("tier",{ascending:true}).order("name");
+ if(requestToken!==competitionsLoadToken||session?.user?.id!==userId)return;
  if(error){$("careerCompetition").replaceChildren(new Option("Error al cargar competiciones",""));$("catalogMsg").textContent=error.message;return}
  careerCompetitions=data||[];
  $("careerCompetition").replaceChildren(new Option("Selecciona una competición",""));
@@ -853,9 +860,11 @@ async function loadAllCareerRows(table,saveId,orderColumn){
  return {data:rows,error:null};
 }
 async function openCareer(saveId){
+ const requestToken=++careerOpenToken;
  $("careerWorkspace").classList.remove("hidden");
  $("workspaceContent").innerHTML='<div class="empty">Abriendo el despacho y cargando los datos del club…</div>';
  const {data:save,error:saveError}=await db.from("career_saves").select("*").eq("id",saveId).single();
+ if(requestToken!==careerOpenToken)return;
  if(saveError){$("workspaceContent").textContent="No se pudo abrir la carrera: "+saveError.message;return}
  const [clubsResult,playersResult,fixturesResult,tacticsResult,offersResult]=await Promise.all([
   db.from("career_save_clubs").select("*").eq("save_id",saveId),
@@ -875,9 +884,11 @@ async function openCareer(saveId){
    .map(x=>({...x,save_id:saveId,competition_slug:slug,season:save.current_season}));
   if(generated.length){
    const {error:repairError}=await insertBatches("career_save_fixtures",generated,100).then(()=>({error:null})).catch(error=>({error}));
+   if(requestToken!==careerOpenToken)return;
    if(!repairError)loadedFixtures=generated;
   }
  }
+ if(requestToken!==careerOpenToken)return;
  currentCareer={save,clubs:clubsResult.data||[],players:playersResult.data||[],fixtures:loadedFixtures,tactics:tacticsResult.data||[],offers:offersResult.data||[],stats:[],statsLoaded:false};
  const sourceClubId=save.settings?.starting_club_id;
  currentCareer.managerClub=currentCareer.clubs.find(x=>x.source_club_id===sourceClubId)||currentCareer.clubs[0];
