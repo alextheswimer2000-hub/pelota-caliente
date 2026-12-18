@@ -279,6 +279,16 @@ footer{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
 .search-nav:hover{color:#17130d;filter:brightness(1.12);transform:translateY(-1px)}
 @media(max-width:720px){.header-quicklinks{padding-left:14px;padding-right:14px;gap:7px}.search-nav{padding:7px 11px;font-size:9px}}
 
+
+/* Filtros rápidos del buscador global */
+.global-search-filters{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0 4px}
+.global-search-filter{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:8px 12px;border:1px solid #3b4659;border-radius:20px;background:#171f2c;color:#b8c2d1;font-size:10px;font-weight:900;letter-spacing:.2px;cursor:pointer;transition:background .18s ease,border-color .18s ease,color .18s ease}
+.global-search-filter:hover{border-color:#e8b65b;color:#f5d28b}
+.global-search-filter.active{border-color:#e8b65b;background:linear-gradient(105deg,#f5d28b,#c28a3c);color:#17130d;box-shadow:0 4px 15px #e8b65b20}
+.global-result-group[hidden]{display:none!important}
+.global-search-status{line-height:1.55}
+@media(max-width:420px){.global-search-filters{gap:6px}.global-search-filter{min-height:32px;padding:7px 10px;font-size:9px}}
+
 </style></head>
 <body>
 <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -319,7 +329,8 @@ footer{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
 <section class="global-search" id="busqueda-global">
  <div class="global-search-heading"><div><div class="global-search-kicker">BUSCADOR DE PELOTA CALIENTE</div><h2>¿Qué quieres encontrar?</h2><p>Busca noticias, clubes y futbolistas en un solo sitio.</p></div><span class="global-search-icon">⌕</span></div>
  <div class="global-search-input"><span>⌕</span><input id="busqueda-global-input" type="search" placeholder="Ej. Mbappé, Real Madrid, fichajes..." aria-label="Buscar noticias, equipos y jugadores"><button id="busqueda-global-clear" type="button">Limpiar</button></div>
- <div id="busqueda-global-status" class="global-search-status">Escribe al menos dos letras para empezar.</div>
+ <div class="global-search-filters" role="group" aria-label="Filtrar resultados de búsqueda"><button type="button" class="global-search-filter active" data-search-filter="todos" aria-pressed="true">Todo</button><button type="button" class="global-search-filter" data-search-filter="noticias" aria-pressed="false">📰 Noticias</button><button type="button" class="global-search-filter" data-search-filter="equipos" aria-pressed="false">⚽ Equipos</button><button type="button" class="global-search-filter" data-search-filter="jugadores" aria-pressed="false">👤 Jugadores</button></div>
+ <div id="busqueda-global-status" class="global-search-status" aria-live="polite">Escribe al menos dos letras para empezar.</div>
  <div id="busqueda-global-results" class="global-search-results"></div>
 </section>
 <a class="games-feature" href="./juegos.html"><span>🎮</span><div><strong>Zona de juegos</strong><small>Modo Carrera · Fantasy · Basket Challenge</small></div><b>EXPLORAR JUEGOS →</b></a>
@@ -372,6 +383,7 @@ function globalSearchNode(tag,className,text){
 function globalSearchGroup(root,title,items,kind){
  if(!items.length)return;
  const group=globalSearchNode("section","global-result-group");
+ group.dataset.kind=kind.toLocaleLowerCase("es");
  group.append(globalSearchNode("h3","",title));
  const list=globalSearchNode("div","global-result-list");
  items.forEach(item=>{
@@ -409,7 +421,7 @@ async function runGlobalSearch(){
  try{
   const [catalog,news]=await Promise.all([
    searchGlobalCatalog(query),
-   Promise.resolve((window.__pelotaNoticias||[]).filter(n=>normalizeTeamText([n.titulo,n.resumen,n.medio].join(" ")).includes(normalized)).slice(0,8).map(n=>({title:n.titulo||"Noticia deportiva",detail:[n.medio,n.fecha?new Date(n.fecha).toLocaleDateString("es-ES"):""].filter(Boolean).join(" · "),href:safeLink(n.enlace),external:true})))
+   Promise.resolve((window.__pelotaNoticias||[]).map(n=>{const title=normalizeTeamText(n.titulo||""),body=normalizeTeamText([n.resumen,n.medio,n.competicion].filter(Boolean).join(" "));const tokens=normalized.split(" ").filter(Boolean);const hits=tokens.filter(token=>(title+" "+body).includes(token)).length;const score=(tokens.length&&tokens.every(token=>title.includes(token))?8:0)+tokens.reduce((sum,token)=>sum+(title.includes(token)?3:body.includes(token)?1:0),0);return {n,hits,score}}).filter(x=>x.hits>0).sort((a,b)=>b.score-a.score||(Date.parse(b.n.fecha)||0)-(Date.parse(a.n.fecha)||0)).slice(0,8).map(({n})=>({title:n.titulo||"Noticia deportiva",detail:[n.medio,n.competicion,n.fecha?new Date(n.fecha).toLocaleDateString("es-ES"):""].filter(Boolean).join(" · "),href:safeLink(n.enlace),external:true})))
   ]);
   if(sequence!==globalSearchSequence)return;
   const teamItems=catalog.teams.map(t=>({title:t.name,detail:[t.short_name,t.country_code].filter(Boolean).join(" · "),href:"./equipos.html?buscar="+encodeURIComponent(t.name)}));
@@ -418,7 +430,8 @@ async function runGlobalSearch(){
   globalSearchGroup(root,"Equipos",teamItems,"Equipos");
   globalSearchGroup(root,"Jugadores",playerItems,"Jugadores");
   const total=news.length+teamItems.length+playerItems.length;
-  status.textContent=total?total+" resultados encontrados.":"No encontramos coincidencias. Prueba con otro nombre.";
+  status.textContent=total?total+" resultados · "+news.length+" noticias, "+teamItems.length+" equipos y "+playerItems.length+" jugadores.":"No encontramos coincidencias. Prueba con otro nombre o revisa la categoría seleccionada.";
+  applyGlobalSearchFilter(document.querySelector(".global-search-filter.active")?.dataset.searchFilter||"todos");
  }catch(error){
   if(sequence!==globalSearchSequence)return;
   status.textContent="No se ha podido completar la búsqueda ahora mismo.";
@@ -429,6 +442,12 @@ const globalSearchInput=document.getElementById("busqueda-global-input");
 if(globalSearchInput)globalSearchInput.addEventListener("input",()=>{
  clearTimeout(globalSearchTimer);globalSearchTimer=setTimeout(runGlobalSearch,280);
 });
+function applyGlobalSearchFilter(filter){
+ document.querySelectorAll("#busqueda-global-results .global-result-group").forEach(group=>{group.hidden=filter!=="todos"&&group.dataset.kind!==filter});
+ document.querySelectorAll(".global-search-filter").forEach(button=>{const active=button.dataset.searchFilter===filter;button.classList.toggle("active",active);button.setAttribute("aria-pressed",String(active))});
+}
+document.querySelectorAll(".global-search-filter").forEach(button=>button.addEventListener("click",()=>applyGlobalSearchFilter(button.dataset.searchFilter)));
+
 const globalSearchClear=document.getElementById("busqueda-global-clear");
 if(globalSearchClear)globalSearchClear.addEventListener("click",()=>{
  const input=document.getElementById("busqueda-global-input");input.value="";globalSearchSequence++;
