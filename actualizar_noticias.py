@@ -133,7 +133,9 @@ def fecha_noticia(entrada):
             except Exception:
                 pass
 
-    return datetime.now(timezone.utc).isoformat()
+    # No inventamos una fecha actual: un RSS sin fecha no permite
+    # verificar la antigüedad de la noticia.
+    return None
 
 
 def url_imagen_valida(url):
@@ -284,6 +286,7 @@ noticias = []
 vistos = set()
 titulares_vistos = set()
 descartadas_duplicadas = 0
+descartadas_sin_fecha = 0
 estadisticas = []
 
 for fuente in FUENTES:
@@ -331,6 +334,11 @@ for fuente in FUENTES:
             destino = urlparse(enlace)
             if destino.scheme not in ("http", "https") or not destino.netloc:
                 continue
+            fecha = fecha_noticia(entrada)
+            if not fecha:
+                descartadas_sin_fecha += 1
+                continue
+
             clave = clave_titulo(titulo)
             if enlace in vistos or (clave and clave in titulares_vistos):
                 descartadas_duplicadas += 1
@@ -347,7 +355,7 @@ for fuente in FUENTES:
                 "resumen": limpiar_resumen(entrada),
                 "medio": medio,
                 "enlace": enlace,
-                "fecha": fecha_noticia(entrada),
+                "fecha": fecha,
                 "imagen": imagen,
                 "competicion": clasificar(
                     medio,
@@ -407,6 +415,7 @@ datos = {
         1 for noticia in noticias if noticia["imagen"]
     ),
     "duplicados_descartados": descartadas_duplicadas,
+    "sin_fecha_descartadas": descartadas_sin_fecha,
     "fuentes": estadisticas,
     "noticias": noticias
 }
@@ -417,4 +426,5 @@ with open("noticias.json", "w", encoding="utf-8") as archivo:
 print("--------------------------------")
 print(f"Total de noticias: {len(noticias)}")
 print(f"Noticias con fotografía: {datos['total_con_imagen']}")
+print(f"Noticias descartadas por no tener fecha verificable: {descartadas_sin_fecha}")
 print("--------------------------------")
