@@ -1,0 +1,66 @@
+name: Validar Basket Arena
+on:
+  push:
+    paths:
+      - "basket-arena.html"
+      - ".github/workflows/validar-basket-arena.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validar-interfaz:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Comprobar HTML e IDs
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+
+          class Checker(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.ids = set()
+                  self.duplicates = []
+                  self.scripts = []
+                  self.in_script = False
+                  self.script_type = ""
+                  self.buffer = []
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  element_id = attrs.get("id")
+                  if element_id:
+                      if element_id in self.ids:
+                          self.duplicates.append(element_id)
+                      self.ids.add(element_id)
+                  if tag == "script":
+                      self.in_script = True
+                      self.script_type = attrs.get("type", "").lower()
+                      self.buffer = []
+              def handle_data(self, data):
+                  if self.in_script and self.script_type not in ("application/ld+json", "application/json"):
+                      self.buffer.append(data)
+              def handle_endtag(self, tag):
+                  if tag == "script" and self.in_script:
+                      if "".join(self.buffer).strip():
+                          self.scripts.append("".join(self.buffer))
+                      self.in_script = False
+                      self.script_type = ""
+
+          parser = Checker()
+          parser.feed(Path("basket-arena.html").read_text(encoding="utf-8"))
+          if parser.duplicates:
+              raise SystemExit(f"basket-arena.html: IDs duplicados: {parser.duplicates}")
+          if not parser.scripts:
+              raise SystemExit("basket-arena.html: no se encontró JavaScript inline")
+          Path("/tmp/basket-inline.js").write_text("\n".join(parser.scripts), encoding="utf-8")
+          print(f"Basket Arena: {len(parser.ids)} IDs únicos; JavaScript extraído.")
+          PY
+      - name: Comprobar sintaxis JavaScript
+        run: node --check /tmp/basket-inline.js
