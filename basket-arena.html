@@ -278,12 +278,18 @@ window.addEventListener('blur',()=>{
 document.addEventListener('visibilitychange',()=>{
  if(document.hidden){
   if(drag){drag=null;if(running)drawCourt();}
+  // Detener el renderizado oculto para ahorrar batería y CPU.
+  if(raf){cancelAnimationFrame(raf);raf=0;}
   // No mantener un metrónomo de audio ejecutándose en segundo plano.
   if(musicTimer){clearInterval(musicTimer);musicTimer=null;musicEnabled=false;}
   $('musicToggle').textContent='♫ MÚSICA';
   $('musicToggle').classList.remove('on');
   $('musicToggle').setAttribute('aria-pressed','false');
   if(audioContext?.state==='running')audioContext.suspend().catch(()=>{});
+ }else if(running&&!raf){
+  // Reiniciar el reloj visual sin acumular el tiempo pasado en segundo plano.
+  last=performance.now();
+  raf=requestAnimationFrame(tick);
  }
 });
 canvas.addEventListener('pointerdown',e=>{
