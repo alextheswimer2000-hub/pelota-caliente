@@ -11,7 +11,8 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: publicar-datos-deportivos
+  # Bloqueo compartido con el recolector de noticias: todos publican en main.
+  group: publicar-datos-pelota-caliente
   cancel-in-progress: false
 jobs:
   actualizar:
