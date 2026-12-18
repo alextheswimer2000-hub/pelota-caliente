@@ -1,36 +1,74 @@
-/* Monedero de puntos de comunidad Pelota Caliente.
-   Solo suma tiempo con la página visible y actividad reciente del usuario. */
-(()=> {
+/* Monedero único de puntos de comunidad Pelota Caliente.
+   El servidor controla el tiempo activo, los límites y el histórico semanal. */
+(()=>{
  if(window.__pcPointsTracker)return;
  window.__pcPointsTracker=true;
  const URL="https://dhqyayfjthubyauxfndv.supabase.co";
  const KEY="sb_publishable_s1ArZIg0iegOt8P9fMtosQ_6mXC48ls";
+ const LEVELS=[
+  {min:0,name:"Canterano",icon:"🌱"},
+  {min:100,name:"Aficionado",icon:"⚽"},
+  {min:300,name:"Hincha",icon:"📣"},
+  {min:750,name:"Ultra",icon:"🔥"},
+  {min:1500,name:"Referente",icon:"⭐"},
+  {min:3000,name:"Leyenda",icon:"🏆"},
+  {min:6000,name:"Inmortal",icon:"👑"},
+  {min:10000,name:"Mito",icon:"💎"}
+ ];
  function boot(){
   if(!window.supabase?.createClient)return;
   const client=window.__pcSupabaseClient||(window.__pcSupabaseClient=window.supabase.createClient(URL,KEY));
   let userId=null,lastActivity=Date.now(),busy=false;
-  const paint=points=>{const el=document.getElementById("account-user-points");if(el)el.textContent=Number(points||0)+" PUNTOS";};
-  const refresh=async id=>{if(!id)return;const {data,error}=await client.from("user_point_wallets").select("points").eq("user_id",id).maybeSingle();if(!error)paint(data?.points||0);};
-  window.__pcRefreshPoints=()=>{if(userId){refresh(userId);heartbeat();}};
-  window.addEventListener("pelota:refresh-points",()=>window.__pcRefreshPoints?.());
+  const byId=id=>document.getElementById(id);
+  const paint=points=>{const el=byId("account-user-points");if(el)el.textContent=Number(points||0)+" PUNTOS";};
+  function renderProgress(data={}){
+   const points=Math.max(0,Number(data.points)||0);
+   const current=[...LEVELS].reverse().find(level=>points>=level.min)||LEVELS[0];
+   const index=LEVELS.findIndex(level=>level.min===current.min);
+   const next=LEVELS[index+1]||null;
+   const levelName=byId("community-level-name"),levelCaption=byId("community-level-caption"),levelTotal=byId("community-level-total");
+   const levelIcon=byId("community-progression")?.querySelector(".community-level-icon");
+   const levelBar=byId("community-level-bar"),levelProgress=byId("community-level-progress"),levelCurrent=byId("community-level-current"),levelNext=byId("community-level-next");
+   if(levelName)levelName.textContent=current.name;
+   if(levelCaption)levelCaption.textContent=next?"Sigue sumando para alcanzar el siguiente rango":"Has alcanzado el rango máximo";
+   if(levelIcon)levelIcon.textContent=current.icon;
+   if(levelTotal)levelTotal.textContent=points.toLocaleString("es-ES")+" pts";
+   const levelPct=next?Math.max(0,Math.min(100,(points-current.min)/(next.min-current.min)*100)):100;
+   if(levelBar)levelBar.style.width=levelPct+"%";
+   if(levelProgress)levelProgress.setAttribute("aria-valuenow",String(Math.round(levelPct)));
+   if(levelCurrent)levelCurrent.textContent=next?points.toLocaleString("es-ES")+" / "+next.min.toLocaleString("es-ES")+" puntos":"Nivel máximo";
+   if(levelNext)levelNext.textContent=next?"Siguiente: "+next.name:"Rango máximo";
+   const weekly=Math.max(0,Number(data.weekly_points)||0),goal=Math.max(1,Number(data.weekly_goal)||50);
+   const weeklyPct=Math.max(0,Math.min(100,weekly/goal*100));
+   const weeklyCount=byId("community-weekly-count"),weeklyBar=byId("community-weekly-bar"),weeklyProgress=byId("community-week-progress");
+   if(weeklyCount)weeklyCount.textContent=weekly.toLocaleString("es-ES")+" / "+goal.toLocaleString("es-ES")+" puntos";
+   if(weeklyBar)weeklyBar.style.width=weeklyPct+"%";
+   if(weeklyProgress){weeklyProgress.setAttribute("aria-valuemax",String(goal));weeklyProgress.setAttribute("aria-valuenow",String(Math.min(goal,weekly)));}
+   const daily=Math.max(0,Number(data.daily_points)||0),dailyLimit=Math.max(1,Number(data.daily_limit)||20),remaining=Math.max(0,Number(data.seconds_to_next_point)||0);
+   const dailyNote=byId("community-daily-note");
+   if(dailyNote)dailyNote.textContent=daily>=dailyLimit?"¡Límite diario alcanzado! Vuelve mañana para seguir sumando.":"Hoy: "+daily+" / "+dailyLimit+" puntos · "+Math.ceil(remaining/60)+" min aprox. para el siguiente punto.";
+   paint(points);
+  }
   const heartbeat=async()=>{
    if(!userId||busy||document.visibilityState!=="visible"||Date.now()-lastActivity>120000)return;
    busy=true;
    try{
     const {data,error}=await client.rpc("heartbeat_user_points");
     if(error)throw error;
-    paint(data.points);
-    if(Number(data.awarded)>0){
-     const el=document.getElementById("account-user-points");
+    renderProgress(data||{});
+    if(Number(data?.awarded)>0){
+     const el=byId("account-user-points");
      if(el){el.textContent="+"+data.awarded+" · "+data.points+" PUNTOS";el.classList.remove("point-earned");void el.offsetWidth;el.classList.add("point-earned");window.setTimeout(()=>paint(data.points),2200);}
     }
    }catch(error){console.warn("Puntos de comunidad:",error.message)}
    finally{busy=false;}
   };
+  window.__pcRefreshPoints=()=>{if(userId)heartbeat();};
+  window.addEventListener("pelota:refresh-points",()=>window.__pcRefreshPoints?.());
   ["pointerdown","keydown","scroll","touchstart"].forEach(name=>document.addEventListener(name,()=>{lastActivity=Date.now();},{passive:true}));
   document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")lastActivity=Date.now();});
-  client.auth.getSession().then(({data})=>{userId=data.session?.user?.id||null;if(userId){lastActivity=Date.now();refresh(userId);heartbeat();}});
-  client.auth.onAuthStateChange((_event,session)=>{userId=session?.user?.id||null;if(userId){lastActivity=Date.now();refresh(userId);heartbeat();}else paint(0);});
+  client.auth.getSession().then(({data})=>{userId=data.session?.user?.id||null;if(userId){lastActivity=Date.now();heartbeat();}else renderProgress({});});
+  client.auth.onAuthStateChange((_event,session)=>{userId=session?.user?.id||null;if(userId){lastActivity=Date.now();heartbeat();}else{paint(0);renderProgress({});}});
   window.setInterval(heartbeat,60000);
  }
  let bootRequested=false;
