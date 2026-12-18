@@ -72,7 +72,7 @@ returns jsonb language plpgsql security definer set search_path=''
 as $function$
 declare
  v_user uuid:=auth.uid(); v_start date:=date_trunc('month',(now() at time zone 'Europe/Madrid'))::date;
- v_prev date; v_rows jsonb:='[]'::jsonb; v_previous jsonb:='[]'::jsonb; v_history jsonb:='[]'::jsonb;
+ v_prev date; v_rows jsonb:='[]'::jsonb; v_previous jsonb:='[]'::jsonb; v_history jsonb:='[]'::jsonb; v_changes jsonb:='[]'::jsonb;
  v_my_rank integer; v_my_division text; v_my_rating integer; v_can_claim boolean:=false;
 begin
  if v_user is null then raise exception 'Inicia sesión para consultar la temporada ELO.'; end if;
@@ -118,11 +118,24 @@ begin
   where r.division_rank=1 and r.season_start<v_prev and r.season_start>=(v_start-interval '7 months')::date
   group by r.season_start
  ) h;
+ select coalesce(jsonb_agg(jsonb_build_object('username',p.username,'from',r.division,'to',x.division,
+  'rating',x.rating,'movement',case when
+   (case x.division when 'Bronce' then 1 when 'Plata' then 2 when 'Oro' then 3 when 'Platino' then 4 else 5 end)>
+   (case r.division when 'Bronce' then 1 when 'Plata' then 2 when 'Oro' then 3 when 'Platino' then 4 else 5 end)
+   then 'promotion' else 'relegation' end)
+  order by p.username),'[]'::jsonb)
+ into v_changes
+ from public.basketball_duel_elo_season_results r
+ join public.basketball_duel_ratings x on x.user_id=r.user_id
+ join public.profiles p on p.id=r.user_id
+ where r.season_start=v_prev and
+  r.division<>case when x.rating>=1700 then 'Élite' when x.rating>=1500 then 'Platino'
+   when x.rating>=1300 then 'Oro' when x.rating>=1100 then 'Plata' else 'Bronce' end;
  select exists(select 1 from public.basketball_duel_elo_season_results where season_start=v_prev and user_id=v_user and claimed_at is null) into v_can_claim;
  return jsonb_build_object('season_start',v_start,'season_end',((v_start+interval '1 month')::date-1),
   'season_label',to_char(v_start,'YYYY-MM'),'my_rank',v_my_rank,'my_division',v_my_division,'my_rating',v_my_rating,
   'leaderboard',v_rows,'previous_season_start',v_prev,'previous_season_label',to_char(v_prev,'YYYY-MM'),
-  'previous_podium',v_previous,'season_history',v_history,'can_claim_previous',v_can_claim);
+  'previous_podium',v_previous,'season_history',v_history,'division_changes',v_changes,'can_claim_previous',v_can_claim);
 end;$function$;
 revoke all on function public.basketball_duel_elo_season_status() from public,anon;
 grant execute on function public.basketball_duel_elo_season_status() to authenticated;
