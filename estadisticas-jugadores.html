@@ -9,7 +9,6 @@
 <div class="tabs" role="group" aria-label="Tipo de ranking"><button class="active" data-metric="goals">GOLEADORES</button><button data-metric="assists">ASISTENTES</button><button data-metric="minutes">MINUTOS</button><button data-metric="appearances">PARTIDOS</button><button data-metric="average_rating">VALORACIÓN</button><button data-metric="expected_goals">xG</button><button data-metric="matchstats.headers.tackles">ENTRADAS</button><button data-metric="recoveries">RECUPERACIONES</button><button data-metric="interceptions">INTERCEPCIONES</button><button data-metric="clearances">DESPEJES</button><button data-metric="accurate_passes">PASES PRECISOS</button><button data-metric="chances_created">OCASIONES</button></div>
 <section class="panel"><div class="panel-head"><h2 id="rankingTitle">Máximos goleadores</h2><small id="seasonLabel">Temporada 2026/2027</small></div><div class="table-wrap"><table><thead><tr><th>#</th><th>JUGADOR / EQUIPO</th><th>POS.</th><th class="num">PJ</th><th class="num">MIN</th><th class="num" id="valueHeading">GOLES</th></tr></thead><tbody id="rankingBody"><tr><td colspan="6" class="empty">Cargando estadísticas reales…</td></tr></tbody></table></div></section>
 <section class="round-panel"><div class="panel-head"><h2>Rendimiento por jornada / fecha</h2><small id="roundCount">Historial de partidos</small></div><div class="round-controls"><label>JORNADA / FECHA<select id="roundSelect"><option value="">Cargando fechas…</option></select></label><label>ORDENAR POR<select id="roundMetric"><option value="rating">Valoración</option><option value="goals">Goles</option><option value="assists">Asistencias</option><option value="minutes">Minutos</option><option value="expected_goals">xG</option><option value="expected_assists">xA</option></select></label></div><div class="table-wrap"><table style="min-width:560px"><thead><tr><th>#</th><th>JUGADOR</th><th class="num">MIN</th><th class="num">GOL</th><th class="num">ASI</th><th class="num">VAL.</th></tr></thead><tbody id="roundBody"><tr><td colspan="6" class="empty">Cargando historial…</td></tr></tbody></table></div><p class="round-note" id="roundNote">Ranking calculado con los registros de partido disponibles. Cuando el proveedor no informa una jornada oficial, se agrupa por fecha de encuentro. Los datos ausentes se muestran como —.</p></section>
-<section class="club-panel"><div class="panel-head"><h2>Ranking por equipos</h2><small id="clubCount">Temporada 2026/2027</small></div><div class="club-controls"><label>ORDENAR EQUIPOS POR<select id="clubMetric"><option value="goals">Goles</option><option value="assists">Asistencias</option><option value="average_player_rating">Valoración media</option><option value="expected_goals">xG</option><option value="expected_assists">xA</option><option value="player_minutes">Minutos acumulados</option><option value="player_appearances">Apariciones de jugadores</option></select></label></div><div class="table-wrap"><table style="min-width:620px"><thead><tr><th>#</th><th>EQUIPO</th><th class="num">JUG.</th><th class="num">PJ JUG.</th><th class="num">GOLES</th><th class="num">ASI</th><th class="num">VAL.</th></tr></thead><tbody id="clubBody"><tr><td colspan="7" class="empty">Cargando estadísticas de equipos…</td></tr></tbody></table></div><p class="club-note">Totales agregados a partir de las estadísticas individuales de los futbolistas vinculados actualmente a cada club. Si un jugador cambió de equipo durante la temporada, la atribución puede no representar su club en cada partido; no son estadísticas oficiales de equipo partido a partido.</p></section>
 <section class="compare"><h2>Comparador de futbolistas</h2><p>Elige dos jugadores de la competición seleccionada para comparar sus cifras de temporada.</p><div class="compare-grid"><select id="compareA" aria-label="Primer futbolista"><option value="">Selecciona el primer jugador</option></select><select id="compareB" aria-label="Segundo futbolista"><option value="">Selecciona el segundo jugador</option></select></div><div class="compare-results" id="compareResults"><div class="empty">Selecciona dos futbolistas para ver la comparación.</div></div></section>
 <div class="status" id="status" role="status">Conectando con la base de datos deportiva…</div><p class="source" id="source">Fuente: PitchAPI, estadísticas agregadas por competición y temporada. La cobertura depende de los partidos y métricas disponibles. La lista no equivale a una plantilla oficial completa.</p></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -18,47 +17,6 @@ const SUPABASE_URL="https://dhqyayfjthubyauxfndv.supabase.co",SUPABASE_KEY="sb_p
 const competitions={laliga:"LaLiga",laliga2:"LaLiga 2",premier:"Premier League",championship:"Championship",champions:"Champions League"},metricNames={goals:"Máximos goleadores",assists:"Máximos asistentes",minutes:"Más minutos",appearances:"Más partidos",average_rating:"Mejor valoración",expected_goals:"Mayor xG","matchstats.headers.tackles":"Más entradas",recoveries:"Más recuperaciones",interceptions:"Más intercepciones",clearances:"Más despejes",accurate_passes:"Más pases precisos",chances_created:"Más ocasiones creadas"},metricLabels={goals:"GOLES",assists:"ASISTENCIAS",minutes:"MINUTOS",appearances:"PARTIDOS",average_rating:"VALORACIÓN",expected_goals:"xG","matchstats.headers.tackles":"ENTRADAS",recoveries:"RECUPERACIONES",interceptions:"INTERCEPCIONES",clearances:"DESPEJES",accurate_passes:"PASES PRECISOS",chances_created:"OCASIONES"};
 let allRows=[],activeMetric="goals";
 let roundRows=[];
-let clubRows=[];
-async function loadClubRankings(){
- const comp=$("competition").value,body=$("clubBody");
- body.innerHTML='<tr><td colspan="7" class="empty">Consultando estadísticas agregadas por club…</td></tr>';
- const {data,error}=await db.from("career_club_season_comparison").select("club_id,club_name,club_short_name,logo_url,players_with_stats,player_appearances,player_minutes,goals,assists,expected_goals,expected_assists,average_player_rating,attribution_method").eq("competition_slug",comp).eq("season","2026/2027").range(0,499);
- if(error)throw error;
- clubRows=data||[];
- $("clubCount").textContent=clubRows.length+" equipos · Temporada 2026/2027";
- renderClubRanking();
-}
-function renderClubRanking(){
- const metric=$("clubMetric").value,body=$("clubBody");
- const rows=clubRows.filter(x=>x[metric]!==null&&x[metric]!==undefined).sort((a,b)=>Number(b[metric])-Number(a[metric])||a.club_name.localeCompare(b.club_name,"es"));
- body.replaceChildren();
- if(!rows.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=7;td.className="empty";td.textContent="No hay estadísticas de equipos disponibles para esta competición.";tr.append(td);body.append(tr);return}
- rows.forEach((club,index)=>{
-  const tr=document.createElement("tr"),rank=document.createElement("td");rank.className="rank";rank.textContent=index+1;tr.append(rank);
-  const name=document.createElement("td");
-  if(club.logo_url){const img=document.createElement("img");img.className="club-logo";img.src=club.logo_url;img.alt="";img.loading="lazy";img.onerror=()=>img.remove();name.append(img)}
-  const label=document.createElement("strong");label.textContent=club.club_name;name.append(label);tr.append(name);
-  [club.players_with_stats,club.player_appearances,club.goals,club.assists,club.average_player_rating].forEach(value=>{const td=document.createElement("td");td.className="num";td.textContent=fmt(value);tr.append(td)});
-  body.append(tr);
- });
-}
-
-const fmt=v=>v===null||v===undefined?"—":Number(v).toLocaleString("es-ES",{maximumFractionDigits:2});
-function setStatus(s,error=false){$("status").textContent=s;$("status").classList.toggle("error",error)}
-async function loadRoundRankings(){
- const comp=$("competition").value,root=$("roundBody"),selector=$("roundSelect");
- root.innerHTML='<tr><td colspan="6" class="empty">Consultando historial por partido…</td></tr>';
- const {data,error}=await db.from("career_player_match_rankings").select("player_id,player_name,competition_slug,season,match_date,round_label,minutes,goals,assists,rating,expected_goals,expected_assists,goals_rank,assists_rank,rating_rank").eq("competition_slug",comp).eq("season","2026/2027").order("match_date",{ascending:false}).range(0,4999);
- if(error)throw error;
- roundRows=data||[];
- const groups=[...new Map(roundRows.filter(x=>x.match_date).map(x=>[x.match_date,{value:x.match_date,label:x.round_label||new Date(x.match_date+"T00:00:00").toLocaleDateString("es-ES")+" · "+x.match_date}])).values()];
- selector.replaceChildren();
- if(!groups.length){selector.add(new Option("Sin fechas disponibles",""));root.innerHTML='<tr><td colspan="6" class="empty">Todavía no hay historial por partido para esta competición.</td></tr>';$("roundCount").textContent="Sin registros";return}
- groups.forEach(g=>selector.add(new Option(g.label,g.value)));
- selector.value=groups[0].value;
- $("roundCount").textContent=roundRows.length+" registros · "+groups.length+" fechas";
- renderRoundRanking();
-}
 function renderRoundRanking(){
  const date=$("roundSelect").value,metric=$("roundMetric").value,root=$("roundBody");
  const rankField=({goals:"goals_rank",assists:"assists_rank",rating:"rating_rank"})[metric];
@@ -108,10 +66,10 @@ async function load(){
  const latest=statsRes.data?.map(x=>x.source_updated_at).filter(Boolean).sort().at(-1);
  $("seasonLabel").textContent="Temporada 2026/2027";$("source").textContent="Fuente: PitchAPI · "+competitions[comp]+" · Temporada 2026/2027 · "+allRows.length+" registros de futbolistas"+(latest?" · Actualizado: "+new Date(latest).toLocaleString("es-ES"):"")+". Los datos ausentes no se estiman.";
  const defensiveCoverage=allRows.filter(x=>x.recoveries!==null&&x.recoveries!==undefined).length;$("source").textContent+=" Cobertura de estadísticas defensivas: "+defensiveCoverage+" de "+allRows.length+" futbolistas con registro en esta competición.";
- render();await loadRoundRankings();await loadClubRankings();setStatus("Estadísticas cargadas. Mostrando datos disponibles de "+competitions[comp]+".");
+ render();await loadRoundRankings();setStatus("Estadísticas cargadas. Mostrando datos disponibles de "+competitions[comp]+".");
 }
 $("competition").addEventListener("change",()=>load().catch(e=>setStatus("No se pudieron cargar los datos: "+e.message,true)));
-$("roundSelect").addEventListener("change",renderRoundRanking);$("roundMetric").addEventListener("change",renderRoundRanking);$("clubMetric").addEventListener("change",renderClubRanking);
+$("roundSelect").addEventListener("change",renderRoundRanking);$("roundMetric").addEventListener("change",renderRoundRanking);
 $("position").addEventListener("change",render);$("search").addEventListener("input",render);$("compareA").addEventListener("change",renderCompare);$("compareB").addEventListener("change",renderCompare);
 document.querySelectorAll("[data-metric]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-metric]").forEach(x=>x.classList.toggle("active",x===b));activeMetric=b.dataset.metric;render()}));
 load().catch(e=>setStatus("No se pudieron cargar las estadísticas: "+e.message,true));
