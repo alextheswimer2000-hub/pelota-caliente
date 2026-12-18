@@ -9,7 +9,8 @@
   let consent=read();
   const style=document.createElement("style");
   style.textContent=`
-    .pc-legal-links{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;padding:12px;font:12px Arial,sans-serif;color:#a2aaba}.pc-legal-links a{color:#ffbf47;text-decoration:underline}\n    #pc-cookie-banner,#pc-cookie-settings{position:fixed;z-index:99999;left:16px;right:16px;bottom:16px;max-width:760px;margin:auto;background:#141821;color:#f5f7fb;border:1px solid #39465b;border-radius:12px;box-shadow:0 16px 55px #0009;padding:18px;font:14px/1.5 Inter,Arial,sans-serif}
+    .pc-legal-links{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;padding:12px;font:12px Arial,sans-serif;color:#a2aaba}.pc-legal-links a{color:#ffbf47;text-decoration:underline}
+    #pc-cookie-banner,#pc-cookie-settings{position:fixed;z-index:99999;left:16px;right:16px;bottom:16px;max-width:760px;margin:auto;background:#141821;color:#f5f7fb;border:1px solid #39465b;border-radius:12px;box-shadow:0 16px 55px #0009;padding:18px;font:14px/1.5 Inter,Arial,sans-serif}
     #pc-cookie-banner h2,#pc-cookie-settings h2{font-size:17px;margin:0 0 7px;color:#ffbf47}
     #pc-cookie-banner p,#pc-cookie-settings p{margin:0 0 12px;color:#c4ccda}
     #pc-cookie-banner a,#pc-cookie-settings a{color:#ffbf47;text-decoration:underline}
