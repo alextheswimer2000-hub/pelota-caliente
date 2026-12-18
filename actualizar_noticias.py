@@ -190,6 +190,29 @@ def extraer_imagen(entrada, base_url):
     return None
 
 
+def clasificar_deporte(medio, titulo, enlace, categoria_base):
+    """Identifica el deporte del titular sin asumir que todo es fútbol."""
+    texto = " ".join((medio, titulo, enlace)).lower()
+    reglas = [
+        ("formula1", [r"formula 1", r"fórmula 1", r"\bf1\b", r"gran premio", r"colapinto", r"verstappen", r"leclerc", r"hamilton"]),
+        ("tenis", [r"\btenis\b", r"wimbledon", r"roland garros", r"us open", r"atp", r"wta", r"alcaraz", r"nadal"]),
+        ("baloncesto", [r"\bnba\b", r"\bwnba\b", r"euroleague", r"euroliga", r"acb", r"basketball", r"baloncesto"]),
+        ("ciclismo", [r"ciclismo", r"tour de france", r"vuelta a españa", r"giro de italia"]),
+        ("motor", [r"motogp", r"moto gp", r"rally", r"motorsport"]),
+        ("futbol", [r"fútbol", r"futbol", r"football", r"soccer", r"laliga", r"premier league", r"champions league"])
+    ]
+    for deporte, patrones in reglas:
+        if any(re.search(patron, texto) for patron in patrones):
+            return deporte
+    if categoria_base == "nba":
+        return "baloncesto"
+    if categoria_base == "baloncesto":
+        return "baloncesto"
+    if categoria_base in ("laliga", "champions", "premier", "seriea", "bundesliga", "ligue1", "europa-league", "conference", "argentina", "ligamx", "fichajes"):
+        return "futbol"
+    return "deportes"
+
+
 def clasificar(medio, titulo, enlace, categoria_base):
     texto = " ".join((medio, titulo, enlace)).lower()
     # La competición explícita tiene prioridad sobre los clubes mencionados.
@@ -299,7 +322,7 @@ for fuente in FUENTES:
                     enlace,
                     fuente["categoria"]
                 ),
-                "deporte": ("nba" if fuente["categoria"] == "nba" else "baloncesto" if fuente["categoria"] == "baloncesto" else "deportes" if fuente["categoria"] == "deportes" else "futbol"),
+                "deporte": clasificar_deporte(medio, titulo, enlace, fuente["categoria"]),
                 "tipo_contenido": "mercado_fichajes" if fuente["categoria"] == "fichajes" else "noticia"
             })
 
