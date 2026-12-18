@@ -60,4 +60,4 @@ Promise.all([readJson("./datos_deportivos.json"),readJson("./datos_futbol_espano
  if(spanishData?.ultima_actualizacion)updates.push("Fútbol español: "+new Date(spanishData.ultima_actualizacion).toLocaleString("es-ES"));
  $("updated").textContent="Actualizado · "+all.length+" partidos · "+updates.join(" | ")+(spanishData?.errores?.length?" · Algunas competiciones no han devuelto datos.":"");
  render();
-}).catch(e=>{$("updated").textContent=e.message;root.innerHTML='<div class="empty">Todavía no hay datos publicados. La página se completará cuando finalice la sincronización automática.</div>'});</script></body></html>
+}).catch(e=>{$("updated").textContent=e.message;root.innerHTML='<div class="empty">Todavía no hay datos publicados. La página se completará cuando finalice la sincronización automática.</div>'});</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./community-points.js"></script></body></html>
