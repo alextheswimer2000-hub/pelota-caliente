@@ -19,6 +19,13 @@ main{max-width:1220px;margin:auto;padding:24px 20px 60px}.hero{position:relative
 button,.card,.stat,.game-mini{transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease,filter .18s ease}
 button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}button:not(:disabled):active{transform:translateY(1px) scale(.985);filter:brightness(1.12)}.card{box-shadow:0 16px 42px #0003,inset 0 1px #ffffff08}.arena{box-shadow:0 20px 55px #0006}.mode:hover,.difficulty:hover:not(:disabled),.sound-toggle:hover{border-color:var(--gold);filter:brightness(1.12)}@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 @media(max-width:560px){.game-stats{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.game-mini{padding:7px 2px}.game-mini small{font-size:6px;letter-spacing:0}.game-mini strong{font-size:17px}.account{grid-template-columns:1fr}.account button{grid-column:span 1}.top{padding:0 13px}.brand{font-size:12px}.topright{gap:7px}.back{font-size:8px}main{padding:15px 11px 40px}.hero{padding:19px 17px}.hero:after{font-size:74px;bottom:-12px}.layout{gap:11px}.right{grid-template-columns:1fr}.right .leader-card{grid-column:auto}.card{padding:12px}.arena{padding:0}.stats{gap:5px}.stat{padding:8px 4px}.stat strong{font-size:23px}.mode,.difficulty{padding:8px 3px}.mode span,.difficulty span{font-size:16px}.canvas-bottom{padding:8px 10px}.canvas-bottom small{font-size:8px}}
+
+.court-select{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:9px 13px;background:#0d1929;border-top:1px solid #293b50}
+.court-select>span{font-size:8px;font-weight:1000;letter-spacing:1px;color:#8da5bf;margin-right:3px}
+.court-choice{border:1px solid #3a4b61;border-radius:7px;background:#111d2e;color:#b9c9dc;padding:7px 10px;font-size:8px;font-weight:1000;letter-spacing:.5px}
+.court-choice.active{border-color:#ffcf70;background:#3c301e;color:#ffe1a0;box-shadow:inset 0 0 0 1px #ffcf7044}
+.court-choice:disabled{opacity:.45}
+@media(max-width:540px){.court-select{gap:5px}.court-choice{flex:1;padding:8px 4px;font-size:7px}}
 </style></head>
 <body>
 <header><div class="top"><div class="brand">PELOTA <b>CALIENTE</b> <span style="color:#8193aa">/ BASKET ARENA</span></div><div class="topright"><a class="back" href="./juegos.html">← ZONA DE JUEGOS</a><div class="wallet">🪙 <span id="coinsTop">0</span></div></div></div></header>
@@ -30,6 +37,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}button:not
   <div class="arena-top"><strong>🏀 BASKET ARENA <span style="color:#8da5bf;font-size:9px"> / COURT 01</span></strong><div class="arena-tools"><button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false">🔇 EFECTOS</button><button class="sound-toggle" id="musicToggle" type="button" aria-pressed="false">♫ MÚSICA</button><span class="live" id="liveState">● LISTO PARA JUGAR</span></div></div>
   <div class="canvas-wrap"><canvas id="court" class="court" width="960" height="560" aria-label="Pista de baloncesto animada. Arrastra desde el balón hacia la canasta para lanzar."></canvas><div class="canvas-overlay" id="overlay"><div class="start-hint"><b>¡PREPARADO!</b>Inicia la partida y apunta a la canasta móvil.</div></div></div>
   <div class="canvas-bottom"><small id="tip">Arrastra para apuntar: verás la trayectoria antes de soltar.</small><small id="shotMeta">0% ACIERTO</small><small id="shotLabel">0 LANZAMIENTOS</small></div>
+  <div class="court-select" role="group" aria-label="Elegir escenario"><span>ESCENARIO</span><button type="button" data-court="arena" class="court-choice active">🏟️ PABELLÓN</button><button type="button" data-court="street" class="court-choice">🌆 STREET</button><button type="button" data-court="sunset" class="court-choice">🌅 ATARDECER</button></div>
  </div>
  <div class="card"><div class="cardhead"><h2>🏆 TU PROGRESO</h2><span class="tag" id="stageTag">NIVEL 1 · FÁCIL</span></div>
   <div class="stats"><div class="stat"><small>CANASTAS</small><strong id="score">0</strong></div><div class="stat"><small>TIEMPO</small><strong class="orange" id="time">30</strong></div><div class="stat"><small>OBJETIVO</small><strong class="gold" id="target">5</strong></div></div>
@@ -61,7 +69,7 @@ const canvas=$('court'),ctx=canvas.getContext('2d');
 const balls={classic:{name:'Clásico',cost:0,cls:'',color:'#dc792f'},flame:{name:'Llama',cost:35,cls:'flame',color:'#f36b2e'},neon:{name:'Neón',cost:60,cls:'neon',color:'#35d9bd'},galaxy:{name:'Galaxia',cost:100,cls:'galaxy',color:'#9363f4'},gold:{name:'Oro',cost:150,cls:'gold',color:'#e4b943'}};
 const levels=['easy','medium','hard'],labels={easy:'FÁCIL',medium:'MEDIO',hard:'DIFÍCIL'};
 let audioContext=null,soundEnabled=false,musicEnabled=false,musicTimer=null,musicStep=0;let tournament=null;
-let user=null,profile=null,mode=30,difficulty='easy',runId=null,score=0,shots=0,misses=0,streak=0,bestStreak=0,remaining=30,running=false,ball=null,drag=null,raf=0,last=0,timer=null,elapsed=0,particles=[],hoopX=665,hoopY=206,activeLeader='easy',leaderTime=30,selectedBall='classic',finishBusy=false,shotFeedback=null,ballTrail=[];
+let user=null,profile=null,mode=30,difficulty='easy',runId=null,score=0,shots=0,misses=0,streak=0,bestStreak=0,remaining=30,running=false,ball=null,drag=null,raf=0,last=0,timer=null,elapsed=0,particles=[],hoopX=665,hoopY=206,activeLeader='easy',leaderTime=30,selectedBall='classic',finishBusy=false,shotFeedback=null,ballTrail=[],courtStyle=localStorage.getItem('basketArenaCourt')||'arena';
 const startX=480,startY=492,gravity=1120,hoopW=104;
 function targetFor(diff=difficulty,seconds=mode){return ({easy:5,medium:8,hard:11}[diff])*(seconds/30);}
 function levelRank(x){return levels.indexOf(x)+1;}
@@ -96,13 +104,24 @@ function drawCourt(ts=performance.now()){
  hoopY=206+Math.sin(t*speed*.67)*({easy:3,medium:9,hard:16}[difficulty]);
  ctx.clearRect(0,0,w,h);
  // Gradas profundas, techo y focos de pabellón.
+ const palettes={
+  arena:{sky:['#07101d','#14283c','#1b2630','#080d13'],floor:['#c17b48','#b46c3d','#98552f','#603625'],accent:'#ff8b4e',label:'PABELLÓN'},
+  street:{sky:['#111b36','#35466b','#b46c55','#1a2030'],floor:['#626b77','#454f5e','#303a49','#1c2531'],accent:'#72d5ff',label:'STREET'},
+  sunset:{sky:['#2a164b','#a94e65','#f0a45f','#30243a'],floor:['#d18b58','#b66d4c','#8d4e45','#452c3b'],accent:'#ffd078',label:'ATARDECER'}
+ };
+ const palette=palettes[courtStyle]||palettes.arena;
  const bg=ctx.createLinearGradient(0,0,0,h);
- bg.addColorStop(0,'#07101d');bg.addColorStop(.38,'#14283c');bg.addColorStop(.62,'#1b2630');bg.addColorStop(1,'#080d13');
+ palette.sky.forEach((color,i)=>bg.addColorStop(i/3,color));
  ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
- ctx.fillStyle='#050a11';ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(w,0);ctx.lineTo(w,76);ctx.quadraticCurveTo(480,25,0,76);ctx.closePath();ctx.fill();
+ if(courtStyle==='street'){
+  for(let i=0;i<13;i++){const bw=38+(i*29)%55,bh=65+(i*47)%120,x=i*78-10;ctx.fillStyle=i%2?'#111b2dcc':'#202b42dd';ctx.fillRect(x,205-bh,bw,bh);for(let wy=218-bh;wy<195;wy+=18)for(let wx=x+8;wx<x+bw-5;wx+=14){ctx.fillStyle='#ffd88b55';ctx.fillRect(wx,wy,5,8);}}
+  ctx.fillStyle='#e7f2ff55';ctx.fillRect(0,260,w,3);
+ }else{
+  ctx.fillStyle='#050a11';ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(w,0);ctx.lineTo(w,76);ctx.quadraticCurveTo(480,25,0,76);ctx.closePath();ctx.fill();
+ }
  for(let i=0;i<5;i++){const x=75+i*205;const light=ctx.createRadialGradient(x,58,4,x,58,185);light.addColorStop(0,'#f4f7ff2d');light.addColorStop(.22,'#d7eaff14');light.addColorStop(1,'#d7eaff00');ctx.fillStyle=light;ctx.fillRect(x-185,0,370,270);ctx.fillStyle='#f8fbff';ctx.shadowColor='#d7eaff';ctx.shadowBlur=16;ctx.fillRect(x-26,36,52,5);ctx.shadowBlur=0;}
  // Estructura de gradas y público.
- for(let row=0;row<5;row++){
+ if(courtStyle!=='street')for(let row=0;row<5;row++){
   const y=95+row*34;
   ctx.fillStyle=row%2?'#111d2a':'#182737';ctx.fillRect(0,y,w,30);
   ctx.strokeStyle='#8296aa22';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,y+29);ctx.lineTo(w,y+29);ctx.stroke();
@@ -110,11 +129,11 @@ function drawCourt(ts=performance.now()){
  }
  // Marcador LED del pabellón.
  const led=ctx.createLinearGradient(0,0,w,0);led.addColorStop(0,'#b52f45');led.addColorStop(.5,'#253c52');led.addColorStop(1,'#b52f45');ctx.fillStyle=led;ctx.fillRect(0,265,w,12);
- ctx.fillStyle='#f7e7c2';ctx.font='900 9px DM Sans';ctx.textAlign='center';ctx.fillText('PELOTA CALIENTE  ·  BASKET ARENA',480,274);
+ ctx.fillStyle='#f7e7c2';ctx.font='900 9px DM Sans';ctx.textAlign='center';ctx.fillText('PELOTA CALIENTE  ·  '+palette.label,480,274);
  // Bruma de luz y reflejo del foco sobre la pista.
  const glow=ctx.createRadialGradient(hoopX+10,hoopY+45,10,hoopX+10,hoopY+45,280);glow.addColorStop(0,'#ffd58b28');glow.addColorStop(1,'#ffd58b00');ctx.fillStyle=glow;ctx.fillRect(0,270,w,h-270);
  // Suelo de madera en perspectiva.
- const floor=ctx.createLinearGradient(0,295,0,h);floor.addColorStop(0,'#c17b48');floor.addColorStop(.3,'#b46c3d');floor.addColorStop(.72,'#98552f');floor.addColorStop(1,'#603625');
+ const floor=ctx.createLinearGradient(0,295,0,h);palette.floor.forEach((color,i)=>floor.addColorStop(i/3,color));
  ctx.fillStyle=floor;ctx.beginPath();ctx.moveTo(0,296);ctx.lineTo(w,296);ctx.lineTo(w,h);ctx.lineTo(0,h);ctx.closePath();ctx.fill();
  // Tablones de parquet, vetas y barniz.
  for(let row=0;row<14;row++){
@@ -140,7 +159,7 @@ function drawCourt(ts=performance.now()){
  ctx.save();ctx.globalAlpha=.38;ctx.fillStyle='#ffffff';ctx.beginPath();ctx.moveTo(hoopX-38,hoopY-103);ctx.lineTo(hoopX-4,hoopY-103);ctx.lineTo(hoopX+28,hoopY-38);ctx.lineTo(hoopX+10,hoopY-38);ctx.closePath();ctx.fill();ctx.restore();
  ctx.strokeStyle='#f7f9fb';ctx.lineWidth=4;ctx.strokeRect(hoopX-12,hoopY-52,49,35);
  // Aro: elipse con grosor y sombra, unido al tablero.
- ctx.save();ctx.shadowColor='#ff894b';ctx.shadowBlur=17;ctx.strokeStyle='#7d351f';ctx.lineWidth=13;ctx.beginPath();ctx.ellipse(hoopX+12,hoopY+2,hoopW/2,13,0,0,Math.PI*2);ctx.stroke();ctx.strokeStyle='#ff8b4e';ctx.lineWidth=8;ctx.beginPath();ctx.ellipse(hoopX+12,hoopY,hoopW/2,12,0,0,Math.PI*2);ctx.stroke();ctx.restore();
+ ctx.save();ctx.shadowColor=palette.accent;ctx.shadowBlur=17;ctx.strokeStyle='#7d351f';ctx.lineWidth=13;ctx.beginPath();ctx.ellipse(hoopX+12,hoopY+2,hoopW/2,13,0,0,Math.PI*2);ctx.stroke();ctx.strokeStyle=palette.accent;ctx.lineWidth=8;ctx.beginPath();ctx.ellipse(hoopX+12,hoopY,hoopW/2,12,0,0,Math.PI*2);ctx.stroke();ctx.restore();
  // Red de nylon trenzada con malla romboidal.
  ctx.strokeStyle='#f8f6edcc';ctx.lineWidth=1.7;
  for(let i=0;i<=10;i++){const x=hoopX-hoopW/2+i*hoopW/10;const end=hoopX+12+(i-5)*4.5;ctx.beginPath();ctx.moveTo(x,hoopY+5);ctx.bezierCurveTo(x+2,hoopY+22,end-10,hoopY+42,end,hoopY+58);ctx.stroke();}
@@ -201,6 +220,7 @@ function renderShop(){const own=profile?.owned_balls||['classic'];$('shop').inne
 async function ballAction(id){if(!user){showStatus('Inicia sesión para comprar balones.','error');return;}const own=profile?.owned_balls||['classic'];let res;if(own.includes(id))res=await db.rpc('basketball_select_ball',{p_ball_id:id});else res=await db.rpc('basketball_buy_ball',{p_ball_id:id});if(res.error){showStatus(res.error.message,'error');return;}await loadProfile();showStatus('Balón '+balls[id].name+' seleccionado.','success');drawCourt();}
 async function loadLeaderboard(diff=activeLeader,seconds=leaderTime){activeLeader=diff;leaderTime=seconds;$('leaderboard').textContent='Cargando clasificación…';const {data,error}=await db.from('basketball_leaderboard').select('player_name,score,created_at').eq('difficulty',diff).eq('mode_seconds',seconds).order('score',{ascending:false}).order('created_at',{ascending:true}).limit(10);if(error){$('leaderboard').textContent='Clasificación no disponible: '+error.message;return;}if(!data?.length){$('leaderboard').textContent='Todavía no hay marcas en este nivel. ¡Sé el primero!';return;}$('leaderboard').innerHTML=data.map((r,i)=>'<div class="rank"><b>#'+(i+1)+'</b><span>'+escapeHtml(r.player_name)+'<br><small>'+new Date(r.created_at).toLocaleDateString('es-ES')+'</small></span><strong>'+r.score+' 🏀</strong></div>').join('');}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+document.querySelectorAll('[data-court]').forEach(b=>{b.classList.toggle('active',b.dataset.court===courtStyle);b.addEventListener('click',()=>{if(running)return;courtStyle=b.dataset.court;localStorage.setItem('basketArenaCourt',courtStyle);document.querySelectorAll('[data-court]').forEach(x=>{x.classList.toggle('active',x===b);x.disabled=running;});drawCourt();});});
 document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{if(running)return;mode=Number(b.dataset.mode);document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('active',x===b));remaining=mode;$('time').textContent=mode;$('target').textContent=targetFor();$('progressValue').textContent='0 / '+targetFor();$('progressBar').style.width='0%';}));
 document.querySelectorAll('[data-difficulty]').forEach(b=>b.addEventListener('click',()=>{if(running||b.disabled)return;difficulty=b.dataset.difficulty;renderDifficulty();$('progressValue').textContent='0 / '+targetFor();$('progressBar').style.width='0%';showStatus('Dificultad '+labels[difficulty]+' seleccionada. Objetivo: '+targetFor()+' canastas.');drawCourt();}));
 document.querySelectorAll('[data-leader]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-leader]').forEach(x=>x.classList.toggle('active',x===b));loadLeaderboard(b.dataset.leader,leaderTime);}));
