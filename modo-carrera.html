@@ -874,19 +874,24 @@ async function renderWorkspaceTab(tab){
   const messages=[];
   if(next){const opponent=clubById.get(next.home_club_id===club.id?next.away_club_id:next.home_club_id);messages.push({type:"PARTIDO",title:"Próximo compromiso",body:"Te enfrentas a "+(opponent?.club_name||"un rival")+" el "+new Date(next.kickoff_at).toLocaleDateString("es-ES")+". Prepara la alineación y revisa el estado físico.",tab:"tactics",priority:"high"});}
   const dateNow=new Date((c.save.game_date||new Date().toISOString().slice(0,10))+"T12:00:00Z");
-  const expiring=players.filter(p=>p.contract_until&&new Date(p.contract_until+"T00:00:00Z")<=new Date(dateNow.getTime()+180*86400000));
-  expiring.slice(0,6).forEach(p=>messages.push({type:"CONTRATOS",title:"Contrato próximo a vencer",body:p.player_name+" termina contrato el "+new Date(p.contract_until+"T00:00:00Z").toLocaleDateString("es-ES")+". Decide si renuevas o escuchas ofertas.",tab:"contracts",priority:"high"}));
-  const tired=players.filter(p=>Number(p.fitness??100)<55).sort((a,b)=>(a.fitness||0)-(b.fitness||0));
-  tired.slice(0,4).forEach(p=>messages.push({type:"FÍSICO",title:"Jugador con fatiga",body:p.player_name+" tiene "+Math.round(Number(p.fitness))+" puntos de forma física. Valora darle descanso.",tab:"squad",priority:"medium"}));
-  const unhappy=players.filter(p=>Number(p.morale??75)<45).sort((a,b)=>(a.morale||0)-(b.morale||0));
-  unhappy.slice(0,4).forEach(p=>messages.push({type:"VESTUARIO",title:"Moral baja",body:p.player_name+" atraviesa un momento anímico delicado. Revisa su situación en el equipo.",tab:"squad",priority:"medium"}));
+  const contractLimit=dateNow.getTime()+180*86400000,expiring=[],tired=[],unhappy=[];
+  for(const p of players){
+   if(p.contract_until&&new Date(p.contract_until+"T00:00:00Z").getTime()<=contractLimit&&expiring.length<6)expiring.push(p);
+   const fitness=Number(p.fitness??100),morale=Number(p.morale??75);
+   if(fitness<55)tired.push(p);
+   if(morale<45)unhappy.push(p);
+  }
+  expiring.forEach(p=>messages.push({type:"CONTRATOS",title:"Contrato próximo a vencer",body:p.player_name+" termina contrato el "+new Date(p.contract_until+"T00:00:00Z").toLocaleDateString("es-ES")+". Decide si renuevas o escuchas ofertas.",tab:"contracts",priority:"high"}));
+  tired.sort((a,b)=>(a.fitness||0)-(b.fitness||0)).slice(0,4).forEach(p=>messages.push({type:"FÍSICO",title:"Jugador con fatiga",body:p.player_name+" tiene "+Math.round(Number(p.fitness))+" puntos de forma física. Valora darle descanso.",tab:"squad",priority:"medium"}));
+  unhappy.sort((a,b)=>(a.morale||0)-(b.morale||0)).slice(0,4).forEach(p=>messages.push({type:"VESTUARIO",title:"Moral baja",body:p.player_name+" atraviesa un momento anímico delicado. Revisa su situación en el equipo.",tab:"squad",priority:"medium"}));
   if(Number(club.budget||0)<Math.max(250000,Number(challengeRulesFor(c.save.settings.challenge||{}).reward||0)*.15))messages.push({type:"ECONOMÍA",title:"Presupuesto bajo",body:"La tesorería está ajustada. Controla salarios y gastos antes de cerrar operaciones.",tab:"contracts",priority:"medium"});
   const ch=c.save.settings.challenge,last=ch?.last_result;
   if(ch?.active&&last)messages.push({type:"DIRECTIVA",title:last.success?"La directiva está satisfecha":"La directiva ha aplicado consecuencias",body:last.success?"Objetivos cumplidos. Recompensa: "+formatMoney(last.reward||0)+".":"Se ha registrado una sanción de "+formatMoney(last.penalty||0)+". La temporada continúa con nuevos objetivos.",tab:"challenge",priority:last.success?"low":"high"});
-  c.offers.slice(0,5).forEach(o=>messages.push({type:"MERCADO",title:"Movimiento en el mercado",body:(c.players.find(p=>p.id===o.player_id)?.player_name||"Un jugador")+" · "+formatMoney(o.fee)+" · "+String(o.status||"").toUpperCase()+".",tab:"market",priority:"low"}));
+  const playersById=new Map(c.players.map(p=>[p.id,p]));
+  c.offers.slice(0,5).forEach(o=>messages.push({type:"MERCADO",title:"Movimiento en el mercado",body:(playersById.get(o.player_id)?.player_name||"Un jugador")+" · "+formatMoney(o.fee)+" · "+String(o.status||"").toUpperCase()+".",tab:"market",priority:"low"}));
   if(!messages.length)messages.push({type:"CLUB",title:"Todo bajo control",body:"No hay asuntos urgentes. Puedes revisar la plantilla, preparar el siguiente partido o explorar el mercado.",tab:"overview",priority:"low"});
   content.innerHTML='<div class="panel-head"><h2>DESPACHO DEL CLUB</h2><span class="panel-kicker">'+messages.length+' AVISOS</span></div><p class="workspace-note">Centro de actividad: avisos automáticos de partidos, contratos, vestuario, economía y mercado.</p>'+messages.map(m=>'<article class="module" style="margin-bottom:8px"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><small style="letter-spacing:1px;color:#a8c9ae">'+m.type+'</small><small style="color:'+(m.priority==="high"?"#e5b27b":m.priority==="medium"?"#d6ce91":"#91bda0")+'">'+(m.priority==="high"?"PRIORIDAD ALTA":m.priority==="medium"?"REVISAR":"INFORMACIÓN")+'</small></div><b>'+escapeHtml(m.title)+'</b><p>'+escapeHtml(m.body)+'</p><button class="btn secondary" data-open-tab="'+m.tab+'">ABRIR SECCIÓN</button></article>').join("");
-  content.querySelectorAll("[data-open-tab]").forEach(b=>b.addEventListener("click",()=>renderWorkspaceTab(b.dataset.openTab)));
+  content.addEventListener("click",event=>{const button=event.target.closest("[data-open-tab]");if(button)renderWorkspaceTab(button.dataset.openTab);});
  }else if(tab==="planner"){
   const groups=[{key:"POR",label:"PORTEROS",match:p=>/POR|GK|PORTERO/i.test(p.position||""),target:2},{key:"DEF",label:"DEFENSAS",match:p=>/DFC|DF|DEF|CB|LD|LI/i.test(p.position||""),target:6},{key:"MID",label:"CENTROCAMPISTAS",match:p=>/MC|MCD|MCO|MD|MI|MED|MID/i.test(p.position||""),target:6},{key:"ATT",label:"DELANTEROS",match:p=>/DC|DEL|ED|EI|EXT|ST|FW/i.test(p.position||""),target:4}];
   const ordered=[...players].sort((a,b)=>(Number(b.current_overall)||0)-(Number(a.current_overall)||0));
