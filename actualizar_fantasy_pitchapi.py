@@ -453,6 +453,111 @@ def match_team_names(match: dict[str, Any]) -> dict[str, str]:
     return result
 
 
+
+def match_team_sides(match: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    """Devuelve los dos equipos exactamente como aparecen en el calendario del proveedor."""
+    result: dict[str, dict[str, Any]] = {}
+    for side, keys in {
+        "home": ("home_team", "homeTeam", "home"),
+        "away": ("away_team", "awayTeam", "away"),
+    }.items():
+        team = next((match.get(key) for key in keys if isinstance(match.get(key), dict)), {})
+        team_id = team.get("id") or team.get("team_id")
+        team_name = text_value(team.get("name") or team.get("short_name") or team.get("shortName"))
+        if team_id and team_name:
+            result[side] = {"id": str(team_id), "name": team_name}
+    return result
+
+
+def match_score(match: dict[str, Any], side: str) -> int | None:
+    direct = match.get("score_home" if side == "home" else "score_away")
+    score = match.get("score")
+    if direct is None and isinstance(score, dict):
+        direct = score.get("home" if side == "home" else "away")
+        if isinstance(direct, dict):
+            direct = direct.get("total") or direct.get("score")
+    try:
+        return int(direct) if direct is not None else None
+    except (TypeError, ValueError):
+        return None
+
+
+def sync_team_match_stats(slug: str, season_value: Any, finished: list[dict[str, Any]]) -> int:
+    """Guarda estadísticas de equipo del proveedor, separadas por cada partido y cada lado."""
+    clubs = supabase_request("career_clubs", "GET", {
+        "select": "id,provider_club_id",
+        "provider": "eq.pitchapi",
+    }) or []
+    club_ids = {str(x["provider_club_id"]): x["id"] for x in clubs if x.get("provider_club_id")}
+    season_label = str(season_value.get("name") or season_value.get("label") or season_value.get("season") or season_value) if isinstance(season_value, dict) else str(season_value)
+    saved_rows: list[dict[str, Any]] = []
+    skipped = 0
+
+    for match in finished:
+        match_id = match.get("id")
+        sides = match_team_sides(match)
+        if not match_id or len(sides) != 2:
+            skipped += 1
+            continue
+        team_stats = None
+        advanced_stats = None
+        try:
+            team_stats = pitch_get(f"/matches/{match_id}/stats")
+        except RuntimeError as exc:
+            print(f"Aviso: estadísticas de equipo no disponibles para {match_id}: {exc}")
+        try:
+            advanced_stats = pitch_get(f"/matches/{match_id}/advanced")
+        except RuntimeError as exc:
+            print(f"Aviso: analítica avanzada no disponible para {match_id}: {exc}")
+        if team_stats is None and advanced_stats is None:
+            skipped += 1
+            continue
+
+        stamp = match_timestamp(match)
+        match_date = stamp[:10] if stamp else str(match.get("date") or "")[:10] or None
+        for index, side in enumerate(("home", "away")):
+            own = sides[side]
+            opponent = sides["away" if side == "home" else "home"]
+            saved_rows.append({
+                "provider": "pitchapi",
+                "provider_match_id": str(match_id),
+                "provider_team_id": own["id"],
+                "club_id": club_ids.get(own["id"]),
+                "competition_slug": slug,
+                "season": season_label,
+                "match_date": match_date,
+                "round_label": match_round_label(match),
+                "team_side": side,
+                "team_name": own["name"],
+                "opponent_provider_team_id": opponent["id"],
+                "opponent_name": opponent["name"],
+                "score_for": match_score(match, side),
+                "score_against": match_score(match, "away" if side == "home" else "home"),
+                "match_status": str(match.get("status") or "finished"),
+                # Guardamos la respuesta original completa y el lado, sin reinterpretar
+                # porcentajes ni convertir formatos de presentación a cifras inventadas.
+                "team_stats": {"side": side, "response": team_stats} if team_stats is not None else {},
+                # PitchAPI documenta el orden home, away en el endpoint avanzado.
+                "advanced_stats": {
+                    "side": side,
+                    "side_index": index,
+                    "response": advanced_stats,
+                } if advanced_stats is not None else {},
+                "match_metadata": match,
+                "source": "PitchAPI",
+                "source_updated_at": datetime.now(timezone.utc).isoformat(),
+            })
+
+    for start in range(0, len(saved_rows), 100):
+        supabase_request(
+            "career_club_match_stats", "POST",
+            {"on_conflict": "provider,provider_match_id,provider_team_id"},
+            saved_rows[start:start + 100],
+            "resolution=merge-duplicates,return=minimal",
+        )
+    print(f"{slug}: {len(saved_rows)} registros de equipo/partido guardados; {skipped} partidos sin datos o identificadores completos.")
+    return len(saved_rows)
+
 def player_profile(player_id: str) -> dict[str, Any]:
     try:
         data = pitch_get(f"/players/{player_id}")
@@ -520,6 +625,7 @@ def main() -> None:
                 upcoming.append(match)
         finished.sort(key=lambda m: str(m.get("time_utc") or m.get("date") or ""), reverse=True)
         upcoming.sort(key=lambda m: str(m.get("time_utc") or m.get("date") or ""))
+        sync_team_match_stats(slug, season_value, finished)
         player_pool: dict[str, dict[str, Any]] = {}
         season_totals: dict[str, dict[str, Any]] = {}
 
