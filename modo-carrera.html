@@ -1467,10 +1467,27 @@ async function finishInteractiveMatch(){
   details:{text:e.text,home_score:m.homeGoals,away_score:m.awayGoals,engine:"pc-match-engine-2.0"}
  }));
  const decisionRows=m.decisions.map((d,index)=>({decision_key:"decision-"+index,save_id:currentCareer.save.id,fixture_id:m.fixture.id,minute:d.minute,decision_type:d.decision_type,prompt:d.prompt,options:d.options,selected_option:d.selected_option,applied_effects:d.applied_effects}));
- if(eventRows.length&&!m.eventsPersisted){const {error}=await db.from("career_save_match_events").upsert(eventRows,{onConflict:"fixture_id,event_key",ignoreDuplicates:true});if(error){m.finishing=false;await renderLiveMatch();alert("No se pudieron guardar los eventos del partido: "+error.message);return;}m.eventsPersisted=true;}
- if(decisionRows.length&&!m.decisionsPersisted){const {error}=await db.from("career_save_match_decisions").upsert(decisionRows,{onConflict:"fixture_id,decision_key",ignoreDuplicates:true});if(error){m.finishing=false;await renderLiveMatch();alert("No se pudieron guardar tus decisiones: "+error.message);return;}m.decisionsPersisted=true;}
- if(!m.fixturePersisted){const {error:fixtureError}=await db.from("career_save_fixtures").update({status:"finished",home_score:m.homeGoals,away_score:m.awayGoals,match_state:{engine:"pc-match-engine-2.0",decisions:m.decisions,events:m.events}}).eq("id",m.fixture.id);
- if(fixtureError){m.finishing=false;await renderLiveMatch();alert("No se pudo guardar el resultado: "+fixtureError.message);return;}m.fixturePersisted=true;}
+ if(eventRows.length&&!m.eventsPersisted){
+  try{
+   const {error}=await db.from("career_save_match_events").upsert(eventRows,{onConflict:"fixture_id,event_key",ignoreDuplicates:true});
+   if(error)throw error;
+   m.eventsPersisted=true;
+  }catch(error){m.finishing=false;await renderLiveMatch();alert("No se pudieron guardar los eventos del partido. Puedes reintentar sin duplicarlos: "+(error.message||"Error de conexión"));return;}
+ }
+ if(decisionRows.length&&!m.decisionsPersisted){
+  try{
+   const {error}=await db.from("career_save_match_decisions").upsert(decisionRows,{onConflict:"fixture_id,decision_key",ignoreDuplicates:true});
+   if(error)throw error;
+   m.decisionsPersisted=true;
+  }catch(error){m.finishing=false;await renderLiveMatch();alert("No se pudieron guardar tus decisiones. Puedes reintentarlo sin duplicarlas: "+(error.message||"Error de conexión"));return;}
+ }
+ if(!m.fixturePersisted){
+  try{
+   const {error:fixtureError}=await db.from("career_save_fixtures").update({status:"finished",home_score:m.homeGoals,away_score:m.awayGoals,match_state:{engine:"pc-match-engine-2.0",decisions:m.decisions,events:m.events}}).eq("id",m.fixture.id);
+   if(fixtureError)throw fixtureError;
+   m.fixturePersisted=true;
+  }catch(error){m.finishing=false;await renderLiveMatch();alert("No se pudo guardar el resultado. Puedes reintentar: "+(error.message||"Error de conexión"));return;}
+ }
  const updateClub=async(team,scored,conceded,fixtureId=m.fixture.id)=>{
   const isUserHome=team.id===m.userClub.id&&m.home.id===team.id;
   const infrastructure=getClubInfrastructure(currentCareer.managerClub.id);
