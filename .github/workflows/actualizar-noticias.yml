@@ -92,6 +92,10 @@ jobs:
             }
 
       - name: Guardar cambios
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: gemini-3.5-flash-lite
+          MAX_RESUMENES_IA: "6"
         run: |
           git config user.name "Pelota Caliente Bot"
           git config user.email "bot@users.noreply.github.com"
@@ -103,7 +107,8 @@ jobs:
             git fetch origin main
             git reset --hard origin/main
             python actualizar_noticias.py
-            git add noticias.json cola_editorial.json
+            python generar_resumenes_ia.py
+            git add noticias.json cola_editorial.json resumenes_editoriales.json
 
             if git diff --cached --quiet; then
               echo "No hay cambios que publicar."
