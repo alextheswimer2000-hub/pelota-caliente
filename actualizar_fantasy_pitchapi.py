@@ -24,6 +24,9 @@ COMPETITIONS = {
     "champions": {"names": ("uefa champions league", "champions league"), "country": ("uefa", "europe", ""), "country_codes": ("UEFA", "")},
     "laliga2": {"names": ("laliga2", "laliga hypermotion", "laliga 2", "segunda division", "segunda division española"), "country": ("spain", "españa"), "country_codes": ("ESP", "ES")},
     "championship": {"names": ("championship", "efl championship", "sky bet championship"), "country": ("england", "inglaterra"), "country_codes": ("ENG", "GB")},
+    "bundesliga": {"names": ("bundesliga", "1. bundesliga", "1 bundesliga", "german bundesliga"), "country": ("germany", "deutschland", "alemania"), "country_codes": ("GER", "DE")},
+    "seriea": {"names": ("serie a", "serie a enilive", "italian serie a"), "country": ("italy", "italia"), "country_codes": ("ITA", "IT")},
+    "ligue1": {"names": ("ligue 1", "ligue 1 mcdonald's", "ligue 1 mcdonalds", "french ligue 1"), "country": ("france", "francia"), "country_codes": ("FRA", "FR")},
 }
 POSITIONS = {
     "goalkeeper": "POR", "goal keeper": "POR", "keeper": "POR", "goalie": "POR",
@@ -205,6 +208,15 @@ def resolve_competition(catalogue: list[dict[str, Any]], slug: str) -> dict[str,
         elif slug == "championship":
             name_ok = name in ("championship", "efl championship", "sky bet championship")
             country_ok = country_code in ("ENG", "GB", "GBR") or country in ("england", "inglaterra", "united kingdom", "uk")
+        elif slug == "bundesliga":
+            name_ok = name in ("bundesliga", "1. bundesliga", "1 bundesliga", "german bundesliga")
+            country_ok = country_code in ("GER", "DE", "DEU") or country in ("germany", "deutschland", "alemania")
+        elif slug == "seriea":
+            name_ok = name in ("serie a", "serie a enilive", "italian serie a")
+            country_ok = country_code in ("ITA", "IT") or country in ("italy", "italia")
+        elif slug == "ligue1":
+            name_ok = name in ("ligue 1", "ligue 1 mcdonald's", "ligue 1 mcdonalds", "french ligue 1")
+            country_ok = country_code in ("FRA", "FR") or country in ("france", "francia")
         else:
             name_ok = name in ("uefa champions league", "champions league")
             country_ok = country_code == "UEFA" or country_code.startswith("INT") or country in ("uefa", "europe")
@@ -219,7 +231,7 @@ def resolve_competition(catalogue: list[dict[str, Any]], slug: str) -> dict[str,
     available = ", ".join(
         f"{text_value(x.get('name'))} [{text_value(x.get('country_code') or x.get('country'))}]"
         for x in catalogue
-        if any(term in text_value(x.get("name")).casefold() for term in ("laliga", "la liga", "premier", "champions"))
+        if any(term in text_value(x.get("name")).casefold() for term in ("laliga", "la liga", "premier", "champions", "bundesliga", "serie a", "ligue 1"))
     ) or "ninguna coincidencia relevante"
     raise RuntimeError(
         f"No se ha encontrado la competición principal exacta para {slug}. "
