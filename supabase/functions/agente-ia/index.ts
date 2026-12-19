@@ -33,6 +33,22 @@ const cors = (origin: string | null) => ({
   "Access-Control-Max-Age": "86400",
   "Vary": "Origin",
 });
+// IP del cliente sin fiarse de cabeceras que el cliente puede inventar:
+// probado en produccion (visitas, 2026-12-19) que cf-connecting-ip y
+// sb-forwarded-for las pone el borde de Supabase/Cloudflare y que la
+// ULTIMA entrada de x-forwarded-for coincide con cf-connecting-ip,
+// mientras la primera entrada y x-real-ip si las puede falsear quien
+// llama. Usar la primera dejaba rotar el limite por IP a voluntad si
+// faltaba cf-connecting-ip.
+function clientIp(req: Request): string {
+  const parts = (req.headers.get("x-forwarded-for") || "")
+    .split(",").map((s) => s.trim()).filter(Boolean);
+  const ip = req.headers.get("cf-connecting-ip")?.trim() ||
+    req.headers.get("sb-forwarded-for")?.trim() ||
+    parts[parts.length - 1] || "unknown";
+  return ip.length <= 64 && !/\s/.test(ip) ? ip : "unknown";
+}
+
 const reply = (body: unknown, status = 200, origin: string | null = null) =>
   new Response(JSON.stringify(body), {
     status,
@@ -898,7 +914,8 @@ Deno.serve(async (req: Request) => {
   const lineupIntent = /\b(alineacion|alineaciones|once titular|once inicial|convocatoria|convocados)\b/
     .test(padded(question));
   const footballStatsIntent = !basket && !gameIntent &&
-    (/\b(pichichi|maximo goleador|maximos goleadores|tabla de goleadores|goleadores de|maximo asistente|tabla de asistencias|trofeo zamora|porterias a cero|cuantos goles (lleva|tiene|ha marcado|marco)|goles lleva|cuantas asistencias|asistencias lleva|paradas de|cuantas paradas|tarjetas amarillas|tarjetas rojas|cuantas tarjetas|minutos jugados|cuantos minutos|posesion|tiros a puerta|tiros totales|xg|goles esperados|faltas cometidas|saques de esquina|corners|paradas del portero|asistencia al estadio|aforo del estadio|espectadores en el estadio|quien marco|quienes marcaron|goleadores del partido|autores de los goles)\b/
+    (/\bcampeon (de|del)\b.{0,30}\b(19|20)\d\d\b/.test(padded(question)) ||
+     /\b(pichichi|maximo goleador|maximos goleadores|tabla de goleadores|goleadores de|maximo asistente|tabla de asistencias|trofeo zamora|porterias a cero|cuantos goles (lleva|tiene|ha marcado|marco)|goles lleva|cuantas asistencias|asistencias lleva|paradas de|cuantas paradas|tarjetas amarillas|tarjetas rojas|cuantas tarjetas|minutos jugados|cuantos minutos|posesion|tiros a puerta|tiros totales|xg|goles esperados|faltas cometidas|saques de esquina|corners|paradas del portero|asistencia al estadio|aforo del estadio|espectadores en el estadio|quien marco|quienes marcaron|goleadores del partido|autores de los goles|autor del gol|quien metio|quien anoto|metio el gol|anoto el gol|marco el gol|goleador del partido|minuto del gol|en que minuto fue el gol|resultado al descanso|marcador al descanso|tiros del|disparos del|faltas del|tarjeta roja|expulsado en el partido|cuanta gente fue|cuanta gente habia|asistencia de publico|publico en el estadio|palmares|cuantas champions|cuantos titulos|cuantas ligas tiene|cuantas ligas ha ganado|cuantas copas|en que equipo juega|en que equipo esta|equipo actual de)\b/
       .test(padded(question)) ||
      // En Fantasy/Carrera, "que alineacion pongo" es consejo de
      // juego, no pedir el once real de un equipo.
@@ -925,7 +942,7 @@ Deno.serve(async (req: Request) => {
   const noDataIntent = !gameIntent && !basketNewsIntent &&
     (/\b(que canal|en que canal|a que canal|donde (lo )?(veo|ver|echan|dan|televisan)|donde se (ve|puede ver)|televisado|por la tele|en abierto|entradas?|precio de las entradas|comprar entradas|taquilla|quien arbitra|quien es el arbitro|arbitro del|colegiado del|var del partido|cuotas?|apostar|apuestas?|casa de apuestas|que tiempo hara|tiempo que hara|clima del partido|llovera|hara frio|hara calor)\b/
       .test(padded(question)) ||
-     (/\b(lesionados|bajas|sancionados|apercibidos|parte medico|clausula|salario|sueldo|valor de mercado|cuanto vale|contrato hasta|cuando acaba su contrato|edad de|que edad|edad tiene|cuantos anos tiene|telefono de|numero de telefono|whatsapp de|correo electronico de|email de|direccion de su casa|donde vive|datos personales)\b/
+     (/\b(lesionados|bajas|sancionados|apercibidos|parte medico|clausula|salario|sueldo|valor de mercado|cuanto vale|contrato hasta|cuando acaba su contrato|edad de|que edad|edad tiene|cuantos anos tiene|altura de|cuanto mide|peso de|cuanto pesa|fecha de nacimiento|cuando nacio|telefono de|numero de telefono|whatsapp de|correo electronico de|email de|direccion de su casa|donde vive|datos personales)\b/
       .test(padded(question)) && page !== "fantasy.html" && page !== "modo-carrera.html"));
   if (noDataIntent) {
     const answer = "Ese dato no lo tengo en Pelota Caliente ahora mismo: no traigo canal de TV, entradas, arbitro, cuotas de apuestas, prevision del tiempo, parte de lesionados o sancionados ni clausulas, salarios, valores de mercado o datos personales de nadie, asi que no te lo invento. Preguntame por noticias, partidos, clasificaciones, tu Fantasy o la porra, o mira Marcadores para el horario.";
@@ -986,8 +1003,7 @@ Deno.serve(async (req: Request) => {
   }
 
   if (!admin) return reply({ error: "Servicio temporalmente no disponible." }, 503, origin);
-  const ip = req.headers.get("cf-connecting-ip") || req.headers.get("x-real-ip") ||
-    req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+  const ip = clientIp(req);
   // La agenda (hoy + mañana, el bloque más grande) solo entra si la
   // pregunta va de partidos, horarios o consejo de porra/Fantasy:
   // "¿cómo va LaLiga?" no la necesita y cada token es latencia.

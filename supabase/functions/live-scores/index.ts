@@ -20,6 +20,22 @@ const admin = SUPABASE_URL && SECRET_KEY
   ? createClient(SUPABASE_URL, SECRET_KEY, { auth: { persistSession: false, autoRefreshToken: false } })
   : null;
 
+// IP del cliente sin fiarse de cabeceras que el cliente puede inventar:
+// probado en produccion (visitas, 2026-12-19) que cf-connecting-ip y
+// sb-forwarded-for las pone el borde de Supabase/Cloudflare y que la
+// ULTIMA entrada de x-forwarded-for coincide con cf-connecting-ip,
+// mientras la primera entrada y x-real-ip si las puede falsear quien
+// llama. Usar la primera dejaba rotar el limite por IP a voluntad si
+// faltaba cf-connecting-ip.
+function clientIp(req: Request): string {
+  const parts = (req.headers.get("x-forwarded-for") || "")
+    .split(",").map((s) => s.trim()).filter(Boolean);
+  const ip = req.headers.get("cf-connecting-ip")?.trim() ||
+    req.headers.get("sb-forwarded-for")?.trim() ||
+    parts[parts.length - 1] || "unknown";
+  return ip.length <= 64 && !/\s/.test(ip) ? ip : "unknown";
+}
+
 function reply(body: unknown, status = 200, origin: string | null = null, cacheControl = "no-store", extraHeaders: Record<string, string> = {}) {
   return new Response(JSON.stringify(body), {
     status,
@@ -82,7 +98,7 @@ Deno.serve(async (req: Request) => {
   if (!Number.isFinite(parsedDate.getTime()) || parsedDate.toISOString().slice(0, 10) !== date) return reply({ error: "La fecha indicada no existe." }, 400, origin);
   if (fixtureId && !/^\d{1,12}$/.test(fixtureId)) return reply({ error: "Identificador de partido no válido." }, 400, origin);
 
-  const ip = req.headers.get("cf-connecting-ip") || req.headers.get("x-real-ip") || req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+  const ip = clientIp(req);
   const ipHash = await digest(ip);
   const ipLimit = await admin.rpc("consume_live_scores_rate_limit", { p_key: `ip:${ipHash}`, p_limit: 120, p_window_seconds: 60 });
   if (ipLimit.error) {
