@@ -10,3 +10,15 @@
   #pcSiteNav a{font-size:11px}
   #pcSiteNav a.active{background:#ffbf4714}
 }
+
+/* Tanda tras PR #195 (SW v59): la barra crece con el safe-area
+   (iPhone: +34px) pero el respiro del body era fijo 76px, asi que el
+   pie quedaba tapado bajo la barra en la app instalada. Y el boton
+   fijo de cookies (izquierda, bottom 84px, z-index 99998) caia justo
+   sobre el boton de menu (bottom 92px) y el lanzador del chat:
+   el menu no se podia tocar en movil. Sube por encima de ambos. */
+@media(max-width:820px){
+  body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+  body .pc-cookie-settings-trigger{
+    bottom:calc(152px + env(safe-area-inset-bottom,0px))}
+}

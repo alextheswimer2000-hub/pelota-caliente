@@ -1,4 +1,8 @@
-/* v58: boton de menu sin solapar el logo en ninguna pagina (reserva
+/* v59: precache de porra.html (shortcut del manifest: sin red abria
+   la 404), precache y refrescos en segundo plano con prioridad baja
+   (no compiten con datos/fotos de la primera pantalla), barra
+   inferior sin tapar el pie con safe-area y pila de botones fijos
+   de la izquierda sin solaparse (cookies/chat/menu). v58: boton de menu sin solapar el logo en ninguna pagina (reserva
    compartida en navegacion.css, en movil abajo como la portada),
    icono maskable a sangre completa (icon-maskable.svg), precache de
    las pestanas de la barra inferior (clasificaciones/juegos) y sin
@@ -17,7 +21,7 @@
    comprobacion de sw.js nunca sale de la cache HTTP, asi la app
    instalada deja de quedarse dias en una version vieja (rejilla
    de portada y cabecera incluidas). */
-const CACHE_NAME = "pelota-caliente-v58";
+const CACHE_NAME = "pelota-caliente-v59";
 /* Precache minimo: solo la portada y lo imprescindible para abrirla sin red.
    El resto de paginas se guarda en cache al visitarlas (navegacion network-first),
    para no descargar juegos enteros en la primera visita desde el movil. */
@@ -36,6 +40,9 @@ const APP_SHELL = [
      (460 KB); se guarda al visitarla. */
   "./clasificaciones.html",
   "./juegos.html",
+  /* Porra es shortcut del manifest (27 KB): sin red el acceso directo
+     de la app instalada abria la 404 en vez de la porra. */
+  "./porra.html",
   "./manifest.json",
   "./icon.svg",
   "./icon-maskable.svg",
@@ -342,8 +349,12 @@ self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then(async (cache) => {
+        /* priority:"low": el precache (~430 KB) no debe competir en
+           la primera visita con noticias/marcadores ni con las fotos
+           de la primera pantalla; donde no se soporta, se ignora. */
         const add = (url) => cache.add(new Request(
-          new URL(url, self.location.href), { cache: "reload" }));
+          new URL(url, self.location.href),
+          { cache: "reload", priority: "low" }));
         const results = await Promise.allSettled(APP_SHELL.map(add));
         /* Un fallo suelto (red movil que parpadea al instalar) dejaba
            la PWA sin esa pieza offline para siempre: un reintento de
@@ -401,7 +412,7 @@ self.addEventListener("fetch", (event) => {
       event.respondWith((async () => {
         const cached = await caches.match(key);
         if (cached && cacheAgeMs(cached) < SLOW_DATA_FRESH_MS) return cached;
-        const refresh = fetch(request)
+        const refresh = fetch(request, { priority: "low" })
           .then((response) => storeResponse(key, response))
           .catch(() => null);
         event.waitUntil(refresh);
@@ -462,7 +473,7 @@ self.addEventListener("fetch", (event) => {
     const isMedia = /\.(?:png|jpe?g|gif|webp|avif|svg|ico|woff2?|ttf)$/i.test(url.pathname);
     const freshMs = isMedia ? 7 * 24 * 60 * 60 * 1000 : 10 * 60 * 1000;
     if (cached && cacheAgeMs(cached) < freshMs) return cached;
-    const refresh = fetch(request)
+    const refresh = fetch(request, { priority: "low" })
       .then((response) => storeResponse(key, response))
       .catch(() => null);
     event.waitUntil(refresh);

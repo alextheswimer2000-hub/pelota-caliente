@@ -54,3 +54,12 @@
 /* Con el drawer abierto el fondo no se desplaza (navegacion.js pone
    la clase): en móvil el scroll trasero se notaba y perdía el sitio. */
 html.pc-drawer-open{overflow:hidden}
+
+/* Tanda tras PR #195: en la app instalada apaisada el notch puede
+   caer arriba; el boton de menu y el drawer respetan el safe-area
+   superior (en vertical sin notch no cambia nada). */
+#pcDrawerBtn{top:max(14px,env(safe-area-inset-top,0px))}
+@media (max-width:820px){
+  body:has(#pcSiteNav) #pcDrawerBtn{top:auto}
+}
+#pcDrawer{padding-top:calc(22px + env(safe-area-inset-top,0px))}
