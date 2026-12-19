@@ -113,7 +113,7 @@
    if(!retried){setStatus("Reintentando tu recompensa diaria…");window.setTimeout(()=>{if(userId===owner)claim(true);},3000);}
    else setStatus("No se pudo cargar tu recompensa diaria. Inténtalo de nuevo en un rato.",true);
   }
-  finally{claimBusy=false;paintSpinButton();}
+  finally{claimBusy=false;paintSpinButton();if(userId&&userId!==owner)claim();}
  }
  async function spin(){
   const button=el("community-roulette-spin");

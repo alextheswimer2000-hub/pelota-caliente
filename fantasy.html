@@ -679,22 +679,24 @@ async function pcRandomTeam(){
 document.getElementById("pcRandomTeam")?.addEventListener("click",pcRandomTeam);
 document.getElementById("pcScratchTeam")?.addEventListener("click",()=>document.getElementById("marketPanel")?.scrollIntoView({behavior:"smooth"}));
 (function(){
-  var banner=document.createElement("section");banner.className="pc-deadline";banner.setAttribute("aria-live","polite");
+  var banner=document.createElement("section");banner.className="pc-deadline";banner.setAttribute("role","timer");banner.setAttribute("aria-label","Cierre de la jornada Fantasy");
   banner.innerHTML="<span>⏰</span><div><b id=\"pcDeadlineTitle\">Cierre de jornada</b><br><small id=\"pcDeadlineSub\">Consultando la próxima jornada…</small></div>";
   var tabs=document.getElementById("tabs");if(tabs)tabs.after(banner);
-  var target=null,label="",live=false,reloading=false;
+  var target=null,label="",live=false,reloading=false,loadToken=0;
   async function load(){
+    var token=++loadToken,comp=competition;
     try{
       var nowIso=new Date().toISOString();
       var res=await db.from("fantasy_rounds").select("round_label,starts_at,ends_at,status")
-        .eq("competition_slug",competition)
+        .eq("competition_slug",comp)
         .or("starts_at.gt."+nowIso+",and(starts_at.lte."+nowIso+",ends_at.gte."+nowIso+")")
         .order("starts_at",{ascending:true}).limit(1);
+      if(token!==loadToken)return;
       if(res.data&&res.data.length){
         target=new Date(res.data[0].starts_at);label=res.data[0].round_label||"Próxima jornada";
         live=target.getTime()<=Date.now();
       }else{target=null;label="";live=false;}
-    }catch(e){target=null;live=false;}
+    }catch(e){if(token!==loadToken)return;target=null;live=false;}
     tick();
   }
   function tick(){
@@ -713,7 +715,8 @@ document.getElementById("pcScratchTeam")?.addEventListener("click",()=>document.
     sub.textContent=label+" · deja tu once, capitán y banquillo listos antes del cierre.";
     banner.classList.toggle("urgent",ms<3600000);
   }
-  load();setInterval(tick,1000);
+  load();setInterval(function(){if(document.visibilityState==="visible")tick();},1000);
+  document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")tick();});
   document.getElementById("tabs")?.addEventListener("click",function(){setTimeout(load,300);});
 })();
 (async()=>{const {data}=await db.auth.getSession();session=data.session;renderAuth();if(session)await loadCompetition();else renderAll()})();

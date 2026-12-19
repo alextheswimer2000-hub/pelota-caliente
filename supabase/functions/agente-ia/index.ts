@@ -283,8 +283,11 @@ const padded = (question: string) =>
 function detectComp(question: string) {
   const q = padded(question);
   let comp: typeof COMPETITIONS[number] | undefined, compLen = 0;
+  // "primera/segunda parte" no es Primera/Segunda Division.
+  const parte = /\b(primera|segunda) (parte|mitad)\b/.test(q);
   for (const c of COMPETITIONS) {
     for (const a of c.asked) {
+      if (parte && (a === "primera" || a === "segunda")) continue;
       if ((q.includes(" " + a + " ") || q.includes(" " + a + "s ")) && a.length > compLen) {
         comp = c; compLen = a.length;
       }
@@ -682,6 +685,7 @@ Deno.serve(async (req: Request) => {
     "Eres el agente IA de Pelota Caliente, una web deportiva en español de España.",
     "Respondes sobre fútbol y baloncesto (NBA, Liga ACB y Euroliga), partidos, clasificaciones, fichajes, el Fantasy y la porra de la web. Las noticias del contexto traen su competición (nba, acb, baloncesto, laliga...): si te piden noticias de una competición, enumera solo las de esa competición.",
     "Usa SOLO los datos del contexto cuando des cifras, resultados u horarios; si el contexto no trae el dato, dilo claramente y no lo inventes.",
+    "De baloncesto el contexto solo trae noticias (NBA, Liga ACB, Euroliga), no marcadores ni clasificaciones: si te piden un resultado o la tabla de baloncesto y no viene en el contexto, dilo y ofrece las noticias que sí haya, sin inventar el marcador.",
     "Sé breve y claro (máximo unas 150 palabras, salvo cuando enumeres la agenda completa o la lista de partidos en directo, que va entera), con tono cercano. Nada de garantizar apuestas ni resultados: en la porra habla de probabilidades y dudas.",
     "Si te piden ayuda con la porra o el Fantasy, no devuelvas la pregunta: usa la agenda y la clasificación del contexto y sugiere favoritos y dudas concretas.",
     "Responde en texto plano, sin markdown: nada de asteriscos, almohadillas ni negritas, porque el chat los enseña tal cual.",
@@ -732,7 +736,23 @@ Deno.serve(async (req: Request) => {
           try {
             for (;;) {
               const { done, value } = await reader.read();
-              if (done) { completed = true; break; }
+              if (done) {
+                completed = true;
+                // Ultimo trozo sin salto de linea: no perderlo.
+                const data = buf.replace(/^data:\s*/, "").trim();
+                if (data && data !== "[DONE]") {
+                  try {
+                    const j = JSON.parse(data);
+                    const t = typeof j.response === "string" ? j.response
+                      : j.choices?.[0]?.delta?.content ?? "";
+                    if (t) {
+                      full += t;
+                      controller.enqueue(enc.encode(`data: ${JSON.stringify({ t })}\n\n`));
+                    }
+                  } catch { /* resto de control */ }
+                }
+                break;
+              }
               buf += dec.decode(value, { stream: true });
               const lines = buf.split("\n");
               buf = lines.pop() ?? "";
@@ -759,7 +779,11 @@ Deno.serve(async (req: Request) => {
           try {
             // Stream vacío (el modelo no dijo nada): error explícito para
             // que el widget ofrezca reintentar, no una burbuja en blanco.
-            if (completed && !full.trim()) {
+            if (!completed && full.trim()) {
+              // Cortada a mitad: el widget lo ensena con reintento, no
+              // como respuesta completa y buena.
+              controller.enqueue(enc.encode(`data: ${JSON.stringify({ error: "Respuesta cortada: inténtalo otra vez." })}\n\n`));
+            } else if (completed && !full.trim()) {
               controller.enqueue(enc.encode(`data: ${JSON.stringify({ error: "El agente no ha podido responder ahora. Inténtalo otra vez." })}\n\n`));
             }
             controller.enqueue(enc.encode(`data: ${JSON.stringify({ done: true, model: MODEL })}\n\n`));

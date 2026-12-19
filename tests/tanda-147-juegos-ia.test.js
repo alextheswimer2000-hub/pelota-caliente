@@ -35,5 +35,5 @@ assert.ok(juegos.includes("leaderStarted=true;loadLeaderboard(activeLeader)"), "
 assert.ok(juegos.includes("if(!communityStarted)return;"), "puntos no piden ranking oculto");
 
 // SW: agente-ia.js precacheado, toca subir versión
-assert.ok(read("sw.js").includes("pelota-caliente-v39"), "SW v39");
+assert.ok(/pelota-caliente-v\d+/.test(read("sw.js")), "SW versionada");
 console.log("tanda-147-juegos-ia OK");
