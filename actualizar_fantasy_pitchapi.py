@@ -109,6 +109,15 @@ def normalize_bench_position(value: Any) -> str | None:
     return normalize_position(value)
 
 
+class PitchQuotaExhausted(Exception):
+    """Cuota diaria de PitchAPI agotada: parar sin gastar más llamadas.
+
+    No hereda de RuntimeError a propósito: los `except RuntimeError` por
+    partido/ficha deben dejarla pasar en vez de tragarla y seguir
+    intentando el resto de competiciones contra una cuota muerta.
+    """
+
+
 SESSION = requests.Session()
 SESSION.headers.update({"User-Agent": "PelotaCalienteFantasy/1.0"})
 # PitchAPI publica un límite de 600 peticiones por minuto en el plan gratuito.
@@ -154,14 +163,14 @@ def pitch_get(path: str, params: dict[str, Any] | None = None) -> Any:
         error_code = str(error_payload.get("code", "")).upper()
         detail = response.text[:500]
         if error_code == "DAILY_QUOTA_EXCEEDED":
-            raise RuntimeError(
+            raise PitchQuotaExhausted(
                 f"PitchAPI ha agotado la cuota diaria en {path}. "
                 "La sincronización se detiene sin esperar horas; se reintentará "
                 f"en la siguiente ventana diaria. Detalle: {detail}"
             )
         wait = int(response.headers.get("Retry-After", "5"))
         if wait > 60:
-            raise RuntimeError(
+            raise PitchQuotaExhausted(
                 f"PitchAPI devuelve 429 con espera de {wait}s en {path}; "
                 "se detiene esta ejecución para no bloquear GitHub Actions."
             )
@@ -861,426 +870,466 @@ def register_future_rounds(slug: str, upcoming: list, live: list) -> None:
         print(f"{slug}: {count} jornadas futuras/en directo registradas.")
 
 
+def sync_competition(slug: str, catalogue: list[dict[str, Any]], today: str) -> None:
+    """Sincroniza una competición; un fallo aquí no debe tumbar las demás.
+
+    El 2026-12-19 la Action murió en seriea (primera de la lista) tras
+    registrar sus jornadas futuras: las otras ocho competiciones ni se
+    intentaron y se quedaron con el horizonte antiguo de 21 días.
+    """
+    league = resolve_competition(catalogue, slug)
+    league_id = league.get("id")
+    if not league_id:
+        raise RuntimeError(f"PitchAPI no devolvió id para {slug}")
+    # El catálogo publica country_code y seasons[]; la ficha individual
+    # de la competición aporta la temporada actual en el campo season.
+    league_detail = pitch_get(f"/leagues/{league_id}")
+    if isinstance(league_detail, dict) and isinstance(league_detail.get("league"), dict):
+        league_detail = league_detail["league"]
+    season_value = (
+        league_detail.get("current_season") or league_detail.get("season") or
+        league.get("current_season") or league.get("season")
+    ) if isinstance(league_detail, dict) else None
+    if not season_value:
+        seasons = league.get("seasons") or []
+        season_value = seasons[0] if seasons else None
+    if not season_value:
+        raise RuntimeError(f"PitchAPI no devolvió temporada actual para {slug}")
+    season = season_start(season_value)
+    print(f"{slug}: {text_value(league.get('name'))} · temporada {season_value} · id {league_id}")
+    matches_data = pitch_get(f"/leagues/{league_id}/matches", {"season": str(season_value), "status": "all"})
+    matches = rows(matches_data, ("matches", "fixtures", "items", "results"))
+    if not matches:
+        print(f"Aviso: no hay partidos publicados para {slug}.")
+        return
+
+    finished = []
+    upcoming = []
+    live = []
+    for match in matches:
+        status = str(match.get("status") or "").casefold()
+        if status in ("finished", "ft", "played", "after_extra_time", "after_penalties"):
+            finished.append(match)
+        elif status in ("not_started", "scheduled", "upcoming"):
+            upcoming.append(match)
+        elif status in ("live", "in_play", "inplay", "1st_half", "2nd_half",
+                        "half_time", "halftime", "extra_time", "penalties"):
+            live.append(match)
+    finished.sort(key=lambda m: str(m.get("time_utc") or m.get("date") or ""), reverse=True)
+    upcoming.sort(key=lambda m: str(m.get("time_utc") or m.get("date") or ""))
+    try:
+        register_future_rounds(slug, upcoming, live)
+    except PitchQuotaExhausted:
+        raise
+    except Exception as exc:
+        print(f"::warning::{slug}: no se pudieron registrar las jornadas futuras: {exc}")
+    try:
+        sync_team_match_stats(slug, season_value, finished)
+    except PitchQuotaExhausted:
+        raise
+    except Exception as exc:
+        print(f"::warning::{slug}: historial de equipos no sincronizado: {exc}")
+    player_pool: dict[str, dict[str, Any]] = {}
+    season_totals: dict[str, dict[str, Any]] = {}
+
+    # Beta: se usa una muestra reciente y transparente para construir el pool
+    # sin consumir cientos de llamadas. Estos acumulados son de los últimos
+    # partidos disponibles, no estadísticas completas de temporada.
+    recent_matches = finished[:8]
+    match_points_pending: list[dict[str, Any]] = []
+    round_windows: dict[str, dict[str, str | None]] = {}
+    print(f"{slug}: analizando {len(recent_matches)} partidos recientes de {len(finished)} disputados.")
+    for match in recent_matches:
+        match_id = match.get("id")
+        if not match_id:
+            continue
+        try:
+            match_stats = pitch_get(f"/matches/{match_id}/players")
+        except RuntimeError as exc:
+            print(f"Aviso: estadísticas no disponibles para {match_id}: {exc}")
+            continue
+        match_label = match_round_label(match)
+        match_start = match_timestamp(match)
+        window = round_windows.setdefault(match_label, {"starts_at": None, "ends_at": None})
+        if match_start:
+            end_iso = (datetime.fromisoformat(match_start) + timedelta(hours=2)).isoformat()
+            if not window["starts_at"] or match_start < window["starts_at"]:
+                window["starts_at"] = match_start
+            if not window["ends_at"] or end_iso > window["ends_at"]:
+                window["ends_at"] = end_iso
+        match_items = collect_player_stats(match_stats)
+        # Relacionar el ID de equipo de cada futbolista con los nombres
+        # oficiales incluidos en el calendario del mismo encuentro.
+        # Nunca asignar un club por intuición ni por coincidencia de nombre.
+        match_teams = match_team_names(match)
+        for item in match_items:
+            team_id = item.get("team_id")
+            if team_id and not item.get("club_name"):
+                verified_club = match_teams.get(str(team_id))
+                if verified_club:
+                    item["club_name"] = verified_club
+            pid = item["provider_player_id"]
+            if has_keeper_evidence(item.get("raw_stats", {})):
+                item["position"] = "POR"
+            scored = calculate_match_points(item.get("position"), item.get("raw_stats", {}))
+            if scored:
+                match_points_pending.append({
+                    "provider_player_id": pid,
+                    "match_provider_id": str(match_id),
+                    "round_label": match_label,
+                    "points": scored["points"],
+                    "breakdown": scored["breakdown"],
+                    "is_final": True,
+                })
+            target = player_pool.setdefault(pid, item.copy())
+            if item.get("club_name"):
+                target["club_name"] = item["club_name"]
+            if item.get("position"):
+                target["position"] = item["position"]
+            totals = season_totals.setdefault(pid, {
+                "appearances": 0, "lineups": 0, "minutes": 0,
+                "goals": 0, "assists": 0, "yellow_cards": 0,
+                "red_cards": 0, "rating_values": [], "raw_stats": {},
+            })
+            raw = item.get("raw_stats", {})
+            for field, aliases in {
+                "minutes": ("minutes", "minutes_played", "playing_time", "minute__played"),
+                "goals": ("goals", "total_goals"),
+                "assists": ("assists", "goal_assist"),
+                "yellow_cards": ("yellow_cards", "yellow_card"),
+                "red_cards": ("red_cards", "red_card"),
+                "rating": ("rating", "player_rating", "rating_title"),
+            }.items():
+                val = next((raw[k] for k in aliases if k in raw), None)
+                if val is not None:
+                    if field == "rating":
+                        rating = number(val)
+                        if rating:
+                            totals["rating_values"].append(rating)
+                    else:
+                        totals[field] += int(number(val))
+            totals["appearances"] += 1
+            totals["raw_stats"].update(raw)
+
+    # Las alineaciones de los próximos encuentros amplían el mercado con
+    # futbolistas de la competición que todavía no han disputado minutos.
+    for match in upcoming[:3]:
+        match_id = match.get("id")
+        if not match_id:
+            continue
+        try:
+            lineups = pitch_get(f"/matches/{match_id}/lineups")
+        except RuntimeError as exc:
+            print(f"Aviso: alineación aún no publicada para {match_id}: {exc}")
+            continue
+        for item in collect_lineup_players(lineups):
+            player_pool.setdefault(item["provider_player_id"], item)
+
+    if not player_pool:
+        raise RuntimeError(f"No se han encontrado futbolistas reales en {slug}; se cancela para no publicar un mercado vacío.")
+
+    # Selección por cupo de posición: un top global por goles dejaba
+    # fuera a porteros y defensas (Premier sin POR, aleatorio imposible).
+    for pid, item in player_pool.items():
+        if has_keeper_evidence(season_totals.get(pid, {}).get("raw_stats", {})):
+            item["position"] = "POR"
+    before = len(player_pool)
+    player_pool = select_player_pool(player_pool, season_totals)
+    if len(player_pool) < before:
+        by_position: dict[str, int] = {}
+        for item in player_pool.values():
+            by_position[item.get("position") or "?"] = by_position.get(item.get("position") or "?", 0) + 1
+        print(f"{slug}: selección por posición de {len(player_pool)} jugadores {by_position}.")
+
+    # Completar perfiles, posición y fotografía mediante los IDs estables de PitchAPI.
+    player_rows = []
+    competition_rows = []
+    stats_rows = []
+    for profile_index, (pid, item) in enumerate(player_pool.items()):
+        profile = player_profile(pid)
+        name = text_value(profile.get("name")) or item["name"]
+        raw_position = (
+            profile.get("position") or profile.get("position_name") or
+            profile.get("position_code") or profile.get("role") or
+            profile.get("position_id") or item.get("position")
+        )
+        position = (
+            PLAYER_POSITION_OVERRIDES.get(player_name_key(name))
+            or ("POR" if has_keeper_evidence(
+                season_totals.get(pid, {}).get("raw_stats", {})) else None)
+            or normalize_profile_position(raw_position)
+            or item.get("position")
+        )
+        if profile_index < 10:
+            print(
+                "Diagnóstico de ficha:",
+                {"player": item.get("name"), "profile_keys": sorted(profile.keys()),
+                 "profile_position": profile.get("position"),
+                 "profile_position_id": profile.get("position_id"),
+                 "profile_position_id_type": type(profile.get("position_id")).__name__,
+                 "item_position": item.get("position"),
+                 "item_position_id": item.get("position_id")}
+            )
+        if not position:
+            print(f"Aviso: se omite {item['name']} porque PitchAPI no identifica su posición.")
+            continue
+        photo = profile.get("image_url") or profile.get("photo_url") or profile.get("image")
+        if isinstance(photo, dict):
+            photo = photo.get("url") or photo.get("src")
+        nationality = profile.get("country") or profile.get("nationality")
+        # Usar exclusivamente nombres de club que el proveedor entregue explícitamente.
+        profile_team = profile.get("team") or profile.get("club")
+        profile_club = ""
+        if isinstance(profile_team, dict):
+            profile_club = text_value(profile_team.get("name") or profile_team.get("short_name"))
+        elif isinstance(profile_team, str):
+            profile_club = text_value(profile_team)
+        profile_club = (
+            text_value(item.get("club_name"))
+            or profile_club
+            or text_value(profile.get("team_name") or profile.get("club_name"))
+        )
+        player_row = {
+            "provider": "pitchapi", "provider_player_id": pid,
+            "name": name, "position": position,
+            "photo_url": photo, "nationality": text_value(nationality) or None,
+            "active": True, "updated_at": datetime.now(timezone.utc).isoformat(),
+        }
+        if profile_club:
+            player_row["club_name"] = profile_club
+        player_rows.append(player_row)
+        competition_rows.append({"competition_slug": slug, "provider_player_id": pid})
+        total = season_totals.get(pid)
+        if total:
+            rating_values = total.pop("rating_values", [])
+            stats_rows.append({
+                "competition_slug": slug, "provider_player_id": pid,
+                "season": season, "appearances": total["appearances"],
+                "lineups": total["lineups"], "minutes": total["minutes"],
+                "rating": round(sum(rating_values) / len(rating_values), 3) if rating_values else None,
+                "goals": total["goals"], "assists": total["assists"],
+                "yellow_cards": total["yellow_cards"], "red_cards": total["red_cards"],
+                "raw_stats": {**total["raw_stats"], "sample_matches": len(recent_matches), "sample_scope": "ultimos_partidos_disponibles"},
+            })
+    if len(player_rows) < 10:
+        raise RuntimeError(f"Solo se han podido validar {len(player_rows)} jugadores de {slug}; no se publicará un mercado incompleto.")
+
+    # Primero upsert de jugadores y después resolvemos sus UUID internos.
+    for start in range(0, len(player_rows), 100):
+        supabase_request("players", "POST", {"on_conflict": "provider,provider_player_id"},
+                         player_rows[start:start + 100], "resolution=merge-duplicates,return=minimal")
+    provider_ids = sorted(
+        {p["provider_player_id"] for p in player_rows}
+        | {p["provider_player_id"] for p in match_points_pending}
+    )
+    ids = []
+    for start in range(0, len(provider_ids), 100):
+        batch = provider_ids[start:start + 100]
+        ids.extend(supabase_request("players", "GET", {
+            "select": "id,provider_player_id", "provider": "eq.pitchapi",
+            "provider_player_id": "in.(" + ",".join(batch) + ")",
+        }) or [])
+    id_map = {p["provider_player_id"]: p["id"] for p in ids}
+    competition_rows = [
+        {"competition_slug": slug, "player_id": id_map[p["provider_player_id"]]}
+        for p in player_rows if p["provider_player_id"] in id_map
+    ]
+    for start in range(0, len(competition_rows), 100):
+        supabase_request("competition_players", "POST", {"on_conflict": "competition_slug,player_id"},
+                         competition_rows[start:start + 100], "resolution=merge-duplicates,return=minimal")
+
+    resolved_stats = []
+    for stat in stats_rows:
+        player_id = id_map.get(stat.pop("provider_player_id", ""))
+        if player_id:
+            resolved_stats.append({**stat, "player_id": player_id})
+    for start in range(0, len(resolved_stats), 100):
+        supabase_request("player_season_stats", "POST", {"on_conflict": "competition_slug,player_id,season"},
+                         resolved_stats[start:start + 100], "resolution=merge-duplicates,return=minimal")
+
+    # Guardar jornadas y puntos por partido. Solo se escriben métricas explícitas
+    # devueltas por PitchAPI; no se fabrican minutos, asistencias ni porterías a cero.
+    # Las jornadas futuras/en directo ya se registraron al principio
+    # (register_future_rounds); aquí solo se cierran las disputadas,
+    # fusionando la ventana sin mover su inicio a más tarde.
+    finished_windows = {
+        label: {**window, "status": "finished"}
+        for label, window in round_windows.items()
+    }
+    round_rows_count = upsert_round_windows(slug, finished_windows)
+    points_rows = []
+    for pending in match_points_pending:
+        player_id = id_map.get(pending["provider_player_id"])
+        if player_id:
+            points_rows.append({
+                "competition_slug": slug,
+                "player_id": player_id,
+                "match_provider_id": pending["match_provider_id"],
+                "round_label": pending["round_label"],
+                "points": pending["points"],
+                "breakdown": pending["breakdown"],
+                "is_final": True,
+            })
+    for start in range(0, len(points_rows), 100):
+        supabase_request(
+            "player_match_points", "POST",
+            {"on_conflict": "competition_slug,player_id,match_provider_id"},
+            points_rows[start:start + 100],
+            "resolution=merge-duplicates,return=minimal",
+        )
+    supabase_request(
+        "rpc/recalculate_fantasy_points", "POST",
+        body={"p_competition_slug": slug},
+        prefer="return=minimal",
+    )
+    print(f"{slug}: {round_rows_count} jornadas registradas, {len(points_rows)} puntuaciones guardadas y clasificaciones recalculadas.")
+
+    # Revalorizar el mercado una sola vez al dia por jugador y competicion.
+    # Las estadisticas recientes verificadas mueven el valor objetivo; el precio vigente
+    # converge gradualmente con un limite maximo del 5% diario.
+    existing_values = supabase_request("fantasy_player_market_values", "GET", {
+        "select": "player_id,current_value,target_value,daily_change,last_snapshot_day",
+        "competition_slug": f"eq.{slug}",
+    }) or []
+    value_by_player = {str(x["player_id"]): x for x in existing_values}
+    current_price_map = {}
+    value_rows = []
+    history_rows = []
+    for player in player_rows:
+        player_id = id_map.get(player["provider_player_id"])
+        if not player_id:
+            continue
+        stat = next((x for x in resolved_stats if str(x["player_id"]) == str(player_id)), {})
+        target = player_price(player["position"], stat)
+        old = value_by_player.get(str(player_id))
+        if not old:
+            current, previous, change = target, None, 0.0
+        elif str(old.get("last_snapshot_day")) >= today:
+            current = number(old.get("current_value"))
+            previous = old.get("previous_value")
+            change = number(old.get("daily_change"))
+        else:
+            previous = number(old.get("current_value"))
+            difference = target - previous
+            daily_limit = max(0.10, previous * 0.05)
+            movement = max(-daily_limit, min(daily_limit, difference * 0.35))
+            current = round(max(1.0, min(30.0, previous + movement)), 2)
+            change = round(current - previous, 2)
+        current = round(current, 2)
+        current_price_map[str(player_id)] = current
+        value_rows.append({
+            "competition_slug": slug, "player_id": player_id,
+            "current_value": current, "previous_value": previous,
+            "daily_change": change, "target_value": target,
+            "last_snapshot_day": today, "updated_at": datetime.now(timezone.utc).isoformat(),
+        })
+        history_rows.append({
+            "competition_slug": slug, "player_id": player_id,
+            "snapshot_day": today, "price": current, "target_price": target,
+        })
+    for start in range(0, len(value_rows), 100):
+        supabase_request("fantasy_player_market_values", "POST",
+            {"on_conflict": "competition_slug,player_id"},
+            value_rows[start:start + 100], "resolution=merge-duplicates,return=minimal")
+    for start in range(0, len(history_rows), 100):
+        supabase_request("fantasy_player_price_history", "POST",
+            {"on_conflict": "competition_slug,player_id,snapshot_day"},
+            history_rows[start:start + 100], "resolution=merge-duplicates,return=minimal")
+    print(f"{slug}: {len(value_rows)} valores de mercado revisados; variacion diaria limitada al 5%.")
+    # Mercado global compartido: ofertas por posición suficientes para
+    # completar una plantilla de 18 (antes solo 10 en total).
+    # estimados con la muestra reciente de partidos disponible (no valor real de traspaso). Las ofertas vendidas no se reabren.
+    # Cerrar las ofertas del día anterior para que el mercado se renueve.
+    supabase_request("market_listings", "PATCH", {
+        "competition_slug": f"eq.{slug}", "status": "eq.available",
+        "market_day": f"lt.{today}",
+    }, {"status": "expired"}, "return=minimal")
+    existing = supabase_request("market_listings", "GET", {
+        "select": "player_id,status,player:players(position)",
+        "competition_slug": f"eq.{slug}",
+        "market_day": f"eq.{today}", "status": "in.(available,sold)",
+    }) or []
+    # El cupo diario cuenta tanto las ofertas activas como las ya vendidas.
+    # Así una segunda ejecución no duplica el mercado ni vuelve a ofrecer jugadores.
+    for x in existing:
+        player = x.get("player") or {}
+        x["position"] = player.get("position") if isinstance(player, dict) else None
+    already_listed = {x["player_id"] for x in existing}
+    available = []
+    for p in player_rows:
+        player_id = id_map.get(p["provider_player_id"])
+        if not player_id or player_id in already_listed:
+            continue
+        price = current_price_map.get(str(player_id))
+        if price is None:
+            stat = next((x for x in resolved_stats if str(x["player_id"]) == str(player_id)), {})
+            price = player_price(p["position"], stat)
+        available.append({"player_id": player_id, "listed_price": price,
+                          "position": p.get("position")})
+    seed = int(today.replace("-", "")) + sum(ord(ch) for ch in slug)
+    random.Random(seed).shuffle(available)
+    # Cupo de ofertas DISPONIBLES por posición: once + banquillo con margen
+    # para que varios managers puedan completar sus 18. Las ya vendidas hoy
+    # no cuentan como disponibles, así el mercado se repone al reejecutar.
+    quotas = {"POR": 6, "DEF": 18, "MED": 18, "DEL": 12}
+    available_now: dict[str, int] = {}
+    for x in existing:
+        if x.get("status") == "available":
+            pos = x.get("position")
+            if pos:
+                available_now[pos] = available_now.get(pos, 0) + 1
+    offers = []
+    for pos, quota in quotas.items():
+        need = max(0, quota - available_now.get(pos, 0))
+        offers.extend([x for x in available if x.get("position") == pos][:need])
+    chosen = {x["player_id"] for x in offers}
+    total_target = sum(quotas.values())
+    offers.extend([x for x in available if x["player_id"] not in chosen]
+                  [:max(0, total_target - len(existing) - len(offers))])
+    if offers:
+        listings = [{
+            "competition_slug": slug, "player_id": x["player_id"],
+            "listed_price": x["listed_price"], "market_day": today,
+            "status": "available",
+        } for x in offers]
+        supabase_request("market_listings", "POST",
+                         {"on_conflict": "competition_slug,market_day,player_id"},
+                         listings, "resolution=merge-duplicates,return=minimal")
+    print(f"{slug}: {len(player_rows)} futbolistas, {len(resolved_stats)} fichas de temporada, {len(offers)} nuevas ofertas.")
+
+
 def main() -> None:
     catalogue_data = pitch_get("/leagues")
     catalogue = rows(catalogue_data, ("leagues", "items", "results"))
     if not catalogue:
         raise RuntimeError("PitchAPI devolvió un catálogo vacío o con un formato no reconocido.")
     today = datetime.now(timezone.utc).date().isoformat()
-    all_market_players: dict[str, dict[str, dict[str, Any]]] = {}
-
+    completed: list[str] = []
+    failures: dict[str, str] = {}
     for slug in COMPETITIONS:
-        league = resolve_competition(catalogue, slug)
-        league_id = league.get("id")
-        if not league_id:
-            raise RuntimeError(f"PitchAPI no devolvió id para {slug}")
-        # El catálogo publica country_code y seasons[]; la ficha individual
-        # de la competición aporta la temporada actual en el campo season.
-        league_detail = pitch_get(f"/leagues/{league_id}")
-        if isinstance(league_detail, dict) and isinstance(league_detail.get("league"), dict):
-            league_detail = league_detail["league"]
-        season_value = (
-            league_detail.get("current_season") or league_detail.get("season") or
-            league.get("current_season") or league.get("season")
-        ) if isinstance(league_detail, dict) else None
-        if not season_value:
-            seasons = league.get("seasons") or []
-            season_value = seasons[0] if seasons else None
-        if not season_value:
-            raise RuntimeError(f"PitchAPI no devolvió temporada actual para {slug}")
-        season = season_start(season_value)
-        print(f"{slug}: {text_value(league.get('name'))} · temporada {season_value} · id {league_id}")
-        matches_data = pitch_get(f"/leagues/{league_id}/matches", {"season": str(season_value), "status": "all"})
-        matches = rows(matches_data, ("matches", "fixtures", "items", "results"))
-        if not matches:
-            print(f"Aviso: no hay partidos publicados para {slug}.")
-            continue
-
-        finished = []
-        upcoming = []
-        live = []
-        for match in matches:
-            status = str(match.get("status") or "").casefold()
-            if status in ("finished", "ft", "played", "after_extra_time", "after_penalties"):
-                finished.append(match)
-            elif status in ("not_started", "scheduled", "upcoming"):
-                upcoming.append(match)
-            elif status in ("live", "in_play", "inplay", "1st_half", "2nd_half",
-                            "half_time", "halftime", "extra_time", "penalties"):
-                live.append(match)
-        finished.sort(key=lambda m: str(m.get("time_utc") or m.get("date") or ""), reverse=True)
-        upcoming.sort(key=lambda m: str(m.get("time_utc") or m.get("date") or ""))
-        register_future_rounds(slug, upcoming, live)
-        sync_team_match_stats(slug, season_value, finished)
-        player_pool: dict[str, dict[str, Any]] = {}
-        season_totals: dict[str, dict[str, Any]] = {}
-
-        # Beta: se usa una muestra reciente y transparente para construir el pool
-        # sin consumir cientos de llamadas. Estos acumulados son de los últimos
-        # partidos disponibles, no estadísticas completas de temporada.
-        recent_matches = finished[:8]
-        match_points_pending: list[dict[str, Any]] = []
-        round_windows: dict[str, dict[str, str | None]] = {}
-        print(f"{slug}: analizando {len(recent_matches)} partidos recientes de {len(finished)} disputados.")
-        for match in recent_matches:
-            match_id = match.get("id")
-            if not match_id:
-                continue
-            try:
-                match_stats = pitch_get(f"/matches/{match_id}/players")
-            except RuntimeError as exc:
-                print(f"Aviso: estadísticas no disponibles para {match_id}: {exc}")
-                continue
-            match_label = match_round_label(match)
-            match_start = match_timestamp(match)
-            window = round_windows.setdefault(match_label, {"starts_at": None, "ends_at": None})
-            if match_start:
-                end_iso = (datetime.fromisoformat(match_start) + timedelta(hours=2)).isoformat()
-                if not window["starts_at"] or match_start < window["starts_at"]:
-                    window["starts_at"] = match_start
-                if not window["ends_at"] or end_iso > window["ends_at"]:
-                    window["ends_at"] = end_iso
-            match_items = collect_player_stats(match_stats)
-            # Relacionar el ID de equipo de cada futbolista con los nombres
-            # oficiales incluidos en el calendario del mismo encuentro.
-            # Nunca asignar un club por intuición ni por coincidencia de nombre.
-            match_teams = match_team_names(match)
-            for item in match_items:
-                team_id = item.get("team_id")
-                if team_id and not item.get("club_name"):
-                    verified_club = match_teams.get(str(team_id))
-                    if verified_club:
-                        item["club_name"] = verified_club
-                pid = item["provider_player_id"]
-                if has_keeper_evidence(item.get("raw_stats", {})):
-                    item["position"] = "POR"
-                scored = calculate_match_points(item.get("position"), item.get("raw_stats", {}))
-                if scored:
-                    match_points_pending.append({
-                        "provider_player_id": pid,
-                        "match_provider_id": str(match_id),
-                        "round_label": match_label,
-                        "points": scored["points"],
-                        "breakdown": scored["breakdown"],
-                        "is_final": True,
-                    })
-                target = player_pool.setdefault(pid, item.copy())
-                if item.get("club_name"):
-                    target["club_name"] = item["club_name"]
-                if item.get("position"):
-                    target["position"] = item["position"]
-                totals = season_totals.setdefault(pid, {
-                    "appearances": 0, "lineups": 0, "minutes": 0,
-                    "goals": 0, "assists": 0, "yellow_cards": 0,
-                    "red_cards": 0, "rating_values": [], "raw_stats": {},
-                })
-                raw = item.get("raw_stats", {})
-                for field, aliases in {
-                    "minutes": ("minutes", "minutes_played", "playing_time", "minute__played"),
-                    "goals": ("goals", "total_goals"),
-                    "assists": ("assists", "goal_assist"),
-                    "yellow_cards": ("yellow_cards", "yellow_card"),
-                    "red_cards": ("red_cards", "red_card"),
-                    "rating": ("rating", "player_rating", "rating_title"),
-                }.items():
-                    val = next((raw[k] for k in aliases if k in raw), None)
-                    if val is not None:
-                        if field == "rating":
-                            rating = number(val)
-                            if rating:
-                                totals["rating_values"].append(rating)
-                        else:
-                            totals[field] += int(number(val))
-                totals["appearances"] += 1
-                totals["raw_stats"].update(raw)
-
-        # Las alineaciones de los próximos encuentros amplían el mercado con
-        # futbolistas de la competición que todavía no han disputado minutos.
-        for match in upcoming[:3]:
-            match_id = match.get("id")
-            if not match_id:
-                continue
-            try:
-                lineups = pitch_get(f"/matches/{match_id}/lineups")
-            except RuntimeError as exc:
-                print(f"Aviso: alineación aún no publicada para {match_id}: {exc}")
-                continue
-            for item in collect_lineup_players(lineups):
-                player_pool.setdefault(item["provider_player_id"], item)
-
-        if not player_pool:
-            raise RuntimeError(f"No se han encontrado futbolistas reales en {slug}; se cancela para no publicar un mercado vacío.")
-
-        # Selección por cupo de posición: un top global por goles dejaba
-        # fuera a porteros y defensas (Premier sin POR, aleatorio imposible).
-        for pid, item in player_pool.items():
-            if has_keeper_evidence(season_totals.get(pid, {}).get("raw_stats", {})):
-                item["position"] = "POR"
-        before = len(player_pool)
-        player_pool = select_player_pool(player_pool, season_totals)
-        if len(player_pool) < before:
-            by_position: dict[str, int] = {}
-            for item in player_pool.values():
-                by_position[item.get("position") or "?"] = by_position.get(item.get("position") or "?", 0) + 1
-            print(f"{slug}: selección por posición de {len(player_pool)} jugadores {by_position}.")
-
-        # Completar perfiles, posición y fotografía mediante los IDs estables de PitchAPI.
-        player_rows = []
-        competition_rows = []
-        stats_rows = []
-        for profile_index, (pid, item) in enumerate(player_pool.items()):
-            profile = player_profile(pid)
-            name = text_value(profile.get("name")) or item["name"]
-            raw_position = (
-                profile.get("position") or profile.get("position_name") or
-                profile.get("position_code") or profile.get("role") or
-                profile.get("position_id") or item.get("position")
-            )
-            position = (
-                PLAYER_POSITION_OVERRIDES.get(player_name_key(name))
-                or ("POR" if has_keeper_evidence(
-                    season_totals.get(pid, {}).get("raw_stats", {})) else None)
-                or normalize_profile_position(raw_position)
-                or item.get("position")
-            )
-            if profile_index < 10:
-                print(
-                    "Diagnóstico de ficha:",
-                    {"player": item.get("name"), "profile_keys": sorted(profile.keys()),
-                     "profile_position": profile.get("position"),
-                     "profile_position_id": profile.get("position_id"),
-                     "profile_position_id_type": type(profile.get("position_id")).__name__,
-                     "item_position": item.get("position"),
-                     "item_position_id": item.get("position_id")}
-                )
-            if not position:
-                print(f"Aviso: se omite {item['name']} porque PitchAPI no identifica su posición.")
-                continue
-            photo = profile.get("image_url") or profile.get("photo_url") or profile.get("image")
-            if isinstance(photo, dict):
-                photo = photo.get("url") or photo.get("src")
-            nationality = profile.get("country") or profile.get("nationality")
-            # Usar exclusivamente nombres de club que el proveedor entregue explícitamente.
-            profile_team = profile.get("team") or profile.get("club")
-            profile_club = ""
-            if isinstance(profile_team, dict):
-                profile_club = text_value(profile_team.get("name") or profile_team.get("short_name"))
-            elif isinstance(profile_team, str):
-                profile_club = text_value(profile_team)
-            profile_club = (
-                text_value(item.get("club_name"))
-                or profile_club
-                or text_value(profile.get("team_name") or profile.get("club_name"))
-            )
-            player_row = {
-                "provider": "pitchapi", "provider_player_id": pid,
-                "name": name, "position": position,
-                "photo_url": photo, "nationality": text_value(nationality) or None,
-                "active": True, "updated_at": datetime.now(timezone.utc).isoformat(),
-            }
-            if profile_club:
-                player_row["club_name"] = profile_club
-            player_rows.append(player_row)
-            competition_rows.append({"competition_slug": slug, "provider_player_id": pid})
-            total = season_totals.get(pid)
-            if total:
-                rating_values = total.pop("rating_values", [])
-                stats_rows.append({
-                    "competition_slug": slug, "provider_player_id": pid,
-                    "season": season, "appearances": total["appearances"],
-                    "lineups": total["lineups"], "minutes": total["minutes"],
-                    "rating": round(sum(rating_values) / len(rating_values), 3) if rating_values else None,
-                    "goals": total["goals"], "assists": total["assists"],
-                    "yellow_cards": total["yellow_cards"], "red_cards": total["red_cards"],
-                    "raw_stats": {**total["raw_stats"], "sample_matches": len(recent_matches), "sample_scope": "ultimos_partidos_disponibles"},
-                })
-        if len(player_rows) < 10:
-            raise RuntimeError(f"Solo se han podido validar {len(player_rows)} jugadores de {slug}; no se publicará un mercado incompleto.")
-
-        # Primero upsert de jugadores y después resolvemos sus UUID internos.
-        for start in range(0, len(player_rows), 100):
-            supabase_request("players", "POST", {"on_conflict": "provider,provider_player_id"},
-                             player_rows[start:start + 100], "resolution=merge-duplicates,return=minimal")
-        provider_ids = sorted(
-            {p["provider_player_id"] for p in player_rows}
-            | {p["provider_player_id"] for p in match_points_pending}
+        try:
+            sync_competition(slug, catalogue, today)
+            completed.append(slug)
+        except PitchQuotaExhausted as exc:
+            # Sin cuota no tiene sentido gastar llamadas en el resto:
+            # se para con lo ya sincronizado y el motivo claro en el log.
+            raise PitchQuotaExhausted(
+                f"{exc} Competiciones completadas antes de agotar la cuota: "
+                f"{', '.join(completed) or 'ninguna'}."
+            ) from exc
+        except Exception as exc:
+            failures[slug] = str(exc)
+            print(f"::error::{slug}: sincronización fallida, se sigue con el resto: {exc}")
+    print(
+        "Sincronización PitchAPI finalizada: "
+        f"{len(completed)}/{len(COMPETITIONS)} competiciones completadas "
+        f"({', '.join(completed) or 'ninguna'})."
+    )
+    if failures:
+        raise RuntimeError(
+            "Competiciones no sincronizadas: "
+            + "; ".join(f"{slug}: {error}" for slug, error in failures.items())
         )
-        ids = []
-        for start in range(0, len(provider_ids), 100):
-            batch = provider_ids[start:start + 100]
-            ids.extend(supabase_request("players", "GET", {
-                "select": "id,provider_player_id", "provider": "eq.pitchapi",
-                "provider_player_id": "in.(" + ",".join(batch) + ")",
-            }) or [])
-        id_map = {p["provider_player_id"]: p["id"] for p in ids}
-        competition_rows = [
-            {"competition_slug": slug, "player_id": id_map[p["provider_player_id"]]}
-            for p in player_rows if p["provider_player_id"] in id_map
-        ]
-        for start in range(0, len(competition_rows), 100):
-            supabase_request("competition_players", "POST", {"on_conflict": "competition_slug,player_id"},
-                             competition_rows[start:start + 100], "resolution=merge-duplicates,return=minimal")
-
-        resolved_stats = []
-        for stat in stats_rows:
-            player_id = id_map.get(stat.pop("provider_player_id", ""))
-            if player_id:
-                resolved_stats.append({**stat, "player_id": player_id})
-        for start in range(0, len(resolved_stats), 100):
-            supabase_request("player_season_stats", "POST", {"on_conflict": "competition_slug,player_id,season"},
-                             resolved_stats[start:start + 100], "resolution=merge-duplicates,return=minimal")
-
-        # Guardar jornadas y puntos por partido. Solo se escriben métricas explícitas
-        # devueltas por PitchAPI; no se fabrican minutos, asistencias ni porterías a cero.
-        # Las jornadas futuras/en directo ya se registraron al principio
-        # (register_future_rounds); aquí solo se cierran las disputadas,
-        # fusionando la ventana sin mover su inicio a más tarde.
-        finished_windows = {
-            label: {**window, "status": "finished"}
-            for label, window in round_windows.items()
-        }
-        round_rows_count = upsert_round_windows(slug, finished_windows)
-        points_rows = []
-        for pending in match_points_pending:
-            player_id = id_map.get(pending["provider_player_id"])
-            if player_id:
-                points_rows.append({
-                    "competition_slug": slug,
-                    "player_id": player_id,
-                    "match_provider_id": pending["match_provider_id"],
-                    "round_label": pending["round_label"],
-                    "points": pending["points"],
-                    "breakdown": pending["breakdown"],
-                    "is_final": True,
-                })
-        for start in range(0, len(points_rows), 100):
-            supabase_request(
-                "player_match_points", "POST",
-                {"on_conflict": "competition_slug,player_id,match_provider_id"},
-                points_rows[start:start + 100],
-                "resolution=merge-duplicates,return=minimal",
-            )
-        supabase_request(
-            "rpc/recalculate_fantasy_points", "POST",
-            body={"p_competition_slug": slug},
-            prefer="return=minimal",
-        )
-        print(f"{slug}: {round_rows_count} jornadas registradas, {len(points_rows)} puntuaciones guardadas y clasificaciones recalculadas.")
-
-        # Revalorizar el mercado una sola vez al dia por jugador y competicion.
-        # Las estadisticas recientes verificadas mueven el valor objetivo; el precio vigente
-        # converge gradualmente con un limite maximo del 5% diario.
-        existing_values = supabase_request("fantasy_player_market_values", "GET", {
-            "select": "player_id,current_value,target_value,daily_change,last_snapshot_day",
-            "competition_slug": f"eq.{slug}",
-        }) or []
-        value_by_player = {str(x["player_id"]): x for x in existing_values}
-        current_price_map = {}
-        value_rows = []
-        history_rows = []
-        for player in player_rows:
-            player_id = id_map.get(player["provider_player_id"])
-            if not player_id:
-                continue
-            stat = next((x for x in resolved_stats if str(x["player_id"]) == str(player_id)), {})
-            target = player_price(player["position"], stat)
-            old = value_by_player.get(str(player_id))
-            if not old:
-                current, previous, change = target, None, 0.0
-            elif str(old.get("last_snapshot_day")) >= today:
-                current = number(old.get("current_value"))
-                previous = old.get("previous_value")
-                change = number(old.get("daily_change"))
-            else:
-                previous = number(old.get("current_value"))
-                difference = target - previous
-                daily_limit = max(0.10, previous * 0.05)
-                movement = max(-daily_limit, min(daily_limit, difference * 0.35))
-                current = round(max(1.0, min(30.0, previous + movement)), 2)
-                change = round(current - previous, 2)
-            current = round(current, 2)
-            current_price_map[str(player_id)] = current
-            value_rows.append({
-                "competition_slug": slug, "player_id": player_id,
-                "current_value": current, "previous_value": previous,
-                "daily_change": change, "target_value": target,
-                "last_snapshot_day": today, "updated_at": datetime.now(timezone.utc).isoformat(),
-            })
-            history_rows.append({
-                "competition_slug": slug, "player_id": player_id,
-                "snapshot_day": today, "price": current, "target_price": target,
-            })
-        for start in range(0, len(value_rows), 100):
-            supabase_request("fantasy_player_market_values", "POST",
-                {"on_conflict": "competition_slug,player_id"},
-                value_rows[start:start + 100], "resolution=merge-duplicates,return=minimal")
-        for start in range(0, len(history_rows), 100):
-            supabase_request("fantasy_player_price_history", "POST",
-                {"on_conflict": "competition_slug,player_id,snapshot_day"},
-                history_rows[start:start + 100], "resolution=merge-duplicates,return=minimal")
-        print(f"{slug}: {len(value_rows)} valores de mercado revisados; variacion diaria limitada al 5%.")
-        # Mercado global compartido: ofertas por posición suficientes para
-        # completar una plantilla de 18 (antes solo 10 en total).
-        # estimados con la muestra reciente de partidos disponible (no valor real de traspaso). Las ofertas vendidas no se reabren.
-        # Cerrar las ofertas del día anterior para que el mercado se renueve.
-        supabase_request("market_listings", "PATCH", {
-            "competition_slug": f"eq.{slug}", "status": "eq.available",
-            "market_day": f"lt.{today}",
-        }, {"status": "expired"}, "return=minimal")
-        existing = supabase_request("market_listings", "GET", {
-            "select": "player_id,status,player:players(position)",
-            "competition_slug": f"eq.{slug}",
-            "market_day": f"eq.{today}", "status": "in.(available,sold)",
-        }) or []
-        # El cupo diario cuenta tanto las ofertas activas como las ya vendidas.
-        # Así una segunda ejecución no duplica el mercado ni vuelve a ofrecer jugadores.
-        for x in existing:
-            player = x.get("player") or {}
-            x["position"] = player.get("position") if isinstance(player, dict) else None
-        already_listed = {x["player_id"] for x in existing}
-        available = []
-        for p in player_rows:
-            player_id = id_map.get(p["provider_player_id"])
-            if not player_id or player_id in already_listed:
-                continue
-            price = current_price_map.get(str(player_id))
-            if price is None:
-                stat = next((x for x in resolved_stats if str(x["player_id"]) == str(player_id)), {})
-                price = player_price(p["position"], stat)
-            available.append({"player_id": player_id, "listed_price": price,
-                              "position": p.get("position")})
-        seed = int(today.replace("-", "")) + sum(ord(ch) for ch in slug)
-        random.Random(seed).shuffle(available)
-        # Cupo de ofertas DISPONIBLES por posición: once + banquillo con margen
-        # para que varios managers puedan completar sus 18. Las ya vendidas hoy
-        # no cuentan como disponibles, así el mercado se repone al reejecutar.
-        quotas = {"POR": 6, "DEF": 18, "MED": 18, "DEL": 12}
-        available_now: dict[str, int] = {}
-        for x in existing:
-            if x.get("status") == "available":
-                pos = x.get("position")
-                if pos:
-                    available_now[pos] = available_now.get(pos, 0) + 1
-        offers = []
-        for pos, quota in quotas.items():
-            need = max(0, quota - available_now.get(pos, 0))
-            offers.extend([x for x in available if x.get("position") == pos][:need])
-        chosen = {x["player_id"] for x in offers}
-        total_target = sum(quotas.values())
-        offers.extend([x for x in available if x["player_id"] not in chosen]
-                      [:max(0, total_target - len(existing) - len(offers))])
-        if offers:
-            listings = [{
-                "competition_slug": slug, "player_id": x["player_id"],
-                "listed_price": x["listed_price"], "market_day": today,
-                "status": "available",
-            } for x in offers]
-            supabase_request("market_listings", "POST",
-                             {"on_conflict": "competition_slug,market_day,player_id"},
-                             listings, "resolution=merge-duplicates,return=minimal")
-        print(f"{slug}: {len(player_rows)} futbolistas, {len(resolved_stats)} fichas de temporada, {len(offers)} nuevas ofertas.")
-
-    print("Sincronización PitchAPI finalizada: mercado, estadísticas de temporada y puntuaciones de partido sincronizados cuando el proveedor aporta métricas reconocidas.")
 
 
 if __name__ == "__main__":
