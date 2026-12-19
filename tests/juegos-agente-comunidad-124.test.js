@@ -12,7 +12,7 @@ const read = (name) => fs.readFileSync(path.join(root, name), "utf8");
 const fn = read("supabase/functions/agente-ia/index.ts");
 assert.ok(fn.includes("standingsFor(question, site.standings)"), "clasificación en el contexto");
 assert.ok(fn.includes("CLASIFICACIÓN COMPLETA DE"), "tabla completa de la competición pedida");
-assert.ok(fn.includes("liveFor(question, site.matches)"), "bloque de directo");
+assert.ok(fn.includes("liveFor(question, matches, feed)"), "bloque de directo");
 assert.ok(fn.includes("EN DIRECTO AHORA"), "directo sin mezclar sin empezar");
 assert.ok(fn.includes('"INPLAY"') && fn.includes('"HT"') && fn.includes('"FT"'),
   "estados SportAPI reconocidos, no solo Football-Data");
