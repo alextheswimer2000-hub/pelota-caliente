@@ -53,7 +53,7 @@ for (const page of [
 ]) {
   const html = read(page);
   const head = html.slice(0, html.indexOf("</head>"));
-  assert.ok(!head.includes("supabase-js"), `${page}: CDN fuera del head`);
+  assert.ok(!/<script[^>]+supabase-js/.test(head), `${page}: CDN bloqueante fuera del head (preload si vale)`);
   assert.ok(
     html.includes(
       `<script src="${CDN}"></script>\n<script src="./supabase-guard.js"></script>`
