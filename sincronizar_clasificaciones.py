@@ -27,15 +27,15 @@ SESSION.headers.update({"X-API-KEY":KEY,"User-Agent":"PelotaCalienteStandings/1.
 TIMEOUT=35
 
 TARGETS=[
- {"slug":"laliga","name":"LaLiga","country":"ESP","countries":["ESP"],"tier":1,"terms":["laliga","la liga"]},
- {"slug":"laliga2","name":"LaLiga Hypermotion","country":"ESP","countries":["ESP"],"tier":2,"terms":["laliga2","laliga 2","segunda division","segunda división"]},
- {"slug":"premier","name":"Premier League","country":"ENG","countries":["ENG"],"tier":1,"terms":["premier league"]},
- {"slug":"championship","name":"Championship","country":"ENG","countries":["ENG"],"tier":2,"terms":["championship"]},
- {"slug":"seriea","name":"Serie A","country":"ITA","countries":["ITA"],"tier":1,"terms":["serie a"]},
- {"slug":"bundesliga","name":"Bundesliga","country":"GER","countries":["GER","DEU"],"tier":1,"terms":["bundesliga"]},
- {"slug":"ligue1","name":"Ligue 1","country":"FRA","countries":["FRA"],"tier":1,"terms":["ligue 1"]},
- {"slug":"primeiraliga","name":"Primeira Liga","country":"POR","countries":["POR","PRT"],"tier":1,"terms":["primeira liga","liga portugal"]},
- {"slug":"eredivisie","name":"Eredivisie","country":"NED","countries":["NED","NLD"],"tier":1,"terms":["eredivisie"]},
+ {"slug":"laliga","equipos":20,"name":"LaLiga","country":"ESP","countries":["ESP"],"tier":1,"terms":["laliga","la liga"]},
+ {"slug":"laliga2","equipos":22,"name":"LaLiga Hypermotion","country":"ESP","countries":["ESP"],"tier":2,"terms":["laliga2","laliga 2","segunda division","segunda división"]},
+ {"slug":"premier","equipos":20,"name":"Premier League","country":"ENG","countries":["ENG"],"tier":1,"terms":["premier league"]},
+ {"slug":"championship","equipos":24,"name":"Championship","country":"ENG","countries":["ENG"],"tier":2,"terms":["championship"]},
+ {"slug":"seriea","equipos":20,"name":"Serie A","country":"ITA","countries":["ITA"],"tier":1,"terms":["serie a"]},
+ {"slug":"bundesliga","equipos":18,"name":"Bundesliga","country":"GER","countries":["GER","DEU"],"tier":1,"terms":["bundesliga"]},
+ {"slug":"ligue1","equipos":18,"name":"Ligue 1","country":"FRA","countries":["FRA"],"tier":1,"terms":["ligue 1"]},
+ {"slug":"primeiraliga","equipos":18,"name":"Primeira Liga","country":"POR","countries":["POR","PRT"],"tier":1,"terms":["primeira liga","liga portugal"]},
+ {"slug":"eredivisie","equipos":18,"name":"Eredivisie","country":"NED","countries":["NED","NLD"],"tier":1,"terms":["eredivisie"]},
 ]
 def unwrap(x:Any)->Any:
  if isinstance(x,dict):
@@ -332,9 +332,9 @@ def _publicar_grupo_rfef(slug,nombre_comp,filas,temporada,ahora):
      "form":(previa or {}).get("form") or "",
      "source":"Wikipedia (CC BY-SA) · tabla citada de BeSoccer; respaldo sin cuota BDFutbol",
      "updated_at":ahora.isoformat()})
-   sb("football_standings","DELETE",{"competition_slug":f"eq.{slug}","season":f"eq.{temporada}"})
    sb("football_standings","POST",{"on_conflict":"competition_slug,season,club_name"},
-      filas_publicar,"return=minimal")
+      filas_publicar,"resolution=merge-duplicates,return=minimal")
+   sb("football_standings","DELETE",{"competition_slug":f"eq.{slug}","season":f"eq.{temporada}","updated_at":f"lt.{ahora.isoformat()}"})
    print(f"RFEF {slug} {temporada}: {len(filas_publicar)} equipos desde Wikipedia "
          f"({jugados_wiki} partidos acumulados).")
 
@@ -388,6 +388,12 @@ def main()->None:
     else: row["lost"]+=1; row["form_items"].append((pick(match,"time_utc","date") or "", "L"))
   if not table:
    print("SIN RESULTADOS FINALIZADOS:",target["name"],season); continue
+  # Un equipo sin partidos finalizados no entra en `table`: publicar
+  # así dejaría una tabla incompleta pisando la buena anterior.
+  esperados=target.get("equipos") or 0
+  if esperados and len(table)<esperados:
+   print(f"{target['name']}: tabla incompleta ({len(table)}/{esperados} clubes con resultados); se conserva la anterior.")
+   continue
   ranked=sorted(table.values(),key=lambda x:(-(x["won"]*3+x["drawn"]),-(x["goals_for"]-x["goals_against"]),-x["goals_for"],x["club_name"].casefold()))
   for pos,row in enumerate(ranked,1):
    form=sorted(row.pop("form_items"),key=lambda x:str(x[0]))[-5:]
@@ -413,9 +419,14 @@ def main()->None:
  groups={}
  for row in all_rows: groups.setdefault((row["competition_slug"],row["season"]),[]).append(row)
  for (slug,season),items in groups.items():
-  sb("football_standings","DELETE",{"competition_slug":f"eq.{slug}","season":f"eq.{season}"})
+  # Primero upsert y después borrar las filas que ya no vienen: el
+  # orden anterior (DELETE+POST) dejaba la tabla vacía o a medias
+  # para quien entrara en ese momento, y perdida si el POST fallaba.
+  sello=min(str(i.get("updated_at") or "") for i in items)
   for start in range(0,len(items),100):
-   sb("football_standings","POST",{"on_conflict":"competition_slug,season,club_name"},items[start:start+100],"return=minimal")
+   sb("football_standings","POST",{"on_conflict":"competition_slug,season,club_name"},items[start:start+100],"resolution=merge-duplicates,return=minimal")
+  if sello:
+   sb("football_standings","DELETE",{"competition_slug":f"eq.{slug}","season":f"eq.{season}","updated_at":f"lt.{sello}"})
  if competition_catalog:
   sb("career_competitions","POST",{"on_conflict":"slug"},competition_catalog,"resolution=merge-duplicates,return=minimal")
  if club_catalog:

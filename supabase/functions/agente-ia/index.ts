@@ -85,6 +85,7 @@ const COMPETITIONS: { label: string; names: string[]; asked: string[] }[] = [
   { label: "Primera RFEF", names: ["Primera Federación (1st RFEF)"], asked: ["primera rfef", "primera federacion"] },
   { label: "Segunda RFEF", names: ["Segunda Federación (2nd RFEF)"], asked: ["segunda rfef", "segunda federacion"] },
   { label: "Championship", names: ["Championship", "English Championship"], asked: ["championship"] },
+  { label: "Brasileirão", names: ["Campeonato Brasileiro Série A", "Brasileirão", "Brazilian Serie A"], asked: ["brasileirao", "liga brasilena", "liga de brasil"] },
 ];
 const compLabel = (name: string) =>
   COMPETITIONS.find((c) => c.names.includes(name))?.label ?? name;
@@ -452,7 +453,13 @@ function standingsFor(question: string, standings: Standing[]) {
       ...rows.map((r) => `${r.position}. ${r.team} — ${r.points} pts (${r.played} PJ, DG ${r.gd >= 0 ? "+" : ""}${r.gd})`),
     ].join("\n");
   };
-  if (comp && (intent || teamRows.some((r) => r.competition === comp.label))) return table(comp.label);
+  if (comp && (intent || teamRows.some((r) => r.competition === comp.label))) {
+    const t = table(comp.label);
+    if (t) return t;
+    // Segunda/RFEF/Copa/Champions no vienen en datos_clasificaciones.json:
+    // sin este bloque el modelo rellenaba la tabla de memoria.
+    return `CLASIFICACIÓN DE ${comp.label.toUpperCase()}: no consta en los datos del sitio ahora mismo. Dilo así, sin inventar posiciones ni puntos, y ofrece la página de Clasificaciones o las noticias de esa competición.`;
+  }
   if (teamRows.length) {
     return ["POSICIÓN EN LA CLASIFICACIÓN (datos del sitio):",
       ...teamRows.map((r) => `- ${r.team}: ${r.position}º en ${r.competition} con ${r.points} pts (${r.played} PJ)`)].join("\n");
@@ -573,6 +580,7 @@ function nextTeamMatchFor(question: string, matches: Match[]) {
   const intent = /\b(proximo|proxima|proximos|siguiente|cuando juega|cuando juegan|cuando es el partido|a que hora juega|a que hora juegan|a que hora es el partido|que dia juega|que dia es el partido)\b/.test(q);
   if (!intent) return "";
   const upcoming = matches.filter((m) => !DONE_STATES.has(m.status) &&
+    !["POSTPONED", "CANCELLED", "SUSPENDED", "ABANDONED"].includes(m.status) &&
     m.kickoff.getTime() > Date.now() - 3 * 3600 * 1000)
     .sort((a, b) => a.kickoff.getTime() - b.kickoff.getTime());
   // Gana el nombre con mas palabras citadas ("Atletico Madrid" 2 frente
@@ -614,7 +622,16 @@ function contextFor(question: string, docs: Doc[], skip: Set<string>) {
       (w.length > 3 || w === "nba" || w === "acb") && !STOP.has(w)))];
   const today = madridDay(new Date());
   const picked: string[] = [];
-  for (const doc of docs) {
+  // Presupuesto por documento y noticias primero: antes se concatenaba
+  // en orden de DATA_FILES y se recortaba a 2600 caracteres, con
+  // noticias.json el último, así que clasificaciones/resúmenes podían
+  // comerse todo el contexto y las noticias ni entraban.
+  const orden = ["noticias.json", "datos_fichajes.json",
+    "resumenes_editoriales.json", "datos_clasificaciones.json"];
+  const docsOrdenados = [...docs].sort((a, b) =>
+    (orden.indexOf(a.name) < 0 ? orden.length : orden.indexOf(a.name)) -
+    (orden.indexOf(b.name) < 0 ? orden.length : orden.indexOf(b.name)));
+  for (const doc of docsOrdenados) {
     if (skip.has(doc.name)) continue;
     const scored = doc.items.map((item) => {
       // Las siglas de competición mandan: sin peso extra, «liga» de
@@ -625,12 +642,15 @@ function contextFor(question: string, docs: Doc[], skip: Set<string>) {
       if (item.raw.includes(today)) score += 3;
       return { item: item.raw, score };
     }).filter((x) => x.score > 0).sort((a, b) => b.score - a.score).slice(0, 6);
+    let docChars = 0;
     for (const s of scored) {
       const raw = s.item.length > 350 ? s.item.slice(0, s.item.lastIndexOf(" ", 350)) : s.item;
+      if (docChars + raw.length > 1100) break;
+      docChars += raw.length;
       picked.push(`[${doc.name}] ${raw}`);
     }
   }
-  return picked.join("\n").slice(0, 2600);
+  return picked.join("\n").slice(0, 3200);
 }
 
 // Respuestas frecuentes (los chips del widget se repiten mucho): sin

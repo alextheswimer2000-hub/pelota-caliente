@@ -158,7 +158,8 @@ function card(m){
 
 function matchDescription(m){
  const home=getHome(m),away=getAway(m),hs=getHomeScore(m),as=getAwayScore(m);
- if(hs===null||hs===undefined||as===null||as===undefined)
+ // Un programado puede traer 0-0 provisional del proveedor: no es un empate.
+ if(hs===null||hs===undefined||as===null||as===undefined||(!isLive(m)&&!isDone(m)))
   return "Partido programado entre "+home+" y "+away+" en "+getLeague(m)+". Cuando se juegue, aquí verás el resultado y el resumen de lo ocurrido.";
  const total=Number(hs)+Number(as),diff=Math.abs(Number(hs)-Number(as));
  let text;
@@ -263,7 +264,7 @@ async function openMatchDetail(m){
    const norm=s=>String(s||"").toLowerCase();
    const related=items.filter(n=>{const tx=norm(n.titulo);return tx.includes(norm(home))||tx.includes(norm(away));}).slice(0,4);
    if(related.length)related.forEach(n=>{const a=document.createElement("a");
-    a.href=n.enlace||"./index.html";a.target="_blank";a.rel="noopener";a.textContent=n.titulo;newsBox.append(a);});
+    a.href=/^https?:\/\//i.test(n.enlace||"")?n.enlace:"./index.html";a.target="_blank";a.rel="noopener noreferrer";a.textContent=n.titulo;newsBox.append(a);});
    else{const p=document.createElement("p");p.className="pc-md-desc";
     p.textContent="Todavía no hay noticias relacionadas en Pelota Caliente.";newsBox.append(p);}
   }
@@ -273,7 +274,7 @@ $("pcMatchBackdrop").addEventListener("click",e=>{if(e.target.id==="pcMatchBackd
 document.addEventListener("keydown",e=>{if(e.key==="Escape")$("pcMatchBackdrop").classList.remove("open");});
 function renderPicker(){
  const root=$("day-picker");root.replaceChildren();const base=new Date(selected);base.setHours(12,0,0,0);
- for(let i=-2;i<=4;i++){const d=new Date(base);d.setDate(base.getDate()+i);const b=document.createElement("button");b.type="button";b.className="day-chip"+(keyOf(d)===keyOf(selected)?" active":"");const strong=document.createElement("strong");strong.textContent=i===0?"HOY":fmtShort(d).split(" ")[0].toUpperCase();const small=document.createElement("small");small.textContent=fmtShort(d).replace(/^[^ ]+ /,"");b.append(strong,small);b.addEventListener("click",()=>choose(d));root.append(b)}
+ for(let i=-2;i<=4;i++){const d=new Date(base);d.setDate(base.getDate()+i);const b=document.createElement("button");b.type="button";b.className="day-chip"+(keyOf(d)===keyOf(selected)?" active":"");const strong=document.createElement("strong");strong.textContent=keyOf(d)===madridDate()?"HOY":fmtShort(d).split(" ")[0].toUpperCase();const small=document.createElement("small");small.textContent=fmtShort(d).replace(/^[^ ]+ /,"");b.append(strong,small);b.addEventListener("click",()=>choose(d));root.append(b)}
 }
 /* Orden de competiciones: favoritos del usuario > liga de su país > ligas famosas > resto > RFEF/desconocidas */
 const normText=s=>String(s||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
@@ -355,12 +356,17 @@ function compareLeagueGroups(a,b){
 }
 /* Deduplicación entre fuentes: mismo partido con nombres/horas provisionales distintos */
 const dedupTokens=name=>new Set(normText(name).replace(/[^a-z0-9]+/g," ").split(" ").filter(w=>w&&!["fc","cf","rcd","rc","ca","cd","ud","sd","club","real","de","la","el","los","las","a","balompie","futbol"].includes(w)));
-const sameTeam=(a,b)=>{const ta=dedupTokens(a),tb=dedupTokens(b);if(!ta.size||!tb.size)return false;const sub=(x,y)=>[...x].every(w=>y.has(w));return sub(ta,tb)||sub(tb,ta)};
+const sameTeam=(a,b)=>{const ta=dedupTokens(a),tb=dedupTokens(b);if(!ta.size||!tb.size)return false;const sub=(x,y)=>[...x].every(w=>y.has(w));if(sub(ta,tb)&&sub(tb,ta))return true;
+// «Real Madrid» queda en {madrid} y es subconjunto de «Atlético Madrid»:
+// un token suelto ambiguo no basta para dar dos clubes por el mismo.
+const AMBIGUOS=new Set(["madrid","manchester","milan","roma","paris","sevilla","valencia","bilbao","londres","london","united","city","inter","sporting","athletic","atletico","real"]);
+const menor=ta.size<tb.size?ta:tb;if(menor.size===1&&AMBIGUOS.has([...menor][0]))return false;
+return sub(ta,tb)||sub(tb,ta)};
 const matchQuality=m=>(getHomeLogo(m)?2:0)+(getAwayLogo(m)?2:0)+(/^\d+$/.test(String(m.id||m.fixture_id||""))?2:0)+((getHomeScore(m)??null)!==null?1:0);
 function dedupeMatches(list){
  const out=[];
  list.forEach(m=>{
-  const i=out.findIndex(x=>canonicalLeague(getLeague(x))===canonicalLeague(getLeague(m))&&sameTeam(getHome(x),getHome(m))&&sameTeam(getAway(x),getAway(m)));
+  const i=out.findIndex(x=>canonicalLeague(getLeague(x))===canonicalLeague(getLeague(m))&&sameTeam(getHome(x),getHome(m))&&sameTeam(getAway(x),getAway(m))&&Math.abs((Date.parse(getDate(x))||0)-(Date.parse(getDate(m))||0))<48*3600*1000);
   if(i<0)out.push(m);else if(matchQuality(m)>matchQuality(out[i]))out[i]=m;
  });
  return out;
@@ -392,7 +398,10 @@ async function load(){
  if(apiMatches&&apiMatches.length){lastGoodDay=day;lastGoodMatches=apiMatches}
  if(!apiMatches&&lastGoodMatches&&lastGoodDay===day){render(lastGoodMatches,"Sin conexión momentánea con el directo · último marcador conocido · reintentando en 15 s");renderPicker();scheduleNext(15000);return}
  const fallback=staticForDay(selected);
- const combined=apiMatches&&apiMatches.length?apiMatches:fallback;
+ // SportAPI manda en marcador/estado, pero si un día solo devuelve parte
+ // de las competiciones el respaldo publicado completa el resto en vez
+ // de desaparecer (dedupeMatches quita el mismo partido de las dos fuentes).
+ const combined=apiMatches&&apiMatches.length?[...apiMatches,...fallback]:fallback;
  const byId=new Map();combined.forEach(m=>{const id=m.id||m.fixture_id||[getHome(m),getAway(m),getDate(m)].join("|");byId.set(String(id),m)});
  const matches=dedupeMatches([...byId.values()]).sort((a,b)=>(Date.parse(getDate(a))||0)-(Date.parse(getDate(b))||0));
  if(!source){const stamp=scheduleUpdatedAt?new Date(scheduleUpdatedAt).toLocaleString("es-ES",{dateStyle:"short",timeStyle:"short",timeZone:"Europe/Madrid"}):"fecha desconocida";source=providerUnavailable?"Marcador en directo no disponible · respaldo actualizado "+stamp+" (puede estar desactualizado)":"Calendario publicado · respaldo actualizado "+stamp;}
