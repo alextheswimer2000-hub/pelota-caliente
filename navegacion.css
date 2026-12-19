@@ -63,3 +63,10 @@ html.pc-drawer-open{overflow:hidden}
   body:has(#pcSiteNav) #pcDrawerBtn{top:auto}
 }
 #pcDrawer{padding-top:calc(22px + env(safe-area-inset-top,0px))}
+
+/* Tanda tras PR #203 (SW v64): boton de cierre dentro del drawer
+   (lo inyecta navegacion.js). El boton hamburguesa queda bajo el
+   fondo/drawer al abrir, asi que cerrar no puede depender de el. */
+#pcDrawer .pc-drawer-close{justify-content:flex-end;gap:8px;
+  padding:12px 22px;color:#ffbf47;font-size:15px;min-height:48px}
+#pcDrawer .pc-drawer-close:hover{background:none;color:#ffda8b}

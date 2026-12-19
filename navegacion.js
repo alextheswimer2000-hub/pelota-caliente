@@ -44,7 +44,19 @@
   }
   d.setAttribute("aria-hidden", isOpen() ? "false" : "true");
   if (!isOpen()) d.setAttribute("inert", "");
-  b.addEventListener("click", function () { t(true); });
+  /* El boton alterna: antes solo abria (t(true)) y cerrar dependia
+     del fondo, Escape o un enlace. */
+  b.addEventListener("click", function () { t(!isOpen()); });
+  /* Cierre visible dentro del drawer: al abrir, el hamburguesa queda
+     bajo el fondo y el propio drawer lo tapa. */
+  if (!d.querySelector(".pc-drawer-close")) {
+    var closeBtn = document.createElement("button");
+    closeBtn.type = "button";
+    closeBtn.className = "pc-drawer-close";
+    closeBtn.textContent = "\u2715 Cerrar men\u00fa";
+    closeBtn.addEventListener("click", function () { t(false); });
+    d.insertBefore(closeBtn, d.firstChild);
+  }
   k.addEventListener("click", function () { t(false); });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") t(false);

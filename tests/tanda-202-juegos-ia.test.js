@@ -50,7 +50,7 @@ assert.ok(fn.includes("que canal|en que canal"), "agente canal TV sin inventar")
 assert.ok(fn.includes("lesionados|bajas|sancionados"), "agente bajas sin inventar");
 assert.ok(fn.includes("noDataIntent &&") === false && fn.includes("!basketNewsIntent"), "noticias de eso si van al modelo");
 
-// SW v63 para que la PWA recoja la tanda.
-assert.ok(read("sw.js").includes('CACHE_NAME = "pelota-caliente-v63"'), "SW v63");
+// SW v63 o posterior para que la PWA recoja la tanda.
+assert.ok(Number((read("sw.js").match(/CACHE_NAME = "pelota-caliente-v(\d+)"/) || [])[1]) >= 63, "SW v63+");
 
 console.log("tanda-202-juegos-ia: OK");
