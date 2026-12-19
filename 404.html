@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101116">
+<meta name="robots" content="noindex">
+<title>Página no encontrada | Pelota Caliente</title>
+<meta name="description" content="La página que buscas no existe en Pelota Caliente. Vuelve a la portada, los marcadores o los juegos.">
+<style>
+:root{color-scheme:dark;--bg:#0b0d12;--panel:#141821;--line:#293142;--red:#ff3548;--gold:#ffbf47;--txt:#f5f7fb;--muted:#a2aaba}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;padding:24px 16px;background:radial-gradient(ellipse at 80% -10%,#3a202a66,transparent 35%),var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;text-align:center}
+main{max-width:560px}
+img{width:88px;height:88px}
+.code{margin:18px 0 0;font-size:clamp(56px,14vw,88px);font-weight:1000;line-height:1;color:var(--gold)}
+h1{margin:10px 0 8px;font-size:clamp(24px,6vw,34px)}
+p{margin:0 auto 24px;max-width:44ch;color:var(--muted);line-height:1.6}
+nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+nav a{min-height:48px;display:inline-flex;align-items:center;padding:12px 18px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--txt);font-weight:800;text-decoration:none}
+nav a.primary{border-color:transparent;background:linear-gradient(100deg,var(--red),#ff7a3d);color:#fff}
+nav a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+<img id="logo" alt="Pelota Caliente" width="88" height="88">
+<p class="code">404</p>
+<h1>Esta página se ha ido fuera de banda</h1>
+<p>El enlace puede estar roto o la página ya no existe. Vuelve a la portada o sigue el fútbol desde los marcadores.</p>
+<nav aria-label="Enlaces principales">
+<a class="primary" data-path="">Ir a la portada</a>
+<a data-path="marcadores.html">Marcadores</a>
+<a data-path="clasificaciones.html">Clasificaciones</a>
+<a data-path="juegos.html">Juegos</a>
+</nav>
+</main>
+<script>
+/* GitHub Pages sirve este 404 en cualquier ruta, así que los enlaces se
+   resuelven desde la raíz del sitio (con o sin subdirectorio del repo). */
+(function(){
+  var base=location.pathname.indexOf("/pelota-caliente/")===0?"/pelota-caliente/":"/";
+  document.getElementById("logo").src=base+"icon.svg";
+  document.querySelectorAll("[data-path]").forEach(function(a){
+    a.href=base+a.getAttribute("data-path");
+  });
+})();
+</script>
+</body>
+</html>

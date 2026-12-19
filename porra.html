@@ -5,7 +5,7 @@
 <link rel="icon" href="./icon.svg"><link rel="preconnect" href="https://dhqyayfjthubyauxfndv.supabase.co" crossorigin>
 <style>
 :root{--bg:#0d0f14;--panel:#151923;--line:#2a3140;--txt:#f2f4f8;--muted:#9aa5b5;--red:#ff4655;--gold:#ffbf47;--green:#19e3b1}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font-family:Inter,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 header{background:#10131bea;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;backdrop-filter:blur(14px)}
 .top{max-width:900px;margin:auto;padding:16px 20px;display:flex;justify-content:space-between;align-items:center}
 .brand{font-weight:1000;font-size:22px;color:inherit;text-decoration:none}.brand b{color:var(--red)}
@@ -51,6 +51,7 @@ footer{text-align:center;color:#7f899a;font-size:10px;padding:24px}
 </main>
 <footer>PELOTA CALIENTE · La pasión se juega también.</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4"></script>
+<script src="./supabase-guard.js"></script>
 <script>
 const SUPABASE_URL="https://dhqyayfjthubyauxfndv.supabase.co";
 const SUPABASE_KEY="sb_publishable_s1ArZIg0iegOt8P9fMtosQ_6mXC48ls";

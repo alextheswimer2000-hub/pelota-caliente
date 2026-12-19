@@ -3,7 +3,7 @@
 <title>Calendario | Pelota Caliente</title><meta name="description" content="Calendario interactivo de fútbol, resultados y seguimiento de tu equipo favorito."><meta property="og:image" content="https://alextheswimer2000-hub.github.io/pelota-caliente/pelota-caliente-logo.svg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://alextheswimer2000-hub.github.io/pelota-caliente/pelota-caliente-logo.svg">
 <style>
 :root{color-scheme:dark;--bg:#0b0d12;--panel:#151b25;--panel2:#1b2330;--line:#303a4b;--red:#f43d50;--gold:#eab95d;--txt:#f5f7fb;--muted:#9ca8ba;--green:#4bd3a0}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 82% -10%,#64293655,transparent 34%),var(--bg);color:var(--txt);font-family:Inter,Arial,sans-serif}a{color:inherit;text-decoration:none}button,select{font:inherit}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 82% -10%,#64293655,transparent 34%),var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}a{color:inherit;text-decoration:none}button,select{font:inherit}
 header{position:sticky;top:0;z-index:10;background:#10131fee;border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}.top{max-width:1180px;margin:auto;padding:15px 20px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:1000;font-size:20px;letter-spacing:-1px}.brand b{color:var(--red)}.back{font-size:10px;color:#c5ccda;font-weight:900}
 main{max-width:1180px;margin:auto;padding:22px 18px 55px}.hero{padding:25px 28px;border:1px solid #55313b;border-radius:17px;background:radial-gradient(circle at 85% 20%,#ff354822,transparent 28%),linear-gradient(120deg,#24151d,#151923 70%)}.eyebrow{font-size:9px;color:var(--red);font-weight:1000;letter-spacing:2px}.hero h1{font-size:clamp(29px,5vw,43px);margin:9px 0 6px;letter-spacing:-1.5px}.hero p{max-width:750px;color:#bdc5d2;font-size:12px;line-height:1.7;margin:0}
 .tabs{display:flex;gap:7px;margin:18px 0 13px;border-bottom:1px solid var(--line)}.tab{border:0;background:transparent;color:var(--muted);padding:12px 16px;font-size:11px;font-weight:1000;border-bottom:2px solid transparent;cursor:pointer}.tab.active{color:#fff;border-color:var(--red)}
@@ -43,6 +43,7 @@ main{max-width:1180px;margin:auto;padding:22px 18px 55px}.hero{padding:25px 28px
 <div class="foot" id="updated">Cargando calendario…</div><div class="foot">Datos internacionales: <a href="https://www.football-data.org/" target="_blank" rel="noopener noreferrer">Football-Data.org</a>. Fútbol español: <a href="https://www.bdfutbol.com/" target="_blank" rel="noopener noreferrer">BDFutbol</a> vía RapidAPI. La vista diaria muestra todos los partidos disponibles de las competiciones seleccionadas. La cobertura futura depende de los calendarios publicados por cada proveedor; no es un marcador en directo.</div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4"></script>
+<script src="./supabase-guard.js"></script>
 <script>
 const $=id=>document.getElementById(id),root=$("monthGrid"),list=$("matchList"),comp=$("competition"),country=$("country");
 const todayDate=new Date();

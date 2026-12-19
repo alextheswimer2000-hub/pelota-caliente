@@ -35,7 +35,7 @@
 /* La cuenta está habilitada también en la versión móvil instalada. */
 #debate,#live-chat-launcher,#live-chat-panel{display:none!important}
 :root{--bg:#0b0d12;--panel:#141821;--panel2:#1b2230;--line:#293142;--red:#ff3548;--gold:#ffbf47;--txt:#f5f7fb;--muted:#a2aaba;--green:#50d6a0}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--txt);font-family:Inter,Arial,sans-serif}a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:3px}button{font:inherit;cursor:pointer}.skip-link{position:absolute;left:12px;top:-60px;z-index:200;padding:10px 14px;border-radius:8px;background:var(--gold);color:#17120a;font-weight:900}.skip-link:focus{top:12px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:3px}button{font:inherit;cursor:pointer}.skip-link{position:absolute;left:12px;top:-60px;z-index:200;padding:10px 14px;border-radius:8px;background:var(--gold);color:#17120a;font-weight:900}.skip-link:focus{top:12px}
 header{position:sticky;top:0;z-index:20;background:#10131bea;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .top{max-width:1180px;margin:auto;padding:17px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{font-weight:1000;font-size:25px;letter-spacing:-1.3px}.brand b{color:var(--red)}.live{font-size:10px;letter-spacing:1.6px;color:var(--green);font-weight:900}
 nav{border-top:1px solid var(--line);overflow:auto}.nav{max-width:1180px;margin:auto;padding:0 22px;display:flex;gap:24px;white-space:nowrap}.nav a{display:inline-flex;align-items:center;min-height:44px;padding:12px 2px;font-size:13px;font-weight:800;color:#c5ccda}.nav a:hover{color:var(--red)}
@@ -139,7 +139,7 @@ footer{border-top:1px solid var(--line);padding:28px 20px;text-align:center;colo
 
 /* Rediseño editorial de portada */
 :root{--bg:#090b10;--panel:#111722;--panel2:#192231;--line:#283244;--red:#f0444f;--gold:#e8b65b;--txt:#f7f5f0;--muted:#9ba6b7}
-body{background:radial-gradient(ellipse at 50% -20%,#202638 0,transparent 55%),var(--bg);font-family:Inter,Arial,sans-serif}
+body{background:radial-gradient(ellipse at 50% -20%,#202638 0,transparent 55%),var(--bg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 header{background:#090c12ed;border-bottom:1px solid #303747}
 .top{padding-top:20px;padding-bottom:18px}.brand{font-size:30px;letter-spacing:-1.8px}.brand b{color:#ef4852}
 .nav{gap:22px}.nav a{font-size:10px;letter-spacing:.7px}
@@ -511,7 +511,7 @@ async function commonsMatchPhoto(match,card,info){const local=match.local||match
 }
 async function load(){
  try{
-  const [r,rf]=await Promise.all([fetch("./noticias.json",{cache:"no-cache"}),fetch("./datos_fichajes.json",{cache:"no-cache"}).catch(()=>null)]);
+  const [r,rf]=await Promise.all([fetch("./noticias.json"),fetch("./datos_fichajes.json").catch(()=>null)]);
   if(!r.ok)throw Error("RSS");
   const d=await r.json(),ahora=Date.now(),antiguedadMaxima=30*24*60*60*1000;
   let fichajes=[];
