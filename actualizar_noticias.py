@@ -729,8 +729,7 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
     def _en_espanol(noticia):
         medio = str(noticia.get("medio", "")).lower()
         return any(m in medio for m in ("deportes", "as ·", "marca", "acb",
-                                        "euroliga", "mundo deportivo",
-                                        "gigantes"))
+                                        "mundo deportivo", "gigantes"))
     orden_cupo = sorted(noticias, key=lambda n: 0 if _en_espanol(n) else 1)
     for predicado, cupo in ((_es_baloncesto_sin_nba, cupo_baloncesto),
                             (_es_euroliga, cupo_euroliga),
