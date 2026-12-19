@@ -55,5 +55,5 @@ assert.ok(carrera.includes("function focusGate()"), "foco a la puerta al aparece
 assert.ok(read("basket-arena.html").includes("screen.orientation.unlock();requestAnimationFrame(()=>drawCourt())"), "fullscreenchange sincroniza");
 
 // SW: agente/comunidad precacheados, version nueva
-assert.ok(read("sw.js").includes("pelota-caliente-v41"), "SW v41");
+assert.ok(Number((read("sw.js").match(/CACHE_NAME = "pelota-caliente-v(\d+)"/) || [])[1]) >= 41, "SW v41 o posterior");
 console.log("tanda-149-juegos-ia OK");

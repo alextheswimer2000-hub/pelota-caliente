@@ -1,4 +1,4 @@
-const CACHE_NAME = "pelota-caliente-v42";
+const CACHE_NAME = "pelota-caliente-v43";
 /* Precache minimo: solo la portada y lo imprescindible para abrirla sin red.
    El resto de paginas se guarda en cache al visitarlas (navegacion network-first),
    para no descargar juegos enteros en la primera visita desde el movil. */
@@ -94,6 +94,59 @@ async function cdnResponse(event, request, staleWhileRevalidate) {
   /* La copia CORS no llego (red caida u host sin ACAO): peticion
      original, con su modo y credenciales, como antes de la v40. */
   return fetch(request);
+}
+/* Imagenes de terceros (fotos de noticias y escudos): hasta la v42 el
+   SW las dejaba pasar y cada visita dependia solo de la cache HTTP,
+   que el movil expulsa con facilidad. Se cachean SOLO si el host
+   responde CORS (copia legible, sin relleno de cuota opaco): se pide
+   la copia CORS sin referrer (como ya hacen las fotos de noticias) y
+   si el host no da CORS o no devuelve una imagen, se repite la
+   peticion original tal cual y ese host se recuerda durante la vida
+   del SW para no pagar el intento fallido en cada foto. Cache propia
+   con tope, separada de la principal y de la CDN; sobrevive a los
+   cambios de version (ver activate). Supabase queda fuera siempre:
+   ni API, ni directo, ni contador de visitas se interceptan. */
+const IMG_CACHE = "pelota-caliente-img-v1";
+const MAX_IMG_ENTRIES = 80;
+const noCorsImgHosts = new Set();
+let imgStoresSinceTrim = 0;
+async function trimImgCache() {
+  try {
+    const cache = await caches.open(IMG_CACHE);
+    const keys = await cache.keys();
+    let excess = keys.length - MAX_IMG_ENTRIES;
+    for (const key of keys) {
+      if (excess <= 0) break;
+      if (await cache.delete(key)) excess -= 1;
+    }
+  } catch (error) { /* podar nunca debe romper la respuesta */ }
+}
+async function crossOriginImage(request, url) {
+  const cache = await caches.open(IMG_CACHE);
+  const cached = await cache.match(url.href);
+  if (cached) return cached;
+  if (noCorsImgHosts.has(url.hostname)) return fetch(request);
+  try {
+    const response = await fetch(url.href, {
+      mode: "cors",
+      credentials: "omit",
+      referrerPolicy: "no-referrer"
+    });
+    const type = response.headers.get("content-type") || "";
+    if (response.status !== 200 || !type.startsWith("image/")) {
+      noCorsImgHosts.add(url.hostname);
+      return fetch(request);
+    }
+    try {
+      await cache.put(url.href, response.clone());
+      imgStoresSinceTrim += 1;
+      if (imgStoresSinceTrim >= 10) { imgStoresSinceTrim = 0; trimImgCache(); }
+    } catch (error) { /* sin cache esta vez; la imagen sigue */ }
+    return response;
+  } catch (error) {
+    noCorsImgHosts.add(url.hostname);
+    return fetch(request);
+  }
 }
 const DATA_FILES = new Set([
   "noticias.json",
@@ -253,7 +306,8 @@ self.addEventListener("activate", (event) => {
       .then((keys) => Promise.all(
         keys
           .filter((key) => key.startsWith("pelota-caliente-") &&
-          key !== CACHE_NAME && key !== CDN_CACHE)
+          key !== CACHE_NAME && key !== CDN_CACHE &&
+          key !== IMG_CACHE)
           .map((key) => caches.delete(key))
       ))
       .then(() => trimCache())
@@ -274,6 +328,9 @@ self.addEventListener("fetch", (event) => {
       event.respondWith(cdnResponse(event, request, false));
     } else if (CDN_SWR_HOSTS.has(url.hostname)) {
       event.respondWith(cdnResponse(event, request, true));
+    } else if (request.destination === "image" &&
+        !url.hostname.endsWith(".supabase.co")) {
+      event.respondWith(crossOriginImage(request, url));
     }
     return;
   }

@@ -5,6 +5,9 @@
    en móvil para el texto auxiliar. No toca colores ni layout salvo
    donde el tamaño mínimo lo exige. */
 
+/* Barras de scroll y controles nativos en oscuro en todas las
+   paginas (juegos.html y porra.html no lo declaraban). */
+:root{color-scheme:dark}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 
 /* Foco visible siempre que se navega con teclado (o mando/switch).
