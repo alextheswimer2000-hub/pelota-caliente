@@ -20,7 +20,7 @@ from pathlib import Path
 root = Path(__file__).resolve().parent.parent
 src = (root / "actualizar_noticias.py").read_text(encoding="utf-8")
 tree = ast.parse(src)
-want = {"clasificar_deporte", "clasificar", "_es_nba", "_es_acb",
+want = {"clasificar_deporte", "clasificar", "_es_nba", "_es_acb", "_es_euroliga",
         "_es_baloncesto_sin_nba", "seleccionar_top_noticias"}
 partes = [ast.get_source_segment(src, nodo) for nodo in tree.body
           if isinstance(nodo, ast.FunctionDef) and nodo.name in want]
@@ -39,10 +39,10 @@ assert clasificar("ESPN · NBA", "Lakers ganan a Celtics en el Garden",
 assert clasificar("ESPN Deportes", "Traspaso bomba en la NBA: Doncic, a Lakers",
                   "https://espndeportes.espn.com/basquetbol/nba/nota/_/id/2",
                   "deportes") == "nba"
-# Real Madrid de Euroliga/ACB: no debe salir como «laliga» por el club.
+# Real Madrid de Euroliga: categoría propia, no «laliga» ni genérico.
 assert clasificar("Eurohoops", "Real Madrid gana en la Euroliga al Fenerbahce",
                   "https://www.eurohoops.net/en/euroleague/1/",
-                  "baloncesto") == "baloncesto"
+                  "baloncesto") == "euroliga"
 assert clasificar("BBC Sport · Baloncesto", "London Lions win at home",
                   "https://www.bbc.com/sport/basketball/articles/x",
                   "baloncesto") == "baloncesto"
