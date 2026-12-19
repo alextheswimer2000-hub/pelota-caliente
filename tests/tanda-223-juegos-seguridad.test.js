@@ -23,6 +23,11 @@ assert.ok(mig.includes("fantasy_team_settings_touch_updated_at"),
 assert.ok(mig.includes("revoke select (user_id) on table public.basketball_leaderboard"),
   "records Basket sin user_id legible");
 
+const mig2 = read("supabase/migrations/20261220050001_basket_leaderboard_sin_user_id.sql");
+assert.ok(mig2.includes("revoke select on table public.basketball_leaderboard from authenticated"),
+  "vista de records sin SELECT de tabla entera");
+assert.ok(!/grant select \([^)]*user_id/.test(mig2), "user_id fuera del grant de la vista");
+
 const basket = read("basket-arena.html");
 assert.ok(!/basketball_leaderboard[^;]*eq\('user_id'/.test(basket),
   "records propios sin filtrar por user_id (RLS de la vista)");
