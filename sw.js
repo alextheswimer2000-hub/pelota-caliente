@@ -1,4 +1,7 @@
-/* v61: precargas en cabecera (noticias.json en portada y la
+/* v62: juegos/IA/seguridad (agente sin inventar goleadores ni
+   alineaciones, chat con confirmacion y sin salto de scroll,
+   rankings al volver, Fantasy sin recarga por token, Basket
+   musica al volver, Carrera pausa al ocultar). v61: precargas en cabecera (noticias.json en portada y la
    libreria Supabase+guard en las 11 paginas que la cargan al final
    del body: la descarga arranca con el HTML, no al llegar el parser
    al <script>), precache sin community-rewards.js (solo la portada
@@ -31,7 +34,7 @@
    comprobacion de sw.js nunca sale de la cache HTTP, asi la app
    instalada deja de quedarse dias en una version vieja (rejilla
    de portada y cabecera incluidas). */
-const CACHE_NAME = "pelota-caliente-v61";
+const CACHE_NAME = "pelota-caliente-v62";
 /* Precache minimo: solo la portada y lo imprescindible para abrirla sin red.
    El resto de paginas se guarda en cache al visitarlas (navegacion network-first),
    para no descargar juegos enteros en la primera visita desde el movil. */

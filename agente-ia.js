@@ -74,7 +74,7 @@
       .map(function (q) { return '<button type="button" class="pc-ia-chip">' + q + "</button>"; }).join("") +
     "</div>" +
     '<form class="pc-ia-form"><input class="pc-ia-input" type="text" maxlength="600" ' +
-    'placeholder="Pregunta de fútbol o baloncesto…" aria-label="Tu pregunta para el agente IA" autocomplete="off">' +
+    'placeholder="Pregunta de fútbol o baloncesto…" aria-label="Tu pregunta para el agente IA" autocomplete="off" enterkeyhint="send" autocapitalize="sentences">' +
     '<button type="submit" class="pc-ia-send">Enviar</button></form>' +
     '<p class="pc-ia-note"><span>La IA puede fallar: contrasta resultados y horarios en Marcadores.</span><span class="pc-ia-count" aria-hidden="true"></span></p>';
 
@@ -209,6 +209,13 @@
   function ask(question, isRetry) {
     question = (question || "").trim();
     if (!question || busy) return;
+    /* El servidor exige 2+ caracteres: avisar aqui evita un error
+       con boton de reintento que volveria a fallar igual. */
+    if (question.length < 2) {
+      addMsg(question, "user");
+      addMsg("Escribe una pregunta un poco más larga, por ejemplo: ¿qué partidos hay hoy?", "bot");
+      return;
+    }
     /* Un reintento viejo no debe reenviarse tras otra pregunta:
        duplicaría la pareja pregunta/respuesta en el historial. */
     panel.querySelectorAll(".pc-ia-retry").forEach(function (b) { b.remove(); });

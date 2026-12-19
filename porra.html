@@ -146,8 +146,8 @@ async function loadCrests(){
     nuevos no falten en la porra. */
  const map={};
  const fuentes=await Promise.allSettled([
-  fetch("./datos_marcadores.json",{cache:"no-cache"}).then(r=>r.json()),
-  fetch("./datos_proximos.json",{cache:"no-cache"}).then(r=>r.json())
+  fetch("./datos_marcadores.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error("http "+r.status);return r.json()}),
+  fetch("./datos_proximos.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error("http "+r.status);return r.json()})
  ]);
  for(const fuente of fuentes){
   if(fuente.status!=="fulfilled")continue;
@@ -371,6 +371,13 @@ document.getElementById("sharePorra").addEventListener("click",async()=>{
   else{await navigator.clipboard.writeText(text+" "+url);document.getElementById("shareStatus").textContent="✅ Reto copiado. Pégalo donde quieras.";}
  }catch(e){if(e?.name!=="AbortError")document.getElementById("shareStatus").textContent="Copia este enlace: "+url;}
 });
+/* Al volver a la pestaña o recuperar conexion, el ranking se pone
+   al dia sin recargar. Los partidos NO se recargan: borraria
+   pronosticos escritos y aun sin guardar. */
+let rankingRefreshAt=0;
+function refreshRankingSoon(){const now=Date.now();if(now-rankingRefreshAt<60000)return;rankingRefreshAt=now;loadRanking();}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")refreshRankingSoon();});
+window.addEventListener("online",refreshRankingSoon);
 function loadWithRetry(){load().catch(()=>{const s=document.getElementById("status");s.innerHTML='No se pudieron cargar los partidos. <button type="button" class="save" id="matchesRetry" style="width:auto;padding:8px 14px">REINTENTAR</button>';document.getElementById("matchesRetry").addEventListener("click",loadWithRetry);});}
 /* Entrar o salir sin recargar: botones y pronósticos se refrescan. */
 db.auth.onAuthStateChange(event=>{if(event==="SIGNED_IN"||event==="SIGNED_OUT")loadWithRetry();});
