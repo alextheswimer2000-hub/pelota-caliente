@@ -2658,7 +2658,8 @@ function persistLiveMatchSnapshot(){
 function readLiveMatchSnapshot(){
  try{return JSON.parse(localStorage.getItem(LIVE_MATCH_SNAPSHOT_KEY)||"null")}catch{return null}
 }
-window.addEventListener("beforeunload",event=>{
+window.addEventListener("pagehide",()=>{if(liveMatch&&!liveMatch.finished&&liveMatch.minute>0)persistLiveMatchSnapshot();});
+ window.addEventListener("beforeunload",event=>{
  if(liveMatch&&!liveMatch.finished&&liveMatch.minute>0){persistLiveMatchSnapshot();event.preventDefault();event.returnValue="";}
 });
 function addMatchEvent(type,minute,clubId,text,playerId=null,secondaryPlayerId=null){
@@ -2902,6 +2903,9 @@ let matchClockPausedByVisibility=false;
 document.addEventListener("visibilitychange",()=>{
  const m=liveMatch;
  if(document.hidden){
+  /* Al cambiar de app en el movil el sistema puede matar la pestana:
+     foto del partido guardada antes de pausar el reloj. */
+  if(m&&!m.finished&&m.minute>0)persistLiveMatchSnapshot();
   if(m?.clockTimer){matchClockPausedByVisibility=true;stopMatchClock();}
  }else if(matchClockPausedByVisibility){
   matchClockPausedByVisibility=false;
