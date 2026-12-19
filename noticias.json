@@ -1,40 +1,44 @@
 {
-  "ultima_actualizacion": "2026-12-19T20:50:01.783000+00:00",
+  "ultima_actualizacion": "2026-12-19T20:55:19.713869+00:00",
   "total_noticias": 100,
-  "total_con_resumen_propio": 69,
-  "pendientes_de_resumen": 31,
+  "total_con_resumen_propio": 68,
+  "pendientes_de_resumen": 32,
   "pendientes_resumibles_auto": 14,
   "diagnostico_resumenes": {
-    "actualizado": "2026-12-19T20:50:08.549848+00:00",
+    "actualizado": "2026-12-19T20:55:28.696577+00:00",
     "total": 100,
-    "con_resumen_propio": 69,
-    "pendientes_total": 31,
+    "con_resumen_propio": 68,
+    "pendientes_total": 32,
     "pendientes_resumibles": 14,
     "no_resumibles_auto": {
-      "directo_en_vivo": 5,
+      "directo_en_vivo": 7,
       "video_o_galeria": 6,
-      "enlace_indirecto": 4,
-      "pagina_de_datos": 2
+      "pagina_de_datos": 2,
+      "enlace_indirecto": 3
     },
-    "no_resumibles_total": 17,
-    "cobertura_sobre_resumibles_pct": 83.1,
+    "no_resumibles_total": 18,
+    "cobertura_sobre_resumibles_pct": 82.9,
     "ultima_ejecucion": {
-      "fecha": "2026-12-19T20:50:08.547828+00:00",
-      "revisados": 5,
-      "generados": 5,
-      "descartes": {},
-      "en_espera_omitidos": 14,
+      "fecha": "2026-12-19T20:55:28.693703+00:00",
+      "revisados": 6,
+      "generados": 1,
+      "descartes": {
+        "http_fuente": 1,
+        "sin_texto": 1,
+        "copia_literal": 1
+      },
+      "en_espera_omitidos": 12,
       "segunda_pasada": {
-        "revisados": 0,
-        "generados": 0
+        "revisados": 2,
+        "generados": 1
       },
       "aplazados_segunda_pasada": 0,
       "reintentos_espera": {
-        "revisados": 0,
-        "generados": 0
+        "revisados": 1,
+        "generados": 1
       },
-      "imagenes_nuevas": 1,
-      "imagenes_revisadas": 1
+      "imagenes_nuevas": 3,
+      "imagenes_revisadas": 7
     },
     "baloncesto_por_competicion": {
       "nba": {
@@ -56,21 +60,21 @@
         "enlace_indirecto": 0
       },
       "baloncesto": {
-        "total": 3,
-        "con_resumen_propio": 3,
-        "con_imagen": 3,
+        "total": 1,
+        "con_resumen_propio": 1,
+        "con_imagen": 1,
         "enlace_indirecto": 0
       }
     }
   },
   "diagnostico_imagenes": {
-    "actualizado": "2026-12-19T20:50:08.549924+00:00",
+    "actualizado": "2026-12-19T20:55:28.696657+00:00",
     "total": 100,
-    "con_imagen": 87,
-    "sin_imagen": 13
+    "con_imagen": 85,
+    "sin_imagen": 15
   },
-  "duplicados_descartados": 32,
-  "directos_duplicados_descartados": 3,
+  "duplicados_descartados": 22,
+  "directos_duplicados_descartados": 8,
   "sin_fecha_descartadas": 0,
   "fuentes": [
     {
@@ -95,23 +99,23 @@
     },
     {
       "medio": "BBC Sport · Fútbol",
-      "noticias": 10,
-      "estado": "Correcto"
+      "noticias": 0,
+      "estado": "Sin titulares válidos"
     },
     {
       "medio": "BBC Sport · Champions",
-      "noticias": 8,
-      "estado": "Correcto"
+      "noticias": 0,
+      "estado": "Sin titulares válidos"
     },
     {
       "medio": "BBC Sport · Fútbol europeo",
-      "noticias": 10,
-      "estado": "Correcto"
+      "noticias": 0,
+      "estado": "Sin titulares válidos"
     },
     {
       "medio": "BBC Sport · Premier League",
-      "noticias": 8,
-      "estado": "Correcto"
+      "noticias": 0,
+      "estado": "Sin titulares válidos"
     },
     {
       "medio": "Champions League · Actualidad internacional",
@@ -125,7 +129,7 @@
     },
     {
       "medio": "Premier League · Actualidad internacional",
-      "noticias": 26,
+      "noticias": 27,
       "estado": "Correcto"
     },
     {
@@ -135,12 +139,12 @@
     },
     {
       "medio": "Serie A · Actualidad internacional",
-      "noticias": 24,
+      "noticias": 22,
       "estado": "Correcto"
     },
     {
       "medio": "Bundesliga · Actualidad internacional",
-      "noticias": 30,
+      "noticias": 28,
       "estado": "Correcto"
     },
     {
@@ -155,18 +159,18 @@
     },
     {
       "medio": "MLS · Actualidad internacional",
-      "noticias": 23,
+      "noticias": 22,
       "estado": "Correcto"
     },
     {
       "medio": "Sky Sports · Fútbol",
-      "noticias": 5,
+      "noticias": 1,
       "estado": "Correcto"
     },
     {
       "medio": "The Guardian · Fútbol",
-      "noticias": 11,
-      "estado": "Correcto"
+      "noticias": 0,
+      "estado": "Sin titulares válidos"
     },
     {
       "medio": "ESPN · Fútbol",
@@ -195,7 +199,7 @@
     },
     {
       "medio": "ESPN · NBA",
-      "noticias": 20,
+      "noticias": 19,
       "estado": "Correcto"
     },
     {
@@ -240,7 +244,7 @@
     },
     {
       "medio": "ESPN Deportes",
-      "noticias": 22,
+      "noticias": 21,
       "estado": "Correcto"
     },
     {
@@ -255,22 +259,22 @@
     },
     {
       "medio": "BBC Sport · Deportes",
-      "noticias": 5,
-      "estado": "Correcto"
+      "noticias": 0,
+      "estado": "Sin titulares válidos"
     },
     {
       "medio": "BBC Sport · Baloncesto",
-      "noticias": 10,
-      "estado": "Correcto"
+      "noticias": 0,
+      "estado": "Sin titulares válidos"
     },
     {
       "medio": "Eurohoops",
-      "noticias": 13,
+      "noticias": 1,
       "estado": "Correcto"
     },
     {
       "medio": "Fabrizio Romano (YouTube)",
-      "noticias": 7,
+      "noticias": 5,
       "estado": "Correcto"
     },
     {
@@ -279,8 +283,93 @@
       "estado": "Correcto"
     }
   ],
-  "incidencias_activas": [],
+  "incidencias_activas": [
+    {
+      "medio": "BBC Sport · Fútbol",
+      "estado": "Sin titulares válidos",
+      "detalle": ""
+    },
+    {
+      "medio": "BBC Sport · Champions",
+      "estado": "Sin titulares válidos",
+      "detalle": ""
+    },
+    {
+      "medio": "BBC Sport · Fútbol europeo",
+      "estado": "Sin titulares válidos",
+      "detalle": ""
+    },
+    {
+      "medio": "BBC Sport · Premier League",
+      "estado": "Sin titulares válidos",
+      "detalle": ""
+    },
+    {
+      "medio": "The Guardian · Fútbol",
+      "estado": "Sin titulares válidos",
+      "detalle": ""
+    },
+    {
+      "medio": "BBC Sport · Deportes",
+      "estado": "Sin titulares válidos",
+      "detalle": ""
+    },
+    {
+      "medio": "BBC Sport · Baloncesto",
+      "estado": "Sin titulares válidos",
+      "detalle": ""
+    }
+  ],
   "historial_alertas": [
+    {
+      "fecha": "2026-12-19T20:55:19.705723+00:00",
+      "tipo": "incidencia",
+      "medio": "BBC Sport · Fútbol",
+      "estado": "Sin titulares válidos",
+      "detalle": ""
+    },
+    {
+      "fecha": "2026-12-19T20:55:19.705740+00:00",
+      "tipo": "incidencia",
+      "medio": "BBC Sport · Champions",
+      "estado": "Sin titulares válidos",
+      "detalle": ""
+    },
+    {
+      "fecha": "2026-12-19T20:55:19.705742+00:00",
+      "tipo": "incidencia",
+      "medio": "BBC Sport · Fútbol europeo",
+      "estado": "Sin titulares válidos",
+      "detalle": ""
+    },
+    {
+      "fecha": "2026-12-19T20:55:19.705745+00:00",
+      "tipo": "incidencia",
+      "medio": "BBC Sport · Premier League",
+      "estado": "Sin titulares válidos",
+      "detalle": ""
+    },
+    {
+      "fecha": "2026-12-19T20:55:19.705750+00:00",
+      "tipo": "incidencia",
+      "medio": "The Guardian · Fútbol",
+      "estado": "Sin titulares válidos",
+      "detalle": ""
+    },
+    {
+      "fecha": "2026-12-19T20:55:19.705757+00:00",
+      "tipo": "incidencia",
+      "medio": "BBC Sport · Deportes",
+      "estado": "Sin titulares válidos",
+      "detalle": ""
+    },
+    {
+      "fecha": "2026-12-19T20:55:19.705758+00:00",
+      "tipo": "incidencia",
+      "medio": "BBC Sport · Baloncesto",
+      "estado": "Sin titulares válidos",
+      "detalle": ""
+    },
     {
       "fecha": "2026-12-19T08:28:31.034243+00:00",
       "tipo": "recuperacion",
@@ -493,18 +582,6 @@
     }
   ],
   "enlaces_resueltos_google": {
-    "https://news.google.com/rss/articles/CBMixwFBVV95cUxPQlRsOTk3LWRQR19PQ1liaTVoRktYckMzQlNMSElCa2xZZXpWdGlXQmJkREZhS1FrSVVPSmZfNncyeFhmMUMtS09QZ0NEM3BJVHBXOEVtRm9Ua3E5NkRvaE4zdkZBdzA3VnZLVWhDWDdTd3dnNEhZN2JUczc4RG5RWVNMdlZ3S1pfeVU3QUYzVjZ6cFVOVXUwWWVCUE85OXdMRGlpM1JFRC1DdDhGTDRGWjRNYllhZ280bmhlYUVlRDc3T2I5NkhN0gHHAUFVX3lxTE0tc2p6dFZaQ0l5TGt0UVk1ZUc1US1US1U4U2I2NTVOaEFLOW5LR0VhbW53d01leWRtVXBxYk5acGZkMGV4WU9kYjdicUstekY2Slp3MTJxeG9RcDdxaklqdUIxV3RXYXlnMk5VaDFyWk5GdGo1RkVsR014WjFLWnQ1V3JtaTNDbnpzdV9feW9SRHdRbTFMMk42NXR2UjR1aUI3TDB1SEZKQzIyZlk5ZmRNSXRsX050THU5VUNYbDl4MkhSaFBENTQ?oc=5": "https://www.elmundo.es/deportes/futbol/bundesliga/rb-leipzig-borussia-dortmund/2026/12/19/01_0108_20261219_6339_157-directo.html",
-    "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOVUtMYklVRE0tTHNiZGFHamdEakZUV2JWSjByVHFPdU5XNVFQSkhnQkhQRXpIb0x5VGs2WW0ybV81U3owMnltUTF2QV9pdWdiMGFnQnp0aG1zWHhfVDBnLXhSOVpjTktRWEdMVWFUaGZJTy1CS0FoMGljOU02T09lSFloQXZYZmhIVkRlOWVQeHpKdmpoY0huSVpBU0wxNHVvRE9hSURzcWg?oc=5": "https://fcbayern.com/es/noticias/2026/12/este-es-el-calendario-de-la-bundesliga-hasta-mediados-de-febrero",
-    "https://news.google.com/rss/articles/CBMiswFBVV95cUxNdDM4OWxiN3VqQVJnWlNyTWI2dlNlODVzamhmRTAzVTV2Q1RJRUZLSjdvZTNhNnRBaXhrcEpUNFprVXZ2UWVsUVJ6ZFVNM25DeUV1UXZtdG5fMkhlekdCNS14eEF6Z2h5MnRYU1FYSWQtNlkxZzVuUTE1X1JfX09tOGRXbTJnUXIybkx2cGR0bjBtZ3N6cDVYcFNCa0tQNHZaT3F6VFZCQTM5cjg5a0FxS2xEWQ?oc=5": "https://fcbayern.com/es/matches/profis/bundesliga/2026-2027/fc-bayern-muenchen-sv-werder-bremen-19-12-2026/videos",
-    "https://news.google.com/rss/articles/CBMiogFBVV95cUxPSGZRYmFyYVRwb0lSdVhDbXk2QjRxdWJla1E5MzM3SGpVekN1MzhfMDVqTmhySkpTYllkUUd3WG5ETFp4OHlMbG1jNnYzRGJscWNSZEVCZ3dSX2p6YWZrWld3d2xSNWlqSTlnRkFPT0pmQ3YtVUpkVTdVZjhlcXA3dHd0aTc2eXNUTGlENnRHMm1Nb1FrS3ptYkhMVlVhWUo4MlE?oc=5": "https://www.sport.es/es/videos/futbol-femenino/20261219/jana-fernandez-le-da-triunfo/137671795.shtml",
-    "https://news.google.com/rss/articles/CBMinwFBVV95cUxOM0dxV1JORS1xc3U4MlNfWlY3OG01VHdkaTJ5bWZHUVgyX3J4OU04RDRXdjlaOEpYQ3JWQ0pITDJ4djNLNVJVdi04Z0VfTlhtWXQyZDV0aVJCSWpIWHJzeUdzYk1PYjhmODU1Wm1NTTFXMUoxOC1JWUhLRGlQRWJQd2hTd0loVE5QYU82UmloVjU1bnVKbEZuMUQ2V0V6cjjSAZ8BQVVfeXFMT1BBOVhUbm5odnZ1bl9HNmhmNWE4Sll5T20wSWxXWi10SnZzdUljMktIWDNqXzJCeWR5X096ZUFyaEtxcVhoUnFDT3ZNTmVYbWo2SklFTWswUVNDZlpJODFZdXdBOXhZVi1RUmVSd0NnUnY2OEVVOTNvZmdNdkR5a05FSVM2bjBMMlRSYlB5RjllTnFjWUJmUnNhZkY2dXpv?oc=5": "https://www.sport.es/es/videos/futbol/20261219/carlos-tevez-prepara-gran-despedida/137671649.shtml",
-    "https://news.google.com/rss/articles/CBMingFBVV95cUxQSmw2RmhSLTRsTzZ3Y05GT25JUmNZVGRuLWZNWTA1U2dNaVQ5eXdpZWxOdWpaZFNmdjQ1TThvS2JrN1pXdGs2TmVTdVdUT3RHX2o4Vmp6NVZQaUV0N19oOENmdlE2TFJQaVZNR0lpeU9yQ21VSEVLQU1kMU9IcHBxc3JIMWRSVVpFekttZEw4M0VuMmlKVm5sZzBublhQd9IBngFBVV95cUxNeHh3NnpKZ1dwQngzLVhudUlKS1g4OVc1cWI0djkyNVJlYlpMSTk1aHZ4UUpoVlBURHFGMVQ4V1VpNVdCMVphZDltYmdETHRncUR3TUhQOFlaa0VhMFBRRFJsOHktUTk5OGJ2QXhYM1J0WlFtU1VQTU5lbXBfSGVTMjFnRUNnTlpjT3VlYVo1b2R0YThvQjlHVlJpX0JYZw?oc=5": "https://www.sport.es/es/videos/futbol-femenino/20261219/alexia-le-cierra-porteria/137671672.shtml",
-    "https://news.google.com/rss/articles/CBMilAJBVV95cUxOM1E2czFtTWwyTUtWVXZ5ck04dUpjWlNDVC16VXJ2dDZCaG1OZFBqZWJEVG5WRWVRUy1LVVJpRk5nNnZ6SDFiUFRMSGdmR05lZmRWaXZxUF9lYkpsWEVMb2xTRDV1c1Q4N29mbHVRYndtQXI5SWIxR21Zb1lPbEVXa01zOEZZVldEdlplR01FNVVRRGJ5NEozbUpSdTYyMTV4VkgtczNYb0pYNVVpdjk3WUdoYXFRVWVueHdaYkJDZ29URTlXeGg1Tk1LV05DMnRtN2dMOC1xYWlvcTlYVG1CZFJFUFdwRXdzVWV1bkp5am1oQTh0WlVWZFJOZ0V4TXFuVkg5eUhTS1JIV3RtN1NhUTgxTUvSAbACQVVfeXFMTXM4TGltRldFR0hvdlQ2eUZIZE5ZOVdXQmhybmZ5enBSSGNjRGZuWmltc3RrYl9RUUF3N3VIcUF4LWluZlJZR2REck44bEdXc21OeTR6TGtaMnE4Vld6bHR0TUZJUnN3Q3F4b1RveEVvdzNOODJlTzMxTXNpYmJDTm1oeklwdXJKTWlHMmx4d3diWU81QWc0WGtCc1M2RDlaZzFJU1N1QmljeFZYT0ZDZGVRMDc2MWxWZk1xQlBwTXdhZEJiX1k2VUNoQjUxM1NNWU0zUEtsWWhLOWItNWVCR3N2S1dZUFZCN3cyS0E0RHpWTm1sUWVHRUhCTlhiWVhqNXBYSUx5bzRrbTFmMmQ2YVZEV1ZCYVFrUDd4VEUxTzFxSFAzUmZOSklZbmNfQlJXcg?oc=5": "https://www.lavozdeasturias.es/noticia/sporting1905/2026/12/18/laliga-quiere-legalizar-venta-cerveza-partidos-sporting-resto-segunda-division-liga-hypermotion/00031797621313823114731.htm",
-    "https://news.google.com/rss/articles/CBMitAFBVV95cUxNc19xeGdsUWxyVExzY3czYzlPLWl3ZlJlQWdFUmFkalRmWEtqUGM2MC1OLTRwTlF2Vnp1RC1kZS1GcXE2ZEdDUE5nNmVPd1hGd3dpQURXUzBkWV9jcHB2X3Jyb28xQVo3WC1TQ2oxcTRfNThsUC1oTS1nY2t5VUw2cFB0NEtaaU9peHVHa21WNEM1czlWaXdtb0NhNENuRW9wQ0RLYW9sNHg5Q2NyT1BTMFlpRlTSAbQBQVVfeXFMTzJHVVR6dHVGMU9ibTFIcVhwWDRxeHV3clV5YlZCU0JGT1I1TFZGSmprMjJDbzNsalRLYkJCRVlXeTZQcm5jMDBHbmxOVG8yanVRRFhEVHYyWnlad2psSml4TUFkemFjYmpVQ0lUeDh5Vi1LUmxNTFpDTjYzbTI4UU5SWVVkalJhMUlmYTFMYzhLOG54NXFsZTA5MkMxUUNXN19XQVlXYkE1OUVCbWl1bW9QZkRj?oc=5": "https://www.marca.com/futbol/laliga-hypermotion/burgos-cf-girona/2026/12/19/01_0102_20261219_951_2893-directo.html",
-    "https://news.google.com/rss/articles/CBMi8AFBVV95cUxNdEgtVkthRi1kR3FGbG95cTRPLUk4UWhOaHFsRzdpS3A3S3hhYndvVl82cVZGUmNHbkg1MHBuQy05MzJudDliODNkb0dQNThFaHY2ODZyMGljeURuNkQ0X1lVbU5ic0JFQUNjUnV3Um8zcFg1SUFrS01lTmVRaUh1Q2IwaVNEMlRBekZxYmlya0VwaTlvWkV5cm9xblY1eHBCZHBNaVlDM01QV3JuejBEb0N4bFFiTDZZMTRES0FVS3d4LWN3OUFvcWp0bl85VGNGZTNKWTdpZ0FwWWNyS1RwMmdZOWJUNDF5d2k4QnhvaDDSAf4BQVVfeXFMTUREcDI2NE13MUNBTkJ5SHJ6UFlfR2VNX2J4OGtkeS04TDVrN1JLNHdaWUtBZG9EN3A3YkllTFhkd3V4bXRhamVMaXgwMXhtUEpFQzduNHJzS3pOSzlwSWlKd2dDcG43WThWR2xrQ0lDT2lGaGdKdUQ1SE5MRkRpc1doSHdPZFZHRmJwemt5U2ZWV3dZZ3F5TkFYemlPdVNfaEdacWZPRm9IWE1sb2RGUm9LT2xVb1dJZ3VTdWtkczlNaUFLTXhEVTZsbG1lR1hYaFdRa3NHaHJINWI3eE9pQXkxS3p5bWJMTjl2WDk1bHJQa1JobEJ0WlBFMXVUS3c?oc=5": "https://www.mundodeportivo.com/futbol/liga-segunda-division/20261219/1004263202/real-sociedad-b-cordoba-directo-laliga-hypermotion-segunda-division-futbol.html",
-    "https://news.google.com/rss/articles/CBMisgFBVV95cUxQOGdYSXdnU0gwbWFNZGJGLXc0dF9yVVQ0OExmNGFMUXJMQUV6Zlk4WlhhdV9nZUdYUW1wRFRlZWp2aHd2UVZrTG5sQ1lFQUxQUEJqNXppZTN2NllpVDNWQl9YX3VZSGNld1luU3RUcHZERTlSVHNXZ2dIQk15T0VIWjNlYklWQWcwdER5eWVvUzJEdzdIb2tTYmJ0a2o5d1AwemRtWGRucWVyS0hpU0FUS2pB?oc=5": "https://onefootball.com/es/noticias/patrik-schick-hace-historia-en-la-bundesliga-con-una-hazana-inusual-43992018",
-    "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQUXg0MnU5XzV0a05paWtEdDMzNXhkN3ZZRkVnZTRuR0g5RjJPUUFzblZ3NVVMZzZ4NW5IdFpuc21qM3NBOGppOGlsY0VscTJEMWhuN1dJXzZ2MWhnbGVVZUlkOExxeDJHMEtzNGtMVFc2YmQ2NkZwV1FPcGlXb3ZQekR0dzhicndDN0FoRjBPY013Q1o1OGlHSi1WYXVIR2JWWmZ5U0Jyb2VTRjJJSU9TeF9uS0llcVRhVjQ1VUJjT1hzNGsycWkwYnpSREN3T21ONml6NGxSTmHSAdgBQVVfeXFMTVJmRVlZTEtPUDM1YkRqZk1SZlNER2tmTkEwejluQkxlZXQ0cVl1N25YV3VvQjJ3NVE2dFUzY2g1ODlOSmh3NUowZU5acXZReTdoLVlVV2ZSQ2VrVm1BcWNxRi03QU55UTNuR1YzdTctaFFJdnlxZ0Mzd1BLLUYxeU8yUGxNRXFRV1ZOazdmY3YtcExlbFZLM1JUbWhFS09YMFBJU3VzVGJ5a3Y3bXhMdW5PbWRuWUxUQW15dVJmTWptMWFlZExubkxodjVMVElSc19uVTF1SVV4?oc=5": "https://www.marca.com/futbol/bundesliga/cronica/2026/12/19/carles-martinez-le-pone-cara-xabi-alonso-leverkusen-tambien-quiere-bundesliga.html",
-    "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5Xcm5ybDBoSmdqcmtiQXE1S1hxR1lfUG50V09iTVdtVlFOLWU0U2pUanNSMUM1dERBb3ktZmpsSDk2VVZjeEozaUlCdzhXNS1uMHRR?oc=5": "https://m.dongqiudi.com/es/round/24783-19",
     "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9rZGRva2FzZGZxVmk0UlZsMTlMcUcybXQyZnpwYjd4c0lDbGk2R1NUYVA3cnBWb2JjZG9ObkdKQmhzWTJmQ3pod2cxblFCZkk?oc=5": "https://m.dongqiudi.com/es/standings/7",
     "https://news.google.com/rss/articles/CBMinwFBVV95cUxNWkhKY1lUcG41QWhZZ0c2eXMzclVjNVcwb1hWWFRKSkJ2RHBXY1VWa1BONEdmMkkyUVdWVVFtVU1xMHZXQ2c4Q0RaUnFEclNDT2hmb1U5Q2MxN2RfU1ViSHRKTFd0dUxSVjJjZjNpR0dOdFBmQVdsanN3cHpPWmgxdmFIakZsYW5VUWRtc0EweEMtNlFJd1JHQkZpdl9BMlE?oc=5": "https://fcbayern.com/es/noticias/matchpreviews/2026/12/previa-fc-bayern---werder-bremen-bundesliga",
     "https://news.google.com/rss/articles/CBMipAFBVV95cUxQTEQ1WG5DLW13eHpXNF9kTDZWR0xOejN5NktBYmowWklsODF3SzVVSG54ajFQeUNsb0dNV0FFT25YbjVMV1JmVlBGem9kXzVLcTBBbnFyTVZQZ1lBcURoNi1HTldDdnZ4RV9zOERjeFdfT1Z1T0Y4ZUVaYllwdXFCbjZjZEVGaFhiaUlKcFh2UE9KRDBVaWxPNTlJZ0pMWWhmVGZnSw?oc=5": "https://fcbayern.com/es/noticias/2026/12/cifras-y-datos-fc-bayern---werder-bremen---bundesliga-2026-27",
@@ -992,7 +1069,19 @@
     "https://news.google.com/rss/articles/CBMipAFBVV95cUxORDYtX3hMVVNtbnVUMDJvM2ZtbkJjZ1hkZFNDc2pCa0podHp2SzJCck9WMGVhX2d6STBXZTlGc055eTY3SG5ZSmJiSXkySVZMS0ZlcDZldUluZGVhTTg0Y2NJcjN2bF9oVk03VzFjRXc0LWlfLVRpazZkNzRLbDI0M2VabGltN1NTUzFiNlprbU1LMGxpcC13YUtXQ081SXZWb0tpdNIBpAFBVV95cUxPclpUMGVMYVJvUk4yX3hGYmNYSWc0NjQ3cXVWSHRlVTVjal9MSGR1dmZVYTVCdl9saGR4UWNsblNCa2F1cVZPR2JqUkZiRXQ5M0NEdWU2eE9CaENVeWpYVHBEdGNjbFJ1OUNKbGlLTEFqZUplX3dDRHB1a3VoOWJ6U19KcG05dUowRXNJWjNjRk44ZTVTRzNvTm8yaXRKMGxHOUh3Yw?oc=5": "https://www.marca.com/baloncesto/nba/2026/12/17/nuggets-reaccionan-males-traspasando-aaron-gordon.html",
     "https://news.google.com/rss/articles/CBMinAFBVV95cUxQdGgtck5mTVpSQlliYlQ5aHdfT1VLUEJJQnVIZmN0bUxJZTdhcXJYSW5hVGZodkVTaE1HbkJhSVlfeDhoM0JsVEJDMkdTczF4bjhsdjJ1aWhGUUptRks1U0VvRzM5N19Hbk1KN0ZTdmg3cGFJbGlzRGgyMFJPSGpQaFhOSEtCUGIyZ091Y2RIWVNiSVQwT1ZLaW9JODI?oc=5": "https://acb.com/es/liga/noticias/el-san-pablo-burgos-y-sekou-doumbouya-finalizan-su-union-146709",
     "https://news.google.com/rss/articles/CBMioAFBVV95cUxOY05WTkZoSUQ0b3l0Z1k5LURWQU9iNk1MdFBBWWhaSWI4QU1DWURPbmpDZzI0SDdjdV9DWE00SVRfNVd5WEVhX2Zjcnhtc3ZzTzlHdTRMa2xIRkc0ak5MU3dHT2tXVnlscTVCS3NoR3JSaTZwOC11OWczc3R5cHg5RmZ2VF8xYWxOOFE1cUJ0Wk9jbUJhWWwzc3VqQVp0Z0lH0gGgAUFVX3lxTE5Ua2E4b2tKS1FDdUVqMFg0SHpTSFVWR0xIbnpHTlUyMzdWUkRWZnplOG1kYUM5a1BoWEtYcjhHbjNZcThMcUQ0TTJEM0dxTG05ZVVCZHh0bXZmYnVCbllxUU8tN25tcl95bUdFUURjcUFNVEh4czA0blFCLXV4UzhENTV4S2tXLVU0R1dTR3JnVDE3Q1BqNHRsbkZXWlZSVlg?oc=5": "https://www.sport.es/es/videos/premier-league/20261219/impresionado-maresca-haaland/137677180.shtml",
-    "https://news.google.com/rss/articles/CBMiugFBVV95cUxNUm9BdXUtRzdsajlGQXNRQVZIblgzTUZGOGhRLWNoWkJ4M2R0M0FFdXEtS1FIclFmbnR2eE96QTdrcVVhc3F3NW9KS3pwWVFtUDh2NkZlcUYtcjRZNkhjQzJjdzJ2QkNkUldnNzJnSXdJYWtFSlJYN1kwNTQtUnA4UUc0WGQ2OHROWHk5bUJiYV9KdlNTczlVbmkwZFIxc25tV0MtNXZzTlJHN3pwbmpBc0NoQjVZRTRZeWc?oc=5": "https://es.mlssoccer.com/noticias/la-numero-36-del-raumdeuter-thomas-muller-volvio-a-ser-campeon-y-el-mundo-lo-celebro"
+    "https://news.google.com/rss/articles/CBMiugFBVV95cUxNUm9BdXUtRzdsajlGQXNRQVZIblgzTUZGOGhRLWNoWkJ4M2R0M0FFdXEtS1FIclFmbnR2eE96QTdrcVVhc3F3NW9KS3pwWVFtUDh2NkZlcUYtcjRZNkhjQzJjdzJ2QkNkUldnNzJnSXdJYWtFSlJYN1kwNTQtUnA4UUc0WGQ2OHROWHk5bUJiYV9KdlNTczlVbmkwZFIxc25tV0MtNXZzTlJHN3pwbmpBc0NoQjVZRTRZeWc?oc=5": "https://es.mlssoccer.com/noticias/la-numero-36-del-raumdeuter-thomas-muller-volvio-a-ser-campeon-y-el-mundo-lo-celebro",
+    "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOZHBieFhlcElkTDNYMm9FcXRiUGM2Y1FUYTZ4eThYODN1UlEwa0NPcXNEWmFFZVlpNVVhdWtmcG4zZFFrWVRSTnJiTnRVSFU1MkpCYWlsNTNpSloxcGtDODdWTnVYczJiWVl0TDBpbHg4N19OMzZLdG13b1Z2SFA3UUZnS05Rd3BzZVhQWGVnTWp6LWxKUUJwaDhLckpST3ZzdXB2UFFkbVV5dw?oc=5": "https://www.eurohoops.net/es/euroleague-es/2051505/resumen-de-la-euroliga-zalgiris-hunde-aun-mas-a-hapoel/",
+    "https://news.google.com/rss/articles/CBMinAFBVV95cUxPeVFjaFkwdkNlcHpCWXY4Qk0zLXZyNzNBZkxWUGF4VW53Q0xzT3EyQXlGNy0ySFYtRmNXMjNJaTNXcnZVMGc1aWF1YUF2N1ZjTmloQzZDYkVwZ0JHZFJ0akhYTi0zNGNNYWEzbHd4X3o0WVlKb2IwYVh2RkNBMlVjd3RsTHNTd09za2JlNC03Umw2X0d6SHJEYWhJYjjSAZwBQVVfeXFMTnZDMWJodkQzbTZIV0hnaERfdFBaVUZadS1BeERPZFhqcUVlNXdncldnNFExbXhJTWVsbUdsekw5Z0dqcHNqSzdsNVhXV180SWxwTjNHbW9jdFg0c0xoaWp0TVBzeUpQNnVjc0txV0o3WkVIYzF0Rkh4T182QjBCcHJyTWIxZzNLaWdsVUJzMk1CSFN0Z084ckFHc094?oc=5": "https://www.marca.com/baloncesto/euroliga/2026/12/17/pivot-barca-dejo-escapar-domina-europa.html",
+    "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQVF9DRDdVSnFlNEYtWW5JWlRncWlnaVlSbHFhXzBEeTRZVzdkdlhQMHBNUFJiY0N6aE5OUEgwSmo5eEg4YzQ0RGswcEhObWd0d0psM1BxU3JkcHZsSkwwM0dSdU5IRlFXUzF6WXpqYVdMLVFkNENvU3pJYnlYS0FEV3gxYUFFS2pZRVhhZHpoRnVwOTVQaGhTRnFTUTZWQWJ0UEZyTGVkRkw?oc=5": "https://www.mundodeportivo.com/baloncesto/euroliga/20261217/1004264306/dainja-llego-haga-falta-ganar.html",
+    "https://news.google.com/rss/articles/CBMipgFBVV95cUxNb255M0ZlY1NoeG9WSGxzSjZvYV94aUp3bU9Dd185aVJ2RzUzMWtmQjRBTWUtcXAxbG1GU1hJSjhoeGdhTFV0N1BYb2NfT3REdjktVnpwSkh3eWJNcThNQ1dpYTdsVnJLZWE4WDNxNk9kQjduX0RZR2d3U0RYTVJEb1hCMkFpRDdXb2didTczbkFtemItOHBUYkRPU2NIcVNDeWNqejBn0gGmAUFVX3lxTFA5WjRHdlJqR0tleHJaNTNkQUwtcDNoYzBCamRZeXFJVE9XcFYyM25YVjVxVzF2WDdjeEhrWnpoRzFqN1hZTUF3bHdxaXdlSE1nSi1KQ1hBNmdLUEh4WHFIRGVRNXh5N2tLMG5XWnFVTGQ1amk4YlFtQk1fdko3M3NYYzhqUV9vdzFBNTZxTkFlb3l2Y3pVcms4MVR6RGtwZzZqb2JBV3c?oc=5": "https://www.marca.com/baloncesto/euroliga/2026/12/17/sergio-scariolo-fichara-hapoel-suplir-itoudis.html",
+    "https://news.google.com/rss/articles/CBMixwFBVV95cUxNaWg4U3FlMTRyZmM0ZlZpOFRtZGNEY1FvNVFySUVRMlp1Z2hhYS0yVXJveXExR3pBb180OU0tZ3JZYVRTUTZkYUhObEJDV2VmSndFbVJqZjZYb3F0TnlTd2o1U1o2di1Sc055aVV2Sk1kRlgxREN4Mi1BMDRxZjIyN3hPTVIyX0Y5ZzNwNDlldmQwaDQxYm9UUk5BWWg1Zy1iRHJGS1ZlWWpaYXc3MGd6TXBnOTFURC0yLTY4UU1Oa3BaWm85N3dR0gHUAUFVX3lxTFBGYmh0akdtN0d4ODRBTmlndlFYYngxNGFuNUlPQzFkY2dPMW14MkJyZTNpcW1zX0lGQmIyZFJiTkhTbWszdnUyQXppY3ZZQnh4OVFHc2ZfeGpQRkJWaGJJdHJWc0VQaXpCQnQ4bkRGVkdlYzZJQVdqOC1BYTF3aUgtUXpOdmJfc3c4ZndRejhNdXFHSGhaZDFBYTZCUUdiNmx0bnBqbjkzc0F0NEtYRE80VVJxR0pEdVFLZzYxY1NhX29VZUZrQ29McEkwNTF6TWRtUkhh?oc=5": "https://www.mundodeportivo.com/baloncesto/acb/20261217/1004264140/elias-valtonen-segundo-refuerzo-invernal-morabanc-andorra.html",
+    "https://news.google.com/rss/articles/CBMikAJBVV95cUxQbm0ySF9fYmFpeUNrY3FYczlHbGd1dmtGb0tRcnNxQ1Z5VzFoN1hSeXdVTTVKM3BDR2E3R1NSaHMzVWh4ekw4bHB0Vkd3a0RtNjAxdEdFM3VXQjhNQnktakQyTmZ2bGNQcjU4YXlLTDN1T1NfMm9sRm5pN0ZhNFZmVnpKZnNkdUZOSk1fd2V0QUh2SXV3SGJoOVpkek5ERnhoVmVncFA5Qy1rbURtN1VRZngxTWd4SmFXWjVzZ3ZUQk15bmg0UEJXal9zZ3dJczBiZVkxTEh4X2xWbXdkeFdQRks5NVpxcGotT3JDek9LR2xVb19VQ2xPQ1VkaG1NaTdadjItYmtVN3NuVHpTQ0llctIBngJBVV95cUxPSkx3MFNvVG1CY2N5OEc5dDdSTjQ0d2kzMUNLekxDR2VBNF82Q2IwTzBMcXdLOTBHNGlDYl83OXI1aV8xZzZTSk9sS2tkSXkxeDNHZjFPd0pwNDNMUkFxQlpaOGQwREVTdnVJUXB4Sk1xNUVpOWNpV0VPUGJ6dFVxb1ZyOVhLWlp4WVg2aWl1anA2Ym4yNGYyZThtQUo1UUdJV3pJZWJwNFZOOVp5SlRxLTd0NlBGS0loZV9mekdSNkdwWU9yWXFQN2RkN1BwaUp1U1piN1ZhLXVaUm1CckhxWnl1a1pjT0kxWnYwNUVXQmg2aXpiMTdCeDlxRVZId3Y4bHpFUWlNWUZlNnJNM0pWRmN3Nm5LbUFuV3BSdWtn?oc=5": "https://www.mundodeportivo.com/baloncesto/nba/20261217/1004264132/mark-daigneault-sobre-aday-mara-cantidad-balones-le-hemos-puesto-decision-chicos-indica-companeros-piensan-bueno.html",
+    "https://news.google.com/rss/articles/CBMioAFBVV95cUxNUldSMlFsV244WnRfSzE1QUpuTnhMbUFSdmxTQlZvN2doYjNzdUhlV19xa1JtT2R6Z3JiSXhnTjNqQUZYVktSQTlraXFtcVBrQy05OWpsQVVfNUhBZ3YzUEF5UWtqWGVacTNQUTVnLXl5MUpYNGRRQlRDRnhCbkpFU0ZxWEdrdGtsVV9vem5tZzV6T182R1dYOFY1MGM5dUcy?oc=5": "https://acb.com/es/liga/noticias/elias-valtonen-tiro-y-versatilidad-para-el-morabanc-andorra-146708",
+    "https://news.google.com/rss/articles/CBMilwFBVV95cUxNQTNqR01PQnl4T2VRTUtsOWZIbVZROU9YOUwwdXktMjlndXppdEs1SGFVOEpGQXREV3ZRUi1wT3h4N0wyRC1yNnphMzBGMUVWQUVPV2V6ZkFhNm9WUkxXdF9ia2hOaHhlTk1odzkxRHpSNDhtQy1PR1BCWDczRTRHSl80b3hnVFVYNlpfNVJJNTBLSjZJUjE40gGXAUFVX3lxTE5RS3pvYV9nbDhxRkN3WFpydW1jMTU2amNnTnQwcDRqbzRqSEpjVVcwUXM3dkNqQTBhcFN0Nl9jODhyR01SM1hhM2hUYmdCOXhsZFJMVENoRDFGajlDRG9WaVZ1QW0wdlJqX3htOU1oRDhvbDJSUC1SN2xuV3BfY3N2bGNNUU1IV2ZmcmhwSjNVR2VQRHFKS1E?oc=5": "https://www.marca.com/baloncesto/nba/2026/12/17/grito-guerra-aday-mara-exhibicion-video.html",
+    "https://news.google.com/rss/articles/CBMimwFBVV95cUxQTFc5NUpQSW9zbkRHX19pd05kb09fUW14ZXdFRWJ1S3ZYUDlBRU9ZNE95UWVFOElHbzNLVHBRdnNkXzRHVkZHRGpBNWdZSHVkUHk4UEVLS1l0NTJaczVlNVJ6czdidTVQWXQ2R0Y0U3I3RTRpV0pheGQ4OVRpSGcyMm56ZlFBOExPTUxINkFacE9yUGJwa2tSWVV6d9IBmwFBVV95cUxQRWxzZzlRTW0zbHJGbThqUUp4bldjR0F1NWJZSzRRTTBqM2dnM0hrMlFiS2J1XzBMVFpoVW15TnplckZMbjhiZ0hYbXFsR3RyMVFVS3ZrZE80RmxTQXlKWHl0eFdtekhjRTNPUHVkVkxxVDBVRF8zTXQxNlpZRzdyYnhNeFZ1eEhlc2ZxSXJJcktOTGppaFZ6aDNKUQ?oc=5": "https://www.marca.com/baloncesto/nba/2026/12/17/irving-haliburton-golpeados-nuevo-lesiones.html",
+    "https://news.google.com/rss/articles/CBMifkFVX3lxTE9VazZueXB5XzNuVVJvS2xxSjZQRmx5UEFtVXNMQVllWlVYaVYyQm44STJCX2ZLcEgxY0gwSzBLU2dqWWpWOXhfcmNSaEtPM1ZjQlBwMWNsdlB1dWdOaUR6TjhTVFpOOFlXck5Yc0xWQ2s3bVdtQkItcGdVTlR4UQ?oc=5": "https://acb.com/es/liga/noticias/un-16-de-leyenda-regresa-a-malaga-146707",
+    "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9qNkNLeUNHMFBVS0tNWkM1Q0gzeUpTODVtb0FVVE1wN3lmVF9ZOUg5ME93aXV1WTdfYk5fWG82NVRJR1JVcnNZcFNmUU1LTGNUanpoY3V3aUtVR293SVN4T3hUdw?oc=5": "https://www.espn.com/soccer/report/_/gameId/401879200",
+    "https://news.google.com/rss/articles/CBMiggFBVV95cUxPcy00OUlzN1FsOGlwRktrdlg4U0gydnFTU1NLWDkxcGZWZEdMdThNUmhJV2V4SXQxWGFWTklOemNTU09FelNuaG9FT0JsLUNnSWtiVjhGQWlnb0pMN1dNX2FCNmQ3R3VOYi1PbmhFUFJsOXVPMUw4ZmpSZ21haUFwV0JR?oc=5": "https://unanimodeportes.com/deportes/futbol/bundesliga/dortmund-cae-leipzig/"
   },
   "intentos_resolucion_google": {},
   "noticias": [
@@ -1000,11 +1089,42 @@
       "titulo": "Almería - Valladolid, en directo: LaLiga Hypermotion, hoy en vivo",
       "medio": "AS",
       "enlace": "https://as.com/futbol/segunda/almeria-valladolid-en-directo-laliga-hypermotion-hoy-en-vivo-f202612-d/",
-      "fecha": "2026-12-19T20:46:28+00:00",
+      "fecha": "2026-12-19T20:50:45+00:00",
       "competicion": "laliga2",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
       "imagen": "https://img.asmedia.epimg.net/resizer/v2/AZEJ6A5FVFBJHFXJHBI2JMEKRQ.jpg?auth=322259200e8dff7b86a948b341adb44c03b16a0c90efbf735a3d73711a543dfe"
+    },
+    {
+      "titulo": "Resumen y goles del Liverpool vs Tottenham, jornada 16 de Premier League",
+      "medio": "AS",
+      "enlace": "https://as.com/futbol/videos/resumen-y-goles-del-liverpool-vs-tottenham-jornada-16-de-premier-league-f202612-v/",
+      "fecha": "2026-12-19T20:49:34+00:00",
+      "competicion": "premier",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://vdmedia.as.com/mcv/diarioas/multimedia/20261219/1251486_204734_still.0000001.jpg"
+    },
+    {
+      "titulo": "Primera RFEF hoy, en directo: resultados y partidos de la jornada 17, grupos 1 y 2, en vivo",
+      "medio": "AS",
+      "enlace": "https://as.com/futbol/primera-rfef/primera-rfef-hoy-en-directo-resultados-y-partidos-de-la-jornada-17-grupos-1-y-2-en-vivo-f202612-d/",
+      "fecha": "2026-12-19T20:49:11+00:00",
+      "competicion": "rfef",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://img.asmedia.epimg.net/resizer/v2/TS6ZXFMIPJHERMI4I6GPRFAOIE.jpg?auth=bc6162bbb40c42e42e341cc6c16c7693a6883bc62efa818b944864cb575ca569"
+    },
+    {
+      "titulo": "Nico Paz silencia San Siro y lesión gravísima de Mario Gila",
+      "medio": "AS",
+      "enlace": "https://as.com/futbol/internacional/nico-paz-silencia-san-siro-y-preocupa-mario-gila-f202612-n/",
+      "fecha": "2026-12-19T20:47:12+00:00",
+      "competicion": "seriea",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://vdmedia.as.com/mcv/diarioas/multimedia/20261219/1251471_190932_still.0000001.jpg",
+      "resumen_propio": "El Milan empató 1-1 con el Como en San Siro gracias a un gol de Nico Paz en el 62', mientras que el defensa español Mario Gila tuvo que abandonar el campo tras sufrir una lesión en la rodilla izquierda."
     },
     {
       "titulo": "¿Qué es lo que más ha impresionado a Maresca de Haaland?",
@@ -1014,26 +1134,6 @@
       "competicion": "premier",
       "deporte": "futbol",
       "tipo_contenido": "noticia"
-    },
-    {
-      "titulo": "Spurs denied 'clear penalty' in Liverpool defeat - De Zerbi",
-      "medio": "BBC Sport · Fútbol",
-      "enlace": "https://www.bbc.co.uk/sport/football/videos/cvn0d07gz05jo?at_medium=RSS&at_campaign=rss",
-      "fecha": "2026-12-19T20:41:48+00:00",
-      "competicion": "premier",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/cbe4/live/404f4820-fbeb-11f1-83aa-1be806eb3ef7.jpg"
-    },
-    {
-      "titulo": "Primera RFEF hoy, en directo: resultados y partidos de la jornada 17, grupos 1 y 2, en vivo",
-      "medio": "AS",
-      "enlace": "https://as.com/futbol/primera-rfef/primera-rfef-hoy-en-directo-resultados-y-partidos-de-la-jornada-17-grupos-1-y-2-en-vivo-f202612-d/",
-      "fecha": "2026-12-19T20:40:34+00:00",
-      "competicion": "rfef",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://img.asmedia.epimg.net/resizer/v2/TS6ZXFMIPJHERMI4I6GPRFAOIE.jpg?auth=bc6162bbb40c42e42e341cc6c16c7693a6883bc62efa818b944864cb575ca569"
     },
     {
       "titulo": "Video: la impresionante lesión de un jugador de Milan ante el Como de Nico Paz",
@@ -1120,6 +1220,16 @@
       "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2026/12/19/6b26e4db6a7bb.r_d.1641-1077-4000.jpeg"
     },
     {
+      "titulo": "Spurs latest: De Zerbi backs Solanke to rediscover form despite Liverpool misses",
+      "medio": "Sky Sports · Fútbol",
+      "enlace": "https://www.skysports.com/football/live-blog/11095/13025489/tottenham-transfer-news-rumours-and-gossip-live-updates-and-latest-on-deals-signings-loans-and-contracts",
+      "fecha": "2026-12-19T20:30:00+00:00",
+      "competicion": "fichajes",
+      "deporte": "futbol",
+      "tipo_contenido": "mercado_fichajes",
+      "imagen": "https://e2.365dm.com/26/08/1920x1080/skysports-tottenham-club-blog_7326708.jpg?20260820165557"
+    },
+    {
       "titulo": "La sangría no acaba en los Thunder",
       "medio": "Diario AS",
       "enlace": "https://as.com/baloncesto/nba/la-sangria-no-acaba-en-los-thunder-f202612-n/",
@@ -1139,6 +1249,15 @@
       "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2026/12/19/6b26e7a0c4d75.r_d.514-946-0.jpeg"
     },
     {
+      "titulo": "Pau Cubarsí ofreció el Golden Boy a la afición azulgrana",
+      "medio": "SPORT",
+      "enlace": "https://www.sport.es/es/videos/barca/20261219/pau-cubarsi-ofrecio-golden-boy/137676818.shtml",
+      "fecha": "2026-12-19T20:26:11+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia"
+    },
+    {
       "titulo": "Flash Raphinha: el 1-0 a los 33 segundos y golazo de falta en el minuto 5",
       "medio": "Mundo Deportivo",
       "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261219/1004265082/flash-raphinha-1-0-33-segundos-golazo-falta-minuto-5.html",
@@ -1154,8 +1273,8 @@
       "medio": "Olé",
       "enlace": "https://www.ole.com.ar/basquet/liga-nacional-campeon-gimnasia-cr-gano-visitante-olimpico-sigue-arriba_0_HTLKCZPnyj.html",
       "fecha": "2026-12-19T20:24:14+00:00",
-      "competicion": "argentina",
-      "deporte": "futbol",
+      "competicion": "baloncesto",
+      "deporte": "baloncesto",
       "tipo_contenido": "noticia",
       "imagen": "https://www.ole.com.ar/images/2026/12/19/fdxjiTO8N_1200x630__1.jpg",
       "resumen_propio": "El campeón Gimnasia de Comodoro Rivadavia venció por 94-73 a Olímpico en La Banda y sumó su tercer triunfo consecutivo. Marcos Chacón fue el máximo anotador del conjunto patagónico."
@@ -1170,6 +1289,15 @@
       "tipo_contenido": "noticia",
       "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/19/6b26e7d631242.jpeg",
       "resumen_propio": "Obolskii, que llevaba cinco partidos sin minutos, entró desde el banquillo y marcó el gol de la victoria ante Las Palmas, reivindicándose ante su técnico."
+    },
+    {
+      "titulo": "Carles Puigdemont, invitado de lujo por Joan Laporta en el palco presidencial del Spotify Camp Nou",
+      "medio": "SPORT",
+      "enlace": "https://www.sport.es/es/noticias/barca/carles-puigdemont-invitado-lujo-joan-137674009",
+      "fecha": "2026-12-19T20:22:10+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia"
     },
     {
       "titulo": "Cómo es el ingreso de los hinchas de River y Belgrano al Kempes, lejos del caos de La Plata",
@@ -1249,17 +1377,6 @@
       "resumen_propio": "El ex presidente amnistiado Carles Puigdemont entró en el palco junto a Joan Laporta y sonó el Cant de la Senyera. Marc Márquez hizo el saque de honor tras ganar su décimo título mundial y Pau Cubarsí recibió el Golden Boy 2026."
     },
     {
-      "titulo": "European football: Afonso Moreira double sends Leverkusen top; Milan held by Como",
-      "medio": "The Guardian · Fútbol",
-      "enlace": "https://www.theguardian.com/football/2026/dec/19/european-football-borussia-dortmund-barcelona-milan-roma-psg",
-      "fecha": "2026-12-19T20:12:14+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://i.guim.co.uk/img/media/cece218c9fc145e094acbd83bc1827d9fe5cc156/1093_345_3326_2661/master/3326.jpg?width=700&quality=85&auto=format&fit=max&s=3aa56f9afdae81aaa92a38f3962753a9",
-      "resumen_propio": "Afonso Moreira marcó dos goles para que el Bayer Leverkusen encabezara la Bundesliga tras vencer al Eintracht Frankfurt 4-1, situándose a un punto del Dortmund."
-    },
-    {
       "titulo": "Dylan Ennis acerca al UCAM Murcia a su sueño de jugar la Copa",
       "medio": "MARCA",
       "enlace": "https://www.marca.com/baloncesto/acb/2026/12/19/dylan-ennis-acerca-ucam-murcia-sueno-jugar-copa.html",
@@ -1281,15 +1398,13 @@
       "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/19/6b26d48634931.jpeg"
     },
     {
-      "titulo": "Pizza-throwing rivalry has gone cold but Arteta’s revival offers Pochettino hope | Jonathan Wilson",
-      "medio": "The Guardian · Fútbol",
-      "enlace": "https://www.theguardian.com/football/2026/dec/19/pizza-throwing-rivalry-arsenal-manchester-united-mikel-arteta-mauricio-pochettino",
-      "fecha": "2026-12-19T20:00:45+00:00",
+      "titulo": "Liverpool 2-1 Spurs (Dec 19, 2026) Game Analysis",
+      "medio": "ESPN",
+      "enlace": "https://www.espn.com/soccer/report/_/gameId/401879200",
+      "fecha": "2026-12-19T20:03:39+00:00",
       "competicion": "premier",
       "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://i.guim.co.uk/img/media/ab48e42cca5bb4f4aa1b74e54047b7dd6e0e0443/186_0_2190_1752/master/2190.jpg?width=700&quality=85&auto=format&fit=max&s=afe84ef58f04b026801b0fb2ff4d4445",
-      "resumen_propio": "El duelo entre Arsenal y Manchester United ha perdido su intensidad histórica, mientras que el liderazgo de Mikel Arteta ofrece un modelo de recuperación que Mauricio Pochettino desearía imitar en su equipo."
+      "tipo_contenido": "noticia"
     },
     {
       "titulo": "104-80: El UCAM arrolla al San Pablo y sueña con la Copa",
@@ -1310,7 +1425,7 @@
       "competicion": "laliga",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "imagen": "https://img.asmedia.epimg.net/resizer/v2/WML3Z4H2FNKMVPJDJYP6WFDR5M.jpg?auth=f24bde842dc4e0b85b2d9fd6a94a77dc27e1ee7f04979dee89f0319d64a9b698",
+      "imagen": "https://img.asmedia.epimg.net/resizer/v2/UHFECY7OE5I4VKZYXFKWARE7P4.jpg?auth=6d45409947b797cb6510cfcb90129105b42a8bc6ecabbe9379e12d951c032c5b",
       "resumen_propio": "El Barcelona de Hansi Flick recibe hoy a la Real Sociedad en el Camp Nou con la intención de igualar su mejor racha de victorias consecutivas. El conjunto de Pellegrino Matarazzo, sexto clasificado, llega a la cita tras ganar tres partidos seguidos."
     },
     {
@@ -1343,7 +1458,7 @@
       "competicion": "premier",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "imagen": "https://img.asmedia.epimg.net/resizer/v2/6C3ES6DMFZPBJOTTAFX5GZMKKQ.jpg?auth=97e319a93e806604dd88a7bf6a64487ce7333a2464162b58186ff236be45d6d5",
+      "imagen": "https://vdmedia.as.com/mcv/diarioas/multimedia/20261219/1251486_204734_still.0000001.jpg",
       "resumen_propio": "El Liverpool venció al Tottenham con dos goles de Cody Gakpo, recuperando la tercera posición y alejándose del Manchester City, que también quiso fichar al holandés."
     },
     {
@@ -1469,7 +1584,8 @@
       "competicion": "laliga",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/19/6b26dc4f3568a.jpeg"
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/19/6b26dc4f3568a.jpeg",
+      "resumen_propio": "El georgiano Georges Mikautadze marcó un doblete en cuatro minutos que permitió al Villarreal remontar al Osasuna en El Sadar, que jugó con un hombre menos tras la expulsión de Boyomo."
     },
     {
       "titulo": "TODOS LOS GOLES: Liverpool vs Tottenham Hotspur | Premier League",
@@ -1481,35 +1597,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://prod-media.beinsports.com/image/Cody_Gakpo_Liverpool_Tottenham_Premier.1080.jpg",
       "resumen_propio": "Cody Gakpo marcó dos goles para que el Liverpool venciera por 2-1 al Tottenham en Anfield y se colocara tercero en la clasificación de la Premier League."
-    },
-    {
-      "titulo": "Víctor Muñoz revoluciona Anfield",
-      "medio": "SPORT",
-      "enlace": "https://www.sport.es/es/noticias/premier-league/victor-munoz-revoluciona-anfield-137673181",
-      "fecha": "2026-12-19T19:34:22+00:00",
-      "competicion": "premier",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia"
-    },
-    {
-      "titulo": "Melhores momentos: Leipzig 2 x 0 Dortmund (Bundesliga)",
-      "medio": "OneFootball",
-      "enlace": "https://onefootball.com/es/video/melhores-momentos-leipzig-2-x-0-dortmund-bundesliga-43993190",
-      "fecha": "2026-12-19T19:31:37+00:00",
-      "competicion": "bundesliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://photobooth-api.onefootball.com/api/screenshot/%2Fv2%2Fphotobooth%2Fcms%2Fes%2F43993190%3Fdate=2026-12-19"
-    },
-    {
-      "titulo": "Real Sociedad B - Córdoba, en directo | LaLiga Hypermotion: Segunda división de fútbol",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/liga-segunda-division/20261219/1004263202/real-sociedad-b-cordoba-directo-laliga-hypermotion-segunda-division-futbol.html",
-      "fecha": "2026-12-19T19:31:30+00:00",
-      "competicion": "laliga2",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/16/6b2314d7db6b1.jpeg"
     },
     {
       "titulo": "2-1: El Liverpool de Iraola da un golpe sobre la mesa gracias a Gakpo",
@@ -1536,11 +1623,12 @@
     {
       "titulo": "Dortmund cae ante el RB Leipzig con dos expulsiones y pierde la cima",
       "medio": "UNANIMO Deportes",
-      "enlace": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPcy00OUlzN1FsOGlwRktrdlg4U0gydnFTU1NLWDkxcGZWZEdMdThNUmhJV2V4SXQxWGFWTklOemNTU09FelNuaG9FT0JsLUNnSWtiVjhGQWlnb0pMN1dNX2FCNmQ3R3VOYi1PbmhFUFJsOXVPMUw4ZmpSZ21haUFwV0JR?oc=5",
+      "enlace": "https://unanimodeportes.com/deportes/futbol/bundesliga/dortmund-cae-leipzig/",
       "fecha": "2026-12-19T19:29:28+00:00",
       "competicion": "bundesliga",
       "deporte": "futbol",
-      "tipo_contenido": "noticia"
+      "tipo_contenido": "noticia",
+      "imagen": "https://unanimodeportes.s3.amazonaws.com/wp-content/uploads/2026/12/e1b11b4d37ab84f7f243c8b29c2dc8b61038b79a.jpg"
     },
     {
       "titulo": "2-2: El Sanse tira de coraje y arranca un empate al Córdoba con uno menos",
@@ -1575,15 +1663,6 @@
       "imagen": "https://s1.abcstatics.com/abc/www/multimedia/deportes/2026/12/19/liga-j17-barcelona-rsociedad_20261215091646-U27584075583BLx-1200x630@diario_abc.jpg"
     },
     {
-      "titulo": "Como y Milan se anulan en la lucha por el Scudetto",
-      "medio": "SPORT",
-      "enlace": "https://www.sport.es/es/noticias/futbol-internacional/calcio/milan-anulan-lucha-scudetto-137674931",
-      "fecha": "2026-12-19T19:16:53+00:00",
-      "competicion": "seriea",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia"
-    },
-    {
       "titulo": "El Atlético viaja a Vigo con una novedad y cinco bajas",
       "medio": "Mundo Deportivo",
       "enlace": "https://www.mundodeportivo.com/futbol/atletico-madrid/20261219/1004265049/atletico-viaja-vigo-novedad-cinco-bajas.html",
@@ -1593,17 +1672,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2026/12/19/6b26d5e5d6eff.r_d.1554-1139-0.jpeg",
       "resumen_propio": "El Atlético viaja a Vigo con la novedad de Alejandro Grimaldo, que regresa tras una lesión, y con cinco bajas por lesión, entre ellas Julián Álvarez."
-    },
-    {
-      "titulo": "Nico Paz silencia San Siro y preocupa Mario Gila",
-      "medio": "AS",
-      "enlace": "https://as.com/futbol/internacional/nico-paz-silencia-san-siro-y-preocupa-mario-gila-f202612-n/",
-      "fecha": "2026-12-19T19:07:18+00:00",
-      "competicion": "seriea",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://vdmedia.as.com/mcv/diarioas/multimedia/20261219/1251471_190932_still.0000001.jpg",
-      "resumen_propio": "El Milan empató 1-1 con el Como en San Siro gracias a un gol de Nico Paz en el 62', mientras que el defensa español Mario Gila tuvo que abandonar el campo tras sufrir una lesión en la rodilla izquierda."
     },
     {
       "titulo": "Javier Aguirre hace autocrítica y se señala como el principal culpable de la debacle del Valencia ante el Espanyol: \"No me gustó…",
@@ -1721,17 +1789,6 @@
       "resumen_propio": "El árbitro del Celta-Atlético será el valenciano Juan Martínez Munuera, quien dirige a los rojiblancos por segunda vez esta temporada tras ganarles 0-3 en Anoeta. Raúl González será el encargado de la VAR."
     },
     {
-      "titulo": "Donnarumma slips up again to leave questions over Man City keeper",
-      "medio": "BBC Sport · Fútbol",
-      "enlace": "https://www.bbc.co.uk/sport/football/articles/ckq6e6jmd102o?at_medium=RSS&at_campaign=rss",
-      "fecha": "2026-12-19T18:46:10+00:00",
-      "competicion": "premier",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/db5a/live/1e122130-fbd0-11f1-9a8c-55ba8513df27.jpg",
-      "resumen_propio": "El portero de la City, Gianluigi Donnarumma, regaló un gol a Hull en el 86º minuto y se convirtió en el jugador con más errores que han derivado en goles en la Premier League esta temporada."
-    },
-    {
       "titulo": "\"Quiero romper una lanza a favor de Sekulic. Lo está intentando con todas sus fuerzas y la propuesta es adecuada y muy…",
       "medio": "Mundo Deportivo",
       "enlace": "https://www.mundodeportivo.com/baloncesto/acb/20261219/1004265027/quiero-romper-lanza-favor-sekulic-intentando-todas-fuerzas-propuesta-adecuada-interesante.html",
@@ -1786,17 +1843,6 @@
       "resumen_propio": "El entrenador del Valencia, Javier Aguirre, asumió la responsabilidad total tras el 0-2 en Mestalla y reconoció que cometió un error táctico al preocuparse excesivamente por el rival, lo que derivó en una actuación inferior al conjunto catalán."
     },
     {
-      "titulo": "Maresca admits he was 'shaking' after Donnarumma error",
-      "medio": "Sky Sports · Fútbol",
-      "enlace": "https://www.skysports.com/football/news/11095/13625888/man-city-2-1-hull-enzo-maresca-says-he-was-shaking-after-gianluigi-donnarumma-error",
-      "fecha": "2026-12-19T18:34:00+00:00",
-      "competicion": "premier",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://e0.365dm.com/26/12/1920x1080/skysports-gianluigi-donnarumma_7437810.jpg?20261219184316",
-      "resumen_propio": "El entrenador de City, Enzo Maresca, confesó que se sentía \"tembloroso\" tras el error del portero Gianluigi Donnarumma que regaló un gol a Hull en el minuto 86, aunque el equipo acabó ganando 2-1."
-    },
-    {
       "titulo": "Sarabia sobre Edu Expósito: \"Podemos perderlo\"",
       "medio": "Mundo Deportivo",
       "enlace": "https://www.mundodeportivo.com/futbol/rcd-espanyol/20261219/1004265020/eder-sarabia-sobre-edu-exposito-perderlo.html",
@@ -1806,15 +1852,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/19/6b26c8370fdb6.jpeg",
       "resumen_propio": "El entrenador del Espanyol, Eder Sarabia, lamentó la lesión de Edu Expósito en la clavícula, calificándola de \"lo único malo\" y advirtiendo que \"podemos perderlo\"."
-    },
-    {
-      "titulo": "Almería - Valladolid, en directo | Última hora de LALIGA Hypermotion en vivo hoy",
-      "medio": "MARCA",
-      "enlace": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOc29EWTFlSnpQTGJydk5kNkRCdjdzYWY5UEpqVUdvbDRjYXA0SGk1aXpCZHRfUGtiTm9EV05XV1FXX2NCclJHcjlBUTBSY1c1eU9uRFhtMURnSUFLUW5wTGhIS3psMmJld2N4RThqN2VheXllQlEtSmFlZk1SRmNEMUpoNklRTnhqQkhvRWE4SHdDVGpiSURTUnc2a25iakdiUlp0eDRaZXZ6YXd4TG1rNHRuSDJjODDSAbcBQVVfeXFMTm5xb1VDWGp2eTdlZnF3SWpfbzRoV3dVNjlzNnpnUG1GeFNBN1VhSWx6N3hnRXQ2OTg2SnBfa0xhWjVtUkpUQm9CYjV2eUN4Y1AwaTRqWnFqMnZnVHZ0SUcwNTZYa1ZKRzBOeHNpZW1xSnRfQWdSTHhXdlR2OENNOWxBa3lUdV95eHpmT1c1TW84aW5BbEl0UlllS2ROQTFBRjdoWmFwVktuVmFvS1pxLTYxMlFwc3o0?oc=5",
-      "fecha": "2026-12-19T18:30:00+00:00",
-      "competicion": "laliga2",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia"
     },
     {
       "titulo": "América y Nacional: fechas y horas en la Copa Libertadores 2027",
@@ -1846,6 +1883,59 @@
       "resumen_propio": "El entrenador de los Spurs, Mitch Johnson, asegura que el base está de vuelta en la pista y recuerda que estuvo en sus instalaciones hace dos meses. El técnico del conjunto texano confía en que Núñez continúe creciendo y sano, y añade que le gustaría verle en verano."
     },
     {
+      "titulo": "Thomas Müller destroza a la MLS tras ser campeón con Vancouver: “No les importa defender”",
+      "medio": "Sports Illustrated",
+      "enlace": "https://www.si.com/es-us/thomas-muller-destroza-a-la-mls-tras-ser-campeon-con-vancouver-no-les-importa-defender",
+      "fecha": "2026-12-19T18:16:26+00:00",
+      "competicion": "internacional",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "resumen_propio": "Thomas Müller, campeón con el Vancouver Whitecaps, criticó la falta de intensidad defensiva en la MLS, afirmando que \"no les importa\" cuando los rivales hacen desmarques en profundidad.",
+      "imagen": "https://images2.minutemediacdn.com/image/upload/c_crop,x_0,y_8,w_4247,h_2388/c_fill,w_1440,ar_1440:810,f_auto,q_auto,g_auto/images/GettyImages/mmsport/sports_illustrated_ftbol/01ma7pxjqcz6q1b8bvr4.jpg"
+    },
+    {
+      "titulo": "El debut soñado de Scuri en LaLiga: en Nervión y con un golazo",
+      "medio": "MARCA",
+      "enlace": "https://www.marca.com/futbol/sevilla/2026/12/19/debut-sonado-scuri-laliga-nervion-golazo.html",
+      "fecha": "2026-12-19T18:14:58+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "resumen_propio": "El extremo catalán Marc Scuri marcó el 4-0 en su debut en Primera División tras ingresar en la recta final del choque y regatear a Belocian e Iván Martín. El futbolista, que ya había estrenado la camiseta en Copa, confesó sentirse \"súper feliz\" por debutar en el Sánchez-Pizjuán con gol.",
+      "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/19/6b26c13f89ba1.jpeg"
+    },
+    {
+      "titulo": "Flames vs. Panthers (19 de Dic., 2026) Resultados en Vivo",
+      "medio": "ESPN Deportes",
+      "enlace": "https://espndeportes.espn.com/nhl/juego/_/juegoId/401892962",
+      "fecha": "2026-12-19T18:13:07+00:00",
+      "competicion": "deportes",
+      "deporte": "hockey",
+      "tipo_contenido": "noticia"
+    },
+    {
+      "titulo": "¡Guedes cerca del golazo tras la salida de J.Garcia!",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261219/1004263193/barcelona-real-sociedad-directo-laliga-ea-sports-futbol.html",
+      "fecha": "2026-12-19T18:12:55+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/19/6b26e7c872bce.jpeg",
+      "resumen_propio": "El Barça de Flick recibe al Real Sociedad en el Spotify Camp Nou en la jornada 17 de LaLiga EA Sports, con el partido iniciado."
+    },
+    {
+      "titulo": "El Atlético, atento a un 'descarte' del Manchester United",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/atletico-madrid/20261219/1004265019/atletico-atento-descarte-manchester-united.html",
+      "fecha": "2026-12-19T18:11:54+00:00",
+      "competicion": "premier",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2024/05/15/664520702cdb8.r_d.1521-921-0.jpeg",
+      "resumen_propio": "El Atlético de Madrid ha contactado con el entorno de Amad Diallo para valorar su posible fichaje en enero, según Africafoot, mientras que el Nápoles y el Borussia Dortmund también siguen al extremo marfileño."
+    },
+    {
       "titulo": "Bebé y boda para dos estrellas del baloncesto mundial",
       "medio": "MARCA",
       "enlace": "https://www.marca.com/baloncesto/nba/2026/12/19/bebe-boda-dos-estrellas-baloncesto-mundial.html",
@@ -1855,6 +1945,35 @@
       "tipo_contenido": "noticia",
       "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/19/6b26c52841bfe.jpeg",
       "resumen_propio": "La jugadora de la WNBA A'ja Wilson espera su primer hijo y se compromete con el pívot de los Miami Heat, Bam Adebayo, tras conocerse en los Juegos de Tokio."
+    },
+    {
+      "titulo": "Bayer Leverkusen sube a la cima de la Bundesliga",
+      "medio": "Seattle Post-Intelligencer",
+      "enlace": "https://www.seattlepi.com/sports/bayer-leverkusen-sube-a-la-cima-de-la-bundesliga-a22589285",
+      "fecha": "2026-12-19T17:55:55+00:00",
+      "competicion": "bundesliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia"
+    },
+    {
+      "titulo": "Una ‘manita’ para despedir el año",
+      "medio": "AS",
+      "enlace": "https://as.com/futbol/primera-rfef/una-manita-para-despedir-el-ano-f202612-n/",
+      "fecha": "2026-12-19T17:44:28+00:00",
+      "competicion": "rfef",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://img.asmedia.epimg.net/resizer/v2/KMFG763S4FLXVMD62K56SV5GEQ.jpg?auth=e620ed67a8fac05801cde3b9637f9a2f9baafc0dbcb8bed83e3aadf331cff5ce",
+      "resumen_propio": "El Real Zaragoza goleó al Hércules 5-0, igualó el récord de puntos de Primera RFEF y acaricia el campeonato de invierno."
+    },
+    {
+      "titulo": "Iowa vs. Tennessee (19 de Dic., 2026) Resultados en Vivo",
+      "medio": "ESPN Deportes",
+      "enlace": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPY2J1UnFUcTkwcmdYV2JCNGVRQWw2TUI2SXZlcml0OTZUVEFKQ01ObVgtVGd1MEVEeXVFNldvS0VuVi1XVXJ5c25XYnZFNnFhbV9CVzVHTEt4RldMQlVoX1JNVWNERVM3LWI3U19uMVk3OG4tcUZvZHM2OUx3SGM0MWRWbWZjZw?oc=5",
+      "fecha": "2026-12-19T17:34:25+00:00",
+      "competicion": "deportes",
+      "deporte": "deportes",
+      "tipo_contenido": "noticia"
     },
     {
       "titulo": "Scariolo, hasta 2030 en el Hapoel",
@@ -1967,17 +2086,6 @@
       "resumen_propio": "El técnico del Barça, Aleksander Sekulic, confía en que el equipo saldrá adelante de su peor racha de la historia y recuerda que no han olvidado cómo jugar, aunque lamenta que no hayan defendido bien el rebote y las transiciones."
     },
     {
-      "titulo": "Panathinaikos against Greek federation presidential candidate Delimbaltadakis: “Shocking allegations of referee bribery”",
-      "medio": "Eurohoops",
-      "enlace": "https://www.eurohoops.net/en/heba/2052196/panathinaikos-against-greek-federation-presidential-candidate-tasos-delimbaltadakis-shocking-allegations-of-referee-bribery/",
-      "fecha": "2026-12-18T22:47:57+00:00",
-      "competicion": "baloncesto",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://images.eurohoops.net/2026/11/ecd7a037-panathinaikos-logo.jpg",
-      "resumen_propio": "Panathinaikos acusa a Tasos Delimbaltadakis, candidato a la presidencia de la Federación Helena, de cohecho y manipulación de árbitros, alegando tener pruebas irrefutables. El club asegura que el candidato intenta reimplantar un régimen corrupto en el baloncesto griego."
-    },
-    {
       "titulo": "La UEFA impone una dura sanción al Olympique de Marsella",
       "medio": "beIN SPORTS",
       "enlace": "https://www.beinsports.com/es-us/football/uefa-europa-league/articles/-doble-golpe-al-olympique-de-marsella-la-uefa-impone-un-duro-castigo-al-club-franc%C3%A9s-2026-12-18",
@@ -1987,17 +2095,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://prod-media.beinsports.com/image/1797627106767_140a6aed-dd17-40e4-a5c5-07d1bea82fe5.1080.JPG",
       "resumen_propio": "La UEFA sanciona al Olympique de Marsella con cuatro puntos por incidentes en un partido de la Europa League y la DNCG le retira otro punto en la Ligue 1, por lo que el club recurre ante el TAS."
-    },
-    {
-      "titulo": "Turk Telekom lands Akwasi Yeboah",
-      "medio": "Eurohoops",
-      "enlace": "https://www.eurohoops.net/en/eurocup/2051915/turk-telekom-lands-akwasi-yeboah/",
-      "fecha": "2026-12-18T19:08:58+00:00",
-      "competicion": "baloncesto",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://images.eurohoops.net/2025/12/7313e4ff-akwasi-yeboah-trabzonspor-tofas-950x500.jpeg",
-      "resumen_propio": "El club turco anuncia la incorporación del ala Akwasi Yeboah, que llega tras su etapa en el Trabzonspor."
     },
     {
       "titulo": "Ligue 1: Olympique de Marsella y Lyon reciben sanciones de la DNCG con consecuencias muy diferentes",
@@ -2040,17 +2137,6 @@
       "competicion": "ligue1",
       "deporte": "futbol",
       "tipo_contenido": "noticia"
-    },
-    {
-      "titulo": "Harden passes Bryant for 50-point games",
-      "medio": "BBC Sport · Baloncesto",
-      "enlace": "https://www.bbc.co.uk/sport/basketball/articles/cwx2e8y1lr8lo?at_medium=RSS&at_campaign=rss",
-      "fecha": "2026-11-21T09:10:18+00:00",
-      "competicion": "baloncesto",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/a201/live/7bcc9e80-e583-11f1-b548-918aefb57c12.jpg",
-      "resumen_propio": "James Harden superó a Kobe Bryant al anotar 51 puntos con los Cavaliers, convirtiéndose en el tercero de la historia en partidos de 50 puntos. El base de 37 años, que también repartió seis asistencias, destacó por encestar los 14 tiros libres."
     }
   ]
 }

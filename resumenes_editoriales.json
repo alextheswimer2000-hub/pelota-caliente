@@ -1391,10 +1391,14 @@
     {
       "enlace": "https://es.mlssoccer.com/noticias/la-numero-36-del-raumdeuter-thomas-muller-volvio-a-ser-campeon-y-el-mundo-lo-celebro",
       "resumen_propio": "Thomas Müller conquistó la MLS Cup con los Vancouver Whitecaps, su título número 36, y el Bayern de Múnich celebró su nuevo logro."
+    },
+    {
+      "enlace": "https://www.mundodeportivo.com/futbol/villarreal/20261219/1004265062/mikautadze-golpea-dos-veces-villarreal-remonta-sadar.html",
+      "resumen_propio": "El georgiano Georges Mikautadze marcó un doblete en cuatro minutos que permitió al Villarreal remontar al Osasuna en El Sadar, que jugó con un hombre menos tras la expulsión de Boyomo."
     }
   ],
   "progreso_revision": {
-    "ultima_url_revisada": "https://es.mlssoccer.com/noticias/la-numero-36-del-raumdeuter-thomas-muller-volvio-a-ser-campeon-y-el-mundo-lo-celebro",
+    "ultima_url_revisada": "https://www.mundodeportivo.com/futbol/villarreal/20261219/1004265062/mikautadze-golpea-dos-veces-villarreal-remonta-sadar.html",
     "fallos": {
       "https://www.mundodeportivo.com/futbol/laliga/20261219/1004265043/sevilla-racing-club-mejores-fotos-goleada-hispalense.html": {
         "intentos": 2,
@@ -1415,23 +1419,9 @@
         "via": 2,
         "detalle": "HTTP 403"
       },
-      "https://www.sport.es/es/noticias/futbol-internacional/calcio/milan-anulan-lucha-scudetto-137674931": {
-        "intentos": 1,
-        "ultimo": "2026-12-19T19:22:37.050139+00:00",
-        "motivo": "http_fuente",
-        "via": 2,
-        "detalle": "HTTP 403"
-      },
       "https://www.dazn.com/es-ES/news/futbol/javier-aguirre-hace-autocritica-se-senala-como-principal-culpable-debacle-valencia-ante-espanyol-no-me-gusto-mi-equipo-no-me-guste-yo/1i51gsl7t3rvy15i2jq26wctm0": {
         "intentos": 1,
         "ultimo": "2026-12-19T19:22:37.352926+00:00",
-        "motivo": "http_fuente",
-        "via": 2,
-        "detalle": "HTTP 403"
-      },
-      "https://www.sport.es/es/noticias/premier-league/victor-munoz-revoluciona-anfield-137673181": {
-        "intentos": 1,
-        "ultimo": "2026-12-19T19:41:02.700410+00:00",
         "motivo": "http_fuente",
         "via": 2,
         "detalle": "HTTP 403"
@@ -1456,12 +1446,6 @@
         "motivo": "http_fuente",
         "via": 2,
         "detalle": "HTTP 403"
-      },
-      "https://www.mundodeportivo.com/futbol/villarreal/20261219/1004265062/mikautadze-golpea-dos-veces-villarreal-remonta-sadar.html": {
-        "intentos": 1,
-        "ultimo": "2026-12-19T20:06:08.587296+00:00",
-        "motivo": "validacion",
-        "via": 2
       },
       "https://www.mundodeportivo.com/futbol/laliga/20261219/1004265046/imagenes-osasuna-villarreal-duelo-sadar.html": {
         "intentos": 1,
@@ -1500,25 +1484,48 @@
         "ultimo": "2026-12-19T20:48:56.809064+00:00",
         "motivo": "validacion",
         "via": 2
+      },
+      "https://www.sport.es/es/noticias/barca/carles-puigdemont-invitado-lujo-joan-137674009": {
+        "intentos": 1,
+        "ultimo": "2026-12-19T20:55:20.092191+00:00",
+        "motivo": "http_fuente",
+        "via": 2,
+        "detalle": "HTTP 403"
+      },
+      "https://www.seattlepi.com/sports/bayer-leverkusen-sube-a-la-cima-de-la-bundesliga-a22589285": {
+        "intentos": 1,
+        "ultimo": "2026-12-19T20:55:21.964164+00:00",
+        "motivo": "sin_texto",
+        "via": 2
+      },
+      "https://unanimodeportes.com/deportes/futbol/bundesliga/dortmund-cae-leipzig/": {
+        "intentos": 1,
+        "ultimo": "2026-12-19T20:55:23.473261+00:00",
+        "motivo": "validacion",
+        "via": 2
       }
     },
     "ultima_ejecucion": {
-      "fecha": "2026-12-19T20:50:08.547828+00:00",
-      "revisados": 5,
-      "generados": 5,
-      "descartes": {},
-      "en_espera_omitidos": 14,
+      "fecha": "2026-12-19T20:55:28.693703+00:00",
+      "revisados": 6,
+      "generados": 1,
+      "descartes": {
+        "http_fuente": 1,
+        "sin_texto": 1,
+        "copia_literal": 1
+      },
+      "en_espera_omitidos": 12,
       "segunda_pasada": {
-        "revisados": 0,
-        "generados": 0
+        "revisados": 2,
+        "generados": 1
       },
       "aplazados_segunda_pasada": 0,
       "reintentos_espera": {
-        "revisados": 0,
-        "generados": 0
+        "revisados": 1,
+        "generados": 1
       },
-      "imagenes_nuevas": 1,
-      "imagenes_revisadas": 1
+      "imagenes_nuevas": 3,
+      "imagenes_revisadas": 7
     },
     "fallos_imagen": {
       "https://www.dazn.com/es-ES/news/futbol/alineaciones-fc-barcelona-real-sociedad-once-inicial-banquillo-suplentes-hansi-flick-pellegrino-matarazzo-laliga-202627/katswgmnf2di1uqkkxcr0ldp0": {
@@ -1526,19 +1533,9 @@
         "ultimo": "2026-12-19T19:08:36.190353+00:00",
         "via": 2
       },
-      "https://www.sport.es/es/noticias/futbol-internacional/calcio/milan-anulan-lucha-scudetto-137674931": {
-        "intentos": 1,
-        "ultimo": "2026-12-19T19:22:41.335349+00:00",
-        "via": 2
-      },
       "https://www.dazn.com/es-ES/news/futbol/javier-aguirre-hace-autocritica-se-senala-como-principal-culpable-debacle-valencia-ante-espanyol-no-me-gusto-mi-equipo-no-me-guste-yo/1i51gsl7t3rvy15i2jq26wctm0": {
         "intentos": 1,
         "ultimo": "2026-12-19T19:22:41.574168+00:00",
-        "via": 2
-      },
-      "https://www.sport.es/es/noticias/premier-league/victor-munoz-revoluciona-anfield-137673181": {
-        "intentos": 1,
-        "ultimo": "2026-12-19T19:41:02.926258+00:00",
         "via": 2
       },
       "https://www.sport.es/es/noticias/futbol-internacional/dortmund-pierde-papeles-liderato-137676011": {
@@ -1564,6 +1561,31 @@
       "https://www.sport.es/es/videos/premier-league/20261219/impresionado-maresca-haaland/137677180.shtml": {
         "intentos": 1,
         "ultimo": "2026-12-19T20:50:08.547761+00:00",
+        "via": 2
+      },
+      "https://www.sport.es/es/videos/barca/20261219/pau-cubarsi-ofrecio-golden-boy/137676818.shtml": {
+        "intentos": 1,
+        "ultimo": "2026-12-19T20:55:27.764504+00:00",
+        "via": 2
+      },
+      "https://www.sport.es/es/noticias/barca/carles-puigdemont-invitado-lujo-joan-137674009": {
+        "intentos": 1,
+        "ultimo": "2026-12-19T20:55:27.964935+00:00",
+        "via": 2
+      },
+      "https://www.espn.com/soccer/report/_/gameId/401879200": {
+        "intentos": 1,
+        "ultimo": "2026-12-19T20:55:28.099409+00:00",
+        "via": 2
+      },
+      "https://espndeportes.espn.com/nhl/juego/_/juegoId/401892962": {
+        "intentos": 1,
+        "ultimo": "2026-12-19T20:55:28.368349+00:00",
+        "via": 2
+      },
+      "https://www.seattlepi.com/sports/bayer-leverkusen-sube-a-la-cima-de-la-bundesliga-a22589285": {
+        "intentos": 1,
+        "ultimo": "2026-12-19T20:55:28.693623+00:00",
         "via": 2
       }
     }
