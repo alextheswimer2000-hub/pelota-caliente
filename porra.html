@@ -57,7 +57,10 @@ footer{text-align:center;color:#7f899a;font-size:10px;padding:24px}
 const SUPABASE_URL="https://dhqyayfjthubyauxfndv.supabase.co";
 const SUPABASE_KEY="sb_publishable_s1ArZIg0iegOt8P9fMtosQ_6mXC48ls";
 const db=window.__pcSupabaseClient||(window.__pcSupabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY));
-const PRIORITY=["Primera Division","Spanish First Division","Premier League","UEFA Champions League","Champions League","Serie A","Bundesliga","Ligue 1","Spanish Second Division","Eredivisie","Primeira Liga"];
+/* Solo competiciones con horario real en el servidor (sin duplicados
+   BDFutbol de LaLiga ni Segunda con hora de jornada): ver sincronizar_porra.py. */
+const PRIORITY=["Primera Division","Premier League","UEFA Champions League","Champions League","Serie A","Bundesliga","Ligue 1","Eredivisie","Primeira Liga"];
+const COMP_NAME={"Primera Division":"LaLiga"};
 const CLOSED=["FINISHED","CANCELLED","POSTPONED","ABANDONED","AWARDED"];
 /* Nombre público: siempre el username; un correo jamás se muestra. */
 const publicName=n=>{const s=String(n||"").trim();return(!s||s.includes("@"))?"Aficionado":s;};
@@ -103,7 +106,7 @@ async function load(){
   const extra=crests[String(p.match_id)]||{};
   const when=new Date(p.kickoff).toLocaleString("es-ES",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
   return `<article class="match" data-id="${esc(p.match_id)}">
-   <div class="meta"><span>${esc(p.competition)}${extra.jornada?" · J"+esc(extra.jornada):""}</span><span>${esc(when)}</span></div>
+   <div class="meta"><span>${esc(COMP_NAME[p.competition]||p.competition)}${extra.jornada?" · J"+esc(extra.jornada):""}</span><span>${esc(when)}</span></div>
    <div class="teams">
     <div class="team">${extra.escudo_local?`<img src="${esc(extra.escudo_local)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`:""}<span>${esc(p.home_team)}</span></div>
     <div class="score"><input type="number" inputmode="numeric" min="0" max="15" step="1" value="${mine?mine.home_goals:""}" aria-label="Goles ${esc(p.home_team)}"><b>-</b><input type="number" inputmode="numeric" min="0" max="15" step="1" value="${mine?mine.away_goals:""}" aria-label="Goles ${esc(p.away_team)}"></div>
