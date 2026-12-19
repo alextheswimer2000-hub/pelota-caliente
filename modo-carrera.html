@@ -930,7 +930,7 @@ body.career-game-active #workspaceContent .squad-toolbar select{min-height:38px;
  body.career-game-active #workspaceTabs::before{content:"🔥 PELOTA CALIENTE";display:block;padding:4px 8px 12px;font:900 13px 'Barlow Condensed';letter-spacing:1.2px;color:#ffda8b}
  body.career-game-active #workspaceTabs button{width:100%;text-align:left;border-radius:10px;padding:11px 12px;background:#ffffff08}
  body.career-game-active #workspaceTabs button.active{background:linear-gradient(90deg,#ff3548,#ff7a3d);border-color:transparent;color:#fff;box-shadow:0 6px 20px #ff354855}
- #pcBottomNav,#pcDrawerBtn{display:none!important}
+ body.career-game-active #pcBottomNav,body.career-game-active #pcDrawerBtn{display:none!important}
  body.career-game-active #workspaceContent[data-tab="overview"]{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(340px,.88fr);gap:12px;align-content:start}
  body.career-game-active #workspaceContent[data-tab="overview"]>.pc-hub-strip,body.career-game-active #workspaceContent[data-tab="overview"]>.pc-tasks{grid-column:1/-1}
  body.career-game-active #workspaceContent[data-tab="overview"]>.pc-lineup-pitch-panel{grid-column:2;grid-row:span 4;position:sticky;top:0;margin:0}
@@ -3964,6 +3964,19 @@ document.querySelectorAll("[data-pc-start]").forEach(function(b){b.addEventListe
  var gate=document.getElementById("careerLandscapeGate");
  function focusGate(){if(gate&&getComputedStyle(gate).display!=="none")document.getElementById("pcLandscapeBtn")?.focus({preventScroll:true});}
  window.addEventListener("orientationchange",function(){setTimeout(focusGate,80);});
+ /* aria-modal de verdad: Tab no escapa detras de la puerta y Escape
+    equivale al boton de seguir en vertical. */
+ document.addEventListener("keydown",function(e){
+  if(!gate||getComputedStyle(gate).display==="none")return;
+  if(e.key==="Escape"){document.body.classList.add("pc-portrait-ok");return;}
+  if(e.key!=="Tab")return;
+  var focusables=gate.querySelectorAll("button");
+  if(!focusables.length)return;
+  var first=focusables[0],last=focusables[focusables.length-1];
+  if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+  else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+  else if(!gate.contains(document.activeElement)){e.preventDefault();first.focus();}
+ });
  if(gate&&"MutationObserver" in window)new MutationObserver(function(){setTimeout(focusGate,80);}).observe(document.body,{attributes:true,attributeFilter:["class"]});
  document.getElementById("pcLandscapeBtn")?.addEventListener("click",async function(){
   try{
@@ -3976,4 +3989,17 @@ document.querySelectorAll("[data-pc-start]").forEach(function(b){b.addEventListe
  });
 })();
 </script>
+<style id="pc-landscape-audit">
+/* Auditoria apaisado: notch/isla dinamica (viewport-fit=cover) y moviles
+   tumbados estrechos, donde rail 158 + alineacion 300 dejaban el feed
+   en ~250px a 740px de ancho y las filas del campo desbordaban. */
+body.career-game-active #careerWorkspace{padding-left:calc(clamp(8px,1.3vw,20px) + env(safe-area-inset-left))!important;padding-right:calc(clamp(8px,1.3vw,20px) + env(safe-area-inset-right))!important;padding-bottom:calc(clamp(8px,1.3vw,20px) + env(safe-area-inset-bottom))!important}
+#careerLandscapeGate{padding-left:calc(24px + env(safe-area-inset-left));padding-right:calc(24px + env(safe-area-inset-right));padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+@media (orientation:landscape) and (max-width:880px){
+ body.career-game-active #careerWorkspace{grid-template-columns:132px minmax(0,1fr);column-gap:8px}
+ body.career-game-active #workspaceContent[data-tab="overview"]{grid-template-columns:minmax(0,1fr) minmax(258px,.9fr);gap:9px}
+ .pc-pitch-row .pc-lineup-player{flex-basis:76px;padding:4px}
+ .pc-lineup-player img,.pc-lineup-fallback{width:30px;height:30px;flex-basis:30px}
+}
+</style>
 </body></html>
