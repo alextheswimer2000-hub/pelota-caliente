@@ -79,10 +79,12 @@ const fmtDay=d=>new Intl.DateTimeFormat("es-ES",{weekday:"long",day:"numeric",mo
 const fmtShort=d=>new Intl.DateTimeFormat("es-ES",{weekday:"short",day:"2-digit",month:"short",timeZone:"Europe/Madrid"}).format(d);
 const fmtTime=s=>{const d=new Date(s);return Number.isNaN(d.getTime())?"—":d.toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Madrid"})};
 const normStatus=m=>String(m.status||m.status_short||m.estado||"").toUpperCase();
-const isLive=m=>["LIVE","1H","2H","HT","ET","PEN","INPLAY"].includes(normStatus(m));
+const isLive=m=>["LIVE","1H","2H","HT","ET","PEN","INPLAY","IN_PLAY","PAUSED"].includes(normStatus(m));
+/* Un "en juego" con inicio hace >2 h 45 es un snapshot congelado (cadencia 3 h del respaldo), no un directo: ni prórroga+penaltis llega ahí. */
+const isStaleLive=m=>{const t=Date.parse(getDate(m));return isLive(m)&&Number.isFinite(t)&&t<Date.now()-165*60*1000};
 const isDone=m=>["FT","AET","PEN","FINISHED","AWARDED"].includes(normStatus(m));
-const isPastUnresolved=m=>{const time=Date.parse(getDate(m));const s=normStatus(m);return Number.isFinite(time)&&time<Date.now()-15*60*1000&&!isLive(m)&&!isDone(m)&&!["POSTPONED","CANCELLED","SUSPENDED"].includes(s)};
-const state=m=>{if(isPastUnresolved(m))return "SIN ACTUALIZAR";const s=normStatus(m);if(isLive(m))return ({HT:"DESCANSO",PEN:"PENALTIS",ET:"PRÓRROGA"}[s]||"EN JUEGO")+(m.minute||m.elapsed?" · "+(m.minute||m.elapsed)+"′":"");if(isDone(m))return "FINAL";if(["POSTPONED","CANCELLED","SUSPENDED"].includes(s))return ({POSTPONED:"APLAZADO",CANCELLED:"CANCELADO",SUSPENDED:"SUSPENDIDO"}[s]);return "PROGRAMADO"};
+const isPastUnresolved=m=>{const time=Date.parse(getDate(m));const s=normStatus(m);return isStaleLive(m)||(Number.isFinite(time)&&time<Date.now()-15*60*1000&&!isLive(m)&&!isDone(m)&&!["POSTPONED","CANCELLED","SUSPENDED"].includes(s))};
+const state=m=>{if(isPastUnresolved(m))return "SIN ACTUALIZAR";const s=normStatus(m);if(isLive(m))return ({HT:"DESCANSO",PAUSED:"DESCANSO",PEN:"PENALTIS",ET:"PRÓRROGA"}[s]||"EN JUEGO")+(m.minute||m.elapsed?" · "+(m.minute||m.elapsed)+"′":"");if(isDone(m))return "FINAL";if(["POSTPONED","CANCELLED","SUSPENDED"].includes(s))return ({POSTPONED:"APLAZADO",CANCELLED:"CANCELADO",SUSPENDED:"SUSPENDIDO"}[s]);return "PROGRAMADO"};
 const getHome=m=>m.home_team||m.homeTeam||m.home?.name||m.local||"Local";
 const getAway=m=>m.away_team||m.awayTeam||m.away?.name||m.visitante||"Visitante";
 const crestCatalog=new Map();
@@ -105,7 +107,7 @@ function safeImage(url,alt,name){if(!url)return crestFallback(name||alt);const i
 function clubNode(name,logo){const node=document.createElement("div");node.className="club";node.append(safeImage(logo,"",name));const label=document.createElement("span");label.textContent=name;node.append(label);return node}
 function card(m){
  const article=document.createElement("article");article.className="match";
- const kickoff=document.createElement("div");kickoff.className="kickoff";kickoff.textContent=fmtTime(getDate(m));const ksmall=document.createElement("small");ksmall.textContent=isLive(m)?"AHORA":"";kickoff.append(ksmall);
+ const kickoff=document.createElement("div");kickoff.className="kickoff";kickoff.textContent=fmtTime(getDate(m));const ksmall=document.createElement("small");ksmall.textContent=isLive(m)&&!isStaleLive(m)?"AHORA":"";kickoff.append(ksmall);
  const teams=document.createElement("div");teams.className="teams";teams.append(clubNode(getHome(m),getHomeLogo(m)),clubNode(getAway(m),getAwayLogo(m)));
  const result=document.createElement("div");result.className="result";const score=document.createElement("strong");score.className="score";
  const hs=getHomeScore(m),as=getAwayScore(m);score.textContent=(hs===null||hs===undefined?"—":hs)+" - "+(as===null||as===undefined?"—":as);
@@ -124,18 +126,20 @@ function matchDescription(m){
   return "Partido programado entre "+home+" y "+away+" en "+getLeague(m)+". Cuando se juegue, aquí verás el resultado y el resumen de lo ocurrido.";
  const total=Number(hs)+Number(as),diff=Math.abs(Number(hs)-Number(as));
  let text;
- if(Number(hs)===Number(as)) text="Empate "+hs+"-"+as+" entre "+home+" y "+away+". ";
+ const enJuego=isLive(m)&&!isStaleLive(m);
+ if(Number(hs)===Number(as)) text=(enJuego?"Empate de momento, ":"Empate ")+hs+"-"+as+" entre "+home+" y "+away+". ";
  else{
   const winner=Number(hs)>Number(as)?home:away,loser=Number(hs)>Number(as)?away:home;
-  text=winner+" se impuso a "+loser+" por "+Math.max(hs,as)+"-"+Math.min(hs,as)+". ";
-  if(diff>=3)text+="Victoria contundente, con "+diff+" goles de diferencia. ";
-  else if(diff===1)text+="Triunfo ajustado, decidido por un solo gol. ";
+  text=enJuego?winner+" va por delante de "+loser+" ("+Math.max(hs,as)+"-"+Math.min(hs,as)+"). ":winner+" se impuso a "+loser+" por "+Math.max(hs,as)+"-"+Math.min(hs,as)+". ";
+  if(!enJuego&&diff>=3)text+="Victoria contundente, con "+diff+" goles de diferencia. ";
+  else if(!enJuego&&diff===1)text+="Triunfo ajustado, decidido por un solo gol. ";
  }
  text+="Se marcaron "+total+(total===1?" gol":" goles")+" en total. ";
  if(Number(hs)===0&&Number(as)===0)text+="Ninguno de los dos equipos logró ver portería. ";
  else if(Number(hs)===0)text+=away+" mantuvo su portería a cero. ";
  else if(Number(as)===0)text+=home+" mantuvo su portería a cero. ";
- if(isLive(m))text+="El partido está en juego ahora mismo.";
+ if(isStaleLive(m))text+="Es el último marcador conocido y está sin actualizar: puede no ser el resultado final.";
+ else if(isLive(m))text+="El partido está en juego ahora mismo.";
  else if(isDone(m))text+="El encuentro ya ha finalizado.";
  return text;
 }
@@ -362,7 +366,7 @@ $("prev").addEventListener("click",()=>move(-1));$("next").addEventListener("cli
 let touchX=0;document.addEventListener("touchstart",e=>{touchX=e.changedTouches[0]?.clientX||0},{passive:true});document.addEventListener("touchend",e=>{const dx=(e.changedTouches[0]?.clientX||0)-touchX;if(Math.abs(dx)>75)move(dx<0?1:-1)},{passive:true});
 async function init(){
  const favoritesReady=Promise.race([loadFavorites(),new Promise(r=>setTimeout(r,2500))]);
- try{const slim=await fetch("./datos_marcadores.json");let slimOk=false;if(slim.ok){const js=await slim.json();const upd=Date.parse(js.ultima_actualizacion||"");if(!isNaN(upd)&&Date.now()-upd<4*3600*1000){schedule=js.partidos||[];scheduleUpdatedAt=js.ultima_actualizacion||"";slimOk=true;}}if(!slimOk){const [a,b]=await Promise.all([fetch("./datos_deportivos.json"),fetch("./datos_futbol_espanol.json")]);const ja=a.ok?await a.json():{},jb=b.ok?await b.json():{};schedule=[...(ja.partidos||[]),...(jb.partidos||[])];}buildCrestCatalog();scheduleReady=true}catch(e){console.warn("No se pudo cargar el calendario local",e)}
+ try{const slim=await fetch("./datos_marcadores.json");let slimOk=false;if(slim.ok){const js=await slim.json();const upd=Date.parse(js.ultima_actualizacion||"");if(!isNaN(upd)&&Date.now()-upd<4*3600*1000){schedule=js.partidos||[];scheduleUpdatedAt=js.ultima_actualizacion||"";slimOk=true;}}if(!slimOk){const [a,b]=await Promise.all([fetch("./datos_deportivos.json"),fetch("./datos_futbol_espanol.json")]);const ja=a.ok?await a.json():{},jb=b.ok?await b.json():{};schedule=[...(ja.partidos||[]),...(jb.partidos||[])];scheduleUpdatedAt=ja.ultima_actualizacion||jb.ultima_actualizacion||"";}buildCrestCatalog();scheduleReady=true}catch(e){console.warn("No se pudo cargar el calendario local",e)}
  await favoritesReady;await load();timer=window.setInterval(()=>{if(!document.hidden&&keyOf(selected)===madridDate())load()},60000);
 }
 window.addEventListener("storage",e=>{if(e.key&&e.key.startsWith("pelota-caliente-favorite")){favoriteTeamKeys=[];favoriteCountries=[];favoriteLeagueKeys=[];loadFavorites().then(()=>load())}});

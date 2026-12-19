@@ -46,7 +46,9 @@ MAX_RESUMENES_POR_EJECUCION = max(10, int(os.getenv("MAX_RESUMENES_IA", "6")))
 MAX_ARTICULOS_A_REVISAR = max(40, int(os.getenv("MAX_ARTICULOS_IA", "8")))
 MAX_SEGUNDOS_EJECUCION = max(120, int(os.getenv("MAX_SEGUNDOS_IA", "480")))
 TIMEOUT = (6, 12)
-MIN_TEXTO_ORIGINAL = 450
+# 350: con meta+entradilla de medios que dan poco HTML (ESPN) ya hay
+# material verificable; los validadores de cifras/copia siguen mandando.
+MIN_TEXTO_ORIGINAL = 350
 # Horas de espera antes de reintentar una URL según el motivo de fallo.
 # Cortas a propósito: la portada rota en horas y una espera de 12 h
 # dejaba fuera de cobertura artículos aún vigentes (2026-12-19: 15 de
@@ -54,7 +56,7 @@ MIN_TEXTO_ORIGINAL = 450
 # Los pendientes en espera se escanean al final, así que reintentar
 # antes no desplaza a los artículos nuevos.
 ESPERA_HORAS = {
-    "sin_texto": 4,
+    "sin_texto": 2,
     "http_fuente": 2,
     "no_publicable": 12,
     "validacion": 2,
@@ -99,7 +101,7 @@ class ExtractorArticulo(HTMLParser):
             if "ld+json" in tipo or tipo == "application/json":
                 self.en_script = True
                 self.script_actual = []
-        if tag == "p":
+        if tag in ("p", "h2"):
             self.en_parrafo = True
             self.actual = []
 
@@ -116,7 +118,7 @@ class ExtractorArticulo(HTMLParser):
             self.scripts.append("".join(self.script_actual))
             self.script_actual = []
             self.en_script = False
-        if tag == "p" and self.en_parrafo:
+        if tag in ("p", "h2") and self.en_parrafo:
             texto = re.sub(r"\s+", " ", " ".join(self.actual)).strip()
             if len(texto) >= 35 and not any(r in texto.lower() for r in RUIDO_PARRAFO):
                 self.parrafos.append(texto)
@@ -133,10 +135,11 @@ def _textos_estructurados(scripts):
             return
         if isinstance(objeto, dict):
             for clave, valor in objeto.items():
-                if clave.lower() in ("articlebody", "body", "text", "content") and isinstance(valor, str):
+                if clave.lower() in ("articlebody", "body", "text", "content",
+                                     "description", "abstract", "summary") and isinstance(valor, str):
                     limpio = re.sub(r"<[^>]+>", " ", valor)
                     limpio = re.sub(r"\s+", " ", limpio).strip()
-                    if len(limpio) >= 450:
+                    if len(limpio) >= 250:
                         textos.append(limpio)
                 elif isinstance(valor, (dict, list)):
                     recoger(valor, profundidad + 1)
@@ -191,8 +194,14 @@ def obtener_texto_original(url, _es_amp=False):
     if len(texto) < MIN_TEXTO_ORIGINAL:
         # La descripción meta solo se acepta como contenido de la página
         # original, nunca se utiliza el texto descriptivo del RSS.
-        descripcion = max(parser.meta, key=len, default="")
-        if len(descripcion) >= 180:
+        # og/twitter/description suelen repetir lo mismo: se combinan solo
+        # las distintas (sin que una contenga a otra) para sumar material.
+        metas = []
+        for meta in sorted(parser.meta, key=len, reverse=True):
+            if not any(meta.lower() in otra.lower() for otra in metas):
+                metas.append(meta)
+        descripcion = " ".join(metas)
+        if len(descripcion) >= 140:
             texto = descripcion + "\n" + texto
     if len(texto) < MIN_TEXTO_ORIGINAL and parser.amp_url and not _es_amp:
         # Versión AMP del mismo artículo: mismo medio, texto más limpio.

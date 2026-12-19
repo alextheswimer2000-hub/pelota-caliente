@@ -367,6 +367,15 @@ def url_imagen_valida(url):
     if not url.startswith(("https://", "http://")):
         return None
 
+    # Vídeos y placeholders no son foto de noticia (AS colaba un .mp4 y
+    # Mundo Deportivo su default.jpg en la portada, 2026-12-19).
+    ruta = url.lower().split("?")[0]
+    if ruta.endswith((".mp4", ".webm", ".mov", ".m3u8")):
+        return None
+    if ruta.endswith(("/default.jpg", "/default.jpeg", "/default.png",
+                      "/placeholder.jpg", "/placeholder.png")):
+        return None
+
     return url
 
 
@@ -381,29 +390,33 @@ def extraer_imagen(entrada, base_url):
 
         for elemento in elementos:
             if isinstance(elemento, dict):
-                candidatos.append(elemento.get("url"))
+                try:
+                    ancho = int(elemento.get("width") or 0)
+                except (TypeError, ValueError):
+                    ancho = 0
+                candidatos.append((ancho, elemento.get("url")))
 
     for elemento in entrada.get("enclosures", []):
         if isinstance(elemento, dict):
             tipo = elemento.get("type", "")
 
             if tipo.startswith("image/") or not tipo:
-                candidatos.append(elemento.get("href"))
-                candidatos.append(elemento.get("url"))
+                candidatos.append((0, elemento.get("href")))
+                candidatos.append((0, elemento.get("url")))
 
     for elemento in entrada.get("links", []):
         if isinstance(elemento, dict):
             if elemento.get("type", "").startswith("image/"):
-                candidatos.append(elemento.get("href"))
+                candidatos.append((0, elemento.get("href")))
 
     for campo in ("image", "thumbnail"):
         valor = entrada.get(campo)
 
         if isinstance(valor, dict):
-            candidatos.append(valor.get("href"))
-            candidatos.append(valor.get("url"))
+            candidatos.append((0, valor.get("href")))
+            candidatos.append((0, valor.get("url")))
         elif isinstance(valor, str):
-            candidatos.append(valor)
+            candidatos.append((0, valor))
 
     bloques = []
 
@@ -425,9 +438,11 @@ def extraer_imagen(entrada, base_url):
             bloque,
             re.IGNORECASE
         )
-        candidatos.extend(encontrados)
+        candidatos.extend((0, encontrado) for encontrado in encontrados)
 
-    for candidato in candidatos:
+    # Entre variantes del mismo medio manda la de mayor ancho declarado
+    # (BBC/Guardian ofrecen miniaturas); el resto conserva su orden.
+    for _ancho, candidato in sorted(candidatos, key=lambda c: -c[0]):
         imagen = url_imagen_valida(candidato)
 
         if imagen:
