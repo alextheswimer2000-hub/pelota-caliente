@@ -232,3 +232,24 @@ p{text-wrap:pretty}
    desplegable si. Solo cursor, sin tocar colores de cada juego. */
 button:disabled,[aria-disabled="true"]{cursor:not-allowed}
 summary{cursor:pointer}
+
+/* --- Tanda rendimiento/PWA tras PR #148 --- */
+
+/* Autorrelleno del navegador en oscuro: sin esto Chrome pinta los
+   campos de cuenta con fondo claro y texto casi invisible sobre el
+   tema oscuro (contraste y aspecto de formulario roto). */
+input:-webkit-autofill{
+  -webkit-text-fill-color:#f5f7fb;
+  caret-color:#f5f7fb;
+  transition:background-color 9999s ease-out;
+}
+
+/* En modo de colores forzados los enlaces se distinguen tambien por
+   subrayado, no solo por color (que el sistema sustituye). */
+@media (forced-colors:active){
+  a{text-decoration:underline;text-underline-offset:2px}
+}
+
+/* Enlaces largos (fuentes de noticias) no desbordan la tarjeta en
+   movil: parten solo cuando no caben, sin tocar la navegacion. */
+p a,li a{overflow-wrap:anywhere}

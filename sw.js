@@ -1,4 +1,4 @@
-const CACHE_NAME = "pelota-caliente-v39";
+const CACHE_NAME = "pelota-caliente-v40";
 /* Precache minimo: solo la portada y lo imprescindible para abrirla sin red.
    El resto de paginas se guarda en cache al visitarlas (navegacion network-first),
    para no descargar juegos enteros en la primera visita desde el movil. */
@@ -29,6 +29,71 @@ const APP_SHELL = [
   "./agente-ia.js",
   "./agente-ia.css"
 ];
+/* CDN y fuentes de terceros con URL versionada/inmutable: Supabase JS y
+   Chart.js (jsDelivr, cache-control immutable de 1 ano) y los woff2 de
+   Google Fonts. Hasta la v39 el SW dejaba pasar todo lo cross-origin:
+   en cada visita se dependia solo de la cache HTTP (que el movil puede
+   expulsar) y sin red esas librerias no existian aunque la pagina si
+   estuviera precacheada. Cache propia, separada de la principal, para
+   que la poda de paginas/datos no la toque ni al reves; sobrevive a
+   los cambios de version del SW (ver activate). Solo esta lista de
+   hosts: la API de Supabase (datos/sesion) NUNCA se cachea.
+   Los <script> de CDN van sin crossorigin, asi que su respuesta seria
+   opaca (status 0, con relleno de cuota enorme en Chrome): se pide la
+   copia CORS (jsDelivr y Google Fonts mandan ACAO:*) y se guarda esa.
+   Si la copia CORS falla o no es 200, se repite la peticion original
+   tal cual: nunca peor que sin SW. */
+const CDN_CACHE = "pelota-caliente-cdn-v1";
+const CDN_HOSTS = new Set([
+  "cdn.jsdelivr.net",
+  "fonts.gstatic.com"
+]);
+/* El CSS de Google Fonts no es inmutable (cambia segun navegador y
+   pesos pedidos): stale-while-revalidate, copia al instante y refresco
+   en segundo plano. Los woff2 que referencia si son inmutables. */
+const CDN_SWR_HOSTS = new Set(["fonts.googleapis.com"]);
+const MAX_CDN_ENTRIES = 48;
+let cdnStoresSinceTrim = 0;
+async function trimCdnCache() {
+  try {
+    const cache = await caches.open(CDN_CACHE);
+    const keys = await cache.keys();
+    let excess = keys.length - MAX_CDN_ENTRIES;
+    for (const key of keys) {
+      if (excess <= 0) break;
+      if (await cache.delete(key)) excess -= 1;
+    }
+  } catch (error) { /* podar nunca debe romper la respuesta */ }
+}
+async function fetchAndStoreCdn(request) {
+  const response = await fetch(request.url, {
+    mode: "cors",
+    credentials: "omit"
+  });
+  if (!response || response.status !== 200) return null;
+  try {
+    const cache = await caches.open(CDN_CACHE);
+    await cache.put(request.url, response.clone());
+    cdnStoresSinceTrim += 1;
+    if (cdnStoresSinceTrim >= 10) { cdnStoresSinceTrim = 0; trimCdnCache(); }
+  } catch (error) { /* sin cache esta vez; la respuesta sigue */ }
+  return response;
+}
+async function cdnResponse(event, request, staleWhileRevalidate) {
+  const cache = await caches.open(CDN_CACHE);
+  const cached = await cache.match(request.url);
+  if (cached && !staleWhileRevalidate) return cached;
+  const refresh = fetchAndStoreCdn(request).catch(() => null);
+  if (cached) {
+    event.waitUntil(refresh);
+    return cached;
+  }
+  const fresh = await refresh;
+  if (fresh) return fresh;
+  /* La copia CORS no llego (red caida u host sin ACAO): peticion
+     original, con su modo y credenciales, como antes de la v40. */
+  return fetch(request);
+}
 const DATA_FILES = new Set([
   "noticias.json",
   "datos_deportivos.json",
@@ -186,7 +251,8 @@ self.addEventListener("activate", (event) => {
       .then(() => caches.keys())
       .then((keys) => Promise.all(
         keys
-          .filter((key) => key.startsWith("pelota-caliente-") && key !== CACHE_NAME)
+          .filter((key) => key.startsWith("pelota-caliente-") &&
+          key !== CACHE_NAME && key !== CDN_CACHE)
           .map((key) => caches.delete(key))
       ))
       .then(() => trimCache())
@@ -202,7 +268,14 @@ self.addEventListener("fetch", (event) => {
   /* Peticiones de rango (audio/video): directas a red, sin cache. */
   if (request.headers.has("range")) return;
   const url = new URL(request.url);
-  if (url.origin !== self.location.origin) return;
+  if (url.origin !== self.location.origin) {
+    if (CDN_HOSTS.has(url.hostname)) {
+      event.respondWith(cdnResponse(event, request, false));
+    } else if (CDN_SWR_HOSTS.has(url.hostname)) {
+      event.respondWith(cdnResponse(event, request, true));
+    }
+    return;
+  }
   if (isDataFile(url.pathname)) {
     const key = cacheKeyFor(url);
     if (STALE_WHILE_REVALIDATE.has(url.pathname.split("/").pop())) {
@@ -242,6 +315,12 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(
       networkFirst(event, request, key, 1500).catch(async () =>
         (await caches.match(key)) ||
+        /* Sin red y pagina nunca visitada: la 404 precacheada (con
+           enlaces a portada/marcadores/juegos) en vez de servir la
+           portada bajo la URL pedida, que parecia que el enlace
+           llevaba a otro sitio. La portada queda de ultimo recurso
+           si ni la 404 estuviera en cache. */
+        (await caches.match("./404.html")) ||
         (await caches.match("./")) ||
         Response.error()
       )
