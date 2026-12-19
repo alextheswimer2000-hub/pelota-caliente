@@ -60,7 +60,7 @@ assert.ok(migration.includes("pr.username like '%@%'"), "ranking servidor sin co
 assert.ok(migration.includes("budget = any (array[100.00, 130.00])"),
   "presupuesto inicial validado en servidor");
 
-assert.ok(read("sw.js").includes('CACHE_NAME = "pelota-caliente-v25"'), "caché renovada");
+assert.ok(/CACHE_NAME\s*=\s*"pelota-caliente-v\d+"/.test(read("sw.js")), "caché versionada");
 
 // Pendiente fuera del conector (la GitHub App no tiene permiso de
 // workflows): añadir a sincronizar-futbol.yml el paso

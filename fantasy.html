@@ -640,12 +640,13 @@ $("formationSelect").addEventListener("change",()=>{renderSquad();const tag=$("f
 async function pcRandomTeam(){
   if(!team){message("Inicia sesión primero.");return}
   if(rosterRows.length){message("El equipo aleatorio solo está disponible con la plantilla vacía.");return}
+  const existingBtn=document.getElementById("pcRandomTeam");if(existingBtn&&existingBtn.disabled)return;
   if(!confirm("¿Crear una plantilla aleatoria de 18 (once 4-4-2 + 7 suplentes) dentro de tu presupuesto?"))return;
   const btn=document.getElementById("pcRandomTeam");if(btn)btn.disabled=true;
   message("Creando tu equipo aleatorio…");
   try{
     const {data,error}=await db.rpc("fantasy_random_team",{p_team_id:team.id});
-    if(error){message(error.message||"No se pudo crear el equipo aleatorio.");return}
+    if(error){message("No se pudo crear el equipo aleatorio. Inténtalo otra vez en un rato.");return}
     message("¡Equipo creado! Once, banquillo de 7 y capitán listos por "+money(data?.total)+".");
     await loadCompetition();
     document.getElementById("squadPanel")?.scrollIntoView({behavior:"smooth"});

@@ -94,8 +94,8 @@ async function load(){
  if(error)throw error;
  const upcoming=(rows||[]).filter(p=>PRIORITY.includes(p.competition))
   .sort((a,b)=>PRIORITY.indexOf(a.competition)-PRIORITY.indexOf(b.competition)||new Date(a.kickoff)-new Date(b.kickoff)).slice(0,20);
- const crests=await loadCrests();
- const {data:session}=await db.auth.getSession();user=session.session?.user||null;
+ const [crests,{data:session}]=await Promise.all([loadCrests(),db.auth.getSession()]);
+ user=session.session?.user||null;
  if(user){const {data:mine}=await db.rpc("porra_my_predictions");(mine||[]).forEach(p=>myPreds[String(p.match_id)]=p);}
  document.getElementById("status").textContent=user
   ?"Pon tu resultado y guarda. Puedes cambiarlo hasta que empiece el partido."
@@ -104,7 +104,7 @@ async function load(){
  box.innerHTML=upcoming.map(p=>{
   const mine=myPreds[String(p.match_id)];
   const extra=crests[String(p.match_id)]||{};
-  const when=new Date(p.kickoff).toLocaleString("es-ES",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+  const when=new Date(p.kickoff).toLocaleString("es-ES",{timeZone:"Europe/Madrid",weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+" (Madrid)";
   return `<article class="match" data-id="${esc(p.match_id)}">
    <div class="meta"><span>${esc(COMP_NAME[p.competition]||p.competition)}${extra.jornada?" · J"+esc(extra.jornada):""}</span><span>${esc(when)}</span></div>
    <div class="teams">
@@ -120,15 +120,20 @@ async function load(){
   card.querySelectorAll("input").forEach(inp=>inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();card.querySelector(".save").click();}}));
   card.querySelector(".save").addEventListener("click",async()=>{
    const [h,a]=card.querySelectorAll("input");
-   const hg=parseInt(h.value,10),ag=parseInt(a.value,10);
    const note=card.querySelector(".saved");
-   if(!Number.isInteger(hg)||!Number.isInteger(ag)||hg<0||ag<0||hg>15||ag>15){note.textContent="Pon un resultado válido (0-15).";return;}
-   const btn=card.querySelector(".save");btn.disabled=true;
-   /* Solo id y goles: competición, equipos y cierre los pone el servidor. */
-   const {error}=await db.rpc("porra_submit",{p_match_id:String(match.match_id),p_home_goals:hg,p_away_goals:ag});
-   btn.disabled=false;
-   note.textContent=error?"⚠ No se pudo guardar. Si el partido ya empezó, el pronóstico está cerrado.":"✓ Pronóstico guardado";
-   if(!error)btn.textContent="ACTUALIZAR PRONÓSTICO";
+   /* Entero estricto: parseInt aceptaría "2.5" como 2 sin avisar. */
+   const valid=v=>/^\d{1,2}$/.test(String(v).trim())&&Number(v)<=15;
+   if(!valid(h.value)||!valid(a.value)){note.textContent="Pon un resultado válido (0-15).";return;}
+   const hg=Number(h.value),ag=Number(a.value);
+   const btn=card.querySelector(".save");btn.disabled=true;h.disabled=true;a.disabled=true;
+   try{
+    /* Solo id y goles: competición, equipos y cierre los pone el servidor. */
+    const {error}=await db.rpc("porra_submit",{p_match_id:String(match.match_id),p_home_goals:hg,p_away_goals:ag});
+    note.textContent=error?"⚠ No se pudo guardar. Si el partido ya empezó, el pronóstico está cerrado.":"✓ Pronóstico guardado";
+    if(!error)btn.textContent="ACTUALIZAR PRONÓSTICO";
+   }catch(e){
+    note.textContent="⚠ Sin conexión: no se pudo guardar. Inténtalo otra vez.";
+   }finally{btn.disabled=false;h.disabled=false;a.disabled=false;}
   });
  });
  loadRanking();
@@ -139,7 +144,7 @@ async function loadRanking(){
  const {data,error}=await db.rpc("porra_ranking",{p_week_start:weekStart()});
  const box=document.getElementById("ranking");
  if(error){box.innerHTML='<p class="status">No se pudo cargar el ranking.</p>';return;}
- box.innerHTML=(data&&data.length)?data.map((r,i)=>`<div class="rank"><b class="pos">${i+1}</b><div><b>${esc(publicName(r.username))}</b><small>${r.exact} exactos · ${r.played} partidos</small></div><span class="pts">${r.points} pts</span></div>`).join("")
+ box.innerHTML=(data&&data.length)?data.map((r,i)=>`<div class="rank"><b class="pos">${i+1}</b><div><b>${esc(publicName(r.username))}</b><small>${Number(r.exact)||0} exactos · ${Number(r.played)||0} partidos</small></div><span class="pts">${Number(r.points)||0} pts</span></div>`).join("")
   :'<p class="status">Todavía nadie ha puntuado esta semana. Sé el primero.</p>';
 }
 load().catch(()=>{document.getElementById("status").textContent="No se pudieron cargar los partidos.";});
