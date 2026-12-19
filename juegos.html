@@ -86,9 +86,9 @@ draw();loadLeaderboard(30);
 #pcDrawer a{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;color:#e8eef7;font-size:17px;font-weight:700;text-decoration:none}
 #pcDrawer a:hover{background:#19e3b1;color:#04120d}
 </style>
-<button id="pcDrawerBtn" type="button" aria-label="Abrir menú">☰</button>
+<button id="pcDrawerBtn" aria-expanded="false" aria-controls="pcDrawer" type="button" aria-label="Abrir menú">☰</button>
 <div id="pcDrawerBackdrop"></div>
-<nav id="pcDrawer" aria-label="Menú Pelota Caliente">
+<nav id="pcDrawer" inert aria-label="Menú Pelota Caliente">
 <h3>🔥 Pelota Caliente</h3>
 <a href="./index.html">Inicio <span>🏠</span></a>
 <a href="./modo-carrera.html">Modo Carrera <span>♟</span></a>
@@ -100,7 +100,7 @@ draw();loadLeaderboard(30);
 </nav>
 <script>
 (function(){var b=document.getElementById("pcDrawerBtn"),d=document.getElementById("pcDrawer"),k=document.getElementById("pcDrawerBackdrop");
-function t(o){d.classList.toggle("open",o);k.classList.toggle("open",o)}
+function t(o){d.classList.toggle("open",o);k.classList.toggle("open",o);b.setAttribute("aria-expanded",o?"true":"false");if(o)d.removeAttribute("inert");else d.setAttribute("inert","")}
 b.addEventListener("click",function(){t(true)});k.addEventListener("click",function(){t(false)});document.addEventListener("keydown",function(e){if(e.key==="Escape")t(false)});})();
 </script>
 </body></html>
