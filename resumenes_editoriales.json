@@ -437,10 +437,6 @@
       "resumen_propio": "Franco Vázquez, ex verdugo de River en la Promoción de 2011, vuelve a encontrarse con el Millonario en la final del Trofeo de Campeones. El futbolista, que ya ganó un título con Belgrano, espera repetir la experiencia."
     },
     {
-      "enlace": "https://as.com/futbol/primera/barcelona-real-sociedad-en-directo-laliga-ea-sports-hoy-en-vivo-f202612-d/",
-      "resumen_propio": "El Barcelona de Hansi Flick recibe hoy a la Real Sociedad en el Camp Nou con la intención de igualar su mejor racha de victorias consecutivas. El conjunto de Pellegrino Matarazzo, sexto clasificado, llega a la cita tras ganar tres partidos seguidos."
-    },
-    {
       "enlace": "https://www.mundodeportivo.com/futbol/athletic-bilbao/20261219/1004264884/terzic-cuida-yuri-dos-dias-recibir-betis-ultimo-partido-ano.html",
       "resumen_propio": "El entrenador del Athletic, Niko Terzic, ha decidido no contar con Yuri Berchiche para el partido del lunes ante el Betis por precaución debido a molestias musculares que sufrió en el encuentro del jueves ante el Granada."
     },
@@ -1683,10 +1679,14 @@
     {
       "enlace": "https://www.mundodeportivo.com/baloncesto/acb/20261219/1004265120/unicaja-iguala-record-historico-triples-liga-endesa.html",
       "resumen_propio": "El Unicaja igualó el récord histórico de triples en la Liga Endesa (24) tras vencer al Asisa Joventut por 115-98, una marca que ahora comparte con el Real Madrid. Txus Vidorreta confesó que no conocía la cifra hasta el vestuario y lamentó que Tyler Kalinoski fallara el tiro que habría roto el registro."
+    },
+    {
+      "enlace": "https://as.com/futbol/segunda/obolskii-funde-a-las-palmas-y-le-da-candela-a-un-apasionante-sabadelll-f202612-n/",
+      "resumen_propio": "El delantero del Sabadell, Nikolay Obolskii, entró en el minuto 75 y marcó el gol de la victoria en el 84, dándole el triunfo a su equipo y cerrando 2026 sin perder en su campo."
     }
   ],
   "progreso_revision": {
-    "ultima_url_revisada": "https://www.mundodeportivo.com/baloncesto/acb/20261219/1004265120/unicaja-iguala-record-historico-triples-liga-endesa.html",
+    "ultima_url_revisada": "https://as.com/futbol/primera/nervion-suena-en-grande-f202612-n/",
     "fallos": {
       "https://www.ole.com.ar/colon/bonansea-colon-deportivo-madryn-final-primera-nacional-reducido_0_AZh1MzdTbc.html": {
         "intentos": 2,
@@ -1733,13 +1733,29 @@
         "motivo": "http_fuente",
         "via": 3,
         "detalle": "HTTP 403"
+      },
+      "https://as.com/futbol/primera/barcelona-real-sociedad-en-directo-laliga-ea-sports-hoy-en-vivo-f202612-d/": {
+        "intentos": 1,
+        "ultimo": "2026-12-19T22:57:12.604509+00:00",
+        "motivo": "http_fuente",
+        "via": 3,
+        "detalle": "HTTP 403"
+      },
+      "https://as.com/futbol/primera/nervion-suena-en-grande-f202612-n/": {
+        "intentos": 1,
+        "ultimo": "2026-12-19T22:57:16.048474+00:00",
+        "motivo": "http_fuente",
+        "via": 3,
+        "detalle": "HTTP 403"
       }
     },
     "ultima_ejecucion": {
-      "fecha": "2026-12-19T22:53:31.051922+00:00",
-      "revisados": 0,
-      "generados": 0,
-      "descartes": {},
+      "fecha": "2026-12-19T22:57:17.008790+00:00",
+      "revisados": 3,
+      "generados": 1,
+      "descartes": {
+        "http_fuente": 2
+      },
       "en_espera_omitidos": 7,
       "segunda_pasada": {
         "revisados": 0,
@@ -1750,8 +1766,8 @@
         "revisados": 0,
         "generados": 0
       },
-      "imagenes_nuevas": 1,
-      "imagenes_revisadas": 1
+      "imagenes_nuevas": 3,
+      "imagenes_revisadas": 3
     },
     "fallos_imagen": {
       "https://www.sport.es/es/noticias/futbol-internacional/dortmund-pierde-papeles-liderato-137676011": {
@@ -1767,6 +1783,11 @@
       "https://espndeportes.espn.com/futbol-americano/ncaaf/nota/_/id/17659187/ncaa-college-football-cfp-iowa-derrota-tennessee-avanza": {
         "intentos": 1,
         "ultimo": "2026-12-19T22:19:49.002192+00:00",
+        "via": 3
+      },
+      "https://as.com/futbol/primera/nervion-suena-en-grande-f202612-n/": {
+        "intentos": 1,
+        "ultimo": "2026-12-19T22:57:17.008730+00:00",
         "via": 3
       }
     }
