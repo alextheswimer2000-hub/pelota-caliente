@@ -33,6 +33,8 @@
 .pc-identity .pc-id-crests{display:flex;align-items:center;gap:2px;flex:none}
 .pc-identity .pc-id-crests:empty{display:none}
 .pc-identity .pc-id-crests img{display:block;width:17px;height:17px;flex:0 0 17px;object-fit:contain}
+.pc-identity .pc-id-crest-link{display:grid;place-items:center;min-width:23px;min-height:23px;margin:-3px -1px;border-radius:7px;color:#ffcf75;font-size:8px;font-weight:1000;letter-spacing:.3px}
+.pc-identity .pc-id-crest-link:hover,.pc-identity .pc-id-crest-link:focus-visible{background:#ffffff1c;outline:2px solid #ffbf47;outline-offset:1px}
 .pc-identity .pc-id-balance{color:#ffcf75;font-size:9px;font-weight:900;letter-spacing:.5px}
 .pc-identity a{color:#ffcf75;text-decoration:none}
 header .top,header.top,.topbar,main>.top{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;min-width:0}
@@ -46,7 +48,8 @@ header .brand,header.top .brand,.topbar .topbrand,main>.top .brand{flex:0 1 auto
  .pc-identity .pc-id-avatar{width:25px;height:25px;font-size:14px}
  .pc-identity .pc-id-name{max-width:74px;font-size:11px}
  .pc-identity .pc-id-crests img{width:15px;height:15px;flex-basis:15px}
- .pc-identity .pc-id-crests img:nth-child(n+4){display:none}
+ .pc-identity .pc-id-crests .pc-id-crest-link:nth-child(n+4){display:none}
+ .pc-identity .pc-id-crest-link{min-width:21px;min-height:21px}
  .pc-identity .pc-id-balance{font-size:8px}
 }
 #pc-recovery-backdrop{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;padding:16px;background:rgba(3,8,14,.86)}
@@ -114,17 +117,32 @@ header .brand,header.top .brand,.topbar .topbrand,main>.top .brand{flex:0 1 auto
       const crests = document.createElement("span");
       crests.className = "pc-id-crests";
       crests.setAttribute("aria-label", "Escudos de tus equipos favoritos");
+      /* Pulsar el escudo de un favorito lleva directo a su ficha:
+         estadísticas, liga, jugadores, estadio, historia y próximos
+         partidos. Sin logo en la fuente, enlace con las iniciales. */
       (identity.favoriteCrests || []).slice(0, 5).forEach((team) => {
-        if (!team.logo_url) return;
-        const img = document.createElement("img");
-        img.src = team.logo_url;
-        img.alt = "Escudo de " + (team.name || "tu equipo favorito");
-        img.title = team.name || "";
-        img.loading = "lazy";
-        img.decoding = "async";
-        img.referrerPolicy = "no-referrer";
-        img.onerror = () => img.remove();
-        crests.append(img);
+        if (!team.id) return;
+        const link = document.createElement("a");
+        link.className = "pc-id-crest-link";
+        link.href = "./equipo.html?id=" + encodeURIComponent(team.id);
+        link.title = "Ver la ficha de " + (team.name || "tu equipo favorito");
+        link.setAttribute("aria-label", link.title);
+        const initials = () => {
+          link.replaceChildren();
+          link.textContent = (team.name || "PC").split(/\s+/).filter(Boolean)
+            .slice(0, 2).map((w) => w[0]).join("").toUpperCase();
+        };
+        if (team.logo_url) {
+          const img = document.createElement("img");
+          img.src = team.logo_url;
+          img.alt = "";
+          img.loading = "lazy";
+          img.decoding = "async";
+          img.referrerPolicy = "no-referrer";
+          img.onerror = initials;
+          link.append(img);
+        } else initials();
+        crests.append(link);
       });
       row.append(name, crests);
       const balance = document.createElement("span");
@@ -225,7 +243,7 @@ header .brand,header.top .brand,.topbar .topbrand,main>.top .brand{flex:0 1 auto
         if (Array.isArray(data))
           favoriteCrests = favoriteIds
             .map((id) => data.find((t) => t.id === id))
-            .filter((t) => t && t.logo_url);
+            .filter(Boolean); /* también sin logo: iniciales enlazadas */
       } catch (e) { /* escudos no disponibles todavía */ }
     } else favoriteCrests = [];
     if (token !== identityToken) return identity;

@@ -49,5 +49,5 @@ assert(!cuenta.includes('document.querySelector("[data-pc-identity]")) loadLibra
 for (const page of ["index.html", "fantasy.html", "modo-carrera.html", "basket-arena.html"])
   assert(read(page).includes("[A-Za-z0-9_.-]{3,24}"), page + " valida el nombre público");
 
-assert(read("sw.js").includes("pelota-caliente-v53"), "caché PWA renovada");
+assert(read("sw.js").includes("pelota-caliente-v54"), "caché PWA renovada");
 console.log("cabecera-perfil-movil: OK");
