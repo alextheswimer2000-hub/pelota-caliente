@@ -532,7 +532,7 @@ Deno.serve(async (req: Request) => {
 
   // Enumerar una agenda entera necesita más tokens que una respuesta
   // normal de ~150 palabras; el resto se corta antes y responde antes.
-  const maxTokens = agenda.includes("AGENDA COMPLETA") ? 800 : 420;
+  const maxTokens = agenda.includes("AGENDA COMPLETA") ? 900 : 420;
   const payload = {
     messages: [{ role: "system", content: system }, ...history, { role: "user", content: question }],
     ...(MODEL.includes("glm") ? { chat_template_kwargs: { enable_thinking: false } } : {}),

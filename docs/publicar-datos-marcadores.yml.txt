@@ -1,0 +1,21 @@
+# ACTIVACION MANUAL (2 minutos, una sola vez):
+# La app de GitHub de Muse no tiene permiso `workflows`, asi que no puede
+# editar .github/workflows/sincronizar-futbol.yml (403 confirmado el
+# 2026-12-19). El sincronizador ya genera datos_marcadores.json en cada
+# ejecucion, pero el workflow no lo copia ni lo publica, asi que el archivo
+# en main se queda viejo y el respaldo estatico de marcadores no se renueva.
+# Para activarlo: en GitHub, abrir .github/workflows/sincronizar-futbol.yml
+# y hacer estos tres cambios exactos (o dar permiso Workflows read/write a
+# la app Muse en Settings > Applications y pedir que lo suba Muse):
+#
+# 1) Respaldo estatico cada hora (antes: cron: "17 */3 * * *"):
+#      - cron: "17 * * * *"
+#
+# 2) Copiar tambien datos_marcadores.json a la salida:
+#          cp datos_deportivos.json datos_proximos.json datos_clasificaciones.json datos_marcadores.json "$RUNNER_TEMP/football-data-output/"
+#
+# 3) Publicarlo junto al resto:
+#            git add datos_deportivos.json datos_proximos.json datos_clasificaciones.json datos_marcadores.json
+#
+# Despues de aplicarlo, tests/marcadores-directo-rapido.test.js sigue en
+# verde: comprueba el workflow y, mientras tanto, este parche listo.

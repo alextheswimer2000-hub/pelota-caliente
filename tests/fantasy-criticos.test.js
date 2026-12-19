@@ -25,8 +25,11 @@ assert.ok(pipeline.includes('quotas = {"POR": 6, "DEF": 18, "MED": 18, "DEL": 12
 assert.ok(migration.includes("fantasy_ensure_market_offers"));
 
 // Jornadas futuras en el pipeline y snapshot provisional en BD.
-assert.ok(pipeline.includes("upcoming_windows"), "pipeline registra jornadas futuras");
-assert.ok(pipeline.includes('"status": "upcoming"'));
+assert.ok(pipeline.includes("register_future_rounds(slug, upcoming, live)"),
+  "pipeline registra jornadas futuras");
+assert.ok(pipeline.includes('[(m, "upcoming") for m in upcoming]'),
+  "jornadas futuras con estado upcoming");
+assert.ok(pipeline.includes("timedelta(days=45)"), "horizonte de jornadas futuras");
 assert.ok(migration.includes("fantasy_snapshot_next_round"));
 
 // Alineación parcial persiste (frontend guarda siempre; trigger admite 0..11).

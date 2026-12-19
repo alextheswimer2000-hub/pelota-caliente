@@ -24,7 +24,8 @@ assert.ok(fn.includes("if (!admin) return reply"), "sin admin no hay agente sin 
 assert.ok(fn.includes("no es una fuente de datos"), "el historial no manda sobre el contexto");
 
 const agente = read("agente-ia.js");
-assert.ok(agente.includes("AbortController") && agente.includes("35000"), "timeout del agente");
+assert.ok(agente.includes("AbortController") && agente.includes("armTimer(20000)")
+  && agente.includes("armTimer(15000)"), "timeout del agente por inactividad");
 assert.ok(agente.includes('c.disabled = true'), "chips bloqueados mientras piensa");
 assert.ok(agente.includes('toggle(false); btn.focus()'), "Escape devuelve el foco");
 

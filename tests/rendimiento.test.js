@@ -101,8 +101,8 @@ for (const name of fs.readdirSync(root).filter((n) => n.endsWith(".html"))) {
     assert.ok(!html.includes(`<script src="./${s}"></script>`), `${name}: ${s} sin defer`);
   }
   // Imágenes perezosas con decodificación asíncrona.
-  assert.ok(!/loading="lazy"(?! decoding="async")/.test(html), `${name}: img lazy sin decoding async`);
-  assert.ok(!/\.loading="lazy";(?!\w+\.decoding="async")/.test(html), `${name}: img creada sin decoding async`);
+  assert.ok(!/(?<![\w.])loading="lazy"(?! decoding="async")/.test(html), `${name}: img lazy sin decoding async`);
+  assert.ok(!/\.loading=(["'])lazy\1;(?!\w+\.decoding=(["'])async\2)/.test(html), `${name}: img creada sin decoding async`);
 }
 assert.ok(sw.includes('"./cuenta.js"'), "cuenta.js en el precache");
 assert.ok(read("sincronizar_futbol.py").includes('separators=(",", ":")'), "JSON deportivo minificado");

@@ -24,7 +24,9 @@ assert.ok(read("agente-ia.css").includes(".pc-ia-chip{min-height:44px"), "chips 
 
 // Porra: sesión limpia, anti doble, guardar todos en paralelo
 const porra = read("porra.html");
-assert.ok(porra.includes("myPreds={};"), "cerrar sesión no deja pronósticos del anterior");
+assert.ok(porra.includes("const preds={};") && porra.includes("myPreds=preds;")
+  && porra.includes("if(token!==loadToken)return;"),
+  "cerrar sesión no deja pronósticos del anterior");
 assert.ok(porra.includes("if(card._saving)return false;"), "una tarjeta no se guarda dos veces");
 assert.ok(porra.includes("let saveAllBusy=false;"), "guardar todos no se duplica");
 assert.ok(porra.includes("cards.slice(i,i+4)"), "guardar todos en paralelo de 4 en 4");
@@ -49,5 +51,6 @@ assert.ok(basket.includes("pcOnce('duel-create:'"), "retos no se duplican");
 assert.ok(basket.includes("pcOnce('friend-reply:'"), "amistades no se duplican");
 assert.ok(basket.includes("pcOnce('duel-start:'"), "inicio de duelo no se duplica");
 
-assert.ok(read("sw.js").includes("pelota-caliente-v30"), "caché renovada");
+assert.ok(Number((read("sw.js").match(/pelota-caliente-v(\d+)/) || [])[1]) >= 30,
+  "caché renovada (v30 o posterior)");
 console.log("juegos-comunidad-ia-129: ok");
