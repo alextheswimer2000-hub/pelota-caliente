@@ -36,6 +36,8 @@ assert.ok(fn.includes("plantilla de 18 (11 titulares + 7 suplentes) con 130"), "
 assert.ok(fn.includes("exacto 5 puntos y signo 1X2 3 puntos"), "porra 5/3");
 assert.ok(fn.includes("2, 5, 10, 15, 25 o 50 puntos"), "premios ruleta");
 assert.ok(fn.includes("telefono tumbado"), "carrera apaisado");
+assert.ok(fn.includes("NO es automatica"), "ruleta la gira el usuario");
+assert.ok(fn.includes("no afirmes quien es lider"), "sin lider basket inventado");
 
 // Chips de juegos/basket preguntan por el juego, no solo por fútbol
 const agente = read("agente-ia.js");
