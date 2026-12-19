@@ -1,8 +1,9 @@
-/* v57: boton de menu sin solapar el logo en ninguna pagina (reserva
+/* v58: boton de menu sin solapar el logo en ninguna pagina (reserva
    compartida en navegacion.css, en movil abajo como la portada),
    icono maskable a sangre completa (icon-maskable.svg), precache de
    las pestanas de la barra inferior (clasificaciones/juegos) y sin
-   desenfoques caros en movil. v56: instalador PWA visible (pwa-instalar.js, tarjeta en flujo
+   desenfoques caros en movil. v57: juegos/comunidad (Basket teclado+reintentos, Fantasy safe-area,
+   Carrera apaisado estrecho, chat sin doble envio). v56: instalador PWA visible (pwa-instalar.js, tarjeta en flujo
    al final del main, sin tapar chat/cookies/barra) y estadisticas.html
    al estandar de la casa (manifest, accesibilidad, SW, precache).
    v55: chat en directo visible en portada (lanzador izquierda sobre
@@ -16,7 +17,7 @@
    comprobacion de sw.js nunca sale de la cache HTTP, asi la app
    instalada deja de quedarse dias en una version vieja (rejilla
    de portada y cabecera incluidas). */
-const CACHE_NAME = "pelota-caliente-v57";
+const CACHE_NAME = "pelota-caliente-v58";
 /* Precache minimo: solo la portada y lo imprescindible para abrirla sin red.
    El resto de paginas se guarda en cache al visitarlas (navegacion network-first),
    para no descargar juegos enteros en la primera visita desde el movil. */
@@ -31,7 +32,7 @@ const APP_SHELL = [
      hace que sin red abra de verdad. Juegos/Carrera siguen fuera. */
   "./estadisticas.html",
   /* Pestanas de la barra inferior que faltaban (20+26 KB): sin red
-     abrían la portada en vez de su pagina. Carrera sigue fuera
+     abrian la portada en vez de su pagina. Carrera sigue fuera
      (460 KB); se guarda al visitarla. */
   "./clasificaciones.html",
   "./juegos.html",

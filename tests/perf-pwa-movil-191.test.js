@@ -1,4 +1,4 @@
-/* Tanda rendimiento/PWA/móvil/accesibilidad tras PR #189 (SW v57):
+/* Tanda rendimiento/PWA/móvil/accesibilidad tras PR #189 (SW v58):
    - El botón de menú (☰ fijo) tapaba el logo en todas las páginas con
      drawer menos la portada. Reserva compartida en navegacion.css y,
      en móvil con barra inferior, botón abajo como en portada.
@@ -15,8 +15,8 @@ const assert = require("assert");
 const read = (name) => fs.readFileSync(name, "utf8");
 
 const sw = read("sw.js");
-assert(Number((sw.match(/CACHE_NAME = "pelota-caliente-v(\d+)"/) || [])[1]) >= 57,
-  "SW v57 o posterior");
+assert(Number((sw.match(/CACHE_NAME = "pelota-caliente-v(\d+)"/) || [])[1]) >= 58,
+  "SW v58 o posterior");
 for (const pieza of ["./clasificaciones.html", "./juegos.html",
   "./icon-maskable.svg"]) {
   assert(sw.includes('"' + pieza + '"'), pieza + " precacheado");
