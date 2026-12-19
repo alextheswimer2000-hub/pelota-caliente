@@ -39,5 +39,5 @@ assert.ok(fn.includes("your instructions"), "anti-fuga your instructions");
 assert.ok(fn.includes("otherSportData"), "otros deportes sin inventar");
 assert.ok(fn.includes("score|scores|standings"), "basket datos en ingles");
 
-assert.ok(read("sw.js").includes('pelota-caliente-v57'), "SW v57");
+assert.ok(Number((read("sw.js").match(/CACHE_NAME = "pelota-caliente-v(\d+)"/) || [])[1]) >= 57, "SW v57 o posterior");
 console.log("tanda-191-juegos-ia.test.js OK");
