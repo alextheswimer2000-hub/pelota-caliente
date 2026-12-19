@@ -46,7 +46,7 @@ function normName(v){return (v||"").normalize("NFD").replace(/[\u0300-\u036f]/g,
 // Alias RFEF tabla (Wikipedia/BDFutbol) -> career_clubs; misma lista
 // cerrada que clasificaciones.html y sincronizar_clasificaciones.py.
 const ALIAS_RFEF={};Object.entries({"Barça Atlètic": "Barcelona Atlètic", "C. A. Osasuna Promesas": "Osasuna B", "U. D. Logroñés \"B\"": "UD Logroñés B", "Atlético Albacete": "Albacete B", "Lugo": "CD Lugo", "Bilbao Athletic": "Athletic Club 'B'", "Avilés Industrial": "Real Avilés Industrial", "Mérida AD": "AD Mérida", "Real Unión": "Real Unión Club", "Mirandés": "CD Mirandés", "Pontevedra": "Pontevedra CF", "Ponferradina": "SD Ponferradina", "Racing de Ferrol": "Racing Club Ferrol", "Barakaldo": "Barakaldo CF", "Cultural Leonesa": "CyD Leonesa", "Zamora": "Zamora CF", "Cacereño": "CP Cacereño", "Unionistas de Salamanca": "Unionistas de Salamanca CF", "Deportivo Fabril": "RC Deportivo Fabril", "Arenas de Getxo": "Arenas Club", "Zaragoza": "Real Zaragoza", "Alcorcón": "AD Alcorcón", "Villarreal B": "Villarreal CF 'B'", "Murcia": "Real Murcia CF", "Hércules": "Hércules de Alicante CF", "Antequera": "Antequera CCF", "Jaén": "Real Jaén CF", "Sant Andreu": "UE Sant Andreu", "Huesca": "SD Huesca", "Europa": "CE Europa", "Algeciras": "Algeciras CF", "Teruel": "CD Teruel", "Rayo Majadahonda": "CF Rayo Majadahonda", "Juventud de Torremolinos": "Juventud de Torremolinos CF"}).forEach(([k,v])=>{ALIAS_RFEF[normName(k)]=v});
-function standingMatches(row){const canonico=ALIAS_RFEF[normName(row.club_name)];return String(row.provider_club_id||"")===String(club.provider_club_id||"")||normName(row.club_name)===normName(club.name)||(canonico&&normName(canonico)===normName(club.name))||(club.short_name&&normName(row.club_name)===normName(club.short_name))}
+function standingMatches(row){const canonico=ALIAS_RFEF[normName(row.club_name)],canonicoCorto=ALIAS_RFEF[normName(row.club_short_name)],mismoProveedor=row.provider_club_id&&club.provider_club_id&&String(row.provider_club_id)===String(club.provider_club_id);return Boolean(mismoProveedor)||normName(row.club_name)===normName(club.name)||(canonico&&normName(canonico)===normName(club.name))||(club.short_name&&normName(row.club_name)===normName(club.short_name))||(row.club_short_name&&normName(row.club_short_name)===normName(club.name))||(canonicoCorto&&normName(canonicoCorto)===normName(club.name))||(club.short_name&&row.club_short_name&&normName(row.club_short_name)===normName(club.short_name))}
 let club=null,links=[];
 function initials(v){return (v||"PC").split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0]).join("").toUpperCase()}
 function clubInitials(v){const stop=new Set(["cd","cf","ud","sd","rc","ad","cp","ce","ue","fc","real","club","de","la","el"]);const words=(v||"PC").split(/\s+/).filter(w=>w&&!stop.has(w.toLowerCase().replace(/[^a-záéíóúñ]/gi,"")));if(!words.length)return initials(v);if(words.length===1)return words[0].slice(0,2).toUpperCase();return words.slice(0,2).map(w=>w[0]).join("").toUpperCase()}
@@ -185,7 +185,7 @@ async function loadHistoricalStandings(link){
  const panel=$("historicalStandingsPanel"),body=$("historicalStandingsBody");
  panel.hidden=true;
  try{
-  const {data,error}=await db.from("football_standings").select("season,position,played,won,drawn,lost,goals_for,goals_against,goal_difference,points,source,updated_at,provider_club_id,club_name").eq("competition_slug",standingsSlug(link)).neq("season",link.season).order("season",{ascending:false}).limit(500);
+  const {data,error}=await db.from("football_standings").select("season,position,played,won,drawn,lost,goals_for,goals_against,goal_difference,points,source,updated_at,provider_club_id,club_name,club_short_name").eq("competition_slug",standingsSlug(link)).neq("season",link.season).order("season",{ascending:false}).limit(500);
   if(error)throw error;
   const rows=(data||[]).filter(standingMatches);
   if(!rows.length)return;
@@ -200,7 +200,7 @@ async function loadHistoricalStandings(link){
 async function loadCompetition(link){
  $("status").textContent="Actualizando datos de "+(labels[link.competition_slug]||link.competition_slug)+"…";
  const [standingRes,playersRes]=await Promise.all([
-  db.from("football_standings").select("position,played,won,drawn,lost,goals_for,goals_against,goal_difference,points,source,updated_at,provider_club_id,club_name,logo_url").eq("competition_slug",standingsSlug(link)).eq("season",link.season).limit(40),
+  db.from("football_standings").select("position,played,won,drawn,lost,goals_for,goals_against,goal_difference,points,source,updated_at,provider_club_id,club_name,club_short_name,logo_url").eq("competition_slug",standingsSlug(link)).eq("season",link.season).limit(40),
   db.from("career_players").select("id,name,position,nationality,photo_url,photo_rights_status,provider_player_id,metadata").eq("current_club_id",club.id).eq("active",true).order("name").limit(200)
  ]);
  await Promise.all([loadTeamMatchHistory(link),loadHistoricalStandings(link)]);
