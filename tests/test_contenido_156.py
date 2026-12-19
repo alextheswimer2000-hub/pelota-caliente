@@ -89,7 +89,9 @@ class SeleccionHostBloqueadoTests(unittest.TestCase):
         sel = self.r["seleccionar_top_noticias"](ns, limite=15)
         sport = [n for n in sel if "sport.es" in n["enlace"]]
         self.assertEqual(len(sel), 15)
-        self.assertEqual(len(sport), 8)
+        # Tope bajado de 8 a 5 tras #161: SPORT seguía ocupando
+        # 8/100 sin resumen ni foto (403 también en AMP).
+        self.assertEqual(len(sport), 5)
 
     def test_sin_candidatas_rellena_con_apartadas(self):
         ns = [self._noticia(i, "www.sport.es") for i in range(13)]

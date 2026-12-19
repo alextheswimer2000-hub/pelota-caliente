@@ -702,36 +702,51 @@ def extraer_imagen(entrada, base_url):
 
 def clasificar_deporte(medio, titulo, enlace, categoria_base):
     """Identifica el deporte del titular sin asumir que todo es fútbol."""
-    texto = " ".join((medio, titulo, enlace)).lower()
+    # URL con guiones («/premier-league/», «real-madrid-...») a
+    # palabras: sin normalizar, Víctor Muñoz en Anfield salía
+    # «deportes»/general y Milan-Como no entraba en Serie A.
+    texto = " " + re.sub(r"[-_/]+", " ",
+                         " ".join((medio, titulo, enlace)).lower()) + " "
     reglas = [
         # Antes que fútbol: el enlace de ESPN Deportes lleva
         # «futbol-americano» y la noticia de NFL salía como fútbol.
-        ("futbol-americano", [r"futbol-americano", r"american football", r"\bnfl\b", r"/nfl/"]),
-        ("cricket", [r"/cricket/", r"\bcricket\b"]),
-        ("golf", [r"/golf/", r"\bgolf\b"]),
-        ("rugby", [r"/rugby/", r"\brugby\b"]),
-        ("hipica", [r"horse-racing", r"horse racing"]),
+        ("futbol-americano", [r"futbol americano", r"american football", r"\bnfl\b"]),
+        # NHL y boxeo entraban como «deportes»/«argentina» (Olé y ESPN
+        # Deportes, 2026-12-19) y ocupaban hueco de fútbol/baloncesto.
+        ("hockey", [r"\bnhl\b", r"\bhockey\b"]),
+        ("boxeo", [r"\bboxeo\b", r"\bboxing\b"]),
+        ("cricket", [r"\bcricket\b"]),
+        ("golf", [r"\bgolf\b"]),
+        ("rugby", [r"\brugby\b"]),
+        ("hipica", [r"horse racing"]),
         ("formula1", [r"formula 1", r"fórmula 1", r"\bf1\b", r"gran premio", r"colapinto", r"verstappen", r"leclerc", r"hamilton"]),
-        ("tenis", [r"\btenis\b", r"wimbledon", r"roland garros", r"us open", r"atp", r"wta", r"alcaraz", r"nadal"]),
+        ("tenis", [r"\btenis\b", r"wimbledon", r"roland garros", r"us open", r"\batp\b", r"\bwta\b", r"alcaraz", r"nadal"]),
         ("baloncesto", [r"\bnba\b", r"\bwnba\b", r"euroleague", r"euroliga", r"\bacb\b", r"liga endesa", r"basketball", r"baloncesto"]),
         ("ciclismo", [r"ciclismo", r"tour de france", r"vuelta a españa", r"giro de italia"]),
         ("motor", [r"motogp", r"moto gp", r"rally", r"motorsport"]),
-        ("futbol", [r"fútbol", r"futbol", r"football", r"soccer", r"laliga", r"premier league", r"champions league"])
+        ("futbol", [r"fútbol", r"futbol", r"football", r"soccer", r"laliga",
+                    r"premier league", r"champions league", r"serie a",
+                    r"bundesliga", r"ligue 1", r"scudetto", r"anfield",
+                    r"camp nou", r"santiago bernabeu", r"santiago bernabéu",
+                    r"san siro", r"\bmls\b", r"barça", r"real madrid",
+                    r"atletico", r"atlético", r"\bsevilla\b",
+                    r"\bvillarreal\b", r"\bespanyol\b", r"\bgirona\b",
+                    r"\bbetis\b", r"\bdortmund\b", r"\bleverkusen\b",
+                    r"\bmilan\b", r"juventus", r"man city", r"liverpool"])
     ]
     for deporte, patrones in reglas:
         if any(re.search(patron, texto) for patron in patrones):
             return deporte
-    if categoria_base in ("nba", "acb", "euroliga"):
+    if categoria_base in ("nba", "acb", "euroliga", "baloncesto"):
         return "baloncesto"
-    if categoria_base == "baloncesto":
-        return "baloncesto"
-    if categoria_base in ("laliga", "champions", "premier", "seriea", "bundesliga", "ligue1", "europa-league", "conference", "argentina", "ligamx", "fichajes"):
+    if categoria_base in ("laliga", "champions", "premier", "seriea", "bundesliga", "ligue1", "europa-league", "conference", "argentina", "ligamx", "fichajes", "internacional"):
         return "futbol"
     return "deportes"
 
 
 def clasificar(medio, titulo, enlace, categoria_base):
-    texto = " ".join((medio, titulo, enlace)).lower()
+    texto = " " + re.sub(r"[-_/]+", " ",
+                         " ".join((medio, titulo, enlace)).lower()) + " "
     # Las competiciones africanas no deben confundirse con las competiciones UEFA.
     if re.search(r"caf champions league|african champions league", texto):
         return "internacional"
@@ -741,6 +756,12 @@ def clasificar(medio, titulo, enlace, categoria_base):
     deporte_detectado = clasificar_deporte(medio, titulo, enlace, categoria_base)
     if deporte_detectado in ("formula1", "tenis", "ciclismo", "motor"):
         return deporte_detectado
+    # Rugby/hockey/boxeo/... no deben heredar la competición de la
+    # fuente (el boxeo de Olé salía «argentina» y el NHL «deportes»
+    # solo por la categoría base): quedan en el cajón de deportes,
+    # con su deporte propio para la insignia de portada.
+    if deporte_detectado not in ("futbol", "baloncesto", "deportes"):
+        return "deportes"
     # Baloncesto manda sobre las reglas de fútbol de abajo: un Real Madrid
     # de ACB/Euroliga salía como «laliga» y un traspaso NBA como
     # «fichajes», así que la portada (que separa Baloncesto y NBA) no los
@@ -768,13 +789,15 @@ def clasificar(medio, titulo, enlace, categoria_base):
         ("conference", [r"conference league"]),
         ("premier", [r"premier league"]),
         ("laliga", [r"laliga", r"la liga"]),
-        ("seriea", [r"serie a"]),
+        ("seriea", [r"serie a", r"scudetto", r"calcio"]),
         ("bundesliga", [r"bundesliga"]),
         ("ligue1", [r"ligue 1"]),
         ("argentina", [r"liga argentina", r"boca juniors", r"river plate"]),
         ("ligamx", [r"liga mx", r"club america", r"chivas", r"tigres uanl"]),
         ("nba", [r"\bnba\b"]),
-        ("fichajes", [r"fichaje", r"fichajes", r"here we go", r"transfer", r"mercato"])
+        ("fichajes", [r"fichaje", r"fichajes", r"here we go", r"transfer",
+                      r"mercato", r"mercado de pases", r"\bmercado\b",
+                      r"\btraspaso\b"])
     ]
     for categoria, patrones in reglas:
         if any(re.search(patron, texto) for patron in patrones):
@@ -782,16 +805,55 @@ def clasificar(medio, titulo, enlace, categoria_base):
 
     # En feeds generales, solo se asignan clubes inequívocos.
     clubes = [
-        ("premier", [r"manchester city", r"manchester united", r"liverpool", r"arsenal", r"chelsea", r"tottenham"]),
-        ("laliga", [r"real madrid", r"barcelona", r"barça", r"atletico de madrid", r"atlético de madrid", r"sevilla fc", r"valencia cf", r"real betis"]),
-        ("seriea", [r"inter de milan", r"juventus", r"ac milan", r"napoli"]),
-        ("bundesliga", [r"bayern munich", r"borussia dortmund", r"bayer leverkusen"]),
-        ("ligue1", [r"paris saint.germain", r"\bpsg\b"])
+        ("premier", [r"manchester city", r"man city", r"manchester united",
+                     r"man united", r"liverpool", r"anfield", r"arsenal",
+                     r"chelsea", r"tottenham", r"newcastle", r"aston villa",
+                     r"west ham", r"everton", r"brighton", r"bournemouth",
+                     r"fulham", r"crystal palace", r"brentford",
+                     r"nottingham forest", r"leeds united", r"sunderland",
+                     r"wolverhampton", r"\bwolves\b"]),
+        ("laliga", [r"real madrid", r"barcelona", r"barça", r"camp nou",
+                    r"santiago bernabeu", r"santiago bernabéu",
+                    r"atletico de madrid", r"atlético de madrid",
+                    r"atletico madrid", r"\batleti\b", r"sevilla fc",
+                    r"\bsevilla\b", r"valencia cf", r"real betis",
+                    r"\bbetis\b", r"villarreal", r"real sociedad",
+                    r"athletic club", r"\bathletic\b", r"\bgirona\b",
+                    r"\bespanyol\b", r"celta de vigo", r"\bcelta\b",
+                    r"\bosasuna\b", r"\bmallorca\b", r"rayo vallecano",
+                    r"\bgetafe\b", r"deportivo alaves", r"\balaves\b",
+                    r"\belche\b", r"real oviedo", r"\blevante\b",
+                    r"valencia de"]),
+        ("seriea", [r"inter de milan", r"inter milan", r"juventus",
+                    r"ac milan", r"\bmilan\b", r"san siro", r"\bnapoli\b",
+                    r"\broma\b", r"\blazio\b", r"atalanta",
+                    r"fiorentina", r"bologna", r"torino", r"udinese"]),
+        ("bundesliga", [r"bayern munich", r"bayern de munich", r"\bbayern\b",
+                        r"borussia dortmund", r"\bdortmund\b",
+                        r"bayer leverkusen", r"\bleverkusen\b",
+                        r"rb leipzig", r"\bleipzig\b", r"stuttgart",
+                        r"eintracht frankfurt", r"\bfrankfurt\b",
+                        r"freiburg", r"wolfsburg", r"monchengladbach",
+                        r"mönchengladbach"]),
+        ("ligue1", [r"paris saint germain", r"\bpsg\b", r"olympique de marsella",
+                    r"\bmarsella\b", r"\bmonaco\b", r"\blille\b",
+                    r"olympique de lyon", r"\blyon\b",
+                    r"\bniza\b"]),
+        ("argentina", [r"boca juniors", r"river plate", r"san lorenzo",
+                       r"velez sarsfield", r"rosario central",
+                       r"newell", r"estudiantes de la plata",
+                       r"racing club", r"independiente de avellaneda"]),
     ]
     for categoria, patrones in clubes:
         if any(re.search(patron, texto) for patron in patrones):
             return categoria
 
+    # «Fútbol internacional» en la URL (Olé/AS/SPORT) manda sobre la
+    # categoría base: sin esto, todo Olé sin club conocido salía
+    # «argentina» aunque hablara de Europa.
+    if "futbol internacional" in texto or "fútbol internacional" in texto \
+            or re.search(r"\bmls\b", texto):
+        return "internacional"
     if categoria_base and categoria_base != "general":
         return categoria_base
     if "internacional" in texto or "mundial" in texto:
@@ -862,27 +924,77 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
             if predicado(noticia) and id(noticia) not in reservadas:
                 reservadas.add(id(noticia))
                 tomadas += 1
+    # Paneles de competición de portada (Champions/Premier/LaLiga/
+    # Serie A/Bundesliga/Ligue 1/Europa League pintan 3 cada uno):
+    # sin cupo, el top cronológico los dejaba vacíos en días de liga
+    # nacional (2026-12-19 20:19 UTC: Champions 0, Europa League 0,
+    # Ligue 1 0 y Serie A 1 en el top-100, con 37 candidatas de
+    # Champions y 22 de Serie A en los feeds). Se reservan 3 por
+    # panel (2 Conference, sin panel propio grande) solo si son de
+    # los últimos 7 días respecto a la noticia más reciente: un
+    # panel con una noticia de hace un mes es peor que uno vacío.
+    from datetime import datetime as _dt, timedelta as _td, timezone as _tz
+    def _fecha(noticia):
+        try:
+            fecha = _dt.fromisoformat(
+                str(noticia.get("fecha", "")).replace("Z", "+00:00"))
+        except ValueError:
+            return None
+        return fecha if fecha.tzinfo else fecha.replace(tzinfo=_tz.utc)
+    _fechas = [f for f in (_fecha(n) for n in noticias) if f]
+    _corte = max(_fechas) - _td(days=7) if _fechas else None
+    for competicion, cupo in (("champions", 3), ("europa-league", 3),
+                              ("conference", 2), ("seriea", 3),
+                              ("ligue1", 3), ("premier", 3),
+                              ("bundesliga", 3)):
+        tomadas = 0
+        for noticia in orden_cupo:
+            if tomadas >= cupo or len(reservadas) >= limite:
+                break
+            if id(noticia) in reservadas:
+                continue
+            if str(noticia.get("competicion", "")).lower() != competicion:
+                continue
+            fecha = _fecha(noticia)
+            if _corte and fecha and fecha < _corte:
+                continue
+            reservadas.add(id(noticia))
+            tomadas += 1
     seleccionadas = set(reservadas)
     # Hosts que responden 403 a la lectura del artículo (SPORT
-    # 0/13 con resumen y 0/13 con foto, DAZN 0/2, 2026-12-19):
-    # sin tope ocupan huecos del top-100 con tarjetas sin foto ni
-    # resumen y desplazan noticias que sí pueden llevarlos. Se
-    # quedan las 8 más recientes de cada host bloqueado (las que
-    # ya traigan resumen/foto no cuentan) y el resto de huecos va
-    # a las siguientes; si no hay candidatas suficientes, se
-    # rellena con las apartadas en su orden, sin dejar la portada
-    # corta.
-    HOSTS_BLOQUEADOS = ("sport.es", "dazn.com")
-    TOPE_HOST_BLOQUEADO = 8
+    # 0/13 con resumen y 0/13 con foto, DAZN 0/2, 2026-12-19) o
+    # entregan tan poco texto que nunca resumen (espn.com sin_texto
+    # 2/2 y sin foto, titulares en inglés): sin tope ocupan huecos
+    # del top-100 con tarjetas sin foto ni resumen (SPORT 8/100 el
+    # 2026-12-19 20:19 UTC, todas sin resumen ni imagen) y desplazan
+    # noticias que sí pueden llevarlos. Se quedan las más recientes
+    # de cada host hasta su tope (las que ya traigan resumen/foto no
+    # cuentan) y el resto de huecos va a las siguientes; si no hay
+    # candidatas suficientes, se rellena con las apartadas en su
+    # orden, sin dejar la portada corta.
+    TOPES_HOST_BLOQUEADO = {"sport.es": 5, "dazn.com": 3,
+                            "www.espn.com": 3, "espn.com": 3}
     def _host_bloqueado(noticia):
         # Sin urlparse: la función se extrae suelta en tests.
         host = (noticia.get("enlace") or "").lower()
         host = host.split("://", 1)[-1].split("/", 1)[0].split(":", 1)[0]
-        for bloqueado in HOSTS_BLOQUEADOS:
-            if host == bloqueado or host.endswith("." + bloqueado):
+        for bloqueado in TOPES_HOST_BLOQUEADO:
+            # espn.com solo exacto: espndeportes.espn.com es la
+            # fuente NBA en español y no debe heredar el tope.
+            if host == bloqueado or (
+                    bloqueado in ("sport.es", "dazn.com")
+                    and host.endswith("." + bloqueado)):
                 return bloqueado
         return ""
     conteo_bloqueados = {}
+    # Las reservadas por cupo también cuentan para el tope: si no,
+    # el cupo Premier metía 3 de espn.com y el relleno otras 3.
+    for noticia in noticias:
+        if id(noticia) in seleccionadas and not noticia.get("resumen_propio") \
+                and not noticia.get("imagen"):
+            host = _host_bloqueado(noticia)
+            if host:
+                conteo_bloqueados[host] = conteo_bloqueados.get(host, 0) + 1
     apartadas = []
     for noticia in noticias:
         if len(seleccionadas) >= limite:
@@ -892,7 +1004,7 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
         host = _host_bloqueado(noticia)
         if host and not noticia.get("resumen_propio") \
                 and not noticia.get("imagen") \
-                and conteo_bloqueados.get(host, 0) >= TOPE_HOST_BLOQUEADO:
+                and conteo_bloqueados.get(host, 0) >= TOPES_HOST_BLOQUEADO[host]:
             apartadas.append(noticia)
             continue
         if host:
