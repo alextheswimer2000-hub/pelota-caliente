@@ -106,10 +106,12 @@ footer{text-align:center;color:#7f899a;font-size:10px;padding:24px}
 <p class="status" id="status" aria-live="polite">Cargando partidos…</p>
 <div id="porraProgress" hidden><p class="status" id="porraProgressText" aria-live="polite"></p><div style="height:8px;background:#1b2230;border-radius:99px;overflow:hidden;margin:6px 0 14px"><div id="porraProgressBar" role="progressbar" aria-label="Pronósticos completados" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="height:100%;width:0;background:linear-gradient(90deg,#ff3548,#ffbf47);border-radius:99px;transition:width .3s ease"></div></div></div>
 <div id="matches"></div>
+<button type="button" id="fillRandom" class="save" hidden style="background:#1b2230;color:#ffdc85;border:1px solid #80632e">🎲 RELLENAR LOS VACÍOS AL AZAR</button>
 <button type="button" id="saveAll" class="save" hidden>💾 GUARDAR TODOS MIS PRONÓSTICOS</button>
 <p class="status" id="saveAllStatus" aria-live="polite"></p>
 
 <h2>🏆 Ranking de la semana</h2>
+<p class="status" id="myRankSummary" aria-live="polite"></p>
 <div id="ranking" aria-live="polite"><p class="status">Cargando ranking…</p></div>
 <button type="button" id="sharePorra" class="save" style="margin-top:14px">📣 RETAR A TUS AMIGOS</button><p class="status" id="shareStatus" aria-live="polite"></p>
 </main>
@@ -223,7 +225,7 @@ async function load(){
   card.querySelector(".save").addEventListener("click",()=>saveCard(card,match));
  });
  const saveAll=document.getElementById("saveAll");
- saveAll.hidden=!(user&&upcoming.length);
+ saveAll.hidden=!(user&&upcoming.length);document.getElementById("fillRandom").hidden=!(user&&upcoming.length);
  paintCountdowns();
  loadRanking();
 }
@@ -283,10 +285,26 @@ document.getElementById("saveAll").addEventListener("click",async()=>{
  status.textContent=ok===cards.length?"✅ Guardados los "+ok+" pronósticos. ¡A esperar resultados!"
   :"⚠ Guardados "+ok+" de "+cards.length+". Revisa las tarjetas marcadas.";
 });
+document.getElementById("fillRandom").addEventListener("click",()=>{
+ const scores=[[1,0],[2,1],[1,1],[2,0],[0,0],[0,1],[1,2],[3,1],[2,2],[0,2],[3,0],[1,3]];
+ let filled=0;
+ document.querySelectorAll(".match").forEach(card=>{
+  if(!card._match||new Date(card._match.kickoff)<=new Date())return;
+  const [h,a]=card.querySelectorAll("input");
+  if(h.value.trim()!==""||a.value.trim()!=="")return;
+  const [hg,ag]=scores[Math.floor(Math.random()*scores.length)];
+  h.value=hg;a.value=ag;filled++;
+  const note=card.querySelector(".saved");if(note)note.textContent="🎲 Rellenado al azar: revisa y guarda";
+ });
+ document.getElementById("saveAllStatus").textContent=filled?("🎲 Rellenados "+filled+" pronóstico"+(filled===1?"":"s")+" vacío"+(filled===1?"":"s")+". Revísalos y pulsa «Guardar todos»."):"No quedan tarjetas vacías por rellenar.";
+});
 let myUsername="",lastRankingRows=null;
 window.addEventListener("pelota:identidad",e=>{myUsername=String(e.detail?.username||"");if(lastRankingRows)paintRanking(lastRankingRows);});
 function paintRanking(data){
  const medals=["🥇","🥈","🥉"];
+ const me=data.findIndex(r=>myUsername&&publicName(r.username)===myUsername);
+ const sum=document.getElementById("myRankSummary");
+ if(sum)sum.textContent=me>=0?("⭐ Vas "+(me+1)+"º con "+(Number(data[me].points)||0)+" puntos ("+(Number(data[me].exact)||0)+" exactos) esta semana."):(user?"Aún no puntúas esta semana: deja tus pronósticos y a por el ranking.":"");
  document.getElementById("ranking").innerHTML=data.map((r,i)=>{
   const name=publicName(r.username),you=myUsername&&name===myUsername;
   return `<div class="rank${you?" is-you":""}"><b class="pos">${medals[i]||(i+1)}</b><div><b>${esc(name)}${you?'<span class="you-chip">TÚ</span>':""}</b><small>${Number(r.exact)||0} exactos · ${Number(r.played)||0} partidos</small></div><span class="pts">${Number(r.points)||0} pts</span></div>`;
