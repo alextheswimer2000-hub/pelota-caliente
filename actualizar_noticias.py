@@ -376,6 +376,13 @@ def titulo_es_pagina_partido(titulo):
     Solo se descarta el enfrentamiento pelado con la fecha al final y
     sin dos puntos: «Lakers vs Wolves: Doncic...» sí es noticia."""
     texto = re.sub(r"\s+", " ", (titulo or "")).strip().lower()
+    # Páginas de partido de ESPN Deportes («Flames vs. Panthers
+    # (19 de Dic., 2026) Resultados en Vivo», NHL y college,
+    # 2026-12-19): sin foto ni resumen, ocupaban hueco del
+    # top-100. Un «X vs Y ... resultados en vivo» es la página
+    # del partido, no una noticia, venga de quien venga.
+    if "resultados en vivo" in texto and re.search(r"\bvs\.?\b", texto):
+        return True
     # El RSS de Google News trae el medio al final («... 19 dic 2026 -
     # ACB»): sin quitarlo, la fecha no queda al final y el filtro no
     # cazaba las páginas reales (visto en el primer run tras #147).
@@ -461,7 +468,11 @@ def titular_probablemente_ingles(titulo, enlace=""):
         "top", "slips", "again", "leave", "questions", "keeper",
         "admits", "shaking", "rivalry", "gone", "cold", "hope",
         "passes", "games", "lands", "federation", "presidential",
-        "candidate", "shocking", "allegations", "greek", "throwing"
+        "candidate", "shocking", "allegations", "greek", "throwing",
+        # Sky live-blog que sobrevivió a la #169 («Spurs latest:
+        # De Zerbi backs Solanke to rediscover form despite
+        # Liverpool misses», top-100 20:55 UTC):
+        "backs", "despite", "misses", "rediscover"
     }
     espanol = {
         "el", "la", "los", "las", "del", "de", "en", "con", "para", "por",
@@ -486,7 +497,12 @@ def titular_probablemente_ingles(titulo, enlace=""):
                  "www.skysports.com", "skysports.com",
                  "www.espn.com", "espn.com")
         or ("eurohoops.net/en/" in enlace))
-    if fuente_inglesa and spanish_hits == 0:
+    # «de» no cuenta como marcador español en la regla de fuente:
+    # es apellido en «De Zerbi»/«De Jong» y dejaba pasar el
+    # live-blog de Sky de arriba. Un titular en español de verdad
+    # trae más marcadores (el/la/los/con/para...).
+    marcadores_espanol = spanish_hits - (1 if "de" in palabras else 0)
+    if fuente_inglesa and marcadores_espanol == 0:
         return True
     return english_hits >= 3 and english_hits >= spanish_hits + 2
 

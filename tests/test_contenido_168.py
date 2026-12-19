@@ -191,3 +191,29 @@ class CupoFrescuraTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Seguimiento169Tests(unittest.TestCase):
+    """Residuales medidos en el top-100 de las 20:55 UTC tras #169."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.r = cargar_recolector()
+
+    def test_sky_live_blog_con_de_zerbi_se_descarta(self):
+        self.assertTrue(self.r["titular_probablemente_ingles"](
+            "Spurs latest: De Zerbi backs Solanke to rediscover form "
+            "despite Liverpool misses",
+            "https://www.skysports.com/football/live-blog/11095/x"))
+
+    def test_pagina_resultados_en_vivo_se_descarta(self):
+        for titulo in (
+                "Flames vs. Panthers (19 de Dic., 2026) Resultados "
+                "en Vivo",
+                "Iowa vs. Tennessee (19 de Dic., 2026) Resultados "
+                "en Vivo"):
+            self.assertTrue(
+                self.r["titulo_es_pagina_partido"](titulo), titulo)
+        self.assertFalse(self.r["titulo_es_pagina_partido"](
+            "Barcelona - Real Sociedad, en directo: LaLiga EA Sports, "
+            "hoy en vivo"))
