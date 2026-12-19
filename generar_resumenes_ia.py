@@ -90,6 +90,16 @@ MAX_IMAGENES_POR_EJECUCION = 10
 ESPERA_IMAGEN_HORAS = 6
 SUELO_REINTENTO_HORAS = 0.75
 SUELO_REINTENTO_BLOQUEO_HORAS = 3
+# Version de la via de lectura del articulo. La 2 es la que ante un
+# 401/403/429 o poco texto prueba la AMP del propio medio (PR #132).
+# Un fallo de lectura registrado con una via anterior no impone
+# espera: SPORT/AS llevaban horas en espera por el 403 de la pagina
+# normal y la AMP, que es la via nueva, ni se llegaba a probar
+# (2026-12-19 20:00 CET: SPORT 15/15 sin resumen ni foto tras #132).
+# Los fallos de IA (no_publicable/validacion) si conservan su espera:
+# cambiar la via de lectura no cambia lo que el modelo ya rechazo.
+VIA_LECTURA = 2
+MOTIVOS_LECTURA = ("http_fuente", "sin_texto", "error")
 RUIDO_PARRAFO = (
     "cookies", "suscríbete", "suscribete", "sigue leyendo", "publicidad",
     "lee también", "lee tambien", "te puede interesar", "newsletter",
@@ -719,6 +729,8 @@ def candidatas_imagen(noticias, fallos_imagen, ahora):
                 or "youtube." in enlace or "youtu.be" in enlace:
             continue
         fallo = fallos_imagen.get(noticia["enlace"]) or {}
+        if int(fallo.get("via", 1)) < VIA_LECTURA:
+            fallo = {}  # fallo anterior a la via AMP: no bloquea la foto
         try:
             ultimo = datetime.fromisoformat(
                 str(fallo.get("ultimo", "")).replace("Z", "+00:00"))
@@ -727,6 +739,11 @@ def candidatas_imagen(noticias, fallos_imagen, ahora):
         except ValueError:
             pass
         candidatas.append(noticia)
+    # Primero las ya resumidas (tarjeta coja) y, dentro de cada grupo,
+    # las mas recientes: con tope de 10 por ejecucion, gastar la pasada
+    # en una noticia de ayer sin foto no aporta a la portada de hoy.
+    # Orden estable en dos pasadas: fecha descendente y luego grupo.
+    candidatas.sort(key=lambda n: str(n.get("fecha") or ""), reverse=True)
     candidatas.sort(key=lambda n: 0 if n.get("resumen_propio") else 1)
     return candidatas
 
@@ -758,6 +775,9 @@ def main():
 
     def en_espera(url):
         fallo = fallos.get(url) or {}
+        if fallo.get("motivo") in MOTIVOS_LECTURA \
+                and int(fallo.get("via", 1)) < VIA_LECTURA:
+            return False
         try:
             ultimo = datetime.fromisoformat(str(fallo.get("ultimo", "")).replace("Z", "+00:00"))
         except ValueError:
@@ -773,6 +793,7 @@ def main():
             "intentos": int(anterior.get("intentos", 0)) + 1,
             "ultimo": datetime.now(timezone.utc).isoformat(),
             "motivo": motivo,
+            "via": VIA_LECTURA,
         }
         # Detalle diagnóstico (p. ej. código HTTP): sin él no se puede
         # distinguir un 403 de bloqueo a bots de un 404/5xx transitorio.
@@ -1029,6 +1050,9 @@ def main():
         if ultimo is None:
             return True
         detalle = str(fallo.get("detalle", ""))
+        if fallo.get("motivo") in MOTIVOS_LECTURA \
+                and int(fallo.get("via", 1)) < VIA_LECTURA:
+            return True
         if detalle in ("HTTP 404", "HTTP 410"):
             suelo = 12
         elif detalle == "HTTP 403" or fallo.get("motivo") == "no_publicable":
@@ -1063,7 +1087,9 @@ def main():
     # 2026-12-19). Solo og:image del propio medio, con tope, espera
     # tras fallo y dentro del presupuesto de tiempo de la ejecución.
     fallos_imagen = progreso.setdefault("fallos_imagen", {})
-    if not cuota_agotada:
+    # Sin condicion de cuota IA: buscar la og:image no gasta modelo y
+    # antes un 429 de Cloudflare dejaba tambien las fotos sin buscar.
+    if True:
         for noticia in candidatas_imagen(
                 noticias, fallos_imagen,
                 datetime.now(timezone.utc))[:MAX_IMAGENES_POR_EJECUCION]:
@@ -1087,6 +1113,7 @@ def main():
                 fallos_imagen[url] = {
                     "intentos": int(anterior.get("intentos", 0)) + 1,
                     "ultimo": datetime.now(timezone.utc).isoformat(),
+                    "via": VIA_LECTURA,
                 }
     sin_imagen_vigentes = {n["enlace"] for n in noticias
                            if not n.get("imagen")}

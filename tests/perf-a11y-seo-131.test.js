@@ -60,7 +60,7 @@ for (const m of [
 }
 assert(!head.includes("pelota-caliente-logo.svg"),
   "og:image de porra ya no es SVG (las redes no lo pintan)");
-assert(head.includes("icon-512.png"), "og:image de porra en PNG como el resto");
+assert(head.includes("icon.svg"), "og:image de porra en SVG valido como el resto (PNG aun texto base64)");
 
 const cookies = read("cookie-consent.js");
 assert(cookies.includes(".pc-cookie-settings-trigger{position:fixed;z-index:99998;left:12px;"),
