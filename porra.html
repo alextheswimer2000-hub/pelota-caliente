@@ -128,7 +128,7 @@ const CLOSED=["FINISHED","CANCELLED","POSTPONED","ABANDONED","AWARDED"];
 /* Nombre público: siempre el username; un correo jamás se muestra. */
 const publicName=n=>{const s=String(n||"").trim();return(!s||s.includes("@"))?"Aficionado":s;};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let user=null,myPreds={};
+let user=null,myPreds={},loadToken=0,rankingToken=0;
 /* Lunes de la semana en curso en Europe/Madrid, como el servidor. */
 function weekStart(){
  const today=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Madrid",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
@@ -146,7 +146,9 @@ async function loadCrests(){
  }catch(e){return {};}
 }
 async function load(){
- myPreds={};
+ /* Entrar/salir dispara otra carga: la vieja no debe pisar a la nueva
+    ni dejar pronósticos de la sesión anterior en pantalla. */
+ const token=++loadToken;
  const now=new Date(),limit=new Date(now.getTime()+7*864e5);
  /* Partidos y resultados viven en porra_matches (servidor): el cliente
     no inventa partidos, horarios ni resultados. */
@@ -159,8 +161,11 @@ async function load(){
  const upcoming=(rows||[]).filter(p=>PRIORITY.includes(p.competition))
   .sort((a,b)=>PRIORITY.indexOf(a.competition)-PRIORITY.indexOf(b.competition)||new Date(a.kickoff)-new Date(b.kickoff)).slice(0,20);
  const [crests,{data:session}]=await Promise.all([loadCrests(),db.auth.getSession()]);
+ if(token!==loadToken)return;
  user=session.session?.user||null;
- if(user){const {data:mine}=await db.rpc("porra_my_predictions");(mine||[]).forEach(p=>myPreds[String(p.match_id)]=p);}
+ const preds={};
+ if(user){const {data:mine}=await db.rpc("porra_my_predictions");if(token!==loadToken)return;(mine||[]).forEach(p=>preds[String(p.match_id)]=p);}
+ myPreds=preds;
  paintProgress(upcoming);
  document.getElementById("status").textContent=user
   ?"Pon tu resultado y guarda. Puedes cambiarlo hasta que empiece el partido."
@@ -190,6 +195,7 @@ async function load(){
    const valid=v=>/^\d{1,2}$/.test(String(v).trim())&&Number(v)<=15;
    if(!valid(h.value)||!valid(a.value)){note.textContent="Pon un resultado válido (0-15).";return false;}
    const hg=Number(h.value),ag=Number(a.value);
+   const owner=user?.id||null;
    card._saving=true;
    const btn=card.querySelector(".save");btn.disabled=true;h.disabled=true;a.disabled=true;btn.setAttribute("aria-busy","true");
    try{
@@ -197,7 +203,7 @@ async function load(){
     const {error}=await db.rpc("porra_submit",{p_match_id:String(match.match_id),p_home_goals:hg,p_away_goals:ag});
     const authError=error&&/jwt|auth|session|not authenticated/i.test(String(error.message||""));
     note.textContent=error?(authError?"⚠ Tu sesión ha caducado: inicia sesión de nuevo y guarda otra vez.":"⚠ No se pudo guardar. Si el partido ya empezó, el pronóstico está cerrado."):"✓ Pronóstico guardado";
-    if(!error){btn.textContent="ACTUALIZAR PRONÓSTICO";myPreds[String(match.match_id)]={match_id:match.match_id,home_goals:hg,away_goals:ag};paintProgress();return true;}
+    if(!error){btn.textContent="ACTUALIZAR PRONÓSTICO";if((user?.id||null)===owner){myPreds[String(match.match_id)]={match_id:match.match_id,home_goals:hg,away_goals:ag};paintProgress();}return true;}
     return false;
    }catch(e){
     note.textContent="⚠ Sin conexión: no se pudo guardar. Inténtalo otra vez.";
@@ -206,7 +212,8 @@ async function load(){
     card._saving=false;btn.removeAttribute("aria-busy");
     /* Si el pitido ya pasó mientras guardabas, la tarjeta queda cerrada. */
     const closed=new Date(match.kickoff)<=new Date();
-    btn.disabled=closed;h.disabled=closed;a.disabled=closed;
+    /* Sin sesión el botón no se reactiva tras un error de autenticación. */
+    btn.disabled=closed||!user;h.disabled=closed;a.disabled=closed;
    }
  }
  box.querySelectorAll(".match").forEach(card=>{
@@ -286,9 +293,11 @@ function paintRanking(data){
  }).join("");
 }
 async function loadRanking(){
+ const token=++rankingToken;
  /* Puntos calculados en servidor desde los resultados de porra_matches;
     el cliente ya no manda resultados. */
  const {data,error}=await db.rpc("porra_ranking",{p_week_start:weekStart()});
+ if(token!==rankingToken)return;
  const box=document.getElementById("ranking");
  if(error){box.innerHTML='<p class="status">No se pudo cargar el ranking. <button type="button" class="save" id="rankingRetry" style="width:auto;padding:8px 14px">REINTENTAR</button></p>';document.getElementById("rankingRetry").addEventListener("click",loadRanking);return;}
  if(data&&data.length){lastRankingRows=data;paintRanking(data);}
