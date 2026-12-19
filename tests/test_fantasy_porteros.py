@@ -110,9 +110,57 @@ def test_finished_round_not_downgraded():
     assert count == 0 and posted == []
 
 
+def test_one_competition_failure_does_not_block_the_rest():
+    # Regresión 2026-12-19: la Action murió en seriea (primera) y las
+    # otras ocho competiciones ni se intentaron.
+    attempted = []
+    original_get, original_sync = fp.pitch_get, fp.sync_competition
+    fp.pitch_get = lambda path, params=None: [{"id": "x"}]
+
+    def fake_sync(slug, catalogue, today):
+        attempted.append(slug)
+        if slug == "seriea":
+            raise RuntimeError("boom seriea")
+
+    fp.sync_competition = fake_sync
+    try:
+        try:
+            fp.main()
+            raise AssertionError("main debe señalar la competición fallida")
+        except RuntimeError as exc:
+            assert "seriea: boom seriea" in str(exc), exc
+    finally:
+        fp.pitch_get, fp.sync_competition = original_get, original_sync
+    assert attempted == list(fp.COMPETITIONS), attempted
+
+
+def test_quota_exhausted_stops_without_burning_calls():
+    attempted = []
+    original_get, original_sync = fp.pitch_get, fp.sync_competition
+    fp.pitch_get = lambda path, params=None: [{"id": "x"}]
+
+    def fake_sync(slug, catalogue, today):
+        attempted.append(slug)
+        if slug == "leagueone":
+            raise fp.PitchQuotaExhausted("cuota diaria agotada")
+
+    fp.sync_competition = fake_sync
+    try:
+        try:
+            fp.main()
+            raise AssertionError("main debe propagar la cuota agotada")
+        except fp.PitchQuotaExhausted as exc:
+            assert "seriea" in str(exc), exc  # completada antes de parar
+    finally:
+        fp.pitch_get, fp.sync_competition = original_get, original_sync
+    assert attempted == ["seriea", "leagueone"], attempted
+
+
 if __name__ == "__main__":
     test_pool_quota_keeps_goalkeepers()
     test_keeper_evidence_and_scoring()
     test_future_rounds_never_move_start_later()
     test_finished_round_not_downgraded()
+    test_one_competition_failure_does_not_block_the_rest()
+    test_quota_exhausted_stops_without_burning_calls()
     print("fantasy-porteros: OK")
