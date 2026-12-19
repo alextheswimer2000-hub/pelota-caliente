@@ -1908,6 +1908,10 @@ async function renderWorkspaceTab(tab){
    const pcTier=o=>o>=90?"pc-tier-icon":o>=85?"pc-tier-elite":o>=75?"pc-tier-gold":o>=65?"pc-tier-silver":"pc-tier-bronze";
    panel.querySelectorAll(".pc-lineup-player").forEach((el,i)=>el.classList.add(pcTier(Number(pcXI[i]?.current_overall)||0)));
    content.querySelectorAll(".career-hero-player").forEach((el,i)=>el.classList.add(pcTier(Number(clubPlayers[i]?.current_overall)||0)));
+   const awards=document.createElement("section");awards.className="pc-lineup-panel";
+   awards.innerHTML='<div class="pc-lineup-head"><h3>🏆 PREMIOS DE TEMPORADA</h3><button class="career-text-link" data-pc-awards>VER ESTADÍSTICAS →</button></div><p class="workspace-note">Bota de Oro, mejor jugador y guante de oro se decidirán con las estadísticas de la temporada.</p>';
+   panel.after(awards);
+   awards.querySelector("[data-pc-awards]")?.addEventListener("click",()=>renderWorkspaceTab("stats"));
    const pcBest=pcXI[0];
    if(pcBest){
     const foco=document.createElement("section");foco.className="pc-foco";
