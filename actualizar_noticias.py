@@ -595,6 +595,14 @@ def clasificar(medio, titulo, enlace, categoria_base):
     deporte_detectado = clasificar_deporte(medio, titulo, enlace, categoria_base)
     if deporte_detectado in ("formula1", "tenis", "ciclismo", "motor"):
         return deporte_detectado
+    # Baloncesto manda sobre las reglas de fútbol de abajo: un Real Madrid
+    # de ACB/Euroliga salía como «laliga» y un traspaso NBA como
+    # «fichajes», así que la portada (que separa Baloncesto y NBA) no los
+    # encontraba nunca en su sección.
+    if deporte_detectado == "baloncesto":
+        if categoria_base == "nba" or re.search(r"\bnba\b", texto):
+            return "nba"
+        return "baloncesto"
 
     # La competición explícita tiene prioridad sobre los clubes mencionados.
     reglas = [
@@ -632,6 +640,53 @@ def clasificar(medio, titulo, enlace, categoria_base):
     if "internacional" in texto or "mundial" in texto:
         return "internacional"
     return "general"
+
+
+def _es_nba(noticia):
+    return (str(noticia.get("competicion", "")).lower() == "nba"
+            or str(noticia.get("deporte", "")).lower() == "nba")
+
+
+def _es_baloncesto_sin_nba(noticia):
+    if _es_nba(noticia):
+        return False
+    return (str(noticia.get("deporte", "")).lower() == "baloncesto"
+            or str(noticia.get("competicion", "")).lower() == "baloncesto")
+
+
+def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
+                             cupo_nba=6):
+    """Top cronológico con hueco garantizado para Baloncesto y NBA.
+
+    La lista llega ordenada por fecha descendente. El top-100 puramente
+    cronológico abarca apenas unas horas de fútbol (2026-12-19: de 15:53
+    a 19:06 UTC) y expulsaba siempre al baloncesto, cuyas fuentes
+    publican más despacio: ESPN NBA, BBC Baloncesto y Eurohoops
+    aportaban 47 candidatas válidas y ninguna sobrevivía al corte, así
+    que ambas secciones de portada quedaban vacías/ocultas. Se reservan
+    las más recientes de cada sección (las 6 que pinta la portada) y el
+    resto del hueco se rellena en orden cronológico, sin pasar de
+    `limite` ni desordenar el resultado.
+    """
+    if limite <= 0:
+        return []
+    reservadas = set()
+    for predicado, cupo in ((_es_baloncesto_sin_nba, cupo_baloncesto),
+                            (_es_nba, cupo_nba)):
+        tomadas = 0
+        for noticia in noticias:
+            if tomadas >= cupo or len(reservadas) >= limite:
+                break
+            if predicado(noticia) and id(noticia) not in reservadas:
+                reservadas.add(id(noticia))
+                tomadas += 1
+    seleccionadas = set(reservadas)
+    for noticia in noticias:
+        if len(seleccionadas) >= limite:
+            break
+        seleccionadas.add(id(noticia))
+    return [noticia for noticia in noticias
+            if id(noticia) in seleccionadas][:limite]
 
 
 # Conservamos el último estado para detectar caídas y recuperaciones entre ejecuciones.
@@ -880,7 +935,7 @@ if directos_duplicados_descartados:
     print(f"Directos/vídeos duplicados del mismo partido descartados: "
           f"{directos_duplicados_descartados}")
 
-noticias = noticias[:100]
+noticias = seleccionar_top_noticias(noticias)
 
 # Cola editorial: prioriza actualidad y deja fuera lo que ya tiene resumen aprobado.
 pendientes_todas = [n for n in noticias if not n.get("resumen_propio")]
