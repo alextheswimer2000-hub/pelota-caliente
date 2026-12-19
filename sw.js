@@ -1,9 +1,4 @@
-/* v67: rendimiento/PWA/movil (equipos.html precacheada: hub de
-   busqueda enlazado desde estadisticas, sin red abria la 404;
-   equipo/jugador protegidos de la poda porque la portada los
-   precarga en idle y son el destino de cada escudo/nombre;
-   aviso sin conexion en navegacion.js y 404 honesta sin red).
-   v66: tests en verde tras #204 (regresiones 179 restauradas en
+/* v66: tests en verde tras #204 (regresiones 179 restauradas en
    portada/marcadores/calendario/clasificaciones), precache de
    calendario.html (sin red abria la 404 si nunca se habia visitado)
    y calendarios JSON sin no-cache (cache HTTP + ventana fresca SW).
@@ -69,11 +64,6 @@ const APP_SHELL = [
      marcadores: sin precache, sin red y sin visita previa abria la
      404. Los JSON grandes siguen fuera (ventana fresca del SW). */
   "./calendario.html",
-  /* Equipos (19 KB) es el hub de busqueda enlazado desde
-     estadisticas y la cabecera: sin precache, sin red y sin visita
-     previa abria la 404. Equipo (61 KB) y jugador (28 KB) no
-     entran: la portada los precarga en idle (ver index.html). */
-  "./equipos.html",
   "./manifest.json",
   "./icon.svg",
   "./icon-maskable.svg",
@@ -314,10 +304,6 @@ const cacheKeyFor = (url) => new Request(url.origin + url.pathname, { method: "G
 const MAX_CACHE_ENTRIES = 140;
 const PROTECTED_PATHS = new Set([
   ...APP_SHELL.map((u) => new URL(u, self.location.href).pathname),
-  /* Fichas precargadas en idle desde la portada: la poda no debe
-     tirarlas, son el destino offline de escudos y nombres. */
-  ...["./equipo.html", "./jugador.html"].map(
-    (u) => new URL(u, self.location.href).pathname),
   ...[...DATA_FILES].map((f) => new URL("./" + f, self.location.href).pathname)
 ]);
 let storesSinceTrim = 0;
