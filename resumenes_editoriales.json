@@ -1494,7 +1494,7 @@
     }
   ],
   "progreso_revision": {
-    "ultima_url_revisada": "https://www.dazn.com/es-ES/news/futbol/cuantas-ligue-1-tiene-psg/zi67qe8yvfb51acqt67i2smh0",
+    "ultima_url_revisada": "https://www.infobae.com/colombia/deportes/2026/12/19/cuando-arrancaria-la-temporada-2027-del-futbol-colombiano-estas-serian-las-fechas-de-inicio-de-la-liga-betplay-y-superliga/",
     "fallos": {
       "https://www.mundodeportivo.com/futbol/laliga/20261219/1004265043/sevilla-racing-club-mejores-fotos-goleada-hispalense.html": {
         "intentos": 2,
@@ -1554,19 +1554,32 @@
         "motivo": "http_fuente",
         "via": 3,
         "detalle": "HTTP 403"
+      },
+      "https://www.beinsports.com/es-us/football/premier-league/articles/todos-los-goles-manchester-city-vs-hull-city-premier-league-2026-12-19": {
+        "intentos": 1,
+        "ultimo": "2026-12-19T21:15:59.493343+00:00",
+        "motivo": "http_fuente",
+        "via": 3,
+        "detalle": "HTTP 403"
+      },
+      "https://www.infobae.com/colombia/deportes/2026/12/19/cuando-arrancaria-la-temporada-2027-del-futbol-colombiano-estas-serian-las-fechas-de-inicio-de-la-liga-betplay-y-superliga/": {
+        "intentos": 1,
+        "ultimo": "2026-12-19T21:16:01.433592+00:00",
+        "motivo": "validacion",
+        "via": 3
       }
     },
     "ultima_ejecucion": {
-      "fecha": "2026-12-19T21:14:51.611909+00:00",
-      "revisados": 12,
-      "generados": 6,
+      "fecha": "2026-12-19T21:16:01.816883+00:00",
+      "revisados": 3,
+      "generados": 0,
       "descartes": {
-        "http_fuente": 5,
-        "sin_texto": 1
+        "http_fuente": 1,
+        "copia_literal": 1
       },
-      "en_espera_omitidos": 1,
+      "en_espera_omitidos": 7,
       "segunda_pasada": {
-        "revisados": 0,
+        "revisados": 1,
         "generados": 0
       },
       "aplazados_segunda_pasada": 0,
@@ -1574,8 +1587,8 @@
         "revisados": 0,
         "generados": 0
       },
-      "imagenes_nuevas": 4,
-      "imagenes_revisadas": 11
+      "imagenes_nuevas": 2,
+      "imagenes_revisadas": 2
     },
     "fallos_imagen": {
       "https://www.dazn.com/es-ES/news/futbol/alineaciones-fc-barcelona-real-sociedad-once-inicial-banquillo-suplentes-hansi-flick-pellegrino-matarazzo-laliga-202627/katswgmnf2di1uqkkxcr0ldp0": {
@@ -1626,6 +1639,11 @@
       "https://www.sport.es/es/videos/barca/20261219/reencuentro-hector-fort-ex-companeros/137676950.shtml": {
         "intentos": 1,
         "ultimo": "2026-12-19T21:14:51.456040+00:00",
+        "via": 3
+      },
+      "https://www.beinsports.com/es-us/football/premier-league/articles/todos-los-goles-manchester-city-vs-hull-city-premier-league-2026-12-19": {
+        "intentos": 1,
+        "ultimo": "2026-12-19T21:16:01.816821+00:00",
         "via": 3
       }
     }
