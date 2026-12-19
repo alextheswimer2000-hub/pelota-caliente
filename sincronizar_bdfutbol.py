@@ -18,7 +18,10 @@ KEY = os.environ.get("BDFUTBOL_RAPIDAPI_KEY", "").strip()
 HOST = os.environ.get("BDFUTBOL_RAPIDAPI_HOST", "bdfutbol.p.rapidapi.com").strip()
 BASE = f"https://{HOST}"
 SEASON = os.environ.get("BDFUTBOL_SEASON", "2026")
-MAX_CALLS = 90
+# Tope por ejecución: una pasada completa usa ~24 llamadas (19 de partidos
+# el 2026-12-18 + 5 de RFEF). 40 protege la cuota Basic (100/mes) de una
+# paginación inesperada sin cortar la pasada normal.
+MAX_CALLS = 40
 # Las URLs de escudos se aprovechan solo cuando la propia API las incluye.
 LIMIT = 50
 COMPETITIONS = [
@@ -565,6 +568,14 @@ def probe_rfef_squad(published):
                 f"season={season_param}: {type(exc).__name__}: {exc}"[:300])
     print(f"AVISO sonda plantilla: {diag.get('errores')}")
 
+def _leaders_ya_importados(previous_payload):
+    """True si una ejecución anterior ya publicó stats de leaders RFEF."""
+    diag = (previous_payload or {}).get("diagnostico_rfef") or {}
+    leaders = diag.get("leaders") or {}
+    return any(isinstance(v, dict) and v.get("importado")
+               for v in leaders.values())
+
+
 def main():
     if not KEY:
         raise RuntimeError("Falta el secreto BDFUTBOL_RAPIDAPI_KEY en GitHub.")
@@ -577,6 +588,29 @@ def main():
     print(f"CALENDARIO BDFUTBOL · TEMPORADA {SEASON}-{str(int(SEASON)+1)[-2:]} · consulta completa")
     rows, errors, successful = [], [], []
     seen = set()
+
+    # Payload anterior: se lee antes de consultar nada para decidir el modo
+    # y para conservar calendario/fecha si esta pasada no obtiene datos.
+    output_path = Path("datos_futbol_espanol.json")
+    previous_payload = {}
+    if output_path.exists():
+        try:
+            loaded = json.loads(output_path.read_text(encoding="utf-8"))
+            previous_payload = loaded if isinstance(loaded, dict) else {}
+        except (OSError, json.JSONDecodeError):
+            print("AVISO: no se pudo leer el calendario anterior; se conserva el archivo sin sobrescribirlo.")
+            raise
+    previous = previous_payload.get("partidos", [])
+    if not isinstance(previous, list):
+        previous = []
+    # Modo ligero mientras las stats RFEF sigan sin poblar: solo
+    # clasificaciones + catálogo + leaders + sonda (~5 llamadas, segundos).
+    # Así la ejecución ocupa poco tiempo el grupo de concurrencia compartido
+    # con noticias/fútbol (publicar-datos-pelota-caliente) y gasta poca
+    # cuota; el calendario se conserva del JSON anterior. En cuanto una
+    # pasada importe leaders, la siguiente vuelve sola al modo completo.
+    modo_ligero = not _leaders_ya_importados(previous_payload)
+    DIAGNOSTICS["modo"] = "ligero_solo_rfef" if modo_ligero else "completo"
 
     quota_limited = False
     standings_ok = False
@@ -605,7 +639,13 @@ def main():
         print(f"AVISO: {errors[-1]}")
         if "429" in str(exc) or "límite de peticiones" in str(exc).casefold():
             quota_limited = True
-    for code, label in COMPETITIONS:
+    if modo_ligero and standings_ok:
+        DIAGNOSTICS["calendario"] = "omitido_en_modo_ligero_hasta_importar_leaders"
+        print("Modo ligero: se omite el calendario hasta importar las stats RFEF.")
+    elif quota_limited:
+        DIAGNOSTICS["calendario"] = "omitido_por_limite_de_cuota"
+        print("Cuota agotada en clasificaciones: no se gastan más llamadas en partidos.")
+    for code, label in ([] if (modo_ligero and standings_ok) or quota_limited else COMPETITIONS):
         competition_complete = False
         for start, end in windows:
             page = 1
@@ -647,15 +687,6 @@ def main():
             break
 
     # Conserva el calendario anterior cuando una competición no se pudo consultar.
-    previous = []
-    output_path = Path("datos_futbol_espanol.json")
-    if output_path.exists():
-        try:
-            previous_payload = json.loads(output_path.read_text(encoding="utf-8"))
-            previous = previous_payload.get("partidos", []) if isinstance(previous_payload, dict) else []
-        except (OSError, json.JSONDecodeError):
-            print("AVISO: no se pudo leer el calendario anterior; se conserva el archivo sin sobrescribirlo.")
-            raise
     merged = {}
     # El archivo es un histórico acumulado: nunca borramos temporadas anteriores
     # ni partidos que el plan Basic no permita volver a consultar.
@@ -669,8 +700,19 @@ def main():
         if key:
             merged[key] = item
     rows = sorted(merged.values(), key=lambda x: x.get("fecha") or "")
+    ahora = datetime.now(ZoneInfo("UTC")).isoformat()
+    hubo_datos = bool(standings_ok or successful)
+    estado = "ok" if hubo_datos and not errors else ("parcial" if hubo_datos else "sin_datos")
+    DIAGNOSTICS["estado"] = estado
+    DIAGNOSTICS["ultimo_intento"] = ahora
+    DIAGNOSTICS["peticiones_realizadas"] = calls
     output = {
-        "ultima_actualizacion": datetime.now(ZoneInfo("UTC")).isoformat(),
+        # Solo avanza si esta pasada obtuvo datos; si no, se conserva la
+        # fecha real de los datos y el intento queda en ultimo_intento.
+        "ultima_actualizacion": ahora if hubo_datos else (
+            previous_payload.get("ultima_actualizacion") or ahora),
+        "ultimo_intento": ahora,
+        "estado": estado,
         "proveedor": "BDFutbol vía RapidAPI",
         "temporada": SEASON,
         "anio_calendario_consultado": calendar_year,
@@ -681,17 +723,21 @@ def main():
         "errores": errors,
         "partidos": rows,
     }
-    DIAGNOSTICS["ultima_actualizacion"] = datetime.now(ZoneInfo("UTC")).isoformat()
-    DIAGNOSTICS["peticiones_realizadas"] = calls
     output_path.write_text(json.dumps(output, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"BDFutbol: {len(rows)} partidos; {calls} peticiones; {len(successful)} competiciones.")
     print(f"DIAGNÓSTICO RFEF: {DIAGNOSTICS}")
-    if not successful and not standings_ok:
-        raise RuntimeError("No se pudo consultar ninguna competición española.")
-    if not successful:
+    if not hubo_datos:
+        # NO salir con error tras escribir el JSON: el paso de guardado del
+        # workflow no lleva `if: always()` y no podemos editar workflows
+        # (la integración de GitHub devuelve 403 en .github/workflows/*).
+        # Salir con error aquí era justo lo que impedía publicar el
+        # diagnóstico cuando todo fallaba (p. ej. cuota RapidAPI agotada).
+        # El fallo queda visible en estado/errores del JSON y como
+        # anotación de error en el log de Actions.
+        print("::error::BDFutbol sin datos en esta pasada; diagnóstico publicado en datos_futbol_espanol.json (estado=sin_datos).")
+    elif not successful:
         # Las clasificaciones RFEF y el diagnóstico sí se publicaron; el
-        # JSON conserva los partidos anteriores. No tumbar el workflow:
-        # el fallo de partidos queda en "errores" del propio JSON.
+        # JSON conserva los partidos anteriores.
         print("AVISO: sin partidos nuevos; se publica el diagnóstico RFEF.")
 
 
