@@ -1,10 +1,14 @@
-const CACHE_NAME = "pelota-caliente-v32";
+const CACHE_NAME = "pelota-caliente-v33";
 /* Precache minimo: solo la portada y lo imprescindible para abrirla sin red.
    El resto de paginas se guarda en cache al visitarlas (navegacion network-first),
    para no descargar juegos enteros en la primera visita desde el movil. */
 const APP_SHELL = [
   "./",
   "./404.html",
+  /* Marcadores es la segunda pagina de la casa (42 KB): precachearla
+     hace que sin red abra marcadores de verdad y no la portada. Los
+     juegos siguen fuera a proposito (130-460 KB cada uno). */
+  "./marcadores.html",
   "./manifest.json",
   "./icon.svg",
   "./cookie-consent.js",
@@ -19,8 +23,9 @@ const APP_SHELL = [
   "./supabase-guard.js",
   /* El agente IA se carga en idle en las paginas principales: precachearlo
      (unos 8 KB entre JS y CSS) evita dos peticiones en cada visita. Los
-     iconos PNG no entran: hoy son texto base64 (~189 KB entre los dos) y
-     no deben ocupar cache hasta que sean PNG binario real. */
+     iconos PNG no entran: hoy son texto base64 (~189 KB entre los dos)
+     y no deben ocupar cache hasta que sean PNG binario real; hasta
+     entonces manifest/apple-touch/og apuntan al icon.svg valido. */
   "./agente-ia.js",
   "./agente-ia.css"
 ];

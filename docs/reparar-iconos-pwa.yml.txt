@@ -8,6 +8,10 @@
 # icon-192.png e icon-512.png de texto base64 a PNG binario real.
 # Alternativa: dar permiso Workflows (read/write) a la app Muse en
 # Settings > Applications y pedir que lo suba Muse.
+# DESPUES de que los PNG sean binario real: devolver las referencias
+# que la tanda 136 paso al icon.svg (manifest icons 192/512/maskable,
+# apple-touch-icon en las 21 paginas y og/twitter image a icon-512.png
+# con og:image:type image/png) y subir la version del SW.
 #
 name: Reparar iconos PWA (PNG binario)
 

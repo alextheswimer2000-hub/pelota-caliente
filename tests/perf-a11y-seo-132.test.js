@@ -12,7 +12,7 @@ const assert = require("assert");
 const read = (name) => fs.readFileSync(name, "utf8");
 
 const sw = read("sw.js");
-assert(sw.includes('CACHE_NAME = "pelota-caliente-v32"'), "SW v32");
+assert(sw.includes('CACHE_NAME = "pelota-caliente-v33"'), "SW v33 (subido en la tanda 136)");
 assert(sw.includes("MAX_CACHE_ENTRIES = 140"), "poda de cache con tope");
 assert(sw.includes("PROTECTED_PATHS"), "poda protege app shell y datos");
 assert(sw.includes("trimCache"), "SW poda la cache runtime");
