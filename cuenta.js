@@ -172,22 +172,27 @@ header .brand,header.top .brand,.topbar .topbrand,main>.top .brand{flex:0 1 auto
       resolveReady(null);
       return null;
     }
-    let username = null;
-    let avatar = null;
-    let favoriteIds = [];
-    try {
-      const { data } = await client
-        .from("profiles")
+    /* Perfiles, puntos y monedas no dependen entre sí: pedirlos en
+       paralelo (antes eran 3 esperas en serie y el chip tardaba el
+       triple en pintar username/avatar/puntos). Los escudos van
+       después porque necesitan los ids favoritos del perfil, y se
+       repinta solo si cambian. */
+    const safe = (promise) => promise.then((r) => r?.data ?? null).catch(() => null);
+    const [profile, wallet, basket] = await Promise.all([
+      safe(client.from("profiles")
         .select("username,avatar_choice,favorite_team_ids,favorite_team_id")
-        .eq("id", user.id)
-        .maybeSingle();
-      username = data?.username || null;
-      avatar = data?.avatar_choice || null;
-      favoriteIds = Array.isArray(data?.favorite_team_ids) && data.favorite_team_ids.length
-        ? data.favorite_team_ids
-        : data?.favorite_team_id ? [data.favorite_team_id] : [];
-    } catch (e) { /* se usa el respaldo de metadatos */ }
+        .eq("id", user.id).maybeSingle()),
+      safe(client.from("user_point_wallets")
+        .select("points").eq("user_id", user.id).maybeSingle()),
+      safe(client.from("basketball_profiles")
+        .select("coins").eq("user_id", user.id).maybeSingle()),
+    ]);
     if (token !== identityToken) return identity; // la sesión cambió en vuelo
+    let username = profile?.username || null;
+    let avatar = profile?.avatar_choice || null;
+    let favoriteIds = Array.isArray(profile?.favorite_team_ids) && profile.favorite_team_ids.length
+      ? profile.favorite_team_ids
+      : profile?.favorite_team_id ? [profile.favorite_team_id] : [];
     if (!username || !USERNAME_RE.test(String(username).trim())) {
       const meta = user.user_metadata || {};
       const candidate = String(meta.username || meta.display_name || "").trim();
@@ -199,28 +204,10 @@ header .brand,header.top .brand,.topbar .topbrand,main>.top .brand{flex:0 1 auto
     }
     /* El saldo anterior solo se conserva si es del mismo usuario:
        heredar el de otra sesión enseñaba puntos ajenos al cambiar. */
-    let points = identity?.id === user.id ? identity.points : 0;
-    let coins = identity?.id === user.id ? identity.coins : null;
-    try {
-      const { data } = await client
-        .from("user_point_wallets")
-        .select("points")
-        .eq("user_id", user.id)
-        .maybeSingle();
-      if (data) points = Number(data.points) || 0;
-    } catch (e) { /* saldo no disponible todavía */ }
-    if (token !== identityToken) return identity;
-    try {
-      const { data } = await client
-        .from("basketball_profiles")
-        .select("coins")
-        .eq("user_id", user.id)
-        .maybeSingle();
-      if (data) coins = Number(data.coins) || 0;
-    } catch (e) { /* sin perfil de Basket todavía */ }
-    if (token !== identityToken) return identity;
-    /* Escudos favoritos: ids de profiles (o respaldo local de Equipos) ->
-       logo_url de career_clubs, en el orden elegido. */
+    const points = wallet ? Number(wallet.points) || 0
+      : identity?.id === user.id ? identity.points : 0;
+    const coins = basket ? Number(basket.coins) || 0
+      : identity?.id === user.id ? identity.coins : null;
     let favoriteCrests = identity?.id === user.id ? identity.favoriteCrests || [] : [];
     if (!favoriteIds.length) {
       try {
@@ -233,23 +220,27 @@ header .brand,header.top .brand,.topbar .topbrand,main>.top .brand{flex:0 1 auto
       } catch (e) { /* sin respaldo local */ }
     }
     favoriteIds = [...new Set(favoriteIds.filter((x) => typeof x === "string"))].slice(0, 5);
-    if (favoriteIds.length) {
-      try {
-        const { data } = await client
-          .from("career_clubs")
-          .select("id,name,logo_url")
-          .in("id", favoriteIds)
-          .eq("active", true);
-        if (Array.isArray(data))
-          favoriteCrests = favoriteIds
-            .map((id) => data.find((t) => t.id === id))
-            .filter(Boolean); /* también sin logo: iniciales enlazadas */
-      } catch (e) { /* escudos no disponibles todavía */ }
-    } else favoriteCrests = [];
-    if (token !== identityToken) return identity;
+    /* Pintar ya username/avatar/puntos sin esperar a los escudos. */
     identity = { id: user.id, username, avatar, points, coins, favoriteCrests };
     identityLoadedAt = Date.now();
     paintIdentity();
+    if (favoriteIds.length) {
+      const clubs = await safe(client.from("career_clubs")
+        .select("id,name,logo_url").in("id", favoriteIds).eq("active", true));
+      if (token !== identityToken) return identity;
+      if (Array.isArray(clubs)) {
+        const next = favoriteIds.map((id) => clubs.find((t) => t.id === id)).filter(Boolean);
+        if (JSON.stringify(next.map((t) => t.id + "|" + (t.logo_url || ""))) !== JSON.stringify(favoriteCrests.map((t) => t.id + "|" + (t.logo_url || "")))) {
+          favoriteCrests = next;
+          identity = { ...identity, favoriteCrests };
+          paintIdentity();
+        }
+      }
+    } else if (favoriteCrests.length) {
+      favoriteCrests = [];
+      identity = { ...identity, favoriteCrests };
+      paintIdentity();
+    }
     window.dispatchEvent(new CustomEvent("pelota:identidad", { detail: { ...identity } }));
     resolveReady(identity);
     syncMetadata(user, username, avatar);
