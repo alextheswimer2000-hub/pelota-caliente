@@ -19,7 +19,8 @@
     .pc-cookie-actions{display:flex;flex-wrap:wrap;gap:8px}
     .pc-cookie-actions button,.pc-cookie-settings-trigger{border:1px solid #566176;border-radius:7px;padding:10px 13px;background:#202a3a;color:#fff;font-weight:700;cursor:pointer}
     .pc-cookie-actions button.primary{background:#ffbf47;color:#171717;border-color:#ffbf47}
-    .pc-cookie-settings-trigger{position:fixed;z-index:99998;bottom:12px;right:12px;font-size:11px;padding:8px 10px}
+    .pc-cookie-settings-trigger{position:fixed;z-index:99998;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));min-height:44px;font-size:11px;padding:10px 12px}
+    @media(max-width:820px){.pc-cookie-settings-trigger{bottom:calc(84px + env(safe-area-inset-bottom))}}
     #pc-cookie-settings label{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid #30394a}
     #pc-cookie-settings input{accent-color:#ffbf47;margin-top:4px}
     #pc-cookie-settings small{display:block;color:#aab4c4}
@@ -47,6 +48,7 @@
   }
   function closePanel(){document.getElementById("pc-cookie-banner")?.remove();document.getElementById("pc-cookie-settings")?.remove();}
   function openSettings(){
+    const returnFocus=document.activeElement;
     closePanel();
     const panel=node("section",{id:"pc-cookie-settings","aria-label":"Configurar cookies","role":"dialog","aria-modal":"true"});
     panel.append(node("h2",{},"Configurar preferencias"));
@@ -70,12 +72,18 @@
     const reject=node("button",{type:"button"},"Rechazar opcionales");
     reject.addEventListener("click",()=>save({necessary:true,analytics:false,advertising:false}));
     actions.append(saveBtn,reject);panel.append(actions);document.body.appendChild(panel);
+    /* Escape cierra sin guardar y devuelve el foco a quien lo abrio. */
+    panel.addEventListener("keydown",(event)=>{
+      if(event.key!=="Escape")return;
+      closePanel();
+      if(returnFocus&&document.contains(returnFocus))returnFocus.focus({preventScroll:true});
+    });
     saveBtn.focus();
   }
   function render(){
     closePanel();legalLinks();settingsButton();
     if(consent)return;
-    const banner=node("section",{id:"pc-cookie-banner","aria-label":"Aviso de cookies","role":"dialog","aria-modal":"true"});
+    const banner=node("section",{id:"pc-cookie-banner","aria-label":"Aviso de cookies","role":"region"});
     banner.append(node("h2",{},"Tu privacidad importa"));
     banner.append(node("p",{},"Usamos almacenamiento técnico necesario para que funcionen la web y tus preferencias. Las tecnologías opcionales de analítica y publicidad permanecen desactivadas salvo que las aceptes. Puedes consultar la "));
     const p=banner.querySelector("p");const a=node("a",{href:"./politica-cookies.html"},"Política de cookies");p.append(a,node("span",{}," y cambiar tu elección cuando quieras."));

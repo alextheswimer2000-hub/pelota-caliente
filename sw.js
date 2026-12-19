@@ -1,4 +1,4 @@
-const CACHE_NAME = "pelota-caliente-v30";
+const CACHE_NAME = "pelota-caliente-v31";
 /* Precache minimo: solo la portada y lo imprescindible para abrirla sin red.
    El resto de paginas se guarda en cache al visitarlas (navegacion network-first),
    para no descargar juegos enteros en la primera visita desde el movil. */
@@ -46,6 +46,23 @@ const STALE_WHILE_REVALIDATE = new Set([
   "datos_clasificaciones.json",
   "cola_editorial.json"
 ]);
+/* Ventanas de frescura sin red (segun la cabecera Date de la copia):
+   - Datos lentos: si la copia tiene menos de 3 min no se refresca en
+     segundo plano. Navegar portada -> marcadores pedia noticias.json
+     (317 KB) dos veces seguidas; los bots publican cada ~15 min, asi
+     que 3 min no se nota y ahorra red y bateria en cada salto.
+   - Calendarios grandes (datos_deportivos 2,1 MB + espanol 339 KB):
+     Calendario los pide en cada visita y Marcadores como respaldo.
+     El JSON estatico se sincroniza cada hora y el directo de hoy lo
+     corrige la Edge Function cada 10 s, asi que servir la copia de
+     menos de 30 min sin bajar 2,4 MB es seguro. Marcadores y
+     proximos NO entran: siguen network-first siempre. */
+const SLOW_DATA_FRESH_MS = 3 * 60 * 1000;
+const BIG_CALENDAR = new Set([
+  "datos_deportivos.json",
+  "datos_futbol_espanol.json"
+]);
+const BIG_CALENDAR_FRESH_MS = 30 * 60 * 1000;
 /* Cada JSON tiene una forma distinta: si no hay red ni cache, responder
    con la forma que la pagina espera evita errores en cadena y permite
    pintar el estado vacio en vez de romper la seccion. */
@@ -91,7 +108,17 @@ function cacheAgeMs(response) {
    primera visita a una pagina caia a la portada (y los datos a un 503)
    aunque la respuesta estuviera a punto de llegar. */
 async function networkFirst(event, request, key, timeoutMs) {
-  const network = fetch(request).then((response) => storeResponse(key, response));
+  /* Navigation preload: el navegador ya lanzo la peticion de la pagina
+     en paralelo al arranque del SW; reutilizarla quita ese arranque
+     del camino critico de cada navegacion. Si no hay preload (o
+     falla), se pide a red como siempre. */
+  const network = (async () => {
+    if (request.mode === "navigate" && event.preloadResponse) {
+      const preloaded = await event.preloadResponse.catch(() => null);
+      if (preloaded) return storeResponse(key, preloaded);
+    }
+    return fetch(request).then((response) => storeResponse(key, response));
+  })();
   event.waitUntil(network.catch(() => null));
   const cached = await caches.match(key);
   let timer;
@@ -119,7 +146,13 @@ self.addEventListener("install", (event) => {
 });
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys()
+    (async () => {
+      if (self.registration.navigationPreload) {
+        try { await self.registration.navigationPreload.enable(); }
+        catch (error) { /* sin preload se sigue igual */ }
+      }
+    })()
+      .then(() => caches.keys())
       .then((keys) => Promise.all(
         keys
           .filter((key) => key.startsWith("pelota-caliente-") && key !== CACHE_NAME)
@@ -140,11 +173,24 @@ self.addEventListener("fetch", (event) => {
     if (STALE_WHILE_REVALIDATE.has(url.pathname.split("/").pop())) {
       event.respondWith((async () => {
         const cached = await caches.match(key);
+        if (cached && cacheAgeMs(cached) < SLOW_DATA_FRESH_MS) return cached;
         const refresh = fetch(request)
           .then((response) => storeResponse(key, response))
           .catch(() => null);
         event.waitUntil(refresh);
         return cached || (await refresh) || unavailableJson(url.pathname);
+      })());
+      return;
+    }
+    if (BIG_CALENDAR.has(url.pathname.split("/").pop())) {
+      event.respondWith((async () => {
+        const cached = await caches.match(key);
+        if (cached && cacheAgeMs(cached) < BIG_CALENDAR_FRESH_MS) {
+          return cached;
+        }
+        return networkFirst(event, request, key, 1500).catch(async () =>
+          (await caches.match(key)) || unavailableJson(url.pathname)
+        );
       })());
       return;
     }
