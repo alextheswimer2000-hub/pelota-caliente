@@ -1,4 +1,4 @@
-const CACHE_NAME = "pelota-caliente-v41";
+const CACHE_NAME = "pelota-caliente-v42";
 /* Precache minimo: solo la portada y lo imprescindible para abrirla sin red.
    El resto de paginas se guarda en cache al visitarlas (navegacion network-first),
    para no descargar juegos enteros en la primera visita desde el movil. */
@@ -12,6 +12,7 @@ const APP_SHELL = [
   "./manifest.json",
   "./icon.svg",
   "./cookie-consent.js",
+  "./visitas.js",
   "./accesibilidad.css",
   "./navegacion.css",
   "./barra-inferior.css",
