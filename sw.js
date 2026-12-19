@@ -1,10 +1,11 @@
-const CACHE_NAME = "pelota-caliente-v23";
+const CACHE_NAME = "pelota-caliente-v24";
 /* Precache minimo: solo la portada y lo imprescindible para abrirla sin red.
    El resto de paginas se guarda en cache al visitarlas (navegacion network-first),
    para no descargar juegos enteros en la primera visita desde el movil. */
 const APP_SHELL = [
   "./",
   "./404.html",
+  "./offline.html",
   "./manifest.json",
   "./icon.svg",
   "./cookie-consent.js",
@@ -136,6 +137,7 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(
       networkFirst(event, request, request, 2000).catch(async () =>
         (await caches.match(request)) ||
+        (await caches.match("./offline.html")) ||
         (await caches.match("./")) ||
         Response.error()
       )
