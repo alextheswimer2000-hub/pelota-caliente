@@ -46,7 +46,11 @@
     const b=node("button",{id:"pc-cookie-settings-trigger",type:"button",class:"pc-cookie-settings-trigger"},"Preferencias de cookies");
     b.addEventListener("click",openSettings);document.body.appendChild(b);
   }
-  function closePanel(){document.getElementById("pc-cookie-banner")?.remove();document.getElementById("pc-cookie-settings")?.remove();}
+  let settingsKeyHandler=null;
+  function closePanel(){
+    if(settingsKeyHandler){document.removeEventListener("keydown",settingsKeyHandler,true);settingsKeyHandler=null;}
+    document.getElementById("pc-cookie-banner")?.remove();document.getElementById("pc-cookie-settings")?.remove();
+  }
   function openSettings(){
     const returnFocus=document.activeElement;
     closePanel();
@@ -72,12 +76,26 @@
     const reject=node("button",{type:"button"},"Rechazar opcionales");
     reject.addEventListener("click",()=>save({necessary:true,analytics:false,advertising:false}));
     actions.append(saveBtn,reject);panel.append(actions);document.body.appendChild(panel);
-    /* Escape cierra sin guardar y devuelve el foco a quien lo abrio. */
-    panel.addEventListener("keydown",(event)=>{
-      if(event.key!=="Escape")return;
-      closePanel();
-      if(returnFocus&&document.contains(returnFocus))returnFocus.focus({preventScroll:true});
-    });
+    /* Dialogo modal de verdad: Escape cierra sin guardar y devuelve
+       el foco a quien lo abrio, y Tab no escapa a la pagina tapada
+       (aria-modal sin trampa dejaba tabular por detras del panel).
+       Escucha en document en captura: funciona aunque el foco haya
+       salido del panel, y closePanel la retira siempre. */
+    settingsKeyHandler=(event)=>{
+      if(event.key!=="Escape"&&event.key!=="Tab")return;
+      if(event.key==="Escape"){
+        closePanel();
+        if(returnFocus&&document.contains(returnFocus))returnFocus.focus({preventScroll:true});
+        return;
+      }
+      const items=[...panel.querySelectorAll("button:not([disabled]),input:not([disabled]),a[href]")];
+      if(!items.length)return;
+      const first=items[0],last=items[items.length-1];
+      if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus({preventScroll:true});}
+      else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus({preventScroll:true});}
+      else if(!panel.contains(document.activeElement)){event.preventDefault();first.focus({preventScroll:true});}
+    };
+    document.addEventListener("keydown",settingsKeyHandler,true);
     saveBtn.focus();
   }
   function render(){

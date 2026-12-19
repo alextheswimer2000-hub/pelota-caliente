@@ -77,7 +77,7 @@ main{max-width:1120px;margin:auto;padding:27px 20px 60px}.hero{padding:27px;bord
 </section>
 <div class="section-title"><h2>Rendimiento del equipo</h2><span class="pill" id="position">POSICIÓN —</span></div>
 <div class="cards" id="teamStats"><div class="stat"><small>PARTIDOS</small><strong>—</strong></div><div class="stat"><small>VICTORIAS</small><strong>—</strong></div><div class="stat"><small>GOLES A FAVOR</small><strong>—</strong></div><div class="stat"><small>PUNTOS</small><strong>—</strong></div></div>
-<section class="history-panel" id="historicalStandingsPanel" aria-labelledby="historicalStandingsTitle" hidden><div class="section-title"><h2 id="historicalStandingsTitle">Historial de clasificación</h2><small id="historicalStandingsCount">TEMPORADAS ANTERIORES</small></div><div class="history-table-wrap"><table class="history-table"><thead><tr><th>TEMPORADA</th><th class="num">POS.</th><th class="num">PJ</th><th class="num">V-E-D</th><th class="num">GF-GC</th><th class="num">DG</th><th class="num">PTS</th></tr></thead><tbody id="historicalStandingsBody"><tr><td colspan="7" class="empty">Consultando temporadas anteriores…</td></tr></tbody></table></div><p class="history-note">Solo se muestran clasificaciones de temporadas anteriores almacenadas en la base de datos. La posición de la temporada en curso aparece en el bloque de rendimiento superior.</p></section>
+<section class="history-panel" id="historicalStandingsPanel" aria-labelledby="historicalStandingsTitle" hidden><div class="section-title"><h2 id="historicalStandingsTitle">Historial de clasificación</h2><small id="historicalStandingsCount">TEMPORADAS ANTERIORES</small></div><div class="history-table-wrap"><table class="history-table"><thead><tr><th scope="col">TEMPORADA</th><th scope="col" class="num">POS.</th><th scope="col" class="num">PJ</th><th scope="col" class="num">V-E-D</th><th scope="col" class="num">GF-GC</th><th scope="col" class="num">DG</th><th scope="col" class="num">PTS</th></tr></thead><tbody id="historicalStandingsBody"><tr><td colspan="7" class="empty">Consultando temporadas anteriores…</td></tr></tbody></table></div><p class="history-note">Solo se muestran clasificaciones de temporadas anteriores almacenadas en la base de datos. La posición de la temporada en curso aparece en el bloque de rendimiento superior.</p></section>
 <div class="section-title"><h2>Partido a partido</h2><small id="matchCount">Historial de equipo</small></div>
 <div class="match-history" id="matchHistory"><div class="match-empty">Cargando resultados y estadísticas de los encuentros…</div></div>
 <div class="section-title"><h2>Jugadores y estadísticas</h2><small id="rosterCount">Plantilla en preparación</small></div>
@@ -87,7 +87,7 @@ main{max-width:1120px;margin:auto;padding:27px 20px 60px}.hero{padding:27px;bord
  <select id="sortPlayers" aria-label="Ordenar futbolistas"><option value="goals">Ordenar: goles</option><option value="assists">Ordenar: asistencias</option><option value="minutes">Ordenar: minutos</option><option value="appearances">Ordenar: partidos</option><option value="average_rating">Ordenar: valoración</option><option value="name">Ordenar: nombre</option></select>
 </div>
 <div class="leaders" id="leaders"></div>
-<div class="panel"><div class="table-wrap"><table><thead><tr><th>JUGADOR</th><th class="num">PJ</th><th class="num">MIN</th><th class="num">GOL</th><th class="num">ASI</th><th class="num">TA</th><th class="num">TR</th><th class="num">TIROS</th><th class="num">A PUERTA</th><th class="num">xG</th><th class="num">xA</th><th class="num">VAL.</th></tr></thead><tbody id="playersBody"><tr><td colspan="12" class="empty">Cargando estadísticas disponibles…</td></tr></tbody></table></div></div>
+<div class="panel"><div class="table-wrap"><table><thead><tr><th scope="col">JUGADOR</th><th scope="col" class="num">PJ</th><th scope="col" class="num">MIN</th><th scope="col" class="num">GOL</th><th scope="col" class="num">ASI</th><th scope="col" class="num">TA</th><th scope="col" class="num">TR</th><th scope="col" class="num">TIROS</th><th scope="col" class="num">A PUERTA</th><th scope="col" class="num">xG</th><th scope="col" class="num">xA</th><th scope="col" class="num">VAL.</th></tr></thead><tbody id="playersBody"><tr><td colspan="12" class="empty">Cargando estadísticas disponibles…</td></tr></tbody></table></div></div>
 <p class="source" id="sourceNote">Las cifras se muestran únicamente cuando el proveedor las facilita. Los datos no disponibles aparecen como «—»; no se estiman ni se inventan.</p>
 <div class="status" id="status" role="status">Conectando con la base de datos deportiva…</div>
 </main>
@@ -316,6 +316,21 @@ async function init(){
  if(md)md.content="Clasificación, rendimiento y estadísticas de los futbolistas de "+club.name+" en Pelota Caliente.";
  const og=document.querySelector('meta[property="og:title"]');
  if(og)og.content=document.title;
+ /* Canonical y og:url con el id: sin esto todas las fichas se
+    canonicalizaban a la pagina generica y el buscador no podia
+    indexar cada equipo por separado. Solo el id validado; el
+    resto de parametros (comp) no entra en la URL canonica. */
+ const canonicalUrl=location.origin+location.pathname+"?id="+encodeURIComponent(id);
+ const canonical=document.querySelector('link[rel="canonical"]');
+ if(canonical)canonical.href=canonicalUrl;
+ const ogUrl=document.querySelector('meta[property="og:url"]');
+ if(ogUrl)ogUrl.content=canonicalUrl;
+ const ogDesc=document.querySelector('meta[property="og:description"]');
+ if(ogDesc&&md)ogDesc.content=md.content;
+ const twTitle=document.querySelector('meta[name="twitter:title"]');
+ if(twTitle)twTitle.content=document.title;
+ const twDesc=document.querySelector('meta[name="twitter:description"]');
+ if(twDesc&&md)twDesc.content=md.content;
  $("clubMeta").textContent=[club.country_code,club.stadium,club.founded?"Fundado en "+club.founded:null].filter(Boolean).join(" · ")||"Ficha del club";
  const linkRes=await db.from("career_club_competitions").select("competition_slug,season,group_name").eq("club_id",club.id).order("season",{ascending:false});
  if(linkRes.error)throw linkRes.error;links=linkRes.data||[];
@@ -331,4 +346,5 @@ init().catch(showError);
 </script>
 <script defer src="./cookie-consent.js"></script><script defer src="./integraciones-futuras.js"></script><script defer src="./community-points.js"></script>
 <footer class="pc-legal-footer" style="padding:24px;text-align:center;font-size:14px"><a href="aviso-legal.html">Aviso legal</a> · <a href="politica-privacidad.html">Política de privacidad</a> · <a href="politica-cookies.html">Política de cookies</a></footer><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}</script>
+<script src="./navegacion.js"></script>
 </body></html>

@@ -200,7 +200,7 @@ img:not([src]),img[src=""]{visibility:hidden}
   :root{color-scheme:light}
   body{background:#fff!important;color:#111!important}
   header,nav,footer,#pcSiteNav,#pcDrawer,#pcDrawerBackdrop,#pcDrawerBtn,
-  .pc-skip,.skip-link{display:none!important}
+  .pc-skip,.skip-link,#pc-update-toast{display:none!important}
   main{max-width:none!important;padding:0!important}
   a{color:#111!important;text-decoration:underline}
   img{max-width:100%!important}
@@ -264,4 +264,22 @@ p a,li a{overflow-wrap:anywhere}
    controles con min-height y era casi imposible de agarrar. */
 @media (pointer:coarse){
   input[type="range"]{min-height:44px}
+}
+
+/* --- Tanda rendimiento/PWA/a11y/SEO tras PR #167 --- */
+
+/* Cifras tabulares en tablas de datos: PJ, goles, puntos y minutos
+   alinean en columna y no bailan al actualizarse el directo. */
+table{font-variant-numeric:tabular-nums}
+
+/* Correos y telefonos largos (contacto) parten solo si no caben. */
+a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
+
+/* Pantallas lentas (tinta electronica y similares): sin desenfoques
+   ni animaciones que la pantalla no puede repintar. */
+@media (update:slow){
+  *,*::before,*::after{
+    animation:none!important;transition:none!important;
+    backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  }
 }
