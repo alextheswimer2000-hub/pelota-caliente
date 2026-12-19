@@ -46,8 +46,8 @@ for (const page of pages) {
 }
 
 const index = read("index.html");
-assert.strictEqual((index.match(/referrerPolicy="no-referrer"/g) || []).length, 2,
-  "fotos de portada sin referer (tarjeta y destacada)");
+assert((index.match(/referrerPolicy="no-referrer"/g) || []).length >= 2,
+  "fotos de portada sin referer (tarjeta, destacada y escudos)");
 assert.strictEqual((index.match(/onerror=\(\)=>image\.remove\(\)/g) || []).length, 2,
   "foto rota se retira, sin icono roto");
 

@@ -77,6 +77,13 @@ nav a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
   document.querySelectorAll('link[href^="./"]').forEach(function(l){
     l.href=base+l.getAttribute("href").slice(2);
   });
+  /* Si la primera visita a la casa es un enlace roto, la PWA y la
+     cache offline tambien deben instalarse desde aqui. */
+  if(typeof navigator!=="undefined"&&"serviceWorker" in navigator&&typeof window!=="undefined"){
+    window.addEventListener("load",function(){
+      navigator.serviceWorker.register(base+"sw.js").catch(function(){});
+    });
+  }
 })();
 </script>
 </body>
