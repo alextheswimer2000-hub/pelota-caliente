@@ -46,7 +46,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}button:not
 /* Reduce trabajo de pintura sin alterar el área interactiva del juego. */
 @media(max-width:700px){header{backdrop-filter:none;-webkit-backdrop-filter:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-</style><style id="pc-a11y">:focus-visible{outline:3px solid #19e3b1;outline-offset:2px}@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}</style><style id="pc-skip-link">.pc-skip{position:absolute;left:-9999px;top:0;z-index:2000;background:#19e3b1;color:#04120d;padding:12px 18px;font-weight:900;border-radius:0 0 12px 0}.pc-skip:focus{left:0}</style><link rel="stylesheet" href="./accesibilidad.css"></head>
+</style><style id="pc-a11y">:focus-visible{outline:3px solid #19e3b1;outline-offset:2px}@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}</style><style id="pc-skip-link">.pc-skip{position:absolute;left:-9999px;top:0;z-index:2000;background:#19e3b1;color:#04120d;padding:12px 18px;font-weight:900;border-radius:0 0 12px 0}.pc-skip:focus{left:0}</style><link rel="stylesheet" href="./accesibilidad.css"><link rel="stylesheet" href="./navegacion.css"></head>
 <body><a class="pc-skip" href="#contenido">Saltar al contenido</a>
 <header><div class="top"><div class="brand">PELOTA <b>CALIENTE</b> <span style="color:#8193aa">/ BASKET ARENA</span></div><div class="topright"><a class="back" href="./juegos.html">← ZONA DE JUEGOS</a><span data-pc-identity data-pc-coins></span><div class="wallet">🪙 <span id="coinsTop">0</span></div></div></div></header>
 <main id="contenido" tabindex="-1">
@@ -522,16 +522,7 @@ canvas.addEventListener('pointermove',e=>{
 },{passive:false});
 
 });
-</script><script defer src="./cookie-consent.js"></script><script defer src="./integraciones-futuras.js"></script><script defer src="./community-points.js"></script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}</script><style id="pc-drawer-style">
-#pcDrawerBtn{position:fixed;top:14px;left:14px;z-index:1200;width:48px;height:48px;border-radius:50%;border:1px solid #ffffff33;background:#0d1420e6;color:#fff;font-size:20px;cursor:pointer;backdrop-filter:blur(8px)}
-#pcDrawerBackdrop{position:fixed;inset:0;z-index:1201;background:#04070cd9;backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .25s}
-#pcDrawerBackdrop.open{opacity:1;pointer-events:auto}
-#pcDrawer{position:fixed;top:0;left:0;bottom:0;z-index:1202;width:min(320px,84vw);background:linear-gradient(180deg,#0a1220,#070d18);border-right:2px solid #19e3b1;transform:translateX(-105%);transition:transform .28s ease;padding:22px 0;overflow-y:auto}
-#pcDrawer.open{transform:none}
-#pcDrawer h3{margin:0 22px 16px;font-size:20px;color:#fff}
-#pcDrawer a{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;color:#e8eef7;font-size:17px;font-weight:700;text-decoration:none}
-#pcDrawer a:hover{background:#19e3b1;color:#04120d}
-</style>
+</script><script defer src="./cookie-consent.js"></script><script defer src="./integraciones-futuras.js"></script><script defer src="./community-points.js"></script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}</script>
 <button id="pcDrawerBtn" aria-expanded="false" aria-controls="pcDrawer" type="button" aria-label="Abrir menú">☰</button>
 <div id="pcDrawerBackdrop"></div>
 <nav id="pcDrawer" inert aria-label="Menú Pelota Caliente">
@@ -544,9 +535,5 @@ canvas.addEventListener('pointermove',e=>{
 <a href="./marcadores.html">Marcadores <span>⚽</span></a>
 <a href="./clasificaciones.html">Clasificaciones <span>🏆</span></a>
 </nav>
-<script>
-(function(){var b=document.getElementById("pcDrawerBtn"),d=document.getElementById("pcDrawer"),k=document.getElementById("pcDrawerBackdrop");
-function t(o){d.classList.toggle("open",o);k.classList.toggle("open",o);b.setAttribute("aria-expanded",o?"true":"false");if(o)d.removeAttribute("inert");else d.setAttribute("inert","")}
-b.addEventListener("click",function(){t(true)});k.addEventListener("click",function(){t(false)});document.addEventListener("keydown",function(e){if(e.key==="Escape")t(false)});})();
-</script>
+<script src="./navegacion.js"></script>
 <script defer src="./cuenta.js"></script><footer class="pc-legal-footer" style="padding:24px;text-align:center;font-size:14px"><a href="aviso-legal.html">Aviso legal</a> · <a href="politica-privacidad.html">Política de privacidad</a> · <a href="politica-cookies.html">Política de cookies</a></footer></body></html>
