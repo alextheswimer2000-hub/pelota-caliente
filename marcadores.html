@@ -38,7 +38,7 @@ main{max-width:1000px;margin:auto;padding:24px 16px 60px}.hero{padding:24px;bord
 .pc-md-news a{display:block;color:#ffda8b;padding:10px 0;border-top:1px solid #ffffff1a;text-decoration:none;font-weight:700}
 </style></head><body><a class="pc-skip" href="#contenido">Saltar al contenido</a>
 <header><div class="top"><div class="brand">PELOTA <b>CALIENTE</b> / MARCADORES</div><a class="back" href="./index.html">← PORTADA</a></div></header>
-<main id="contenido"><section class="hero"><div class="eyebrow">FÚTBOL · PARTIDOS Y RESULTADOS</div><h1>Marcadores en directo</h1><p>Consulta los encuentros de cada jornada. Desliza hacia los lados o utiliza las flechas para cambiar de día. Los partidos aparecen agrupados por competición y ordenados por hora.</p></section>
+<main id="contenido"><section class="hero"><div class="eyebrow">FÚTBOL · PARTIDOS Y RESULTADOS</div><h1>Marcadores en directo</h1><p>Consulta los encuentros de cada jornada. Desliza hacia los lados o utiliza las flechas para cambiar de día. Los partidos aparecen agrupados por competición: primero las de tus equipos favoritos y las ligas más importantes, ordenados por hora dentro de cada competición.</p></section>
 <div class="day-nav"><button id="prev" type="button" aria-label="Día anterior">‹</button><div class="day-current"><strong id="day-title">Hoy</strong><small id="day-subtitle">PARTIDOS DEL DÍA</small></div><button id="next" type="button" aria-label="Día siguiente">›</button></div>
 <div class="day-picker" id="day-picker" aria-label="Días cercanos"></div>
 <div class="toolbar"><span id="match-count">Cargando calendario…</span><button id="today" type="button">VOLVER A HOY</button></div>
@@ -214,6 +214,84 @@ function renderPicker(){
  const root=$("day-picker");root.replaceChildren();const base=new Date(selected);base.setHours(12,0,0,0);
  for(let i=-2;i<=4;i++){const d=new Date(base);d.setDate(base.getDate()+i);const b=document.createElement("button");b.type="button";b.className="day-chip"+(keyOf(d)===keyOf(selected)?" active":"");const strong=document.createElement("strong");strong.textContent=i===0?"HOY":fmtShort(d).split(" ")[0].toUpperCase();const small=document.createElement("small");small.textContent=fmtShort(d).replace(/^[^ ]+ /,"");b.append(strong,small);b.addEventListener("click",()=>choose(d));root.append(b)}
 }
+/* Orden de competiciones: favoritos del usuario > liga de su país > ligas famosas > resto > RFEF/desconocidas */
+const normText=s=>String(s||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+let favoriteTeamKeys=[],favoriteCountries=[],favoriteLeagueKeys=[];
+async function loadFavorites(){
+ try{
+  let ids=[];try{ids=JSON.parse(localStorage.getItem("pelota-caliente-favorite-teams")||"[]")}catch{}
+  if(!Array.isArray(ids)||!ids.length){const legacy=localStorage.getItem("pelota-caliente-favorite-team");if(legacy)ids=[legacy]}
+  ["pelota-caliente-favorite-leagues","pelota-caliente-ligas-favoritas"].forEach(k=>{try{const v=JSON.parse(localStorage.getItem(k)||"[]");if(Array.isArray(v))favoriteLeagueKeys.push(...v.map(normText).filter(Boolean))}catch{}});
+  ids=[...new Set(ids.filter(x=>typeof x==="string"&&x))].slice(0,20);
+  if(!ids.length)return;
+  const filter=ids.map(id=>'"'+id.replace(/"/g,"")+'"').join(",");
+  const url="https://dhqyayfjthubyauxfndv.supabase.co/rest/v1/career_clubs?id=in.("+encodeURIComponent(filter)+")&select=id,name,short_name,country_code&active=eq.true&limit=20";
+  const r=await fetch(url,{headers:{apikey:KEY,Authorization:"Bearer "+KEY}});
+  if(!r.ok)return;
+  const teams=await r.json();if(!Array.isArray(teams))return;
+  const byId=new Map(teams.map(t=>[String(t.id),t]));
+  ids.forEach(id=>{const t=byId.get(id);if(!t)return;
+   [t.name,t.short_name].forEach(n=>{const k=normTeam(n);if(k)favoriteTeamKeys.push(k)});
+   const c=String(t.country_code||"").toUpperCase();if(c&&!favoriteCountries.includes(c))favoriteCountries.push(c);});
+ }catch{}
+}
+const FAMOUS_LEAGUES=[
+ /la ?liga(?![ ]?2)|primera division|spanish first division/,            // LaLiga
+ /premier league/,                                                        // Premier League
+ /champions league/,                                                      // Champions
+ /^serie a$|italian serie a/,                                             // Serie A
+ /^bundesliga$|german bundesliga/,                                        // Bundesliga
+ /^ligue 1$|french ligue 1/,                                              // Ligue 1
+ /europa league/,
+ /copa del rey|spanish king/,
+ /spanish second division|segunda division|la ?liga ?2|hypermotion/,     // Segunda
+ /eredivisie/,
+ /primeira liga/,
+ /^championship$|english championship/,
+ /conference league/,
+ /liga profesional|primera division argentina|superliga argentina/,       // Argentina
+ /brasileirao|brazil.*serie a|serie a brasileira/,                         // Brasil
+ /liga mx|primera division de mexico/,                                    // México
+ /major league soccer|^mls$/,
+ /fa cup/,/coppa italia/,/dfb|german cup/,/coupe de france/,
+ /super lig|turkish/,/scottish premiership/,/jupiler|belgian (pro league|first division)/,
+ /austrian bundesliga/,/swiss super league/,/saudi pro league/,/j1 league/,/k league/,
+ /liga colombiana|primera a colombia/,/primera division de chile|liga de primera chile/,
+ /liga uruguaya|primera division uruguay/,/liga 1 peru/,/serie b/,/ligue 2/,/2\. bundesliga|bundesliga 2/,
+ /serie c/,/league one/,/league two/,/eerste divisie/,/segunda liga portugal|liga portugal 2/
+];
+const COUNTRY_LEAGUES={ESP:0,ES:0,ENG:1,EN:1,GB:1,ITA:3,IT:3,GER:4,DE:4,FRA:5,FR:5,POR:10,PT:10,NED:9,NL:9,ARG:13,AR:13,BRA:14,BR:14,MEX:15,MX:15,USA:16,US:16,TUR:20,TR:20,SCO:21,BEL:22,BE:22,AUT:23,AT:23,SUI:24,CH:24,SAU:25,SA:25,JPN:26,JP:26,KOR:27,KR:27,COL:28,CO:28,CHL:29,CL:29,URY:30,UY:30,PER:31,PE:31};
+const BOTTOM_LEAGUES=[/primera federacion|1st rfef/,/segunda federacion|2nd rfef/,/tercera federacion|3rd rfef/,/rfef/,/otras competiciones|^$/];
+function leagueRank(name,items){
+ const n=normText(name);
+ const famous=FAMOUS_LEAGUES.findIndex(rx=>rx.test(n));
+ const famousRank=famous<0?900:famous;
+ if(favoriteLeagueKeys.some(k=>k&&(n===k||n.includes(k)||k.includes(n))))return [0,0,famousRank];
+ let favIdx=-1;
+ if(favoriteTeamKeys.length)items.forEach(m=>{[getHome(m),getAway(m)].forEach(team=>{const k=normTeam(team);const i=favoriteTeamKeys.findIndex(f=>f===k||(f.length>=5&&k.length>=5&&(k.startsWith(f)||f.startsWith(k))));if(i>=0&&(favIdx<0||i<favIdx))favIdx=i})});
+ if(favIdx>=0)return [0,1+favIdx,famousRank];
+ const countryIdx=favoriteCountries.map(c=>COUNTRY_LEAGUES[c]).filter(i=>i!==undefined&&i===famous);
+ if(countryIdx.length)return [1,favoriteCountries.findIndex(c=>COUNTRY_LEAGUES[c]===famous),famousRank];
+ const bottom=BOTTOM_LEAGUES.findIndex(rx=>rx.test(n));
+ if(bottom>=0)return [4,bottom,famousRank];
+ if(famous>=0)return [2,famous,famousRank];
+ return [3,0,famousRank];
+}
+function canonicalLeague(name){
+ const n=normText(name);
+ if(/la ?liga(?![ ]?2)|primera division|spanish first division/.test(n))return "LaLiga";
+ if(/spanish second division|segunda division|la ?liga ?2|hypermotion/.test(n))return "Segunda División";
+ if(/champions league/.test(n))return "Champions League";
+ if(/europa league/.test(n))return "Europa League";
+ if(/conference league/.test(n))return "Conference League";
+ if(/copa del rey|spanish king/.test(n))return "Copa del Rey";
+ return name;
+}
+function compareLeagueGroups(a,b){
+ const ra=leagueRank(a[0],a[1]),rb=leagueRank(b[0],b[1]);
+ for(let i=0;i<3;i++){if(ra[i]!==rb[i])return ra[i]-rb[i]}
+ return a[0].localeCompare(b[0],"es");
+}
 function render(matches,source){
  $("day-title").textContent=fmtDay(selected);$("day-subtitle").textContent=keyOf(selected)===madridDate()?"PARTIDOS DE HOY":"JORNADA · "+keyOf(selected);
  $("match-count").textContent=matches.length+" "+(matches.length===1?"partido":"partidos");
@@ -221,9 +299,9 @@ function render(matches,source){
  const root=$("matches");root.replaceChildren();
  if(!matches.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="No hay partidos registrados para este día. Prueba a avanzar o retroceder una jornada.";root.append(empty);return}
  const groups=new Map();
- matches.forEach(m=>{const name=getLeague(m);if(!groups.has(name))groups.set(name,[]);groups.get(name).push(m)});
- [...groups.entries()].sort((a,b)=>a[0].localeCompare(b[0],"es")).forEach(([name,items])=>{
-  const section=document.createElement("section");section.className="league";const head=document.createElement("div");head.className="league-head";const title=document.createElement("strong");title.textContent=name.toLocaleUpperCase("es");const count=document.createElement("small");count.textContent=items.length+" "+(items.length===1?"PARTIDO":"PARTIDOS");head.append(title,count);section.append(head);
+ matches.forEach(m=>{const name=canonicalLeague(getLeague(m));if(!groups.has(name))groups.set(name,[]);groups.get(name).push(m)});
+ [...groups.entries()].sort(compareLeagueGroups).forEach(([name,items])=>{const isFavorite=leagueRank(name,items)[0]===0;
+  const section=document.createElement("section");section.className="league";const head=document.createElement("div");head.className="league-head";const title=document.createElement("strong");title.textContent=name.toLocaleUpperCase("es");const count=document.createElement("small");count.textContent=(isFavorite?"★ FAVORITA · ":"")+items.length+" "+(items.length===1?"PARTIDO":"PARTIDOS");head.append(title,count);section.append(head);
   items.sort((a,b)=>(Date.parse(getDate(a))||0)-(Date.parse(getDate(b))||0)).forEach(m=>section.append(card(m)));root.append(section);
  });
 }
@@ -250,9 +328,11 @@ function move(delta){const d=new Date(selected);d.setDate(d.getDate()+delta);cho
 $("prev").addEventListener("click",()=>move(-1));$("next").addEventListener("click",()=>move(1));$("today").addEventListener("click",()=>choose(parseDay(madridDate())));
 let touchX=0;document.addEventListener("touchstart",e=>{touchX=e.changedTouches[0]?.clientX||0},{passive:true});document.addEventListener("touchend",e=>{const dx=(e.changedTouches[0]?.clientX||0)-touchX;if(Math.abs(dx)>75)move(dx<0?1:-1)},{passive:true});
 async function init(){
+ const favoritesReady=Promise.race([loadFavorites(),new Promise(r=>setTimeout(r,2500))]);
  try{const slim=await fetch("./datos_marcadores.json");let slimOk=false;if(slim.ok){const js=await slim.json();const upd=Date.parse(js.ultima_actualizacion||"");if(!isNaN(upd)&&Date.now()-upd<48*3600*1000){schedule=js.partidos||[];scheduleUpdatedAt=js.ultima_actualizacion||"";slimOk=true;}}if(!slimOk){const [a,b]=await Promise.all([fetch("./datos_deportivos.json"),fetch("./datos_futbol_espanol.json")]);const ja=a.ok?await a.json():{},jb=b.ok?await b.json():{};schedule=[...(ja.partidos||[]),...(jb.partidos||[])];}buildCrestCatalog();scheduleReady=true}catch(e){console.warn("No se pudo cargar el calendario local",e)}
- await load();timer=window.setInterval(()=>{if(!document.hidden&&keyOf(selected)===madridDate())load()},60000);
+ await favoritesReady;await load();timer=window.setInterval(()=>{if(!document.hidden&&keyOf(selected)===madridDate())load()},60000);
 }
+window.addEventListener("storage",e=>{if(e.key&&e.key.startsWith("pelota-caliente-favorite")){favoriteTeamKeys=[];favoriteCountries=[];favoriteLeagueKeys=[];loadFavorites().then(()=>load())}});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&keyOf(selected)===madridDate())load()});
 init();
 })();
