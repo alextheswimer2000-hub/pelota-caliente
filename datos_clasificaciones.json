@@ -1,5 +1,5 @@
 {
-  "ultima_actualizacion": "2026-12-19T01:01:19.547399+00:00",
+  "ultima_actualizacion": "2026-12-19T01:09:35.043990+00:00",
   "proveedor": "Football-Data.org",
   "retraso": "Datos sujetos al retraso del plan gratuito.",
   "competiciones_consultadas": [
@@ -16,6 +16,7 @@
     "WC"
   ],
   "errores": [
+    "BL1 temporada 2025: HTTPError: 500 Server Error:  for url: https://api.football-data.org/v4/competitions/BL1/matches?season=2025&dateFrom=2026-01-01&dateTo=2027-12-31",
     "WC temporada 2025: HTTPError: 404 Client Error:  for url: https://api.football-data.org/v4/competitions/WC/matches?season=2025&dateFrom=2026-01-01&dateTo=2027-12-31",
     "EC temporada 2025: HTTPError: 404 Client Error:  for url: https://api.football-data.org/v4/competitions/EC/matches?season=2025&dateFrom=2026-01-01&dateTo=2027-12-31",
     "EC temporada 2026: HTTPError: 404 Client Error:  for url: https://api.football-data.org/v4/competitions/EC/matches?season=2026&dateFrom=2026-01-01&dateTo=2027-12-31"
@@ -1829,7 +1830,7 @@
       "tipo_tabla": "TOTAL",
       "posicion": 13,
       "equipo": "Le Mans FC",
-      "escudo": "https://crests.football-data.org/535.png",
+      "escudo": "https://upload.wikimedia.org/wikipedia/en/5/57/Le_Mans_FC_logo.svg",
       "jugados": 14,
       "ganados": 3,
       "empatados": 6,
