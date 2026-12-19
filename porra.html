@@ -232,9 +232,9 @@ async function load(){
 let porraMatches=[];
 function paintProgress(list){
  porraMatches=list||porraMatches;
- const box=document.getElementById("porraProgress");if(!box||!porraMatches.length)return;
+ const box=document.getElementById("porraProgress");if(!box)return;if(!porraMatches.length){box.hidden=true;return;}
  const done=porraMatches.filter(p=>myPreds[String(p.match_id)]).length;
- const next=porraMatches.find(p=>!myPreds[String(p.match_id)]);
+ const next=porraMatches.filter(p=>!myPreds[String(p.match_id)]).sort((a,b)=>new Date(a.kickoff)-new Date(b.kickoff))[0];
  const when=next?new Date(next.kickoff).toLocaleString("es-ES",{timeZone:"Europe/Madrid",weekday:"short",hour:"2-digit",minute:"2-digit"}):"";
  box.hidden=false;
  document.getElementById("porraProgressText").textContent=user
@@ -250,8 +250,8 @@ function paintCountdowns(){
  const now=new Date();
  document.querySelectorAll(".match .when").forEach(span=>{
   const kickoff=new Date(span.dataset.kickoff),card=span.closest(".match");
-  const mins=Math.round((kickoff-now)/60000);
-  if(mins<=0){
+  const msLeft=kickoff-now,mins=Math.ceil(msLeft/60000);
+  if(msLeft<=0){
    span.textContent=span.dataset.when+" · 🔒 cerrado";
    card.classList.add("closed");
    card.querySelectorAll("input,.save").forEach(el=>el.disabled=true);
@@ -271,9 +271,16 @@ let saveAllBusy=false;
 document.getElementById("saveAll").addEventListener("click",async()=>{
  if(saveAllBusy)return;
  const btn=document.getElementById("saveAll"),status=document.getElementById("saveAllStatus");
- const cards=[...document.querySelectorAll(".match")].filter(c=>c._save&&new Date(c._match.kickoff)>new Date()
-  &&[...c.querySelectorAll("input")].every(i=>/^\d{1,2}$/.test(i.value.trim())&&Number(i.value)<=15));
- if(!cards.length){status.textContent="Rellena al menos un resultado válido (0-15) y vuelve a intentarlo.";return;}
+ const cards=[...document.querySelectorAll(".match")].filter(c=>{
+  if(!c._save||new Date(c._match.kickoff)<=new Date())return false;
+  const [h,a]=c.querySelectorAll("input");
+  if(![h,a].every(i=>/^\d{1,2}$/.test(i.value.trim())&&Number(i.value)<=15))return false;
+  /* Solo nuevos o cambiados: reenviar los ya guardados gastaba RPC
+     y podia marcar error en tarjetas que estaban bien. */
+  const mine=myPreds[String(c._match.match_id)];
+  return !mine||mine.home_goals!==Number(h.value)||mine.away_goals!==Number(a.value);
+ });
+ if(!cards.length){status.textContent="No hay pronósticos nuevos o cambiados por guardar.";return;}
  saveAllBusy=true;btn.disabled=true;btn.setAttribute("aria-busy","true");status.textContent="Guardando "+cards.length+" pronóstico"+(cards.length===1?"":"s")+"…";
  let ok=0;
  /* En paralelo de 4 en 4: guardar 20 en serie tardaba segundos. */
@@ -304,10 +311,13 @@ function paintRanking(data){
  const medals=["🥇","🥈","🥉"];
  const me=data.findIndex(r=>myUsername&&publicName(r.username)===myUsername);
  const sum=document.getElementById("myRankSummary");
- if(sum)sum.textContent=me>=0?("⭐ Vas "+(me+1)+"º con "+(Number(data[me].points)||0)+" puntos ("+(Number(data[me].exact)||0)+" exactos) esta semana."):(user?"Aún no puntúas esta semana: deja tus pronósticos y a por el ranking.":"");
+ const myPos=me>=0?1+data.filter(r=>(Number(r.points)||0)>(Number(data[me].points)||0)).length:0;
+ if(sum)sum.textContent=me>=0?("⭐ Vas "+myPos+"º con "+(Number(data[me].points)||0)+" puntos ("+(Number(data[me].exact)||0)+" exactos) esta semana."):(user?"Aún no puntúas esta semana: deja tus pronósticos y a por el ranking.":"");
+ let pos=0,prevPts=null;
  document.getElementById("ranking").innerHTML=data.map((r,i)=>{
   const name=publicName(r.username),you=myUsername&&name===myUsername;
-  return `<div class="rank${you?" is-you":""}"><b class="pos">${medals[i]||(i+1)}</b><div><b>${esc(name)}${you?'<span class="you-chip">TÚ</span>':""}</b><small>${Number(r.exact)||0} exactos · ${Number(r.played)||0} partidos</small></div><span class="pts">${Number(r.points)||0} pts</span></div>`;
+  const pts=Number(r.points)||0;if(prevPts===null||pts!==prevPts){pos=i+1;prevPts=pts;}
+  return `<div class="rank${you?" is-you":""}"><b class="pos">${medals[pos-1]||pos}</b><div><b>${esc(name)}${you?'<span class="you-chip">TÚ</span>':""}</b><small>${Number(r.exact)||0} exactos · ${Number(r.played)||0} partidos</small></div><span class="pts">${Number(r.points)||0} pts</span></div>`;
  }).join("");
 }
 async function loadRanking(){

@@ -981,7 +981,7 @@ body.career-game-active #workspaceContent .squad-toolbar select{min-height:38px;
 .pc-streak-empty{margin-top:12px;color:#c5bdad;font-size:13px}
 </style><link rel="stylesheet" href="./navegacion.css"><link rel="stylesheet" href="./accesibilidad.css"></head>
 <body><a class="pc-skip" href="#contenido">Saltar al contenido</a>
-<div id="careerLandscapeGate" aria-live="polite"><div class="landscape-gate-card"><div class="landscape-phone">▯</div><b>GIRA TU MÓVIL</b><span>PELOTA CALIENTE · MODO CARRERA</span><p>Este universo se juega en horizontal, como un simulador de gestión. Gira el dispositivo para entrar al terreno de juego.</p><button class="btn" id="pcLandscapeBtn" type="button">▶ JUGAR EN HORIZONTAL</button><button class="btn secondary" id="pcPortraitBtn" type="button">Seguir en vertical</button><small id="pcLandscapeStatus" role="status"></small></div></div>
+<div id="careerLandscapeGate" role="dialog" aria-modal="true" aria-label="Gira tu móvil para jugar al Modo Carrera"><div class="landscape-gate-card"><div class="landscape-phone">▯</div><b>GIRA TU MÓVIL</b><span>PELOTA CALIENTE · MODO CARRERA</span><p>Este universo se juega en horizontal, como un simulador de gestión. Gira el dispositivo para entrar al terreno de juego.</p><button class="btn" id="pcLandscapeBtn" type="button">▶ JUGAR EN HORIZONTAL</button><button class="btn secondary" id="pcPortraitBtn" type="button">Seguir en vertical</button><small id="pcLandscapeStatus" role="status"></small></div></div>
 <aside class="sidebar">
  <div class="brand pc-brand"><div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" role="img"><path d="M17 25 24 7l8 13L43 5l5 22-8 9H19Z" fill="#ffbf47"/><circle cx="32" cy="32" r="17" fill="#f5f7fb" stroke="#ff3548" stroke-width="3"/><path d="m32 21 7 5-3 9h-8l-3-9Z" fill="#141821"/><path d="M8 44h48l-7 10H15Z" fill="#ff3548"/><text x="32" y="51" text-anchor="middle" fill="#fff" font-size="14" font-weight="900" font-family="Arial">PC</text></svg></div><div><strong>PELOTA <b>CALIENTE</b></strong><small>MODO CARRERA</small></div></div>
  <div class="nav-label">CENTRO DE CARRERA</div>
@@ -1818,7 +1818,7 @@ async function createCareer(){
  }
 }
 let activeWorkspaceTab="overview";
-$("closeWorkspace").addEventListener("click",()=>{careerMusicEngine.stop();$("careerMusicToggle").textContent="♫ Música OFF";$("careerMusicToggle").setAttribute("aria-pressed","false");$("careerWorkspace").classList.add("hidden");document.body.classList.remove("career-game-active");try{screen.orientation?.unlock?.()}catch(_){}currentCareer=null});
+$("closeWorkspace").addEventListener("click",()=>{careerMusicEngine.stop();$("careerMusicToggle").textContent="♫ Música OFF";$("careerMusicToggle").setAttribute("aria-pressed","false");$("careerWorkspace").classList.add("hidden");document.body.classList.remove("career-game-active","pc-portrait-ok");try{screen.orientation?.unlock?.()}catch(_){}currentCareer=null});
 $("workspaceTabs").addEventListener("click",event=>{
  const button=event.target.closest("button[data-tab]");if(!button)return;
  renderWorkspaceTab(button.dataset.tab);
@@ -3920,6 +3920,12 @@ document.querySelectorAll("[data-pc-start]").forEach(function(b){b.addEventListe
 (function(){
  var status=document.getElementById("pcLandscapeStatus");
  document.getElementById("pcPortraitBtn")?.addEventListener("click",function(){document.body.classList.add("pc-portrait-ok")});
+ /* La puerta tapa todo en vertical: el foco va a su boton al aparecer
+    (girar o entrar en partida), no se queda detras del overlay. */
+ var gate=document.getElementById("careerLandscapeGate");
+ function focusGate(){if(gate&&getComputedStyle(gate).display!=="none")document.getElementById("pcLandscapeBtn")?.focus({preventScroll:true});}
+ window.addEventListener("orientationchange",function(){setTimeout(focusGate,80);});
+ if(gate&&"MutationObserver" in window)new MutationObserver(function(){setTimeout(focusGate,80);}).observe(document.body,{attributes:true,attributeFilter:["class"]});
  document.getElementById("pcLandscapeBtn")?.addEventListener("click",async function(){
   try{
    if(document.documentElement.requestFullscreen&&!document.fullscreenElement)await document.documentElement.requestFullscreen();
