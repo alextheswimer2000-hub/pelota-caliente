@@ -40,8 +40,31 @@ async function digest(value: string) {
 function staleReply(cache: any, origin: string | null) {
   return reply(
     { ...cache.payload, configured: true, source: "SportAPI", fetched_at: cache.fetched_at, stale: true, cache_hit: true },
-    200, origin, "public, max-age=5, s-maxage=10, stale-while-revalidate=30",
+    200, origin, "no-store",
   );
+}
+
+// TTL de la caché compartida (Supabase): 8 s si hay partidos en juego o a
+// punto de empezar (máximo ~7,5 consultas/min al proveedor por clave, muy
+// por debajo del límite global de 30/min), 45 s el resto del día. La caché
+// HTTP se desactiva (no-store): la capa compartida ya protege la cuota y
+// cualquier max-age solo añade retraso al marcador.
+const LIVE_STATUSES = new Set(["LIVE", "1H", "2H", "HT", "ET", "PEN", "PENS", "INPLAY", "IN_PLAY", "PAUSED"]);
+const DONE_STATUSES = new Set(["FT", "AET", "FINISHED", "AWARDED", "POSTPONED", "CANCELLED", "CANCELED", "SUSPENDED", "POSTP", "CANC"]);
+function ttlForPayload(providerData: any): number {
+  const list = Array.isArray(providerData?.data) ? providerData.data
+    : Array.isArray(providerData?.fixtures) ? providerData.fixtures
+    : [providerData?.fixture || providerData];
+  const now = Date.now();
+  for (const m of list) {
+    if (!m || typeof m !== "object") continue;
+    const status = String(m.status || m.status_short || m.estado || "").toUpperCase();
+    if (LIVE_STATUSES.has(status)) return 8;
+    if (DONE_STATUSES.has(status)) continue;
+    const kickoff = Date.parse(m.kickoff_utc || m.fecha || m.utcDate || "");
+    if (Number.isFinite(kickoff) && kickoff <= now + 15 * 60 * 1000 && kickoff >= now - 3 * 3600 * 1000) return 8;
+  }
+  return 45;
 }
 
 Deno.serve(async (req: Request) => {
@@ -76,7 +99,7 @@ Deno.serve(async (req: Request) => {
   }
   const cached = cachedResult.data;
   if (cached?.fresh === true && cached.payload) {
-    return reply({ ...cached.payload, cache_hit: true }, 200, origin, "public, max-age=5, s-maxage=10, stale-while-revalidate=30");
+    return reply({ ...cached.payload, cache_hit: true }, 200, origin, "no-store");
   }
 
   const globalLimit = await admin.rpc("consume_live_scores_rate_limit", { p_key: "upstream:global", p_limit: 30, p_window_seconds: 60 });
@@ -99,7 +122,7 @@ Deno.serve(async (req: Request) => {
   const endpoint = fixtureId ? `https://sportapi.ai/api/fixtures/${fixtureId}` : `https://sportapi.ai/api/fixtures/date/${date}`;
   try {
     const upstream = await fetch(endpoint, {
-      headers: { "X-Api-Key": apiKey, "Accept": "application/json" },
+      headers: { "X-Api-Key": apiKey, "Accept": "application/json", "Cache-Control": "no-cache" },
       signal: AbortSignal.timeout(12000),
     });
     if (!upstream.ok) {
@@ -117,11 +140,12 @@ Deno.serve(async (req: Request) => {
     const providerData = body && typeof body === "object" && !Array.isArray(body) ? body : { data: body };
     const fetchedAt = new Date().toISOString();
     const payload = { ...providerData, configured: true, source: "SportAPI", fetched_at: fetchedAt };
+    const ttlSeconds = ttlForPayload(providerData);
     const saved = await admin.rpc("put_live_scores_cache", {
-      p_key: cacheKey, p_payload: payload, p_fetched_at: fetchedAt, p_ttl_seconds: 15,
+      p_key: cacheKey, p_payload: payload, p_fetched_at: fetchedAt, p_ttl_seconds: ttlSeconds,
     });
     if (saved.error) console.error("No se pudo guardar la caché:", saved.error.message);
-    return reply({ ...payload, cache_hit: false }, 200, origin, "public, max-age=5, s-maxage=10, stale-while-revalidate=30");
+    return reply({ ...payload, cache_hit: false, cache_ttl_seconds: ttlSeconds }, 200, origin, "no-store");
   } catch (error) {
     console.error("Error consultando SportAPI:", error instanceof Error ? error.message : "unknown");
     if (cached?.payload) return staleReply(cached, origin);

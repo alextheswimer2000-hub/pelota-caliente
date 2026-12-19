@@ -173,21 +173,28 @@ def main():
     Path("datos_deportivos.json").write_text(
         json.dumps(matches_doc, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
     )
+    # Ventana reciente + próximos: el workflow publica datos_proximos.json
+    # pero no datos_marcadores.json, así que este archivo es el respaldo
+    # ligero que sí se actualiza. Incluye las últimas 36 h (con resultados
+    # finales) para que un partido recién acabado no se quede en IN_PLAY
+    # congelado en portada/marcadores si SportAPI falla.
     upcoming = []
-    excluded_statuses = {"FINISHED", "CANCELLED", "POSTPONED", "ABANDONED", "AWARDED"}
+    excluded_statuses = {"CANCELLED", "POSTPONED", "ABANDONED"}
     for match in matches:
         try:
             kickoff = datetime.fromisoformat(str(match.get("fecha", "")).replace("Z", "+00:00"))
         except (TypeError, ValueError):
             continue
-        if kickoff >= now and str(match.get("estado", "")).upper() not in excluded_statuses:
+        if kickoff >= now - timedelta(hours=36) and str(match.get("estado", "")).upper() not in excluded_statuses:
             upcoming.append(match)
     upcoming.sort(key=lambda item: item.get("fecha") or "")
+    recent = [m for m in upcoming if str(m.get("fecha", "")) < now.isoformat()][-200:]
+    future = [m for m in upcoming if str(m.get("fecha", "")) >= now.isoformat()][:500]
     upcoming_doc = {
         "ultima_actualizacion": updated,
         "proveedor": "Football-Data.org",
-        "total_partidos_disponibles": len(upcoming),
-        "partidos": upcoming[:500],
+        "total_partidos_disponibles": len(recent) + len(future),
+        "partidos": recent + future,
     }
     Path("datos_proximos.json").write_text(
         json.dumps(upcoming_doc, ensure_ascii=False, separators=(",", ":")),
