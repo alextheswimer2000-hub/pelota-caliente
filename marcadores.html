@@ -30,7 +30,7 @@ main{max-width:1000px;margin:auto;padding:24px 16px 60px}.hero{padding:24px;bord
 .day-nav{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:10px;align-items:center;margin:16px 0 12px}.day-nav button{height:48px;border:1px solid #48546a;border-radius:6px;background:#171e29;color:#fff;font-size:22px;font-weight:900}.day-nav button:active{transform:scale(.97)}.day-current{text-align:center;min-width:0}.day-current strong{display:block;font-size:clamp(15px,3vw,20px);text-transform:capitalize}.day-current small{display:block;color:var(--muted);font-size:9px;margin-top:5px;letter-spacing:1px}
 .day-picker{display:flex;gap:6px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:thin}.day-chip{flex:1;min-width:65px;border:1px solid var(--line);border-radius:6px;background:#111722;color:#cbd4e2;padding:9px 5px;text-align:center}.day-chip strong{display:block;font-size:9px}.day-chip small{display:block;margin-top:4px;color:var(--muted);font-size:8px}.day-chip.active{border-color:var(--gold);background:#352a19;color:#ffe0a0}.day-chip.active small{color:#e8c987}
 .toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:4px 0 12px;color:var(--muted);font-size:10px}.toolbar button{border:1px solid var(--line);border-radius:6px;background:#151c27;color:#dbe4f0;padding:8px 10px;font-size:9px;font-weight:900}.groups{display:grid;gap:13px}.league{content-visibility:auto;contain-intrinsic-size:auto 320px;overflow:hidden;border:1px solid var(--line);border-radius:7px;background:linear-gradient(145deg,#141c28,#101620)}.league-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);background:#ffffff05}.league-head strong{font-size:11px;letter-spacing:.7px}.league-head small{color:var(--muted);font-size:9px}.match{display:grid;grid-template-columns:64px minmax(0,1fr) 84px;gap:10px;align-items:center;padding:12px 14px;border-bottom:1px solid #ffffff0b}.match:last-child{border-bottom:0}.kickoff{color:var(--gold);font-size:11px;font-weight:1000;text-align:center}.kickoff small{display:block;margin-top:4px;color:var(--muted);font-size:8px;font-weight:700}.teams{display:grid;gap:8px;min-width:0}.club{display:flex;align-items:center;gap:8px;min-width:0;font-size:11px;font-weight:800}.club img{width:20px;height:20px;object-fit:contain;flex:none}.crest-fallback{width:20px;height:22px;flex:none;display:inline-flex;align-items:center;justify-content:center;clip-path:polygon(50% 0,100% 12%,100% 55%,50% 100%,0 55%,0 12%);background:linear-gradient(160deg,hsl(var(--crest-hue,42) 72% 42%),hsl(calc(var(--crest-hue,42) + 40) 68% 24%) 55%,#141a26);color:#fff;text-shadow:0 1px 2px #000a;font-size:7px;font-weight:1000;letter-spacing:.4px;padding-bottom:3px}.match.fav{border-left:3px solid var(--gold);background:linear-gradient(90deg,#f5c5421f,transparent 55%)}.match.fav .club.fav-team span{color:#ffe0a0}.fav-star{color:var(--gold);font-size:10px;flex:none}.league.fav-league{border-color:#f5c54266}.league.fav-league .league-head{background:#f5c54214}.pc-md-team .crest-fallback{width:72px;height:72px;font-size:24px}.club span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.result{display:grid;justify-items:end;gap:5px}.score{font-size:15px;font-weight:1000;letter-spacing:.5px;white-space:nowrap}.status{font-size:8px;font-weight:1000;letter-spacing:.6px;color:var(--muted);text-align:right}.status.live{color:var(--red)}.status.finished{color:var(--green)}.status.scheduled{color:#9ba6b7}.status.stale{color:var(--gold)}
-.empty{padding:30px 18px;border:1px dashed #46536a;border-radius:7px;color:var(--muted);text-align:center;font-size:12px;line-height:1.7;background:#ffffff04}.notice{margin:12px 0;color:var(--muted);font-size:9px;line-height:1.6}
+.empty-live{display:grid;justify-items:center;gap:8px;padding:34px 18px;border:1px dashed #7a2b33;border-radius:7px;background:linear-gradient(160deg,#2a1216,#141a26);text-align:center}.empty-live strong{font-size:15px;color:#ffb3b9}.empty-live p{margin:0;color:var(--muted);font-size:12px;line-height:1.7;max-width:520px}.empty-live button{border:1px solid #7a2b33;border-radius:6px;background:#3d1418;color:#ffb3b9;padding:10px 14px;font-size:10px;font-weight:900;cursor:pointer}.empty{padding:30px 18px;border:1px dashed #46536a;border-radius:7px;color:var(--muted);text-align:center;font-size:12px;line-height:1.7;background:#ffffff04}.notice{margin:12px 0;color:var(--muted);font-size:9px;line-height:1.6}
 @media(max-width:560px){main{padding:16px 11px 45px}.hero{padding:20px 17px}.top{padding:13px}.brand{font-size:18px}.match{grid-template-columns:52px minmax(0,1fr) 64px;gap:7px;padding:11px 9px}.club{font-size:10px;gap:6px}.club img{width:18px;height:18px}.score{font-size:13px}.status{font-size:7px}.day-nav{grid-template-columns:42px minmax(0,1fr) 42px}.day-nav button{height:43px}.day-chip{min-width:58px}}
 </style><style id="pc-marcadores-diseno">
 .hero{padding:16px 20px}.hero h1{font-size:clamp(24px,4vw,34px)}
@@ -147,7 +147,7 @@ const keyOf=d=>new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Madrid",year:"n
 const fmtDay=d=>new Intl.DateTimeFormat("es-ES",{weekday:"long",day:"numeric",month:"long",timeZone:"Europe/Madrid"}).format(d);
 const fmtShort=d=>new Intl.DateTimeFormat("es-ES",{weekday:"short",day:"2-digit",month:"short",timeZone:"Europe/Madrid"}).format(d);
 const fmtTime=s=>{const d=new Date(s);return Number.isNaN(d.getTime())?"—":d.toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Madrid"})};
-const normStatus=m=>String(m.status||m.status_short||m.estado||"").toUpperCase();
+const normStatus=m=>String(m.status||m.status_short||m.estado||"").toUpperCase().replace(/[\s-]+/g,"_");
 const isLive=m=>["LIVE","1H","2H","HT","ET","PEN","PENS","INPLAY","IN_PLAY","PAUSED"].includes(normStatus(m));
 /* Un "en juego" con inicio hace >2 h 45 es un snapshot congelado (cadencia 3 h del respaldo), no un directo: ni prórroga+penaltis llega ahí. */
 const isStaleLive=m=>{const t=Date.parse(getDate(m));return isLive(m)&&Number.isFinite(t)&&t<Date.now()-165*60*1000};
@@ -344,7 +344,7 @@ function renderPicker(){
  const shift=n=>{const d=new Date(today);d.setDate(d.getDate()+n);return d};
  tab("AYER",fmtShort(shift(-1)),!liveOnly&&keyOf(selected)===keyOf(shift(-1)),()=>{liveOnly=false;choose(shift(-1))});
  tab("HOY",fmtShort(today),!liveOnly&&keyOf(selected)===keyOf(today),()=>{liveOnly=false;choose(today)});
- tab('<span class="live-dot"></span>DIRECTO',"EN JUEGO AHORA",liveOnly,()=>{liveOnly=true;selected=new Date(today);load()},"live-tab");
+ tab('<span class="live-dot"></span>DIRECTO',"EN JUEGO AHORA",liveOnly,()=>{liveOnly=true;selected=new Date(today);if(lastRendered)render(lastRendered.matches,lastRendered.source);renderPicker();load()},"live-tab");
  tab("MAÑANA",fmtShort(shift(1)),!liveOnly&&keyOf(selected)===keyOf(shift(1)),()=>{liveOnly=false;choose(shift(1))});
 }
 /* Orden de competiciones: favoritos del usuario > liga de su país > ligas famosas > resto > RFEF/desconocidas */
@@ -440,11 +440,19 @@ function dedupeMatches(list){
 }
 let lastRendered=null,apiRendered=false;
 function render(allMatches,source){lastRendered={matches:allMatches,source};const matches=liveOnly?allMatches.filter(m=>isLive(m)&&!isStaleLive(m)):allMatches;
- $("day-title").textContent=fmtDay(selected);$("day-subtitle").textContent=keyOf(selected)===madridDate()?"PARTIDOS DE HOY":"JORNADA · "+keyOf(selected);
- $("match-count").textContent=matches.length+" "+(matches.length===1?"partido":"partidos");
+ $("day-title").textContent=liveOnly?"En directo":fmtDay(selected);$("day-subtitle").textContent=liveOnly?"EN JUEGO AHORA":keyOf(selected)===madridDate()?"PARTIDOS DE HOY":"JORNADA · "+keyOf(selected);
+ $("match-count").textContent=liveOnly?matches.length+" en directo":matches.length+" "+(matches.length===1?"partido":"partidos");
  $("source-note").textContent=source+" · Horarios en hora peninsular española.";
  const root=$("matches");root.replaceChildren();
- if(!matches.length){const empty=document.createElement("div");empty.className="empty";empty.textContent=liveOnly?"Ahora mismo no hay partidos en directo. Prueba en HOY para ver toda la jornada.":"No hay partidos registrados para este día. Prueba a avanzar o retroceder una jornada.";root.append(empty);return}
+ if(!matches.length){
+  if(liveOnly){const box=document.createElement("div");box.className="empty-live";box.setAttribute("role","status");
+   const title=document.createElement("strong");title.textContent="Ahora mismo no hay partidos en directo";
+   const hora=new Date().toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Madrid"});
+   const next=allMatches.filter(m=>!isLive(m)&&!isDone(m)&&Date.parse(getDate(m))>Date.now()).sort((a,b)=>Date.parse(getDate(a))-Date.parse(getDate(b)))[0];
+   const text=document.createElement("p");text.textContent="Son las "+hora+" (hora peninsular) y ningún partido de hoy ni de anoche sigue en juego."+(next?" El próximo que empieza es "+getHome(next)+" – "+getAway(next)+" a las "+fmtTime(getDate(next))+" ("+getLeague(next)+").":"");
+   const btn=document.createElement("button");btn.type="button";btn.textContent="VER LA JORNADA DE HOY";btn.addEventListener("click",()=>choose(parseDay(madridDate())));
+   box.append(title,text,btn);root.append(box);return}
+  const empty=document.createElement("div");empty.className="empty";empty.textContent="No hay partidos registrados para este día. Prueba a avanzar o retroceder una jornada.";root.append(empty);return}
  const frag=document.createDocumentFragment();
  const groups=new Map();
  matches.forEach(m=>{const name=canonicalLeague(getLeague(m));if(!groups.has(name))groups.set(name,[]);groups.get(name).push(m)});
@@ -458,25 +466,42 @@ function render(allMatches,source){lastRendered={matches:allMatches,source};cons
  root.append(frag);
 }
 function staticForDay(date){const key=keyOf(date);return schedule.filter(m=>{const d=new Date(getDate(m));return !Number.isNaN(d.getTime())&&keyOf(d)===key}).map(normalizeStatic)}
-async function load(){
- const seq=++request,day=keyOf(selected),root=$("matches");if(!root.children.length)root.innerHTML='<div class="empty">Actualizando partidos de la jornada…</div>';
- let apiMatches=null,source="",providerUnavailable=false;
+async function fetchDay(day){
  try{
   const response=await fetch(API+"?date="+encodeURIComponent(day),{headers:{apikey:KEY,Accept:"application/json"}});
   const data=await response.json().catch(()=>({}));
-  if(response.ok){apiMatches=Array.isArray(data.fixtures)?data.fixtures:Array.isArray(data.data)?data.data:[];const stamp=data.fetched_at?new Date(data.fetched_at).toLocaleString("es-ES",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",timeZone:"Europe/Madrid"}):"hora no facilitada";source=(data.stale?"Caché de respaldo · última actualización ":"Datos en directo · SportAPI · actualizado ")+stamp+(data.stale?" (puede estar desactualizada)":" · refresco cada 10 s con partidos en juego")}else{providerUnavailable=true}
- }catch(_){}
+  if(!response.ok)return null;
+  return{fixtures:Array.isArray(data.fixtures)?data.fixtures:Array.isArray(data.data)?data.data:[],fetched_at:data.fetched_at||"",stale:!!data.stale};
+ }catch(_){return null}
+}
+async function load(){
+ if(liveOnly)selected=parseDay(madridDate());
+ const seq=++request,day=keyOf(selected),root=$("matches");if(!root.children.length)root.innerHTML='<div class="empty">Actualizando partidos de la jornada…</div>';
+ let apiMatches=null,source="",providerUnavailable=false;
+ /* En Directo tambien ayer: un partido que empieza a las 23:00 sigue en
+    juego pasada medianoche y SportAPI lo guarda en la fecha de ayer (UTC),
+    asi que mirando solo hoy la pestana salia vacia de madrugada. */
+ const days=[day];
+ if(liveOnly){const y=new Date(selected);y.setDate(y.getDate()-1);days.push(keyOf(y))}
+ const results=await Promise.all(days.map(fetchDay));
  if(seq!==request)return;
+ const okResults=results.filter(Boolean);
+ if(okResults.length){apiMatches=okResults.flatMap(r=>r.fixtures);
+  const freshest=okResults.slice().sort((a,b)=>String(b.fetched_at).localeCompare(String(a.fetched_at)))[0];
+  const stamp=freshest.fetched_at?new Date(freshest.fetched_at).toLocaleString("es-ES",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",timeZone:"Europe/Madrid"}):"hora no facilitada";
+  const stale=okResults.some(r=>r.stale);
+  source=(stale?"Caché de respaldo · última actualización ":"Datos en directo · SportAPI · actualizado ")+stamp+(stale?" (puede estar desactualizada)":" · refresco cada 10 s con partidos en juego")}
+ else providerUnavailable=true;
  liveSoon=(apiMatches||[]).some(m=>isLive(m)||(!isDone(m)&&(()=>{const t=Date.parse(m.kickoff_utc||"");return Number.isFinite(t)&&t<=Date.now()+15*60*1000&&t>=Date.now()-3*3600*1000})()));
  if(apiMatches&&apiMatches.length){lastGoodDay=day;lastGoodMatches=apiMatches;apiMatches.forEach(m=>{[[getHome(m),getHomeLogo(m)],[getAway(m),getAwayLogo(m)]].forEach(([n,c])=>{if(n&&c&&!crestCatalog.has(normTeam(n)))crestCatalog.set(normTeam(n),c)})})}
  if(!apiMatches&&lastGoodMatches&&lastGoodDay===day){render(lastGoodMatches,"Sin conexión momentánea con el directo · último marcador conocido · reintentando en 15 s");renderPicker();scheduleNext(15000);return}
- const fallback=staticForDay(selected);
+ const fallback=liveOnly?[...staticForDay(selected),...staticForDay(new Date(selected.getTime()-86400000))]:staticForDay(selected);
  const combined=apiMatches&&apiMatches.length?[...apiMatches,...fallback]:fallback;
  const byId=new Map();combined.forEach(m=>{const id=m.id||m.fixture_id||[getHome(m),getAway(m),getDate(m)].join("|");byId.set(String(id),m)});
  const matches=dedupeMatches([...byId.values()]).sort((a,b)=>(Date.parse(getDate(a))||0)-(Date.parse(getDate(b))||0));
  if(!source){const stamp=scheduleUpdatedAt?new Date(scheduleUpdatedAt).toLocaleString("es-ES",{dateStyle:"short",timeStyle:"short",timeZone:"Europe/Madrid"}):"fecha desconocida";source=providerUnavailable?"Marcador en directo no disponible · respaldo actualizado "+stamp+" (puede estar desactualizado)":"Calendario publicado · respaldo actualizado "+stamp;}
  else if(!apiMatches.length&&fallback.length)source="Calendario publicado · SportAPI no ha devuelto encuentros para esta fecha";
- if(matches.length||scheduleReady){apiRendered=true;render(matches,source)}renderPicker();scheduleNext();
+ if(matches.length||scheduleReady||liveOnly){apiRendered=true;render(matches,source)}renderPicker();scheduleNext();
 }
 /* Refresco adaptativo: 10 s solo si hay partidos en juego o a punto de
    empezar (la caché compartida de la Edge Function protege la cuota de
@@ -501,8 +526,8 @@ async function init(){
   else{const [ja,b]=await Promise.all([fetchJson("./datos_deportivos.json").catch(()=>({})),fetchJson("./datos_futbol_espanol.json").catch(()=>({}))]);schedule=[...(ja.partidos||[]),...(b.partidos||[])];scheduleUpdatedAt=ja.ultima_actualizacion||b.ultima_actualizacion||""}
   buildCrestCatalog();scheduleReady=true;
   const fallback=staticForDay(selected);
-  if(!apiRendered&&fallback.length)render(dedupeMatches(fallback),"Calendario publicado · actualizando en directo…");
-  else if(apiRendered&&lastGoodMatches&&lastGoodDay===keyOf(selected)&&fallback.length)render(dedupeMatches([...lastGoodMatches,...fallback]),lastRendered?lastRendered.source:"Datos en directo");
+  if(!liveOnly&&!apiRendered&&fallback.length)render(dedupeMatches(fallback),"Calendario publicado · actualizando en directo…");
+  else if(!liveOnly&&apiRendered&&lastGoodMatches&&lastGoodDay===keyOf(selected)&&fallback.length)render(dedupeMatches([...lastGoodMatches,...fallback]),lastRendered?lastRendered.source:"Datos en directo");
  }catch(e){console.warn("No se pudo cargar el calendario local",e);scheduleReady=true}
  await apiPromise;
  if(!lastRendered)render(staticForDay(selected),"Calendario publicado");
