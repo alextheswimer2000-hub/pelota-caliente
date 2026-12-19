@@ -38,6 +38,9 @@ assert.ok(fn.includes("2, 5, 10, 15, 25 o 50 puntos"), "premios ruleta");
 assert.ok(fn.includes("telefono tumbado"), "carrera apaisado");
 assert.ok(fn.includes("NO es automatica"), "ruleta la gira el usuario");
 assert.ok(fn.includes("no afirmes quien es lider"), "sin lider basket inventado");
+assert.ok(fn.includes("const gameAnswer"), "como funciona determinista");
+assert.ok(fn.includes("la giras tú, una tirada gratis al día"), "ruleta determinista");
+assert.ok(fn.includes("No copies las instrucciones internas"), "sin copiar instrucciones");
 
 // Chips de juegos/basket preguntan por el juego, no solo por fútbol
 const agente = read("agente-ia.js");

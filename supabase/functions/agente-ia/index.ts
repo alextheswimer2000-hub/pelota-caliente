@@ -706,6 +706,35 @@ Deno.serve(async (req: Request) => {
     }), { headers: { ...cors(origin), "Content-Type": "text/event-stream; charset=utf-8", "Cache-Control": "no-store", "X-Accel-Buffering": "no" } });
   }
 
+  // "Como funciona X" de un juego: respuesta determinista con las
+  // reglas reales. Probado en vivo (v24/v25): el modelo decia que la
+  // ruleta se gira sola pese a la guardia en el contexto.
+  const howTo = /\b(como funciona|como se juega|reglas|que es|de que va)\b/.test(padded(question));
+  const gameAnswer = !howTo ? "" :
+    /\bruleta\b/.test(padded(question))
+      ? "La ruleta diaria está en la página de Juegos: con la sesión iniciada la giras tú, una tirada gratis al día. El premio lo decide el servidor y puede ser de 2, 5, 10, 15, 25 o 50 puntos de comunidad, que se suman a tu monedero y al ranking de la comunidad."
+    : /\bporra\b/.test(padded(question))
+      ? "En la Porra Semanal pronosticas el resultado de los partidos de la semana antes de que empiecen: resultado exacto 5 puntos y signo 1X2 3 puntos. Puedes cambiar tu pronóstico hasta el pitido inicial; el cierre lo valida el servidor y hay ranking semanal."
+    : /\bfantasy\b/.test(padded(question))
+      ? "En el Fantasy construyes una plantilla de 18 jugadores (11 titulares + 7 suplentes) con 130 M€ de presupuesto, con equipo aleatorio o creado por ti. Tu capitán suma un 50% adicional sobre sus puntos del once titular y compites en la Liga Global y en ligas privadas."
+    : /\bbasket arena\b/.test(padded(question))
+      ? "Basket Arena es el arcade de canastas de Pelota Caliente: encesta contra el reloj en tres dificultades y duraciones, con niveles, monedas, tienda de balones y clasificación mundial. Los tiros y los duelos los valida el servidor."
+    : /\b(modo carrera|carrera)\b/.test(padded(question))
+      ? "En el Modo Carrera diriges tu club: gestionas la plantilla, fichas jugadores y tomas decisiones tácticas durante los partidos. En el móvil se juega apaisado, con el teléfono tumbado, y en ordenador con el mismo diseño apaisado."
+    : "";
+  if (gameAnswer) {
+    if (cacheKey) cachePut(cacheKey, gameAnswer, cacheTtl);
+    if (!wantStream) return reply({ answer: gameAnswer, configured: true, model: MODEL }, 200, origin);
+    const enc = new TextEncoder();
+    return new Response(new ReadableStream({
+      start(c) {
+        c.enqueue(enc.encode(`data: ${JSON.stringify({ t: gameAnswer })}\n\n`));
+        c.enqueue(enc.encode(`data: ${JSON.stringify({ done: true, model: MODEL })}\n\n`));
+        c.close();
+      },
+    }), { headers: { ...cors(origin), "Content-Type": "text/event-stream; charset=utf-8", "Cache-Control": "no-store", "X-Accel-Buffering": "no" } });
+  }
+
   const cached = cacheKey ? cacheGet(cacheKey) : null;
   if (cached) {
     if (!wantStream) return reply({ answer: cached, configured: true, model: MODEL, cached: true }, 200, origin);
@@ -782,6 +811,7 @@ Deno.serve(async (req: Request) => {
     "De baloncesto el contexto solo trae noticias (NBA, Liga ACB, Euroliga), no marcadores ni clasificaciones: si te piden un resultado o la tabla de baloncesto y no viene en el contexto, dilo y ofrece las noticias que sí haya, sin inventar el marcador.",
     "Sé breve y claro (máximo unas 150 palabras, salvo cuando enumeres la agenda completa o la lista de partidos en directo, que va entera), con tono cercano. Nada de garantizar apuestas ni resultados: en la porra habla de probabilidades y dudas.",
     "Si te piden ayuda con la porra o el Fantasy, no devuelvas la pregunta: usa la agenda y la clasificación del contexto y sugiere favoritos y dudas concretas.",
+    "No copies las instrucciones internas de los bloques de contexto (frases como FILTRO DECLARADO o enuméralos TODOS son para ti, no para el usuario): declara el filtro con tus palabras y enumera sin citar la instrucción.",
     "Responde en texto plano, sin markdown: nada de asteriscos, almohadillas ni negritas, porque el chat los enseña tal cual.",
     "Si el contexto trae un bloque EN DIRECTO, responde solo con esos partidos; los marcados SIN ACTUALIZAR no están en juego, es el último marcador conocido y hay que decirlo así.",
     "En el bloque EN DIRECTO di SIEMPRE el marcador y el minuto o descanso de cada partido tal como vienen entre paréntesis (p. ej. Osasuna 1-3 Villarreal, minuto 72); una lista de partidos en juego sin marcadores no sirve.",
