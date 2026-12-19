@@ -1146,14 +1146,31 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
                 return bloqueado
         return ""
     conteo_bloqueados = {}
+    # El tope cuenta las sin foto aunque ya tengan resumen: el
+    # 2026-12-19 21:16 UTC SPORT metía 7 tarjetas sin imagen
+    # (3 con resumen editorial no contaban) y la cobertura de
+    # fotos se quedaba en 85/100 pese a la pasada de imágenes,
+    # porque SPORT/DAZN responden 403 también a la AMP.
+    def _cuenta_para_tope(noticia):
+        return not noticia.get("imagen")
     # Las reservadas por cupo también cuentan para el tope: si no,
     # el cupo Premier metía 3 de espn.com y el relleno otras 3.
     for noticia in noticias:
-        if id(noticia) in seleccionadas and not noticia.get("resumen_propio") \
-                and not noticia.get("imagen"):
+        if id(noticia) in seleccionadas and _cuenta_para_tope(noticia):
             host = _host_bloqueado(noticia)
             if host:
                 conteo_bloqueados[host] = conteo_bloqueados.get(host, 0) + 1
+    # Enlaces indirectos de Google News sin foto ni resumen: su
+    # og:image sería la del agregador y no se pueden resumir, así
+    # que tampoco deben ocupar más de 3 huecos (beIN metía 4 sin
+    # foto el 2026-12-19 21:16 UTC).
+    TOPE_INDIRECTOS_SIN_FOTO = 3
+    conteo_indirectos = sum(
+        1 for noticia in noticias
+        if id(noticia) in seleccionadas
+        and "news.google." in (noticia.get("enlace") or "")
+        and not noticia.get("imagen")
+        and not noticia.get("resumen_propio"))
     apartadas = []
     for noticia in noticias:
         if len(seleccionadas) >= limite:
@@ -1161,13 +1178,22 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
         if id(noticia) in seleccionadas:
             continue
         host = _host_bloqueado(noticia)
-        if host and not noticia.get("resumen_propio") \
-                and not noticia.get("imagen") \
+        if host and _cuenta_para_tope(noticia) \
                 and conteo_bloqueados.get(host, 0) >= TOPES_HOST_BLOQUEADO[host]:
             apartadas.append(noticia)
             continue
-        if host:
+        if "news.google." in (noticia.get("enlace") or "") \
+                and not noticia.get("imagen") \
+                and not noticia.get("resumen_propio") \
+                and conteo_indirectos >= TOPE_INDIRECTOS_SIN_FOTO:
+            apartadas.append(noticia)
+            continue
+        if host and _cuenta_para_tope(noticia):
             conteo_bloqueados[host] = conteo_bloqueados.get(host, 0) + 1
+        if "news.google." in (noticia.get("enlace") or "") \
+                and not noticia.get("imagen") \
+                and not noticia.get("resumen_propio"):
+            conteo_indirectos += 1
         seleccionadas.add(id(noticia))
     for noticia in apartadas:
         if len(seleccionadas) >= limite:
