@@ -177,7 +177,7 @@
  }
  /* Pagina abierta a medianoche: nuevo dia, nuevo check-in y tirada
     sin recargar (antes la ruleta quedaba "utilizada" hasta refrescar). */
- function dayRollover(){if(!userId||claimBusy||busy)return;const today=madridDay();if(claimDay&&claimDay!==today){claimDay=today;usedToday=false;setText("community-roulette-result","");paintSpinButton();claim();}}
+ function dayRollover(){if(!userId||claimBusy||busy)return;const today=madridDay();if(claimDay&&claimDay!==today){usedToday=false;setText("community-roulette-result","");paintSpinButton();claim();}}
  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")dayRollover();});
  window.setInterval(dayRollover,60000);
  window.addEventListener("pelota:supabase-ready",connect);

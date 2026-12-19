@@ -328,7 +328,7 @@ canvas.addEventListener('keydown',e=>{
  else if(e.key==='ArrowRight')kbAim.x=Math.min(860,kbAim.x+step);
  else if(e.key==='ArrowUp')kbAim.y=Math.max(60,kbAim.y-step);
  else if(e.key==='ArrowDown')kbAim.y=Math.min(430,kbAim.y+step);
- else if(e.key===' '||e.key==='Enter'){const aim={...kbAim};kbAim=null;launchBall(aim.x,aim.y);}
+ else if(e.key===' '||e.key==='Enter'){if(e.repeat)return;const aim={...kbAim};kbAim=null;launchBall(aim.x,aim.y);}
  else handled=false;
  if(handled){e.preventDefault();if(kbAim){drag={x:kbAim.x,y:kbAim.y,startX:startX,startY:startY,pointerId:'kb'};drawCourt();drag=null;}}
 });

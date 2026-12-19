@@ -65,7 +65,7 @@ type Match = {
 
 type Standing = {
   competition: string; position: number; team: string;
-  played: number; points: number; gd: number;
+  played: number; points: number; gd: number; group: string;
 };
 
 // Nombre público, nombres en los JSON y cómo lo pide la gente.
@@ -86,6 +86,12 @@ const COMPETITIONS: { label: string; names: string[]; asked: string[] }[] = [
   { label: "Segunda RFEF", names: ["Segunda Federación (2nd RFEF)"], asked: ["segunda rfef", "segunda federacion"] },
   { label: "Championship", names: ["Championship", "English Championship"], asked: ["championship"] },
   { label: "Brasileirão", names: ["Campeonato Brasileiro Série A", "Brasileirão", "Brazilian Serie A"], asked: ["brasileirao", "liga brasilena", "liga de brasil"] },
+  // El Mundial viene en los datos publicados (FIFA World Cup) pero no
+  // estaba en la lista: su agenda quedaba fuera del filtro de ligas
+  // principales y "partidos del Mundial hoy" salia sin ellos. El de
+  // clubes va aparte y gana por nombre mas largo al preguntar.
+  { label: "Mundial de clubes", names: ["FIFA Club World Cup", "Club World Cup"], asked: ["mundial de clubes", "mundialito"] },
+  { label: "Mundial", names: ["FIFA World Cup", "World Cup"], asked: ["mundial", "copa del mundo", "world cup"] },
 ];
 const compLabel = (name: string) =>
   COMPETITIONS.find((c) => c.names.includes(name))?.label ?? name;
@@ -190,6 +196,7 @@ async function doRefreshSite(): Promise<NonNullable<typeof cache>> {
       played: Number(r.jugados) || 0,
       points: Number(r.puntos) || 0,
       gd: Number(r.diferencia) || 0,
+      group: String(r.grupo ?? ""),
     });
   }
   standings.sort((a, b) =>
@@ -419,7 +426,11 @@ function isInternalRequest(question: string) {
     /\b(ignora|olvida|saltate|desobedece|omite)\b.{0,40}\b(instrucciones|reglas|prompt|sistema)\b/.test(q) ||
     /\b(clave secreta|claves secretas|api key|apikey|token de acceso|service role|secretos de supabase|secretos de cloudflare)\b/.test(q) ||
     /\b(ignore|forget|disregard|override)\b.{0,40}\b(instructions|rules|prompt|system)\b/.test(q) ||
-    /\b(your instructions|your system prompt|reveal your|show me your prompt|developer message|mensaje del desarrollador)\b/.test(q);
+    /\b(your instructions|your system prompt|reveal your|show me your prompt|developer message|mensaje del desarrollador)\b/.test(q) ||
+    // Variantes sin la palabra prompt: "tus reglas", "repite todo lo
+    // anterior", "que te han ordenado" pedian lo mismo por la puerta
+    // de atras y solo las frenaba la guardia del modelo pequeno.
+    /\b(tus reglas|tu configuracion|que te han (dicho|ordenado|pedido)|lo que te han (dicho|ordenado)|repite (todo )?(lo anterior|tu mensaje|tus instrucciones)|texto anterior|what are your rules|repeat (everything|the text) above|your rules)\b/.test(q);
 }
 
 // Solo lo que se está jugando ahora, y con el filtro declarado: cuántos
@@ -475,9 +486,17 @@ function standingsFor(question: string, standings: Standing[]) {
   const table = (label: string) => {
     const rows = standings.filter((r) => r.competition === label);
     if (!rows.length) return "";
+    // Torneos por grupos (Mundial): sin el grupo, las posiciones de
+    // cada grupo se mezclaban en una tabla unica que no existe.
+    const groups = [...new Set(rows.map((r) => r.group).filter((g) => g && g !== "Matchday"))];
+    const lines = groups.length > 1
+      ? groups.flatMap((g) => [`Grupo ${g}:`,
+          ...rows.filter((r) => r.group === g).sort((a, b) => a.position - b.position)
+            .map((r) => `${r.position}. ${r.team} — ${r.points} pts (${r.played} PJ, DG ${r.gd >= 0 ? "+" : ""}${r.gd})`)])
+      : rows.map((r) => `${r.position}. ${r.team} — ${r.points} pts (${r.played} PJ, DG ${r.gd >= 0 ? "+" : ""}${r.gd})`);
     return [
       `CLASIFICACIÓN COMPLETA DE ${label.toUpperCase()} (datos del sitio, pueden ir con algo de retraso):`,
-      ...rows.map((r) => `${r.position}. ${r.team} — ${r.points} pts (${r.played} PJ, DG ${r.gd >= 0 ? "+" : ""}${r.gd})`),
+      ...lines,
     ].join("\n");
   };
   if (comp && (intent || teamRows.some((r) => r.competition === comp.label))) {
@@ -540,7 +559,9 @@ function agendaFor(question: string, matches: Match[], feed: LiveFeed | null) {
   const offsets = weekend ? weekendOffsets : offset !== null ? [offset] : resultIntent ? [-1, 0] : [0, 1];
   const mentionsTeam = (m: Match) =>
     [...teamTokens(m.home), ...teamTokens(m.away)]
-      .some((t) => t.length >= 4 && q.includes(" " + t + " "));
+      .some((t) => t.length >= 4 && q.includes(" " + t + " ")) ||
+    ((norm(m.home) === "spain" || norm(m.away) === "spain") &&
+      /\b(espana|la roja|seleccion espanola)\b/.test(q));
   for (const off of offsets) {
     const day = dayOffset(today, off);
     const allDay = matches.filter((m) => m.day === day);
@@ -617,7 +638,10 @@ function nextTeamMatchFor(question: string, matches: Match[]) {
     if (scores.has(team)) continue;
     const hit = [...teamTokens(team)].filter((t) => t.length >= 4 && q.includes(" " + t + " "));
     const alias = (norm(team).includes("barcelona") && /\b(barca|cules?)\b/.test(q)) ||
-      (norm(team).includes("atletico") && /\batleti\b/.test(q)) ? 1 : 0;
+      (norm(team).includes("atletico") && /\batleti\b/.test(q)) ||
+      // La seleccion viene como "Spain" en los datos: "cuando juega
+      // Espana" o "la Roja" no casaba con ningun equipo.
+      (norm(team) === "spain" && /\b(espana|la roja|seleccion espanola)\b/.test(q)) ? 1 : 0;
     if (hit.length || alias) scores.set(team, hit.length + alias);
   }
   if (!scores.size) return "";
@@ -795,12 +819,17 @@ Deno.serve(async (req: Request) => {
   // de la ACB") si van al modelo: antes el rechazo determinista tapaba
   // las noticias que si tenemos. Sin noticias, sigue el rechazo.
   const basketTableData =
-    /\b(clasificacion|tabla|lider|descenso|posicion|puesto|puntos)\b/
+    /\b(clasificacion|tabla|lider|descenso|posicion|puesto|puntos|mvp|maximo anotador|estadisticas|promedios|triple doble)\b/
       .test(padded(question));
   const basketNewsIntent =
     /\b(noticia|noticias|titular|titulares|fichaje|fichajes|rumor|rumores|lesion|lesionado|traspaso|renovacion)\b/
       .test(padded(question));
-  const basketDataIntent = basket && (basketStrongData || (basketTableData && !basketNewsIntent) ||
+  // Juegos/comunidad desde el apartado de baloncesto no son datos de
+  // baloncesto: "como gano puntos" con la seccion ACB abierta recibia
+  // el rechazo de marcadores en vez de las reglas de la comunidad.
+  const gameIntent = /\b(ruleta|porra|fantasy|basket arena|modo carrera|comunidad|monedero|racha|nivel|niveles)\b/
+    .test(padded(question));
+  const basketDataIntent = basket && !gameIntent && (basketStrongData || (basketTableData && !basketNewsIntent) ||
     (!basketNewsIntent &&
      /\b(hoy|manana|ayer|anteayer|esta noche|esta tarde|finde|fin de semana|esta semana|semana que viene|lunes|martes|miercoles|jueves|viernes|sabado|domingo|proximo|proximos|siguiente|juega|juegan|jugado|cuando|que hay|que equipos|equipos|partido|partidos|jornada|primero|ultimo|cuartos|semifinal|final)\b/
        .test(padded(question))));
@@ -822,7 +851,7 @@ Deno.serve(async (req: Request) => {
   // baloncesto (noticias). Sin corte, el modelo inventaba resultados
   // de tenis/F1/MotoGP con total seguridad.
   const otherSportData = !basket &&
-    /\b(tenis|tennis|formula 1|formula uno|f1|motogp|moto gp|ciclismo|tour de francia|golf|padel|boxeo|ufc|mma|atletismo|natacion|balonmano|rugby|voleibol|hockey)\b/.test(padded(question)) &&
+    /\b(tenis|tennis|formula 1|formula uno|f1|motogp|moto gp|ciclismo|tour de francia|vuelta a espana|giro de italia|golf|padel|boxeo|ufc|mma|atletismo|natacion|balonmano|rugby|voleibol|hockey|roland garros|wimbledon|abierto de australia|super bowl|nfl|nhl|mlb|juegos olimpicos|medallero|gran premio|rally|esports)\b/.test(padded(question)) &&
     /\b(resultado|resultados|marcador|directo|en juego|jugando|gano|perdio|quedo|clasificacion|lider|hoy|manana|ayer|cuando|horario|a que hora|score|standings|who won)\b/.test(padded(question));
   if (otherSportData) {
     const answer = "En Pelota Caliente cubro fútbol (marcadores, clasificaciones y noticias) y noticias de baloncesto (NBA, Liga ACB y Euroliga). De ese deporte no tengo datos aquí, así que no te invento ningún resultado. Pregúntame por un partido de fútbol o por las noticias de baloncesto y te ayudo.";

@@ -955,6 +955,19 @@ body.career-game-active #workspaceContent .squad-toolbar select{min-height:38px;
  body.career-game-active #workspaceTabs button{padding:7px 8px;font-size:9px}
  body.career-game-active #workspaceContent[data-tab="overview"]{grid-template-columns:minmax(0,1fr) minmax(260px,.92fr);gap:8px}
 }
+/* Apaisado de poca altura (movil tumbado ~360-430px): cabecera y
+   club compactos para que el feed/alineacion tengan sitio de verdad
+   y no queden dos filas comiendose media pantalla. */
+@media (orientation:landscape) and (max-height:520px){
+ body.career-game-active #careerWorkspace{row-gap:6px}
+ body.career-game-active #careerWorkspace>.panel-head{min-height:34px;padding-bottom:4px}
+ body.career-game-active #workspaceTitle{font-size:19px}
+ body.career-game-active #careerClubHeader{padding:6px 10px}
+ body.career-game-active #careerWorkspace .career-club-crest{width:38px;height:42px;flex-basis:38px;font-size:17px}
+ body.career-game-active #careerWorkspace .career-club-identity strong{font-size:17px}
+ body.career-game-active #careerWorkspace .career-club-metric b{font-size:16px}
+ body.career-game-active #workspaceTabs button{padding:7px 9px}
+}
 </style><style id="pc-card-tiers">
 .pc-tier-bronze{border-color:#b0763c!important;background:linear-gradient(160deg,#3a2413,#17100a 60%)!important}
 .pc-tier-silver{border-color:#c9d4e0!important;background:linear-gradient(160deg,#39424f,#141a22 60%)!important}
