@@ -1233,11 +1233,13 @@ let session=null;
 let savesLoadToken=0,competitionsLoadToken=0,careerOpenToken=0,clubsLoadToken=0,previewLoadToken=0;
 let careerCompetitions=[],selectedCompetition=null,selectedClub=null,selectedSeason=null,selectedPlayers=[],selectedRatings={},availableClubs=[],currentCareer=null;
 function authMessage(t){$("authMsg").textContent=t}
-let pendingAuthEmail="";
+let pendingAuthEmail="",authBusy=false;
 async function authAction(kind){
+ if(authBusy)return;
  const email=$("email").value.trim(),password=$("password").value;
  if(!email){authMessage("Introduce tu correo electrónico.");return}
  if(kind!=="reset"&&password.length<6){authMessage("Introduce una contraseña de al menos 6 caracteres.");return}
+ authBusy=true;["login","signup","resetPassword"].forEach(id=>{const b=$(id);if(b)b.disabled=true;});
  authMessage("Conectando…");
  try{
   if(kind==="signup"){
@@ -1256,9 +1258,9 @@ async function authAction(kind){
   }
   authMessage("Sesión iniciada.");
  }catch(error){
-  const message=error.message||"No se ha podido completar la solicitud.";
-  authMessage(message.toLowerCase().includes("rate limit")?"El servicio de correo está temporalmente limitado. Espera un poco antes de solicitar otro mensaje.":message);
- }
+  const message=String(error.message||"").toLowerCase();
+  authMessage(message.includes("rate limit")?"El servicio de correo está temporalmente limitado. Espera un poco antes de solicitar otro mensaje.":message.includes("invalid login")?"Correo o contraseña no válidos.":message.includes("already registered")||message.includes("already exists")?"Ese correo ya tiene cuenta: inicia sesión.":"No se ha podido completar la solicitud. Comprueba tu conexión e inténtalo de nuevo.");
+ }finally{authBusy=false;["login","signup","resetPassword"].forEach(id=>{const b=$(id);if(b)b.disabled=false;});}
 }
 $("login").addEventListener("click",()=>authAction("login"));
 $("signup").addEventListener("click",()=>authAction("signup"));

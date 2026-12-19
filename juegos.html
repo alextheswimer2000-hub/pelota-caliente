@@ -18,7 +18,7 @@
 
 </div>
 <div class="section-title"><h2>🏆 Clasificación mundial</h2><span>MEJORES MARCAS</span></div>
-<div class="panel"><div class="leader-tabs"><button class="active" data-leader="30">30 SEG</button><button data-leader="60">60 SEG</button><button data-leader="90">90 SEG</button></div><div id="leaderboard" class="muted">Cargando clasificación…</div></div>
+<div class="panel"><div class="leader-tabs" role="group" aria-label="Duración de la clasificación"><button type="button" class="active" data-leader="30" aria-pressed="true">30 SEG</button><button type="button" data-leader="60" aria-pressed="false">60 SEG</button><button type="button" data-leader="90" aria-pressed="false">90 SEG</button></div><div id="leaderboard" class="muted" aria-live="polite">Cargando clasificación…</div></div>
 <section class="game-card" style="grid-column:span 3;margin-top:14px" aria-label="Ruleta diaria">
 <div class="eyebrow">🎡 RULETA DEL DÍA</div><h3>Ruleta diaria de puntos</h3>
 <p>Una tirada gratis cada día. El premio lo decide el servidor y se suma a tu monedero de puntos.</p>
@@ -38,10 +38,11 @@
 const SUPABASE_URL="https://dhqyayfjthubyauxfndv.supabase.co";
 const SUPABASE_KEY="sb_publishable_s1ArZIg0iegOt8P9fMtosQ_6mXC48ls";
 const db=window.__pcSupabaseClient||(window.__pcSupabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY));
-let activeLeader=30;
+let activeLeader=30,leaderToken=0;
+function publicName(n){const s=String(n||'').trim();return(!s||s.includes('@'))?'Aficionado':s;}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-async function loadLeaderboard(n){activeLeader=n;const box=document.getElementById('leaderboard');box.textContent='Cargando…';const {data,error}=await db.from('basketball_leaderboard').select('player_name,score,created_at').eq('mode_seconds',n).order('score',{ascending:false}).order('created_at',{ascending:true}).limit(10);if(error){box.textContent='La clasificación estará disponible cuando la base de datos esté preparada.';return;}if(!data.length){box.textContent='Todavía no hay puntuaciones. ¡Sé el primero en aparecer!';return;}box.innerHTML=data.map((r,i)=>'<div class="rank"><b>#'+(i+1)+'</b><span>'+escapeHtml(r.player_name)+'</span><strong>'+r.score+' pts</strong></div>').join('');}
-document.querySelectorAll('[data-leader]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-leader]').forEach(x=>x.classList.toggle('active',x===b));loadLeaderboard(Number(b.dataset.leader));}));
+async function loadLeaderboard(n){activeLeader=n;const token=++leaderToken;const box=document.getElementById('leaderboard');box.textContent='Cargando…';const {data,error}=await db.from('basketball_leaderboard').select('player_name,score,created_at').eq('mode_seconds',n).order('score',{ascending:false}).order('created_at',{ascending:true}).limit(10);if(token!==leaderToken)return;if(error){box.textContent='La clasificación estará disponible cuando la base de datos esté preparada.';return;}if(!data.length){box.textContent='Todavía no hay puntuaciones. ¡Sé el primero en aparecer!';return;}box.innerHTML=data.map((r,i)=>'<div class="rank"><b>#'+(i+1)+'</b><span>'+escapeHtml(publicName(r.player_name))+'</span><strong>'+(Number(r.score)||0)+' pts</strong></div>').join('');}
+document.querySelectorAll('[data-leader]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-leader]').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b));});loadLeaderboard(Number(b.dataset.leader));}));
 loadLeaderboard(30);
 </script><script src="./cookie-consent.js"></script><script src="./integraciones-futuras.js"></script><script src="./community-points.js"></script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}</script>
 <nav id="pcSiteNav" aria-label="Navegación principal"><a href="./index.html" data-pc="index.html"><b>⌂</b>INICIO</a><a href="./marcadores.html" data-pc="marcadores.html"><b>⚽</b>MARCADORES</a><a href="./clasificaciones.html" data-pc="clasificaciones.html"><b>▤</b>LIGAS</a><a href="./juegos.html" data-pc="juegos.html"><b>🎮</b>JUEGOS</a><a href="./modo-carrera.html" data-pc="modo-carrera.html"><b>🏆</b>CARRERA</a></nav>
