@@ -180,8 +180,12 @@ class FrontendHoraTests(unittest.TestCase):
         self.assertIn("spanishSinDuplicados", calendario)
 
     def test_sw_v61(self):
-        self.assertIn('pelota-caliente-v61',
-                      (RAIZ / "sw.js").read_text(encoding="utf-8"))
+        # v61 o posterior: fijarlo a la versión exacta dejaba la
+        # suite en rojo desde la v62 sin que nada estuviera roto.
+        import re
+        sw = (RAIZ / "sw.js").read_text(encoding="utf-8")
+        version = int(re.search(r"pelota-caliente-v(\d+)", sw).group(1))
+        self.assertGreaterEqual(version, 61)
 
 
 if __name__ == "__main__":
