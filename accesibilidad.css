@@ -1,0 +1,67 @@
+/* Pelota Caliente — capa compartida de accesibilidad y móvil.
+   Se carga la última en el <head> de todas las páginas para corregir,
+   sin reescribir cada página: foco visible, enlace de salto, objetivos
+   táctiles de 44px, inputs a 16px (anti-zoom iOS) y suelos de fuente
+   en móvil para el texto auxiliar. No toca colores ni layout salvo
+   donde el tamaño mínimo lo exige. */
+
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+
+/* Foco visible siempre que se navega con teclado (o mando/switch).
+   Doble anillo: dorado sobre fondo oscuro y sombra oscura sobre claro. */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,
+textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible,
+[role="button"]:focus-visible,[contenteditable]:focus-visible{
+  outline:3px solid #e5b84b;outline-offset:2px;
+  box-shadow:0 0 0 5px rgba(10,14,20,.85);
+}
+/* El destino del enlace de salto no necesita anillo propio. */
+main:focus{outline:none;box-shadow:none}
+
+/* Enlace de salto: oculto hasta recibir foco, 44px al aparecer.
+   Unifica las dos clases históricas (.pc-skip y .skip-link). */
+.pc-skip,.skip-link{
+  position:absolute;left:12px;top:-80px;z-index:3000;
+  display:inline-flex;align-items:center;min-height:44px;
+  padding:10px 18px;border-radius:0 0 12px 12px;
+  background:#e5b84b;color:#17120a;font-weight:900;text-decoration:none;
+}
+.pc-skip:focus,.skip-link:focus{top:0;left:12px}
+
+/* Objetivos táctiles: 44px en pantallas táctiles (WCAG 2.5.5).
+   Solo puntero grueso para no engordar la UI densa de escritorio.
+   Los enlaces en línea dentro de párrafos/tablas no se fuerzan:
+   romperían el texto; sí los de navegación, cabecera y pie. */
+@media (pointer:coarse){
+  button,[role="button"],summary,
+  input[type="button"],input[type="submit"],input[type="reset"],
+  select{min-height:44px}
+  button,[role="button"]{min-width:44px}
+  nav a,header a,footer a,.side-links a{
+    display:inline-flex;align-items:center;min-height:44px;
+  }
+  input[type="checkbox"],input[type="radio"]{
+    width:22px;height:22px;min-width:22px;min-height:22px;
+  }
+}
+
+/* Inputs a 16px en móvil: por debajo, iOS Safari hace zoom al enfocar
+   y descuadra la página. !important porque cada página fija su tamaño
+   con selectores más específicos (.market-tools input{font-size:10px}…). */
+@media (max-width:820px){
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"])
+       :not([type="color"]):not([type="file"]):not([type="hidden"]),
+  select,textarea{font-size:16px!important}
+}
+
+/* Suelos de fuente en móvil para texto auxiliar. Comprobado sobre el
+   CSS actual: ningún `small` supera 11px, ningún `th` supera 11px,
+   ningún `td`/`label` supera 12px; por tanto esto solo sube tamaños,
+   nunca los baja. Las etiquetas decorativas de 7-9px de las UIs densas
+   (campo Fantasy, Modo Carrera) se quedan como están a propósito:
+   subirlas en bloque rompería tarjetas de tamaño fijo. */
+@media (max-width:760px){
+  small{font-size:11px!important}
+  th{font-size:11px!important}
+  td,label{font-size:12px!important}
+}
