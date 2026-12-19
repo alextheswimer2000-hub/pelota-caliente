@@ -21,6 +21,12 @@ Pipeline (cada 15 min desde GitHub Actions):
 - Publica diagnóstico honesto en noticias.json (cobertura sobre
   resumibles, motivos de descarte), sin inventar resúmenes para
   directos/vídeos/enlaces indirectos.
+- Si sobra cuota tras escanear los pendientes nuevos, reintenta al
+  final los que están en espera (los más antiguos primero, con suelo
+  mínimo entre intentos): antes se saltaban siempre y una ejecución
+  podía revisar 0 artículos con 17 resumibles en espera (2026-12-19).
+- Al leer el artículo original aprovecha su og:image para rellenar la
+  foto de la noticia si el RSS no traía ninguna (58/100 con imagen).
 """
 import json
 import os
@@ -62,6 +68,12 @@ ESPERA_HORAS = {
     "validacion": 2,
     "error": 1,
 }
+# Reintento al final de la ejecución si sobra cuota: suelo mínimo desde
+# el último fallo para no martillear a un medio que bloquea (403) ni
+# gastar IA en un no_publicable, y tope por ejecución.
+MAX_REINTENTOS_EN_ESPERA = 8
+SUELO_REINTENTO_HORAS = 0.75
+SUELO_REINTENTO_BLOQUEO_HORAS = 3
 RUIDO_PARRAFO = (
     "cookies", "suscríbete", "suscribete", "sigue leyendo", "publicidad",
     "lee también", "lee tambien", "te puede interesar", "newsletter",
@@ -86,6 +98,7 @@ class ExtractorArticulo(HTMLParser):
         self.script_actual = []
         self.scripts = []
         self.amp_url = ""
+        self.imagen = ""
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -94,6 +107,10 @@ class ExtractorArticulo(HTMLParser):
             contenido = attrs.get("content", "").strip()
             if nombre in ("og:description", "description", "twitter:description") and contenido:
                 self.meta.append(contenido)
+            if nombre in ("og:image", "og:image:secure_url",
+                          "twitter:image", "twitter:image:src") \
+                    and contenido and not self.imagen:
+                self.imagen = contenido
         if tag == "link" and "amphtml" in (attrs.get("rel") or "").lower():
             self.amp_url = (attrs.get("href") or "").strip()
         if tag == "script":
@@ -160,7 +177,7 @@ def _textos_estructurados(scripts):
 def obtener_texto_original(url, _es_amp=False):
     host = (urlparse(url).hostname or "").lower()
     if not host or host.endswith("google.com") or host.endswith("news.google.com"):
-        return "", "El enlace no apunta directamente al medio original."
+        return "", "El enlace no apunta directamente al medio original.", ""
 
     respuesta = requests.get(
         url,
@@ -174,7 +191,7 @@ def obtener_texto_original(url, _es_amp=False):
     )
     respuesta.raise_for_status()
     if "html" not in respuesta.headers.get("content-type", "").lower():
-        return "", "La publicación no ofrece una página HTML legible."
+        return "", "La publicación no ofrece una página HTML legible.", ""
     if not respuesta.encoding or respuesta.encoding.lower() == "iso-8859-1":
         respuesta.encoding = respuesta.apparent_encoding or "utf-8"
 
@@ -208,12 +225,27 @@ def obtener_texto_original(url, _es_amp=False):
         amp = urljoin(respuesta.url, parser.amp_url)
         if amp != respuesta.url:
             try:
-                texto_amp, _ = obtener_texto_original(amp, _es_amp=True)
+                texto_amp, _, imagen_amp = obtener_texto_original(amp, _es_amp=True)
                 if len(texto_amp) > len(texto):
-                    return texto_amp[:12000], amp
+                    return texto_amp[:12000], amp, imagen_amp or parser.imagen
             except requests.RequestException:
                 pass
-    return texto[:12000], respuesta.url
+    imagen = urljoin(respuesta.url, parser.imagen) if parser.imagen else ""
+    return texto[:12000], respuesta.url, imagen
+
+
+def imagen_original_valida(url):
+    """og:image aprovechable: http(s), ni vídeo ni placeholder."""
+    url = (url or "").strip()
+    if not url.startswith(("https://", "http://")):
+        return ""
+    ruta = url.lower().split("?")[0]
+    if ruta.endswith((".mp4", ".webm", ".mov", ".m3u8")):
+        return ""
+    if ruta.endswith(("/default.jpg", "/default.jpeg", "/default.png",
+                      "/placeholder.jpg", "/placeholder.png")):
+        return ""
+    return url
 
 
 def _palabras(texto):
@@ -617,6 +649,8 @@ def main():
         1 for n in pendientes if en_espera(n["enlace"]))
     aplazados_segunda_pasada = 0
     segunda_pasada = {"revisados": 0, "generados": 0}
+    reintentos_espera = {"revisados": 0, "generados": 0}
+    imagenes_nuevas = 0
     cuota_agotada = False
     originales = {}  # url -> texto, para no releer la fuente en la 2ª pasada
 
@@ -630,6 +664,8 @@ def main():
             "en_espera_omitidos": en_espera_omitidos,
             "segunda_pasada": dict(segunda_pasada),
             "aplazados_segunda_pasada": aplazados_segunda_pasada,
+            "reintentos_espera": dict(reintentos_espera),
+            "imagenes_nuevas": imagenes_nuevas,
         }
         _guardar_json("resumenes_editoriales.json", registro)
         # Diagnóstico recalculado siempre desde el estado actual, para
@@ -678,7 +714,7 @@ def main():
         """Un artículo. Devuelve (estado, motivo) con estado en
         generado/reintentable/descartado/cuota. Solo registra el fallo
         (y su espera) cuando ya no habrá otra pasada en esta ejecución."""
-        nonlocal generados, revisados, cuota_agotada
+        nonlocal generados, revisados, cuota_agotada, imagenes_nuevas
         url = noticia["enlace"]
         titulo = (noticia.get("titulo") or "").strip()
         medio = (noticia.get("medio") or "").strip()
@@ -690,7 +726,15 @@ def main():
             original = originales[url]
         else:
             try:
-                original, detalle = obtener_texto_original(url)
+                original, detalle, imagen = obtener_texto_original(url)
+                # La foto del artículo original rellena la noticia si el
+                # RSS no traía ninguna, aunque el texto no dé para resumen.
+                imagen = imagen_original_valida(imagen)
+                if imagen and not noticia.get("imagen"):
+                    for otra in noticias:
+                        if otra.get("enlace") == url and not otra.get("imagen"):
+                            otra["imagen"] = imagen
+                    imagenes_nuevas += 1
             except requests.HTTPError as error:
                 codigo = error.response.status_code if error.response is not None else "HTTP"
                 print(f"Fuente no disponible ({codigo}): {titulo}")
@@ -792,6 +836,52 @@ def main():
         if estado == "descartado":
             descartes[motivo_final] += 1
 
+    # Fase final: si sobra cuota, reintentar los pendientes en espera
+    # en vez de dejar la ejecución a cero (2026-12-19: 17 en espera,
+    # 0 revisados). Los más antiguos primero, con suelo entre intentos
+    # según el motivo y tope por ejecución.
+    def ultimo_fallo(url):
+        try:
+            return datetime.fromisoformat(
+                str((fallos.get(url) or {}).get("ultimo", "")).replace("Z", "+00:00"))
+        except ValueError:
+            return None
+
+    def puede_reintentar(url):
+        fallo = fallos.get(url) or {}
+        ultimo = ultimo_fallo(url)
+        if ultimo is None:
+            return True
+        detalle = str(fallo.get("detalle", ""))
+        if detalle in ("HTTP 404", "HTTP 410"):
+            suelo = 12
+        elif detalle == "HTTP 403" or fallo.get("motivo") == "no_publicable":
+            suelo = SUELO_REINTENTO_BLOQUEO_HORAS
+        else:
+            suelo = SUELO_REINTENTO_HORAS
+        return (datetime.now(timezone.utc) - ultimo).total_seconds() >= suelo * 3600
+
+    if not cuota_agotada and generados < MAX_RESUMENES_POR_EJECUCION:
+        en_espera_reintentables = sorted(
+            (n for n in pendientes
+             if not n.get("resumen_propio") and en_espera(n["enlace"])
+             and puede_reintentar(n["enlace"])),
+            key=lambda n: ultimo_fallo(n["enlace"]) or ahora,
+        )[:MAX_REINTENTOS_EN_ESPERA]
+        for noticia in en_espera_reintentables:
+            if cuota_agotada or presupuesto_agotado():
+                break
+            reintentos_espera["revisados"] += 1
+            generados_antes = generados
+            estado, motivo = intentar(noticia)
+            if estado == "reintentable" and not cuota_agotada \
+                    and not presupuesto_agotado(segunda=True):
+                estado, motivo = intentar(
+                    noticia, EXTRA_POR_MOTIVO.get(motivo, ""), es_segunda=True)
+            if estado == "descartado":
+                descartes[motivo] += 1
+            reintentos_espera["generados"] += generados - generados_antes
+
     vigentes = {n["enlace"] for n in noticias if not n.get("resumen_propio")}
     progreso["fallos"] = {
         url: fallo for url, fallo in list(fallos.items())[-300:] if url in vigentes
@@ -803,7 +893,9 @@ def main():
     print(f"Pendientes resumibles al comenzar: {len(pendientes)}; "
           f"en espera omitidos: {en_espera_omitidos}; "
           f"segunda pasada: {segunda_pasada}; "
-          f"aplazados: {aplazados_segunda_pasada}")
+          f"aplazados: {aplazados_segunda_pasada}; "
+          f"reintentos en espera: {reintentos_espera}; "
+          f"imágenes nuevas: {imagenes_nuevas}")
     if cuota_agotada:
         print("Ejecución detenida por cuota de IA (sin gastar más llamadas).")
 
