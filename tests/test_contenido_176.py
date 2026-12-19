@@ -79,6 +79,34 @@ class EspnGameAnalysisTests(unittest.TestCase):
             fuente)
 
 
+class TopeSinFotoTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.r = cargar_recolector()
+
+    def test_sport_con_resumen_sin_foto_cuenta_para_el_tope(self):
+        noticias = []
+        for i in range(8):
+            noticias.append({
+                "titulo": f"SPORT {i}", "medio": "SPORT",
+                "enlace": f"https://www.sport.es/es/noticias/x-{i}",
+                "fecha": "2026-12-19T21:00:00+00:00",
+                "competicion": "laliga", "deporte": "futbol",
+                "resumen_propio": "Resumen propio."})
+        for i in range(8):
+            noticias.append({
+                "titulo": f"AS {i}", "medio": "AS",
+                "enlace": f"https://as.com/futbol/x-{i}-n/",
+                "fecha": "2026-12-19T20:00:00+00:00",
+                "competicion": "laliga", "deporte": "futbol",
+                "imagen": "foto.jpg", "resumen_propio": "Resumen."})
+        seleccionadas = self.r["seleccionar_top_noticias"](
+            noticias, limite=10)
+        sport = [n for n in seleccionadas if n["medio"] == "SPORT"]
+        self.assertEqual(len(seleccionadas), 10)
+        self.assertLessEqual(len(sport), 5)
+
+
 class ImagenEstructuradaTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
