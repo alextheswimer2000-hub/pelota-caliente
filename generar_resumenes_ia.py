@@ -228,7 +228,8 @@ _UNIDADES = {
     "seis": 6, "siete": 7, "ocho": 8, "nueve": 9, "diez": 10,
     "once": 11, "doce": 12, "trece": 13, "catorce": 14, "quince": 15,
     "dieciseis": 16, "diecisiete": 17, "dieciocho": 18, "diecinueve": 19,
-    "veinte": 20, "veintiuno": 21, "veintidos": 22, "veintitres": 23,
+    "veinte": 20, "veintiuno": 21, "veintiuna": 21, "veintiun": 21,
+    "veintidos": 22, "veintitres": 23,
     "veinticuatro": 24, "veinticinco": 25, "veintiseis": 26,
     "veintisiete": 27, "veintiocho": 28, "veintinueve": 29,
     "zero": 0, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5,
@@ -247,6 +248,9 @@ _CENTENAS = {
     "cien": 100, "ciento": 100, "doscientos": 200, "trescientos": 300,
     "cuatrocientos": 400, "quinientos": 500, "seiscientos": 600,
     "setecientos": 700, "ochocientos": 800, "novecientos": 900,
+    "doscientas": 200, "trescientas": 300, "cuatrocientas": 400,
+    "quinientas": 500, "seiscientas": 600, "setecientas": 700,
+    "ochocientas": 800, "novecientas": 900,
     "hundred": 100,
 }
 _MULTIPLICADORES = {"mil": 1000, "thousand": 1000,
@@ -260,7 +264,8 @@ _ORDINALES = {
     "septimo": 7, "septima": 7, "octavo": 8, "octava": 8,
     "noveno": 9, "novena": 9, "decimo": 10, "decima": 10,
     "first": 1, "second": 2, "third": 3, "fourth": 4, "fifth": 5,
-    "doblete": 2, "triplete": 3, "brace": 2,
+    "doblete": 2, "triplete": 3, "brace": 2, "docena": 12,
+    "hattrick": 3, "poker": 4, "manita": 5,
 }
 
 
@@ -272,6 +277,35 @@ def _cifras_en_palabras(texto):
     una palabra suelta de decena/centena también cuenta («treinta»).
     """
     palabras = _palabras(texto)
+    # Frases que no son una cifra que haya que respaldar: el periodo
+    # del partido, el nombre de la competición y el «por ciento»
+    # (la cifra es el 50 de «50 por ciento», no un 100 inventado).
+    # «media docena» y «hat-trick» se reducen a su colectivo.
+    limpias = []
+    i = 0
+    while i < len(palabras):
+        par = tuple(palabras[i:i + 2])
+        if par in (("primera", "parte"), ("segunda", "parte"),
+                   ("primera", "mitad"), ("segunda", "mitad"),
+                   ("primer", "tiempo"), ("segundo", "tiempo"),
+                   ("first", "half"), ("second", "half"),
+                   ("primera", "division"), ("segunda", "division"),
+                   ("primera", "federacion"), ("segunda", "federacion"),
+                   ("primera", "rfef"), ("segunda", "rfef"),
+                   ("por", "ciento"), ("por", "cien")):
+            i += 2
+            continue
+        if par == ("media", "docena"):
+            limpias.append("seis")
+            i += 2
+            continue
+        if par == ("hat", "trick"):
+            limpias.append("hattrick")
+            i += 2
+            continue
+        limpias.append(palabras[i])
+        i += 1
+    palabras = limpias
     valores = set()
     i = 0
     while i < len(palabras):
@@ -282,6 +316,17 @@ def _cifras_en_palabras(texto):
             continue
         if palabra not in _UNIDADES and palabra not in _DECENAS \
                 and palabra not in _CENTENAS and palabra not in _MULTIPLICADORES:
+            i += 1
+            continue
+        if palabra in _MULTIPLICADORES and palabra not in ("mil", "thousand"):
+            # «millones de euros» sin cantidad es vago, no un millón
+            # exacto: no debe exigir respaldo de 1000000. Con cantidad
+            # delante («un millón», «medio millón») sí es cifra.
+            anterior = palabras[i - 1] if i else ""
+            if anterior in ("un", "una", "uno", "one"):
+                valores.add(str(_MULTIPLICADORES[palabra]))
+            elif anterior in ("medio", "media"):
+                valores.add(str(_MULTIPLICADORES[palabra] // 2))
             i += 1
             continue
         total = 0
@@ -300,8 +345,13 @@ def _cifras_en_palabras(texto):
             elif w in _MULTIPLICADORES:
                 total += (actual or 1) * _MULTIPLICADORES[w]
                 actual = 0
+            elif w in ("un", "una") and consumidas:
+                # «treinta y una jornadas» / «cuarenta y un millones»:
+                # el artículo solo suma dentro de un compuesto.
+                actual += 1
             elif w in ("y", "and") and consumidas and j + 1 < len(palabras) \
-                    and palabras[j + 1] in _UNIDADES:
+                    and (palabras[j + 1] in _UNIDADES
+                         or palabras[j + 1] in ("un", "una")):
                 j += 1
                 continue
             else:
@@ -316,12 +366,32 @@ def _cifras_en_palabras(texto):
     return valores
 
 
+def _valor_numero(bruto):
+    """Valor de una cifra con separadores es/en.
+
+    «1.000» y «1,000» son mil; «35,5» y «35.5» son 35.5. Antes
+    «1,000 fans» del original respaldaba solo el 1 y «35.5 million»
+    se leía como 355 millones.
+    """
+    if "," in bruto and "." in bruto:
+        if bruto.rfind(",") > bruto.rfind("."):
+            return float(bruto.replace(".", "").replace(",", "."))
+        return float(bruto.replace(",", ""))
+    if "," in bruto:
+        if re.fullmatch(r"\d{1,3}(,\d{3})+", bruto):
+            return float(bruto.replace(",", ""))
+        return float(bruto.replace(",", "."))
+    if "." in bruto and re.fullmatch(r"\d{1,3}(\.\d{3})+", bruto):
+        return float(bruto.replace(".", ""))
+    return float(bruto)
+
+
 def _cifras(texto):
     # «35 millones» / «120 mil»: el multiplicador en palabra se aplica
     # a la cifra, para que case con «treinta y cinco millones».
     def _aplicar(match):
         bruto, palabra = match.group(1), _palabras(match.group(2))[0]
-        valor = float(bruto.replace(".", "").replace(",", "."))
+        valor = _valor_numero(bruto)
         return str(int(valor * _MULTIPLICADORES[palabra]))
 
     texto = re.sub(
@@ -329,9 +399,8 @@ def _cifras(texto):
         _aplicar, texto or "", flags=re.IGNORECASE)
     cifras = set()
     for bruto in re.findall(r"\d+(?:[.,]\d+)*", texto or ""):
-        valor = bruto.replace(".", "").replace(",", ".")
         try:
-            numero = float(valor)
+            numero = _valor_numero(bruto)
         except ValueError:
             continue
         cifras.add(str(int(numero)) if numero == int(numero) else str(numero))
@@ -441,13 +510,18 @@ def motivo_no_resumible(noticia):
         return "sin_enlace"
     if "news.google." in enlace or "youtube." in enlace or "youtu.be" in enlace:
         return "enlace_indirecto"
-    if any(p in enlace for p in ("/videos/", "/video/", "/galeria", "/fotos/")):
+    if any(p in enlace for p in ("/videos/", "/video/", "/galeria", "/fotos/",
+                                 "/watch/", "/multimedia/")):
         return "video_o_galeria"
     if any(p in enlace for p in ("/estadisticas", "/resultados", "/clasificacion", "/calendario", "/home/")):
         return "pagina_de_datos"
-    if "en directo" in titulo or "en vivo" in titulo or titulo.rstrip().endswith("live"):
+    if "en directo" in titulo or "en vivo" in titulo \
+            or "minuto a minuto" in titulo \
+            or titulo.lstrip().startswith("directo") \
+            or titulo.rstrip().endswith("live"):
         return "directo_en_vivo"
-    if "/live/" in enlace:
+    if any(p in enlace for p in ("/live/", "minuto-a-minuto",
+                                 "liveblog", "live-blog")):
         return "directo_en_vivo"
     return ""
 
@@ -518,7 +592,11 @@ def main():
     generados = 0
     revisados = 0
     descartes = Counter()
-    en_espera_omitidos = 0
+    # Total en espera al empezar, no solo los que el escaneo alcanza
+    # a ver antes de completar la cuota (antes variaba con el orden).
+    en_espera_omitidos = sum(
+        1 for n in pendientes if en_espera(n["enlace"]))
+    aplazados_segunda_pasada = 0
     segunda_pasada = {"revisados": 0, "generados": 0}
     cuota_agotada = False
     originales = {}  # url -> texto, para no releer la fuente en la 2ª pasada
@@ -532,6 +610,7 @@ def main():
             "descartes": dict(descartes),
             "en_espera_omitidos": en_espera_omitidos,
             "segunda_pasada": dict(segunda_pasada),
+            "aplazados_segunda_pasada": aplazados_segunda_pasada,
         }
         _guardar_json("resumenes_editoriales.json", registro)
         # Diagnóstico recalculado siempre desde el estado actual, para
@@ -653,10 +732,13 @@ def main():
         time.sleep(0.5)
         return "generado", ""
 
-    def presupuesto_agotado():
+    def presupuesto_agotado(segunda=False):
         if generados >= MAX_RESUMENES_POR_EJECUCION:
             return True
-        if revisados >= MAX_ARTICULOS_A_REVISAR:
+        # La segunda pasada no consume artículos nuevos: el tope de
+        # revisados no debe impedirla, o los reintentables se quedan
+        # sin el reintento prometido y con espera de horas.
+        if not segunda and revisados >= MAX_ARTICULOS_A_REVISAR:
             return True
         if time.monotonic() - inicio > MAX_SEGUNDOS_EJECUCION:
             print("Presupuesto de tiempo alcanzado; se continúa en la siguiente ejecución.")
@@ -668,7 +750,6 @@ def main():
         if cuota_agotada or presupuesto_agotado():
             break
         if en_espera(noticia["enlace"]):
-            en_espera_omitidos += 1
             continue
         estado, motivo = intentar(noticia)
         if estado == "reintentable":
@@ -680,13 +761,12 @@ def main():
     # que fallaron validación/no publicable con instrucción guiada,
     # en vez de dejarlos esperando horas por un solo intento malo.
     for noticia, motivo in reintentables:
-        if cuota_agotada or presupuesto_agotado():
-            # Sin presupuesto para la segunda pasada: registrar el
-            # fallo de la primera para que conste la espera.
-            registrar_fallo(noticia["enlace"],
-                            "no_publicable" if motivo == "no_publicable"
-                            else "validacion")
-            descartes[motivo] += 1
+        if cuota_agotada or presupuesto_agotado(segunda=True):
+            # Sin segunda pasada por cuota de IA, tiempo o cuota de
+            # resúmenes ya completa: no es fallo del artículo, así
+            # que no se le pone espera ni cuenta como descarte; se
+            # reintenta en la siguiente ejecución y consta aplazado.
+            aplazados_segunda_pasada += 1
             continue
         estado, motivo_final = intentar(
             noticia, EXTRA_POR_MOTIVO.get(motivo, ""), es_segunda=True)
@@ -703,7 +783,8 @@ def main():
     print(f"Descartes: {dict(descartes)}")
     print(f"Pendientes resumibles al comenzar: {len(pendientes)}; "
           f"en espera omitidos: {en_espera_omitidos}; "
-          f"segunda pasada: {segunda_pasada}")
+          f"segunda pasada: {segunda_pasada}; "
+          f"aplazados: {aplazados_segunda_pasada}")
     if cuota_agotada:
         print("Ejecución detenida por cuota de IA (sin gastar más llamadas).")
 

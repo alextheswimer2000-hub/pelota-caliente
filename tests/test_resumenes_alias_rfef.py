@@ -11,6 +11,7 @@ os.environ.setdefault("SUPABASE_URL", "https://example.supabase.co")
 os.environ.setdefault("SUPABASE_SERVICE_ROLE_KEY", "test-service-key")
 
 import generar_resumenes_ia as gen
+import sincronizar_bdfutbol as bdf
 import sincronizar_clasificaciones as sinc
 
 RAIZ = os.path.join(os.path.dirname(__file__), "..")
@@ -109,6 +110,79 @@ class AliasRfefTests(unittest.TestCase):
         self.assertIn("club_short_name", _leer("clasificaciones.html"))
         self.assertIn("con ficha enlazada", _leer("clasificaciones.html"))
 
+
+
+class CifrasV2Tests(unittest.TestCase):
+    def test_por_ciento_no_inventa_un_cien(self):
+        self.assertEqual(gen._cifras("50 por ciento de posesión"), {"50"})
+        self.assertEqual(gen._cifras("cien por cien"), {"100"})
+
+    def test_millones_vago_no_exige_un_millon(self):
+        self.assertEqual(gen._cifras("millones de euros"), set())
+        self.assertEqual(gen._cifras("un millón de euros"), {"1000000"})
+        self.assertEqual(gen._cifras("medio millón"), {"500000"})
+
+    def test_femeninas_y_compuestos_con_articulo(self):
+        self.assertEqual(gen._cifras("doscientas personas"), {"200"})
+        self.assertEqual(gen._cifras("treinta y una jornadas"), {"31"})
+        self.assertEqual(gen._cifras("cuarenta y un millones"), {"41000000"})
+        self.assertEqual(gen._cifras("veintiuna jornadas"), {"21"})
+
+    def test_colectivos(self):
+        self.assertEqual(gen._cifras("una docena de goles"), {"12"})
+        self.assertEqual(gen._cifras("media docena de goles"), {"6"})
+        self.assertEqual(gen._cifras("firmó un hat-trick"), {"3"})
+        self.assertEqual(gen._cifras("póker de goles"), {"4"})
+
+    def test_separadores_es_en(self):
+        self.assertEqual(gen._cifras("1.000 aficionados"), {"1000"})
+        self.assertEqual(gen._cifras("1,000 fans"), {"1000"})
+        self.assertEqual(gen._cifras("35,5 millones"), {"35500000"})
+        self.assertEqual(gen._cifras("35.5 million"), {"35500000"})
+
+    def test_periodo_y_competicion_no_son_cifra(self):
+        self.assertEqual(gen._cifras("marcó en la segunda parte"), set())
+        self.assertEqual(gen._cifras("Primera RFEF"), set())
+        self.assertEqual(gen._cifras("second half"), set())
+        self.assertEqual(gen._cifras("quedó segundo"), {"2"})
+
+
+class SegundaPasadaV2Tests(unittest.TestCase):
+    def test_sin_penalizar_aplazados(self):
+        fuente = _leer("generar_resumenes_ia.py")
+        self.assertIn("aplazados_segunda_pasada", fuente)
+        self.assertIn("presupuesto_agotado(segunda=True)", fuente)
+        bloque = fuente.split("for noticia, motivo in reintentables:")[1]
+        bloque = bloque.split("estado, motivo_final")[0]
+        self.assertNotIn("registrar_fallo", bloque)
+        self.assertNotIn("descartes", bloque)
+
+    def test_minuto_a_minuto_no_resumible(self):
+        for enlace, titulo in (
+                ("https://m.example/minuto-a-minuto/1", "Partido"),
+                ("https://m.example/noticia", "Osasuna, minuto a minuto"),
+                ("https://m.example/watch/1", "Resumen"),
+                ("https://m.example/liveblog/1", "Partido")):
+            self.assertTrue(
+                gen.motivo_no_resumible(
+                    {"enlace": enlace, "titulo": titulo}), (enlace, titulo))
+
+
+class AliasCuatroListasTests(unittest.TestCase):
+    def test_las_cuatro_listas_son_identicas(self):
+        import json as _json
+        esperada = dict(sinc.ALIAS_RFEF)
+        self.assertEqual(len(esperada), 34)
+        self.assertEqual(dict(bdf.RFEF_CLUB_ALIASES), esperada)
+        for nombre in ("clasificaciones.html", "equipo.html"):
+            fuente = _leer(nombre)
+            bloque = re.search(r'\{"Barça Atlètic".*?\}', fuente).group(0)
+            self.assertEqual(_json.loads(bloque), esperada, nombre)
+
+    def test_equipo_casa_por_short_name_sin_proveedor_vacio(self):
+        fuente = _leer("equipo.html")
+        self.assertIn("row.club_short_name", fuente)
+        self.assertIn("row.provider_club_id&&club.provider_club_id", fuente)
 
 if __name__ == "__main__":
     unittest.main()

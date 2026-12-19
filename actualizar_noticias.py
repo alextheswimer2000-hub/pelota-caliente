@@ -127,13 +127,18 @@ def motivo_no_resumible(enlace, titulo):
         return "sin_enlace"
     if "news.google." in enlace or "youtube." in enlace or "youtu.be" in enlace:
         return "enlace_indirecto"
-    if any(x in enlace for x in ("/videos/", "/video/", "/galeria", "/fotos/")):
+    if any(x in enlace for x in ("/videos/", "/video/", "/galeria", "/fotos/",
+                                 "/watch/", "/multimedia/")):
         return "video_o_galeria"
     if any(x in enlace for x in ("/estadisticas", "/resultados", "/clasificacion", "/calendario", "/home/")):
         return "pagina_de_datos"
-    if "en directo" in titulo or "en vivo" in titulo or titulo.rstrip().endswith("live"):
+    if "en directo" in titulo or "en vivo" in titulo \
+            or "minuto a minuto" in titulo \
+            or titulo.lstrip().startswith("directo") \
+            or titulo.rstrip().endswith("live"):
         return "directo_en_vivo"
-    if "/live/" in enlace:
+    if any(x in enlace for x in ("/live/", "minuto-a-minuto",
+                                 "liveblog", "live-blog")):
         return "directo_en_vivo"
     return ""
 

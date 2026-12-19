@@ -205,6 +205,15 @@ def sync_spanish_standings():
 # difuso quitando prefijos, porque eso confunde clubes distintos de la misma
 # ciudad (p. ej. SD Logroñés != UD Logroñés, Ourense CF != UD Ourense).
 RFEF_CLUB_ALIASES = {
+    # Los cuatro que faltaban en la tanda A (126/130): sin ellos, al
+    # volver la cuota BDFutbol se crearían clubes duplicados en vez
+    # de reutilizar la ficha existente. Misma lista cerrada de 34
+    # que clasificaciones.html, equipo.html y
+    # sincronizar_clasificaciones.py; el test los exige idénticos.
+    "Barça Atlètic": "Barcelona Atlètic",
+    "C. A. Osasuna Promesas": "Osasuna B",
+    'U. D. Logroñés "B"': "UD Logroñés B",
+    "Atlético Albacete": "Albacete B",
     "Lugo": "CD Lugo", "Bilbao Athletic": "Athletic Club 'B'",
     "Avilés Industrial": "Real Avilés Industrial", "Mérida AD": "AD Mérida",
     "Real Unión": "Real Unión Club", "Mirandés": "CD Mirandés",

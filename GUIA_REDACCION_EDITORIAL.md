@@ -96,3 +96,36 @@ Publicar resúmenes propios de 2–3 frases, redactados en español y basados en
   publica el nombre canónico en `club_short_name`). Sin matching
   difuso: SD Logroñés y UD Logroñés siguen siendo clubes distintos.
   La página de clasificaciones muestra «N/N con ficha enlazada».
+
+## Pipeline v4 (2026-12-19, tanda A v2 tras la PR #114)
+
+- **Cifras, segunda vuelta**: «50 por ciento» ya no exige un 100
+  inventado; «millones de euros» sin cantidad es vago y no exige un
+  millón exacto («un millón» y «medio millón» sí cuentan);
+  femeninas y compuestos («doscientas», «treinta y una»,
+  «cuarenta y un millones», «veintiuna») cuentan; colectivos
+  («docena», «media docena», «hat-trick», «póker», «manita»)
+  cuentan; separadores es/en («1.000», «1,000», «35,5»,
+  «35.5 million») se leen bien; y el periodo o la competición
+  («segunda parte», «Primera RFEF», «second half») no son una cifra
+  que haya que respaldar.
+- **No resumibles**: también «minuto a minuto», directos con el
+  titular empezando por «Directo», liveblogs y rutas `/watch/` o
+  `/multimedia/`, con el mismo filtro espejo en recolector y
+  generador.
+- **Segunda pasada sin penalizar**: el tope de artículos revisados
+  ya no impide la segunda pasada, y si esta no se hace por cuota de
+  IA, tiempo o cuota de resúmenes completa, el artículo no recibe
+  espera ni cuenta como descarte: consta como
+  `aplazados_segunda_pasada` en `ultima_ejecucion` y se reintenta
+  en la siguiente ejecución. `en_espera_omitidos` es el total en
+  espera al empezar, no solo los alcanzados por el escaneo.
+- **Alias RFEF en las cuatro listas**: `sincronizar_bdfutbol.py`
+  tenía 30 alias frente a 34 en `clasificaciones.html`,
+  `equipo.html` y `sincronizar_clasificaciones.py`; al volver la
+  cuota BDFutbol habría creado duplicados de Barça Atlètic,
+  Osasuna Promesas, UD Logroñés B y Atlético Albacete. Ahora las
+  cuatro listas son idénticas y el test lo exige. En `equipo.html`
+  la fila de clasificación también casa por `club_short_name` y
+  su alias, y un `provider_club_id` vacío en ambos lados ya no
+  casa con la primera fila de la tabla.
