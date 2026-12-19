@@ -1686,7 +1686,7 @@
     }
   ],
   "progreso_revision": {
-    "ultima_url_revisada": "https://as.com/futbol/primera/nervion-suena-en-grande-f202612-n/",
+    "ultima_url_revisada": "https://as.com/futbol/internacional/la-juve-compromete-la-roma-f202612-n/",
     "fallos": {
       "https://www.ole.com.ar/colon/bonansea-colon-deportivo-madryn-final-primera-nacional-reducido_0_AZh1MzdTbc.html": {
         "intentos": 2,
@@ -1708,18 +1708,12 @@
         "via": 3,
         "detalle": "HTTP 403"
       },
-      "https://www.sport.es/es/noticias/barca/bournemouth-fija-precio-junior-kroupi-137665002": {
-        "intentos": 1,
-        "ultimo": "2026-12-19T22:13:15.206227+00:00",
+      "https://as.com/futbol/internacional/la-juve-compromete-la-roma-f202612-n/": {
+        "intentos": 2,
+        "ultimo": "2026-12-19T22:59:34.812915+00:00",
         "motivo": "http_fuente",
         "via": 3,
         "detalle": "HTTP 403"
-      },
-      "https://as.com/futbol/internacional/la-juve-compromete-la-roma-f202612-n/": {
-        "intentos": 1,
-        "ultimo": "2026-12-19T22:13:18.905997+00:00",
-        "motivo": "validacion",
-        "via": 3
       },
       "https://espndeportes.espn.com/futbol-americano/ncaaf/nota/_/id/17659187/ncaa-college-football-cfp-iowa-derrota-tennessee-avanza": {
         "intentos": 1,
@@ -1747,35 +1741,39 @@
         "motivo": "http_fuente",
         "via": 3,
         "detalle": "HTTP 403"
+      },
+      "https://www.mundodeportivo.com/baloncesto/acb/20261219/1004264953/derbi-aroma-copero.html": {
+        "intentos": 1,
+        "ultimo": "2026-12-19T22:59:34.468701+00:00",
+        "motivo": "validacion",
+        "via": 3
       }
     },
     "ultima_ejecucion": {
-      "fecha": "2026-12-19T22:58:03.458241+00:00",
-      "revisados": 0,
+      "fecha": "2026-12-19T22:59:34.833061+00:00",
+      "revisados": 3,
       "generados": 0,
-      "descartes": {},
-      "en_espera_omitidos": 9,
+      "descartes": {
+        "copia_literal": 1,
+        "http_fuente": 1
+      },
+      "en_espera_omitidos": 8,
       "segunda_pasada": {
-        "revisados": 0,
+        "revisados": 1,
         "generados": 0
       },
       "aplazados_segunda_pasada": 0,
       "reintentos_espera": {
-        "revisados": 0,
+        "revisados": 1,
         "generados": 0
       },
-      "imagenes_nuevas": 0,
-      "imagenes_revisadas": 0
+      "imagenes_nuevas": 2,
+      "imagenes_revisadas": 1
     },
     "fallos_imagen": {
       "https://www.sport.es/es/noticias/futbol-internacional/dortmund-pierde-papeles-liderato-137676011": {
         "intentos": 1,
         "ultimo": "2026-12-19T22:13:19.217512+00:00",
-        "via": 3
-      },
-      "https://www.sport.es/es/noticias/barca/bournemouth-fija-precio-junior-kroupi-137665002": {
-        "intentos": 1,
-        "ultimo": "2026-12-19T22:13:20.311157+00:00",
         "via": 3
       },
       "https://espndeportes.espn.com/futbol-americano/ncaaf/nota/_/id/17659187/ncaa-college-football-cfp-iowa-derrota-tennessee-avanza": {
