@@ -6,6 +6,12 @@
 <meta name="theme-color" content="#101116">
 <meta name="robots" content="noindex">
 <title>Página no encontrada | Pelota Caliente</title>
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pelota Caliente">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="manifest" href="./manifest.json">
 <meta name="description" content="La página que buscas no existe en Pelota Caliente. Vuelve a la portada, los marcadores o los juegos.">
 <style>
 :root{color-scheme:dark;--bg:#0b0d12;--panel:#141821;--line:#293142;--red:#ff3548;--gold:#ffbf47;--txt:#f5f7fb;--muted:#a2aaba}
@@ -21,9 +27,10 @@ nav a{min-height:48px;display:inline-flex;align-items:center;padding:12px 18px;b
 nav a.primary{border-color:transparent;background:linear-gradient(100deg,var(--red),#ff7a3d);color:#fff}
 nav a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 </style>
-</head>
+<link rel="stylesheet" href="./accesibilidad.css"></head>
 <body>
-<main>
+<a class="pc-skip" href="#contenido">Saltar al contenido</a>
+<main id="contenido" tabindex="-1">
 <img id="logo" alt="Pelota Caliente" width="88" height="88">
 <p class="code">404</p>
 <h1>Esta página se ha ido fuera de banda</h1>
@@ -46,5 +53,5 @@ nav a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
   });
 })();
 </script>
-<footer class="pc-legal-footer" style="padding:24px;text-align:center;font-size:14px"><a href="aviso-legal.html">Aviso legal</a> · <a href="politica-privacidad.html">Política de privacidad</a> · <a href="politica-cookies.html">Política de cookies</a></footer></body>
+<footer class="pc-legal-footer" style="padding:24px;text-align:center;font-size:14px"><a href="aviso-legal.html">Aviso legal</a> · <a href="politica-privacidad.html">Política de privacidad</a> · <a href="politica-cookies.html">Política de cookies</a></footer><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}</script></body>
 </html>

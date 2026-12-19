@@ -70,3 +70,13 @@ El catálogo se sincroniza mediante `sincronizar_catalogo_carrera.py` y el workf
 - Página pública de contacto: `contacto.html`.
 - Criterios de fuentes, atribución, rumores y pronósticos: `criterios-editoriales.html`.
 - El sitemap incluye las páginas públicas principales.
+
+## PWA e iconos
+La web es instalable (manifest + service worker con página `offline.html`).
+Pendiente conocido: `icon-192.png` e `icon-512.png` contienen texto base64,
+no PNG binario, así que no se referencian en el manifest (solo se usa
+`icon.svg`). La API de GitHub usada por el conector de Muse solo acepta
+contenido UTF-8 y corrompe binarios al subirlos, por lo que hay que subir
+los PNG reales desde la web de GitHub o con git y volver a añadirlos al
+manifest (192x192 y 512x512, `purpose: any` y `maskable`) junto con un
+`apple-touch-icon` en las páginas.
