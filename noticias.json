@@ -1,44 +1,42 @@
 {
-  "ultima_actualizacion": "2026-12-19T20:55:19.713869+00:00",
+  "ultima_actualizacion": "2026-12-19T20:56:50.118232+00:00",
   "total_noticias": 100,
-  "total_con_resumen_propio": 68,
-  "pendientes_de_resumen": 32,
-  "pendientes_resumibles_auto": 14,
+  "total_con_resumen_propio": 69,
+  "pendientes_de_resumen": 31,
+  "pendientes_resumibles_auto": 15,
   "diagnostico_resumenes": {
-    "actualizado": "2026-12-19T20:55:28.696577+00:00",
+    "actualizado": "2026-12-19T20:56:51.167037+00:00",
     "total": 100,
-    "con_resumen_propio": 68,
-    "pendientes_total": 32,
-    "pendientes_resumibles": 14,
+    "con_resumen_propio": 69,
+    "pendientes_total": 31,
+    "pendientes_resumibles": 15,
     "no_resumibles_auto": {
-      "directo_en_vivo": 7,
-      "video_o_galeria": 6,
+      "directo_en_vivo": 6,
+      "video_o_galeria": 5,
       "pagina_de_datos": 2,
       "enlace_indirecto": 3
     },
-    "no_resumibles_total": 18,
-    "cobertura_sobre_resumibles_pct": 82.9,
+    "no_resumibles_total": 16,
+    "cobertura_sobre_resumibles_pct": 82.1,
     "ultima_ejecucion": {
-      "fecha": "2026-12-19T20:55:28.693703+00:00",
-      "revisados": 6,
-      "generados": 1,
+      "fecha": "2026-12-19T20:56:51.164932+00:00",
+      "revisados": 2,
+      "generados": 0,
       "descartes": {
-        "http_fuente": 1,
-        "sin_texto": 1,
-        "copia_literal": 1
+        "http_fuente": 2
       },
-      "en_espera_omitidos": 12,
+      "en_espera_omitidos": 13,
       "segunda_pasada": {
-        "revisados": 2,
-        "generados": 1
+        "revisados": 0,
+        "generados": 0
       },
       "aplazados_segunda_pasada": 0,
       "reintentos_espera": {
-        "revisados": 1,
-        "generados": 1
+        "revisados": 0,
+        "generados": 0
       },
-      "imagenes_nuevas": 3,
-      "imagenes_revisadas": 7
+      "imagenes_nuevas": 1,
+      "imagenes_revisadas": 3
     },
     "baloncesto_por_competicion": {
       "nba": {
@@ -68,12 +66,12 @@
     }
   },
   "diagnostico_imagenes": {
-    "actualizado": "2026-12-19T20:55:28.696657+00:00",
+    "actualizado": "2026-12-19T20:56:51.167111+00:00",
     "total": 100,
     "con_imagen": 85,
     "sin_imagen": 15
   },
-  "duplicados_descartados": 22,
+  "duplicados_descartados": 21,
   "directos_duplicados_descartados": 8,
   "sin_fecha_descartadas": 0,
   "fuentes": [
@@ -164,8 +162,8 @@
     },
     {
       "medio": "Sky Sports · Fútbol",
-      "noticias": 1,
-      "estado": "Correcto"
+      "noticias": 0,
+      "estado": "Sin titulares válidos"
     },
     {
       "medio": "The Guardian · Fútbol",
@@ -244,7 +242,7 @@
     },
     {
       "medio": "ESPN Deportes",
-      "noticias": 21,
+      "noticias": 22,
       "estado": "Correcto"
     },
     {
@@ -305,6 +303,11 @@
       "detalle": ""
     },
     {
+      "medio": "Sky Sports · Fútbol",
+      "estado": "Sin titulares válidos",
+      "detalle": ""
+    },
+    {
       "medio": "The Guardian · Fútbol",
       "estado": "Sin titulares válidos",
       "detalle": ""
@@ -321,6 +324,13 @@
     }
   ],
   "historial_alertas": [
+    {
+      "fecha": "2026-12-19T20:56:50.111163+00:00",
+      "tipo": "incidencia",
+      "medio": "Sky Sports · Fútbol",
+      "estado": "Sin titulares válidos",
+      "detalle": ""
+    },
     {
       "fecha": "2026-12-19T20:55:19.705723+00:00",
       "tipo": "incidencia",
@@ -582,18 +592,6 @@
     }
   ],
   "enlaces_resueltos_google": {
-    "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9rZGRva2FzZGZxVmk0UlZsMTlMcUcybXQyZnpwYjd4c0lDbGk2R1NUYVA3cnBWb2JjZG9ObkdKQmhzWTJmQ3pod2cxblFCZkk?oc=5": "https://m.dongqiudi.com/es/standings/7",
-    "https://news.google.com/rss/articles/CBMinwFBVV95cUxNWkhKY1lUcG41QWhZZ0c2eXMzclVjNVcwb1hWWFRKSkJ2RHBXY1VWa1BONEdmMkkyUVdWVVFtVU1xMHZXQ2c4Q0RaUnFEclNDT2hmb1U5Q2MxN2RfU1ViSHRKTFd0dUxSVjJjZjNpR0dOdFBmQVdsanN3cHpPWmgxdmFIakZsYW5VUWRtc0EweEMtNlFJd1JHQkZpdl9BMlE?oc=5": "https://fcbayern.com/es/noticias/matchpreviews/2026/12/previa-fc-bayern---werder-bremen-bundesliga",
-    "https://news.google.com/rss/articles/CBMipAFBVV95cUxQTEQ1WG5DLW13eHpXNF9kTDZWR0xOejN5NktBYmowWklsODF3SzVVSG54ajFQeUNsb0dNV0FFT25YbjVMV1JmVlBGem9kXzVLcTBBbnFyTVZQZ1lBcURoNi1HTldDdnZ4RV9zOERjeFdfT1Z1T0Y4ZUVaYllwdXFCbjZjZEVGaFhiaUlKcFh2UE9KRDBVaWxPNTlJZ0pMWWhmVGZnSw?oc=5": "https://fcbayern.com/es/noticias/2026/12/cifras-y-datos-fc-bayern---werder-bremen---bundesliga-2026-27",
-    "https://news.google.com/rss/articles/CBMinwFBVV95cUxOT2k5T3NZNS1VbEdaSUdJclk1NXB1ZVI2eHYyN3RyaXNJR1Z1YmJLUXpOVmxNa1RlRGFIbnl5SVJIc1M5OXFWSUdtODl6RFlLUTlwbFdPYU1DNTlfRmFaUFNJM2RwdXNaNy11LTM0cjJKQzFlY3EtTmt4OGVRdjgxeVpQTmFPbTBFSkNManV2dXdJN1JuZXVKZVNqSzI5MUnSAZ8BQVVfeXFMT1k5RG1NRGtXcTlPc2VGdUFYZk10dGVMTHVwNHE3R1VESUhzZWhEeFJsVDJpd3dReHZvMnF4SHZ4MU9SbTJpUHlsenhza0NtdmNFVXUtdDlBX2JId3EtWjhKODNueDN1SjBHTURHNXFuYVhuU1JiQ1J4NVpMOEg2aGNsVG5DNWVLdEx4bWtCT09qTGZxOF9UdnpmSW9pVmgw?oc=5": "https://www.sport.es/es/noticias/futbol-femenino/copa-reina-2026-27-partidos-horarios-tv-137672043",
-    "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPWHY2a0ZCeGZHNUk5WGJoSmMyOXR1d1pjOGhVTE9RU2xqcnYzTk9SVUlBcmpaeDBHVGNPNTF2UHVkQml4UWV6Nk5xdmlYS1pULWRleWM0YnY5THZXRHpYUFF4YTBSVmNlMkZjUXY4NHhoYksxVDA4YVVzSmc3WE5CWEV2ZHdaOUpVVHFCdWZFRWVCQzFGSzUyOGtVLUNZdExSaGo1bk0zakXSAagBQVVfeXFMTUZmVXMyYlhGR2V5OFI3ZTNxT2N0cHplU0dqSzVRb2t3NS1FYmFmT2tjRTNTYlJhTkFfTExBOTRES01pcHZ2UnZBeC1wM2doQTBJdGlwT2N4ZUQ3eUxkYndmcTc1NnZPb015bGtGMmhWcVR2NHgyU3lhdTZGRGNHbXlTZUpQTGtoeXlUYzBaY2IyNzhIb0dnS3N6TGViM2dSWjNCbGNRNnE2?oc=5": "https://www.sport.es/es/noticias/barca/futbol-femenino/barca-patri-principio-acuerdo-renovacion-137667525",
-    "https://news.google.com/rss/articles/CBMinAFBVV95cUxNRHpIV0UwSlYwNmNlaHRYbnFvUVFOWVpVeUdOeTlfaS1faXpnZXhrdzI3V29sYWJ6RUl3R0VtczdSR3N3VjhXclFMMWIxSmpOZmp2WXFpTkxHVjloTHFlMURVaVZDWGtPQXludTJFLUhnb1UydmVkd2VhdnFuZkZDOFR6Y2hQaHdtM1Uxc2pPNXgwU1lDWjNFSk9GYkbSAZwBQVVfeXFMTzdvNkZuSHVJSHB5WjFrOG5iR3JfbVhkUzVZYVJkM0d2YXpHY0V5b2VaSUtIc2FNZXVDTjM0M1lZeFZnT1B6d2lxa2hja3BGYTAzM0wxa1YydFBaVF9DaW44ajJtN2FaLXBKU2hJaDNicVFCdHlrSjVBbUhNSEl3NTEzVGs3MENmVm43R0dsZWxmR0lXLTRWQVdldk9Y?oc=5": "https://www.sport.es/es/videos/sevilla/20261219/luis-garcia-plaza-goleada-racing/137672205.shtml",
-    "https://news.google.com/rss/articles/CBMitAFBVV95cUxQVy1MOHdUdE1kaGZqN2o4Wm0xOUhWdlhHbHVjZmdoRksxZEFTU0xoREhDUU4zMUdDbFNsYjY2M29La3dRUGRoUVJyVjVoNU5jdTVWelUwUTk3Y3VyYkpfYWRETGdPdGNzYnpYTDFoOWVRUE8tcXdQR1k5TkNvMjZZamNuMHZKeTIyZk8yQ3JRUEo3OExlMWxBWEZjQVlSb0xsNDNoOWxjTU1DY1hvNXJWbk5JWjbSAbQBQVVfeXFMTWtsb2kyQUhjRGNDcWpBMGdQR3o4QjNVVUllWXZLb0JkUmZJelJmRm5WS0g5TFlzd28tY1FReXFnSXVMX1RncURSNnp6YzBfNzY3NGI4N1dvVVJTTmU5YXNZbk1GSEdBckdFWFFtYmtCVHB0aWlDVFh2VFdpWVlHaFI5R2Exdl9vWGlFZk9ienM5bC10LWtPS1ZCUnNBb25xSWtmaXY4THcwWGNMUHA1NUpkdEQ5?oc=5": "https://www.sport.es/es/videos/futbol-sala/20261219/palma-futsal-convierte-matematicamente-ganador/137671723.shtml",
-    "https://news.google.com/rss/articles/CBMi_wFBVV95cUxQeUZUczQ5cHdwaGp0WXZFODhOZ3NYVUJIcHVKc1QzTk5aejBVamREeUR3ZjdMMWZjeGcyZV9telNBSHItdUNlQm02VDRHMDZjbHR4ZHRSN3o2bExiVXdRRVVrdnFsbkVsUUVydmxzaE9zRTlGYUxFNVdnTFhZRUxwUEhKOVU4TTNEai1UUzhRZ0pDN0J1QlRQNTBoRmd4NnJwZUJIQkJ3RWJPclNNVDJCMHktREFTY0ZkWG1ETm5xNFExUzBxUkhkcFR4Y3NTN0xfOGRFd2ZLSVJON3lnN0tXcm9zRFR5S2RzdEJJMVctYWpqSG9ISVJwSnlNaV90MUU?oc=5": "https://www.beinsports.com/es-us/football/uefa-europa-league/articles/-doble-golpe-al-olympique-de-marsella-la-uefa-impone-un-duro-castigo-al-club-franc%C3%A9s-2026-12-18",
-    "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPSDRaenFubU1HRkl6eGR3czZRTXVVbWFIU2puTjFxYlJkNDM3bjh5cUJxQU5aSUVCVUt6cklkeDc5SEN5aEp2OUMwalhDcmpkWDFTQzNtY0NmZ1p1VWwwSnlwd1RCQUxIYy1OalRaRVVscVlXSGFzTFNBZ2pRTWZzUUlXQVk3ODkzbm56bTYzZGhjQ1Zhb2VpUjRabC1FY1JkTHZMeW5lRnHSAbwBQVVfeXFMUDJrdThuSlNQcXRUWS1tYldGcXBMaWRQYUo0SmVEbW9sclNmcVAxWVZKUWZNaU50MFBKQ1VOT3p5ME8zaHFGVkpxM1hIdU44ZmxPSlhNRzFEMGpUZ0cyUUFELVBZaHJQelJWV3V4RmFUSkZnVzVCSHpWNklyMVFQUUJkejgtOXJTZ0tRN3R1cGlaVkI0aGNpWC1lQkFiQWEtLWgtS05OZEhwdFZMUWFRam1RWUlFdHJwMzEzbTE?oc=5": "https://as.com/futbol/internacional/liverpool-sunderland-en-directo-premier-league-en-vivo-hoy-f202612-d/",
-    "https://news.google.com/rss/articles/CBMiWEFVX3lxTFAyd3Y5V1RlZllocGZWdzdBbDY3dDdEQ2p3UDZGNmt0c1F6THNIUXpCSVk2bl9nQWpfeTRxZkQ5VzhLZ1RpU0F2T2xEQjFxZG9QU0h2M3IwbnM?oc=5": "https://www.premierleague.com/es/news/4777613",
-    "https://news.google.com/rss/articles/CBMivAFBVV95cUxOeDBOT0lYOHUzS3pLazNsWTE4c2k3WkVrUW1iaW9kVEZkOXFKYURaSFcxY3dBU3FSa3JnSkRORTlSQ1RGbUVXcktxVl96MmF6akpBWjBCbnNNSnRlSmZqeUFENi1TUThJRnlfX2pERE5nWTJqb181Y2tOd0VjNTZ0Q1YwRTdtQ202T1A3UlFCMHVTeG5tWXlVaWJJdHpxNFY1TE1UU1ByVlU0NnFCN3VVVTNxdDNTSmVwb0gtaA?oc=5": "https://www.elcorreo.com/deportes/futbol/directos/liga-primera/2026-2027/fc-barcelona-real-sociedad-238-250-0-17-sd.html",
-    "https://news.google.com/rss/articles/CBMitAFBVV95cUxQYml0c1pSS0JheDdhYy1WYmxlZWNjcklIai1LajgwM1FOYkF1Nks2RmlBUFBqM0hCdTNtQnJaNXoyV3p5SlA4VFFZeW8zVm5OZDY2UWJ4ck1CSDd2UEFUMS1xbnU0Mk05d280NTljQk9iOXZUQ1d3VUdIWUJ5LVd6emU5ZEhKb1pRa0plank2WjV4Rk40Tk1vWEkxTXZ5cE50QXpHTnlzcFhxNDlvRTNLQnB1aEnSAbQBQVVfeXFMT0JZeEVuazA1M0VaakczVE14b2c2LW1iNUl2ZlFaZFRGejlpNW84eEl4SXIxblhyLVpNQlJqX3ZDakxlRGZ0UnA1c294TGFKaEREeGgxcjlKOGRsamZ6TWNDRG8tdHRUSjQ4dS1NXzFEcjdyNmJqYkdVT1BRQkNJSWRfbXVHd3IyZ3NZQXJHSlU0dlF0c1Z3c1Z1OGxJQkNqSTkyVF8zbzhQUDRmcFgtY2ZxbE1l?oc=5": "https://www.marca.com/futbol/real-madrid/2026/12/19/madrid-podria-jugar-partido-copa-europa-campo-sant-andreu.html",
     "https://news.google.com/rss/articles/CBMitgFBVV95cUxNM3NzTnZuMWZ6NWNlZ3VpVWU0TkI1M3RHRGVrU19JV2pVRnN5dWdWSmpUU3J1UjExT2FuSWVPSnZOYUNOdzl3bE94ejRtc3lmSkhYMTkzS0ZCNW12LXdCQ1J6SnN0VTNVMDFLZEc0UnZFNFNjSVZFbFEtV1RxUzBzemJQYlJXNGhIcl9EZzNudFJ3NG1yYy1xR0poa2x4Yl9Uald0YUQ4bl9CdlNIa1A5a2lpS2ZSQQ?oc=5": "https://onefootball.com/es/noticias/patrik-schick-hace-historia-en-la-bundesliga-con-una-hazana-poco-comun-43992018",
     "https://news.google.com/rss/articles/CBMimgFBVV95cUxQd0JleVBXNUFVSW5rbUsxZ2gyQUVDczd5ME1ueGNJb21LeE94TXNSdWZERGN4NjF5ck5VUklxc3BDU1duXy1HVVhqWnk2dmgwZWNvSExqNVJSSGstWENUYU9nMFJrdDZYUUhGdXhXRUdqS1RxV2RUaExfR28zNGx0RUo5Qm51Zm8xQm5NWVhubEE2eXFtdklQYTlR?oc=5": "https://fcbayern.com/es/noticias/2026/12/reacciones-fc-bayern-werder-bremen-bundesliga-2026-27",
     "https://news.google.com/rss/articles/CBMitwFBVV95cUxObDNxU1FRdDg5OFFKejRjMTZvV0liVDlZZ0ZzbG9ONDZwMVIzaWg1cXNFYkMteFJZLUEwTTlKZnQ5Yy1Pa3pHbWZLQzBSbElLS1Q4TEVtX3AwV0ZKdWJpR1l0amVpRHRKTWZ2aXR4ekRtTnA5WF9yUWU0dEtFTmlYd2Roei1PT1VxMDJ0VWk4Z0dmcVhNWVN3XzNsLXFlbWM3V084alN2MzRBMGJEZWdoQlJTWDQzdU0?oc=5": "https://www.beinsports.com/es-us/football/bundesliga/articles/el-bayern-podr%C3%ADa-vender-a-lennart-karl-2026-12-16",
@@ -1081,10 +1079,31 @@
     "https://news.google.com/rss/articles/CBMimwFBVV95cUxQTFc5NUpQSW9zbkRHX19pd05kb09fUW14ZXdFRWJ1S3ZYUDlBRU9ZNE95UWVFOElHbzNLVHBRdnNkXzRHVkZHRGpBNWdZSHVkUHk4UEVLS1l0NTJaczVlNVJ6czdidTVQWXQ2R0Y0U3I3RTRpV0pheGQ4OVRpSGcyMm56ZlFBOExPTUxINkFacE9yUGJwa2tSWVV6d9IBmwFBVV95cUxQRWxzZzlRTW0zbHJGbThqUUp4bldjR0F1NWJZSzRRTTBqM2dnM0hrMlFiS2J1XzBMVFpoVW15TnplckZMbjhiZ0hYbXFsR3RyMVFVS3ZrZE80RmxTQXlKWHl0eFdtekhjRTNPUHVkVkxxVDBVRF8zTXQxNlpZRzdyYnhNeFZ1eEhlc2ZxSXJJcktOTGppaFZ6aDNKUQ?oc=5": "https://www.marca.com/baloncesto/nba/2026/12/17/irving-haliburton-golpeados-nuevo-lesiones.html",
     "https://news.google.com/rss/articles/CBMifkFVX3lxTE9VazZueXB5XzNuVVJvS2xxSjZQRmx5UEFtVXNMQVllWlVYaVYyQm44STJCX2ZLcEgxY0gwSzBLU2dqWWpWOXhfcmNSaEtPM1ZjQlBwMWNsdlB1dWdOaUR6TjhTVFpOOFlXck5Yc0xWQ2s3bVdtQkItcGdVTlR4UQ?oc=5": "https://acb.com/es/liga/noticias/un-16-de-leyenda-regresa-a-malaga-146707",
     "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9qNkNLeUNHMFBVS0tNWkM1Q0gzeUpTODVtb0FVVE1wN3lmVF9ZOUg5ME93aXV1WTdfYk5fWG82NVRJR1JVcnNZcFNmUU1LTGNUanpoY3V3aUtVR293SVN4T3hUdw?oc=5": "https://www.espn.com/soccer/report/_/gameId/401879200",
-    "https://news.google.com/rss/articles/CBMiggFBVV95cUxPcy00OUlzN1FsOGlwRktrdlg4U0gydnFTU1NLWDkxcGZWZEdMdThNUmhJV2V4SXQxWGFWTklOemNTU09FelNuaG9FT0JsLUNnSWtiVjhGQWlnb0pMN1dNX2FCNmQ3R3VOYi1PbmhFUFJsOXVPMUw4ZmpSZ21haUFwV0JR?oc=5": "https://unanimodeportes.com/deportes/futbol/bundesliga/dortmund-cae-leipzig/"
+    "https://news.google.com/rss/articles/CBMiggFBVV95cUxPcy00OUlzN1FsOGlwRktrdlg4U0gydnFTU1NLWDkxcGZWZEdMdThNUmhJV2V4SXQxWGFWTklOemNTU09FelNuaG9FT0JsLUNnSWtiVjhGQWlnb0pMN1dNX2FCNmQ3R3VOYi1PbmhFUFJsOXVPMUw4ZmpSZ21haUFwV0JR?oc=5": "https://unanimodeportes.com/deportes/futbol/bundesliga/dortmund-cae-leipzig/",
+    "https://news.google.com/rss/articles/CBMie0FVX3lxTE1GcFRna2tNUWU1dk1vNFI3SmdWcHZ5eTdFWjR6U0lmYjAxSzdILTlic3FPbTFFdEdpTUticmQ3bzd5WG5jZk9JVnFOeW11cVFIWk5WWmdRRjFxZUUxNzB3SWFidXRwLVhuTnhzOXp1OVpyaDBRYlhEcGMwVdIBjwFBVV95cUxQWHl0SUZJbXZzaG9LVXd2ZDg5V21uUVUwbzhRaUp1WTRlc2p4bnZlMlRUWnhINVJXUFVGSjk2NFBYZHJyMjdoMng1YzRKN0FNUVptOEJjNTZ0REx5YWI3TnI3dmxvUFNkUEtQSUlJNERRaFNOMWJ2dHhUV0YwcjdaUUxBZ0kzRDE1bEY5UGZaNA?oc=5": "https://as.com/baloncesto/euroliga/pedro-martinez-sancionado-f202612-n/",
+    "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPbV94VkpCNkd4X2k3eDBWSnR3aXUyNFRpX29oSXlhM3FqLWswRjFZd0gzYVNwbzdSU1FvN1FiZTJnWlRza0RfVVlrMlJmc0ZtbDN0TGtSSUdDZDJUR0toc0h2blVUNzNBclZYaGJNTWlrODJYNXBwaGtoSVBwWUVsU2dzRUhncUNycko5ZVowSzdicW9DaWNRNEpEclZfNkhkQk1kcVB3Yjg3Q05ybWE1NkxqQ1RJbFJ1WGFJd09kVWRsSmZ3QkRXN19XdFdZVW82YTRQYXgxWVDSAeYBQVVfeXFMTjl3U3BJaS1NWld5bDV0QzVvaVdaZ0drbmlmQmhQbnhmR0ZubWY4Y3FleHg3TkMzMXAwRWlNYUg5STJfS25kTVQ5NF9SOVl5TU5nY3RwRGszZ0xiV1c5V01TUDVrcVdFMS1YSkRUNUV2MjNocVhYa3I3bVNUdTFBQ2JnUnhPSTV6YUVHcWVobFFZRElBZEZFZzhiQjlnT2NUR0FFU3ZrS1BRQlZoblFPSmY5NElLWG9sVG1SV2pwc2xOY2YyZUxIM05Pdzhna1ItM2FFR1plZnRfNE9majhaVHBleVlMSkE?oc=5": "https://www.mundodeportivo.com/baloncesto/euroliga/20261217/1004264183/justin-robinson-toma-palabra-quiero-disculparme-aficionados-barca.html",
+    "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQZlBaVmlqTEwydlRhc0UyYXVGdHA0Si15VGh4NktlaldZVEljeHZGYW1aOWp0aUdFeThzRWRheDVJaTRFNEhlRDFwUGJYNDgwWXlqaWRHdE1HeXh3NWJxeHRoNExHM0FaZXdteVNJMUQ3d2tMTmFFMHJJUjVZdk5JMTZiVl9jeFV2akZqRVNHVFBXbXpjZmNlVnZ2WHZMRGpuWUl2eXZZcnE2cFYydjBMa1RMd2RZVElsVVlmUXFlNzBoYmZJS0tXQjFDWXhEZUlMT1VSOFFCc3QxTW8?oc=5": "https://www.eurohoops.net/es/euroleague-es/2051366/el-barca-firma-su-peor-racha-europea-del-siglo-y-justin-robinson-pide-perdon-no-hay-excusas/",
+    "https://news.google.com/rss/articles/CBMinAFBVV95cUxOTC03NlhkOXBXd3B2R2JsVUtzelZXOFh3ZGc2aE11QVN5cENPR2p5QU8zMG9QYS1yaG5WZHlqRl9lMy1aMXJnckVXem9DM2Y3alBQcndzRFR2WllsaWxRSGljV0o4TTBkVVVrckc0SWtkbFkzYVB0RXNaT1JpdGhtckNZaG1saGlPcnhJYUdLakJXTi1UV3JjUW1OcUTSAZwBQVVfeXFMTVprbmwzM1RTUVpPR3hNTXhuWHEyMUZEUmk5RTl5cHJva3N4MlFZdGVzTWpGQktyQ0M0UTBDcmtROEJBdmtucnBjcEVlTW84dFU4ODJtLXhCNlJKRnpnSEJ4ekZuS0FvdldaSWJnMXlFSUsxckMxeEpWZURST0FSUkZFN3BrRm5takRJclhydnprSWVtT2hIQ3Q2UWdi?oc=5": "https://www.marca.com/baloncesto/euroliga/2026/12/17/luwawu-cabarrot-baja-valencia-esguince.html",
+    "https://news.google.com/rss/articles/CBMizAFBVV95cUxPSmhHSEx2bVFTUVhQeDZtckhjNmpCdmFJaGZScUtEdHJ2blJhOVRuVkdZXzRVaktBZFJkNkd1LVRuUzZYaTNiSXNYMnJtQkJIVVVtSmVieXNIYURnUDY0NmpKbHRhTnVsMS1oZEtrVmpTTTJuNkFnOEo4dlBsOHM0bWJHRTQwZTA4M2c3cWdPZ0dVUjhOZzZtQ2xoaTZQQ3ZicUw1SVd6TTRaTW50OThQUWUwN0NGUkZTUTdRNmhCY1JJNTJ1TVhzcklLbzjSAdoBQVVfeXFMUGNUNzlHZzZfMGk4TV9Fc2lWYllPOFpWN2plOU9xX0RWOE85RlMtaW0zWnhxVl9sQ1NPQXdtV2pHekVxcE5PeEVyODM2WXNGbEhPYV9LR1RIVDl2ajlCYnIwQVBCLUFaWGV3NlFicnhXZjR1dHVOc005OWhrclVZLUNXZ1pITVZOZTdWdHpfS1BMcHlVZGQtRGRHaUZYN0t2anBIZTNQdW45eDVuOGRMTjl3NF85WnQ4aW85QnBBbmdlZkJuODdnNWs4d0lPaUVJQW55dTJXelJDaWc?oc=5": "https://www.mundodeportivo.com/baloncesto/nba/20261217/1004264069/aday-mara-brutal-humilla-all-star-pega-atracon-tapones-record.html",
+    "https://news.google.com/rss/articles/CBMizgFBVV95cUxPd0JENzZ1eFZmdk1PeFkzMUV6N1prRmZJdlA3N3lyRHlRSFhzeHJ2Q3U4NzdpX2k4WFBwYXNoWkFXNU1kNDhfNkVDdnRQR01NZjZrMTZEdVZOMnBIbEQ1SnBHSU5haHcxOUVsQWZhSkFxUG9kQzliZXF6NGZoV3ZWXzBMQUc0ZlNEWUJNbExpaF9vUXY5blFIejc1RlFOQWhjX29EbURRTEw1bnRTang3Q2pZQVZhTFR5YUc0RkhlWGQ3bmFRdzQyaEZuY0pmQdIB2wFBVV95cUxNZkI0eDd3aEZWYzJ1eWxIT2s5TzI1QVMwcjNZZmxaYmMzRnNvNGE4V2Ntbkh5NkZQWlJFTXNEd1EtbDRFaEV4WFllN0kxbnlBMjlXeHVTREI5WWNTaDQtcHdSNmpOaWZ2WncyWEFMbl9PS2doWTN0VkF3akh6S2xGTXFJTEp3cHp4d1lqUVU3SlVERlc5MndHMmMtYXRHdUpFSzlld2ZfbWVDSjU5aUpEc0dHQV9pNjZRV2Q1Qkt0QmpNOHVjX2s3aDZrVFJhak5LTUZRR2ZjN3dySHc?oc=5": "https://www.mundodeportivo.com/baloncesto/nba/20261217/1004264077/lakers-asaltan-minnesota-doncic-record-31-puntos-primer-cuarto.html",
+    "https://news.google.com/rss/articles/CBMinAFBVV95cUxPOUFTdzZPZ1czc1B5UVhwOU9meld0Zm92TzZuMW1MbG83RXdOOHNpWWExQUJXdllxdTltZUx2WWtXQkgza1VBOUdCNEpHZEZqTXBUR2FRNDVnRHdPXzdIeld4NkhjaVhRdlBqSWhBUTc5NTJEZDlzRjhBNGUzcnVNQlBRRkk2akswUTdBWWFqSTc1Y3pBSzUxV0VlSDLSAbABQVVfeXFMUFhYVEI4WXY1aW5IVHJ1VW1XY29KcXBFUlVURlJQR3JXNGVRazB6VXEzYnpMLXhZa0YyVEsyZWtQYzJiT0FwZC1uNnZicExXNEtPcHEyY0gyZUIxdWNEcXVUUkctaURrNWtRcno5WXNtRjRldi1wckt1M3hjeFZrblBDcmlkdmlSRS1HcDlRNi1LZllqWGhRc0NEYndzaWtuakluU1JUV0tySEZWNmNiVUo?oc=5": "https://as.com/baloncesto/nba/fin-a-los-nuggets-como-los-conociamos-gordon-traspasado-f202612-n/",
+    "https://news.google.com/rss/articles/CBMiogFBVV95cUxQNGtNVUN6ZkJsX1R6OE85V3phLVV0SjdRMjJ6V3QyUVBkUEhUczhuVHhXX2R6NkJMQWgtekExV2t6S0JGWWp4N3djRDVERU11LWVsSjlxbmRkbGNpQm9pRmlmdDhrMGxpd0hydDZ1QTc5X1MyTFlscUJKRm9PLXNwMVNZZWdwTnVwSjVrZmJpaXBnODhhQzNabHgyY0hwSmNhamfSAaIBQVVfeXFMTUJyVDFsVkgwZ0ZjajVtbFVpU0RkQkF1WW95N1pGaXBpYnpaVDBFVi1KVEtwa1d3V29PWWJpczJvdDJqU0I0Yk9pWFRxdTFadUY3NEdQQ0E5TEF2b3FzZlZXczNvS3RpbDhhZW1GYWRTSEZnZ0lFb3lvNExjWE40aUhZX0JKaUNjN0Y4aTRpeXNwT1lvcVJtQTZ4eWJEaS11REJR?oc=5": "https://www.marca.com/baloncesto/nba/2026/12/17/aday-mara-da-leccion-sabonis-exhibicion-thunder.html",
+    "https://news.google.com/rss/articles/CBMizAFBVV95cUxORm9FSVRFSHNucDJTelZFTGl3MVJlb0JtV2JlVVEyOEVDbVRHU1Z6V1k5QTJ2N0M5V05sS0pZS21zaWowb1JVRnhJWXQxQ3lwWUdzVlhJWUszVGJpOXQ1eFZhTWdjVV9Idm9YNzFTeWI0ZlowTzNhMEY1NGJqRWFwX3hxRDNNbWkxdElnblF5Tkk5UVZOWHhEam5WQjVrcl92YzEzdzVaVnRHQ05HV1Vwc0pVb1hNUmFsVFExbVJTR1REUFQtbGR4dnVndjXSAdoBQVVfeXFMTzQ5cnhYSzRLRjZSQ2dRX2Z4cFkzN0xqcmZ3VnJYaEJTYmtPQ3ZpcmtqSVJjNzhyd3lsVkV5b2c3c3VKWjNzSERYUExZVUh3X3FOQk50U2RjRzlTVkZtQTFkczcyZFRod2hYNG1jaW1uVWQya1Jucm9pYkpCblNkWnB0ckpSTW1pbERRdzdId05nUnI3OEdBaXBLdGtRMmk3VDBOSjNCeUNUQzlnd2F0TzBoZ0JqRGZXTDlwQjFtVXBIbGlBUFkwUFRZc3VpeE5QSmJ4WmtVb1NjTVE?oc=5": "https://www.mundodeportivo.com/baloncesto/acb/20261216/1004263939/escolta-serbio-nemanja-nedovic-vuelve-unicaja-ocho-anos-medio.html",
+    "https://news.google.com/rss/articles/CBMijgFBVV95cUxOUzNWcFdGQmNWeWlKc3AtVTZsQTcySU85R25acEhsYTR0MW56RG42TjBZV3ZuWklpRFhHMkF2RXJISUY4VW90NEVBeXhkalpfRHZNQ0ZKWUR4cnRITGEwaC1qZmtyU0VtdmZsYXlxYllMYUJERmFCSkYxdEJfak8zM0JfOEJFOE1xVjRsdVhR0gGOAUFVX3lxTE9GblRnSlJodk5IYlA1MXdpZHh5TjBreG1zSDgwQzhpdnljbnlxUzhyakdhRjV5UVd3WTdRbFJNM2piTmZ1TnR3YzVDejBWNWxycGNBbDFJLXJkcldvMTJVQURZNlgwaTVGbG9yVlVDOG1tTWlqbjF3bzRrcUczMGlLdThZZmZOLXd4Q0ZvVkE?oc=5": "https://www.marca.com/baloncesto/acb/2026/12/16/unicaja-recupera-leyenda-nedovic.html",
+    "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQdExocTBwOEg3Zjg2NlVwZFg4X1otQ2E3cFFNTlRDeWtGMlFTM3BuWTVtZlN4Ml9uNjltWXpxWEViYUd6MG5ROGpxZFpPQkl1ZmhiRm13Y2lXZFROTkJqcVJ1eW5FWk5CTGpXc2pfMExQUHJwdjB3T3BYS3BHdER0UjJ2akJJRHZvODdR0gGLAUFVX3lxTFBqS2p2QUpCblltSVpxekV6MFNCeTVfLVVHb294V3NITmY4MXdlMXF2N0prMzhOck12RFlSWmFxeHRLd0M5bm84LWc2Q0wwcUdGM0lYbEVMbDlHLWZYUTBoTndkTmlfekVia3pGbk1xcGd4M0g5YzdHdGRlRExwV3EyRDEwc1R4cHY3d0E?oc=5": "https://www.sport.es/es/noticias/barca/roja-directa-gerard-martin-perdera-137677263",
+    "https://news.google.com/rss/articles/CBMi8AFBVV95cUxNdEgtVkthRi1kR3FGbG95cTRPLUk4UWhOaHFsRzdpS3A3S3hhYndvVl82cVZGUmNHbkg1MHBuQy05MzJudDliODNkb0dQNThFaHY2ODZyMGljeURuNkQ0X1lVbU5ic0JFQUNjUnV3Um8zcFg1SUFrS01lTmVRaUh1Q2IwaVNEMlRBekZxYmlya0VwaTlvWkV5cm9xblY1eHBCZHBNaVlDM01QV3JuejBEb0N4bFFiTDZZMTRES0FVS3d4LWN3OUFvcWp0bl85VGNGZTNKWTdpZ0FwWWNyS1RwMmdZOWJUNDF5d2k4QnhvaDDSAf4BQVVfeXFMTUREcDI2NE13MUNBTkJ5SHJ6UFlfR2VNX2J4OGtkeS04TDVrN1JLNHdaWUtBZG9EN3A3YkllTFhkd3V4bXRhamVMaXgwMXhtUEpFQzduNHJzS3pOSzlwSWlKd2dDcG43WThWR2xrQ0lDT2lGaGdKdUQ1SE5MRkRpc1doSHdPZFZHRmJwemt5U2ZWV3dZZ3F5TkFYemlPdVNfaEdacWZPRm9IWE1sb2RGUm9LT2xVb1dJZ3VTdWtkczlNaUFLTXhEVTZsbG1lR1hYaFdRa3NHaHJINWI3eE9pQXkxS3p5bWJMTjl2WDk1bHJQa1JobEJ0WlBFMXVUS3c?oc=5": "https://www.mundodeportivo.com/futbol/liga-segunda-division/20261219/1004263202/real-sociedad-b-cordoba-directo-laliga-hypermotion-segunda-division-futbol.html"
   },
   "intentos_resolucion_google": {},
   "noticias": [
+    {
+      "titulo": "¡Roja directa para Gerard Martín! Se perderá el derbi contra el Espanyol",
+      "medio": "SPORT",
+      "enlace": "https://www.sport.es/es/noticias/barca/roja-directa-gerard-martin-perdera-137677263",
+      "fecha": "2026-12-19T20:50:55+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia"
+    },
     {
       "titulo": "Almería - Valladolid, en directo: LaLiga Hypermotion, hoy en vivo",
       "medio": "AS",
@@ -1125,15 +1144,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://vdmedia.as.com/mcv/diarioas/multimedia/20261219/1251471_190932_still.0000001.jpg",
       "resumen_propio": "El Milan empató 1-1 con el Como en San Siro gracias a un gol de Nico Paz en el 62', mientras que el defensa español Mario Gila tuvo que abandonar el campo tras sufrir una lesión en la rodilla izquierda."
-    },
-    {
-      "titulo": "¿Qué es lo que más ha impresionado a Maresca de Haaland?",
-      "medio": "SPORT",
-      "enlace": "https://www.sport.es/es/videos/premier-league/20261219/impresionado-maresca-haaland/137677180.shtml",
-      "fecha": "2026-12-19T20:42:05+00:00",
-      "competicion": "premier",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia"
     },
     {
       "titulo": "Video: la impresionante lesión de un jugador de Milan ante el Como de Nico Paz",
@@ -1220,16 +1230,6 @@
       "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2026/12/19/6b26e4db6a7bb.r_d.1641-1077-4000.jpeg"
     },
     {
-      "titulo": "Spurs latest: De Zerbi backs Solanke to rediscover form despite Liverpool misses",
-      "medio": "Sky Sports · Fútbol",
-      "enlace": "https://www.skysports.com/football/live-blog/11095/13025489/tottenham-transfer-news-rumours-and-gossip-live-updates-and-latest-on-deals-signings-loans-and-contracts",
-      "fecha": "2026-12-19T20:30:00+00:00",
-      "competicion": "fichajes",
-      "deporte": "futbol",
-      "tipo_contenido": "mercado_fichajes",
-      "imagen": "https://e2.365dm.com/26/08/1920x1080/skysports-tottenham-club-blog_7326708.jpg?20260820165557"
-    },
-    {
       "titulo": "La sangría no acaba en los Thunder",
       "medio": "Diario AS",
       "enlace": "https://as.com/baloncesto/nba/la-sangria-no-acaba-en-los-thunder-f202612-n/",
@@ -1289,15 +1289,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/19/6b26e7d631242.jpeg",
       "resumen_propio": "Obolskii, que llevaba cinco partidos sin minutos, entró desde el banquillo y marcó el gol de la victoria ante Las Palmas, reivindicándose ante su técnico."
-    },
-    {
-      "titulo": "Carles Puigdemont, invitado de lujo por Joan Laporta en el palco presidencial del Spotify Camp Nou",
-      "medio": "SPORT",
-      "enlace": "https://www.sport.es/es/noticias/barca/carles-puigdemont-invitado-lujo-joan-137674009",
-      "fecha": "2026-12-19T20:22:10+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia"
     },
     {
       "titulo": "Cómo es el ingreso de los hinchas de River y Belgrano al Kempes, lejos del caos de La Plata",
@@ -1599,6 +1590,15 @@
       "resumen_propio": "Cody Gakpo marcó dos goles para que el Liverpool venciera por 2-1 al Tottenham en Anfield y se colocara tercero en la clasificación de la Premier League."
     },
     {
+      "titulo": "Víctor Muñoz revoluciona Anfield",
+      "medio": "SPORT",
+      "enlace": "https://www.sport.es/es/noticias/premier-league/victor-munoz-revoluciona-anfield-137673181",
+      "fecha": "2026-12-19T19:34:22+00:00",
+      "competicion": "premier",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia"
+    },
+    {
       "titulo": "2-1: El Liverpool de Iraola da un golpe sobre la mesa gracias a Gakpo",
       "medio": "Mundo Deportivo",
       "enlace": "https://www.mundodeportivo.com/futbol/premier-league/20261219/1004265059/liverpool-iraola-da-golpe-sobre-mesa-gracias-gakpo.html",
@@ -1821,6 +1821,17 @@
       "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/17/17478287672736.png"
     },
     {
+      "titulo": "Iturralde González señala el \"gran problema\" del fútbol actual: \"Esto lo ha traído el VAR...\"",
+      "medio": "Cadena SER",
+      "enlace": "https://cadenaser.com/nacional/2026/12/19/iturralde-gonzalez-senala-el-gran-problema-del-futbol-actual-esto-lo-ha-traido-el-var-cadena-ser/",
+      "fecha": "2026-12-19T18:38:25+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "resumen_propio": "Iturralde González asegura en 'Carrusel Deportivo' que la simulación tras el contacto es el gran problema del fútbol actual y atribuye su proliferación al VAR.",
+      "imagen": "https://cadenaser.com/resizer/v2/6TXYXHUH4NAO7IRTY2KLAKDCDQ.jpg?auth=7383d2013c361692db2373ecc1af675e7a27a2a91d3b4cb36552621c0ead499e&quality=70&width=1200&height=675&smart=true"
+    },
+    {
       "titulo": "0-2: El Eibar se reencuentra con la victoria en Ceuta ante un rival que queda muy tocado",
       "medio": "Mundo Deportivo",
       "enlace": "https://www.mundodeportivo.com/futbol/eibar/20261219/1004265033/eibar-reencuentra-victoria-ceuta-rival-queda-tocado.html",
@@ -1890,8 +1901,8 @@
       "competicion": "internacional",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "resumen_propio": "Thomas Müller, campeón con el Vancouver Whitecaps, criticó la falta de intensidad defensiva en la MLS, afirmando que \"no les importa\" cuando los rivales hacen desmarques en profundidad.",
-      "imagen": "https://images2.minutemediacdn.com/image/upload/c_crop,x_0,y_8,w_4247,h_2388/c_fill,w_1440,ar_1440:810,f_auto,q_auto,g_auto/images/GettyImages/mmsport/sports_illustrated_ftbol/01ma7pxjqcz6q1b8bvr4.jpg"
+      "imagen": "https://images2.minutemediacdn.com/image/upload/c_crop,x_0,y_8,w_4247,h_2388/c_fill,w_1440,ar_1440:810,f_auto,q_auto,g_auto/images/GettyImages/mmsport/sports_illustrated_ftbol/01ma7pxjqcz6q1b8bvr4.jpg",
+      "resumen_propio": "Thomas Müller, campeón con el Vancouver Whitecaps, criticó la falta de intensidad defensiva en la MLS, afirmando que \"no les importa\" cuando los rivales hacen desmarques en profundidad."
     },
     {
       "titulo": "El debut soñado de Scuri en LaLiga: en Nervión y con un golazo",
@@ -1901,8 +1912,8 @@
       "competicion": "laliga",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "resumen_propio": "El extremo catalán Marc Scuri marcó el 4-0 en su debut en Primera División tras ingresar en la recta final del choque y regatear a Belocian e Iván Martín. El futbolista, que ya había estrenado la camiseta en Copa, confesó sentirse \"súper feliz\" por debutar en el Sánchez-Pizjuán con gol.",
-      "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/19/6b26c13f89ba1.jpeg"
+      "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/19/6b26c13f89ba1.jpeg",
+      "resumen_propio": "El extremo catalán Marc Scuri marcó el 4-0 en su debut en Primera División tras ingresar en la recta final del choque y regatear a Belocian e Iván Martín. El futbolista, que ya había estrenado la camiseta en Copa, confesó sentirse \"súper feliz\" por debutar en el Sánchez-Pizjuán con gol."
     },
     {
       "titulo": "Flames vs. Panthers (19 de Dic., 2026) Resultados en Vivo",
