@@ -929,7 +929,7 @@ body.career-game-active #workspaceContent .squad-toolbar select{min-height:38px;
  <div class="side-foot"><b>EL FÚTBOL LO DECIDES TÚ</b><p>Construye un proyecto, toma decisiones y escribe tu propia historia temporada tras temporada.</p></div>
 </aside>
 <main id="contenido" class="main" id="inicio">
- <div class="topbar"><div class="topbrand pc-topbrand"><span class="pc-mini-mark">PC</span><span>PELOTA <b>CALIENTE</b></span><small>/ MODO CARRERA</small></div><div class="top-actions"><span class="career-season-chip">UNIVERSO VIVO · HASTA 30 TEMPORADAS</span><a href="./index.html">← Periódico</a><span class="user-pill" id="userLabel">Sin iniciar sesión</span></div></div>
+ <div class="topbar"><div class="topbrand pc-topbrand"><span class="pc-mini-mark">PC</span><span>PELOTA <b>CALIENTE</b></span><small>/ MODO CARRERA</small></div><div class="top-actions"><span class="career-season-chip">UNIVERSO VIVO · HASTA 30 TEMPORADAS</span><a href="./index.html">← Periódico</a><span data-pc-identity id="userLabel"></span></div></div>
  <section class="hero">
   <div class="eyebrow">CENTRO DE MANDO · TEMPORADA 2026/27</div>
   <h1>El fútbol se dirige<br><em>desde el banquillo.</em></h1>
@@ -945,6 +945,7 @@ body.career-game-active #workspaceContent .squad-toolbar select{min-height:38px;
   <div class="panel-head"><h2>Accede a tu carrera</h2><span class="panel-kicker">CUENTA PELOTA CALIENTE</span></div>
   <div class="auth-grid">
    <div class="field"><label for="email">CORREO ELECTRÓNICO</label><input id="email" type="email" autocomplete="email" placeholder="tu@email.com"></div>
+   <div class="field"><label for="username">NOMBRE DE USUARIO (solo registro)</label><input id="username" type="text" autocomplete="nickname" maxlength="24" pattern="[A-Za-z0-9_.-]{3,24}" placeholder="Tu nombre público único"></div>
    <div class="field"><label for="password">CONTRASEÑA</label><input id="password" type="password" autocomplete="current-password" placeholder="Mínimo 6 caracteres"></div>
    <div style="display:flex;gap:7px"><button class="btn" id="login">ENTRAR</button><button class="btn secondary" id="signup">REGISTRARME</button></div>
   </div>
@@ -1232,7 +1233,9 @@ async function authAction(kind){
  authMessage("Conectando…");
  try{
   if(kind==="signup"){
-   const {data,error}=await db.auth.signUp({email,password,options:{emailRedirectTo:"https://alextheswimer2000-hub.github.io/pelota-caliente/modo-carrera.html"}});
+   const username=$("username").value.trim();
+   if(!/^[A-Za-z0-9_.-]{3,24}$/.test(username)){authMessage("Elige un nombre de usuario válido: 3 a 24 caracteres, letras, números, punto, guion o guion bajo, sin espacios.");return}
+   const {data,error}=await db.auth.signUp({email,password,options:{data:{username,display_name:username,avatar_choice:"⚽"},emailRedirectTo:"https://alextheswimer2000-hub.github.io/pelota-caliente/modo-carrera.html"}});
    if(error)throw error;
    if(!data.session){pendingAuthEmail=email;$("resendConfirmation").hidden=false;authMessage("Registro iniciado. Hemos solicitado el correo de confirmación. Revisa Recibidos, Spam y Promociones; después vuelve aquí e inicia sesión.");return}
   }else if(kind==="reset"){
@@ -1270,7 +1273,7 @@ const CAREER_IMPORT_ADMIN_ID="6f0c1874-27b5-4634-96aa-cb9006778b31";
 function renderAuth(){
  $("authPanel").classList.toggle("hidden",!!session);
  $("accountPanel").classList.toggle("hidden",!session);
- $("userLabel").textContent=session?.user?.email||"Sin iniciar sesión";
+ if(window.PcCuenta?.identity){}else if(session){$("userLabel").textContent="👤 "+(session.user.user_metadata?.username||session.user.user_metadata?.display_name||"Aficionado");}else{$("userLabel").textContent="👤 Sin iniciar sesión";}
  $("careerImportAdmin").classList.toggle("hidden",session?.user?.id!==CAREER_IMPORT_ADMIN_ID);
 }
 $("careerImportRun").addEventListener("click",async()=>{
@@ -1917,7 +1920,7 @@ async function renderWorkspaceTab(tab){
    '<section class="career-form-panel"><div class="career-form-heading"><div><span class="career-eyebrow">ESTADO DE FORMA</span><h3>Últimos resultados</h3></div><div class="career-form-dots">'+formMarkup+'</div></div><div class="career-recent-results">'+recentMarkup+'</div><button class="career-text-link" data-go-tab="calendar">CONSULTAR CALENDARIO →</button></section>'+
    '<section class="career-mini-league"><div class="career-feature-head"><span>ASÍ VA LA LIGA</span><button class="career-text-link" data-go-tab="league">CLASIFICACIÓN COMPLETA →</button></div><div class="career-mini-league-list">'+miniTable+'</div></section>'+
    '<section class="career-players-feature"><div class="career-feature-head"><span>LOS PROTAGONISTAS</span><button class="career-text-link" data-go-tab="squad">VER TODA LA PLANTILLA →</button></div><div class="career-hero-player-strip">'+(playerStrip||'<p class="workspace-note">La plantilla aparecerá aquí cuando esté cargada.</p>')+'</div></section>'+
-   '<div class="career-shortcuts"><button data-go-tab="inbox"><b>✉</b><span>DESPACHO</span></button><button data-go-tab="planner"><b>▦</b><span>ONCE Y BANQUILLO</span></button><button data-go-tab="market"><b>⇄</b><span>FICHAJES</span></button><button data-go-tab="calendar"><b>▣</b><span>CALENDARIO</span></button></div>+'<div class="career-shortcuts"><button data-go-tab="training"><b>🏃</b><span>ENTRENAMIENTO</span></button><button data-go-tab="academy"><b>🌱</b><span>CANTERA</span></button><button data-go-tab="facilities"><b>🏟</b><span>INSTALACIONES</span></button><button data-go-tab="contracts"><b>✍</b><span>CONTRATOS</span></button></div>';
+   '<div class="career-shortcuts"><button data-go-tab="inbox"><b>✉</b><span>DESPACHO</span></button><button data-go-tab="planner"><b>▦</b><span>ONCE Y BANQUILLO</span></button><button data-go-tab="market"><b>⇄</b><span>FICHAJES</span></button><button data-go-tab="calendar"><b>▣</b><span>CALENDARIO</span></button></div>'+'<div class="career-shortcuts"><button data-go-tab="training"><b>🏃</b><span>ENTRENAMIENTO</span></button><button data-go-tab="academy"><b>🌱</b><span>CANTERA</span></button><button data-go-tab="facilities"><b>🏟</b><span>INSTALACIONES</span></button><button data-go-tab="contracts"><b>✍</b><span>CONTRATOS</span></button></div>';
   $("playNext")?.addEventListener("click",simulateNextMatch);
   $("pcContinue")?.addEventListener("click",()=>{const play=$("playNext");if(play)play.scrollIntoView({behavior:"smooth",block:"center"});else renderWorkspaceTab("calendar");});
   const pcStars=content.querySelector(".career-players-feature"),pcHero=content.querySelector(".career-game-hero");
@@ -3426,4 +3429,4 @@ document.querySelectorAll("[data-pc-start]").forEach(function(b){b.addEventListe
  if(target)target.scrollIntoView({behavior:"smooth",block:"start"});
 });});
 </script>
-</body></html>
+<script defer src="./cuenta.js"></script></body></html>

@@ -36,7 +36,7 @@ footer{text-align:center;color:#7f899a;font-size:10px;padding:24px}
 :focus-visible{outline:3px solid var(--green);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style></head><body>
-<header><div class="top"><a class="brand" href="./index.html">PELOTA <b>CALIENTE</b></a><a class="back" href="./juegos.html">← Juegos</a></div></header>
+<header><div class="top"><a class="brand" href="./index.html">PELOTA <b>CALIENTE</b></a><span data-pc-identity></span><a class="back" href="./juegos.html">← Juegos</a></div></header>
 <main>
 <section class="hero"><div class="eyebrow">🎯 PORRA SEMANAL</div><h1>Acierta y manda.</h1>
 <p>Pronostica el resultado de los partidos de la semana antes de que empiecen. El cierre lo valida el servidor: cuando rueda el balón, ya no se toca.</p>
@@ -111,4 +111,4 @@ async function loadRanking(){
   :'<p class="status">Todavía nadie ha puntuado esta semana. Sé el primero.</p>';
 }
 load().catch(()=>{document.getElementById("status").textContent="No se pudieron cargar los partidos.";});
-</script></body></html>
+</script><script defer src="./cuenta.js"></script></body></html>
