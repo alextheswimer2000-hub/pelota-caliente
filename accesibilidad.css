@@ -202,3 +202,33 @@ img:not([src]),img[src=""]{visibility:hidden}
   a{color:#111!important;text-decoration:underline}
   img{max-width:100%!important}
 }
+
+/* --- Tanda rendimiento/accesibilidad/PWA tras PR #131 --- */
+
+/* viewport-fit=cover en todas las paginas: el contenido respeta el
+   notch en horizontal (insets laterales) sin perder el fondo a
+   pantalla completa. En vertical los insets son 0 y nada cambia. */
+body{padding-left:env(safe-area-inset-left,0px);
+  padding-right:env(safe-area-inset-right,0px)}
+
+/* Placeholder legible: el gris por defecto del navegador sobre fondo
+   oscuro queda por debajo de 4.5:1 en los buscadores. */
+::placeholder{color:#a8b2c2;opacity:1}
+
+/* Controles nativos (checkbox, radio, rango, progreso) en el dorado
+   de la marca en vez del azul del sistema. */
+input,select,textarea,progress{accent-color:#e5b84b}
+
+/* Destino de ancla/enlace interno: nunca tapado por la cabecera fija,
+   tambien cuando el id no es una seccion conocida. */
+:target{scroll-margin-top:84px}
+
+/* Titulares y parrafos con cortes de linea mas cuidados (mejora
+   progresiva: donde no se soporta, se ignora sin romper nada). */
+h3{text-wrap:balance}
+p{text-wrap:pretty}
+
+/* Affordances honestas: lo deshabilitado no parece pulsable y lo
+   desplegable si. Solo cursor, sin tocar colores de cada juego. */
+button:disabled,[aria-disabled="true"]{cursor:not-allowed}
+summary{cursor:pointer}

@@ -49,25 +49,53 @@
       "description": "Resultados y próximos partidos",
       "name": "Marcadores",
       "short_name": "Marcadores",
-      "url": "./marcadores.html"
+      "url": "./marcadores.html",
+      "icons": [
+        {
+          "src": "./icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
     },
     {
       "description": "Pronostica y sube en el ranking",
       "name": "Porra semanal",
       "short_name": "Porra",
-      "url": "./porra.html"
+      "url": "./porra.html",
+      "icons": [
+        {
+          "src": "./icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
     },
     {
       "description": "Tu once, mercado y puntos",
       "name": "Fantasy",
       "short_name": "Fantasy",
-      "url": "./fantasy.html"
+      "url": "./fantasy.html",
+      "icons": [
+        {
+          "src": "./icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
     },
     {
       "description": "Tira, suma monedas y sube de liga",
       "name": "Basket Arena",
       "short_name": "Basket",
-      "url": "./basket-arena.html"
+      "url": "./basket-arena.html",
+      "icons": [
+        {
+          "src": "./icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
     }
   ],
   "start_url": "./",
@@ -77,5 +105,8 @@
     "standalone",
     "minimal-ui"
   ],
-  "prefer_related_applications": false
+  "prefer_related_applications": false,
+  "launch_handler": {
+    "client_mode": "navigate-existing"
+  }
 }
