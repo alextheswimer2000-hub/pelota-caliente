@@ -304,10 +304,30 @@ def deduplicar_directos(noticias):
     Devuelve (noticias, descartadas)."""
     grupos = []  # lista de listas de índices
     for indice, noticia in enumerate(noticias):
-        motivo = motivo_no_resumible(
-            noticia.get("enlace", ""), noticia.get("titulo", ""))
+        # Directo/vídeo se detecta por titular/URL, no por
+        # motivo_no_resumible: ese devuelve «enlace_indirecto» antes
+        # que «directo_en_vivo» y el directo de Google News escapaba
+        # de la deduplicación (Almería-Valladolid x2 en el top-100
+        # del 2026-12-19 20:48 UTC, AS + MARCA vía Google). El
+        # «resumen, goles y resultado» del mismo partido tampoco
+        # entraba (Real Sociedad B-Córdoba x2: resumen + directo).
+        titulo = (noticia.get("titulo", "") or "").lower()
+        enlace = (noticia.get("enlace", "") or "").lower()
+        es_directo_o_video = (
+            "en directo" in titulo or "en vivo" in titulo
+            or "minuto a minuto" in titulo
+            or titulo.lstrip().startswith(("directo", "live"))
+            or "live blog" in titulo
+            or "mejores fotos" in titulo or "mejores imágenes" in titulo
+            or "mejores imagenes" in titulo
+            or "resumen, goles" in titulo or "resumen y goles" in titulo
+            or "highlights" in titulo or "melhores momentos" in titulo
+            or any(x in enlace for x in ("/videos/", "/video/", "/galeria",
+                                         "/fotos/", "/watch/", "/live/",
+                                         "minuto-a-minuto", "en-directo",
+                                         "liveblog", "live-blog")))
         tokens = tokens_partido(noticia.get("titulo", "")) \
-            if motivo in ("directo_en_vivo", "video_o_galeria") else frozenset()
+            if es_directo_o_video else frozenset()
         noticia["_tokens_partido"] = tokens
         if not tokens:
             continue
@@ -382,8 +402,18 @@ def titulo_es_generico(titulo):
     return texto in titulos_genericos or len(texto) < 9
 
 
-def titular_probablemente_ingles(titulo):
-    """Descarta titulares claramente en inglés para no mezclarlos sin traducir."""
+def titular_probablemente_ingles(titulo, enlace=""):
+    """Descarta titulares claramente no españoles sin traducir.
+
+    Además del vocabulario, la edición de la fuente manda: BBC,
+    Guardian, Sky, ESPN.com y Eurohoops /en/ publican en inglés
+    aunque el titular sea corto («Turk Telekom lands Akwasi
+    Yeboah», 1 solo acierto) y el portugués de OneFootball
+    («Melhores momentos: Leipzig 2 x 0 Dortmund») tampoco es
+    español. Medido el 2026-12-19 20:48 UTC: 8/100 titulares del
+    top-100 no estaban en español. ESPN Deportes y Eurohoops /es/
+    no entran en la regla de fuente.
+    """
     palabras = set(re.findall(r"\b[a-z]+\b", (titulo or "").lower()))
     ingles = {
         "the", "and", "for", "with", "from", "after", "before", "beats",
@@ -418,7 +448,20 @@ def titular_probablemente_ingles(titulo):
         "make", "makes", "debut", "scores", "twice", "against",
         "sends", "takes", "interim", "charge", "sacking", "treble",
         "seven", "try", "problem", "looms", "drags", "seals",
-        "edges", "holds", "stuns", "cruises", "thrashes", "slumps"
+        "edges", "holds", "stuns", "cruises", "thrashes", "slumps",
+        # Crónicas BBC/Guardian/Sky/Eurohoops del top-100 del
+        # 2026-12-19 («Spurs denied 'clear penalty' in Liverpool
+        # defeat», «European football: ... double sends Leverkusen
+        # top; Milan held by Como», «Donnarumma slips up again to
+        # leave questions over Man City keeper», «Maresca admits he
+        # was shaking after Donnarumma error», «Harden passes Bryant
+        # for 50-point games», «Panathinaikos against Greek
+        # federation presidential candidate: shocking allegations»):
+        "denied", "penalty", "defeat", "clear", "european", "held",
+        "top", "slips", "again", "leave", "questions", "keeper",
+        "admits", "shaking", "rivalry", "gone", "cold", "hope",
+        "passes", "games", "lands", "federation", "presidential",
+        "candidate", "shocking", "allegations", "greek", "throwing"
     }
     espanol = {
         "el", "la", "los", "las", "del", "de", "en", "con", "para", "por",
@@ -429,6 +472,22 @@ def titular_probablemente_ingles(titulo):
     }
     english_hits = len(palabras & ingles)
     spanish_hits = len(palabras & espanol)
+    # Portugués inequívoco (OneFootball mezcla ediciones).
+    if palabras & {"melhores", "confira", "escalacao", "escalação",
+                   "gols", "veja"} or "ao vivo" in (titulo or "").lower():
+        return True
+    # Edición en inglés de la fuente + ningún marcador español:
+    # el titular no está en español aunque sea corto.
+    enlace = (enlace or "").lower()
+    host = enlace.split("://", 1)[-1].split("/", 1)[0].split(":", 1)[0]
+    fuente_inglesa = (
+        host in ("www.bbc.co.uk", "bbc.co.uk", "www.bbc.com", "bbc.com",
+                 "www.theguardian.com", "theguardian.com",
+                 "www.skysports.com", "skysports.com",
+                 "www.espn.com", "espn.com")
+        or ("eurohoops.net/en/" in enlace))
+    if fuente_inglesa and spanish_hits == 0:
+        return True
     return english_hits >= 3 and english_hits >= spanish_hits + 2
 
 
@@ -736,7 +795,9 @@ def clasificar_deporte(medio, titulo, enlace, categoria_base):
         ("hipica", [r"horse racing"]),
         ("formula1", [r"formula 1", r"fórmula 1", r"\bf1\b", r"gran premio", r"colapinto", r"verstappen", r"leclerc", r"hamilton"]),
         ("tenis", [r"\btenis\b", r"wimbledon", r"roland garros", r"us open", r"\batp\b", r"\bwta\b", r"alcaraz", r"nadal"]),
-        ("baloncesto", [r"\bnba\b", r"\bwnba\b", r"euroleague", r"euroliga", r"\bacb\b", r"liga endesa", r"basketball", r"baloncesto"]),
+        # «basquet» (Olé /basquet/, ESPN basquetbol): la Liga
+        # Nacional argentina de básquet salía «argentina»/fútbol.
+        ("baloncesto", [r"\bnba\b", r"\bwnba\b", r"euroleague", r"euroliga", r"\bacb\b", r"liga endesa", r"basketball", r"baloncesto", r"basquet", r"básquet"]),
         ("ciclismo", [r"ciclismo", r"tour de france", r"vuelta a españa", r"giro de italia"]),
         ("motor", [r"motogp", r"moto gp", r"rally", r"motorsport"]),
         ("futbol", [r"fútbol", r"futbol", r"football", r"soccer", r"laliga",
@@ -942,6 +1003,25 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
         return any(m in medio for m in ("deportes", "as ·", "marca", "acb",
                                         "mundo deportivo", "gigantes"))
     orden_cupo = sorted(noticias, key=lambda n: 0 if _en_espanol(n) else 1)
+    # Frescura de los cupos: 7 días respecto a la noticia más
+    # reciente, igual que los paneles de abajo. Sin corte, el cupo
+    # de baloncesto reservaba una noticia BBC del 2026-11-21
+    # («Harden passes Bryant...») en el top-100 del 2026-12-19:
+    # una sección con una noticia de hace un mes es peor que una
+    # con menos tarjetas, y el hueco va a noticias de hoy.
+    from datetime import datetime as _dt, timedelta as _td, timezone as _tz
+    def _fecha(noticia):
+        try:
+            fecha = _dt.fromisoformat(
+                str(noticia.get("fecha", "")).replace("Z", "+00:00"))
+        except ValueError:
+            return None
+        return fecha if fecha.tzinfo else fecha.replace(tzinfo=_tz.utc)
+    _fechas = [f for f in (_fecha(n) for n in noticias) if f]
+    _corte = max(_fechas) - _td(days=7) if _fechas else None
+    def _fresca(noticia):
+        fecha = _fecha(noticia)
+        return not (_corte and fecha and fecha < _corte)
     for predicado, cupo in ((_es_baloncesto_sin_nba, cupo_baloncesto),
                             (_es_euroliga, cupo_euroliga),
                             (_es_nba, cupo_nba), (_es_acb, cupo_acb)):
@@ -949,7 +1029,8 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
         for noticia in orden_cupo:
             if tomadas >= cupo or len(reservadas) >= limite:
                 break
-            if predicado(noticia) and id(noticia) not in reservadas:
+            if predicado(noticia) and id(noticia) not in reservadas \
+                    and _fresca(noticia):
                 reservadas.add(id(noticia))
                 tomadas += 1
     # Paneles de competición de portada (Champions/Premier/LaLiga/
@@ -961,16 +1042,6 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
     # panel (2 Conference, sin panel propio grande) solo si son de
     # los últimos 7 días respecto a la noticia más reciente: un
     # panel con una noticia de hace un mes es peor que uno vacío.
-    from datetime import datetime as _dt, timedelta as _td, timezone as _tz
-    def _fecha(noticia):
-        try:
-            fecha = _dt.fromisoformat(
-                str(noticia.get("fecha", "")).replace("Z", "+00:00"))
-        except ValueError:
-            return None
-        return fecha if fecha.tzinfo else fecha.replace(tzinfo=_tz.utc)
-    _fechas = [f for f in (_fecha(n) for n in noticias) if f]
-    _corte = max(_fechas) - _td(days=7) if _fechas else None
     for competicion, cupo in (("champions", 3), ("europa-league", 3),
                               ("conference", 2), ("seriea", 3),
                               ("ligue1", 3), ("premier", 3),
@@ -1157,7 +1228,7 @@ for indice_fuente, fuente in enumerate(FUENTES):
             if titulo_es_pagina_partido(titulo):
                 print(f"Página de partido descartada en {medio}: {titulo}")
                 continue
-            if titular_probablemente_ingles(titulo):
+            if titular_probablemente_ingles(titulo, enlace):
                 print(f"Titular en inglés descartado para mantener la portada en español: {titulo}")
                 continue
 
