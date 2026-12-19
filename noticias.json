@@ -1,9 +1,9 @@
 {
-  "ultima_actualizacion": "2026-12-19T05:05:33.602876+00:00",
+  "ultima_actualizacion": "2026-12-19T05:42:53.945979+00:00",
   "total_noticias": 100,
-  "total_con_resumen_propio": 30,
-  "pendientes_de_resumen": 70,
-  "duplicados_descartados": 27,
+  "total_con_resumen_propio": 27,
+  "pendientes_de_resumen": 73,
+  "duplicados_descartados": 25,
   "sin_fecha_descartadas": 0,
   "fuentes": [
     {
@@ -88,7 +88,7 @@
     },
     {
       "medio": "MLS · Actualidad internacional",
-      "noticias": 23,
+      "noticias": 24,
       "estado": "Correcto"
     },
     {
@@ -103,17 +103,17 @@
     },
     {
       "medio": "ESPN · Fútbol",
-      "noticias": 14,
+      "noticias": 15,
       "estado": "Correcto"
     },
     {
       "medio": "ESPN · NBA",
-      "noticias": 20,
+      "noticias": 21,
       "estado": "Correcto"
     },
     {
       "medio": "ESPN Deportes",
-      "noticias": 29,
+      "noticias": 30,
       "estado": "Correcto"
     },
     {
@@ -138,22 +138,49 @@
     },
     {
       "medio": "Eurohoops",
-      "noticias": 13,
+      "noticias": 14,
       "estado": "Correcto"
     },
     {
       "medio": "Fabrizio Romano (YouTube)",
-      "noticias": 7,
-      "estado": "Correcto"
+      "noticias": 0,
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
     },
     {
       "medio": "Jijantes / Gerard Romero (YouTube)",
-      "noticias": 15,
-      "estado": "Correcto"
+      "noticias": 0,
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
     }
   ],
-  "incidencias_activas": [],
+  "incidencias_activas": [
+    {
+      "medio": "Fabrizio Romano (YouTube)",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
+    },
+    {
+      "medio": "Jijantes / Gerard Romero (YouTube)",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
+    }
+  ],
   "historial_alertas": [
+    {
+      "fecha": "2026-12-19T05:42:53.945175+00:00",
+      "tipo": "incidencia",
+      "medio": "Fabrizio Romano (YouTube)",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
+    },
+    {
+      "fecha": "2026-12-19T05:42:53.945194+00:00",
+      "tipo": "incidencia",
+      "medio": "Jijantes / Gerard Romero (YouTube)",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
+    },
     {
       "fecha": "2026-12-18T10:23:43.884401+00:00",
       "tipo": "recuperacion",
@@ -821,16 +848,158 @@
     "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNYktzbThmb1QwOTlGemtPQ05OekFheUZIWHpKU0RwNHd5cE1RLXVsb3dIeEl2OGpXQy00dTgtYnFuLUxNb1lYU05GYWh3R1hWa0hreFBibWJhSkdkN2FSUlJWbHRfLVAtQWhjY1JMa2oybkRWVlZFS254R2g2LS1qTXgwNExYNkppQ2otUXFXZE1LaDVHSGZFMEdUWUFqNG9mZERtSTZEQU5CZw?oc=5": "https://onefootball.com/es/video/highlights-mls-vancouver-whitecaps-fc-1-0-new-england-revolution-43988805",
     "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQdVlKalluQ0F1TXV3dktManBnM2c1MkZNTEdLb3NqREpWWlNPS3M2UlhJYlFsRlpTdUlvVUUtOTNhZXUyU1Q3NnNDY0hfWDdhcFZOUVdhZW9aU3lSVVhTRWxPa2pDMF91bUdTdGJDV3Uxc0NndlJyWWptTTRnOUFYdlRNLTN5dzF4ZGhxNk9aVVVFSVkwdWYybTRiLXY2Y3g2WEJBdnF4WnN4QQ?oc=5": "https://onefootball.com/es/video/highlights-vancouver-whitecaps-fc-1-0-new-england-revolution-mls-43988807",
     "https://news.google.com/rss/articles/CBMitgFBVV95cUxPQzQ4bnJyUDF0V3NCeXA4emNrd19SQTB5VFZLNWU5cU9UQ0NiYnl2Vzl3eE5XR0kwYTNnRnpGNzI1R1VjYndOaDlLdjhsS3FtYUVBYWc5Zm4wSkdtNDdQQnRrbWNiTVNPU3UwenZ6eG1fTWI5T18yUTNZQjJuMTc2WnBVMWxOU2RVcTVEUFM4UnJQcjh4a2RLN1JxNm5mcU9GNThFbzJUUTB5YlR6eDlwaU9UNmkzQQ?oc=5": "https://onefootball.com/es/video/melhores-momentos-vancouver-whitecaps-fc-1-x-0-new-england-revolution-mls-43988801",
-    "https://news.google.com/rss/articles/CBMisgFBVV95cUxQNENyaE5odC1rQ29nVjVMUEYtYXFBRFgwOFFTVHhtWGtmdG5vTkxfUHF2RGp2aHRIdzlINllRazkyRjQ3a0VQTXJITDV5WFViZUNSVkwyRmpkWVhhWUJaNmpJZjZ0ZE9EYV9wMkY5TXB3U2k0S0c1RkxUenI2YU1pRTlSRWNXVm1pX0dCUDFJZnB3dUp3NS00b1ljY3lsWmFpQ0I0cWx0RmlVUU82eTZSWkd3?oc=5": "https://onefootball.com/es/video/o-golaco-de-laborda-garante-o-titulo-da-mls-cup-ao-vancouver-whitecaps-43988841"
+    "https://news.google.com/rss/articles/CBMisgFBVV95cUxQNENyaE5odC1rQ29nVjVMUEYtYXFBRFgwOFFTVHhtWGtmdG5vTkxfUHF2RGp2aHRIdzlINllRazkyRjQ3a0VQTXJITDV5WFViZUNSVkwyRmpkWVhhWUJaNmpJZjZ0ZE9EYV9wMkY5TXB3U2k0S0c1RkxUenI2YU1pRTlSRWNXVm1pX0dCUDFJZnB3dUp3NS00b1ljY3lsWmFpQ0I0cWx0RmlVUU82eTZSWkd3?oc=5": "https://onefootball.com/es/video/o-golaco-de-laborda-garante-o-titulo-da-mls-cup-ao-vancouver-whitecaps-43988841",
+    "https://news.google.com/rss/articles/CBMijgFBVV95cUxQNkdrbEtsZlB0Y2g4TXJBNHBlZUpOaE01eHAyZFlQcXdLSmdvMG9RM0x1NFBaOHNtTmVJdkNKRlRCSG1RLUZnaVJaZ2hFRm8zb3BuV3MwdkVuTzN2Z25tMGxtUUVoTkZwZUZkMWh2SWF0M0JTZldDTFNaN0xaSzZqYkpZbWZwZU5VcjI0OENB0gGOAUFVX3lxTE1HSjMwSjh0MnJjeDR5cWhzOFZuYS16b0RCcGhlcmJQQkJqekpmVjk1bmxMMmtic1lfc1BJWWV4QUFWSDBpbjJWRVJUN0t0Zkl2Z2xQVlBLSUZzXzRLbHJiT2xWTTBObWloVHhWMXlOSFd4WVluaE5JMDhiYmVRdXRVN2ZfZUZOTzZ0UERYUGc?oc=5": "https://www.sport.es/es/noticias/futbol-catalan/espanyol-b-ce-manresa-miden-137649597",
+    "https://news.google.com/rss/articles/CBMimAFBVV95cUxNOGQ5M3dVSHRkSFBUdklrNU1GaHlhTUdIWUM2dElILXBFblFRNVpEeEprUnk0SV9XR2xkaUFfVGR0b2FYYUJlSGN1NFhzdFh1N1k2cWJYQ3FjOW9lc0NFcHZHWmxDVDM0a1NNcXBhOXhPcGFwd2t2NmJwMGQ1SVNTNGRtdU9GRF80Z0RNQmNsakFPSXdfeUdaNtIBmAFBVV95cUxOQXdsMzBBNGxKMS1ueTBRdFQ2Q2MzUnIwbnpkSEQtcWJPbG1aSkNZWmVYcTRJZXRCNnU2TjJxQ3huRnRWcXI5OF9RZzNBY3RWajY0ak5zR205Ul9kckpzaFYtU0VaZjViM0o1SDV5TW56Ym5yMjl0eWdvNVhOcnVjcTUyYlZ4eG5RYzV5LV8xUXpOSWZ2VV9QRQ?oc=5": "https://www.sport.es/es/noticias/futbol-catalan/terrassa-fc-busca-redimirse-olimpic-137650147",
+    "https://news.google.com/rss/articles/CBMiigFBVV95cUxPQ0MxT01uUEx1T0JBaTZCNzZfSXF3MlNHeW9UVzdwUkVvT2Q0SHRmaW05WlFVZ2JBQTZ2UlNGZnVpY2FNWk1GSmZ2NlY5OW9rVHZRMUFEYlRscV9uLUZ6UUN2b2JFRTdfZU5rUTJ1aFU1eU52dUpLVXhQN20teWxRdnpFSjhrOHc3Y1HSAYoBQVVfeXFMT21BS0ptdUlKbW1oUHA5V0d0Z2N0b2Z4bEVXa00wSlpMVTJsUkJ3OEo4WENqMjZpOW13ekcxVEZLNG14ZWlOYWg2Z0Y5R0ZXZ09sbGVFbmk3dE1Pa1BUbWZuOTdBY1RkdXJmYnU5QzlFaDdpTlRlUHZqSngwUjhtTlpBYVBNOFN6QmxR?oc=5": "https://www.sport.es/es/noticias/opinion/fracaso-llamado-atletico-madrid-137653955",
+    "https://news.google.com/rss/articles/CBMijgFBVV95cUxPcjVtTDVLaE9FNnl0S3VHQlNLeWJQNmVweVRmWEdCY1FJVGQwTmZrN09vem9aRThTeDJnYlJpQTRvYnE2VUd6SVhBczVIdmtTUm1sR1pTWmVkNnkwcmNmV3JxZnNNc21ibTBTN1QwUDZKTDk5NUNTUC1sY0xyOEFmNEtsZGhTQ2toWkxUY3B30gGOAUFVX3lxTFBjcU81QkFCSWFyUVR3T08xQThHSDFqR3A4MGtsM1VWeUFSbG9TVnk2UVotekd1NTktd1JjWkpVX05jbVMwYk00NWxrZElMOWNQOFhYSWRtbWhYakpSR0JLUU5hSzZfRFp1M1lQaEtYZFZTMU1KT3NrLXdNV3I1NTE5LVNHTmJzVGpSbTdqYVE?oc=5": "https://www.sport.es/es/noticias/opinion/notable-alto-diez-excelencia-llama-137652968",
+    "https://news.google.com/rss/articles/CBMijwFBVV95cUxPY1U5Q19XSUtpV0YzeUJrX1BWOHp5Q3BYdHMxd25FOXZtNXVTaHpYaXZsem5SZE5EdXFLbjFjMTFSZ2RfdkVZcWZ0VFliRVREa0ZndnFoNTdoNmh3RDBHVmhvTU94d0RxNHRCNHFKaDV4TW9HR3ZBQ0hEN19PbGc2bHdJTEZDTEtQNkZwZHdad9IBjwFBVV95cUxOT2RTWWd2bDQ4dFM5M2JOZzhuQ3FHRERVQl9HcXAzdGdjNF9VZVdNMnRScU91N1phZm5DcFMxN0VWTlpIX21ieEhXNnhJM0VEQWVheXh5OTZoODg0YktHVzlPaXpPb3lnNDdsX2YyNDJXdGtKWDBOM1FXNHFldkVMbzBHZERHX1h2aFdheWtSVQ?oc=5": "https://www.sport.es/es/noticias/deportes/eissa-sharif-director-world-sports-137544077",
+    "https://news.google.com/rss/articles/CBMisAFBVV95cUxQVWMwUmRxYldKWHQ2QVFBRUd5d3ZWSDN0bHg4b2dydFBPRW9VLVJ0MTc2UldtYWxNUXgzbUlISUhGUFNDOVVxRTBnb3NIRXBrNXlibHZVVXl6RkM3VV8yUWQtTDMzQ0JVcmhqRy1veXNwSFNLcDNXN0JvblA3YnYtTFZVWDJXLWZHc0N6NUxIeDdoNEkwbUtvZjVNTXBIYnF2aDJMQkFLTzVTTlEzTDFHRtIBtgFBVV95cUxOblkwUC1ZNEpkSFBzQk1fYVh0M2hSY1ZlcWFXNEJMSmFTVHBEcUc4MmRlYURWN0JqTjZrTlo4OFN1YlkyZjk3ODE0RjRoSVhKR0FKbFNNNFRIMER2U0FieUF2TzZLVG9GQ0dYWW1rT2JBc0JrQVJCMlNnUzlOR01GM2VQSXBuWWJNV1psY2d5VEJyV2xvWnJLZXlYWlRZSHZsZzdoV0x3cEVmY0R1QWFtMnBZOGVtQQ?oc=5": "https://www.lavanguardia.com/deportes/futbol/20261219/25429/horario-partido-ca-almeria-real-valladolid-ctx.html",
+    "https://news.google.com/rss/articles/CBMi-wFBVV95cUxPSkRfQ3NuX01ZWmVZdmNDSTRBZURkVURsZW9adGd5MkFlY2xRN1l5d2ttbmJJXzVJSkctSkF2QVdHWlBHZHJsc1Q1UExueURNRU44LVFKdU1vWmEzTHpTRHZOSldRVU11bDFSbE9ZTlAyVHZTVXF1WVExTDZkQXRsdlpZSkE2bE44RHNBUDRfVnE0Y3Z4ZHlrMk5Wb0lDcW1ic1MxZ2M5ZjVCUkIybVNXRjRrR1ZENXQ0bUoyZThlMGYyb1BKcDJ5ak5IVWkwSXM2SEI1QzhzNmJBQ1M3bkVPeHltMFBNT3pCRTlsVjlTMG8xcUVTM3lnLUR4Z9IBjwJBVV95cUxOdDg5YkZla2tBTFlHcWV4aWpSdFlwbzBtXzFtd1hzb09NWjgyZG1WbGJoMmdaVkcwLTZZbENiWW9SOGhDWXVOWTdiUzE4RUpnZXVNZjVRelh6NDU4dVI2RUFVR1NTdEphUHlNQUZoZk1PMjlsN1RUWjQwcmVOSW93RVRrWDJMVVFVWk1RYnFtZVFXaXVPOWhjSmFFcTV6ZlFmMk1Vd3VaUVJSZHhSRVd0a1k0UmNPV0s4VmJ3VlRJbWdELXFrMnVzblVnWFhISk0zVl9sVkxENHdwR2JWNmtZdE4zcHFXWkxFdVRYeUNha01CY3RtWkhtOXY5MHRPaE0zWm9ZV3FSdGZ6YjJQMWhr?oc=5": "https://www.larazon.es/deportes/futbol/uando-juega-barcelona-real-sociedad-horario-donde-ver-hoy-online-partido-laliga-sports-p7m_202612196b261669ca3ee244ee07acc0.html",
+    "https://news.google.com/rss/articles/CBMitAFBVV95cUxNOVc4X2x3N0lOODl2OV9LM3JIN0xfTGJJU2VRUmZZektkNzBTbTBoN0tsdkU4U3k4NWxTbmVIeU9RTE9zUy1mS1NwelpDT1l0TmFWY3ZVVl9oSkpFYm1ZT01XYVFnTFRqaEFSUDBObm5ZSFo5eExfVzRGM2lkeU5RWDJvcEo5M01PeTllc2V2U1ZjZGNDdVItWDRvdFpBYlEyUVYxRTkxZkxVT1RUTURFUnVwWUPSAboBQVVfeXFMUC1FT05UWFA5YXRDakgxRVg4a09iN25iYUNxallVVVhRMkE1ZEtZUFlTRTF4bC0xRk1oYmFkUXk1RWlLYUZjUUdMc2w0TkIyUldCSGJOcVY2YV9PNGRKRWZSZHM0TVFsN1dGUENiOHVRcXhEZjJVajlfMGFtV3JFMHRtcGhjZHNteFNIcWE3enRuVnFXSHRHODNlNDluXzZfOEJjVnFPSjRXbVJSMDVGb19Id0ZQSEpJR3l3?oc=5": "https://www.lavanguardia.com/deportes/futbol/20261219/24697/horario-partido-ca-fc-barcelona-real-sociedad-ctx.html",
+    "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNUFl3cDZ5cF95R1VrNlV3VjZ1a1NLZmQyejZ6T2NPZ216Wk5zQXVyWEsxNkJmemZjS3piMmdWUGtsRTJ3UHBDYnFBSFJvTGdHV1FUNlN5ZHNvWVFTWjNPdGZKeU81bFc4ekJKS0V5cHlDYlMwUlVVTi1Vc3V5a2ZYMGZENlRJZ2tSZW1qc2s3OHdBc0UyUU9xa1VqalpPd0FYUDR5OWxNQl9NUXlhMnAxTlozT1ZZU2FHSGxJ?oc=5": "https://onefootball.com/es/video/la-superbe-finition-de-laborda-sacre-les-vancouver-whitecaps-champions-de-mls-43988900",
+    "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQM1VWSW52WE5nSG5lX1JnM28xZ0tIMkdDTFN6UWJjY3JVNWxIai12VUdBd2t6UjRHanNaXzY5UzVoeHFBVU1OdWhWcTdLSWV2X3Ytak5wYTU3X19mMkNheUpkRTBILW9GaG5lY0lucWFIODNxamNEUWluV3RJRklMdlI0WTJlWkFkUVJlcHVMUFRSWDZOUkNpYllwTFlQNU5oNkZ5bmp6YUZMZ0NTOEROZWxiUzZNZmc3TklUWFk3elo?oc=5": "https://onefootball.com/en/video/todos-los-goles-de-evander-con-el-fc-cincinnati-en-la-mls-2026-3NeJhynW4lnjFJxGc4CZkpxfz7K",
+    "https://news.google.com/rss/articles/CBMikwFBVV95cUxOZW9IMFZtR21hSWlSTWluN0tNNzNpSndhdlVDZnhxQVNibXRfdDF2Q0RqOVMtSE5aNTV6Qkh6S3d6cFJ4OW4yNXRQOG5zS3BYbXN1RUtmRVRGVnJjWGZWNlRsWTVUY1paSGRtaDBZNXh3QTJaeXRpdTJTT1JmeDRQcjRQSmV3N0htQmprUzJsTmlxejg?oc=5": "https://es-us.noticias.yahoo.com/deportes/math%C3%ADas-laborda-mvp-mls-cup-050300779.html",
+    "https://news.google.com/rss/articles/CBMixwFBVV95cUxNTFpMTlRFQVBoYi00MFpjd01vc3FKY0tyNTFKVktUNmxfQmpHNlhfYnBERFN5aFIwR1hIYmdaS2xKeDBiandoOXhQUTlJVTZzTmFtVVdLZ0wyTE5yTjFaZ3RiX0NFU1EwZk9JN09FZVd4N3dVMWpvYjVTRzhhNExBWTByYmVrQkY1YnJFeVN1Tkp1TzVDU3B3Y3RBUDJWOXF2STJkLXRfNHhUSnpFQjFDSXkxekI3cDhZa2hSUnZNeEk5QnlETjNF0gHbAUFVX3lxTE96bUt6MVlZeHFKckdBUW1mUUdTSHdMZFczMGJ4Z2p5cng3RXRpN2ZucXItMW9tYW4xY1lwdDJPNkNGT3RJd2Y5dURBNEFEaFU3MEFzU1J5YkVmTnlRUGpJR0RpTl91NkZtSk1JbW5HSTg1YW54alpYNWJJT1RxMW0xLTlTRS1ENmJFXzdkMEx2V2VFNzR0VkoyVUZDand6eXAwZ0pLRzJMN2dOaFpVZ1pmTENjTUxJWllEa29mVEpQdThRR0xOYm42WllLV0Y1dGNPQmlDc2Nsa2xEaw?oc=5": "https://as.com/us/futbol/tras-el-titulo-de-vancouver-whitecaps-asi-se-dividen-los-campeones-en-31-anos-anos-de-la-mls-f202612-n/"
   },
   "intentos_resolucion_google": {},
   "noticias": [
+    {
+      "titulo": "Sergio de Larrea, Tarik Biberovic receive positive injury updates",
+      "medio": "Eurohoops",
+      "enlace": "https://www.eurohoops.net/en/nba-news/2052277/sergio-de-larrea-tarik-biberovic-injury-updates-dallas-mavericks-nba/",
+      "fecha": "2026-12-19T05:38:12+00:00",
+      "competicion": "nba",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "imagen": "https://images.eurohoops.net/2026/10/0468c261-sergio-de-larrea-dribbles-dallas-mavericks-nba.jpg",
+      "resumen_propio": "El Dallas Mavericks ha informado de que el base español Sergio de Larrea y el alero turco Tarik Biberovic han mejorado su estado tras dos meses de baja, pasando a ser dudosos para el partido del sábado."
+    },
+    {
+      "titulo": "Un fracaso llamado Atlético de Madrid - SPORT",
+      "medio": "SPORT",
+      "enlace": "https://www.sport.es/es/noticias/opinion/fracaso-llamado-atletico-madrid-137653955",
+      "fecha": "2026-12-19T05:30:23+00:00",
+      "competicion": "laliga",
+      "deporte": "deportes",
+      "tipo_contenido": "noticia"
+    },
+    {
+      "titulo": "Un notable alto, no un diez: la excelencia se llama Champions - SPORT",
+      "medio": "SPORT",
+      "enlace": "https://www.sport.es/es/noticias/opinion/notable-alto-diez-excelencia-llama-137652968",
+      "fecha": "2026-12-19T05:30:22+00:00",
+      "competicion": "general",
+      "deporte": "deportes",
+      "tipo_contenido": "noticia"
+    },
+    {
+      "titulo": "Cuándo juega el Barcelona contra la Real Sociedad: horario y dónde ver hoy por TV y online el partido de LaLiga EA Sports - La…",
+      "medio": "La Razón",
+      "enlace": "https://www.larazon.es/deportes/futbol/uando-juega-barcelona-real-sociedad-horario-donde-ver-hoy-online-partido-laliga-sports-p7m_202612196b261669ca3ee244ee07acc0.html",
+      "fecha": "2026-12-19T05:30:17+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "resumen_propio": "El Barcelona recibe a la Real Sociedad este sábado 19 de diciembre a las 21:00 en el Camp Nou, con Marc Márquez realizando el saque de honor y Pau Cubarsí entregando el Golden Boy 2026."
+    },
+    {
+      "titulo": "Un rival incómodo para la celebración del 'Pichichi' Raphinha",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261219/1004264661/rival-incomodo-celebracion-pichichi-raphinha.html",
+      "fecha": "2026-12-19T05:30:00+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2025/03/02/67c47d85bb1a0.jpeg"
+    },
+    {
+      "titulo": "Espanyol B y CE Manresa miden sus fuerzas en un duelo directo por la cima del grupo - SPORT",
+      "medio": "SPORT",
+      "enlace": "https://www.sport.es/es/noticias/futbol-catalan/espanyol-b-ce-manresa-miden-137649597",
+      "fecha": "2026-12-19T05:27:13+00:00",
+      "competicion": "general",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia"
+    },
+    {
+      "titulo": "La superbe finition de Laborda sacre les Vancouver Whitecaps champions de MLS - OneFootball",
+      "medio": "OneFootball",
+      "enlace": "https://onefootball.com/es/video/la-superbe-finition-de-laborda-sacre-les-vancouver-whitecaps-champions-de-mls-43988900",
+      "fecha": "2026-12-19T05:20:58+00:00",
+      "competicion": "internacional",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia"
+    },
+    {
+      "titulo": "Tras el título de Vancouver Whitecaps: así se dividen los campeones en 31 años años de la MLS - Diario AS",
+      "medio": "Diario AS",
+      "enlace": "https://as.com/us/futbol/tras-el-titulo-de-vancouver-whitecaps-asi-se-dividen-los-campeones-en-31-anos-anos-de-la-mls-f202612-n/",
+      "fecha": "2026-12-19T05:13:21+00:00",
+      "competicion": "internacional",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia"
+    },
+    {
+      "titulo": "El Terrassa FC busca redimirse en el Olímpic - SPORT",
+      "medio": "SPORT",
+      "enlace": "https://www.sport.es/es/noticias/futbol-catalan/terrassa-fc-busca-redimirse-olimpic-137650147",
+      "fecha": "2026-12-19T05:03:35+00:00",
+      "competicion": "general",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia"
+    },
+    {
+      "titulo": "Mathías Laborda fue el MVP de la MLS Cup 2026 presentada por Audi - Yahoo",
+      "medio": "Yahoo",
+      "enlace": "https://es-us.noticias.yahoo.com/deportes/math%C3%ADas-laborda-mvp-mls-cup-050300779.html",
+      "fecha": "2026-12-19T05:03:00+00:00",
+      "competicion": "internacional",
+      "deporte": "deportes",
+      "tipo_contenido": "noticia"
+    },
+    {
+      "titulo": "Eissa Sharif, director del World Sports Summit: \"La primera edición de los nuevos premios de la FIFA se celebrará en 2027\" - SPORT",
+      "medio": "SPORT",
+      "enlace": "https://www.sport.es/es/noticias/deportes/eissa-sharif-director-world-sports-137544077",
+      "fecha": "2026-12-19T05:00:51+00:00",
+      "competicion": "general",
+      "deporte": "deportes",
+      "tipo_contenido": "noticia"
+    },
+    {
+      "titulo": "Almería – Real Valladolid: horario y dónde ver hoy por TV el partido de fútbol de LaLiga Hypermotion - La Vanguardia",
+      "medio": "La Vanguardia",
+      "enlace": "https://www.lavanguardia.com/deportes/futbol/20261219/25429/horario-partido-ca-almeria-real-valladolid-ctx.html",
+      "fecha": "2026-12-19T05:00:00+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia"
+    },
+    {
+      "titulo": "FC Barcelona – Real Sociedad: horario y dónde ver hoy por TV el partido de fútbol de LaLiga EA Sports - La Vanguardia",
+      "medio": "La Vanguardia",
+      "enlace": "https://www.lavanguardia.com/deportes/futbol/20261219/24697/horario-partido-ca-fc-barcelona-real-sociedad-ctx.html",
+      "fecha": "2026-12-19T05:00:00+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia"
+    },
     {
       "titulo": "El brillante remate de Laborda sella el título de la MLS Cup para Vancouver Whitecaps - OneFootball",
       "medio": "OneFootball",
       "enlace": "https://onefootball.com/en/video/el-brillante-remate-de-laborda-sella-el-titulo-de-la-mls-cup-para-vancouver-whitecaps-43988846",
       "fecha": "2026-12-19T04:59:55+00:00",
       "competicion": "internacional",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia"
+    },
+    {
+      "titulo": "Amid relocation threat, Whitecaps win Vancouver an emotional MLS Cup - ESPN",
+      "medio": "ESPN",
+      "enlace": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNN0FyUmZQRVpxY0hULVlZZ2xTQXI1R3lnMGc3UnZqLWZleml2Rkk0ZnBnc1FpWkE0YzNqQi0tN3ctZ1VTbXQ1R1VQNmZ0R2tIbkdkQW9PeU91Vkstd3BxTU9vWVpkbTFIX0gtNlBDYVNFVG02RGtkU2ZLWjhodjhOVmxOY0xSMzBORlVJaHE1UXF3SnJI?oc=5",
+      "fecha": "2026-12-19T04:55:00+00:00",
+      "competicion": "general",
       "deporte": "futbol",
       "tipo_contenido": "noticia"
     },
@@ -947,6 +1116,15 @@
       "tipo_contenido": "noticia"
     },
     {
+      "titulo": "Lakers' Matisse Thybulle misses second half vs. Wolves with right knee contusion - ESPN",
+      "medio": "ESPN",
+      "enlace": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPeG5XbFBpcXFnbFBadUdxYU9pbnBfVUF1T3VuZUdSQVpYbHlqeFp6THVsdS1PWXlsTUZXRXlkeVctc0NOZGFERlMycE1vdk5zUjVUNlE1bXNBNTltQmd0MDB6TlBOeml0b1lBMTBqd0dUYmk3dUtUNWszSE51QW1TbmpIaDBBTWdPZ2otNFFxVVd2X0dXalk0WGcyZkFYbms?oc=5",
+      "fecha": "2026-12-19T04:13:00+00:00",
+      "competicion": "nba",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia"
+    },
+    {
       "titulo": "La Liga F no muestra el requerimiento de reintegro del CSD y el Madrid avisa que replicará otro caso Gasol - El Confidencial",
       "medio": "El Confidencial",
       "enlace": "https://www.elconfidencial.com/deportes/futbol/2026-12-19/liga-f-futbol-femenino-asamblea-subvencion-csd-gasol-real-madrid_4487940/",
@@ -964,15 +1142,6 @@
       "deporte": "futbol",
       "tipo_contenido": "noticia",
       "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/images/default.jpg"
-    },
-    {
-      "titulo": "Vancouver vs. New England (18 de Dic., 2026) Resultados en Vivo - ESPN Deportes",
-      "medio": "ESPN Deportes",
-      "enlace": "https://espndeportes.espn.com/futbol/partido/_/juegoId/401938809",
-      "fecha": "2026-12-19T03:50:37+00:00",
-      "competicion": "internacional",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia"
     },
     {
       "titulo": "NBA Roundup: Doncic, Giannis headline wins despite several European injuries",
@@ -1025,7 +1194,7 @@
       "titulo": "Raptors 115-112 Warriors (Dec 18, 2026) Game Recap - ESPN",
       "medio": "ESPN",
       "enlace": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1WbGRBWkdBYXhIT0pnaWVHUEx5d3VnSmtfc1VldV93eE5GTFRtWmV4eFEzdFNINjIzZ3NEQVJrUlo0VlNJNExBcWdMeVBETy11N0RPVzU4VGlaVlU?oc=5",
-      "fecha": "2026-12-19T03:11:15+00:00",
+      "fecha": "2026-12-19T03:11:38+00:00",
       "competicion": "nba",
       "deporte": "baloncesto",
       "tipo_contenido": "noticia"
@@ -1051,15 +1220,6 @@
       "resumen_propio": "El Barcelona rendirá homenaje a Carles Puigdemont, Pasqual Maragall y Marc Márquez en el partido contra la Real Sociedad, además de entregar a Pau Cubarsí el premio Golden Boy."
     },
     {
-      "titulo": "Burgos CF – Girona FC: horario y dónde ver hoy por TV el partido de fútbol de LaLiga Hypermotion - La Vanguardia",
-      "medio": "La Vanguardia",
-      "enlace": "https://www.lavanguardia.com/deportes/futbol/20261219/25430/horario-partido-ca-burgos-cf-girona-fc-ctx.html",
-      "fecha": "2026-12-19T02:30:00+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia"
-    },
-    {
       "titulo": "Osasuna – Villarreal: horario y dónde ver hoy por TV el partido de fútbol de LaLiga EA Sports - La Vanguardia",
       "medio": "La Vanguardia",
       "enlace": "https://www.lavanguardia.com/deportes/futbol/20261219/24699/horario-partido-ca-osasuna-villarreal-ctx.html",
@@ -1075,15 +1235,6 @@
       "enlace": "https://www.dazn.com/en-ES/home/w5f51igrz1tg0guos12hqqi7c0/aqhdl4jtlf67zk63us7422uym",
       "fecha": "2026-12-19T02:29:40+00:00",
       "competicion": "premier",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia"
-    },
-    {
-      "titulo": "Vancouver vs. New England (18 de Dic., 2026) Estadísticas del equipo - ESPN Deportes",
-      "medio": "ESPN Deportes",
-      "enlace": "http://espndeportes.espn.com/futbol/estadisticas-equipos/_/juegoId/401938809/liga/usa.1",
-      "fecha": "2026-12-19T02:20:38+00:00",
-      "competicion": "internacional",
       "deporte": "futbol",
       "tipo_contenido": "noticia"
     },
@@ -1108,7 +1259,7 @@
       "resumen_propio": "River y Belgrano se juegan este sábado en el Mario Alberto Kempes el Trofeo de Campeones, el último partido del año en Argentina. El equipo de Ponzio llega lanzado tras ganar el Clausura; Belgrano, campeón del Apertura, no compite desde el 20 de noviembre. El ganador sumará su segunda estrella de 2026, según la previa de Olé."
     },
     {
-      "titulo": "Heat 117-106 Clippers (18 de Dic., 2026) Resultado Final - ESPN Deportes",
+      "titulo": "Clippers vs. Heat (18 de Dic., 2026) Resultados en Vivo - ESPN Deportes",
       "medio": "ESPN Deportes",
       "enlace": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBxcTJDaE5SY1JfYUh2X2hVNjBtOFRPajg2R1lqbjNpX0JlODMwX1JacTNjVy1zTENPb1VKeDhnSGxwZG9YbS04OWIxZy1PMXd2TlZGaEJsMjhTbXNFYUl6a0JwM3VZN2VFTDZ4eDhkQ2hHejVFTmJGbkh3?oc=5",
       "fecha": "2026-12-19T01:19:15+00:00",
@@ -1200,26 +1351,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://www.ole.com.ar/images/2026/12/19/5D2jxlTob_1200x630__1.jpg",
       "resumen_propio": "El plantel de River recibió una gran acogida en Córdoba tras llegar para disputar el Trofeo de Campeones ante Belgrano."
-    },
-    {
-      "titulo": "Alineación posible de la Real Sociedad ante el Barcelona en LaLiga EA Sports - Diario AS",
-      "medio": "Diario AS",
-      "enlace": "https://as.com/futbol/primera/alineacion-posible-de-la-real-sociedad-ante-el-barcelona-en-laliga-ea-sports-f202612-n/",
-      "fecha": "2026-12-19T00:28:12+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "resumen_propio": "El entrenador Pellegrino Matarazzo podría alinear a Remiro, Kubo y Oyarzabal como titulares para el partido de la jornada 17 de LaLiga EA Sports frente al Barcelona."
-    },
-    {
-      "titulo": "Alineación posible del Villarreal ante Osasuna en LaLiga EA Sports - Diario AS",
-      "medio": "Diario AS",
-      "enlace": "https://as.com/futbol/primera/alineacion-posible-del-villarreal-ante-osasuna-en-laliga-ea-sports-f202612-n/",
-      "fecha": "2026-12-19T00:27:59+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "resumen_propio": "El técnico recuperará el bloque habitual tras la eliminación en Copa, con la vuelta de Pepe, Moleiro y Mikautadze, mientras que sigue sin estar disponible Saliba, Diatta y Buchanan."
     },
     {
       "titulo": "Abaldo y la chance de ser la primera salida de Independiente en el mercado de pases",
@@ -1331,16 +1462,6 @@
       "resumen_propio": "Cientos de hinchas de River recibieron al plantel en Córdoba en la víspera de la final del Trofeo de Campeones ante Belgrano. La filial local organizó la bienvenida junto al hotel, con banderas, bombos y pirotecnia, y los jugadores firmaron autógrafos y se hicieron fotos con la afición, según Olé."
     },
     {
-      "titulo": "América y Nacional: fechas y horarios de la Copa Libertadores 2027 - PrimerTiempo.CO",
-      "medio": "PrimerTiempo.CO",
-      "enlace": "https://primertiempo.co/futbol/america-y-nacional-fechas-y-horarios-de-la-copa-libertadores-2027/",
-      "fecha": "2026-12-18T23:38:30+00:00",
-      "competicion": "internacional",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "resumen_propio": "América de Cali jugará la ida de la segunda fase previa de la Libertadores 2027 el 17 de febrero en Chile contra Coquimbo Unido, mientras que Atlético Nacional visitará a Sport Huancayo el 18 de febrero en Perú."
-    },
-    {
       "titulo": "Portada de Bizkaia-Araba de hoy sábado",
       "medio": "Mundo Deportivo",
       "enlace": "https://www.mundodeportivo.com/futbol/athletic-bilbao/20261219/1004264837/portada-bizkaia-araba-hoy-sabado.html",
@@ -1393,29 +1514,20 @@
       "resumen_propio": "El Bayern cerró el año con un 2-0 ante el Werder Bremen gracias a los goles de Luis Díaz y Dayot Upamecano. El equipo de Vincent Kompany dominó desde la presión tras pérdida y afronta el parón invernal tras recuperar sensaciones; su próximo partido oficial será el 9 de enero ante el Borussia Mönchengladbach."
     },
     {
+      "titulo": "Osasuna - Villarreal en directo - La Liga: Resultados y resúmenes de Fútbol - 19/12/2026 - Eurosport",
+      "medio": "Eurosport",
+      "enlace": "https://www.eurosport.es/futbol/la-liga/2026-2027/osasuna-villarreal_mtc21891508/live.shtml",
+      "fecha": "2026-12-18T23:09:30+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia"
+    },
+    {
       "titulo": "El Inter no afloja y emula al Lazio con una goleada - SPORT",
       "medio": "SPORT",
       "enlace": "https://www.sport.es/es/noticias/futbol-internacional/inter-afloja-emula-lazio-goleada-137657509",
       "fecha": "2026-12-18T23:06:33+00:00",
       "competicion": "internacional",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia"
-    },
-    {
-      "titulo": "Osasuna - Villarreal en directo - La Liga: Resultados y resúmenes de Fútbol - 19/12/2026 - Eurosport",
-      "medio": "Eurosport",
-      "enlace": "https://www.eurosport.es/futbol/la-liga/2026-2027/osasuna-villarreal_mtc21891508/live.shtml",
-      "fecha": "2026-12-18T23:06:12+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia"
-    },
-    {
-      "titulo": "Horario y dónde ver por TV el Sabadell - Las Palmas de LaLiga Hypermotion: Segunda División de fútbol - Mundo Deportivo",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/horarios/futbol/20261218/1004264819/horario-ver-tv-sabadell-palmas-laliga-hypermotion-segunda-division-futbol.html",
-      "fecha": "2026-12-18T23:06:00+00:00",
-      "competicion": "laliga",
       "deporte": "futbol",
       "tipo_contenido": "noticia"
     },
@@ -1430,12 +1542,12 @@
       "resumen_propio": "El Girona visita el Burgos este sábado 19 de diciembre a las 18.30 horas para intentar recuperar la senda de la victoria en LaLiga Hypermotion. El encuentro se podrá ver por LALIGA TV Hypermotion, LaLiga TV M2 y DAZN."
     },
     {
-      "titulo": "La portada SPORT de hoy, sábado 19 de diciembre de 2026 - SPORT",
-      "medio": "SPORT",
-      "enlace": "https://www.sport.es/es/noticias/portada-sport/portada-sport-hoy-sabado-19-137658051",
-      "fecha": "2026-12-18T23:02:04+00:00",
-      "competicion": "general",
-      "deporte": "deportes",
+      "titulo": "Horario y dónde ver por TV el Sabadell - Las Palmas de LaLiga Hypermotion: Segunda División de fútbol - Mundo Deportivo",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/horarios/futbol/20261218/1004264819/horario-ver-tv-sabadell-palmas-laliga-hypermotion-segunda-division-futbol.html",
+      "fecha": "2026-12-18T23:06:00+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
       "tipo_contenido": "noticia"
     },
     {
@@ -1659,15 +1771,6 @@
       "tipo_contenido": "noticia"
     },
     {
-      "titulo": "Así juega Yeimer Muñoz, el central zurdo que sigue el Barça - SPORT",
-      "medio": "SPORT",
-      "enlace": "https://www.sport.es/es/videos/barca/20261218/juega-yeimer-munoz-central-zurdo/137657547.shtml",
-      "fecha": "2026-12-18T22:01:04+00:00",
-      "competicion": "laliga",
-      "deporte": "deportes",
-      "tipo_contenido": "noticia"
-    },
-    {
       "titulo": "West Brom beat lacklustre Sheff Utd to go third",
       "medio": "Sky Sports · Fútbol",
       "enlace": "https://www.skysports.com/football/west-bromwich-albion-vs-sheffield-united/report/560760",
@@ -1726,76 +1829,6 @@
       "competicion": "laliga",
       "deporte": "deportes",
       "tipo_contenido": "noticia"
-    },
-    {
-      "titulo": "Bronca para Rashford: \"Estamos implementando un plan para cambiar hábitos y mentalidad\" - SPORT",
-      "medio": "SPORT",
-      "enlace": "https://www.sport.es/es/noticias/premier-league/bronca-rashford-implementando-plan-cambiar-137656994",
-      "fecha": "2026-12-18T21:47:24+00:00",
-      "competicion": "general",
-      "deporte": "deportes",
-      "tipo_contenido": "noticia"
-    },
-    {
-      "titulo": "1-5: Manita del Inter en Lecce para no perder de vista a la Lazio",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/serie-a/20261218/1004264758/inter-cumple-lecce-no-pierde-vista-lazio.html",
-      "fecha": "2026-12-18T21:39:51+00:00",
-      "competicion": "general",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/18/6b259cfac7cda.jpeg"
-    },
-    {
-      "titulo": "2-0: El Bayern acaba el año con una sonrisa de la mano de Luis Díaz",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/bundesliga/20261218/1004264782/bayern.html",
-      "fecha": "2026-12-18T21:36:42+00:00",
-      "competicion": "bundesliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/18/6b25a6ee83ea8.jpeg"
-    },
-    {
-      "titulo": "El Dépor remonta in extremis ante un Athletic al que se le atraganta la Copa",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/athletic-bilbao/20261218/1004264798/depor-remonta-in-extremis-athletic-le-atraganta-copa.html",
-      "fecha": "2026-12-18T21:36:41+00:00",
-      "competicion": "general",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2026/12/18/6b25a72acbf55.r_d.439-487-0.jpeg"
-    },
-    {
-      "titulo": "UD Logroñés 3 - 0 Real Unión: resumen, goles y resultado",
-      "medio": "AS",
-      "enlace": "https://as.com/futbol/primera-rfef/ud-logrones-real-union-en-directo-primera-rfef-hoy-en-vivo-f202612-d/",
-      "fecha": "2026-12-18T21:34:50+00:00",
-      "competicion": "general",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://img.asmedia.epimg.net/resizer/v2/I7QKKFNT6ZASHA64GF2W2XP5SM.jpeg?auth=bf4e3456359046f6d148fa2b075e2365ca14b2ef63cfb43619a75e2c3dcaf722",
-      "resumen_propio": "El UD Logroñés domina desde el inicio y vence por 3-0 al Real Unión en Las Gaunas, con goles de Anai Morales, Carlos García e Ibai."
-    },
-    {
-      "titulo": "Crónica: FC Bayern - Werder Bremen | Bundesliga - FC Bayern",
-      "medio": "FC Bayern",
-      "enlace": "https://fcbayern.com/es/noticias/matchreports/2026/12/cronica-fc-bayern-werder-bremen-jornada-14-bundesliga-2026-27",
-      "fecha": "2026-12-18T21:32:00+00:00",
-      "competicion": "bundesliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia"
-    },
-    {
-      "titulo": "Luis Díaz resucita al Bayern",
-      "medio": "AS",
-      "enlace": "https://as.com/futbol/internacional/luis-diaz-resucita-al-bayern-f202612-n/",
-      "fecha": "2026-12-18T21:30:22+00:00",
-      "competicion": "internacional",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://vdmedia.as.com/mcv/diarioas/multimedia/20261219/1251347_004712_video_1200.mp4",
-      "resumen_propio": "El Bayern remonta tras dos derrotas y vence al Werder Bremen gracias a los goles de Luis Díaz y Dayot Upamecano, situándose a un punto del líder Dortmund."
     }
   ]
 }
