@@ -249,6 +249,16 @@ def sincronizar_rfef_wikipedia():
  inicio=ahora.year if ahora.month>=7 else ahora.year-1
  temporada=f"{inicio}-{str(inicio+1)[-2:]}"
  for comp in RFEF_WIKI:
+  try:
+   _sincronizar_comp_rfef(comp,temporada,ahora)
+  except Exception as exc:
+   # Antes un fallo de Primera (red/Wikipedia) abortaba toda la
+   # funcion y Segunda tampoco se refrescaba: ambas tablas se
+   # quedaron con el sello de las 13:07 pese al cron de 4 h
+   # (2026-12-19, PitchAPI si avanzo a las 21:23).
+   print(f"RFEF {comp['pagina']}: no sincronizada ({str(exc)[:300]}); se conserva la tabla actual y se sigue con la siguiente.")
+
+def _sincronizar_comp_rfef(comp,temporada,ahora):
   pagina=comp["pagina"].format(temporada=temporada)
   r=requests.get("https://es.wikipedia.org/w/api.php",params={
    "action":"parse","page":pagina,"prop":"text","format":"json","formatversion":"2"},
@@ -277,7 +287,7 @@ def sincronizar_rfef_wikipedia():
    print("RFEF: no se pudo guardar el diagnóstico:",str(exc)[:200])
   if len(tablas)<comp["grupos"]:
    print("RFEF Wikipedia: tablas insuficientes; no se publica esta competición.")
-   continue
+   return
   tablas=tablas[:comp["grupos"]]
   for slug,nombre_comp,filas in zip(comp["slugs"],comp["nombres"],tablas):
    try:
@@ -329,7 +339,11 @@ def _publicar_grupo_rfef(slug,nombre_comp,filas,temporada,ahora):
      "lost":fila["lost"],"goals_for":fila["goals_for"],
      "goals_against":fila["goals_against"],
      "goal_difference":fila["goal_difference"],"points":fila["points"],
-     "form":(previa or {}).get("form") or "",
+     # La forma previa solo vale si el club no ha jugado mas:
+     # con jornadas nuevas seria una racha vieja pintada como
+     # actual (Wikipedia no trae la columna de forma).
+     "form":((previa or {}).get("form") or "")
+      if previa and int(previa.get("played") or 0)>=fila["played"] else "",
      "source":"Wikipedia (CC BY-SA) · tabla citada de BeSoccer; respaldo sin cuota BDFutbol",
      "updated_at":ahora.isoformat()})
    sb("football_standings","POST",{"on_conflict":"competition_slug,season,club_name"},

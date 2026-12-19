@@ -33,21 +33,21 @@ FUENTES = [
     {"medio":"AS","url":"https://feeds.as.com/mrss-s/pages/as/site/as.com/section/futbol/portada/","categoria":"general"},
     {"medio":"SPORT · Actualidad","url":"https://news.google.com/rss/search?q=site%3Asport.es%2Fes%2F+f%C3%BAtbol&hl=es&gl=ES&ceid=ES%3Aes","categoria":"general"},
     {"medio":"Mundo Deportivo","url":"https://www.mundodeportivo.com/rss/futbol.xml","categoria":"general"},
-    {"medio":"BBC Sport · Fútbol","url":"https://feeds.bbci.co.uk/sport/football/rss.xml","categoria":"general"},
-    {"medio":"BBC Sport · Champions","url":"https://feeds.bbci.co.uk/sport/football/champions-league/rss.xml","categoria":"champions"},
-    {"medio":"BBC Sport · Fútbol europeo","url":"https://feeds.bbci.co.uk/sport/football/european/rss.xml","categoria":"general"},
-    {"medio":"BBC Sport · Premier League","url":"https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml","categoria":"premier"},
-    {"medio":"Champions League · Actualidad internacional","url":"https://news.google.com/rss/search?q=%22Champions+League%22+football&hl=es&gl=ES&ceid=ES%3Aes","categoria":"champions"},
-    {"medio":"Europa League · Actualidad internacional","url":"https://news.google.com/rss/search?q=%22Europa+League%22+football&hl=es&gl=ES&ceid=ES%3Aes","categoria":"europa-league"},
-    {"medio":"Premier League · Actualidad internacional","url":"https://news.google.com/rss/search?q=%22Premier+League%22+football&hl=es&gl=ES&ceid=ES%3Aes","categoria":"premier"},
-    {"medio":"LaLiga · Actualidad internacional","url":"https://news.google.com/rss/search?q=LaLiga+futbol&hl=es&gl=ES&ceid=ES%3Aes","categoria":"laliga"},
-    {"medio":"Serie A · Actualidad internacional","url":"https://news.google.com/rss/search?q=%22Serie+A%22+football+Italy&hl=es&gl=ES&ceid=ES%3Aes","categoria":"seriea"},
-    {"medio":"Bundesliga · Actualidad internacional","url":"https://news.google.com/rss/search?q=Bundesliga+football&hl=es&gl=ES&ceid=ES%3Aes","categoria":"bundesliga"},
-    {"medio":"Ligue 1 · Actualidad internacional","url":"https://news.google.com/rss/search?q=%22Ligue+1%22+football&hl=es&gl=ES&ceid=ES%3Aes","categoria":"ligue1"},
-    {"medio":"Copa Libertadores · Actualidad internacional","url":"https://news.google.com/rss/search?q=%22Copa+Libertadores%22+futbol&hl=es&gl=ES&ceid=ES%3Aes","categoria":"internacional"},
-    {"medio":"MLS · Actualidad internacional","url":"https://news.google.com/rss/search?q=MLS+football+soccer&hl=es&gl=ES&ceid=ES%3Aes","categoria":"internacional"},
-    {"medio":"Sky Sports · Fútbol","url":"https://www.skysports.com/rss/11095","categoria":"general"},
-    {"medio":"The Guardian · Fútbol","url":"https://www.theguardian.com/football/rss","categoria":"general"},
+    {"medio":"BBC Sport · Fútbol","idioma":"en","url":"https://feeds.bbci.co.uk/sport/football/rss.xml","categoria":"general"},
+    {"medio":"BBC Sport · Champions","idioma":"en","url":"https://feeds.bbci.co.uk/sport/football/champions-league/rss.xml","categoria":"champions"},
+    {"medio":"BBC Sport · Fútbol europeo","idioma":"en","url":"https://feeds.bbci.co.uk/sport/football/european/rss.xml","categoria":"general"},
+    {"medio":"BBC Sport · Premier League","idioma":"en","url":"https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml","categoria":"premier"},
+    {"medio":"Champions League · Actualidad internacional","url":"https://news.google.com/rss/search?q=%22Champions+League%22+football+when%3A7d&hl=es&gl=ES&ceid=ES%3Aes","categoria":"champions"},
+    {"medio":"Europa League · Actualidad internacional","url":"https://news.google.com/rss/search?q=%22Europa+League%22+football+when%3A7d&hl=es&gl=ES&ceid=ES%3Aes","categoria":"europa-league"},
+    {"medio":"Premier League · Actualidad internacional","url":"https://news.google.com/rss/search?q=%22Premier+League%22+football+when%3A7d&hl=es&gl=ES&ceid=ES%3Aes","categoria":"premier"},
+    {"medio":"LaLiga · Actualidad internacional","url":"https://news.google.com/rss/search?q=LaLiga+futbol+when%3A7d&hl=es&gl=ES&ceid=ES%3Aes","categoria":"laliga"},
+    {"medio":"Serie A · Actualidad internacional","url":"https://news.google.com/rss/search?q=%22Serie+A%22+football+Italy+when%3A7d&hl=es&gl=ES&ceid=ES%3Aes","categoria":"seriea"},
+    {"medio":"Bundesliga · Actualidad internacional","url":"https://news.google.com/rss/search?q=Bundesliga+football+when%3A7d&hl=es&gl=ES&ceid=ES%3Aes","categoria":"bundesliga"},
+    {"medio":"Ligue 1 · Actualidad internacional","url":"https://news.google.com/rss/search?q=%22Ligue+1%22+football+when%3A7d&hl=es&gl=ES&ceid=ES%3Aes","categoria":"ligue1"},
+    {"medio":"Copa Libertadores · Actualidad internacional","url":"https://news.google.com/rss/search?q=%22Copa+Libertadores%22+futbol+when%3A7d&hl=es&gl=ES&ceid=ES%3Aes","categoria":"internacional"},
+    {"medio":"MLS · Actualidad internacional","url":"https://news.google.com/rss/search?q=MLS+football+soccer+when%3A7d&hl=es&gl=ES&ceid=ES%3Aes","categoria":"internacional"},
+    {"medio":"Sky Sports · Fútbol","idioma":"en","url":"https://www.skysports.com/rss/11095","categoria":"general"},
+    {"medio":"The Guardian · Fútbol","idioma":"en","url":"https://www.theguardian.com/football/rss","categoria":"general"},
     {"medio":"ESPN · Fútbol","url":"https://news.google.com/rss/search?q=site%3Aespn.com%2Fsoccer&hl=en-US&gl=US&ceid=US%3Aen","categoria":"general"},
     {"medio":"ESPN Deportes · NBA","url":"https://news.google.com/rss/search?q=site%3Aespndeportes.espn.com%2Fbasquetbol%2Fnba&hl=es&gl=ES&ceid=ES%3Aes","categoria":"nba"},
     {"medio":"AS · NBA","url":"https://news.google.com/rss/search?q=site%3Aas.com%2Fbaloncesto%2Fnba&hl=es&gl=ES&ceid=ES%3Aes","categoria":"nba"},
@@ -65,9 +65,9 @@ FUENTES = [
     {"medio":"ESPN Deportes","url":"https://news.google.com/rss/search?q=site%3Aespndeportes.espn.com&hl=es&gl=ES&ceid=ES%3Aes","categoria":"deportes"},
     {"medio":"Olé","url":"https://www.ole.com.ar/rss/ultimas-noticias/","categoria":"argentina"},
     {"medio":"Liga MX","url":"https://e00-us-marca.uecdn.es/rss/soccer/liga-mx.xml","categoria":"ligamx"},
-    {"medio":"BBC Sport · Deportes","url":"https://feeds.bbci.co.uk/sport/rss.xml","categoria":"deportes"},
-    {"medio":"BBC Sport · Baloncesto","url":"https://feeds.bbci.co.uk/sport/basketball/rss.xml","categoria":"baloncesto"},
-    {"medio":"Eurohoops","url":"https://www.eurohoops.net/en/feed/","categoria":"baloncesto"},
+    {"medio":"BBC Sport · Deportes","idioma":"en","url":"https://feeds.bbci.co.uk/sport/rss.xml","categoria":"deportes"},
+    {"medio":"BBC Sport · Baloncesto","idioma":"en","url":"https://feeds.bbci.co.uk/sport/basketball/rss.xml","categoria":"baloncesto"},
+    {"medio":"Eurohoops","idioma":"en","url":"https://www.eurohoops.net/en/feed/","categoria":"baloncesto"},
     {"medio":"Fabrizio Romano (YouTube)","url":"https://www.youtube.com/feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng","categoria":"fichajes"},
     {"medio":"Jijantes / Gerard Romero (YouTube)","url":"https://www.youtube.com/feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg","categoria":"general"}
 ]
@@ -1297,6 +1297,21 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
         # Sin urlparse: la función se extrae suelta en tests.
         host = (noticia.get("enlace") or "").lower()
         host = host.split("://", 1)[-1].split("/", 1)[0].split(":", 1)[0]
+        # El indirecto de Google esconde el host real: el
+        # 2026-12-19 22:06 UTC SPORT metía 5 tarjetas sin foto
+        # pese a su tope de 3 (3 directas sport.es + 2 indirectas
+        # con medio SPORT). Sin foto, el medio bloqueado cuenta
+        # igual aunque el enlace sea de Google News.
+        if "news.google." in host:
+            medio = str(noticia.get("medio", "")).strip().lower()
+            for nombre, bloqueado in (("sport", "sport.es"),
+                                      ("dazn", "dazn.com"),
+                                      ("bein", "beinsports.com"),
+                                      ("espn deportes",
+                                       "espndeportes.espn.com")):
+                if medio == nombre or medio.startswith(nombre + " "):
+                    return bloqueado
+            return ""
         for bloqueado in TOPES_HOST_BLOQUEADO:
             # espn.com solo exacto: espndeportes.espn.com es la
             # fuente NBA en español y no debe heredar el tope.
@@ -1622,7 +1637,17 @@ for indice_fuente, fuente in enumerate(FUENTES):
         estadisticas.append(estadisticas_por_indice[indice_fuente])
         continue
     contador = contadores_por_indice.get(indice_fuente, 0)
-    estado = "Correcto" if contador else "Sin titulares válidos"
+    # BBC/Sky/Guardian/Eurohoops-en publican en inglés y el
+    # filtro de portada en español los deja a 0 por diseño:
+    # contarlos como incidencia dejaba 9 alertas permanentes
+    # (2026-12-19) que tapaban las caídas reales de fuentes
+    # en español. Siguen en «fuentes» con su estado honesto.
+    if contador:
+        estado = "Correcto"
+    elif fuente.get("idioma") == "en":
+        estado = "Sin titulares en español (fuente en inglés)"
+    else:
+        estado = "Sin titulares válidos"
     estadisticas.append({
         "medio": fuente["medio"],
         "noticias": contador,
