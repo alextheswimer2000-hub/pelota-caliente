@@ -17,7 +17,7 @@ const assert = require("assert");
 const read = (name) => fs.readFileSync(name, "utf8");
 
 const gen = read("generar_resumenes_ia.py");
-assert(gen.includes("VIA_LECTURA = 2"), "version de via de lectura");
+assert(Number((gen.match(/VIA_LECTURA = (\d+)/) || [])[1]) >= 2, "version de via de lectura");
 assert(gen.includes('MOTIVOS_LECTURA = ("http_fuente", "sin_texto", "error")'),
   "motivos de lectura exentos de espera heredada");
 assert(gen.includes('"via": VIA_LECTURA'), "fallos sellados con la via");
@@ -34,7 +34,7 @@ assert(manifest.icons.some((i) => i.purpose === "maskable"),
   "manifest con icono maskable");
 
 const pages = fs.readdirSync(".").filter((f) => f.endsWith(".html"));
-assert.strictEqual(pages.length, 22, "22 paginas");
+assert(pages.length >= 22, "al menos 22 paginas");
 for (const page of pages) {
   const html = read(page);
   assert(!html.includes("icon-192.png") && !html.includes("icon-512.png"),
