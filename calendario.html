@@ -101,8 +101,8 @@ async function readJson(path){try{const r=await fetch(path,{cache:"no-cache"});r
 renderCalendarView();
 Promise.all([readJson("./datos_deportivos.json"),readJson("./datos_futbol_espanol.json")]).then(([mainData,spanishData])=>{
  const base=mainData?.partidos||[],spanish=spanishData?.partidos||[];
- const bdfLaLiga=spanish.some(m=>m.codigo_competicion==="BDF_spain-1");
- all=[...base.filter(m=>!(bdfLaLiga&&m.codigo_competicion==="PD")),...spanish].sort((a,b)=>dateOf(a)-dateOf(b));
+ const bdfLaLigaDays=new Set(spanish.filter(m=>m.codigo_competicion==="BDF_spain-1").map(m=>dayKey(dateOf(m))));
+ all=[...base.filter(m=>!(m.codigo_competicion==="PD"&&bdfLaLigaDays.has(dayKey(dateOf(m))))),...spanish].sort((a,b)=>dateOf(a)-dateOf(b));
  calendarDates=all.map(dateOf).filter(d=>!Number.isNaN(d.getTime())).sort((a,b)=>a-b);
  if(!all.length)throw Error("Todavía no hay calendarios publicados. La página se completará cuando termine la sincronización de las fuentes.");
  const spanishNames={"BDF_spain-1":"LaLiga","BDF_spain-2":"Segunda División","BDF_spain-rfef-1":"Primera RFEF","BDF_spain-rfef-2":"Segunda RFEF","BDF_spain-cup":"Copa del Rey","BDF_spain-super-cup":"Supercopa de España"};
