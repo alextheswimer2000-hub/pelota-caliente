@@ -743,6 +743,10 @@ def motivo_no_resumible(noticia):
         return "video_o_galeria"
     if any(p in enlace for p in ("/estadisticas", "/resultados", "/clasificacion", "/calendario", "/home/", "/standings/")):
         return "pagina_de_datos"
+    # Espejo del recolector: ficha de partido /match/ (Forza
+    # Football) no es una crónica resumible.
+    if "/match/" in enlace or "info del partido" in titulo:
+        return "pagina_de_datos"
     if any(p in titulo for p in ("tabla de posiciones",
                                   "clasificación y puntos",
                                   "clasificacion y puntos",

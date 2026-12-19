@@ -119,14 +119,20 @@ RESOLUCIONES_GOOGLE_ESTA_EJECUCION = 0
 RESOLUCIONES_POR_CATEGORIA = {}
 MAX_RESOLUCIONES_GOOGLE_POR_EJECUCION = 12
 # Tope de baloncesto dentro del total: garantiza hueco al resto.
-# 8 (antes 10): con NBA/ACB/Euroliga ya en 6/6, 9/9 y 6/6 con
+# 6 (antes 8, antes 10): el 2026-12-19 23:49 UTC NBA 7, ACB 12
+# y Euroliga 7 ya iban con resumen y foto salvo el directo NBA,
+# pero Champions seguía 0/100 (27 candidatas vía Google sin
+# resolver: el fútbol solo tenía >=4 resoluciones y se gastaban
+# en Ligue 1/Europa/Serie A/Bundesliga). Con 6, el fútbol pasa
+# a >=6 y Champions entra en la rotación sin subir el total.
+# Con NBA/ACB/Euroliga ya en 6/6, 9/9 y 6/6 con
 # resumen y foto (2026-12-19 22:00 UTC, tras #193) y la caché de
 # resueltos en 500 enlaces, el baloncesto no necesita 10 de 12;
 # el fútbol pasa de >=2 a >=4 resoluciones por ejecución, que es
 # lo que le faltaba al panel Ligue 1 (3 indirectos sin resolver
 # pasada tras pasada porque los 2 huecos se gastaban en paneles
 # más recientes). El total no sube: no se martillea más a Google.
-MAX_RESOLUCIONES_BALONCESTO = 8
+MAX_RESOLUCIONES_BALONCESTO = 6
 # Tope por liga: NBA, ACB y Euroliga (fuentes Google News desde
 # #153) no pueden comerse el hueco entre ellas; con el cupo de
 # portada en 6-7 por liga, 4 por liga y 10 de baloncesto (total
@@ -304,6 +310,13 @@ def motivo_no_resumible(enlace, titulo):
                                    "el fotorrelato", "fotorrelato")):
         return "video_o_galeria"
     if any(x in enlace for x in ("/estadisticas", "/resultados", "/clasificacion", "/calendario", "/home/", "/standings/")):
+        return "pagina_de_datos"
+    # Ficha de partido («AC Milan - Como, Resultado, Info del
+    # Partido», Forza Football /match/, 2026-12-19 15:44 UTC):
+    # sin foto ni resumen ocupaba hueco del cupo Serie A porque
+    # contaba como resumible. Una URL /match/ es la ficha, no
+    # una crónica, y «info del partido» lo anuncia en el titular.
+    if "/match/" in enlace or "info del partido" in titulo:
         return "pagina_de_datos"
     if any(x in titulo for x in ("tabla de posiciones",
                                   "clasificación y puntos",
@@ -570,6 +583,86 @@ def deduplicar_casi_identicas(noticias, umbral=0.75, horas=48):
     """
     descartar = set()
     tokens = [_tokens_titulo(n.get("titulo")) for n in noticias]
+    # Mismo hecho con titular distinto (2026-12-19 23:49 UTC en
+    # el top-100: «T.J. Warren se desvincula del Paris
+    # Basketball» + «TJ Warren deja Paris Basketball», «La UEFA
+    # sanciona al Marsella...» + «La UEFA impone una dura
+    # sanción al Olympique de Marsella», récord de triples del
+    # Unicaja x2 y vacaciones de Lamine en Dubai x2): Jaccard
+    # no llega a 0,75 porque cada medio añade su ángulo. Con
+    # raíces de 6 letras, contención >=0,5 del titular corto y
+    # >=3 raíces compartidas con contenido (no solo «goles/
+    # league/premier/todos» de los vídeos de goles de partidos
+    # distintos) es el mismo hecho. Guardas: misma competición
+    # (o una genérica: la sanción UEFA de Europa League y la
+    # de la DNCG en Ligue 1 son sanciones distintas), no 1x1
+    # contra 1x1, no crónica con marcador contra jugada suelta
+    # del mismo partido («Barcelona 3-0 Real Sociedad: resumen»
+    # + «El patadón de Gerard Martín...») y no dos jugadas
+    # distintas (atajada de Cardozo + primer gol de Driussi en
+    # el Belgrano-River comparten equipos y jugador).
+    _GENERICAS = {"goles", "todos", "league", "premie", "resumen",
+                  "result", "partid", "direct", "video", "fotos",
+                  "imagen", "hoy", "vivo", "minuto"}
+    _JUGADA = {"gol", "atajad", "parada", "patado", "expuls",
+               "penalt", "remont", "doblet", "hattri"}
+    # Ángulo nuevo sobre el mismo hecho («Joan García, KO por
+    # una fractura nasal» + «Joan Garcia apunta a fractura
+    # nasal: cambio y entra Livakovic», test_contenido_209):
+    # el segundo aporta sustituto/duda/hospital y no cae.
+    _ANGULO = {"apunta", "entra", "cambio", "hospit", "peligr",
+               "duda", "pendie"}
+    # Sin raíz de evento compartida no hay mismo hecho: aplicado
+    # a todo el pool (~900 candidatas), la contención a secas
+    # fusionaba noticias distintas del mismo club y el fútbol
+    # caía de 72 a 30 en el top-100 (medido en local el
+    # 2026-12-20). «desvincula/deja/abandona» son el mismo
+    # evento de salida con verbos distintos (Warren).
+    _EVENTO = {"salida", "sancio", "record", "triple", "vacaci",
+               "fichaj", "renova", "lesion", "fractu", "expuls",
+               "dimite", "destit", "acuerd", "traspas", "cesion",
+               "campeo", "clasif", "elimin", "renunc", "retira"}
+    _SINONIMOS = {"desvin": "salida", "deja": "salida",
+                  "abando": "salida", "sale": "salida",
+                  "sancio": "sancio", "sancion": "sancio"}
+    def _raices(titulo):
+        texto = unicodedata.normalize("NFKD", (titulo or "").lower())
+        texto = "".join(c for c in texto
+                        if not unicodedata.combining(c))
+        return {_SINONIMOS.get(w[:6], w[:6])
+                for w in re.findall(r"[a-z0-9]+", texto)
+                if len(w) > 2 and w not in _TOKENS_RUIDO_TITULO}
+    raices = [_raices(n.get("titulo")) for n in noticias]
+    def _mismo_hecho(i, j):
+        a, b = raices[i], raices[j]
+        if not a or not b:
+            return False
+        compartidas = a & b
+        if len(compartidas) < 3 or \
+                len(compartidas) / min(len(a), len(b)) < 0.5:
+            return False
+        if len(compartidas - _GENERICAS) < 2:
+            return False
+        if not (compartidas & _EVENTO):
+            return False
+        comp_i = str(noticias[i].get("competicion", "")).lower()
+        comp_j = str(noticias[j].get("competicion", "")).lower()
+        if comp_i != comp_j and "general" not in (comp_i, comp_j) \
+                and "deportes" not in (comp_i, comp_j):
+            return False
+        titulo_i = (noticias[i].get("titulo") or "").lower()
+        titulo_j = (noticias[j].get("titulo") or "").lower()
+        if "1x1" in titulo_i and "1x1" in titulo_j:
+            return False
+        def _es_cronica(titulo):
+            return bool(re.search(r"\b\d{1,3}\s*[-–]\s*\d{1,3}\b",
+                                  titulo)) or "resumen, goles" in titulo \
+                or "resumen y goles" in titulo
+        if _es_cronica(titulo_i) != _es_cronica(titulo_j):
+            return False
+        if (a ^ b) & (_JUGADA | _ANGULO):
+            return False
+        return True
     fechas = []
     for n in noticias:
         try:
@@ -590,7 +683,8 @@ def deduplicar_casi_identicas(noticias, umbral=0.75, horas=48):
                     (fechas[i] - fechas[j]).total_seconds()) > horas * 3600:
                 continue
             union = tokens[i] | tokens[j]
-            if not union or len(tokens[i] & tokens[j]) / len(union) < umbral:
+            if not union or (len(tokens[i] & tokens[j]) / len(union) < umbral
+                             and not _mismo_hecho(i, j)):
                 continue
             mejor = max((i, j), key=lambda k: (
                 bool(noticias[k].get("resumen_propio")),
@@ -643,6 +737,15 @@ def titulo_es_pagina_datos(titulo, enlace=""):
     texto = re.sub(r"\s+", " ", (titulo or "")).strip().lower()
     enlace = (enlace or "").lower()
     if "/standings/" in enlace:
+        return True
+    # Ficha de partido de Forza Football y portada del diario
+    # como «noticia» («La portada de SPORT de hoy, domingo 20
+    # de diciembre de 2026», 2026-12-19 23:26 UTC, sin foto ni
+    # resumen en el top-100): páginas de servicio, no piezas.
+    if "/match/" in enlace or "info del partido" in texto:
+        return True
+    if texto.startswith(("la portada de ", "portada de ")) and \
+            " de hoy" in texto:
         return True
     # Listado paginado de sección («Euroleague» de Eurohoops,
     # /page/1437/), servicio de jornada («horarios, resultados
@@ -769,7 +872,13 @@ def titular_probablemente_ingles(titulo, enlace=""):
         # Analysis»): con enlace de Google News sin resolver solo
         # sumaba «game» y no llegaba al umbral de 3 aciertos.
         "analysis", "preview", "recap", "highlights", "lineups",
-        "predicted", "standings", "schedule", "scores"
+        "predicted", "standings", "schedule", "scores",
+        # «Serie A official line-ups: Milan vs. Como» (Yahoo
+        # Sports, 2026-12-19 15:45 UTC) entraba con resumen en
+        # español pero titular en inglés: line-ups se tokeniza
+        # como line+ups y solo sumaba «a». «official/line/ups»
+        # no son palabras españolas de titular deportivo.
+        "official", "line", "ups"
     }
     espanol = {
         "el", "la", "los", "las", "del", "de", "en", "con", "para", "por",
@@ -802,7 +911,8 @@ def titular_probablemente_ingles(titulo, enlace=""):
         host in ("www.bbc.co.uk", "bbc.co.uk", "www.bbc.com", "bbc.com",
                  "www.theguardian.com", "theguardian.com",
                  "www.skysports.com", "skysports.com",
-                 "www.espn.com", "espn.com")
+                 "www.espn.com", "espn.com",
+                 "sports.yahoo.com", "www.yahoo.com", "yahoo.com")
         or ("eurohoops.net/en/" in enlace))
     # «de» no cuenta como marcador español en la regla de fuente:
     # es apellido en «De Zerbi»/«De Jong» y dejaba pasar el
@@ -1430,8 +1540,10 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
                                        "/fotos/", "/watch/",
                                        "/multimedia/", "/estadisticas",
                                        "/resultados", "/clasificacion",
-                                       "/calendario", "/standings/")) or any(
-                x in titulo for x in ("mejores fotos", "mejores imágenes",
+                                       "/calendario", "/standings/",
+                                       "/match/")) or any(
+                x in titulo for x in ("info del partido",
+                                      "mejores fotos", "mejores imágenes",
                                       "mejores imagenes", "a qué hora es",
                                       "a que hora es", "dónde ver",
                                       "tabla de posiciones",
@@ -1454,6 +1566,13 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
         if not noticia.get("imagen") and (
                 host.endswith("sport.es") or host.endswith("dazn.com")
                 or host.endswith("beinsports.com")
+                # fcbayern.com (web del club) y forzafootball.com
+                # no entregan foto extraíble: el panel Bundesliga
+                # se reservó 0/3 en foto el 2026-12-19 23:49 UTC
+                # (SPORT + 2 del Bayern) y la ficha de Forza
+                # ocupaba el cupo Serie A sin nada.
+                or host.endswith("fcbayern.com")
+                or host.endswith("forzafootball.com")
                 or host in ("www.espn.com", "espn.com",
                             "espndeportes.espn.com")):
             puntos -= 2
@@ -1576,7 +1695,9 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
     TOPES_HOST_BLOQUEADO = {"sport.es": 3, "dazn.com": 2,
                             "www.espn.com": 3, "espn.com": 3,
                             "beinsports.com": 1,
-                            "espndeportes.espn.com": 1}
+                            "espndeportes.espn.com": 1,
+                            "fcbayern.com": 1,
+                            "forzafootball.com": 1}
     def _host_bloqueado(noticia):
         # Sin urlparse: la función se extrae suelta en tests.
         host = (noticia.get("enlace") or "").lower()
@@ -1601,7 +1722,8 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
             # fuente NBA en español y no debe heredar el tope.
             if host == bloqueado or (
                     bloqueado in ("sport.es", "dazn.com",
-                                  "beinsports.com")
+                                  "beinsports.com", "fcbayern.com",
+                                  "forzafootball.com")
                     and host.endswith("." + bloqueado)):
                 return bloqueado
         return ""
