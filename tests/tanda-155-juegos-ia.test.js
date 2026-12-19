@@ -35,6 +35,9 @@ assert.ok(visitas.includes("if (running) return;"), "visitas sin doble petición
 // Porra: ranking vacío no deja resumen viejo
 assert.ok(read("porra.html").includes('sum.textContent="";box.innerHTML'), "resumen limpio sin ranking");
 
+assert.ok(fn.includes("const basketDataIntent = basket &&"), "baloncesto datos sin modelo");
+assert.ok(fn.includes("no te invento ningún resultado"), "respuesta determinista honesta");
+
 // SW versionado tras tocar precacheados
-assert.ok(read("sw.js").includes("pelota-caliente-v43"), "SW v43");
+assert.ok(/pelota-caliente-v(4[3-9]|[5-9]\d)/.test(read("sw.js")), "SW v43 o posterior");
 console.log("tanda-155-juegos-ia OK");

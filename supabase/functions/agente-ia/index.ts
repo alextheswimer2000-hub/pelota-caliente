@@ -639,6 +639,27 @@ Deno.serve(async (req: Request) => {
   // misma respuesta desde porra.html que desde fantasy.html.
   const cacheKey = history.length ? "" : page + "|" + section + "|" + norm(question).replace(/[^a-z0-9]+/g, " ").trim();
   const cacheTtl = timeSensitive(question) ? 45 * 1000 : 5 * 60 * 1000;
+  // Baloncesto + marcador/horario/tabla/directo: respuesta determinista
+  // sin modelo. Probado en vivo (v19): con solo la guardia en el prompt
+  // el modelo invento una agenda entera de Euroliga con horas y 0-0.
+  // De baloncesto solo hay noticias: se dice y se ofrece eso.
+  const basketDataIntent = basket &&
+    /\b(resultado|resultados|marcador|marcadores|clasificacion|tabla|lider|descenso|directo|en juego|jugando|horario|horarios|agenda|calendario|cuando juega|a que hora|que partidos|partidos de|partidos hay|como va|quien va|gano|perdio|quedo)\b/
+      .test(padded(question));
+  if (basketDataIntent) {
+    const answer = "De baloncesto (NBA, Liga ACB y Euroliga) en Pelota Caliente solo tengo noticias ahora mismo, no marcadores, horarios ni clasificaciones, así que no te invento ningún resultado. Pregúntame por las noticias de la NBA, la Liga ACB o la Euroliga y te las cuento; los marcadores de fútbol están en la página de Marcadores.";
+    if (cacheKey) cachePut(cacheKey, answer, cacheTtl);
+    if (!wantStream) return reply({ answer, configured: true, model: MODEL }, 200, origin);
+    const enc = new TextEncoder();
+    return new Response(new ReadableStream({
+      start(c) {
+        c.enqueue(enc.encode(`data: ${JSON.stringify({ t: answer })}\n\n`));
+        c.enqueue(enc.encode(`data: ${JSON.stringify({ done: true, model: MODEL })}\n\n`));
+        c.close();
+      },
+    }), { headers: { ...cors(origin), "Content-Type": "text/event-stream; charset=utf-8", "Cache-Control": "no-store", "X-Accel-Buffering": "no" } });
+  }
+
   const cached = cacheKey ? cacheGet(cacheKey) : null;
   if (cached) {
     if (!wantStream) return reply({ answer: cached, configured: true, model: MODEL, cached: true }, 200, origin);
