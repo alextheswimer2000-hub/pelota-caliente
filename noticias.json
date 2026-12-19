@@ -1,53 +1,49 @@
 {
-  "ultima_actualizacion": "2026-12-19T19:54:01.793966+00:00",
+  "ultima_actualizacion": "2026-12-19T19:55:44.323858+00:00",
   "total_noticias": 100,
-  "total_con_resumen_propio": 46,
-  "pendientes_de_resumen": 54,
-  "pendientes_resumibles_auto": 22,
+  "total_con_resumen_propio": 43,
+  "pendientes_de_resumen": 57,
+  "pendientes_resumibles_auto": 20,
   "diagnostico_resumenes": {
-    "actualizado": "2026-12-19T19:54:22.041024+00:00",
+    "actualizado": "2026-12-19T19:55:47.821210+00:00",
     "total": 100,
-    "con_resumen_propio": 46,
-    "pendientes_total": 54,
-    "pendientes_resumibles": 22,
+    "con_resumen_propio": 43,
+    "pendientes_total": 57,
+    "pendientes_resumibles": 20,
     "no_resumibles_auto": {
       "directo_en_vivo": 9,
-      "video_o_galeria": 9,
-      "enlace_indirecto": 13,
+      "video_o_galeria": 8,
+      "enlace_indirecto": 19,
       "pagina_de_datos": 1
     },
-    "no_resumibles_total": 32,
-    "cobertura_sobre_resumibles_pct": 67.6,
+    "no_resumibles_total": 37,
+    "cobertura_sobre_resumibles_pct": 68.3,
     "ultima_ejecucion": {
-      "fecha": "2026-12-19T19:54:22.039226+00:00",
-      "revisados": 10,
-      "generados": 3,
-      "descartes": {
-        "http_fuente": 2,
-        "copia_literal": 1,
-        "sin_texto": 3
-      },
-      "en_espera_omitidos": 19,
+      "fecha": "2026-12-19T19:55:47.819379+00:00",
+      "revisados": 2,
+      "generados": 2,
+      "descartes": {},
+      "en_espera_omitidos": 20,
       "segunda_pasada": {
-        "revisados": 1,
+        "revisados": 0,
         "generados": 0
       },
       "aplazados_segunda_pasada": 0,
       "reintentos_espera": {
-        "revisados": 3,
+        "revisados": 0,
         "generados": 0
       },
-      "imagenes_nuevas": 2,
-      "imagenes_revisadas": 2
+      "imagenes_nuevas": 1,
+      "imagenes_revisadas": 1
     }
   },
   "diagnostico_imagenes": {
-    "actualizado": "2026-12-19T19:54:22.041042+00:00",
+    "actualizado": "2026-12-19T19:55:47.821234+00:00",
     "total": 100,
-    "con_imagen": 68,
-    "sin_imagen": 32
+    "con_imagen": 63,
+    "sin_imagen": 37
   },
-  "duplicados_descartados": 35,
+  "duplicados_descartados": 36,
   "directos_duplicados_descartados": 6,
   "sin_fecha_descartadas": 0,
   "fuentes": [
@@ -113,7 +109,7 @@
     },
     {
       "medio": "Serie A · Actualidad internacional",
-      "noticias": 22,
+      "noticias": 23,
       "estado": "Correcto"
     },
     {
@@ -197,8 +193,28 @@
       "estado": "Correcto"
     },
     {
+      "medio": "MARCA · Euroliga",
+      "noticias": 30,
+      "estado": "Correcto"
+    },
+    {
+      "medio": "AS · Euroliga",
+      "noticias": 30,
+      "estado": "Correcto"
+    },
+    {
+      "medio": "Mundo Deportivo · Euroliga",
+      "noticias": 30,
+      "estado": "Correcto"
+    },
+    {
+      "medio": "Eurohoops · Euroliga",
+      "noticias": 30,
+      "estado": "Correcto"
+    },
+    {
       "medio": "ESPN Deportes",
-      "noticias": 22,
+      "noticias": 21,
       "estado": "Correcto"
     },
     {
@@ -213,7 +229,7 @@
     },
     {
       "medio": "BBC Sport · Deportes",
-      "noticias": 10,
+      "noticias": 11,
       "estado": "Correcto"
     },
     {
@@ -451,18 +467,6 @@
     }
   ],
   "enlaces_resueltos_google": {
-    "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPLXAzNVZYdUZpZkVjTzB1cWJRcUFpaVRYbUZwUEFaQUtoUE9xVG1YUHJCdE8wcWNDVEFUTHZsOEtmbnFLV1RJa1FZMEFCeFdYbTRraWRXWmMxeUg4ZUtlODl1LTJKanJEcU9nUldHdUFITnJpMWhNWVBYZUI4eGI0LXRBbjhwb0hGRldrVUJNQmlBcGdZbmxTRHlwdXRWTlluY2tVQXdRSG9KdlROOXBLelhTVm54TV83WkxnWFJXazhGa3BQRmdRb1N0TEtIbnQtY3V5Wno0RVFGZ2FHek9N?oc=5": "https://www.dazn.com/es-ES/news/futbol/quien-es-ricardo-de-burgos-bengoetxea-arbitro-valencia-espanyol-jornada-17-laliga/ne79iv0e9vbd1u51k5smsenah",
-    "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNWE1jY25uZm50bVN3aUIwSDhkVWhRVUNfN1R1TlNMenBjMzlwNHJ4OWp4cWNrc250QjlHZXpFYVpKbFRhZng4NDA4R00yYmhVTjZTUkhmVU9Pb1htQ05qMk5JbkxqV0pLV2FSb0ZxV3FRUGFUT1VHeUxqSndCYjVKOWl5RnVNeFNMalVTMFFWclZEdlM3VTRYelU4Y2pScDAzSGFmdFFmY0JITVZqdzA1ZzZ4S083dkJVSkZXb1BnR2FsTWEzM29hbkNjVGRZX3hqY2taVWt0bmdCMlVNcGVqOGpxWE5weThNS0NDelZudw?oc=5": "https://www.dazn.com/es-ES/news/futbol/quien-es-francisco-jose-hernandez-maeso-arbitro-barcelona-vs-real-sociedad-jornada-17-laliga/18xp14if1tdy71rfxm7aqncu1h",
-    "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQWF9yMHlVUmxYWFhxa0FqOUZCVWZya3JNQURGemRjM2x1V2t0UVNIbFltTVI1ejBaSTU3WWZ6V0QxYzB0OWtSUjN6ZmF6TmY0aEVHNDdsaEZFWWxaampmXzllZS11bEpSYlRPQkdObzdCYm5GODRrdU1uRlZ3NHp2bjcyVEJ3V01GQ0twSW1IMW92Z29KLVVHTUhJSDhDVFVEZUdjcFNoSDdjbjZEX3l6TXBRTkRjWHBrSG1FUk9LNGRTVzZhRnhVbVhRTkh0MndjdmNaY0xJNVpORGJtT3lFNQ?oc=5": "https://www.dazn.com/es-ES/news/futbol/quien-es-manuel-jesus-orellana-cid-arbitro-osasuna-vs-villarreal-jornada-17-laliga/q1mlyoqjzaqg1pvcig4190h8a",
-    "https://news.google.com/rss/articles/CBMikgFBVV95cUxPNE9NdHJhQ1cxdHhnVXFCdWpUdkd1ZHBtbE4wMWpKeE5uZEZZTGtYS29Ra0VRREpCTGhlclYyeC1ySUVxQWRaZEQ1NHFKS3RJRVJxbG9FbzVkalhMLUVQbFZZLUFGSGNyS3FqS1V5TnRQWk1ySGdReDhMZUpQR3BsRF9ZeGZkcHVLN1d6NU9WdWNRd9IBkgFBVV95cUxOb3ZONzJ6YVd6MG9RUUpBYUpzaW1QN1VxT2lfbXNvSGszWEowYU52MnYta05Fb0FSRThNZmluNTE3ZndWR0tld0ZVUW1TLUJONFV1bVR2TUcySzI5MmNXS0NqSTFuV2ZmUGpnZTZ4S3lyRmgxeGNmN01MZElmeWJ5OWlweUJrZGJwemJ2WUdyaUZyQQ?oc=5": "https://www.sport.es/es/noticias/barca/cancelo-partidos-sancion-expulsion-copa-137652442",
-    "https://news.google.com/rss/articles/CBMikgFBVV95cUxOMVRQbmRFaTV4TVhRbUVvTXd5eVJLUy1vTjl3bldFZHRtazZDMWFmOVJMM3hneFUwVW43U09zd0Y0ZmVpNmZWaHl1anJRdVdLSGo5RTVvWEpWR0g4YzJKdm82eHlPeW5ya3lFTHJncGdEYTJvTEhsdjJ4TzF0WHotU1hDMDlQel9qbDhPaGx4cldhd9IBkgFBVV95cUxPSUh3WWpuVHRnb3RFNHBPLWNETV93ZEpidjZMQUR5WEhtQUNzYXFHMHMzMHo3b3lLbGRXSG5DMHNNZXpOOUY2QVVuNkZ1SU1NcnZFWnlDWVdrTTQtdC1VdTNGcE82MGVVVmpWN3REbktwdHVkOXdsVG1Mdy0wd3pjZHZ1ZVk2a014akdoWlFPa0MwQQ?oc=5": "https://www.sport.es/es/noticias/barca/peticion-barca-laliga-proxima-temporada-137609725",
-    "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPcWFidW0xX2lrY1k4LVhkS0ZYRllRLXY0WkktZ1hCLU1kcnY0YWJWNUR3QjRaMVBmbWpJZ0FqdW5fbHVPc3VDWXZfM3dFMHhWZFktSmU5dFhZOVJFWU14NXc3dFkwSk10Q1JwNkZWS3JSR3VlUndXVmJmZWlRNjQwb3o1MUt3LTdYQXMw0gGLAUFVX3lxTE5seTZyRTlmOHdUcVE0QWxidGZnZ2ZTTGt3c2NoMWxnaUZKN0ZuTmh3YlBXTUMteDVVbjN6T25icE9UcHpDNHdELTZZUnpaZ2kwd3RqSTNLbWdmM1hwWnQyRWlzTjhQYUVfNldsYTlXcXIteFlzSDliSVdCVDItNGNuRS1EYmRyVkdBakU?oc=5": "https://www.sport.es/es/noticias/barca/araujo-parar-partido-chelsea-mejor-137647513",
-    "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPVDN1YWphTkVReTQ0SHU5QS1xN3I0LUtueUVvN0lOUDE5d2x0cUQtNFJtWl9ma05Ca2dyNzFpNlZPbXJOdG5iVzNyNHc2ejhWMFV6WFV4eHVtalFJMy1tV1Q4M1ZWcnJtQm9UTXBzRHRwVUNzT2JuRDZWM29FYnZjRHZMQmQ5S0ptYXdFNTZkamtwUllfaUwyMzhBQ2xRd2U3WmJ5elI4XzZPcmNkUWdXSG9Mem9jZTFiaVRIZTVNdDJpWkR3MmdQWVhncFY1dHlMZVFLaFdB?oc=5": "https://es.uefa.com/uefachampionsleague/news/02ac-223604ae4e68-487c53be5783-1000--fantasy-football-de-la-champions-league-elecciones-popul/",
-    "https://news.google.com/rss/articles/CBMijwJBVV95cUxNQlJkSUZOTkFabmlyS2ZsWjFVRVZ2Nk5neHAyT0JaQTk3WFpsQy05aHY1c1NQWGdDUmVYTUpobUl3TFpxblVjT24zTnBtWFAzN2NNZlFMckg1dENkMXhhR2cwMmVBam9PaklzWmRFcnN5WUJFOUtpZzBZSGtIMk5sc2Z1Y00yeFV3dnpQVmp0Q1hYY1dFSFBHQkYzUHRBaFBQVktldFlXUFhySkhfb3otOEs3emNVX2hfdFpPbDFRazZ4TXd1UnV4ZF9Fa2gzZFB0aG9qei1qc1EzN0dfM095UlhYNTJaMmR3b3UxRWFjcktVNkRuZ2I3OEpNcUNHcXVRSGlhbHFJMG9Vbkl2Nnk4?oc=5": "https://www.dazn.com/es-ES/news/futbol/rb-leipzig-vs-borussia-dortmund-bundesliga-2026-2027-horario-donde-ver-hoy-tv-online-partido-liga-alemana-espana-dazn/19ab3en5jz5z1swuqkzfyuxd6",
-    "https://news.google.com/rss/articles/CBMikgFBVV95cUxPNXNCWDAzVm1jMzZJaVhia0VTcXlsTWlnY3R4WWYxb0EyT0hvUTVLTEdWZnFoaU1SZTlnazZHWW9RQlJiSXFLeUluR2FZNjYtRVIwVGZqbUpxZTd6d1I1aENxdlBGS2NKcnpKZGJiX3o2Z1ZRTVY0S1BOSXJyaXFTeE0tV0VjZ00xVExFUTZjcTNnQQ?oc=5": "https://espndeportes.espn.com/futbol/estadisticas-equipos/_/juegoId/401885020/liga/ger.2",
-    "https://news.google.com/rss/articles/CBMijAFBVV95cUxPVk1DR0dXVlp1TEZQYjFDV2ZYSTgzMWJRNjhXV1FJZHVDSHNuOS11X2pOdXlXd2MwRFVSUk9VaHRLalNvSTcycjNDVFlLZFowaU5YQVBldkFnYjA3b0tYLUZrMmxNTWNqcUplZEh5TkQ5eVliVlJ3S2pEQ0RfdUdfWGNINWdQcWtBY2o5MA?oc=5": "https://www.dazn.com/en-ES/home/1app2suw9w79d1f59ex0uycc99/walqy1s3lits11f57ugq5rb7s",
-    "https://news.google.com/rss/articles/CBMiugFBVV95cUxPdXF0TlpqdVFrbllnSGducEw1X3NYczdrd243bkowWV9VR3E4TzJJYVY4Z3g4RFNTZmwya09VUFBkaEVscGprSHZkanEwRThKb3U1SFlFdzRYRUVMdFF2YURnYjM2NmJ1X09iUzhPSFN6UU5ybUJRLV9lRWtFbmgwamtIMENTV0NiRDhELU15VlBnZVJyNmYxb0VkNlF4c1Y2cDc0NHhuVGpLXzJWbW5qNWtpbWI4c3RicVE?oc=5": "https://onefootball.com/es/noticias/el-bayern-hace-historia-en-la-bundesliga-con-un-golazo-ante-werder-bremen-43987691",
-    "https://news.google.com/rss/articles/CBMiywFBVV95cUxPOVMxQkVYYjlUNVRiZkR5NUJZWk82Q200M0VCXzdrY0RJNjhyZmtTWHFDVHY5V2lfRHU4ZEVkZE9RbWpyZDZmTHpUZklMSGlCR2M3a012YUJudFI0S1AybGs1YVNnR25KZW1xV1l6VWY1cGxzdURDZzFvMEJsVkVFZ2xxOHEtN1BtSHVKZU1lVUJvVGthMHdxcXpBQjFMTFF4QlRhb1FnV092WjhYdUpqRC1zWWQ2cW9MY01yajVpTFFreUduTW8zQzVBVQ?oc=5": "https://www.dazn.com/es-ES/news/futbol/psg-hoy-donde-ver-online-cuando-juega-hora-proximo-partido-ligue-1/ouyb9h9rbjxd1di2if1nilkyd",
     "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1UNGpIbm5FTGxxdjlqUGJkdG5RRGNGcXU4OGF3QU5vYjBjTGNneTBxbWNKSnZnNjg2NEhmTzBzdjlneEtyV2JBb0RLY05KS0xsR0VSVmxYQ1ppQQ?oc=5": "https://m.dongqiudi.com/es/highlights/50303961",
     "https://news.google.com/rss/articles/CBMirgFBVV95cUxQNUFSS3hFRk1JbGVFUlVYWmxacGpqb0ZjZzdBcDVqdlhrRDQwd0FzX3hwRV9RX3lhcGlsRTBNdGoyWnViSy16cEhUOVJSaDllbjhYcUVaLVNWUTV3NDk5VXRydkhmMTBaQUhWWWF1X1JxU0lTRDBmUFRscnhPY0IwaEV6MHNqMzVZSjFueUUzeXJwaVVkLXIwVEMxNDdOS1RUVGlmSllDNFRmeWNmOEE?oc=5": "https://diarioelargentino.com/deportes/juanlu-alfaro-vuelve-al-futbol-paraguayo-y-jugara-la-copa-libertadores",
     "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOMkN6dDZMRzZiTVc0NXc4SGV2Nm1kcmFMejE3SnZNdFBSZnpBZWRsUl9jSG9CS0dGcTduYlptbjhVUUhCQVA2V1QzR204LWg2RVk5ZlFfZHBJNHhCYzEtamFFV1ZHalFOU1NIeE1nQTQ2UVc3ZUFBbXdjckRWUHBlMG1IMjRUalhtNUlMTjB5R0VFdEpucjZkSEhZVFlmMENoQUNrMTd4RU12M2ctMDRrNTVSYUwyOF92TmFlS01PV25YNmc?oc=5": "https://www.tudn.com/futbol/copa-libertadores/deportivo-recoleta-vs-universidad-catolica-ecuador-copa-libertadores-2027-02-03",
@@ -950,7 +954,19 @@
     "https://news.google.com/rss/articles/CBMivAFBVV95cUxOVl94R3N6WHh0WExia1pBbTdTcnRGVXJhQ0tzR25jQ2pHQjAwQmpfVjl6ejBYTHAyb0hCV1ZpZHVZUUZEZTdBRGlfZTNwbDRDeFRUYXZTREZWOE9UZGJJNDNvYkYwMFdyd1dXY1BCczBQcXlKTDhsZVF1eWVES1JsempUbGt5Y3hmZFBzZndPN3RJS3hELXJlRTlnY0RwQmduUjZBcnpaaFgyOE8zZlZHUDZjUnNQaWJZWlN3OA?oc=5": "https://www.xeudeportes.mx/futbol-internacional/1444317/borussia-dortmund-tropieza-y-pierde-el-liderato-en-la-bundesliga",
     "https://news.google.com/rss/articles/CBMikgFBVV95cUxPQXdaVXl5SUphVzZFNFdDaExLV2pFRzhzelMyc2FHUUhDV1lXckV6Q28wX215a29hTlNFdVBxTFQ4aHJxMU1fZ1NPWVprWVg4T1g3dWZDS0tORDdwdjVZTGVJQzZPcE1COHRBc3N6RXV6TkpESWxHVmZUTzRMWU5pODRyNXNnWUd6Skd2Y0xWRml2UQ?oc=5": "https://espndeportes.espn.com/basquetbol/nba/juego/_/juegoId/401910140/rockets-grizzlies",
     "https://news.google.com/rss/articles/CBMikgFBVV95cUxQWU5ZVUFITzYxT0J3RjhkTHRuQXQ5eWZjcUZUTXZIOEt5Z1RCRVNyTHRtZ2VYQW5SbFFIMm9RdW1jTUdqVndKSUI2ZDg4NFhQTVZSWEVlRHQ5T0F6VkU2TG1Bc3c4YWtqSnFmTEtzelVjMzhDMHVvSElpYUtudnBEaEFVVkVoSERWQmk0eUVfdU5GQQ?oc=5": "https://espndeportes.espn.com/basquetbol/nba/juego/_/juegoId/401910138/cavaliers-pistons",
-    "https://news.google.com/rss/articles/CBMijgFBVV95cUxQaUVHYXI1Tk05UTI0V3otZmxMT1RLT092Z1hVRnBPSThUUmVpdEVXcGlNRHl2c1V5R3dlOFpOQmNHSWd6Z0dqSUV6TmlfRHYzVl9hSGVxWTlvaGNyejk1R0ZXRFYycGd6RHJnSlZtU1BKTW9qZXpiZHBvMjBaaFE3UDdoMU15RFJiekFCMXBn?oc=5": "https://espndeportes.espn.com/basquetbol/nba/juego/_/juegoId/401910135/knicks-wizards"
+    "https://news.google.com/rss/articles/CBMijgFBVV95cUxQaUVHYXI1Tk05UTI0V3otZmxMT1RLT092Z1hVRnBPSThUUmVpdEVXcGlNRHl2c1V5R3dlOFpOQmNHSWd6Z0dqSUV6TmlfRHYzVl9hSGVxWTlvaGNyejk1R0ZXRFYycGd6RHJnSlZtU1BKTW9qZXpiZHBvMjBaaFE3UDdoMU15RFJiekFCMXBn?oc=5": "https://espndeportes.espn.com/basquetbol/nba/juego/_/juegoId/401910135/knicks-wizards",
+    "https://news.google.com/rss/articles/CBMimAFBVV95cUxOdGpLa3l1RmFwQ2w5dWV6NnB2aW91MTl1M0FJNzN2cy1aMzMtREU1NVBoWDVQanRsdmpySjdCOG1NcG1OcXU1THlzSW9wRElmTlM2dVAzVl9zTlJPeWp5R0MwYWN1bERCWnluQVpobVpqd1BUSnVhdmdHTnB6M0RWZ2I0VkZoOVcxWi1Qal83ZXl4UGUxWVFXbNIBmAFBVV95cUxPZl82YklwTmZqdTM3TXRIMm1XSWM5MW9hQVZTTXdZUGk3N2t6TGpWMDcwOVBZVl9CN1lDYTRYLTY1bUMzSGY1M0JaTG45VHZZUUVVTTlUWEZTbFVxYVdTU2ZTUUJIVjZUUWpuVEx0MEhOdHExZzlYSHNzMFA2VWk3eE1sUkxDRzNRZ1dvaU9ydGFUb1paenhmUQ?oc=5": "https://www.sport.es/es/noticias/barca/importantes-novedades-lista-convocados-barca-137664480",
+    "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9wOUU5TUlqS1otZVA1b3RKMXZ0TmVSYzRVVFRYeGxBQUpHSndfbUcyVVA0bnFmYWpNNFpoR0VhTFoxazBsTF9UdzU3M0xwdUE?oc=5": "https://m.dongqiudi.com/es/news/392621",
+    "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQS2VSV0tLdU9DVXFqaWtJSloyeFVBeWhjMng3dmdTRkJnMmJMazI3ZzI1VUlrNHJ0dGhyckRwMkdIZVFHSVZQeWF1bzJ2ZFY2aHQ5bG5BaFVINERYZmtDY05wQnBnZzVrYTVOSW43SEZ6X3NXQ3lNZjZjQ09CUk9LZFh0OWR0YlBVb0pGd20tZU94ekUtLTVGUU9RX21GTzhYRkZlNlJFSUZTOFEzbGNvNTF5WjhxMnJJWGZqTktheGE5TUoxRVhTdmRqOVBrb1pW0gHkAUFVX3lxTE9JOXk4TzNwNS1HR2JIdjVNY00xdzF1bU5semhDV3htY1hUaVEyUnRmZUgxYlpLN3UwNWNLMFF1Y0VXNDJ0a29KQ3VOVmdhM0l3bUpRUGRnNlA3aVAwZGtGVWVRNnhCa0h4Q0lBY1VObnUzZ3hCVENLN3Z1S0o2dlhiM3ZlblNZSFdaZ0pTVHlhVEtDTzV6Tm5SaVhtd0J4V2kxbzd4ek9RdzVreWgxcWpTcV9yWklzXzhXVHAtQXhtckpiUG1JQldSNUowMUFkUDREOEVDc2J5S2duMXktNGEzX2tVTw?oc=5": "https://as.com/futbol/internacional/manchester-city-hull-city-tv-a-que-hora-es-donde-y-como-ver-la-premier-league-online-hoy-f202612-n/",
+    "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPUy1jcXdGZXBxM1VPc0JHYjJGQ20xSmlRQTVBRjh2Y2hmRnFiYTRITzRhaE1WQTN1M3JiTGlwLV9kalhJMF9qZ1N3UVo4WWlFZWcxaU1PZ3FkYVZFZzd2WEF4bHFOQ0FfbUg0eXNEOV93TTdBeC1vQzE2Nmo1WTVlSW9EX1M5N2pGT0VzWFctOWxJdUMwQjVpRXhKaVZQU19EX2hkSGtQV3RidHBITnQzREJDejVibTFXaXVRbjRtNGFDZ0tENGtKVEFyS3RmRER0Z2lIOWI4Q0xQOGvSAeABQVVfeXFMTWxHNjBYcy0yN1JORGNrWnFJcDhreWtXR2NLMjV1ZUNEUWxNU0ZpYWttUWdqLWJvVG1MbC12S2Fmd0JjRVZzZmJHYkttRW51QzZnS0Vna2tJWExjcUdobWJUV2hOd2xKMGVHempPMHNRQ2hBdUV6Vm83X0hMSjFJd3ZuWS1mTDVaX3pvRXpUSXB6bXBHS3pVa21va0NmZ0pHQ0lwUjVrR2VnTkhYWlF1d3JmQTJsWDc0Rk4wQzVnRDJETkFWYXc1dHRyRDBZQ1haSHI1N3ZTM2xDYUtjLVEtQ0M?oc=5": "https://us.marca.com/soccer/premier-league/2026/12/01/pochettino-prepara-revolucion-intentar-manchester-united-gane-partido-premier-league.html",
+    "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPUXRXbFAxeVp3SGpSY1Q0VUMxQm1xdnBGMFdFY3ZvaE9aeDZZYkxkMzAxdFFDQUJQemx6ZkF4RXBuTW05Q05FcEhVNWFuZndFbHN3LVpPM19sZE1LeUxMbDFmUjZYUmhwQldoSzJfelFWeUxyTnRYZ3p0WEdDM1k5dnlSMmJBYTNST0d6QjhVQXhNRFNqUHBtQ3UzaUpGYzI2cHRrMEk1ZVJFWmgtRmtlTjVJTDhkelgxM0J1WFV6LVdKdUhLLUlGWDd4V1lQdmlhZW1SXzVHVdIB3AFBVV95cUxNaGFrTWd4NExlYzZnbFAxdjRLYjFPM2lEcWozS2g1SjNOcVFhY1h6cmRfdUpDSWtQWHFMbzJLWXF5Y3dfZi1tRFRSdmdRNF9NaEkyUjNsSXFTdl9BLXppMVBmRUE4ZmJPU29TUUZuWU11alNkN0RxcTZPLUV1MEZFMDhwR25FbkRtc1pZRTdNcWtKV0N5bXR0Q0t6VVltdUJiSFh4VEsxTG4td005X1YwcUhVWHNfRWtSaGhZU3lJaXUyUmdpdEoyam1zX3lQMVQ1MjFSSUVfdXBnSFFk?oc=5": "https://www.eldebate.com/deportes/futbol/la-liga/20261219/laliga-reconoce-simeone-record-victorias-como-entrenador-atletico-liga_493536.html",
+    "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNaG1PWTItNVdaQjZhYThIWGRfYWNrenN4M3RaRGtDZDRucFVFMDBUZm1kQnpTS0Y4dlk2N3ZsZXcweHJGRUJwSHh4RkZWQUVZaW1UT084Q3BlaW83cXZaREM4ZEN4STRNZ3U0ZDRYdGQtUXhHYkhiTE1HMzlDYmF4Uld1TVZHTm1VZTVj?oc=5": "https://espndeportes.espn.com/basquetbol/nba/juego/_/juegoId/401910136/jazz-celtics",
+    "https://news.google.com/rss/articles/CBMiigFBVV95cUxQdmRwNUdETVd2dV9aVW1xaDJrZHlhX0U1Y0YwN0pMNG1nTkhXUkpDN2dSOGxzQVFSQWN2SXpxWEg2SXU5ZlozaVZ6anJ5U1k1QlJzQVYzcmV6QXI0NzlGQnFfTGFhSjZCUTlsTzc3dDFvcnVkZjNFZlRwb1U1V1MwekE3aGFPMS1vMFE?oc=5": "https://espndeportes.espn.com/basquetbol/nba/juego/_/juegoId/401910144/bulls-spurs",
+    "https://news.google.com/rss/articles/CBMiekFVX3lxTE9KWTBveWNWeXFDcHhQLUdkUlZoOU91TWREcGdXWWdoOXhaVG5GZE9DLXRtX3JrQ3RaYU02RmJGVVRNYWdxQTdXNGNWVGx6R3hFWlczTHAyVVhMQkZ6U0d6cFUzOW5YZjVWZmRyN0FMemNFX18zZjNFRW5B0gGOAUFVX3lxTE9Nd1VwYVhPTEhtY3c3X3JlTHFSeGNKQmRRbEgtbHdFTmpESUlqcDV1VDhfU2dPSWw0Mjh3M296enB5SjdVYkZjN0Mxb0RIUE1MZ0JEd05LbVNQdzBCeGVkSUw4REo4dS05NjVKMXA1RmhnaG9rTGxKa19GT3RjZzJLZTlUUWt2M3FmeWFnbkE?oc=5": "https://as.com/baloncesto/nba/doncic-reaves-y-la-ley-del-77-f202612-n/",
+    "https://news.google.com/rss/articles/CBMiekFVX3lxTFBFR0JMWHFLMW1zd3dFUFBtOFpSc0llU2dqRXRaVEdDdk5zTHExcUZtUnFqbE5hendBcURucVVMR2dNMF85RzFLNVBKbnFCancwNWFka1NGRVFBVDJWUXdSeE5tRmlicHYtRjd2bi1LZUtLU21UYjV2ZUl30gGOAUFVX3lxTFBSazlBZ21CX2x5VmlrcTdBY0ZvZzlHQzNkOVdGYVgxbzg0VGlzei1mdms2QzQzNUtsX1Y1VmVIVE9xR0ZRblhJcmFCRXEzV2o5bU1fcklDbTVwOGl5Wm5PWFYtZFpPV2JpbHNxMHRDYmNodDBZRDZkbjkyejVUcDV4RDdNRWEzMzBMdUtnbWc?oc=5": "https://as.com/baloncesto/nba/se-busca-al-campeon-de-la-nba-f202612-n/",
+    "https://news.google.com/rss/articles/CBMihwFBVV95cUxQeHkzeEFNek84djF5TW1abmZfLUx5X3hrS2FaUVZMbmgxSGJka1VzX0JNaGlleFJ2SDdfY1FOcHluQzJHOGVvcDN0THZmS05qb0E4T3NfT05tMlVaUDFvd1c2eGhJTC05VEhmT2VoNVZYblVXdEpHcFFOdkc5NTg1a1ZmVFNSd1HSAZsBQVVfeXFMUEhQRngzMTR2YVNnVlpZemZZWEtLWjVXSjhVQmlWVF8ycWwyQm9hakFPb3pNSDRKSm9nVTBjVHZwZm9udHlaM3QxRVV0SEhuV0tnWTBOX1UwQ2x1NlNCcW1vWVV5cUJxNElhTVZ2d2dIVGRpMFJOejJzYVdVaUxjRk5OalpkWnZiZ1JuQl8wb05xMlpwZlZiWlhPcHc?oc=5": "https://as.com/baloncesto/nba/kawhi-leonard-del-misterio-al-quirofano-f202612-n/",
+    "https://news.google.com/rss/articles/CBMifkFVX3lxTE85RGlzMVBmb1JXbHAxb1dQSGlnU3JZOXYwVF9LeEZwZm9GcmQ0b1pJMmFzaWk5VEtZUmEyNldKLUNKZlBqZE5XSUt5NmdFLVBmNUl6VkpJMGpSc2d4VDdMbzNLVVFDMXdMbGFuSVp4aTF2RloydTNDWWVTMEVQZ9IBkgFBVV95cUxNR2N6TXZOSEVjd3RjSzM4d1hPMEIwcVo3enBpSnQ5TDZwZGFHZXhEdkxwd01zY2diMjlISUZQTGh2cFU5ZVdFRThxcXJRMUtOU1E2Vk90S1ZLWGVGQnYzY3EzR3BVd3d3bUFYZDAwUjdIVkNmMGlETmFza2tiaURyQm1hLTZyY3d6Z1g5Q1Nhb0ZxQQ?oc=5": "https://as.com/baloncesto/nba/la-madre-de-todas-las-desgracias-f202612-n/",
+    "https://news.google.com/rss/articles/CBMif0FVX3lxTE1NdllZUlZBNVNBNGdsSkxoZVl2U2xMa1l5Ti04S3VXblJ1VlNPdENubEQxWDZvakNnVXNlY3lGS3NWaGQ4aHFIQUN0Q2N6NFFtNWJWODNOTkU5Z3ZRNjVfY241elo0OVJhTldsbGhneGhsS0I5Tzk2SnZjMjB5ekXSAZMBQVVfeXFMTVdsb29HYkF6anh2dWRJV0hDM18zVUJfX2EwS3o3M0dWSWpmMldoUG1SalNaUTBGWUVCNFdpeW1Md1VJRVV3VEloVVlrU0haZmVrYktDM1F5WHV3WUN6aDF0TGRVUTJPS0wwXy1BZ2paZFo0d1lYbmc3emVsYXBZQ3Y1ZnBDNUlTdmpoY0poOUl6R0I0?oc=5": "https://as.com/baloncesto/nba/mas-confianza-de-okc-en-aday-mara-f202612-n/"
   },
   "intentos_resolucion_google": {},
   "noticias": [
@@ -1006,16 +1022,6 @@
       "imagen": "https://img.asmedia.epimg.net/resizer/v2/KE4HX36PMNLHVLBYTFSDUNGWP4.jpg?auth=9a73eb2d6006f3d927976f3dafe16683207ed9aa43755ddb880a36d8f8e1ba46"
     },
     {
-      "titulo": "Borussia Dortmund tropieza y pierde el liderato en la Bundesliga",
-      "medio": "www.xeudeportes.mx",
-      "enlace": "https://www.xeudeportes.mx/futbol-internacional/1444317/borussia-dortmund-tropieza-y-pierde-el-liderato-en-la-bundesliga",
-      "fecha": "2026-12-19T19:44:00+00:00",
-      "competicion": "bundesliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.xeudeportes.mx/contenidos/imagenes/noticias/Standard/2026/12/1444317xeu20261219134621.webp"
-    },
-    {
       "titulo": "El Girona pierde hasta la camisa en Burgos",
       "medio": "SPORT",
       "enlace": "https://www.sport.es/es/noticias/futbol/segunda/girona-pierde-camisa-burgos-137676075",
@@ -1023,6 +1029,16 @@
       "competicion": "general",
       "deporte": "futbol",
       "tipo_contenido": "noticia"
+    },
+    {
+      "titulo": "Gakpo double sees Liverpool jump to third in PL table",
+      "medio": "Sky Sports · Fútbol",
+      "enlace": "https://www.skysports.com/watch/video/13625914/liverpool-2-1-tottenham-hotspur-premier-league-highlights",
+      "fecha": "2026-12-19T19:39:00+00:00",
+      "competicion": "premier",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://e0.365dm.com/26/12/1920x1080/sky-sports-premier-league-liverpool_7437867.jpg?20261219194131"
     },
     {
       "titulo": "Regalo navideño de Nkunku al Leverkusen de Martínez",
@@ -1427,16 +1443,6 @@
       "tipo_contenido": "noticia"
     },
     {
-      "titulo": "'MADDISON MAGIC!' - Spurs equalise through midfielder's brilliance",
-      "medio": "Sky Sports · Fútbol",
-      "enlace": "https://www.skysports.com/watch/video/13625890/goal-j-maddison-55-liverpool-1-0-tottenham-hotspur",
-      "fecha": "2026-12-19T18:45:00+00:00",
-      "competicion": "premier",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://e0.365dm.com/26/12/1920x1080/skysports-premier-league-spurs_7437817.jpg?20261219185046"
-    },
-    {
       "titulo": "La alineación del FC Barcelona frente a la Real Sociedad",
       "medio": "SPORT",
       "enlace": "https://www.sport.es/es/videos/barca/20261219/alineacion-fc-barcelona-frente-real/137674994.shtml",
@@ -1464,6 +1470,17 @@
       "deporte": "futbol",
       "tipo_contenido": "noticia",
       "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/17/17478287672736.png"
+    },
+    {
+      "titulo": "Iturralde González señala el \"gran problema\" del fútbol actual: \"Esto lo ha traído el VAR...\"",
+      "medio": "Cadena SER",
+      "enlace": "https://cadenaser.com/nacional/2026/12/19/iturralde-gonzalez-senala-el-gran-problema-del-futbol-actual-esto-lo-ha-traido-el-var-cadena-ser/",
+      "fecha": "2026-12-19T18:38:25+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "resumen_propio": "Iturralde González asegura en 'Carrusel Deportivo' que la simulación tras el contacto es el gran problema del fútbol actual y atribuye su proliferación al VAR.",
+      "imagen": "https://cadenaser.com/resizer/v2/6TXYXHUH4NAO7IRTY2KLAKDCDQ.jpg?auth=7383d2013c361692db2373ecc1af675e7a27a2a91d3b4cb36552621c0ead499e&quality=70&width=1200&height=675&smart=true"
     },
     {
       "titulo": "0-2: El Eibar se reencuentra con la victoria en Ceuta ante un rival que queda muy tocado",
@@ -1792,33 +1809,30 @@
       "resumen_propio": "El Manchester City venció al Hull City con dos goles de Haaland, que se convirtió en el 26º rival que marca en la Premier League."
     },
     {
-      "titulo": "Lodico fue contundente después de un año lamentable para Racing",
-      "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/racing/racing-lodico-barros-schelotto_0_qVaNtRpt71.html",
-      "fecha": "2026-12-19T17:31:45+00:00",
-      "competicion": "argentina",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/08/18/z-20v-d7G_1200x630__1.jpg",
-      "resumen_propio": "Gastón Lodico, tras un año en el que Racing cerró 2026 sin playoffs ni competiciones internacionales, asegura que el objetivo es salir campeón en lo próximo y espera la llegada de Guillermo Barros Schelotto."
+      "titulo": "Una bienvenida amarga para Dainja en el Palau",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQYzRmQzRWcHByc05zQTBHY1JZUk02XzVTWlBJamdZeDVnVDhoaUJwN18zMjhHeFB4U2NuLUhaUDg0dlhwellQODNMbXNFRFZvQ3JUbXlaZUhYSi1Bc0ZBaFd6b25NanpTSFNhWlE5MVllMkRTSTdmM2QyQ2lhYkdINUdDTmJWOG1jSjlQeHNudThIVWhFWm1KRXVEZjVMZmJYNHR2YVpmMTVxZ1A0eVhFcnQ0OUlpZ0ZSU1HSAccBQVVfeXFMUFJ5Y3lsVWlBRnkwNmdVSDdoYks0TGRtQy1CZkcxbUVMQ1pFd3p0OGJnZGlOMnBaQnFDTkJBOHNiNVpmZVQ3M1dYWU1uQjg5VnZBV3JvN093d2g2RnJDVzJKSmppWWt6RTJDcVVUQk5XX19MMG1BLVphdzhsaU1aeWgzS0c2TUUydjJsSkpGVnZvU1Z6TGx0R2FkMHE1V1BYaHlaYlBXZTZvUTc5VVRwWVJHTy1pbmNIei1wSS0xVnAtdGVLNFAydw?oc=5",
+      "fecha": "2026-12-19T17:02:05+00:00",
+      "competicion": "euroliga",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia"
     },
     {
-      "titulo": "Donnarumma HOWLER gifts Hull late goal!",
-      "medio": "Sky Sports · Fútbol",
-      "enlace": "https://www.skysports.com/watch/video/13625835/gianluigi-donnarumma-howler-gifts-hull-late-goal",
-      "fecha": "2026-12-19T17:31:00+00:00",
-      "competicion": "general",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://e1.365dm.com/26/12/1920x1080/skysports-football-manchester-city_7437698.jpg?20261219174638"
+      "titulo": "Sorpresa en la Euroliga: T.J. Warren se desvincula del Paris Basketball",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNLTYzLTV0dGxDWGhtUDRkWVh5a3RFU0xFMHgyLTFvbVZ0ejVjd2Fobk03Wk1mZ3FvcktQZE1Md2dodG1MTjgwMlEzM2ltQkFDdWpKb0xLUUlLMzZJSllQSkNrMmJSQV94WVY1X3JobHdSQkdNZTVIRTBwcUV3WmRzclBiMlBxUTNtUEcxN0huU00tSnpQZ2pKUEZDMGh2MlZhRWFpZ0FDaFJ0VWpHZnFlMHpVeTBKRHRfMWxVU0hMTXJzU2xoTW0zVC0zblDSAdoBQVVfeXFMTUJXcXByYlNfemhBX1BFeW0tVUpEMjJOenRZZnQ4cXl5VDRFX2dGSXZnaXNGQ3c1eHlwYmVTWkhMWFp5WmZxcDV1M25CRzlGN2hjWkVEWXNaVjNlcmh1TEpaRGs1OUFVb2E0T0dtUk5XWk0xX0s3eDlkZDdSWVFNTHpyZkNmV0xKODR0QTJScG5Ibk9qMlN4ZEJNV0RkaHZYYVA4cWNlRmtxdWY1MTQ4Q1JvWHlidDNXSU5CUTlhVFFXTEZLRkoxUVZjM0Z6SVFUMnlBWVQwanIwX1E?oc=5",
+      "fecha": "2026-12-19T16:58:24+00:00",
+      "competicion": "euroliga",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia"
     },
     {
-      "titulo": "Cualquiera que fiche a Haaland no se arrepentirá",
-      "medio": "SPORT",
-      "enlace": "https://www.sport.es/es/noticias/premier-league/fiche-haaland-arrepentira-137671497",
-      "fecha": "2026-12-19T17:30:37+00:00",
-      "competicion": "general",
-      "deporte": "deportes",
+      "titulo": "Peñarroya, expulsado tras un monumental enfado en la pista de Olympiacos",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://news.google.com/rss/articles/CBMiygFBVV95cUxObEdBekY5My13WnFvU3Nkc2g3ajhLUzJhZ2JKY0drcGZBbWZOZFllck9SbWVRcmhKNzl0U21yaFdXNDNxYVhiMVYwQk1TZ1ktZ0V1TzEwSG9FY3pRLXVzYkF6Q2xtZW1udXNyMGl2S2I1d2IyUGN3ZUt3cWZSZVc4NW5YRDlRS1FOLXA4ai1BZE1FdXh3M1V4d0tLcXR6TldJblJ1ZzF3TFI0M1dMOTVqdGFLRWh2dE85dEpjTnozZVJPcnktamNwR3Rn0gHXAUFVX3lxTFAzYjBqei1QbzNVVXhOSEczdXN1NXVsZnBQWTJ4YlF6emRsSkQ1d3pyZVFRUnhGb2NHMlU3UHdUWFBDSkJTcWtKdzFPSXpQMmxuZlN2N2dYcUFhUlNHbkhMTlREb0RzMy16X3FCWnFQOEZxNDN0TUZzTG5QTDRLT09wTFEyYXdCaXM4NllrdWJ2S21pX1RfdzRZY2plajVIdmtSbkRQa25ER3c0NHZwR25LS0I5WGt4RUNYTWZ3V05XV2tldlg4RmRybWlpcFhrYkVUX3g5SUlB?oc=5",
+      "fecha": "2026-12-19T16:49:34+00:00",
+      "competicion": "euroliga",
+      "deporte": "baloncesto",
       "tipo_contenido": "noticia"
     },
     {
@@ -1885,37 +1899,13 @@
       "tipo_contenido": "noticia"
     },
     {
-      "titulo": "Partizan files complaint, demands officiating review after Olympiacos loss",
-      "medio": "Eurohoops",
-      "enlace": "https://www.eurohoops.net/en/euroleague/2052386/partizan-files-officiating-complaint-at-olympiacos-euroleague/",
-      "fecha": "2026-12-19T10:39:28+00:00",
-      "competicion": "baloncesto",
+      "titulo": "Chris Jones: de quedarse sin anotar ante el Barça a MVP de la 18ª jornada de la Euroliga",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOR2c0c3NUeUsyb3Jldms5a0U4QkJSQXF3eF9qSlh2dkRjTkNnS1JVcFI0dUZUaDVkY2ExZVZZTHlrMW5sNHdhb2FjSTRpbkJjQTNXaDlfeHNQQUY4NFp1MndSbGNnQVl1QzBINWRqZjFqX2JFWDRNRnFFaTIyRjdZaEFuTHVvQnNIVDZILWZ6aG5OTDJJY1VOc29EMVAtS0JrUzVwVEFFZmFEWXF4VzRLSmc3aEstS2tlbElVb0xaeVlwU1NOREJST1dxbVBjS1XSAdwBQVVfeXFMTnNLU3F5NFFSQ2hhSWZER004YnhzZlVvUTdUZG1GVW9BblBjNVo4dktOZzUyV0ZzTnBmUHVLRW5pekIzdktlUkRCdi12UWpXZ0dmNGxIYXNWSUp3c3FrNW9TMlBrRnRhcTJjN3pTZkVmUEdpZDdmX3IzSl9hUURRRjR2dTFnMXg1MzFwN09xWnhid0F0c0FObGRkQmJCTU9EVUpoS2xLanl6cGs2NlhYVzRUS1RDanBDandFNHI3T09XeEgwTC1ETC1udS1VZEdTWTV4UWpQLVoyNnMtRg?oc=5",
+      "fecha": "2026-12-19T09:07:34+00:00",
+      "competicion": "euroliga",
       "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://images.eurohoops.net/2026/12/0dd05aa7-penarroya-olympiacos-partizan.jpg",
-      "resumen_propio": "El Partizan ha presentado una queja oficial a la EuroLeague tras la derrota en Atenas, alegando que los árbitros Olegs Latisevs, Jordi Aliaga y Kerem Baki influyeron en el resultado."
-    },
-    {
-      "titulo": "Chris Jones powers Zvezda to earn EuroLeague Round 18 MVP award",
-      "medio": "Eurohoops",
-      "enlace": "https://www.eurohoops.net/en/euroleague/2052315/chris-jones-round-18-mvp-euroleague/",
-      "fecha": "2026-12-19T10:16:37+00:00",
-      "competicion": "baloncesto",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://images.eurohoops.net/2026/12/2f748aa7-chris-jones-smiles-zvezda-euroleague.jpg",
-      "resumen_propio": "Chris Jones fue el MVP de la jornada 18 de la Euroliga tras liderar la paliza del Crvena Zvezda al Besiktas por 113-73, la mayor victoria de la historia del club en la competición. El base firmó 19 puntos, 12 asistencias, 4 robos y 34 de valoración en 25 minutos. Es su tercer MVP de jornada y el primero en más de cuatro años."
-    },
-    {
-      "titulo": "Jasikevicius puts family above wins, fully supports Baldwin’s paternity leave",
-      "medio": "Eurohoops",
-      "enlace": "https://www.eurohoops.net/en/euroleague/2052353/sarunas-jasikevicius-talks-wade-baldwin-iv-absence-fenerbahce-euroleague/",
-      "fecha": "2026-12-19T09:14:22+00:00",
-      "competicion": "baloncesto",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://images.eurohoops.net/2026/11/7fc9070a-ta1_3235_4frwcdux_20261117103123-950x500.jpg",
-      "resumen_propio": "El entrenador de Fenerbahce, Sarunas Jasikevicius, ha explicado que el base Wade Baldwin IV ha abandonado el equipo para asistir al nacimiento de su hijo, priorizando la salud familiar por los resultados deportivos."
+      "tipo_contenido": "noticia"
     },
     {
       "titulo": "116-131: Los Lakers de Doncic y Reaves ganan a los Wolves por segunda vez en 48 horas",
@@ -1936,6 +1926,15 @@
       "tipo_contenido": "noticia"
     },
     {
+      "titulo": "Sekulic: \"Lograremos salir adelante. No hemos olvidado cómo jugar al baloncesto\"",
+      "medio": "MARCA",
+      "enlace": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOWXJIUjJpVGJva1BCMlIzMXNzd1JGM1pnU0tGbG9ybHJxOHBvZ0IxN1BZaTJQU2I1SDZOaWM0UVJqazFCRWZfRk94UU1WQ05nWmd1b2w4LTEyb2QwUnR4ZHh2YzlvUUQ1Zlhsekh1czJuNW5LOGZJZ3hfb18wd2VUcGVpUTJ5eEswWjRPVTItakFaUkt3ZjNKeHFwVGdwbFhZOEo0S1FBQWhyay0tbWtIeVpQd0w5Y3FyZWtnb0JSVlXSAcABQVVfeXFMTXVtTFM1UEs2UldFNVhQLWJPMDFQLVFuUUhqaHhjOG1GQUJ2V2laX2YwNUwwbTY3RG5RQ0NSUXNlU05rakhaX0IzZWFtS1FCZzlsRlN4c2dTc2swY19GX3dYVUU1ZjBXcFVlaW1iXzVPN3VPWXVvb0JOc2ZXLThJWjMtc2NvZ01YM295eS02WlRyUjN1NzI1bDdkejF0alQ5emthMWY5Z1RQTG50SUVURE5QdkVCcU5tQzBwY1Z6YlM1?oc=5",
+      "fecha": "2026-12-18T22:50:27+00:00",
+      "competicion": "euroliga",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia"
+    },
+    {
       "titulo": "Panathinaikos against Greek federation presidential candidate Delimbaltadakis: “Shocking allegations of referee bribery”",
       "medio": "Eurohoops",
       "enlace": "https://www.eurohoops.net/en/heba/2052196/panathinaikos-against-greek-federation-presidential-candidate-tasos-delimbaltadakis-shocking-allegations-of-referee-bribery/",
@@ -1947,26 +1946,35 @@
       "resumen_propio": "Panathinaikos acusa a Tasos Delimbaltadakis, candidato a la presidencia de la Federación Helena, de cohecho y manipulación de árbitros, alegando tener pruebas irrefutables. El club asegura que el candidato intenta reimplantar un régimen corrupto en el baloncesto griego."
     },
     {
-      "titulo": "Tyler Dorsey suspended again indefinitely and summoned to disciplinary proceedings",
-      "medio": "Eurohoops",
-      "enlace": "https://www.eurohoops.net/en/euroleague/2052176/tyler-dorsey-suspended-again-indefinitely-and-summoned-to-disciplinary-proceedings/",
-      "fecha": "2026-12-18T22:28:29+00:00",
-      "competicion": "baloncesto",
+      "titulo": "A dos victorias del play-in: así queda la clasificación de la Euroliga tras la séptima derrota seguida del Barça",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxOZ3FuTnA0bGl4di01eEgyTUExZDhQejVxOUNCMkFOT3RqU1Nvelh2OUNabUxFcGYzT0ctZks3UW56anI3YUpNYnh5SUpfNC0wM1hwOW9VZVU5UmhYTlZkUmh4aUt0c2VxdWp0S08tcG9jZWQyRi1SUm9YbHhiT3FuOTRzVXRmYkJKaU5XWjlTZ0YtVVdiSnRGMlR2azNLcWZzaXQzWkhuaEZBSW5kQ2VhYTVrYThlQk94bHdqTFE4LXdobThhWFhwdm1zdXZsak9OMWRaUFhFc0NXYVF1dTRaSUNVNUhVTFJ5b2VrMlZ3NldpZ9IB_wFBVV95cUxOeDFXQmNZRTN4SGdEcmw3eElEX1JiVlkzUm0xRWJCaDlfT3dFYTBZSWFjN2QtV0x2ZEdWVlZKLV9VMmlrUG4xUTZ2YkVxODdMMEhRVUxBMG1wQ0NDTlJyaXBtRDYtLUR4UjBJOXBSbE1QUE1odVJYLUQxd0tNYnJieGI1anFsZzBvcVl4SFJIRGFVNVdfMEMxQ3k4RVNrdUVaOHV1MUpfUFVxdGplNGRmWWJKdjkxZENfaDRNN1d5ZlB6ajRSNVdlaW1hUTVqT3Y2M3pHMVhyMms0Q3Z6M3E1aFJEaWJjRDZZbEhLVVRXT2R6NkZnQ1ZWSHY4WTdETmM?oc=5",
+      "fecha": "2026-12-18T22:45:26+00:00",
+      "competicion": "euroliga",
       "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://images.eurohoops.net/2026/12/c1619f7d-giorgos-bartzokas-tyler-dorsey-incident-olympiacos-partizan2.jpg",
-      "resumen_propio": "El Olympiacos ha sancionado de nuevo a Tyler Dorsey de forma indefinida y lo ha convocado a un procedimiento disciplinario por una alteración con aficionados en el descanso del partido contra el Partizan."
+      "tipo_contenido": "noticia"
     },
     {
-      "titulo": "EuroLeague roundup: PAO bounces back, Zvezda scores 113, 7th straight defeat for Barca, Baskonia crushes Paris",
+      "titulo": "Turk Telekom lands Akwasi Yeboah",
       "medio": "Eurohoops",
-      "enlace": "https://www.eurohoops.net/en/euroleague/2051860/euroleague-roundup-milano-prevails-over-efes-for-seventh-win-in-a-row/",
-      "fecha": "2026-12-18T19:49:20+00:00",
+      "enlace": "https://www.eurohoops.net/en/eurocup/2051915/turk-telekom-lands-akwasi-yeboah/",
+      "fecha": "2026-12-18T19:08:58+00:00",
       "competicion": "baloncesto",
       "deporte": "baloncesto",
       "tipo_contenido": "noticia",
-      "imagen": "https://images.eurohoops.net/2026/12/88d9a14e-fransisco-bayern-panathinaikos.jpg",
-      "resumen_propio": "Milán venció al Efes en Istanbul y Panathinaikos superó al Bayern en Múnich, mientras que Zvezda goleó al Besiktas y Baskonia derrotó al Paris en casa."
+      "imagen": "https://images.eurohoops.net/2025/12/7313e4ff-akwasi-yeboah-trabzonspor-tofas-950x500.jpeg",
+      "resumen_propio": "El club turco anuncia la incorporación del ala Akwasi Yeboah, que llega tras su etapa en el Trabzonspor."
+    },
+    {
+      "titulo": "Harden passes Bryant for 50-point games",
+      "medio": "BBC Sport · Baloncesto",
+      "enlace": "https://www.bbc.co.uk/sport/basketball/articles/cwx2e8y1lr8lo?at_medium=RSS&at_campaign=rss",
+      "fecha": "2026-11-21T09:10:18+00:00",
+      "competicion": "baloncesto",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "imagen": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/a201/live/7bcc9e80-e583-11f1-b548-918aefb57c12.jpg",
+      "resumen_propio": "James Harden superó a Kobe Bryant al anotar 51 puntos con los Cavaliers, convirtiéndose en el tercero de la historia en partidos de 50 puntos. El base de 37 años, que también repartió seis asistencias, destacó por encestar los 14 tiros libres."
     }
   ]
 }
