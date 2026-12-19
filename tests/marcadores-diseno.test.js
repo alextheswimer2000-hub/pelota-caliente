@@ -12,4 +12,6 @@ ok(!s.includes('Tus favoritos'),'sin seccion de favoritos abajo');ok(s.includes(
 ok(!/besoccer/i.test(s),'sin assets ni marca BeSoccer');
 const est=fs.readFileSync(path.join(root,'estadisticas.html'),'utf8');
 ['DIRECTO','ESTADÍSTICAS','FICHAJES','datos_fichajes.json','datos_clasificaciones.json','live-scores','equipo.html?id='].forEach(x=>ok(est.includes(x),'estadisticas: '+x));
+['classifyEvent','Gol de penalti','Penalti fallado','Penalti parado','Expulsión','Sustitución','🧤🎯','❌🎯'].forEach(x=>ok(s.includes(x),'eventos: '+x));
+ok(!s.includes('EVENT_LABELS'),'eventos: sin VAR/descanso/final en la lista');
 if(f){console.error(f+' fallos');process.exit(1)}console.log('OK marcadores-diseno');

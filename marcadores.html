@@ -227,7 +227,22 @@ function matchDescription(m){
  return text;
 }
 
-const EVENT_LABELS={goal:"⚽ Gol",own_goal:"⚽ Gol en propia",penalty_goal:"⚽ Gol de penalti",missed_penalty:"❌ Penalti fallado",yellow_card:"🟨 Tarjeta amarilla",red_card:"🟥 Tarjeta roja",second_yellow:"🟨🟥 Segunda amarilla",substitution:"🔄 Cambio",var:"📺 VAR",half_time:"⏸ Descanso",full_time:"🏁 Final"};
+/* Solo acontecimientos clave: goles, tarjetas, expulsiones, cambios y
+   penaltis (gol, fallado o parado), cada uno con su icono. */
+function classifyEvent(ev){
+ const t=(String(ev.event_type||ev.type||"")+" "+String(ev.detail||ev.description||"")).toLowerCase();
+ const pen=/penal/.test(t);
+ if(pen&&/(miss|fallad|fuera|wide|off target)/.test(t))return["❌🎯","Penalti fallado"];
+ if(pen&&/(sav|parad|detenid|stopped)/.test(t))return["🧤🎯","Penalti parado"];
+ if(pen&&/(goal|gol|scored|convert)/.test(t))return["⚽🎯","Gol de penalti"];
+ if(/own.?goal|propia/.test(t))return["🥅","Gol en propia"];
+ if(/goal|gol/.test(t))return["⚽","Gol"];
+ if(/second.?yellow|segunda amarilla/.test(t))return["🟨🟥","Expulsión (2ª amarilla)"];
+ if(/red|roja|expuls/.test(t))return["🟥","Expulsión"];
+ if(/yellow|amarilla/.test(t))return["🟨","Tarjeta amarilla"];
+ if(/substit|subst|cambio|sustitu/.test(t))return["🔄","Sustitución"];
+ return null;
+}
 async function loadMatchEvents(m,box){
  const id=m.id||m.fixture_id;
  if(!id||!/^\d{1,12}$/.test(String(id))){box.textContent="Acontecimientos no disponibles para este partido.";return}
@@ -240,16 +255,20 @@ async function loadMatchEvents(m,box){
   const lineups=fixture.lineups||data.lineups||null;
   box.replaceChildren();box.className="";
   if(!events.length&&!lineups){box.className="pc-md-desc";box.textContent="Todavía no hay acontecimientos disponibles para este partido.";return}
-  events.forEach(ev=>{
+  const shown=events.map(ev=>[ev,classifyEvent(ev)]).filter(([,c])=>c);
+  if(!shown.length&&!lineups){box.className="pc-md-desc";box.textContent="Sin goles, tarjetas, cambios ni penaltis registrados todavía.";return}
+  shown.forEach(([ev,[iconText,labelText]])=>{
    const row=document.createElement("div");row.className="pc-md-event";
-   const min=document.createElement("b");min.textContent=(ev.minute??ev.time??"")+"′";
-   const type=String(ev.event_type||ev.type||"").toLowerCase();
-   const icon=document.createElement("span");icon.textContent=(EVENT_LABELS[type]||"•").split(" ")[0];
+   const min=document.createElement("b");min.textContent=(ev.minute??ev.time??"")+(ev.extra_minute||ev.extra?"+"+(ev.extra_minute||ev.extra):"")+"′";
+   const icon=document.createElement("span");icon.textContent=iconText;icon.title=labelText;
    const main=document.createElement("div");
+   const player=ev.player_name||ev.player||"";
+   const subIn=ev.player_in_name||ev.player_in||ev.substitute_name||ev.substitute||"";
+   const subOut=ev.player_out_name||ev.player_out||"";
    const label=document.createElement("span");
-   label.textContent=(EVENT_LABELS[type]||ev.event_type||ev.type||"Acontecimiento")+(ev.player_name||ev.player?" · "+(ev.player_name||ev.player):"");
+   label.textContent=labelText+(labelText==="Sustitución"&&(subIn||subOut)?" · Entra "+(subIn||"—")+" · Sale "+(subOut||player||"—"):player?" · "+player:"");
    main.append(label);
-   const extra=[ev.team_name||ev.team,ev.assist_name||ev.assist?("Asistencia: "+(ev.assist_name||ev.assist)):"",ev.detail||ev.description||""].filter(Boolean).join(" · ");
+   const extra=[ev.team_name||ev.team,ev.assist_name||ev.assist?("Asistencia: "+(ev.assist_name||ev.assist)):""].filter(Boolean).join(" · ");
    if(extra){const sm=document.createElement("small");sm.textContent=extra;main.append(sm);}
    row.append(min,icon,main);box.append(row);
   });
