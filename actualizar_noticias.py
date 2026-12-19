@@ -248,6 +248,10 @@ def titulo_es_pagina_partido(titulo):
     Solo se descarta el enfrentamiento pelado con la fecha al final y
     sin dos puntos: «Lakers vs Wolves: Doncic...» sí es noticia."""
     texto = re.sub(r"\s+", " ", (titulo or "")).strip().lower()
+    # El RSS de Google News trae el medio al final («... 19 dic 2026 -
+    # ACB»): sin quitarlo, la fecha no queda al final y el filtro no
+    # cazaba las páginas reales (visto en el primer run tras #147).
+    texto = re.sub(r"\s*[-|]\s*[^-|]{2,40}$", "", texto).strip()
     if ":" in texto or not re.search(r"\bvs\.?\b", texto):
         return False
     meses = (r"(ene|feb|mar|abr|may|jun|jul|ago|sep|sept|oct|nov|dic|"
