@@ -138,10 +138,10 @@ RFEF_WIKI=[
 class _TablasWiki(HTMLParser):
  def __init__(self):
   super().__init__(convert_charrefs=True)
-  self.tablas=[];self._tabla=None;self._fila=None;self._celda=None
+  self.tablas=[];self._pila=[];self._fila=None;self._celda=None
  def handle_starttag(self,tag,attrs):
-  if tag=="table": self._tabla=[]
-  elif tag=="tr" and self._tabla is not None: self._fila=[]
+  if tag=="table": self._pila.append([])
+  elif tag=="tr" and self._pila: self._fila=[]
   elif tag in ("td","th") and self._fila is not None: self._celda=[]
  def handle_data(self,data):
   if self._celda is not None: self._celda.append(data)
@@ -149,10 +149,10 @@ class _TablasWiki(HTMLParser):
   if tag in ("td","th") and self._celda is not None:
    self._fila.append(re.sub(r"\s+"," ","".join(self._celda)).strip());self._celda=None
   elif tag=="tr" and self._fila is not None:
-   if self._fila: self._tabla.append(self._fila)
+   if self._fila and self._pila: self._pila[-1].append(self._fila)
    self._fila=None
-  elif tag=="table" and self._tabla is not None:
-   self.tablas.append(self._tabla);self._tabla=None
+  elif tag=="table" and self._pila:
+   self.tablas.append(self._pila.pop())
 
 def _entero(texto):
  limpio=str(texto or "").replace("−","-").replace("+","").strip()
@@ -163,24 +163,27 @@ def _tablas_clasificacion(html,equipos):
  parser=_TablasWiki();parser.feed(html)
  tablas=[]
  for tabla in parser.tablas:
-  if not tabla: continue
-  cabecera=" ".join(tabla[0]).lower()
-  if not ("equipo" in cabecera and "pts" in cabecera and "pj" in cabecera): continue
+  inicio=None
+  for indice,fila in enumerate(tabla[:4]):
+   cabecera=" ".join(fila).lower()
+   if "equipo" in cabecera and ("pts" in cabecera or "puntos" in cabecera) \
+      and ("pj" in cabecera or "partidos" in cabecera):
+    inicio=indice+1;break
+  if inicio is None: continue
   filas=[]
-  for fila in tabla[1:]:
+  for fila in tabla[inicio:]:
    if len(fila)<10: continue
-   # Nombre en la 2ª celda; si viene vacía (escudo aparte), en la 3ª.
    desplazamiento=1 if re.search(r"[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]",fila[1]) else 2
    if len(fila)<9+desplazamiento: continue
    pos=_entero(fila[0])
    pts,pj,g,e,per,gf,gc,dif=(_entero(fila[desplazamiento+i]) for i in range(1,9))
    nombre=re.sub(r"\s+"," ",fila[desplazamiento]).strip(" *")
-   if None in (pos,pts,pj,g,e,per,gf,gc,dif) or not nombre: continue
-   # Validación aritmética: una tabla corrupta o a medio editar no se publica.
-   if pts!=3*g+e or pj!=g+e+per or dif!=gf-gc: continue
+   if None in (pos,pts,pj,g,e,per,gf,gc) or not nombre: continue
+   # PJ debe cuadrar; los puntos pueden ser menos por sanción federativa.
+   if pj!=g+e+per or pts>3*g+e: continue
    filas.append({"position":pos,"club_name":nombre,"points":pts,"played":pj,
     "won":g,"drawn":e,"lost":per,"goals_for":gf,"goals_against":gc,
-    "goal_difference":dif})
+    "goal_difference":gf-gc})
   if len(filas)==equipos and [f["position"] for f in filas]==list(range(1,equipos+1)) \
      and all(filas[i]["points"]>=filas[i+1]["points"] for i in range(equipos-1)):
    tablas.append(filas)
@@ -214,9 +217,24 @@ def sincronizar_rfef_wikipedia():
   r.raise_for_status()
   html=((r.json().get("parse") or {}).get("text") or "")
   tablas=_tablas_clasificacion(html,comp["equipos"])
-  print(f"RFEF Wikipedia: {pagina} HTTP {r.status_code}, {len(html)} caracteres, "
-        f"{len(tablas)} tablas de {comp['equipos']} equipos válidas "
-        f"(grupos esperados {comp['grupos']}).")
+  diagnostico=(f"HTTP {r.status_code}, {len(html)} caracteres, "
+               f"{len(tablas)} tablas de {comp['equipos']} equipos válidas "
+               f"(grupos esperados {comp['grupos']})")
+  print(f"RFEF Wikipedia: {pagina} {diagnostico}.")
+  try:
+   sb("career_competition_data_sources","POST",
+      {"on_conflict":"competition_slug,source_key"},
+      {"competition_slug":comp["slugs"][0].rsplit("-g",1)[0],
+       "source_key":"wikipedia_respaldo",
+       "source_name":"Wikipedia (CC BY-SA) · tabla citada de BeSoccer",
+       "source_type":"external","scope":"clasificaciones",
+       "access_status":"fallback_active","priority":50,
+       "evidence_url":"https://es.wikipedia.org/wiki/"+pagina.replace(" ","_"),
+       "notes":f"Respaldo sin cuota BDFutbol. Última comprobación: {diagnostico}.",
+       "updated_at":ahora.isoformat()},
+      "resolution=merge-duplicates,return=minimal")
+  except Exception as exc:
+   print("RFEF: no se pudo guardar el diagnóstico:",str(exc)[:200])
   if len(tablas)<comp["grupos"]:
    print("RFEF Wikipedia: tablas insuficientes; no se publica esta competición.")
    continue
