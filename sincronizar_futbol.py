@@ -197,7 +197,8 @@ def main():
     from datetime import timedelta as _td
     _lo, _hi = now - _td(days=14), now + _td(days=21)
     _fields = ["id", "competicion", "fecha", "estado", "local", "visitante",
-               "escudo_local", "escudo_visitante", "goles_local", "goles_visitante", "jornada"]
+               "escudo_local", "escudo_visitante", "goles_local", "goles_visitante", "jornada",
+               "estadio", "fuente"]
     _slim = {}
     _extra = []
     _spanish = Path("datos_futbol_espanol.json")
