@@ -97,7 +97,9 @@ assert sum(1 for n in salida if n["deporte"] == "nba") == 3
 index = (root / "index.html").read_text(encoding="utf-8")
 assert 'const esNBA=n=>(n.deporte||"").toLowerCase()==="nba"' \
        '||(n.competicion||"").toLowerCase()==="nba"' in index
-assert "all.filter(esBaloncesto)" in index
+# «Más baloncesto» se rellena con el resto de las tres ligas
+# tras pintar sus apartados (excluyéndolas quedaba oculta).
+assert "esBaloncesto(n)||esNBA(n)||esACB(n)||esEuroliga(n)" in index
 assert "all.filter(esNBA)" in index
 # El filtro imposible anterior no debe volver.
 assert 'filter(n=>(n.deporte||"").toLowerCase()==="nba")' not in index
