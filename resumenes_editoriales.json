@@ -1127,10 +1127,14 @@
     {
       "enlace": "https://www.tudn.com/futbol/valencia-de-javier-aguirre-pierde-racha-positiva-en-laliga-video",
       "resumen_propio": "El Valencia de Javier Aguirre ha roto su racha positiva en LaLiga, según informa TUDN."
+    },
+    {
+      "enlace": "https://cadenaser.com/nacional/2026/12/19/iturralde-gonzalez-senala-el-gran-problema-del-futbol-actual-esto-lo-ha-traido-el-var-cadena-ser/",
+      "resumen_propio": "Iturralde González asegura en 'Carrusel Deportivo' que la simulación tras el contacto es el gran problema del fútbol actual y atribuye su proliferación al VAR."
     }
   ],
   "progreso_revision": {
-    "ultima_url_revisada": "https://www.tudn.com/futbol/valencia-de-javier-aguirre-pierde-racha-positiva-en-laliga-video",
+    "ultima_url_revisada": "https://onefootball.com/es/noticias/borussia-dortmund-cae-fuera-y-la-bundesliga-tiene-nuevo-lider-en-solitario-43993164",
     "fallos": {
       "https://www.sport.es/es/noticias/premier-league/fiche-haaland-arrepentira-137671497": {
         "intentos": 3,
@@ -1263,13 +1267,22 @@
         "ultimo": "2026-12-19T19:33:26.552598+00:00",
         "motivo": "validacion",
         "via": 2
+      },
+      "https://onefootball.com/es/noticias/borussia-dortmund-cae-fuera-y-la-bundesliga-tiene-nuevo-lider-en-solitario-43993164": {
+        "intentos": 1,
+        "ultimo": "2026-12-19T19:36:01.722388+00:00",
+        "motivo": "http_fuente",
+        "via": 2,
+        "detalle": "HTTP 404"
       }
     },
     "ultima_ejecucion": {
-      "fecha": "2026-12-19T19:35:03.905025+00:00",
-      "revisados": 1,
+      "fecha": "2026-12-19T19:36:01.847194+00:00",
+      "revisados": 2,
       "generados": 1,
-      "descartes": {},
+      "descartes": {
+        "http_fuente": 1
+      },
       "en_espera_omitidos": 20,
       "segunda_pasada": {
         "revisados": 0,
@@ -1281,7 +1294,7 @@
         "generados": 0
       },
       "imagenes_nuevas": 1,
-      "imagenes_revisadas": 0
+      "imagenes_revisadas": 1
     },
     "fallos_imagen": {
       "https://www.sport.es/es/noticias/barca/once-fc-barcelona-real-sociedad-137674770": {
@@ -1377,6 +1390,11 @@
       "https://www.sport.es/es/noticias/barca/rafinha-alcantara-exjugador-barca-recuerda-137675325": {
         "intentos": 1,
         "ultimo": "2026-12-19T19:24:25.843478+00:00",
+        "via": 2
+      },
+      "https://onefootball.com/es/noticias/borussia-dortmund-cae-fuera-y-la-bundesliga-tiene-nuevo-lider-en-solitario-43993164": {
+        "intentos": 1,
+        "ultimo": "2026-12-19T19:36:01.847142+00:00",
         "via": 2
       }
     }
