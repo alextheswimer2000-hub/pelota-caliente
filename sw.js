@@ -108,6 +108,11 @@ async function cdnResponse(event, request, staleWhileRevalidate) {
    ni API, ni directo, ni contador de visitas se interceptan. */
 const IMG_CACHE = "pelota-caliente-img-v1";
 const MAX_IMG_ENTRIES = 80;
+/* Foto/escudo con mas de 7 dias en cache: se sirve al instante y se
+   refresca en segundo plano (un escudo puede cambiar de URL de
+   destino sin cambiar la suya). Sin cabecera Date parseable no se
+   refresca: no se paga red por una edad que no se puede probar. */
+const IMG_FRESH_MS = 7 * 24 * 60 * 60 * 1000;
 const noCorsImgHosts = new Set();
 let imgStoresSinceTrim = 0;
 async function trimImgCache() {
@@ -121,11 +126,7 @@ async function trimImgCache() {
     }
   } catch (error) { /* podar nunca debe romper la respuesta */ }
 }
-async function crossOriginImage(request, url) {
-  const cache = await caches.open(IMG_CACHE);
-  const cached = await cache.match(url.href);
-  if (cached) return cached;
-  if (noCorsImgHosts.has(url.hostname)) return fetch(request);
+async function fetchCorsImage(url) {
   try {
     const response = await fetch(url.href, {
       mode: "cors",
@@ -135,9 +136,10 @@ async function crossOriginImage(request, url) {
     const type = response.headers.get("content-type") || "";
     if (response.status !== 200 || !type.startsWith("image/")) {
       noCorsImgHosts.add(url.hostname);
-      return fetch(request);
+      return null;
     }
     try {
+      const cache = await caches.open(IMG_CACHE);
       await cache.put(url.href, response.clone());
       imgStoresSinceTrim += 1;
       if (imgStoresSinceTrim >= 10) { imgStoresSinceTrim = 0; trimImgCache(); }
@@ -145,8 +147,24 @@ async function crossOriginImage(request, url) {
     return response;
   } catch (error) {
     noCorsImgHosts.add(url.hostname);
-    return fetch(request);
+    return null;
   }
+}
+async function crossOriginImage(event, request, url) {
+  const cache = await caches.open(IMG_CACHE);
+  const cached = await cache.match(url.href);
+  if (cached) {
+    const stored = Date.parse(cached.headers.get("date") || "");
+    if (Number.isFinite(stored) && Date.now() - stored > IMG_FRESH_MS &&
+        !noCorsImgHosts.has(url.hostname)) {
+      event.waitUntil(fetchCorsImage(url).catch(() => null));
+    }
+    return cached;
+  }
+  if (noCorsImgHosts.has(url.hostname)) return fetch(request);
+  const fresh = await fetchCorsImage(url);
+  if (fresh) return fresh;
+  return fetch(request);
 }
 const DATA_FILES = new Set([
   "noticias.json",
@@ -287,10 +305,15 @@ async function networkFirst(event, request, key, timeoutMs) {
   }
 }
 self.addEventListener("install", (event) => {
-  /* allSettled: un archivo que falle no debe tumbar toda la instalacion. */
+  /* allSettled: un archivo que falle no debe tumbar toda la instalacion.
+     cache:"reload" salta la cache HTTP (GitHub Pages manda max-age=600):
+     sin esto, instalar/actualizar el SW justo tras un despliegue podia
+     precachear la portada de hace 10 minutos como si fuera la nueva. */
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => Promise.allSettled(APP_SHELL.map((url) => cache.add(url))))
+      .then((cache) => Promise.allSettled(APP_SHELL.map((url) =>
+        cache.add(new Request(new URL(url, self.location.href),
+          { cache: "reload" })))))
       .then(() => self.skipWaiting())
   );
 });
@@ -330,7 +353,7 @@ self.addEventListener("fetch", (event) => {
       event.respondWith(cdnResponse(event, request, true));
     } else if (request.destination === "image" &&
         !url.hostname.endsWith(".supabase.co")) {
-      event.respondWith(crossOriginImage(request, url));
+      event.respondWith(crossOriginImage(event, request, url));
     }
     return;
   }
