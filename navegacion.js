@@ -27,6 +27,8 @@
     d.classList.toggle("open", o);
     k.classList.toggle("open", o);
     b.setAttribute("aria-expanded", o ? "true" : "false");
+    b.setAttribute("aria-label", o ? "Cerrar menú" : "Abrir menú");
+    document.documentElement.classList.toggle("pc-drawer-open", o);
     d.setAttribute("aria-hidden", o ? "false" : "true");
     if (o) {
       lastFocus = document.activeElement;
