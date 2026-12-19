@@ -46,6 +46,22 @@
   k.addEventListener("click", function () { t(false); });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") t(false);
+    /* Trampa de foco: con el drawer abierto, Tab no debe escapar a la
+       pagina tapada por el fondo (teclado/lector de pantalla). */
+    if (e.key !== "Tab" || !isOpen()) return;
+    var items = Array.prototype.filter.call(
+      d.querySelectorAll("a[href],button:not([disabled])"),
+      function (el) { return el.offsetParent !== null; }
+    );
+    if (!items.length) return;
+    var first = items[0], last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault(); last.focus({ preventScroll: true });
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault(); first.focus({ preventScroll: true });
+    } else if (!d.contains(document.activeElement)) {
+      e.preventDefault(); first.focus({ preventScroll: true });
+    }
   });
   d.addEventListener("click", function (e) {
     var x = e.target.closest("[data-pc-drawer-tab]");
@@ -95,26 +111,50 @@
   var conn = navigator.connection || {};
   if (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || "")) return;
   var done = new Set();
-  function intent(event) {
+  function targetPath(event) {
     var a = event.target && event.target.closest
       ? event.target.closest("a[href]") : null;
-    if (!a || a.target === "_blank" || a.hasAttribute("download")) return;
+    if (!a || a.target === "_blank" || a.hasAttribute("download")) return null;
     var url;
-    try { url = new URL(a.href, location.href); } catch (e) { return; }
-    if (url.origin !== location.origin) return;
-    if (!/(\.html|\/)$/.test(url.pathname)) return;
-    if (url.pathname === location.pathname) return;
-    if (done.has(url.pathname)) return;
-    done.add(url.pathname);
+    try { url = new URL(a.href, location.href); } catch (e) { return null; }
+    if (url.origin !== location.origin) return null;
+    if (!/(\.html|\/)$/.test(url.pathname)) return null;
+    if (url.pathname === location.pathname) return null;
+    return url.pathname;
+  }
+  function prefetch(path) {
+    if (!path || done.has(path)) return;
+    done.add(path);
     var link = document.createElement("link");
     link.rel = "prefetch";
     link.as = "document";
-    link.href = url.pathname;
+    link.href = path;
     document.head.appendChild(link);
   }
-  document.addEventListener("pointerover", intent, { passive: true });
-  document.addEventListener("focusin", intent);
-  document.addEventListener("touchstart", intent, { passive: true });
+  /* Hover sostenido (70 ms), no barrido: pasar el raton por el menu
+     precargaba cada pagina rozada (Modo Carrera pesa ~448 KB). Con
+     teclado o toque la intencion ya es clara y se precarga al momento. */
+  var hoverTimer = null, hoverPath = null;
+  document.addEventListener("pointerover", function (event) {
+    var path = targetPath(event);
+    if (!path || path === hoverPath) return;
+    hoverPath = path;
+    clearTimeout(hoverTimer);
+    hoverTimer = setTimeout(function () { prefetch(path); }, 70);
+  }, { passive: true });
+  document.addEventListener("pointerout", function (event) {
+    if (targetPath(event) !== hoverPath) return;
+    var a = event.target.closest("a[href]");
+    if (a && event.relatedTarget && a.contains(event.relatedTarget)) return;
+    clearTimeout(hoverTimer);
+    hoverPath = null;
+  }, { passive: true });
+  document.addEventListener("focusin", function (event) {
+    prefetch(targetPath(event));
+  });
+  document.addEventListener("touchstart", function (event) {
+    prefetch(targetPath(event));
+  }, { passive: true });
 })();
 
 /* Rendimiento + accesibilidad en medios y enlaces externos.

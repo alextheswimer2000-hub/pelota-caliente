@@ -1,10 +1,10 @@
 /* Pelota Caliente — Agente IA (chat flotante) */
-.pc-ia-btn{position:fixed;right:16px;bottom:92px;z-index:1200;display:flex;align-items:center;gap:6px;
+.pc-ia-btn{position:fixed;right:16px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:1200;display:flex;align-items:center;gap:6px;
   min-height:48px;padding:0 16px;border:0;border-radius:999px;cursor:pointer;
   background:linear-gradient(135deg,#e11d2e,#8f0f1d);color:#fff;font:700 15px/1 system-ui,sans-serif;
   box-shadow:0 8px 24px rgba(0,0,0,.45)}
 .pc-ia-btn:focus-visible,.pc-ia-panel button:focus-visible,.pc-ia-input:focus-visible{outline:3px solid #f5c542;outline-offset:2px}
-.pc-ia-panel{position:fixed;right:16px;bottom:152px;z-index:1200;width:min(380px,calc(100vw - 32px));
+.pc-ia-panel{position:fixed;right:16px;bottom:calc(152px + env(safe-area-inset-bottom));z-index:1200;width:min(380px,calc(100vw - 32px));
   max-height:min(560px,calc(100dvh - 180px));display:flex;flex-direction:column;overflow:hidden;
   background:#10131c;color:#f4f1ea;border:1px solid #2a2f42;border-radius:18px;
   box-shadow:0 18px 48px rgba(0,0,0,.55);font:400 15px/1.45 system-ui,sans-serif}
@@ -31,5 +31,5 @@
 .pc-ia-chip:disabled{opacity:.55;cursor:wait}
 @media (max-width:480px){.pc-ia-panel{right:8px;left:8px;width:auto}}
 .pc-ia-note{margin:0;padding:0 14px 12px;color:#8f8a7d;font-size:12px}
-@media (min-width:821px){.pc-ia-btn{bottom:24px}.pc-ia-panel{bottom:84px}}
+@media (min-width:821px){.pc-ia-btn{bottom:calc(24px + env(safe-area-inset-bottom))}.pc-ia-panel{bottom:calc(84px + env(safe-area-inset-bottom))}}
 @media (prefers-reduced-motion:reduce){.pc-ia-btn,.pc-ia-panel{transition:none}}

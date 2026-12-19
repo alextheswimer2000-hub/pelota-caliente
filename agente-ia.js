@@ -48,10 +48,12 @@
   btn.type = "button";
   btn.setAttribute("aria-label", "Abrir el agente IA de Pelota Caliente");
   btn.setAttribute("aria-expanded", "false");
+  btn.setAttribute("aria-controls", "pc-ia-panel");
   btn.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>IA</span>';
 
   var panel = document.createElement("section");
   panel.className = "pc-ia-panel";
+  panel.id = "pc-ia-panel";
   panel.hidden = true;
   panel.setAttribute("role", "dialog");
   panel.setAttribute("aria-label", "Agente IA de Pelota Caliente");
@@ -88,7 +90,10 @@
   addMsg("¡Hola! Soy el agente IA de Pelota Caliente. Pregúntame por partidos, clasificaciones, fichajes, tu Fantasy o la porra.", "bot");
 
   /* Precalienta la Edge Function (isolate + datos) para que la primera
-     pregunta no pague el arranque en frío. */
+     pregunta no pague el arranque en frío, pero solo con intencion de
+     usarlo (pasar el raton, enfocar, tocar el boton o abrir el panel):
+     antes era un POST a los 4 s en cada visita aunque nadie abriera
+     el chat, gastando red, bateria e invocaciones de Supabase. */
   var warmed = false;
   function warm() {
     if (warmed) return;
@@ -99,7 +104,9 @@
       body: JSON.stringify({ ping: true }),
     }).catch(function () { warmed = false; });
   }
-  setTimeout(warm, 4000);
+  btn.addEventListener("pointerover", warm, { passive: true, once: true });
+  btn.addEventListener("focus", warm, { once: true });
+  btn.addEventListener("touchstart", warm, { passive: true, once: true });
 
   function toggle(open) {
     panel.hidden = !open;
