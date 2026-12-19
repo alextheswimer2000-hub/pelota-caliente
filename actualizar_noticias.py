@@ -60,6 +60,10 @@ FUENTES = [
     {"medio":"MARCA · NBA","url":"https://news.google.com/rss/search?q=site%3Amarca.com%2Fbaloncesto%2Fnba&hl=es&gl=ES&ceid=ES%3Aes","categoria":"nba"},
     {"medio":"Mundo Deportivo · NBA","url":"https://news.google.com/rss/search?q=site%3Amundodeportivo.com%2Fbaloncesto%2Fnba&hl=es&gl=ES&ceid=ES%3Aes","categoria":"nba"},
     {"medio":"ESPN · NBA","url":"https://news.google.com/rss/search?q=site%3Aespn.com%2Fnba&hl=en-US&gl=US&ceid=US%3Aen","categoria":"nba"},
+    {"medio":"ACB · Liga Endesa","url":"https://news.google.com/rss/search?q=site%3Aacb.com&hl=es&gl=ES&ceid=ES%3Aes","categoria":"acb"},
+    {"medio":"MARCA · ACB","url":"https://news.google.com/rss/search?q=site%3Amarca.com%2Fbaloncesto%2Facb&hl=es&gl=ES&ceid=ES%3Aes","categoria":"acb"},
+    {"medio":"AS · ACB","url":"https://news.google.com/rss/search?q=site%3Aas.com%2Fbaloncesto%2Facb&hl=es&gl=ES&ceid=ES%3Aes","categoria":"acb"},
+    {"medio":"Mundo Deportivo · ACB","url":"https://news.google.com/rss/search?q=site%3Amundodeportivo.com%2Fbaloncesto%2Facb&hl=es&gl=ES&ceid=ES%3Aes","categoria":"acb"},
     {"medio":"ESPN Deportes","url":"https://news.google.com/rss/search?q=site%3Aespndeportes.espn.com&hl=es&gl=ES&ceid=ES%3Aes","categoria":"deportes"},
     {"medio":"Olé","url":"https://www.ole.com.ar/rss/ultimas-noticias/","categoria":"argentina"},
     {"medio":"Liga MX","url":"https://e00-us-marca.uecdn.es/rss/soccer/liga-mx.xml","categoria":"ligamx"},
@@ -571,7 +575,7 @@ def clasificar_deporte(medio, titulo, enlace, categoria_base):
         ("hipica", [r"horse-racing", r"horse racing"]),
         ("formula1", [r"formula 1", r"fórmula 1", r"\bf1\b", r"gran premio", r"colapinto", r"verstappen", r"leclerc", r"hamilton"]),
         ("tenis", [r"\btenis\b", r"wimbledon", r"roland garros", r"us open", r"atp", r"wta", r"alcaraz", r"nadal"]),
-        ("baloncesto", [r"\bnba\b", r"\bwnba\b", r"euroleague", r"euroliga", r"acb", r"basketball", r"baloncesto"]),
+        ("baloncesto", [r"\bnba\b", r"\bwnba\b", r"euroleague", r"euroliga", r"\bacb\b", r"liga endesa", r"basketball", r"baloncesto"]),
         ("ciclismo", [r"ciclismo", r"tour de france", r"vuelta a españa", r"giro de italia"]),
         ("motor", [r"motogp", r"moto gp", r"rally", r"motorsport"]),
         ("futbol", [r"fútbol", r"futbol", r"football", r"soccer", r"laliga", r"premier league", r"champions league"])
@@ -579,7 +583,7 @@ def clasificar_deporte(medio, titulo, enlace, categoria_base):
     for deporte, patrones in reglas:
         if any(re.search(patron, texto) for patron in patrones):
             return deporte
-    if categoria_base == "nba":
+    if categoria_base in ("nba", "acb"):
         return "baloncesto"
     if categoria_base == "baloncesto":
         return "baloncesto"
@@ -604,8 +608,15 @@ def clasificar(medio, titulo, enlace, categoria_base):
     # «fichajes», así que la portada (que separa Baloncesto y NBA) no los
     # encontraba nunca en su sección.
     if deporte_detectado == "baloncesto":
+        # Apartados distintos NBA y Liga ACB: la categoría de la fuente
+        # manda; sin ella, «NBA» en el titular gana a una mención pasada
+        # a la ACB (Doncic) y ACB/Liga Endesa marca la liga española.
+        if categoria_base == "acb":
+            return "acb"
         if categoria_base == "nba" or re.search(r"\bnba\b", texto):
             return "nba"
+        if re.search(r"\bacb\b|liga endesa", texto):
+            return "acb"
         return "baloncesto"
 
     # La competición explícita tiene prioridad sobre los clubes mencionados.
@@ -651,16 +662,20 @@ def _es_nba(noticia):
             or str(noticia.get("deporte", "")).lower() == "nba")
 
 
+def _es_acb(noticia):
+    return str(noticia.get("competicion", "")).lower() == "acb"
+
+
 def _es_baloncesto_sin_nba(noticia):
-    if _es_nba(noticia):
+    if _es_nba(noticia) or _es_acb(noticia):
         return False
     return (str(noticia.get("deporte", "")).lower() == "baloncesto"
             or str(noticia.get("competicion", "")).lower() == "baloncesto")
 
 
 def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
-                             cupo_nba=6):
-    """Top cronológico con hueco garantizado para Baloncesto y NBA.
+                             cupo_nba=6, cupo_acb=6):
+    """Top cronológico con hueco garantizado para Baloncesto, NBA y ACB.
 
     La lista llega ordenada por fecha descendente. El top-100 puramente
     cronológico abarca apenas unas horas de fútbol (2026-12-19: de 15:53
@@ -679,11 +694,11 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
     # con titulares en inglés de ESPN/BBC y Alejandro no la reconocía.
     def _en_espanol(noticia):
         medio = str(noticia.get("medio", "")).lower()
-        return any(m in medio for m in ("deportes", "as ·", "marca",
+        return any(m in medio for m in ("deportes", "as ·", "marca", "acb",
                                         "mundo deportivo", "gigantes"))
     orden_cupo = sorted(noticias, key=lambda n: 0 if _en_espanol(n) else 1)
     for predicado, cupo in ((_es_baloncesto_sin_nba, cupo_baloncesto),
-                            (_es_nba, cupo_nba)):
+                            (_es_nba, cupo_nba), (_es_acb, cupo_acb)):
         tomadas = 0
         for noticia in orden_cupo:
             if tomadas >= cupo or len(reservadas) >= limite:
