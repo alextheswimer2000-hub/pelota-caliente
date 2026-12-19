@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101116"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"><link rel="preconnect" href="https://dhqyayfjthubyauxfndv.supabase.co" crossorigin>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101116"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://dhqyayfjthubyauxfndv.supabase.co" crossorigin>
 <title>Ficha de jugador | Pelota Caliente</title><meta name="description" content="Ficha de futbolista: equipo, posición, nacionalidad y datos disponibles en Pelota Caliente.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://alextheswimer2000-hub.github.io/pelota-caliente/jugador.html">
@@ -87,7 +87,7 @@
     <select id="historyMetric"><option value="rating">Valoración</option><option value="goals">Goles</option><option value="assists">Asistencias</option><option value="minutes">Minutos</option><option value="expected_goals">xG</option><option value="expected_assists">xA</option><option value="tackles">Entradas</option><option value="recoveries">Recuperaciones</option><option value="interceptions">Intercepciones</option><option value="clearances">Despejes</option><option value="accurate_passes">Pases precisos</option><option value="chances_created">Ocasiones creadas</option></select>
    </label>
   </div>
-  <div class="history-chart"><canvas id="playerHistoryChart" aria-label="Evolución estadística por partido"></canvas></div>
+  <div class="history-chart"><canvas id="playerHistoryChart" role="img" aria-label="Evolución estadística por partido"></canvas></div>
   <div class="history-table-wrap"><table class="history-table"><thead><tr><th scope="col">PARTIDO / FECHA</th><th scope="col">MIN</th><th scope="col">GOL</th><th scope="col">ASI</th><th scope="col">xG</th><th scope="col">xA</th><th scope="col">VAL.</th></tr></thead><tbody id="historyRows"></tbody></table></div>
  </section>
  <p class="note">Los datos se muestran cuando están disponibles en el catálogo deportivo. Las estadísticas se atribuyen a la competición y temporada consultadas; los campos sin cobertura no se estiman.</p>
@@ -155,20 +155,50 @@ async function load(){
     comps.forEach(slug=>compSelect.add(new Option(competitionNames[slug]||slug,slug)));
     seasons.forEach(season=>seasonSelect.add(new Option(season,season)));
     if(seasons.length)seasonSelect.value=seasons[0];
-    let chart=null;
+    let chart=null,chartLib=null,chartWanted=false;
+    /* Chart.js (~200 KB) solo se descarga cuando el grafico se acerca
+       a pantalla o el usuario toca un filtro: antes iba con preload +
+       defer en cada ficha, compitiendo con los datos del jugador, y
+       si el historial llegaba antes que la libreria, drawHistory
+       salia sin pintar ni la tabla ni la nota. */
+    const ensureChart=()=>{
+     if(typeof Chart!=="undefined")return Promise.resolve(true);
+     if(chartLib)return chartLib;
+     chartLib=new Promise(resolve=>{
+      const tag=document.createElement("script");
+      tag.src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js";
+      tag.onload=()=>resolve(true);
+      tag.onerror=()=>{chartLib=null;resolve(false)};
+      document.head.appendChild(tag);
+     });
+     return chartLib;
+    };
     const filteredHistory=()=>{const comp=compSelect.value,season=seasonSelect.value;return history.filter(x=>(!comp||x.competition_slug===comp)&&(!season||x.season===season))};
     const drawHistory=()=>{
      const data=filteredHistory(),metric=$("historyMetric").value,labels=data.map(x=>x.round_label||x.match_date||"Partido"),values=data.map(x=>{const v=rawMetricKeys[metric]?x.raw_stats?.[rawMetricKeys[metric]]:x[metric];return v===null||v===undefined?null:Number(v)});
-     if(typeof Chart==="undefined")return;if(chart)chart.destroy();
-     const ctx=$("playerHistoryChart").getContext("2d");
-     chart=new Chart(ctx,{type:"line",data:{labels,datasets:[{label:metricLabels[metric],data:values,borderColor:"#e5b84b",backgroundColor:"rgba(229,184,75,.14)",borderWidth:2,pointRadius:4,pointBackgroundColor:"#e5b84b",tension:.25,spanGaps:false,fill:true}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>metricLabels[metric]+": "+(ctx.parsed.y===null?"Sin dato":ctx.parsed.y)}}},scales:{x:{ticks:{color:"#9ba8ba",maxRotation:35,minRotation:0},grid:{color:"rgba(155,168,186,.08)"}},y:{beginAtZero:true,ticks:{color:"#9ba8ba"},grid:{color:"rgba(155,168,186,.12)"}}}}});
+     if(typeof Chart!=="undefined"){
+      if(chart)chart.destroy();
+      const ctx=$("playerHistoryChart").getContext("2d");
+      chart=new Chart(ctx,{type:"line",data:{labels,datasets:[{label:metricLabels[metric],data:values,borderColor:"#e5b84b",backgroundColor:"rgba(229,184,75,.14)",borderWidth:2,pointRadius:4,pointBackgroundColor:"#e5b84b",tension:.25,spanGaps:false,fill:true}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>metricLabels[metric]+": "+(ctx.parsed.y===null?"Sin dato":ctx.parsed.y)}}},scales:{x:{ticks:{color:"#9ba8ba",maxRotation:35,minRotation:0},grid:{color:"rgba(155,168,186,.08)"}},y:{beginAtZero:true,ticks:{color:"#9ba8ba"},grid:{color:"rgba(155,168,186,.12)"}}}}});
+     }else if(chartWanted){
+      ensureChart().then(ok=>{if(ok)drawHistory()});
+     }
      const rows=$("historyRows");rows.replaceChildren();
      data.slice().reverse().forEach(x=>{const tr=document.createElement("tr"),first=document.createElement("td");first.textContent=(competitionNames[x.competition_slug]||x.competition_slug)+" · "+(x.round_label||"Partido")+(x.match_date?" · "+new Date(x.match_date+"T00:00:00").toLocaleDateString("es-ES"):"");tr.append(first);[x.minutes,x.goals,x.assists,x.expected_goals,x.expected_assists,x.rating].forEach(v=>{const td=document.createElement("td");td.textContent=v===null||v===undefined?"—":String(v);tr.append(td)});rows.append(tr)});
      const finalCount=data.filter(x=>x.rating!==null||x.goals!==null||x.assists!==null||x.minutes!==null).length;
      $("historyNote").textContent=data.length+" registros de partido disponibles; "+finalCount+" con alguna métrica. La evolución se limita a los encuentros guardados por el proveedor y no representa toda la temporada si faltan partidos.";
     };
-    $("historyMetric").addEventListener("change",drawHistory);compSelect.addEventListener("change",drawHistory);seasonSelect.addEventListener("change",drawHistory);drawHistory();
+    const onFilter=()=>{chartWanted=true;drawHistory()};
+    $("historyMetric").addEventListener("change",onFilter);compSelect.addEventListener("change",onFilter);seasonSelect.addEventListener("change",onFilter);drawHistory();
     $("historySection").hidden=false;
+    if("IntersectionObserver" in window){
+     const chartObserver=new IntersectionObserver(entries=>{
+      if(entries.some(entry=>entry.isIntersecting)){
+       chartObserver.disconnect();chartWanted=true;drawHistory();
+      }
+     },{rootMargin:"400px 0px"});
+     chartObserver.observe($("historySection"));
+    }else{chartWanted=true;drawHistory()}
    }else{
     $("historyNote").textContent="Todavía no hay historial por partido disponible para este futbolista. Se mostrará cuando la sincronización incorpore sus encuentros.";
     $("historySection").hidden=false;
@@ -214,6 +244,6 @@ async function load(){
 }
 load();
 </script>
-<script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script><script defer src="./cookie-consent.js"></script><script defer src="./integraciones-futuras.js"></script><script defer src="./community-points.js"></script><footer class="pc-legal-footer" style="padding:24px;text-align:center;font-size:14px"><a href="aviso-legal.html">Aviso legal</a> · <a href="politica-privacidad.html">Política de privacidad</a> · <a href="politica-cookies.html">Política de cookies</a></footer><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}))}</script>
+<script defer src="./cookie-consent.js"></script><script defer src="./integraciones-futuras.js"></script><script defer src="./community-points.js"></script><footer class="pc-legal-footer" style="padding:24px;text-align:center;font-size:14px"><a href="aviso-legal.html">Aviso legal</a> · <a href="politica-privacidad.html">Política de privacidad</a> · <a href="politica-cookies.html">Política de cookies</a></footer><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}))}</script>
 <script defer src="./navegacion.js"></script>
 <script defer src="./suscripcion-compartir.js"></script><script defer src="./pwa-instalar.js"></script><script defer src="./cuenta.js"></script></body></html>

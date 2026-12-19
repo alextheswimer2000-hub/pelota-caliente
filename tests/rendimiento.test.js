@@ -68,10 +68,12 @@ for (const page of [
   );
 }
 
-// Jugador: Chart.js con defer y guarda si el CDN falla.
+// Jugador: Chart.js perezoso (sin preload ni defer estatico) y guarda
+// si el CDN falla; la tabla del historial pinta sin la libreria.
 const jugador = read("jugador.html");
-assert.ok(jugador.includes('<script defer src="https://cdn.jsdelivr.net/npm/chart.js@'));
-assert.ok(jugador.includes('typeof Chart==="undefined"'));
+assert.ok(!jugador.includes('<script defer src="https://cdn.jsdelivr.net/npm/chart.js@'));
+assert.ok(jugador.includes("ensureChart"));
+assert.ok(jugador.includes('typeof Chart!=="undefined"'));
 
 // Tipografía: Inter ya no se declara sin cargar; pila del sistema.
 for (const name of fs.readdirSync(root).filter((n) => n.endsWith(".html"))) {
