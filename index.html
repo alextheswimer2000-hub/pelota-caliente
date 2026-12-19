@@ -492,6 +492,7 @@ nav{overflow:visible}
 <div class="home-section-label"><span>✦</span> LO MÁS DESTACADO <i>LAS CLAVES DEL DÍA</i></div>
 <section class="editorial-zone favorite-team-section" id="portada-editorial"><div class="editorial-kicker">✦ PORTADA EDITORIAL <span style="color:var(--muted);font-weight:600;letter-spacing:0">· LAS CLAVES DEL DÍA</span></div><div id="editorial-portada"><div class="empty">Preparando la selección de actualidad…</div></div><p class="editorial-disclaimer">Selección automática orientativa según relevancia del titular y actualidad. Consulta siempre la publicación original.</p></section>
 <section class="section" id="ultimas"><div class="sectionhead"><h2>Última hora</h2><span>ACTUALIDAD · MÁS RECIENTES PRIMERO</span></div><div id="status" class="status">Conectando con las noticias…</div><div class="searchbar"><span>⌕</span><input id="buscador" type="search" placeholder="Filtrar solo las noticias de última hora…" aria-label="Filtrar noticias de última hora"><button id="limpiar-busqueda" type="button">Limpiar</button></div><div id="resultado-busqueda" class="grid"></div><div id="destacada"></div><div id="noticias" class="grid"></div></section>
+<div class="pc-ad-slot" data-pc-publicidad="portada-ultima-hora"></div>
 <section class="section" id="mercado"><div class="sectionhead"><h2>🚨 Mercado de fichajes · Fabrizio Romano</h2><span>RUMORES Y MOVIMIENTOS</span></div><p class="muted">Publicaciones recientes de Fabrizio Romano. Los rumores se identifican como información pendiente de confirmación y enlazan a la fuente original.</p><div id="noticias-mercado" class="grid"></div></section>
 <section class="section" id="futbol"><div class="sectionhead"><h2>⚽ Fútbol</h2><span>ESPAÑA Y EUROPA</span></div><div id="noticias-futbol" class="grid"></div></section>
 <section class="section zona-baloncesto" id="baloncesto"><div class="sectionhead"><h2>🏀 Baloncesto</h2><span>MÁS BALONCESTO</span></div><nav class="basket-subnav" aria-label="Apartados de baloncesto"><a href="#nba">🏀 NBA</a><a href="#acb">🏀 Liga ACB</a><a href="#euroliga">🌍 Euroliga</a><a href="#baloncesto" aria-current="true">🏀 Más baloncesto</a></nav><div id="noticias-basket" class="grid"></div></section>
@@ -535,9 +536,23 @@ nav{overflow:visible}
 </section>
 <a class="games-feature" href="./juegos.html"><span>🎮</span><div><strong>Zona de juegos</strong><small>Modo Carrera · Fantasy · Basket Challenge</small></div><b>EXPLORAR JUEGOS →</b></a>
 <a class="games-feature" href="./equipos.html" style="border-color:#6c5935;background:linear-gradient(100deg,#292219,#151923 72%);margin-top:-12px"><span>🛡️</span><div><strong>Elige tu equipo favorito</strong><small>Busca tu club, consulta su ficha y sus estadísticas, y guárdalo como favorito.</small></div><b style="color:#ffbf47">ELEGIR EQUIPO →</b></a>
+<div class="pc-ad-slot" data-pc-publicidad="portada-clasificaciones"></div>
 <section class="section" id="clasificaciones"><div class="sectionhead"><h2>Clasificaciones</h2><span>TABLAS DE COMPETICIÓN</span></div><div class="panel"><p class="muted">Consulta las tablas de LaLiga, Segunda, Premier League y otras competiciones europeas, con puntos, goles y forma reciente.</p><a class="read-more" href="./clasificaciones.html">VER TODAS LAS CLASIFICACIONES →</a></div></section>
 <section class="section" id="debate"><div class="sectionhead"><h2>La porra de Pelota Caliente</h2><span>OPINA Y DEBATE</span></div><div class="panel"><h3>¿Cómo crees que quedará el próximo partido?</h3><p class="muted">Pronostica los partidos de la semana, suma puntos y compite en el ranking.</p><a class="button" href="porra.html">Ir a la porra semanal</a></div></section>
-</main><footer><div class="brand">PELOTA <b>CALIENTE</b></div><p>Información, análisis y pasión por el deporte.</p><p>¿Eres una marca, empresa, club o medio y quieres colaborar con nosotros?</p><p><a href="./contacto.html" style="color:#ffbf47;font-weight:900">Contacto y colaboraciones</a> · <a href="./criterios-editoriales.html" style="color:#ffbf47;font-weight:900">Criterios editoriales</a> · <a href="mailto:Pelotacaliente.contacto@gmail.com" style="color:#ffbf47;font-weight:900">Pelotacaliente.contacto@gmail.com</a> · <a href="https://www.instagram.com/pelotacaliente.es/" target="_blank" rel="noopener noreferrer" aria-label="Instagram oficial de Pelota Caliente" style="color:#ffbf47;font-weight:900">Instagram · @pelotacaliente.es</a></p><p>© 2026 Pelota Caliente · Las predicciones son estimaciones editoriales, no consejos de apuestas ni garantías.</p><p data-pc-visitas-hoy style="visibility:hidden;min-height:18px;margin:12px 0 0;color:#ffda8b;font-size:12px;font-weight:800"></p><div id="pc-newsletter-slot" data-pc-integration-slot="newsletter" hidden aria-hidden="true"></div></footer>
+<section class="pc-suscripcion" aria-labelledby="pc-suscripcion-titulo">
+<h2 data-pc-titulo id="pc-suscripcion-titulo">Recibe lo mejor del día</h2>
+<p>Un correo al día con los titulares, los resultados y lo que no te puedes perder. Sin spam y con baja en un toque.</p>
+<form data-pc-suscripcion novalidate>
+<label class="pc-correo-etiqueta" for="pc-correo">Tu correo electrónico</label>
+<div class="pc-correo-fila"><input id="pc-correo" data-pc-correo type="email" name="email" autocomplete="email" inputmode="email" placeholder="nombre@ejemplo.com" required><button type="submit" data-pc-enviar>Suscribirme</button></div>
+<label class="pc-consentimiento"><input type="checkbox" data-pc-consentimiento> <span>Acepto recibir el correo diario de Pelota Caliente y que mi correo se guarde para enviarlo, según la <a href="./politica-privacidad.html">política de privacidad</a>. Puedo darme de baja cuando quiera.</span></label>
+<input data-pc-trampa type="text" name="empresa" tabindex="-1" autocomplete="off" aria-hidden="true" class="pc-trampa">
+<p class="pc-estado" data-pc-estado role="status" aria-live="polite"></p>
+<button type="button" class="pc-alternar" data-pc-alternar>¿Ya estás suscrito? Date de baja</button>
+</form>
+<nav class="pc-compartir" data-pc-compartir aria-label="Compartir esta página"></nav>
+</section>
+</main><footer><div class="brand">PELOTA <b>CALIENTE</b></div><p>Información, análisis y pasión por el deporte.</p><p>¿Eres una marca, empresa, club o medio y quieres colaborar con nosotros?</p><p><a href="./contacto.html" style="color:#ffbf47;font-weight:900">Contacto y colaboraciones</a> · <a href="./criterios-editoriales.html" style="color:#ffbf47;font-weight:900">Criterios editoriales</a> · <a href="mailto:Pelotacaliente.contacto@gmail.com" style="color:#ffbf47;font-weight:900">Pelotacaliente.contacto@gmail.com</a> · <a href="https://www.instagram.com/pelotacaliente.es/" target="_blank" rel="noopener noreferrer" aria-label="Instagram oficial de Pelota Caliente" style="color:#ffbf47;font-weight:900">Instagram · @pelotacaliente.es</a></p><p>© 2026 Pelota Caliente · Las predicciones son estimaciones editoriales, no consejos de apuestas ni garantías.</p><p data-pc-visitas-hoy style="visibility:hidden;min-height:18px;margin:12px 0 0;color:#ffda8b;font-size:12px;font-weight:800"></p></footer>
 
 <div class="pc-bolas-laterales izq" aria-hidden="true"><span class="pc-bola"></span><span class="pc-bola"></span><span class="pc-bola"></span></div><div class="pc-bolas-laterales der" aria-hidden="true"><span class="pc-bola"></span><span class="pc-bola"></span><span class="pc-bola"></span></div>
 <button class="live-chat-launcher" id="live-chat-launcher" type="button" aria-expanded="false">● CHAT EN DIRECTO</button><aside class="live-chat-panel" id="live-chat-panel" aria-hidden="true"><div class="live-chat-head"><strong>COMUNIDAD PELOTA CALIENTE</strong><button id="live-chat-close" type="button" aria-label="Cerrar chat en directo">✕</button></div><div class="live-chat-messages" id="live-chat-messages"><div class="live-chat-empty">Abriendo conversación…</div></div><form class="live-chat-form" id="live-chat-form"><input id="live-chat-input" maxlength="500" placeholder="Escribe un mensaje…" aria-label="Escribe un mensaje"><button>ENVIAR</button></form><div class="live-chat-note" id="live-chat-note">Inicia sesión para participar.</div></aside><script>
@@ -574,11 +589,7 @@ async function load(){
   const editorial=all.map((n,index)=>({n,index,score:editorialScore(n)+favoriteNewsScore(n)*7})).sort((a,b)=>b.score-a.score||a.index-b.index).slice(0,4).map(item=>item.n);
   renderEditorial(editorial);
   const usados=new Set(editorial.map(n=>n.enlace||n.titulo));
-  // Solo se marcan como usadas las que de verdad se pintan: antes el
-  // filter marcaba TODAS las de la lista y el slice recortaba después,
-  // así que el resto no salía ni en su sección ni en «cargar más»
-  // (p. ej. 36 de 39 noticias de LaLiga desaparecían de la portada).
-  const tomarUnicos=(lista,limite)=>{const salida=[];for(const n of lista){if(salida.length>=limite)break;const key=n.enlace||n.titulo;if(!key||usados.has(key))continue;usados.add(key);salida.push(n)}return salida};
+  const tomarUnicos=(lista,limite)=>lista.filter(n=>{const key=n.enlace||n.titulo;if(!key||usados.has(key))return false;usados.add(key);return true}).slice(0,limite);
   const mercado=tomarUnicos(all.filter(n=>n.tipo_contenido==="mercado_fichajes"||n.competicion==="fichajes"),8);
   const porCompeticion=key=>tomarUnicos(all.filter(n=>(n.competicion||"").toLowerCase()===key),3);
   const champions=porCompeticion("champions"),premier=porCompeticion("premier"),laliga=porCompeticion("laliga");
@@ -1026,4 +1037,4 @@ function aplicar(){var h=location.hash;document.body.classList.toggle("en-balonc
 window.addEventListener("hashchange",aplicar);aplicar();
 if("IntersectionObserver" in window){var dentro=new Set();var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)dentro.add(e.target);else dentro.delete(e.target);});document.body.classList.toggle("en-baloncesto",dentro.size>0);},{rootMargin:"-35% 0px -45% 0px"});zonas.forEach(function(z){obs.observe(z);});}})();
 </script>
-</body></html>
+<script defer src="./suscripcion-compartir.js"></script></body></html>
