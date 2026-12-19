@@ -25,6 +25,8 @@ Pipeline (cada 15 min desde GitHub Actions):
   final los que están en espera (los más antiguos primero, con suelo
   mínimo entre intentos): antes se saltaban siempre y una ejecución
   podía revisar 0 artículos con 17 resumibles en espera (2026-12-19).
+- La cuota se gasta primero en fútbol/baloncesto pendientes; otros
+  deportes (cricket, hípica, NFL...) solo si sobra.
 - Al leer el artículo original aprovecha su og:image para rellenar la
   foto de la noticia si el RSS no traía ninguna (58/100 con imagen).
 """
@@ -564,6 +566,8 @@ def motivo_no_resumible(noticia):
     if "en directo" in titulo or "en vivo" in titulo \
             or "minuto a minuto" in titulo \
             or titulo.lstrip().startswith("directo") \
+            or titulo.lstrip().startswith("live") \
+            or "live blog" in titulo \
             or titulo.rstrip().endswith("live"):
         return "directo_en_vivo"
     if any(p in enlace for p in ("/live/", "minuto-a-minuto",
@@ -635,9 +639,21 @@ def main():
             continue
         if noticia["enlace"] not in pendientes_por_enlace:
             pendientes_por_enlace[noticia["enlace"]] = noticia
+    # La cuota IA manda primero a fútbol/baloncesto: antes un resumen
+    # de cricket o hípica (BBC Deportes) podía gastar el hueco de una
+    # noticia de LaLiga pendiente el mismo día.
+    def prioridad_deporte(noticia):
+        deporte = (noticia.get("deporte") or "").lower()
+        if deporte in ("futbol", "baloncesto", "nba"):
+            return 0
+        if deporte in ("deportes", "general", ""):
+            return 1
+        return 2
+
     pendientes = sorted(
         pendientes_por_enlace.values(),
-        key=lambda n: 1 if en_espera(n["enlace"]) else 0,
+        key=lambda n: (1 if en_espera(n["enlace"]) else 0,
+                       prioridad_deporte(n)),
     )
 
     generados = 0
