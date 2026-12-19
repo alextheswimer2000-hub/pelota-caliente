@@ -21,7 +21,14 @@ SUPABASE_KEY = os.environ["SUPABASE_SERVICE_ROLE_KEY"].strip()
 MAX_MATCHES = int(os.getenv("CAREER_MATCHES_PER_LEAGUE", "50"))
 TIMEOUT = 35
 
+# Las ligas nuevas van primero: si PitchAPI agota la cuota a mitad de
+# ejecución, las que aún no tenían estadísticas no quedan otra vez al final.
 TARGETS = [
+    {"slug":"bundesliga","name":"Bundesliga","country":"GER","names":("bundesliga","1. bundesliga","1 bundesliga"),"tier":1,"type":"league"},
+    {"slug":"seriea","name":"Serie A","country":"ITA","names":("serie a","serie a enilive"),"tier":1,"type":"league"},
+    {"slug":"ligue1","name":"Ligue 1","country":"FRA","names":("ligue 1","ligue 1 mcdonald's","ligue 1 mcdonalds"),"tier":1,"type":"league"},
+    {"slug":"eredivisie","name":"Eredivisie","country":"NED","names":("eredivisie",),"tier":1,"type":"league"},
+    {"slug":"primeiraliga","name":"Primeira Liga","country":"POR","names":("primeira liga","liga portugal"),"tier":1,"type":"league"},
     {"slug":"laliga","name":"LaLiga","country":"ESP","names":("laliga","la liga"),"tier":1,"type":"league"},
     {"slug":"laliga2","name":"LaLiga 2","country":"ESP","names":("laliga2","laliga 2"),"tier":2,"type":"league"},
     {"slug":"premier","name":"Premier League","country":"ENG","names":("premier league",),"tier":1,"type":"league"},
@@ -102,12 +109,26 @@ def season_of(value: Any) -> str:
     return str(value or "")
 
 def choose_league(catalogue: list[dict[str,Any]], target: dict[str,Any]) -> dict[str,Any] | None:
+    # Preferir coincidencia exacta para no confundir Bundesliga con
+    # 2. Bundesliga ni Primeira Liga con Liga Portugal 2.
+    best=None; best_score=-1
     for league in catalogue:
         name=text(league.get("name")).casefold().strip()
         code=text(league.get("country_code")).upper().strip()
-        if code==target["country"] and any(term in name for term in target["names"]):
-            return league
-    return None
+        if code!=target["country"]:
+            continue
+        for term in target["names"]:
+            if name==term:
+                score=3
+            elif name.startswith(term):
+                score=2
+            elif term in name:
+                score=1
+            else:
+                continue
+            if score>best_score:
+                best=league; best_score=score
+    return best
 
 def team_from_match(match: dict[str,Any], side: str) -> dict[str,Any]:
     keys=(f"{side}_team",f"{side}Team",side)
