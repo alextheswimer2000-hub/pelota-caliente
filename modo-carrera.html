@@ -883,6 +883,8 @@ body.career-game-active #workspaceContent .squad-toolbar select{min-height:38px;
 .pc-start-menu button{display:flex;align-items:center;gap:14px;padding:16px 20px;border:1px solid #19e3b1;border-radius:14px;background:#0a1420d9;color:#fff;font-size:17px;font-weight:800;cursor:pointer;text-align:left}
 .pc-start-menu button:hover{background:#19e3b1;color:#04120d}
 .pc-start-menu .pc-start-icon{width:38px;height:38px;border:1px solid currentColor;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:0 0 38px}
+.pc-create-game-link{display:inline-block;margin-top:12px;font-size:11px;font-weight:800;letter-spacing:.4px;color:#19e3b1;text-decoration:underline;text-underline-offset:3px}
+.pc-create-game-link:hover{color:#fff}
 </style><style id="pc-foco-style">
 .pc-foco{margin:18px 0;border:1px solid #7a3cff;border-radius:18px;padding:16px;background:linear-gradient(150deg,#1b1030,#0d1420 65%);display:flex;gap:16px;align-items:center}
 .pc-foco img,.pc-foco-fallback{width:96px;height:96px;border-radius:14px;object-fit:cover;object-position:top;background:#26314a;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:1000;color:#ffda8b}
@@ -1046,6 +1048,7 @@ body.career-game-active #workspaceContent .squad-toolbar select{min-height:38px;
    <button type="button" data-pc-start="create"><span class="pc-start-icon">＋</span> Crear club</button>
    <button type="button" data-pc-start="load"><span class="pc-start-icon">▤</span> Cargar partida</button>
   </nav>
+  <a class="pc-create-game-link" href="./crear-partida.html">Crear partida</a>
  </section>
  <section id="authPanel" class="panel">
   <div class="panel-head"><h2>Accede a tu carrera</h2><span class="panel-kicker">CUENTA PELOTA CALIENTE</span></div>
@@ -1339,6 +1342,7 @@ let session=null;
 // Tokens para descartar respuestas antiguas cuando se solapan cargas.
 let savesLoadToken=0,competitionsLoadToken=0,careerOpenToken=0,clubsLoadToken=0,previewLoadToken=0;
 let careerCompetitions=[],selectedCompetition=null,selectedClub=null,selectedSeason=null,selectedPlayers=[],selectedRatings={},availableClubs=[],currentCareer=null;
+let pendingCoachName="",createIntentConsumed=false,creatingCareer=false;
 function authMessage(t){$("authMsg").textContent=t}
 let pendingAuthEmail="",authBusy=false;
 async function authAction(kind){
@@ -1486,6 +1490,44 @@ async function loadCompetitions(){
  $("careerClub").replaceChildren(new Option("Primero selecciona una competición",""));
  const pending=careerCompetitions.filter(comp=>comp.active&&(clubCountBySlug.get(comp.slug)?.size||0)<2);
  $("catalogMsg").textContent=pending.length?"Catálogo ordenado por país. Las ligas sin al menos dos clubes importados aparecen bloqueadas hasta completar sus plantillas ("+pending.map(x=>x.name).join(", ")+").":"Competiciones y plantillas listas para iniciar.";
+ consumeCreateGameIntent();
+}
+/* Eleccion hecha en crear-partida.html (entrenador, liga y club): se
+   consume una sola vez y se crea la partida con el mismo flujo de
+   siempre, sin duplicar la creacion del universo en la pagina nueva. */
+async function consumeCreateGameIntent(){
+ if(createIntentConsumed||!session)return;
+ let intent=null;
+ try{intent=JSON.parse(sessionStorage.getItem("pc-crear-partida-pendiente")||"null")}catch(_){}
+ if(!intent)return;
+ createIntentConsumed=true;
+ try{sessionStorage.removeItem("pc-crear-partida-pendiente")}catch(_){}
+ const coach=String(intent.coachName||"").trim().slice(0,48);
+ const fresh=Date.now()-Number(intent.createdAt||0)<30*60*1000;
+ const fail=message=>{$("saveMsg").textContent=message;document.getElementById("nueva-carrera")?.scrollIntoView({behavior:"smooth",block:"start"})};
+ if(!fresh||coach.length<2||!careerCompetitions.some(c=>c.slug===intent.competitionSlug)){
+  fail("Tu elección de partida ha caducado o ya no está disponible. Elige liga y club aquí o vuelve a Crear partida.");
+  return;
+ }
+ pendingCoachName=coach;
+ $("saveName").value=coach;
+ const managerRadio=document.querySelector('input[name="mode"][value="manager"]');
+ if(managerRadio)managerRadio.checked=true;
+ $("playerCreation").classList.add("hidden");
+ $("careerCompetition").value=intent.competitionSlug;
+ await loadClubs();
+ if(!availableClubs.some(c=>c.id===intent.clubId)){
+  fail("Ese club ya no está disponible en la liga elegida. Elige otro club para crear tu partida.");
+  return;
+ }
+ $("careerClub").value=intent.clubId;
+ await loadClubPreview();
+ if(!selectedClub||selectedClub.id!==intent.clubId||!selectedPlayers.length){
+  fail("Ese club todavía no tiene una plantilla importada suficiente. Elige otro club para crear tu partida.");
+  return;
+ }
+ $("saveMsg").textContent="Creando tu partida con "+selectedClub.name+"…";
+ await createCareer();
 }
 $("careerCompetition").addEventListener("change",loadClubs);
 $("careerClub").addEventListener("change",loadClubPreview);
@@ -1742,6 +1784,7 @@ function buildClubChallengeProfile(club,competition,players,ratings,difficulty){
 }
 
 async function createCareer(){
+ if(creatingCareer)return;
  if(!session){$("saveMsg").textContent="Inicia sesión antes de crear una partida.";return}
  const name=$("saveName").value.trim(),mode=document.querySelector('input[name="mode"]:checked').value,difficulty=$("difficulty").value;
  if(name.length<2){$("saveMsg").textContent="El nombre debe tener al menos 2 caracteres.";return}
@@ -1751,7 +1794,7 @@ async function createCareer(){
  const customName=$("createdPlayerName").value.trim(),customAge=Number($("createdPlayerAge").value);
  if(mode==="player"&&(!customName||customAge<16||customAge>40)){$("saveMsg").textContent="Completa el nombre y una edad entre 16 y 40 años para tu futbolista.";return}
  const challengeMode=$("challengeMode").value;const challengeProfile=challengeMode==="off"?null:buildClubChallengeProfile(selectedClub,selectedCompetition,selectedPlayers,selectedRatings,challengeMode);
- const button=$("createSave");button.disabled=true;button.textContent="CREANDO TU UNIVERSO…";$("saveMsg").textContent="";
+ const button=$("createSave");creatingCareer=true;button.disabled=true;button.textContent="CREANDO TU UNIVERSO…";$("saveMsg").textContent="";
  const year=(selectedSeason.match(/20\d{2}/)||[])[0]||"2026";
  const gameSeason=selectedSeason.replace(/(20\d{2})\/(20\d{2})/,(m,a,b)=>a+"/"+b.slice(-2));
  let saveId=null;
@@ -1759,7 +1802,7 @@ async function createCareer(){
   const {data:save,error}=await db.from("career_saves").insert({
    user_id:session.user.id,save_name:name,mode,start_season:gameSeason,current_season:gameSeason,
    game_date:year+"-07-01",difficulty,
-   settings:{competition_slug:selectedCompetition.slug,source_season:selectedSeason,starting_club_id:selectedClub.id,
+   settings:{competition_slug:selectedCompetition.slug,source_season:selectedSeason,starting_club_id:selectedClub.id,...(pendingCoachName?{coach_name:pendingCoachName}:{}),
     finance_model:"Pelota Caliente Simulation v1",calendar_model:selectedCompetition.competition_type==="continental"?"league_phase_simulation":"double_round_robin",career_horizon_years:30,player_generation_system:"living_newgens",future_player_portraits:"procedural",roster_catalog_repair_v1:true,economy_v1:true,challenge:challengeProfile||{active:false}}
   }).select("id").single();
   if(error)throw new Error("No se pudo crear la partida: "+error.message);
@@ -1850,7 +1893,7 @@ async function createCareer(){
   if(saveId)await db.from("career_saves").delete().eq("id",saveId);
   $("saveMsg").textContent=error.message||"Ha ocurrido un error al crear la partida.";
  }finally{
-  button.disabled=false;button.textContent="CREAR PARTIDA ↗";
+  creatingCareer=false;button.disabled=false;button.textContent="CREAR PARTIDA ↗";
  }
 }
 let activeWorkspaceTab="overview";

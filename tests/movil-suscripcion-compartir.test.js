@@ -10,10 +10,11 @@ const pages = fs.readdirSync(".").filter((f) => f.endsWith(".html"));
 for (const page of pages) {
   const html = read(page);
   assert(html.includes('name="viewport"'), page + " con viewport");
-  /* La 404 va sin scripts externos a propósito (rendimiento). */
+  /* La 404 va sin scripts externos a propósito (rendimiento) y
+     crear-partida es solo crear la partida, sin suscripción ni compartir. */
   assert.strictEqual(
     html.split('<script defer src="./suscripcion-compartir.js"></script>').length - 1,
-    page === "404.html" ? 0 : 1,
+    page === "404.html" || page === "crear-partida.html" ? 0 : 1,
     page + " carga suscripcion-compartir.js una vez y con defer");
   const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
   assert.strictEqual(new Set(ids).size, ids.length, page + " sin ids duplicados");
