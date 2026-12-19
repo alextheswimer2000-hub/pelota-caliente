@@ -50,5 +50,5 @@ assert.ok(rewards.includes('if(!sessionKnown){button.disabled=true;button.textCo
   "ruleta en carga hasta conocer la sesión");
 assert.ok(rewards.includes("spin_community_daily_roulette"), "premio sigue decidiéndolo el servidor");
 
-assert.ok(/CACHE_NAME\s*=\s*"pelota-caliente-v34"/.test(read("sw.js")), "SW v34");
+assert.ok(Number((read("sw.js").match(/pelota-caliente-v(\d+)/) || [])[1]) >= 35, "SW v35 o posterior");
 console.log("basket-hub-ruleta-139.test.js OK");

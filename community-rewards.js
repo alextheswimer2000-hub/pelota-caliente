@@ -48,7 +48,9 @@
  function pointWheelAt(points,animate){
   const wheel=el("community-wheel");
   const index=PRIZES.indexOf(Number(points));
-  if(!wheel||index<0)return;
+  /* Premio fuera de la rueda (si el servidor añade uno nuevo): la
+     animación de espera se para igual, nunca gira para siempre. */
+  if(!wheel||index<0){if(wheel)wheel.classList.remove("is-waiting","is-spinning");return;}
   ensurePointer();
   const from=currentAngle(wheel);
   wheel.classList.remove("is-waiting","is-spinning");
@@ -92,10 +94,10 @@
    const reward=data.roulette_reward;
    pointWheelAt(data.roulette_points,false);
    if(reward)setText("community-roulette-result",(reward.emoji||"🎁")+" Ya has ganado "+(reward.label||data.roulette_points+" puntos")+".");
-  }
+  }else{usedToday=false;paintSpinButton();}
   window.dispatchEvent(new Event("pelota:refresh-points"));
  }
- async function claim(){
+ async function claim(retried=false){
   if(!client||!userId||claimBusy)return;
   const owner=userId;
   claimBusy=true;paintSpinButton();
@@ -104,7 +106,13 @@
    if(error)throw error;
    if(userId!==owner)return;
    updateClaim(data||{});
-  }catch(error){if(userId===owner)setStatus("No se pudo cargar tu recompensa diaria. Inténtalo de nuevo en un rato.",true);}
+  }catch(error){
+   if(userId!==owner)return;
+   /* Un fallo de red puntual no debe dejarte sin check-in: un
+      reintento automático a los 3 s, solo si sigue tu sesión. */
+   if(!retried){setStatus("Reintentando tu recompensa diaria…");window.setTimeout(()=>{if(userId===owner)claim(true);},3000);}
+   else setStatus("No se pudo cargar tu recompensa diaria. Inténtalo de nuevo en un rato.",true);
+  }
   finally{claimBusy=false;paintSpinButton();}
  }
  async function spin(){

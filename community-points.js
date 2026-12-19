@@ -20,7 +20,7 @@
   const client=window.__pcSupabaseClient||(window.__pcSupabaseClient=window.supabase.createClient(URL,KEY));
   let userId=null,lastActivity=Date.now(),busy=false,pendingRefresh=false,authSeen=false;
   const byId=id=>document.getElementById(id);
-  const paint=points=>{const el=byId("account-user-points");if(el)el.textContent=Number(points||0)+" PUNTOS";};
+  const paint=points=>{const el=byId("account-user-points");if(el)el.textContent=(Number(points||0)).toLocaleString("es-ES")+" PUNTOS";};
   function renderProgress(data={}){
    const points=Math.max(0,Number(data.points)||0);
    const current=[...LEVELS].reverse().find(level=>points>=level.min)||LEVELS[0];
@@ -62,7 +62,7 @@
     renderProgress(data||{});
     if(Number(data?.awarded)>0){
      const el=byId("account-user-points");
-     if(el){el.textContent="+"+data.awarded+" · "+data.points+" PUNTOS";el.classList.remove("point-earned");void el.offsetWidth;el.classList.add("point-earned");window.setTimeout(()=>{if(userId===owner)paint(data.points);},2200);}
+     if(el){el.textContent="+"+data.awarded+" · "+(Number(data.points)||0).toLocaleString("es-ES")+" PUNTOS";el.classList.remove("point-earned");void el.offsetWidth;el.classList.add("point-earned");window.setTimeout(()=>{if(userId===owner)paint(data.points);},2200);}
     }
    }catch(error){console.warn("Puntos de comunidad:",error.message)}
    finally{busy=false;if(pendingRefresh){pendingRefresh=false;heartbeat(true);}}
@@ -72,7 +72,10 @@
   window.__pcRefreshPoints=()=>{if(userId)heartbeat(true);};
   window.addEventListener("pelota:refresh-points",()=>window.__pcRefreshPoints?.());
   ["pointerdown","keydown","scroll","touchstart"].forEach(name=>document.addEventListener(name,()=>{lastActivity=Date.now();},{passive:true}));
-  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")lastActivity=Date.now();});
+  /* Al volver a la pestaña o recuperar la conexión, el monedero se
+     pone al día ya en vez de esperar al intervalo de 60 s. */
+  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){lastActivity=Date.now();heartbeat();}});
+  window.addEventListener("online",()=>heartbeat(true));
   client.auth.getSession().then(({data})=>{if(authSeen)return;userId=data.session?.user?.id||null;if(userId){lastActivity=Date.now();heartbeat();}else renderProgress({});});
   client.auth.onAuthStateChange((_event,session)=>{const next=session?.user?.id||null;if(authSeen&&next===userId)return;authSeen=true;userId=next;if(userId){lastActivity=Date.now();heartbeat();}else{paint(0);renderProgress({});}});
   window.setInterval(heartbeat,60000);

@@ -59,7 +59,8 @@
   panel.setAttribute("aria-label", "Agente IA de Pelota Caliente");
   panel.innerHTML =
     '<header class="pc-ia-head"><div><strong>Agente IA</strong><small>Fútbol con datos de Pelota Caliente</small></div>' +
-    '<button type="button" class="pc-ia-close" aria-label="Cerrar el agente IA">×</button></header>' +
+    '<span class="pc-ia-head-actions"><button type="button" class="pc-ia-clear" aria-label="Nueva conversación" title="Nueva conversación">↻</button>' +
+    '<button type="button" class="pc-ia-close" aria-label="Cerrar el agente IA">×</button></span></header>' +
     '<div class="pc-ia-msgs" aria-live="polite"></div>' +
     '<div class="pc-ia-chips">' +
     chipsForPage()
@@ -68,7 +69,7 @@
     '<form class="pc-ia-form"><input class="pc-ia-input" type="text" maxlength="600" ' +
     'placeholder="Pregunta de fútbol…" aria-label="Tu pregunta para el agente IA" autocomplete="off">' +
     '<button type="submit" class="pc-ia-send">Enviar</button></form>' +
-    '<p class="pc-ia-note">La IA puede fallar: contrasta resultados y horarios en Marcadores.</p>';
+    '<p class="pc-ia-note"><span>La IA puede fallar: contrasta resultados y horarios en Marcadores.</span><span class="pc-ia-count" aria-hidden="true"></span></p>';
 
   document.body.appendChild(btn);
   document.body.appendChild(panel);
@@ -77,6 +78,8 @@
   var input = panel.querySelector(".pc-ia-input");
   var form = panel.querySelector(".pc-ia-form");
   var send = panel.querySelector(".pc-ia-send");
+  var clearBtn = panel.querySelector(".pc-ia-clear");
+  var count = panel.querySelector(".pc-ia-count");
 
   function addMsg(text, who) {
     var div = document.createElement("div");
@@ -87,7 +90,8 @@
     return div;
   }
 
-  addMsg("¡Hola! Soy el agente IA de Pelota Caliente. Pregúntame por partidos, clasificaciones, fichajes, tu Fantasy o la porra.", "bot");
+  var GREETING = "¡Hola! Soy el agente IA de Pelota Caliente. Pregúntame por partidos, clasificaciones, fichajes, tu Fantasy o la porra.";
+  addMsg(GREETING, "bot");
 
   /* Precalienta la Edge Function (isolate + datos) para que la primera
      pregunta no pague el arranque en frío, pero solo con intencion de
@@ -121,6 +125,22 @@
   panel.querySelectorAll(".pc-ia-chip").forEach(function (chip) {
     chip.addEventListener("click", function () { ask(chip.textContent); });
   });
+  /* Nueva conversación: historial y burbujas fuera, sin recargar.
+     Durante una respuesta no se puede (el botón va deshabilitado). */
+  clearBtn.addEventListener("click", function () {
+    if (busy) return;
+    history = [];
+    msgs.innerHTML = "";
+    addMsg(GREETING, "bot");
+    input.value = "";
+    updateCount();
+    input.focus({ preventScroll: true });
+  });
+  function updateCount() {
+    var left = 600 - input.value.length;
+    count.textContent = left <= 100 ? "Te quedan " + left + " caracteres" : "";
+  }
+  input.addEventListener("input", updateCount);
 
   /* Reintentar sin reescribir ni duplicar tu mensaje en el chat. */
   function addRetry(bubble, question) {
@@ -137,6 +157,33 @@
     bubble.appendChild(retry);
   }
 
+  /* Copiar la respuesta para pegarla donde quieras (grupo, notas…). */
+  function addCopy(bubble, answer) {
+    var copy = document.createElement("button");
+    copy.type = "button";
+    copy.className = "pc-ia-chip pc-ia-copy";
+    copy.textContent = "Copiar respuesta";
+    copy.style.display = "block";
+    copy.style.marginTop = "8px";
+    copy.addEventListener("click", function () {
+      function done() {
+        copy.textContent = "¡Copiada! ✓";
+        setTimeout(function () { copy.textContent = "Copiar respuesta"; }, 2000);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(answer).then(done).catch(function () {});
+      } else {
+        var ta = document.createElement("textarea");
+        ta.value = answer;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); done(); } catch (e) { /* sin portapapeles */ }
+        ta.remove();
+      }
+    });
+    bubble.appendChild(copy);
+  }
+
   function ask(question, isRetry) {
     question = (question || "").trim();
     if (!question || busy) return;
@@ -144,6 +191,7 @@
        duplicaría la pareja pregunta/respuesta en el historial. */
     panel.querySelectorAll(".pc-ia-retry").forEach(function (b) { b.remove(); });
     busy = true;
+    clearBtn.disabled = true;
     send.disabled = false;
     send.textContent = "Parar";
     send.setAttribute("aria-label", "Parar la respuesta del agente IA");
@@ -173,6 +221,7 @@
       if (ok) {
         history.push({ role: "user", content: question }, { role: "assistant", content: answer.slice(0, 600) });
         history = history.slice(-8);
+        addCopy(thinking, answer);
       } else {
         addRetry(thinking, question);
       }
@@ -206,7 +255,11 @@
         function pump() {
           return reader.read().then(function (res) {
             if (res.done) {
-              finish(streamError || (text ? cleanAnswer(text) : "El agente no ha podido responder ahora."),
+              /* Si el stream se corta a mitad, lo ya recibido no se
+                 pierde: se enseña con el aviso y botón de reintento. */
+              finish(streamError
+                ? (text ? cleanAnswer(text) + "\n(" + streamError + ")" : streamError)
+                : (text ? cleanAnswer(text) : "El agente no ha podido responder ahora."),
                 !streamError && !!text);
               return;
             }
@@ -248,6 +301,7 @@
       .finally(function () {
         if (timer) clearTimeout(timer);
         busy = false;
+        clearBtn.disabled = false;
         stopCurrent = null;
         send.disabled = false;
         send.textContent = "Enviar";
@@ -264,6 +318,7 @@
     var q = input.value.trim();
     if (!q) return;
     input.value = "";
+    updateCount();
     ask(q);
   });
 })();
