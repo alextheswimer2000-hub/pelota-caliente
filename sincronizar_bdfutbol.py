@@ -744,7 +744,7 @@ def main():
         "errores": errors,
         "partidos": rows,
     }
-    output_path.write_text(json.dumps(output, ensure_ascii=False, indent=2), encoding="utf-8")
+    output_path.write_text(json.dumps(output, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"BDFutbol: {len(rows)} partidos; {calls} peticiones; {len(successful)} competiciones.")
     print(f"DIAGNÓSTICO RFEF: {DIAGNOSTICS}")
     if not hubo_datos:

@@ -12,6 +12,10 @@ ok(/pointer:coarse[\s\S]*min-height:44px/.test(css), 'accesibilidad.css: faltan 
 ok(/max-width:820px[\s\S]*font-size:16px!important/.test(css), 'accesibilidad.css: faltan inputs 16px anti-zoom iOS');
 ok(/\.pc-skip/.test(css) && /\.skip-link/.test(css), 'accesibilidad.css: faltan estilos de enlace de salto');
 
+ok(/\[class\*="eyebrow"\][\s\S]*font-size:11px!important/.test(css), 'accesibilidad.css: faltan suelos de etiqueta 11px');
+ok(/\.tag,\.market-chip[\s\S]*font-size:10px!important/.test(css), 'accesibilidad.css: faltan suelos de etiqueta 10px');
+ok(/^th\{font-size:11px!important\}/m.test(css), 'accesibilidad.css: falta suelo th 11px en cualquier ancho');
+
 const paginas = fs.readdirSync(root).filter(f => f.endsWith('.html'));
 ok(paginas.length >= 20, 'se esperaban al menos 20 páginas HTML');
 for (const f of paginas) {
