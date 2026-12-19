@@ -15,11 +15,12 @@
   function chipsForPage() {
     var page = location.pathname.split("/").pop() || "index.html";
     /* En portada, si vienes al apartado de baloncesto (#acb/#nba/
-       #baloncesto), las sugerencias son de baloncesto, no de fútbol. */
+       #euroliga/#baloncesto), las sugerencias son de baloncesto. */
     if ((page === "index.html" || page === "") &&
-        ["#acb", "#nba", "#baloncesto"].indexOf(location.hash) >= 0) {
+        ["#acb", "#nba", "#euroliga", "#baloncesto"].indexOf(location.hash) >= 0) {
       return ["¿Qué noticias hay de la Liga ACB?", "¿Qué noticias hay de la NBA?",
-        "¿Qué hay en directo ahora?", "¿Qué partidos hay hoy?"];
+        "¿Qué noticias hay de la Euroliga?", "¿Qué hay en directo ahora?",
+        "¿Qué partidos hay hoy?"];
     }
     var byPage = {
       "fantasy.html": ["Consejo para mi Fantasy", "¿Qué partidos hay hoy?", "¿Cómo va LaLiga?", "¿Quién va líder?"],

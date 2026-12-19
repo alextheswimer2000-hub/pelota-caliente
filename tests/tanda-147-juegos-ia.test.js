@@ -9,7 +9,7 @@ const read = (n) => fs.readFileSync(path.join(root, n), "utf8");
 
 // Agente IA cliente: chips de baloncesto en su apartado y en Basket Arena
 const agente = read("agente-ia.js");
-assert.ok(agente.includes('"#acb", "#nba", "#baloncesto"'), "chips según apartado");
+assert.ok(agente.includes('"#acb", "#nba", "#euroliga", "#baloncesto"'), "chips según apartado");
 assert.ok(agente.includes("¿Qué noticias hay de la Liga ACB?"), "chip ACB");
 assert.ok(agente.includes("¿Qué noticias hay de la NBA?"), "chip NBA");
 assert.ok(agente.includes("Pregunta de fútbol o baloncesto"), "placeholder deporte");

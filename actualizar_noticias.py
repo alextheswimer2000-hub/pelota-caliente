@@ -64,6 +64,10 @@ FUENTES = [
     {"medio":"MARCA · ACB","url":"https://news.google.com/rss/search?q=site%3Amarca.com%2Fbaloncesto%2Facb&hl=es&gl=ES&ceid=ES%3Aes","categoria":"acb"},
     {"medio":"AS · ACB","url":"https://news.google.com/rss/search?q=site%3Aas.com%2Fbaloncesto%2Facb&hl=es&gl=ES&ceid=ES%3Aes","categoria":"acb"},
     {"medio":"Mundo Deportivo · ACB","url":"https://news.google.com/rss/search?q=site%3Amundodeportivo.com%2Fbaloncesto%2Facb&hl=es&gl=ES&ceid=ES%3Aes","categoria":"acb"},
+    {"medio":"MARCA · Euroliga","url":"https://news.google.com/rss/search?q=site%3Amarca.com%2Fbaloncesto%2Feuroliga&hl=es&gl=ES&ceid=ES%3Aes","categoria":"euroliga"},
+    {"medio":"AS · Euroliga","url":"https://news.google.com/rss/search?q=site%3Aas.com%2Fbaloncesto%2Feuroliga&hl=es&gl=ES&ceid=ES%3Aes","categoria":"euroliga"},
+    {"medio":"Mundo Deportivo · Euroliga","url":"https://news.google.com/rss/search?q=site%3Amundodeportivo.com%2Fbaloncesto%2Feuroliga&hl=es&gl=ES&ceid=ES%3Aes","categoria":"euroliga"},
+    {"medio":"Eurohoops · Euroliga","url":"https://news.google.com/rss/search?q=site%3Aeurohoops.net%2Fes%2Feuroleague&hl=es&gl=ES&ceid=ES%3Aes","categoria":"euroliga"},
     {"medio":"ESPN Deportes","url":"https://news.google.com/rss/search?q=site%3Aespndeportes.espn.com&hl=es&gl=ES&ceid=ES%3Aes","categoria":"deportes"},
     {"medio":"Olé","url":"https://www.ole.com.ar/rss/ultimas-noticias/","categoria":"argentina"},
     {"medio":"Liga MX","url":"https://e00-us-marca.uecdn.es/rss/soccer/liga-mx.xml","categoria":"ligamx"},
@@ -604,7 +608,7 @@ def clasificar_deporte(medio, titulo, enlace, categoria_base):
     for deporte, patrones in reglas:
         if any(re.search(patron, texto) for patron in patrones):
             return deporte
-    if categoria_base in ("nba", "acb"):
+    if categoria_base in ("nba", "acb", "euroliga"):
         return "baloncesto"
     if categoria_base == "baloncesto":
         return "baloncesto"
@@ -629,13 +633,17 @@ def clasificar(medio, titulo, enlace, categoria_base):
     # «fichajes», así que la portada (que separa Baloncesto y NBA) no los
     # encontraba nunca en su sección.
     if deporte_detectado == "baloncesto":
-        # Apartados distintos NBA y Liga ACB: la categoría de la fuente
-        # manda; sin ella, «NBA» en el titular gana a una mención pasada
-        # a la ACB (Doncic) y ACB/Liga Endesa marca la liga española.
-        if categoria_base == "acb":
-            return "acb"
-        if categoria_base == "nba" or re.search(r"\bnba\b", texto):
+        # Apartados distintos NBA, Liga ACB y Euroliga: la categoría de
+        # la fuente manda; sin ella, «NBA» en el titular gana a una
+        # mención pasada a la ACB/Euroliga (Doncic), Euroliga/EuroLeague
+        # marca la competición europea (también por la URL de Eurohoops)
+        # y ACB/Liga Endesa marca la liga española.
+        if categoria_base in ("acb", "nba", "euroliga"):
+            return categoria_base
+        if re.search(r"\bnba\b", texto):
             return "nba"
+        if re.search(r"euroliga|euroleague", texto):
+            return "euroliga"
         if re.search(r"\bacb\b|liga endesa", texto):
             return "acb"
         return "baloncesto"
@@ -687,16 +695,21 @@ def _es_acb(noticia):
     return str(noticia.get("competicion", "")).lower() == "acb"
 
 
+def _es_euroliga(noticia):
+    return str(noticia.get("competicion", "")).lower() == "euroliga"
+
+
 def _es_baloncesto_sin_nba(noticia):
-    if _es_nba(noticia) or _es_acb(noticia):
+    if _es_nba(noticia) or _es_acb(noticia) or _es_euroliga(noticia):
         return False
     return (str(noticia.get("deporte", "")).lower() == "baloncesto"
             or str(noticia.get("competicion", "")).lower() == "baloncesto")
 
 
 def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
-                             cupo_nba=6, cupo_acb=6):
-    """Top cronológico con hueco garantizado para Baloncesto, NBA y ACB.
+                             cupo_nba=6, cupo_acb=6, cupo_euroliga=6):
+    """Top cronológico con hueco garantizado para Baloncesto, NBA, ACB
+    y Euroliga (cada apartado con su cupo propio de 6).
 
     La lista llega ordenada por fecha descendente. El top-100 puramente
     cronológico abarca apenas unas horas de fútbol (2026-12-19: de 15:53
@@ -719,6 +732,7 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
                                         "mundo deportivo", "gigantes"))
     orden_cupo = sorted(noticias, key=lambda n: 0 if _en_espanol(n) else 1)
     for predicado, cupo in ((_es_baloncesto_sin_nba, cupo_baloncesto),
+                            (_es_euroliga, cupo_euroliga),
                             (_es_nba, cupo_nba), (_es_acb, cupo_acb)):
         tomadas = 0
         for noticia in orden_cupo:
