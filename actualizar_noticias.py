@@ -324,6 +324,34 @@ def motivo_no_resumible(enlace, titulo):
                                    "cómo queda la clasificación",
                                    "como queda la clasificacion")):
         return "pagina_de_datos"
+
+    # Página-sección paginada («Euroleague», eurohoops.net/es/
+    # euroleague-es/page/1437/, 2026-12-19 23:07 CET): el RSS la
+    # colaba como noticia de Euroliga y el generador le pegó el
+    # resumen de otra pieza (Abalde). Una URL /page/N/ es un
+    # listado, nunca un artículo.
+    # Sin re: esta función se extrae suelta en tests (espejo).
+    _partes = enlace.split("/")
+    if any(p in ("page", "pagina") and i + 1 < len(_partes)
+           and _partes[i + 1].split("?")[0].isdigit()
+           for i, p in enumerate(_partes)):
+        return "pagina_de_datos"
+    # Página de servicio de jornada («Jornada 17 de la Liga:
+    # horarios, resultados de los partidos y resumen», EL PAÍS
+    # 2026-12-19): se actualiza en vivo, el resumen generado
+    # caduca en horas y llegó a afirmar resultados contrarios.
+    if "horarios, resultados" in titulo or \
+            "horarios y resultados" in titulo or \
+            "resultados y horarios" in titulo:
+        return "pagina_de_datos"
+    # Índice genérico de partido («Noticias Barcelona - Real
+    # Sociedad: La Liga - Fútbol», Eurosport vía Google,
+    # 2026-12-19): sin foto ni resumen posibles ocupaba hueco
+    # de LaLiga. «Noticias del Barça: ...» sí puede ser noticia.
+    _t = titulo.lstrip()
+    if _t.startswith("noticias ") and " - " in _t and \
+            ":" in _t.split(" - ", 1)[1]:
+        return "pagina_de_datos"
     if "estadísticas de goles" in titulo or \
             "estadisticas de goles" in titulo:
         if any(x in titulo for x in ("ambos anotan", "arco en cero",
@@ -359,6 +387,33 @@ def motivo_no_resumible(enlace, titulo):
         return "directo_en_vivo"
     return ""
 
+
+
+def resumen_es_previa_caducada(titulo, resumen):
+    """Resumen de previa bajo un titular que ya trae el resultado.
+
+    «Barcelona 3-0 Real Sociedad: resumen, goles y resultado» salió
+    con «El Barcelona de Flick recibe hoy a la Real Sociedad...»
+    (2026-12-19 23:42 CET): el directo de AS se resumió antes del
+    partido y el resumen se reutilizaba por URL para siempre.
+    Solo cae si el titular anuncia marcador/crónica final Y el
+    resumen habla en clave de previa; una previa legítima (titular
+    sin resultado) no se toca.
+    """
+    titulo = (titulo or "").lower()
+    resumen = (resumen or "").lower()
+    if not resumen:
+        return False
+    titular_final = bool(
+        re.search(r"\b\d{1,3}\s*[-–]\s*\d{1,3}\b", titulo)
+        or "resumen, goles" in titulo or "resumen y goles" in titulo)
+    if not titular_final:
+        return False
+    return any(x in resumen for x in (
+        "recibe hoy", "recibirá", "se enfrenta hoy", "se enfrentará",
+        "buscará", "intentará", "llega a la cita", "antes del partido",
+        "en la previa", "previa del partido", "esta noche se",
+        "hoy a las", "quiere igualar su", "con la intención de igualar"))
 
 # Directos y vídeos del mismo partido en varios medios (2026-12-19:
 # Liverpool-Tottenham x3, Milan-Como x3, Burgos-Girona x2...) ocupaban
@@ -467,6 +522,68 @@ def deduplicar_directos(noticias):
     return resultado, len(descartar)
 
 
+
+_TOKENS_RUIDO_TITULO = {
+    "el", "la", "los", "las", "de", "del", "en", "y", "a", "con",
+    "por", "para", "un", "una", "su", "se", "que", "es", "al", "lo",
+    "como", "tras", "ante", "desde", "hasta", "este", "esta",
+}
+
+
+def _tokens_titulo(titulo):
+    texto = unicodedata.normalize("NFKD", (titulo or "").lower())
+    texto = "".join(c for c in texto if not unicodedata.combining(c))
+    return {w for w in re.findall(r"[a-z0-9]+", texto)
+            if len(w) > 2 and w not in _TOKENS_RUIDO_TITULO}
+
+
+def deduplicar_casi_identicas(noticias, umbral=0.75, horas=48):
+    """Quita la misma noticia contada con titular casi idéntico.
+
+    El dedup exacto dejaba pasar «El Unicaja iguala el récord
+    histórico de triples en la Liga Endesa» + «El Unicaja iguala
+    el récord de triples de la Liga Endesa» y «Chacho Coudet,
+    nuevo entrenador del Elche» + «Coudet, nuevo entrenador del
+    Elche» en el mismo top-100 (2026-12-19 23:5x CET): dos huecos
+    para un hecho. Jaccard de tokens >= 0,75 en 48 h; se queda la
+    tarjeta con resumen, luego foto, luego la más reciente. El
+    «1x1» de cada equipo no cae: son piezas distintas aunque
+    compartan tokens («1x1 del Barça ante la Real» / «1x1 de la
+    Real ante el Barça»).
+    """
+    descartar = set()
+    tokens = [_tokens_titulo(n.get("titulo")) for n in noticias]
+    fechas = []
+    for n in noticias:
+        try:
+            fechas.append(datetime.fromisoformat(
+                str(n.get("fecha", "")).replace("Z", "+00:00")))
+        except ValueError:
+            fechas.append(None)
+    for i in range(len(noticias)):
+        if i in descartar or not tokens[i]:
+            continue
+        for j in range(i + 1, len(noticias)):
+            if j in descartar or not tokens[j]:
+                continue
+            if "1x1" in (noticias[i].get("titulo") or "") and \
+                    "1x1" in (noticias[j].get("titulo") or ""):
+                continue
+            if fechas[i] and fechas[j] and abs(
+                    (fechas[i] - fechas[j]).total_seconds()) > horas * 3600:
+                continue
+            union = tokens[i] | tokens[j]
+            if not union or len(tokens[i] & tokens[j]) / len(union) < umbral:
+                continue
+            mejor = max((i, j), key=lambda k: (
+                bool(noticias[k].get("resumen_propio")),
+                bool(noticias[k].get("imagen")), -k))
+            descartar.add(j if mejor == i else i)
+            if mejor == j:
+                break
+    resultado = [n for k, n in enumerate(noticias) if k not in descartar]
+    return resultado, len(descartar)
+
 def titulo_es_pagina_partido(titulo):
     """Páginas de partido de ACB.com («Unicaja vs Asisa Joventut Dec 19,
     2026» y su gemela «19 dic 2026»): no son noticias, no traen foto ni
@@ -510,6 +627,19 @@ def titulo_es_pagina_datos(titulo, enlace=""):
     enlace = (enlace or "").lower()
     if "/standings/" in enlace:
         return True
+    # Listado paginado de sección («Euroleague» de Eurohoops,
+    # /page/1437/), servicio de jornada («horarios, resultados
+    # de los partidos») e índice genérico («Noticias X - Y: ...»):
+    # ver motivo_no_resumible; aquí se descartan en la ingesta
+    # para que no ocupen hueco del top-100.
+    if re.search(r"/(page|pagina)/\d+/?($|\?)", enlace):
+        return True
+    if any(x in texto for x in ("horarios, resultados",
+                                 "horarios y resultados",
+                                 "resultados y horarios")):
+        return True
+    if re.match(r"noticias\s+.+\s-\s.+:", texto):
+        return True
     if any(x in texto for x in ("tabla de posiciones",
                                  "clasificación y puntos",
                                  "clasificacion y puntos",
@@ -541,7 +671,14 @@ def titulo_es_generico(titulo):
         "premier league", "nba", "football", "basketball",
         "fútbol", "futbol", "baloncesto", "deportes",
         "últimas noticias", "ultimas noticias", "latest news",
-        "home", "portada", "noticias"
+        "home", "portada", "noticias",
+        # «Euroleague» (10 letras) escapaba al corte de longitud
+        # y entró como noticia con resumen de otra pieza.
+        "euroleague", "euroliga", "champions league",
+        "uefa champions league", "europa league",
+        "conference league", "la liga", "laliga", "liga endesa",
+        "serie a", "bundesliga", "ligue 1", "liga mx",
+        "copa del rey", "mercado de fichajes", "fichajes"
     }
     return texto in titulos_genericos or len(texto) < 9
 
@@ -1716,6 +1853,10 @@ for candidata in ordenar_candidatas(candidatas):
 
     titular = titular_breve(titulo_sin_medio)
     resumen_propio = resumenes_aprobados.get(enlace_original) or resumenes_editoriales_anteriores.get(enlace_original)
+    if resumen_es_previa_caducada(titular, resumen_propio):
+        # Previa caducada reutilizada por URL: fuera, que el
+        # generador redacte la crónica con el resultado.
+        resumen_propio = None
 
     competicion_noticia = clasificar(
         medio, titular, enlace_original, fuente["categoria"])
@@ -1827,6 +1968,10 @@ def dentro_del_periodo(noticia):
 noticias = [noticia for noticia in noticias if dentro_del_periodo(noticia)]
 noticias.sort(key=lambda noticia: noticia["fecha"], reverse=True)
 noticias, directos_duplicados_descartados = deduplicar_directos(noticias)
+noticias, casi_identicas_descartadas = deduplicar_casi_identicas(noticias)
+if casi_identicas_descartadas:
+    print(f"Noticias casi idénticas descartadas: "
+          f"{casi_identicas_descartadas}")
 if directos_duplicados_descartados:
     print(f"Directos/vídeos duplicados del mismo partido descartados: "
           f"{directos_duplicados_descartados}")
@@ -1910,6 +2055,7 @@ datos = {
     },
     "duplicados_descartados": descartadas_duplicadas,
     "directos_duplicados_descartados": directos_duplicados_descartados,
+    "casi_identicas_descartadas": casi_identicas_descartadas,
     "sin_fecha_descartadas": descartadas_sin_fecha,
     "fuentes": estadisticas,
     "incidencias_activas": incidencias_activas,
