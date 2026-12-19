@@ -293,6 +293,29 @@ def supabase_request(table: str, method: str = "GET", params: dict[str, str] | N
     return response.json()
 
 
+def supabase_upsert_rows(table: str, rows: list[dict[str, Any]],
+                         on_conflict: str, batch_size: int = 100) -> None:
+    """Upsert por lotes agrupando filas con las mismas claves.
+
+    PostgREST rechaza un lote con claves distintas entre objetos
+    (PGRST102 "All object keys must match"). Pasó el 2026-12-19: el pool
+    por cupo de posición trajo jugadores sin club conocido, su fila no
+    llevaba `club_name` y el upsert de `players` tumbó 7 de 9
+    competiciones. Agrupar por claves evita el rechazo sin pisar con
+    null el club ya guardado de quien no trae club en esta pasada.
+    """
+    groups: dict[tuple[str, ...], list[dict[str, Any]]] = {}
+    for row in rows:
+        groups.setdefault(tuple(sorted(row)), []).append(row)
+    for group in groups.values():
+        for start in range(0, len(group), batch_size):
+            supabase_request(
+                table, "POST", {"on_conflict": on_conflict},
+                group[start:start + batch_size],
+                "resolution=merge-duplicates,return=minimal",
+            )
+
+
 def normalize_position(value: Any) -> str | None:
     if isinstance(value, dict):
         value = value.get("name") or value.get("label") or value.get("value") or value.get("display_name") or value.get("id")
@@ -1115,9 +1138,8 @@ def sync_competition(slug: str, catalogue: list[dict[str, Any]], today: str) -> 
         raise RuntimeError(f"Solo se han podido validar {len(player_rows)} jugadores de {slug}; no se publicará un mercado incompleto.")
 
     # Primero upsert de jugadores y después resolvemos sus UUID internos.
-    for start in range(0, len(player_rows), 100):
-        supabase_request("players", "POST", {"on_conflict": "provider,provider_player_id"},
-                         player_rows[start:start + 100], "resolution=merge-duplicates,return=minimal")
+    # Agrupado por claves: hay filas sin club_name (ver supabase_upsert_rows).
+    supabase_upsert_rows("players", player_rows, "provider,provider_player_id")
     provider_ids = sorted(
         {p["provider_player_id"] for p in player_rows}
         | {p["provider_player_id"] for p in match_points_pending}
