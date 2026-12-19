@@ -1046,7 +1046,7 @@
     }
   ],
   "progreso_revision": {
-    "ultima_url_revisada": "https://www.bbc.co.uk/sport/football/articles/ckq6e6jmd102o?at_medium=RSS&at_campaign=rss",
+    "ultima_url_revisada": "https://www.sport.es/es/noticias/barca/once-fc-barcelona-real-sociedad-137674770",
     "fallos": {
       "https://as.com/futbol/primera/las-polemicas-de-la-jornada-17-de-laliga-ea-sports-penaltis-expulsiones-y-jugadas-controvertidas-f202612-n/": {
         "intentos": 2,
@@ -1138,13 +1138,21 @@
         "ultimo": "2026-12-19T18:51:04.983092+00:00",
         "motivo": "http_fuente",
         "detalle": "HTTP 403"
+      },
+      "https://www.sport.es/es/noticias/barca/once-fc-barcelona-real-sociedad-137674770": {
+        "intentos": 1,
+        "ultimo": "2026-12-19T19:00:19.500609+00:00",
+        "motivo": "http_fuente",
+        "detalle": "HTTP 403"
       }
     },
     "ultima_ejecucion": {
-      "fecha": "2026-12-19T18:56:38.399424+00:00",
+      "fecha": "2026-12-19T19:00:20.791070+00:00",
       "revisados": 1,
-      "generados": 1,
-      "descartes": {},
+      "generados": 0,
+      "descartes": {
+        "http_fuente": 1
+      },
       "en_espera_omitidos": 16,
       "segunda_pasada": {
         "revisados": 0,
@@ -1155,7 +1163,14 @@
         "revisados": 0,
         "generados": 0
       },
-      "imagenes_nuevas": 0
+      "imagenes_nuevas": 9,
+      "imagenes_revisadas": 10
+    },
+    "fallos_imagen": {
+      "https://www.sport.es/es/noticias/barca/once-fc-barcelona-real-sociedad-137674770": {
+        "intentos": 1,
+        "ultimo": "2026-12-19T19:00:20.791013+00:00"
+      }
     }
   }
 }
