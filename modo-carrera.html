@@ -3353,7 +3353,7 @@ sync();})();
  var btn=document.getElementById("pcDrawerBtn"),drawer=document.getElementById("pcDrawer"),back=document.getElementById("pcDrawerBackdrop");
  function toggle(open){drawer.classList.toggle("open",open);back.classList.toggle("open",open);}
  btn.addEventListener("click",function(){toggle(true)});
- back.addEventListener("click",function(){toggle(false)});
+ back.addEventListener("click",function(){toggle(false)});document.addEventListener("keydown",function(e){if(e.key==="Escape")toggle(false)});
  drawer.addEventListener("click",function(e){
   var b=e.target.closest("[data-pc-drawer-tab]");if(!b)return;
   drawer.querySelectorAll("button").forEach(function(x){x.classList.toggle("active",x===b)});
