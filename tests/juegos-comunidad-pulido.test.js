@@ -44,6 +44,6 @@ assert.ok(basket.includes("$('login').disabled=true"), "basket: login sin doble 
 assert.ok(basket.includes("includes('@')"), "basket no muestra el correo como nombre");
 assert.ok(basket.includes('aria-label="Correo electrónico"'), "basket: campos etiquetados");
 
-assert.ok(read("sw.js").includes('CACHE_NAME="pelota-caliente-v21"'), "caché renovada");
+assert.ok(read("sw.js").includes('CACHE_NAME = "pelota-caliente-v24"'), "caché renovada");
 
 console.log("juegos-comunidad-pulido.test.js OK");
