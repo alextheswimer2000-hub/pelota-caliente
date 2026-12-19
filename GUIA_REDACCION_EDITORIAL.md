@@ -42,3 +42,29 @@ Publicar resúmenes propios de 2–3 frases, redactados en español y basados en
 - Suelo por ejecución en el script: hasta 16 artículos revisados y 10 resúmenes nuevos, priorizando las noticias más recientes con enlace directo. Vídeos, directos en vivo y enlaces indirectos de Google News no consumen hueco.
 - Objetivo de cobertura: que cada noticia visible tenga resumen propio; las que el medio bloquea o no aporta texto suficiente quedan pendientes y se reintentan en ejecuciones siguientes, nunca se inventa el resumen.
 - Revisión humana diaria recomendada: mirar `total_con_resumen_propio`/`pendientes_de_resumen` en `noticias.json` y completar a mano desde `cola_editorial.json` las destacadas que la IA no pudo leer.
+
+## Pipeline v2 (2026-12-19, tras PR #101)
+
+- Cobertura al arrancar el frente: 36/100, subiendo a 46/100 en la
+  ejecución de las 12:35 UTC. El cuello de botella no era la cuota de
+  IA: era el lote fijo de 16 artículos (si 10 fallaban, solo salían 6
+  resúmenes) y reintentar siempre los mismos medios que bloquean.
+- Ahora se escanea hasta generar la cuota (10) o 40 intentos / 8 min,
+  con memoria de fallos por URL en `progreso_revision.fallos` (espera
+  3-24 h según motivo) y guardado incremental atómico tras cada
+  resumen.
+- Validación programática antes de publicar: longitud, cierre, sin
+  copia literal (8 palabras seguidas del original) y sin cifras que no
+  aparezcan en titular/texto original; un reintento guiado por el
+  motivo. Un 429 de la fuente ya no se confunde con cuota de IA.
+- Extracción: párrafos sin ruido (cookies/suscripciones), JSON-LD y
+  JSON incrustado, y versión AMP del mismo artículo si el texto es
+  insuficiente.
+- Diagnóstico honesto en `noticias.json.diagnostico_resumenes`:
+  pendientes resumibles frente a no resumibles automáticos (directos
+  en vivo, vídeos/galerías, enlaces indirectos de Google News,
+  páginas de datos). Esos últimos no reciben resumen inventado; la
+  cobertura realista se mide sobre los resumibles.
+- El recolector deduplica tras resolver Google News (enlace canónico
+  sin parámetros de seguimiento y titular sin sufijo del medio): el
+  mismo artículo ya no entra dos veces dejando una copia sin resumen.

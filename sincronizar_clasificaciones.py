@@ -3,9 +3,17 @@
 
 PitchAPI no ofrece un endpoint de tablas: las posiciones se calculan aquí
 desde los partidos finalizados. No se fabrican resultados ni puntos.
+
+Primera/Segunda RFEF: PitchAPI, Football-Data y SportAPI no cubren estas
+competiciones (SportAPI comprobado el 2026-12-19: de España solo trae
+LaLiga y LaLiga 2) y la cuota BDFutbol está agotada. Como respaldo sin
+cuota se leen las tablas de clasificación de Wikipedia (CC BY-SA, que
+cita a BeSoccer), validadas aritméticamente antes de publicar y sin
+pisar una tabla BDFutbol fresca. Ver RFEF_BDFUTBOL_RUNBOOK.md.
 """
 from __future__ import annotations
-import os, re, time
+import os, re, time, unicodedata
+from html.parser import HTMLParser
 from datetime import datetime, timezone
 from typing import Any
 import requests
@@ -115,7 +123,149 @@ def probe_logo_delivery(clubs:dict[str,dict[str,Any]])->None:
    print("PRUEBA ESCUDO:",club.get("name"),"ERROR",str(exc)[:180])
 
 
+
+
+# --- Respaldo RFEF sin cuota: tablas de Wikipedia validadas ---
+RFEF_WIKI=[
+ {"pagina":"Primera Federación {temporada}","grupos":2,"equipos":20,
+  "slugs":["primera-rfef-g1","primera-rfef-g2"],
+  "nombres":["Primera RFEF · Grupo 1","Primera RFEF · Grupo 2"]},
+ {"pagina":"Segunda Federación {temporada}","grupos":5,"equipos":18,
+  "slugs":[f"segunda-rfef-g{i}" for i in range(1,6)],
+  "nombres":[f"Segunda RFEF · Grupo {i}" for i in range(1,6)]},
+]
+
+class _TablasWiki(HTMLParser):
+ def __init__(self):
+  super().__init__(convert_charrefs=True)
+  self.tablas=[];self._tabla=None;self._fila=None;self._celda=None
+ def handle_starttag(self,tag,attrs):
+  if tag=="table": self._tabla=[]
+  elif tag=="tr" and self._tabla is not None: self._fila=[]
+  elif tag in ("td","th") and self._fila is not None: self._celda=[]
+ def handle_data(self,data):
+  if self._celda is not None: self._celda.append(data)
+ def handle_endtag(self,tag):
+  if tag in ("td","th") and self._celda is not None:
+   self._fila.append(re.sub(r"\s+"," ","".join(self._celda)).strip());self._celda=None
+  elif tag=="tr" and self._fila is not None:
+   if self._fila: self._tabla.append(self._fila)
+   self._fila=None
+  elif tag=="table" and self._tabla is not None:
+   self.tablas.append(self._tabla);self._tabla=None
+
+def _entero(texto):
+ limpio=str(texto or "").replace("−","-").replace("+","").strip()
+ m=re.search(r"-?\d+",limpio)
+ return int(m.group()) if m else None
+
+def _tablas_clasificacion(html,equipos):
+ parser=_TablasWiki();parser.feed(html)
+ tablas=[]
+ for tabla in parser.tablas:
+  if not tabla: continue
+  cabecera=" ".join(tabla[0]).lower()
+  if not ("equipo" in cabecera and "pts" in cabecera and "pj" in cabecera): continue
+  filas=[]
+  for fila in tabla[1:]:
+   if len(fila)<10: continue
+   pos,pts,pj,g,e,per,gf,gc,dif=(_entero(fila[i]) for i in (0,2,3,4,5,6,7,8,9))
+   nombre=re.sub(r"\s+"," ",fila[1]).strip(" *")
+   if None in (pos,pts,pj,g,e,per,gf,gc,dif) or not nombre: continue
+   # Validación aritmética: una tabla corrupta o a medio editar no se publica.
+   if pts!=3*g+e or pj!=g+e+per or dif!=gf-gc: continue
+   filas.append({"position":pos,"club_name":nombre,"points":pts,"played":pj,
+    "won":g,"drawn":e,"lost":per,"goals_for":gf,"goals_against":gc,
+    "goal_difference":dif})
+  if len(filas)==equipos and [f["position"] for f in filas]==list(range(1,equipos+1)) \
+     and all(filas[i]["points"]>=filas[i+1]["points"] for i in range(equipos-1)):
+   tablas.append(filas)
+ return tablas
+
+def _clave_club(nombre):
+ texto=unicodedata.normalize("NFKD",str(nombre or "").lower())
+ texto="".join(c for c in texto if not unicodedata.combining(c))
+ tokens=[x for x in re.findall(r"[a-z0-9]+",texto)
+         if x not in {"cd","ud","ad","sd","rc","cp","cf","fc","sc","rsd","club"}]
+ return tokens
+
+def _emparejar(nombre,existentes):
+ clave=_clave_club(nombre)
+ for fila in existentes:
+  if _clave_club(fila.get("club_name"))==clave: return fila
+ candidatos=[f for f in existentes
+  if set(_clave_club(f.get("club_name")))<=set(clave) or set(clave)<=set(_clave_club(f.get("club_name")))]
+ return candidatos[0] if len(candidatos)==1 else None
+
+def sincronizar_rfef_wikipedia():
+ ahora=datetime.now(timezone.utc)
+ inicio=ahora.year if ahora.month>=7 else ahora.year-1
+ temporada=f"{inicio}-{str(inicio+1)[-2:]}"
+ for comp in RFEF_WIKI:
+  pagina=comp["pagina"].format(temporada=temporada)
+  r=requests.get("https://es.wikipedia.org/w/api.php",params={
+   "action":"parse","page":pagina,"prop":"text","format":"json","formatversion":"2"},
+   headers={"User-Agent":"PelotaCalienteBot/1.0 (+https://alextheswimer2000-hub.github.io/pelota-caliente/)"},
+   timeout=35)
+  r.raise_for_status()
+  html=((r.json().get("parse") or {}).get("text") or "")
+  tablas=_tablas_clasificacion(html,comp["equipos"])
+  if len(tablas)!=comp["grupos"]:
+   print(f"RFEF Wikipedia: {pagina} devuelve {len(tablas)} tablas válidas "
+         f"(esperadas {comp['grupos']}); no se publica nada de esta competición.")
+   continue
+  for slug,nombre_comp,filas in zip(comp["slugs"],comp["nombres"],tablas):
+   existentes=sb("football_standings","GET",{
+    "select":"club_name,club_short_name,provider_club_id,logo_url,played,form,source,updated_at",
+    "competition_slug":f"eq.{slug}","season":f"eq.{temporada}"}) or []
+   jugados_wiki=sum(f["played"] for f in filas)
+   jugados_actual=sum(int(f.get("played") or 0) for f in existentes)
+   if existentes and jugados_wiki<jugados_actual:
+    print(f"RFEF {slug}: Wikipedia va por detrás ({jugados_wiki}<{jugados_actual} "
+          "partidos); se conserva la tabla actual.")
+    continue
+   # No pisar BDFutbol fresco con el mismo avance: es la fuente preferente.
+   fuentes={str(f.get("source") or "") for f in existentes}
+   if existentes and jugados_wiki==jugados_actual and any("BDFutbol" in f for f in fuentes):
+    try:
+     ultima=max(datetime.fromisoformat(str(f["updated_at"]).replace("Z","+00:00"))
+                for f in existentes if f.get("updated_at"))
+     if (ahora-ultima).total_seconds()<24*3600:
+      print(f"RFEF {slug}: BDFutbol fresco con el mismo avance; no se pisa.")
+      continue
+    except (TypeError,ValueError):
+     pass
+   filas_publicar=[]
+   for fila in filas:
+    previa=_emparejar(fila["club_name"],existentes)
+    filas_publicar.append({
+     "competition_slug":slug,"competition_name":nombre_comp,"season":temporada,
+     "position":fila["position"],
+     # Nombre/escudo previos si el club ya existía: no romper fichas ni logos.
+     "club_name":(previa or {}).get("club_name") or fila["club_name"],
+     "club_short_name":(previa or {}).get("club_short_name"),
+     "provider_club_id":(previa or {}).get("provider_club_id"),
+     "logo_url":(previa or {}).get("logo_url"),
+     "played":fila["played"],"won":fila["won"],"drawn":fila["drawn"],
+     "lost":fila["lost"],"goals_for":fila["goals_for"],
+     "goals_against":fila["goals_against"],
+     "goal_difference":fila["goal_difference"],"points":fila["points"],
+     "form":(previa or {}).get("form") or "",
+     "source":"Wikipedia (CC BY-SA) · tabla citada de BeSoccer; respaldo sin cuota BDFutbol",
+     "updated_at":ahora.isoformat()})
+   sb("football_standings","DELETE",{"competition_slug":f"eq.{slug}","season":f"eq.{temporada}"})
+   sb("football_standings","POST",{"on_conflict":"competition_slug,season,club_name"},
+      filas_publicar,"return=minimal")
+   print(f"RFEF {slug} {temporada}: {len(filas_publicar)} equipos desde Wikipedia "
+         f"({jugados_wiki} partidos acumulados).")
+
+
 def main()->None:
+ try:
+  sincronizar_rfef_wikipedia()
+ except Exception as exc:
+  # El respaldo RFEF nunca debe tumbar las clasificaciones PitchAPI.
+  print('RFEF Wikipedia no disponible; se conservan las tablas actuales:',str(exc)[:300])
  catalogue=rows(pitch("/leagues"),("leagues","items","results"))
  if not catalogue: raise RuntimeError("PitchAPI devolvió un catálogo vacío.")
  all_rows=[]
