@@ -1398,7 +1398,7 @@
     }
   ],
   "progreso_revision": {
-    "ultima_url_revisada": "https://www.sport.es/es/noticias/premier-league/victor-munoz-revoluciona-anfield-137673181",
+    "ultima_url_revisada": "https://primertiempo.co/futbol/america-y-nacional-fechas-y-horas-en-la-copa-libertadores-2027/",
     "fallos": {
       "https://www.mundodeportivo.com/futbol/laliga/20261219/1004265043/sevilla-racing-club-mejores-fotos-goleada-hispalense.html": {
         "intentos": 2,
@@ -1510,16 +1510,23 @@
         "motivo": "http_fuente",
         "via": 2,
         "detalle": "HTTP 403"
+      },
+      "https://primertiempo.co/futbol/america-y-nacional-fechas-y-horas-en-la-copa-libertadores-2027/": {
+        "intentos": 1,
+        "ultimo": "2026-12-19T20:58:35.205922+00:00",
+        "motivo": "error",
+        "via": 2,
+        "detalle": "ConnectionError"
       }
     },
     "ultima_ejecucion": {
-      "fecha": "2026-12-19T20:56:51.164932+00:00",
-      "revisados": 2,
+      "fecha": "2026-12-19T20:58:47.219928+00:00",
+      "revisados": 1,
       "generados": 0,
       "descartes": {
-        "http_fuente": 2
+        "error_fuente": 1
       },
-      "en_espera_omitidos": 13,
+      "en_espera_omitidos": 15,
       "segunda_pasada": {
         "revisados": 0,
         "generados": 0
@@ -1529,8 +1536,8 @@
         "revisados": 0,
         "generados": 0
       },
-      "imagenes_nuevas": 1,
-      "imagenes_revisadas": 3
+      "imagenes_nuevas": 0,
+      "imagenes_revisadas": 1
     },
     "fallos_imagen": {
       "https://www.dazn.com/es-ES/news/futbol/alineaciones-fc-barcelona-real-sociedad-once-inicial-banquillo-suplentes-hansi-flick-pellegrino-matarazzo-laliga-202627/katswgmnf2di1uqkkxcr0ldp0": {
@@ -1573,11 +1580,6 @@
         "ultimo": "2026-12-19T20:55:28.099409+00:00",
         "via": 2
       },
-      "https://espndeportes.espn.com/nhl/juego/_/juegoId/401892962": {
-        "intentos": 1,
-        "ultimo": "2026-12-19T20:55:28.368349+00:00",
-        "via": 2
-      },
       "https://www.seattlepi.com/sports/bayer-leverkusen-sube-a-la-cima-de-la-bundesliga-a22589285": {
         "intentos": 1,
         "ultimo": "2026-12-19T20:55:28.693623+00:00",
@@ -1591,6 +1593,11 @@
       "https://www.sport.es/es/noticias/premier-league/victor-munoz-revoluciona-anfield-137673181": {
         "intentos": 1,
         "ultimo": "2026-12-19T20:56:51.164867+00:00",
+        "via": 2
+      },
+      "https://primertiempo.co/futbol/america-y-nacional-fechas-y-horas-en-la-copa-libertadores-2027/": {
+        "intentos": 1,
+        "ultimo": "2026-12-19T20:58:47.219864+00:00",
         "via": 2
       }
     }
