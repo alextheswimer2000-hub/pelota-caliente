@@ -197,7 +197,6 @@ def sync_spanish_standings():
     return sum(len(items) for _, _, items, _ in published), published
 
 
-
 # Nombres de BDFutbol -> nombre ya existente en career_clubs (clubes semilla
 # de Primera RFEF). Lista cerrada y verificada a mano: NO se hace matching
 # difuso quitando prefijos, porque eso confunde clubes distintos de la misma
@@ -684,6 +683,7 @@ def main():
     DIAGNOSTICS["peticiones_realizadas"] = calls
     output_path.write_text(json.dumps(output, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"BDFutbol: {len(rows)} partidos; {calls} peticiones; {len(successful)} competiciones.")
+    print(f"DIAGNÓSTICO RFEF: {DIAGNOSTICS}")
     if not successful:
         raise RuntimeError("No se pudo consultar ninguna competición española.")
 
