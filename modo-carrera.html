@@ -1390,7 +1390,7 @@ const CAREER_IMPORT_ADMIN_ID="6f0c1874-27b5-4634-96aa-cb9006778b31";
 function renderAuth(){
  $("authPanel").classList.toggle("hidden",!!session);
  $("accountPanel").classList.toggle("hidden",!session);
- if(window.PcCuenta?.identity){}else if(session){$("userLabel").textContent="👤 "+(session.user.user_metadata?.username||session.user.user_metadata?.display_name||"Aficionado");}else{$("userLabel").textContent="👤 Sin iniciar sesión";}
+ if(window.PcCuenta?.identity){}else if(session){$("userLabel").textContent="👤 "+([session.user.user_metadata?.username,session.user.user_metadata?.display_name].find(n=>/^[A-Za-z0-9_.-]{3,24}$/.test(String(n||"").trim()))||"Aficionado");}else{$("userLabel").textContent="👤 Sin iniciar sesión";}
  $("careerImportAdmin").classList.toggle("hidden",session?.user?.id!==CAREER_IMPORT_ADMIN_ID);
 }
 $("careerImportRun").addEventListener("click",async()=>{

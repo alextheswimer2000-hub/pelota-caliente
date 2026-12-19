@@ -25,10 +25,30 @@
 
   const style = document.createElement("style");
   style.textContent = `
-.pc-identity{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;padding:7px 12px;border:1px solid #ffffff2b;border-radius:999px;background:#101722cc;color:#eef3fa;font-size:12px;font-weight:800;line-height:1.2}
-.pc-identity .pc-id-avatar{font-size:17px}
-.pc-identity .pc-id-balance{color:#ffcf75;font-weight:900}
-.pc-identity a{color:#ffcf75}
+.pc-identity{display:inline-flex;align-items:center;gap:7px;flex:0 1 auto;min-width:0;max-width:min(300px,52vw);padding:5px 11px 5px 6px;border:1px solid #ffffff2b;border-radius:12px;background:#101722cc;color:#eef3fa;font-size:12px;font-weight:800;line-height:1.15;white-space:nowrap}
+.pc-identity .pc-id-avatar{flex:none;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:#ffffff1c;font-size:16px}
+.pc-identity .pc-id-meta{display:grid;gap:1px;min-width:0}
+.pc-identity .pc-id-row{display:flex;align-items:center;gap:5px;min-width:0}
+.pc-identity .pc-id-name{min-width:0;max-width:118px;overflow:hidden;text-overflow:ellipsis}
+.pc-identity .pc-id-crests{display:flex;align-items:center;gap:2px;flex:none}
+.pc-identity .pc-id-crests:empty{display:none}
+.pc-identity .pc-id-crests img{display:block;width:17px;height:17px;flex:0 0 17px;object-fit:contain}
+.pc-identity .pc-id-balance{color:#ffcf75;font-size:9px;font-weight:900;letter-spacing:.5px}
+.pc-identity a{color:#ffcf75;text-decoration:none}
+header .top,header.top,.topbar,main>.top{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;min-width:0}
+header .brand,header.top .brand,.topbar .topbrand,main>.top .brand{flex:0 1 auto;min-width:0}
+@media(max-width:720px){
+ header .top,header.top,.topbar,main>.top{gap:7px}
+ header .brand,header.top .brand,.topbar .topbrand,main>.top .brand{font-size:15px!important;line-height:1.1}
+ header .back,main>.top .back,.topbar .top-actions>a{flex:none;font-size:10px!important;white-space:nowrap}
+ .career-season-chip{display:none!important}
+ .pc-identity{max-width:47vw;padding:4px 8px 4px 5px;gap:5px;border-radius:10px}
+ .pc-identity .pc-id-avatar{width:25px;height:25px;font-size:14px}
+ .pc-identity .pc-id-name{max-width:74px;font-size:11px}
+ .pc-identity .pc-id-crests img{width:15px;height:15px;flex-basis:15px}
+ .pc-identity .pc-id-crests img:nth-child(n+4){display:none}
+ .pc-identity .pc-id-balance{font-size:8px}
+}
 #pc-recovery-backdrop{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;padding:16px;background:rgba(3,8,14,.86)}
 #pc-recovery-backdrop[hidden]{display:none!important}
 .pc-recovery-card{width:min(420px,100%);background:#101722;border:1px solid #394458;border-radius:16px;padding:24px;color:#eef3fa;font-family:inherit;box-shadow:0 24px 60px #000a}
@@ -43,30 +63,78 @@
 .pc-recovery-msg.success{color:#9bd5a0}`;
   document.head.appendChild(style);
 
-  /* ---------- Barra de identidad (avatar + username + saldo) ---------- */
+  /* ---------- Barra de identidad (avatar + username/escudos + puntos) ----------
+     Mismo chip compacto en todas las páginas: el username elegido (nunca el
+     correo) con los escudos favoritos al lado y los puntos debajo, para que
+     la cabecera móvil no tape el logo. */
+  function ensureHeaderChip() {
+    if (document.getElementById("account-open")) return; // portada: su botón ya es el chip
+    if (document.querySelector("header [data-pc-identity], .topbar [data-pc-identity], main > .top [data-pc-identity]")) return;
+    const host =
+      document.querySelector("header .top") ||
+      document.querySelector("header.top") ||
+      document.querySelector(".topbar") ||
+      document.querySelector("main > .top") ||
+      document.querySelector("header");
+    if (!host) return;
+    const chip = document.createElement("span");
+    chip.setAttribute("data-pc-identity", "");
+    const back = host.querySelector(":scope > .back, :scope > a:last-child");
+    if (back && back !== host.firstElementChild) host.insertBefore(chip, back);
+    else host.append(chip);
+  }
+
   function paintIdentity() {
     document.querySelectorAll("[data-pc-identity]").forEach((host) => {
       host.classList.add("pc-identity");
       host.replaceChildren();
-      if (!identity) {
-        const span = document.createElement("span");
-        span.textContent = "👤 Sin iniciar sesión";
-        host.append(span);
-        return;
-      }
       const avatar = document.createElement("span");
       avatar.className = "pc-id-avatar";
-      avatar.textContent = identity.avatar;
       avatar.setAttribute("aria-hidden", "true");
+      const meta = document.createElement("span");
+      meta.className = "pc-id-meta";
+      const row = document.createElement("span");
+      row.className = "pc-id-row";
       const name = document.createElement("span");
+      name.className = "pc-id-name";
+      if (!identity) {
+        avatar.textContent = "👤";
+        const link = document.createElement("a");
+        link.href = "./index.html";
+        link.textContent = "Acceder";
+        name.append(link);
+        row.append(name);
+        meta.append(row);
+        host.append(avatar, meta);
+        return;
+      }
+      avatar.textContent = identity.avatar;
       name.textContent = identity.username;
+      name.title = identity.username;
+      const crests = document.createElement("span");
+      crests.className = "pc-id-crests";
+      crests.setAttribute("aria-label", "Escudos de tus equipos favoritos");
+      (identity.favoriteCrests || []).slice(0, 5).forEach((team) => {
+        if (!team.logo_url) return;
+        const img = document.createElement("img");
+        img.src = team.logo_url;
+        img.alt = "Escudo de " + (team.name || "tu equipo favorito");
+        img.title = team.name || "";
+        img.loading = "lazy";
+        img.decoding = "async";
+        img.referrerPolicy = "no-referrer";
+        img.onerror = () => img.remove();
+        crests.append(img);
+      });
+      row.append(name, crests);
       const balance = document.createElement("span");
       balance.className = "pc-id-balance";
-      let text = "⭐ " + Number(identity.points || 0).toLocaleString("es-ES") + " puntos";
+      let text = "⭐ " + Number(identity.points || 0).toLocaleString("es-ES") + " PUNTOS";
       if (host.hasAttribute("data-pc-coins") && identity.coins != null)
-        text += " · 🪙 " + Number(identity.coins).toLocaleString("es-ES") + " monedas";
+        text += " · 🪙 " + Number(identity.coins).toLocaleString("es-ES");
       balance.textContent = text;
-      host.append(avatar, name, balance);
+      meta.append(row, balance);
+      host.append(avatar, meta);
     });
   }
 
@@ -88,17 +156,21 @@
     }
     let username = null;
     let avatar = null;
+    let favoriteIds = [];
     try {
       const { data } = await client
         .from("profiles")
-        .select("username,avatar_choice")
+        .select("username,avatar_choice,favorite_team_ids,favorite_team_id")
         .eq("id", user.id)
         .maybeSingle();
       username = data?.username || null;
       avatar = data?.avatar_choice || null;
+      favoriteIds = Array.isArray(data?.favorite_team_ids) && data.favorite_team_ids.length
+        ? data.favorite_team_ids
+        : data?.favorite_team_id ? [data.favorite_team_id] : [];
     } catch (e) { /* se usa el respaldo de metadatos */ }
     if (token !== identityToken) return identity; // la sesión cambió en vuelo
-    if (!username || username.includes("@")) {
+    if (!username || !USERNAME_RE.test(String(username).trim())) {
       const meta = user.user_metadata || {};
       const candidate = String(meta.username || meta.display_name || "").trim();
       username = USERNAME_RE.test(candidate) ? candidate : "Aficionado";
@@ -129,7 +201,35 @@
       if (data) coins = Number(data.coins) || 0;
     } catch (e) { /* sin perfil de Basket todavía */ }
     if (token !== identityToken) return identity;
-    identity = { id: user.id, username, avatar, points, coins };
+    /* Escudos favoritos: ids de profiles (o respaldo local de Equipos) ->
+       logo_url de career_clubs, en el orden elegido. */
+    let favoriteCrests = identity?.id === user.id ? identity.favoriteCrests || [] : [];
+    if (!favoriteIds.length) {
+      try {
+        const local = JSON.parse(localStorage.getItem("pelota-caliente-favorite-teams") || "[]");
+        if (Array.isArray(local)) favoriteIds = local;
+        if (!favoriteIds.length) {
+          const legacy = localStorage.getItem("pelota-caliente-favorite-team");
+          if (legacy) favoriteIds = [legacy];
+        }
+      } catch (e) { /* sin respaldo local */ }
+    }
+    favoriteIds = [...new Set(favoriteIds.filter((x) => typeof x === "string"))].slice(0, 5);
+    if (favoriteIds.length) {
+      try {
+        const { data } = await client
+          .from("career_clubs")
+          .select("id,name,logo_url")
+          .in("id", favoriteIds)
+          .eq("active", true);
+        if (Array.isArray(data))
+          favoriteCrests = favoriteIds
+            .map((id) => data.find((t) => t.id === id))
+            .filter((t) => t && t.logo_url);
+      } catch (e) { /* escudos no disponibles todavía */ }
+    } else favoriteCrests = [];
+    if (token !== identityToken) return identity;
+    identity = { id: user.id, username, avatar, points, coins, favoriteCrests };
     identityLoadedAt = Date.now();
     paintIdentity();
     window.dispatchEvent(new CustomEvent("pelota:identidad", { detail: { ...identity } }));
@@ -259,9 +359,10 @@
   }
 
   if (recoveryRequested || recoveryError) showRecoveryForm();
+  ensureHeaderChip();
   paintIdentity();
   if (window.__pcSupabaseClient || window.supabase?.createClient) boot();
-  else if (recoveryRequested || document.querySelector("[data-pc-identity]")) loadLibrary();
+  else if (recoveryRequested) loadLibrary();
   else {
     /* En la portada el cliente llega con community-points.js; se espera sin
        cargar la librería dos veces. Si no aparece y hay sesión guardada (o
