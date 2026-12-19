@@ -194,7 +194,7 @@ async function checkServiceWorker() {
   assert.strictEqual(r.responded, null, "contador de visitas sin interceptar");
 
   /* 4) Marcadores sigue network-first: con copia en cache, la red manda. */
-  const main = await sandbox.caches.open("pelota-caliente-v45");
+  const main = await sandbox.caches.open("pelota-caliente-v46");
   await main.put("https://example.test/pelota-caliente/datos_marcadores.json",
     new Response('{"partidos":["viejo"]}', { status: 200 }));
   r = fire(req("https://example.test/pelota-caliente/datos_marcadores.json",
