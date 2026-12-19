@@ -22,3 +22,17 @@
   body .pc-cookie-settings-trigger{
     bottom:calc(152px + env(safe-area-inset-bottom,0px))}
 }
+
+/* Tanda tras PR #198 (SW v61): el banner de cookies nacia a
+   bottom:8-16px y tapaba la barra inferior entera (z-index 99999)
+   en la primera visita: no se podia cambiar de pestana hasta
+   aceptar o rechazar. En paginas con barra sube por encima de
+   ella (76px + safe-area + respiro); la barra queda visible y
+   usable debajo. La especificidad con :has gana al <style> que
+   cookie-consent.js inyecta despues en el head. */
+@media(max-width:820px){
+  body:has(#pcSiteNav) #pc-cookie-banner,
+  body:has(#pcSiteNav) #pc-cookie-settings{
+    bottom:calc(84px + env(safe-area-inset-bottom,0px));
+    max-height:calc(100dvh - 116px - env(safe-area-inset-bottom,0px))}
+}
