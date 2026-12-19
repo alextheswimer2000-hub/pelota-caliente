@@ -135,12 +135,20 @@
      precargaba cada pagina rozada (Modo Carrera pesa ~448 KB). Con
      teclado o toque la intencion ya es clara y se precarga al momento. */
   var hoverTimer = null, hoverPath = null;
+  /* Juegos monoliticos: rozar el menu no debe bajar 130-460 KB; con
+     hover sostenido (250 ms) si. El resto mantiene 70 ms. */
+  var HEAVY = { "/modo-carrera.html": 1, "/basket-arena.html": 1,
+    "/fantasy.html": 1 };
+  function hoverDelay(path) {
+    var file = "/" + path.split("/").pop();
+    return HEAVY[file] ? 250 : 70;
+  }
   document.addEventListener("pointerover", function (event) {
     var path = targetPath(event);
     if (!path || path === hoverPath) return;
     hoverPath = path;
     clearTimeout(hoverTimer);
-    hoverTimer = setTimeout(function () { prefetch(path); }, 70);
+    hoverTimer = setTimeout(function () { prefetch(path); }, hoverDelay(path));
   }, { passive: true });
   document.addEventListener("pointerout", function (event) {
     if (targetPath(event) !== hoverPath) return;
@@ -149,8 +157,20 @@
     clearTimeout(hoverTimer);
     hoverPath = null;
   }, { passive: true });
+  /* Tabular por el menu no precarga cada enlace rozado: 150 ms de foco
+     sostenido si es intencion; al salir antes, se cancela. */
+  var focusTimer = null, focusPath = null;
   document.addEventListener("focusin", function (event) {
-    prefetch(targetPath(event));
+    var path = targetPath(event);
+    if (!path || path === focusPath) return;
+    focusPath = path;
+    clearTimeout(focusTimer);
+    focusTimer = setTimeout(function () { prefetch(path); }, 150);
+  });
+  document.addEventListener("focusout", function (event) {
+    if (targetPath(event) !== focusPath) return;
+    clearTimeout(focusTimer);
+    focusPath = null;
   });
   document.addEventListener("touchstart", function (event) {
     prefetch(targetPath(event));
@@ -206,8 +226,11 @@
   }
   function scan(root) {
     if (!root || !root.querySelectorAll) return;
-    root.querySelectorAll("img,iframe").forEach(tuneMedia);
-    root.querySelectorAll('a[target="_blank"]').forEach(tuneLink);
+    /* Una sola pasada por el subarbol insertado (antes tres consultas):
+       en paginas que inyectan tarjetas cada pocos segundos se nota. */
+    root.querySelectorAll('img,iframe,a[target="_blank"]').forEach(function (el) {
+      if (el.tagName === "A") tuneLink(el); else tuneMedia(el);
+    });
     if (root.tagName === "IMG" || root.tagName === "IFRAME") tuneMedia(root);
     if (root.tagName === "A") tuneLink(root);
   }
@@ -224,12 +247,19 @@
       if (queued || !pending.length) return;
       queued = true;
       /* Agrupar en el siguiente frame: inyectar 100 tarjetas no debe
-         lanzar 100 escaneos ni bloquear el hilo principal. */
-      requestAnimationFrame(function () {
+         lanzar 100 escaneos ni bloquear el hilo principal. Con la
+         pestana oculta rAF no dispara y la cola retendria nodos del
+         directo: un temporizador de respaldo la vacia igual. */
+      var flushed = false;
+      function flush() {
+        if (flushed) return;
+        flushed = true;
         queued = false;
         var nodes = pending; pending = [];
         nodes.forEach(scan);
-      });
+      }
+      requestAnimationFrame(flush);
+      setTimeout(flush, 1000);
     });
     observer.observe(document.body, { childList: true, subtree: true });
   }

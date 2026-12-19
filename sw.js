@@ -84,6 +84,30 @@ function unavailableJson(pathname) {
 /* Clave sin query: equipo.html?id=1 e id=2 comparten el mismo HTML y no
    deben guardar dos copias de una pagina monolitica en cache. */
 const cacheKeyFor = (url) => new Request(url.origin + url.pathname, { method: "GET" });
+/* Poda de la cache runtime: sin limite, paginas/imagenes/JSON se quedan
+   para siempre y el movil expulsa la cache entera por cuota, precache
+   incluido. Se conserva app shell + datos y se borra lo mas antiguo
+   (orden de insercion) hasta bajar del tope: al activar y cada 20
+   guardados, no en cada uno. */
+const MAX_CACHE_ENTRIES = 140;
+const PROTECTED_PATHS = new Set([
+  ...APP_SHELL.map((u) => new URL(u, self.location.href).pathname),
+  ...[...DATA_FILES].map((f) => new URL("./" + f, self.location.href).pathname)
+]);
+let storesSinceTrim = 0;
+async function trimCache() {
+  try {
+    const cache = await caches.open(CACHE_NAME);
+    const keys = await cache.keys();
+    let excess = keys.length - MAX_CACHE_ENTRIES;
+    if (excess <= 0) return;
+    for (const key of keys) {
+      if (excess <= 0) break;
+      if (PROTECTED_PATHS.has(new URL(key.url).pathname)) continue;
+      if (await cache.delete(key)) excess -= 1;
+    }
+  } catch (error) { /* podar nunca debe romper la respuesta */ }
+}
 async function storeResponse(key, response) {
   /* Solo 200 completos: un 206 (rango) no se puede guardar y un 404 no
      debe sustituir a la copia buena. Si la cuota de cache se agota, el
@@ -92,6 +116,8 @@ async function storeResponse(key, response) {
     try {
       const cache = await caches.open(CACHE_NAME);
       await cache.put(key, response.clone());
+      storesSinceTrim += 1;
+      if (storesSinceTrim >= 20) { storesSinceTrim = 0; trimCache(); }
     } catch (error) { /* sin cache esta vez; la pagina sigue */ }
   }
   return response;
@@ -158,12 +184,16 @@ self.addEventListener("activate", (event) => {
           .filter((key) => key.startsWith("pelota-caliente-") && key !== CACHE_NAME)
           .map((key) => caches.delete(key))
       ))
+      .then(() => trimCache())
       .then(() => self.clients.claim())
   );
 });
 self.addEventListener("fetch", (event) => {
   const request = event.request;
   if (request.method !== "GET") return;
+  /* only-if-cached fuera de same-origin lanza error en Chrome si el SW
+     intenta responder: se deja pasar a la red/navegador. */
+  if (request.cache === "only-if-cached" && request.mode !== "same-origin") return;
   /* Peticiones de rango (audio/video): directas a red, sin cache. */
   if (request.headers.has("range")) return;
   const url = new URL(request.url);
@@ -220,12 +250,17 @@ self.addEventListener("fetch", (event) => {
      que ya manda GitHub Pages). Asi un icono reparado o un CSS nuevo
      entra solo, pero sin gastar datos ni bateria en cada carga. */
   event.respondWith((async () => {
-    const cached = await caches.match(request);
+    /* Clave sin query para assets conocidos: un ?v= distinto no debe
+       guardar otra copia del mismo CSS/JS/imagen en cache. La ventana
+       de frescura sigue mandando cuando se refresca de red. */
+    const isAsset = /\.(?:css|js|json|png|jpe?g|gif|webp|avif|svg|ico|woff2?|ttf)$/i.test(url.pathname);
+    const key = isAsset ? cacheKeyFor(url) : request;
+    const cached = await caches.match(key);
     const isMedia = /\.(?:png|jpe?g|gif|webp|avif|svg|ico|woff2?|ttf)$/i.test(url.pathname);
     const freshMs = isMedia ? 7 * 24 * 60 * 60 * 1000 : 10 * 60 * 1000;
     if (cached && cacheAgeMs(cached) < freshMs) return cached;
     const refresh = fetch(request)
-      .then((response) => storeResponse(request, response))
+      .then((response) => storeResponse(key, response))
       .catch(() => null);
     event.waitUntil(refresh);
     return cached || (await refresh) || Response.error();
