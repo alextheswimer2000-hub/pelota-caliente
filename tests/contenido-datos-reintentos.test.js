@@ -31,7 +31,7 @@ const act = leer('actualizar_noticias.py');
 ok(act.includes('srcset|data-srcset'),
    'noticias: extraer_imagen debe leer srcset/data-srcset');
 ok(act.includes('imagenes_anteriores') &&
-   act.includes('url_imagen_valida(\n                imagenes_anteriores.get(enlace_original))'),
+   act.includes('url_imagen_valida(\n        imagenes_anteriores.get(enlace_original))'),
    'noticias: la imagen conseguida no debe perderse entre pasadas');
 
 // Portada: frescura honesta (noticias >45 min y Fabrizio >12 h sin revisar).

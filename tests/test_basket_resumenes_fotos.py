@@ -89,15 +89,15 @@ class OrdenCandidatasTests(unittest.TestCase):
         self.assertTrue(puede("nba"))
         self.assertTrue(puede("laliga"))
         # NBA agota su tope de liga: ACB y el resto conservan hueco.
-        r["RESOLUCIONES_POR_CATEGORIA"] = {"nba": 3}
-        r["RESOLUCIONES_GOOGLE_ESTA_EJECUCION"] = 3
+        r["RESOLUCIONES_POR_CATEGORIA"] = {"nba": 4}
+        r["RESOLUCIONES_GOOGLE_ESTA_EJECUCION"] = 4
         self.assertFalse(puede("nba"))
         self.assertTrue(puede("acb"))
         self.assertTrue(puede("euroliga"))
         self.assertTrue(puede("laliga"))
         # Baloncesto agota su tope conjunto: queda hueco para el resto.
-        r["RESOLUCIONES_POR_CATEGORIA"] = {"nba": 3, "acb": 3, "euroliga": 3}
-        r["RESOLUCIONES_GOOGLE_ESTA_EJECUCION"] = 9
+        r["RESOLUCIONES_POR_CATEGORIA"] = {"nba": 4, "acb": 4, "euroliga": 2}
+        r["RESOLUCIONES_GOOGLE_ESTA_EJECUCION"] = 10
         self.assertFalse(puede("acb"))
         self.assertFalse(puede("euroliga"))
         self.assertFalse(puede("baloncesto"))

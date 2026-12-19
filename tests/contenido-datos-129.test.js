@@ -23,8 +23,8 @@ ok(act.includes('deporte_noticia = "futbol"'),
 const gen = leer('generar_resumenes_ia.py');
 ok(act.includes('"live blog" in titulo') && gen.includes('"live blog" in titulo'),
    'directos: LIVE BLOG debe contar como directo en recolector y generador');
-ok(gen.includes('def prioridad_deporte(noticia):') &&
-   gen.includes('prioridad_deporte(n)'),
+ok(gen.includes('def prioridad_resumen(noticia):') &&
+   gen.includes('prioridad_resumen(n)'),
    'resúmenes: la cuota IA debe ir primero a fútbol/baloncesto');
 
 const index = leer('index.html');

@@ -140,12 +140,20 @@ function weekStart(){
 /* Escudos y jornada son solo adorno visual: salen del JSON público y si
    falta, la porra sigue funcionando con los datos del servidor. */
 async function loadCrests(){
- try{
-  const res=await fetch("./datos_marcadores.json",{cache:"no-cache"});
-  const data=await res.json();const map={};
-  (data.partidos||[]).forEach(p=>{map[String(p.id)]=p;});
-  return map;
- }catch(e){return {};}
+ /* El workflow publica datos_proximos.json pero no
+    datos_marcadores.json (quedó de 2026-12-18): se fusionan
+    ambos y manda el fresco, para que los escudos de partidos
+    nuevos no falten en la porra. */
+ const map={};
+ const fuentes=await Promise.allSettled([
+  fetch("./datos_marcadores.json",{cache:"no-cache"}).then(r=>r.json()),
+  fetch("./datos_proximos.json",{cache:"no-cache"}).then(r=>r.json())
+ ]);
+ for(const fuente of fuentes){
+  if(fuente.status!=="fulfilled")continue;
+  (fuente.value.partidos||[]).forEach(p=>{map[String(p.id)]=p;});
+ }
+ return map;
 }
 async function load(){
  /* Entrar/salir dispara otra carga: la vieja no debe pisar a la nueva

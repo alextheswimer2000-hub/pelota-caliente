@@ -663,6 +663,20 @@ def motivo_no_resumible(noticia):
         return "video_o_galeria"
     if any(p in enlace for p in ("/estadisticas", "/resultados", "/clasificacion", "/calendario", "/home/")):
         return "pagina_de_datos"
+    # Espejo del recolector: galerías/servicio anunciados en el
+    # titular no gastan cuota IA (salían sin_texto).
+    if any(p in titulo for p in ("mejores fotos", "mejores imágenes",
+                                  "mejores imagenes", "fotogalería",
+                                  "fotogaleria", "en imágenes",
+                                  "en imagenes", "galería de fotos",
+                                  "galeria de fotos")):
+        return "video_o_galeria"
+    if any(p in titulo for p in ("a qué hora es", "a que hora es",
+                                  "horario y dónde ver",
+                                  "horario y donde ver", "dónde ver el",
+                                  "donde ver el", "dónde ver hoy",
+                                  "donde ver hoy")):
+        return "pagina_de_datos"
     if "en directo" in titulo or "en vivo" in titulo \
             or "minuto a minuto" in titulo \
             or titulo.lstrip().startswith("directo") \
@@ -793,7 +807,14 @@ def candidatas_imagen(noticias, fallos_imagen, ahora):
         try:
             ultimo = datetime.fromisoformat(
                 str(fallo.get("ultimo", "")).replace("Z", "+00:00"))
-            if (ahora - ultimo).total_seconds() < ESPERA_IMAGEN_HORAS * 3600:
+            # SPORT/DAZN responden 403 también a la AMP: reintentar
+            # su foto cada 6 h solo martillea al medio; 24 h basta
+            # para detectar si deja de bloquear.
+            espera = ESPERA_IMAGEN_HORAS
+            host = urlparse(enlace).netloc
+            if host.endswith("sport.es") or host.endswith("dazn.com"):
+                espera = 24
+            if (ahora - ultimo).total_seconds() < espera * 3600:
                 continue
         except ValueError:
             pass
