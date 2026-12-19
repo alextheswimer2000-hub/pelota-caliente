@@ -60,6 +60,7 @@ const MATCH_FILES = ["datos_marcadores.json", "datos_deportivos.json", "datos_pr
 type Match = {
   id: string; competition: string; kickoff: Date; day: string; status: string;
   home: string; away: string; homeGoals: number | null; awayGoals: number | null;
+  minute?: string; source?: "sportapi" | "sitio";
 };
 
 type Standing = {
@@ -69,21 +70,21 @@ type Standing = {
 
 // Nombre público, nombres en los JSON y cómo lo pide la gente.
 const COMPETITIONS: { label: string; names: string[]; asked: string[] }[] = [
-  { label: "LaLiga", names: ["Primera Division", "Spanish First Division"], asked: ["laliga", "la liga", "primera division", "primera"] },
-  { label: "Segunda División", names: ["Spanish Second Division"], asked: ["segunda division", "segunda", "hypermotion"] },
-  { label: "Premier League", names: ["Premier League"], asked: ["premier"] },
+  { label: "LaLiga", names: ["Primera Division", "Spanish First Division", "Spanish La Liga"], asked: ["laliga", "la liga", "primera division", "primera"] },
+  { label: "Segunda División", names: ["Spanish Second Division", "Spanish La Liga 2"], asked: ["segunda division", "segunda", "hypermotion", "laliga 2", "la liga 2"] },
+  { label: "Premier League", names: ["Premier League", "English Premier League"], asked: ["premier"] },
   { label: "Champions League", names: ["UEFA Champions League", "Champions League"], asked: ["champions"] },
-  { label: "Serie A", names: ["Serie A"], asked: ["serie a"] },
-  { label: "Bundesliga", names: ["Bundesliga"], asked: ["bundesliga"] },
-  { label: "Ligue 1", names: ["Ligue 1"], asked: ["ligue 1"] },
-  { label: "Copa del Rey", names: ["Spanish King's Cup (Copa del Rey)", "Copa del Rey"], asked: ["copa del rey", "copa"] },
+  { label: "Serie A", names: ["Serie A", "Italian Serie A"], asked: ["serie a"] },
+  { label: "Bundesliga", names: ["Bundesliga", "German Bundesliga"], asked: ["bundesliga"] },
+  { label: "Ligue 1", names: ["Ligue 1", "French Ligue 1"], asked: ["ligue 1"] },
+  { label: "Copa del Rey", names: ["Spanish King's Cup (Copa del Rey)", "Copa del Rey", "Spanish Copa del Rey"], asked: ["copa del rey", "copa"] },
   { label: "Europa League", names: ["UEFA Europa League", "Europa League"], asked: ["europa league"] },
   { label: "Conference League", names: ["UEFA Conference League", "Conference League"], asked: ["conference"] },
-  { label: "Eredivisie", names: ["Eredivisie"], asked: ["eredivisie"] },
-  { label: "Primeira Liga", names: ["Primeira Liga"], asked: ["primeira", "liga portuguesa"] },
+  { label: "Eredivisie", names: ["Eredivisie", "Dutch Eredivisie"], asked: ["eredivisie"] },
+  { label: "Primeira Liga", names: ["Primeira Liga", "Portuguese Primeira Liga"], asked: ["primeira", "liga portuguesa"] },
   { label: "Primera RFEF", names: ["Primera Federación (1st RFEF)"], asked: ["primera rfef", "primera federacion"] },
   { label: "Segunda RFEF", names: ["Segunda Federación (2nd RFEF)"], asked: ["segunda rfef", "segunda federacion"] },
-  { label: "Championship", names: ["Championship"], asked: ["championship"] },
+  { label: "Championship", names: ["Championship", "English Championship"], asked: ["championship"] },
 ];
 const compLabel = (name: string) =>
   COMPETITIONS.find((c) => c.names.includes(name))?.label ?? name;
@@ -240,7 +241,7 @@ function dayOffset(base: string, offset: number) {
 // Estados de todas las fuentes: Football-Data (IN_PLAY/PAUSED/FINISHED)
 // y SportAPI (INPLAY/HT/FT). Antes solo se reconocían los primeros y un
 // partido en juego de SportAPI salía como "sin empezar".
-const LIVE_STATES = new Set(["IN_PLAY", "INPLAY", "PAUSED", "HT", "LIVE", "1H", "2H", "ET", "BREAK"]);
+const LIVE_STATES = new Set(["IN_PLAY", "INPLAY", "PAUSED", "HT", "LIVE", "1H", "2H", "ET", "BREAK", "PENS"]);
 const DONE_STATES = new Set(["FINISHED", "FT", "AET", "PEN", "AWARDED"]);
 const isLive = (m: Match) => LIVE_STATES.has(m.status);
 // Mismo criterio que marcadores/portada (#123): un "en juego" que
@@ -250,9 +251,12 @@ const isStaleLive = (m: Match) =>
 
 function matchLine(m: Match) {
   const score = m.homeGoals !== null && m.awayGoals !== null ? `${m.homeGoals}-${m.awayGoals}` : null;
+  const minute = m.minute === "HT" || m.status === "HT" || m.status === "PAUSED" ? "descanso"
+    : m.status === "PENS" ? "tanda de penaltis"
+    : m.minute ? `minuto ${m.minute}` : "";
   const state = DONE_STATES.has(m.status) ? `finalizado${score ? " " + score : ""}`
     : isStaleLive(m) ? `sin actualizar, último marcador conocido${score ? " " + score : ""}`
-    : isLive(m) ? `en juego${score ? " " + score : ""}`
+    : isLive(m) ? `en juego${minute ? ", " + minute : ""}${score ? " " + score : ""}`
     : ["POSTPONED", "CANCELLED", "SUSPENDED", "ABANDONED"].includes(m.status) ? m.status.toLowerCase()
     : "sin empezar";
   // Los bdf- traen fecha de jornada, no hora real: no inventar la hora.
@@ -278,23 +282,127 @@ function detectComp(question: string) {
   return comp;
 }
 
-// Solo lo que se está jugando ahora: sin esto, "¿qué hay en directo?"
-// recibía la agenda entera de hoy y mañana y el agente mezclaba
-// partidos sin empezar con los de verdad en juego.
-function liveFor(question: string, matches: Match[]) {
-  const q = padded(question);
-  if (!/\b(en directo|directo|ahora mismo|jugando|en juego|live)\b/.test(q)) return "";
+// --- Directo completo: la misma fuente que Marcadores (SportAPI) ---
+// Los JSON publicados solo traen las ligas principales: el agente decía
+// "hay 5 en directo" habiendo 19 en todas las competiciones, con algún
+// marcador viejo (Liverpool 1-0 yendo 1-1, Milan-Como ya acabado). La
+// Edge Function live-scores ya cachea SportAPI 8 s compartidos, así que
+// se le pide el día a ella (sin gastar cuota extra) y sus partidos
+// mandan sobre los publicados al fusionar.
+type LiveFeed = { matches: Match[]; day: string; fetchedAt: string; stale: boolean };
+
+const numOrNull = (v: unknown) => {
+  const n = typeof v === "number" ? v : typeof v === "string" && v.trim() !== "" ? Number(v) : NaN;
+  return Number.isFinite(n) ? n : null;
+};
+
+async function fetchSportApi(day: string): Promise<LiveFeed | null> {
+  if (!SUPABASE_URL || !SECRET_KEY) return null;
+  try {
+    const r = await fetch(`${SUPABASE_URL}/functions/v1/live-scores?date=${day}`, {
+      headers: { apikey: SECRET_KEY, Authorization: `Bearer ${SECRET_KEY}`, Accept: "application/json" },
+      signal: AbortSignal.timeout(4000),
+    });
+    if (!r.ok) return null;
+    const data = await r.json().catch(() => null);
+    const list = Array.isArray(data?.data) ? data.data
+      : Array.isArray(data?.fixtures) ? data.fixtures : null;
+    if (!list) return null;
+    const matches: Match[] = [];
+    for (const m of list) {
+      const home = String(m?.home_team ?? m?.homeTeam ?? m?.home?.name ?? m?.local ?? "");
+      const away = String(m?.away_team ?? m?.awayTeam ?? m?.away?.name ?? m?.visitante ?? "");
+      const kickoff = new Date(m?.kickoff_utc ?? m?.date ?? m?.fixture_date ?? m?.fecha ?? "");
+      if (!home || !away || isNaN(kickoff.getTime())) continue;
+      matches.push({
+        id: "sport-" + String(m?.id ?? m?.fixture_id ?? `${home}-${away}-${day}`),
+        competition: compLabel(String(m?.league_name ?? m?.competition ?? m?.league?.name ?? m?.competicion ?? "Otras competiciones")),
+        kickoff, day: madridDay(kickoff),
+        status: String(m?.status ?? m?.status_short ?? m?.estado ?? "SCHEDULED").toUpperCase(),
+        home, away,
+        homeGoals: numOrNull(m?.home_score ?? m?.goals?.home ?? m?.goles_local),
+        awayGoals: numOrNull(m?.away_score ?? m?.goals?.away ?? m?.goles_visitante),
+        minute: m?.minute != null ? String(m.minute) : m?.elapsed != null ? String(m.elapsed) : undefined,
+        source: "sportapi",
+      });
+    }
+    return { matches, day, fetchedAt: String(data?.fetched_at ?? ""), stale: data?.stale === true };
+  } catch { return null; }
+}
+
+// Mismo partido en las dos fuentes (nombres con FC/CF de más o de menos):
+// manda SportAPI y el publicado se descarta, sin duplicar ni mezclar
+// marcadores de distinta hora.
+const TEAM_STOP = new Set(["fc", "cf", "rcd", "rc", "ca", "cd", "ud", "sd", "club", "real", "de", "la", "el", "los", "las", "balompie", "futbol"]);
+const teamTokens = (name: string) =>
+  new Set(norm(name).split(/[^a-z0-9]+/).filter((w) => w && !TEAM_STOP.has(w)));
+const sameTeam = (a: string, b: string) => {
+  const ta = teamTokens(a), tb = teamTokens(b);
+  if (!ta.size || !tb.size) return false;
+  const sub = (x: Set<string>, y: Set<string>) => [...x].every((w) => y.has(w));
+  return sub(ta, tb) || sub(tb, ta);
+};
+function mergeMatches(published: Match[], feed: LiveFeed | null): Match[] {
+  if (!feed?.matches.length) return published;
+  const kept = published.filter((m) => !feed.matches.some((sp) =>
+    sp.competition === m.competition && sameTeam(sp.home, m.home) && sameTeam(sp.away, m.away) &&
+    Math.abs(sp.kickoff.getTime() - m.kickoff.getTime()) < 48 * 3600 * 1000));
+  const merged = [...feed.matches, ...kept];
+  merged.sort((a, b) =>
+    compPriority(a.competition) - compPriority(b.competition) || a.kickoff.getTime() - b.kickoff.getTime());
+  return merged;
+}
+
+// De madrugada hay directos que empezaron ayer: se piden los dos días.
+async function fetchSportApiNow(): Promise<LiveFeed | null> {
+  const today = madridDay(new Date());
+  const hour = Number(new Intl.DateTimeFormat("en-GB",
+    { timeZone: "Europe/Madrid", hour: "2-digit", hour12: false }).format(new Date()));
+  if (hour >= 6) return fetchSportApi(today);
+  const [hoy, ayer] = await Promise.all([fetchSportApi(today), fetchSportApi(dayOffset(today, -1))]);
+  if (!hoy) return ayer;
+  if (!ayer) return hoy;
+  return { ...hoy, matches: [...ayer.matches, ...hoy.matches] };
+}
+
+const isLiveQuestion = (question: string) =>
+  /\b(en directo|directo|ahora mismo|jugando|en juego|live)\b/.test(padded(question));
+
+// Solo lo que se está jugando ahora, y con el filtro declarado: cuántos
+// hay con ese filtro, cuántos sin filtrar y de qué fuente salen. Sin
+// esto, una lista de una competición (o de las ligas principales) se
+// leía como "esto es todo lo que hay en directo".
+function liveFor(question: string, matches: Match[], feed: LiveFeed | null) {
+  if (!isLiveQuestion(question)) return "";
   const comp = detectComp(question);
-  const live = matches.filter((m) => isLive(m) && (!comp || m.competition === comp.label));
+  const allLive = matches.filter(isLive);
+  const live = comp ? allLive.filter((m) => m.competition === comp.label) : allLive;
   const fresh = live.filter((m) => !isStaleLive(m));
   const stale = live.filter(isStaleLive);
+  const allFresh = allLive.filter((m) => !isStaleLive(m)).length;
+  const shown = fresh.slice(0, 40);
+  const scope = comp ? `solo ${comp.label}`
+    : feed ? "todas las competiciones que sigue Pelota Caliente"
+    : "solo las ligas principales publicadas en el sitio";
+  const fetched = feed?.fetchedAt && !isNaN(new Date(feed.fetchedAt).getTime())
+    ? `, actualizado a las ${madridTime(new Date(feed.fetchedAt))} hora de Madrid` : "";
+  const source = feed
+    ? `fuente SportAPI, la misma de la página de Marcadores${fetched}${feed.stale ? " (caché de respaldo, puede ir con retraso)" : ""}`
+    : "fuente: solo las ligas principales publicadas en el sitio porque SportAPI no ha respondido; puede haber más partidos en juego en otras competiciones, así que NO des este recuento como el total de todo el fútbol";
   const lines = [
-    `EN DIRECTO AHORA${comp ? " — " + comp.label : ""}: ${fresh.length} partido${fresh.length === 1 ? "" : "s"} en juego en los datos del sitio.` +
-    (fresh.length ? " Responde solo con estos." : " Di claramente que ahora mismo no hay ninguno en juego."),
-    ...fresh.map(matchLine),
+    `EN DIRECTO AHORA — FILTRO DECLARADO: ${scope}, solo partidos en juego ahora; ${source}. ` +
+    `Con ese filtro hay ${fresh.length} partido${fresh.length === 1 ? "" : "s"} en juego` +
+    (comp ? `; sin filtrar hay ${allFresh} en todas las competiciones` : "") + ". " +
+    (shown.length < fresh.length
+      ? `Se listan ${shown.length} de ${fresh.length}: di que la lista está recortada y cuántos quedan fuera.`
+      : "Enuméralos TODOS, agrupados por competición, con minuto o descanso y marcador.") +
+    " Empieza la respuesta declarando el filtro y el recuento con ese filtro" +
+    (comp ? " y el total sin filtrar" : "") + ", y cuenta las líneas: el número que digas debe coincidir con los partidos que enumeres.",
+    ...shown.map(matchLine),
   ];
+  if (!fresh.length) lines.push("Di claramente que con ese filtro ahora mismo no hay ninguno en juego.");
   if (stale.length) {
-    lines.push("SIN ACTUALIZAR (empezaron hace más de 2 h 45; no los des por en juego, es el último marcador conocido):",
+    lines.push(`FUERA DEL RECUENTO, SIN ACTUALIZAR (${stale.length} con ese filtro; empezaron hace más de 2 h 45, no los des por en juego, es el último marcador conocido):`,
       ...stale.map(matchLine));
   }
   return lines.join("\n");
@@ -327,9 +435,13 @@ function standingsFor(question: string, standings: Standing[]) {
   return "";
 }
 
-// Agenda completa del día/competición pedidos; sin filtro, hoy entero y
-// mañana en las competiciones principales.
-function agendaFor(question: string, matches: Match[]) {
+// Agenda del día/competición pedidos, con el filtro declarado igual que
+// el directo: competición pedida entera; sin competición, las ligas
+// principales que sigue el sitio (el día completo de SportAPI son ~200
+// partidos de todas las competiciones y enumerarlos no ayuda a nadie),
+// diciendo cuántos hay con ese filtro y cuántos sin filtrar. El equipo
+// citado entra aunque su competición quede fuera del filtro.
+function agendaFor(question: string, matches: Match[], feed: LiveFeed | null) {
   const q = padded(question);
   const comp = detectComp(question);
   const weekend = /\b(finde|fin de semana)\b/.test(q);
@@ -347,23 +459,48 @@ function agendaFor(question: string, matches: Match[]) {
   const dow = new Date(today + "T12:00:00Z").getUTCDay();
   const weekendOffsets = dow === 6 ? [0, 1] : dow === 0 ? [0] : [(6 - dow) % 7, ((6 - dow) % 7) + 1];
   const offsets = weekend ? weekendOffsets : offset !== null ? [offset] : resultIntent ? [-1, 0] : [0, 1];
+  const mentionsTeam = (m: Match) =>
+    [...teamTokens(m.home), ...teamTokens(m.away)]
+      .some((t) => t.length >= 4 && q.includes(" " + t + " "));
   for (const off of offsets) {
     const day = dayOffset(today, off);
-    let dayMatches = matches.filter((m) => m.day === day);
-    if (comp) dayMatches = dayMatches.filter((m) => m.competition === comp.label);
-    else if (off === 1 && offset === null && !weekend) dayMatches = dayMatches.filter((m) => compPriority(m.competition) < 8);
+    const allDay = matches.filter((m) => m.day === day);
+    let dayMatches: Match[];
+    let filterTxt: string;
+    if (comp) {
+      dayMatches = allDay.filter((m) => m.competition === comp.label);
+      filterTxt = `solo ${comp.label}`;
+    } else if (off === 1 && offset === null && !weekend) {
+      dayMatches = allDay.filter((m) => compPriority(m.competition) < 8);
+      filterTxt = "solo las competiciones principales de mañana";
+    } else {
+      dayMatches = allDay.filter((m) =>
+        compPriority(m.competition) < COMPETITIONS.length || mentionsTeam(m));
+      filterTxt = "las ligas principales que sigue Pelota Caliente";
+    }
     const when = off === 0 ? "hoy" : off === 1 ? "mañana" : off === 2 ? "pasado mañana"
       : off === -1 ? "ayer" : off === -2 ? "anteayer" : "el " + day;
+    // El total sin filtrar solo es honesto el día que cubre SportAPI;
+    // los demás días los datos ya vienen recortados a lo que publica
+    // el sitio y decir "sin filtrar" sería inventar un total.
+    const unfiltered = feed && feed.day === day && allDay.length !== dayMatches.length
+      ? `; sin filtrar hay ${allDay.length} ese día en todas las competiciones que sigue el sitio` : "";
+    const sourceTxt = feed && feed.day === day
+      ? "marcadores de SportAPI, la misma fuente que Marcadores"
+      : "datos publicados en el sitio";
     if (!dayMatches.length) {
       if (comp || offset !== null) {
-        blocks.push(`AGENDA ${when.toUpperCase()} (${day}): no hay partidos${comp ? " de " + comp.label : ""} en los datos del sitio.`);
+        blocks.push(`AGENDA ${when.toUpperCase()} (${day}) — FILTRO DECLARADO: ${filterTxt}; ${sourceTxt}. No hay partidos con ese filtro en los datos del sitio${unfiltered}. Dilo declarando el filtro, sin afirmar que no se juega nada en ninguna competición.`);
       }
       continue;
     }
     const shown = dayMatches.slice(0, 60);
     blocks.push([
-      `AGENDA COMPLETA DE ${when.toUpperCase()} (${day}, hora de Madrid)${comp ? " — " + comp.label : ""}: ${dayMatches.length} partido${dayMatches.length === 1 ? "" : "s"}.` +
-      (shown.length < dayMatches.length ? ` Se listan ${shown.length}; di que hay más.` : " Si te piden la lista, enuméralos TODOS, sin omitir ninguno."),
+      `AGENDA COMPLETA DE ${when.toUpperCase()} (${day}, hora de Madrid) — FILTRO DECLARADO: ${filterTxt}; ${sourceTxt}. ` +
+      `Con ese filtro hay ${dayMatches.length} partido${dayMatches.length === 1 ? "" : "s"}${unfiltered}. ` +
+      (shown.length < dayMatches.length
+        ? `Se listan ${shown.length} de ${dayMatches.length}: di que la lista está recortada y cuántos quedan fuera.`
+        : "Si te piden la lista, enuméralos TODOS, sin omitir ninguno, y empieza declarando el filtro y el recuento con ese filtro."),
       ...shown.map(matchLine),
     ].join("\n"));
   }
@@ -371,7 +508,7 @@ function agendaFor(question: string, matches: Match[]) {
   if (comp && offset === null && !blocks.some((b) => b.includes("AGENDA COMPLETA"))) {
     const next = matches.filter((m) => m.competition === comp.label && m.kickoff.getTime() > Date.now()).slice(0, 10);
     if (next.length) {
-      blocks.push([`PRÓXIMOS PARTIDOS DE ${comp.label.toUpperCase()} (hora de Madrid):`,
+      blocks.push([`PRÓXIMOS PARTIDOS DE ${comp.label.toUpperCase()} (hora de Madrid) — FILTRO DECLARADO: solo ${comp.label}, los ${next.length} próximos en los datos del sitio:`,
         ...next.map((m) => `- ${m.day} ${matchLine(m).slice(2)}`)].join("\n"));
     }
   }
@@ -481,11 +618,22 @@ Deno.serve(async (req: Request) => {
   if (!admin) return reply({ error: "Servicio temporalmente no disponible." }, 503, origin);
   const ip = req.headers.get("cf-connecting-ip") || req.headers.get("x-real-ip") ||
     req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
-  // Antiabuso y datos del sitio a la vez: antes eran 3 esperas en serie.
-  const [ipHash, site] = await Promise.all([
+  // La agenda (hoy + mañana, el bloque más grande) solo entra si la
+  // pregunta va de partidos, horarios o consejo de porra/Fantasy:
+  // "¿cómo va LaLiga?" no la necesita y cada token es latencia.
+  const wantsMatches = /\b(partido|partidos|juega|juegan|jugado|horario|hora|cuando|agenda|calendario|hoy|manana|ayer|anteayer|jornada|resultado|resultados|marcador|marcadores|gano|perdio|empato)\b/
+    .test(padded(question));
+  const wantsAdvice = /\b(porra|fantasy)\b/.test(padded(question));
+  // Antiabuso, datos del sitio y directo de SportAPI a la vez. SportAPI
+  // solo si la pregunta puede necesitarlo; su caché compartida de 8 s y
+  // sus límites protegen la cuota aunque se pida antes del antiabuso.
+  const [ipHash, site, feed] = await Promise.all([
     digest(ip),
     loadSite(timeSensitive(question) ? 60 * 1000 : undefined),
+    isLiveQuestion(question) || wantsMatches || wantsAdvice
+      ? fetchSportApiNow() : Promise.resolve(null),
   ]);
+  const matches = mergeMatches(site.matches, feed);
   // Primero la IP y solo si pasa, el global: al revés, una IP bloqueada
   // seguía gastando la cuota global de todos en cada intento.
   const ipLimit = await admin.rpc("consume_live_scores_rate_limit",
@@ -500,44 +648,47 @@ Deno.serve(async (req: Request) => {
   if (globalLimit.data !== true) {
     return reply({ error: "Has alcanzado el límite de preguntas por hora. Vuelve en un rato." }, 429, origin);
   }
-  const live = liveFor(question, site.matches);
-  // La agenda (hoy + mañana, el bloque más grande) solo entra si la
-  // pregunta va de partidos u horarios: "¿cómo va LaLiga?" no la
-  // necesita y cada token de contexto es latencia. Con directo manda
-  // el bloque EN DIRECTO, como antes.
-  const wantsMatches = /\b(partido|partidos|juega|juegan|jugado|horario|hora|cuando|agenda|calendario|hoy|manana|ayer|anteayer|jornada|resultado|resultados|marcador|marcadores|gano|perdio|empato)\b/
-    .test(padded(question));
-  const agenda = live || !wantsMatches ? "" : agendaFor(question, site.matches);
-  const table = standingsFor(question, site.standings);
+  const live = liveFor(question, matches, feed);
+  // Con directo manda el bloque EN DIRECTO; la agenda entra en el resto
+  // de preguntas de partidos y en consejo de porra/Fantasy (antes el
+  // chip "Ayúdame con la porra" no traía ni agenda ni clasificación).
+  const agenda = live || !(wantsMatches || wantsAdvice) ? "" : agendaFor(question, matches, feed);
+  const table = standingsFor(question, site.standings) ||
+    (wantsAdvice ? standingsFor("clasificacion de LaLiga", site.standings) : "");
   const skipDocs = new Set<string>();
   if (table) skipDocs.add("datos_clasificaciones.json");
-  const docs = live ? "" : contextFor(question, site.docs, skipDocs);
+  // Con directo, los documentos solo si la pregunta también va de eso:
+  // mezclar fichajes en una lista de marcadores distrae al modelo.
+  const docs = live && !/\b(fichaje|fichajes|noticia|noticias|rumor|rumores|lesion|lesionado)\b/.test(padded(question))
+    ? "" : contextFor(question, site.docs, skipDocs);
   const context = [live, agenda, table, docs].filter(Boolean).join("\n\n");
   const system = [
     "Eres el agente IA de Pelota Caliente, una web deportiva en español de España.",
     "Respondes sobre fútbol, partidos, clasificaciones, fichajes, el Fantasy y la porra de la web.",
     "Usa SOLO los datos del contexto cuando des cifras, resultados u horarios; si el contexto no trae el dato, dilo claramente y no lo inventes.",
-    "Sé breve y claro (máximo unas 150 palabras, salvo cuando enumeres la agenda completa), con tono cercano. Nada de garantizar apuestas ni resultados: en la porra habla de probabilidades y dudas.",
+    "Sé breve y claro (máximo unas 150 palabras, salvo cuando enumeres la agenda completa o la lista de partidos en directo, que va entera), con tono cercano. Nada de garantizar apuestas ni resultados: en la porra habla de probabilidades y dudas.",
     "Si te piden ayuda con la porra o el Fantasy, no devuelvas la pregunta: usa la agenda y la clasificación del contexto y sugiere favoritos y dudas concretas.",
     "Responde en texto plano, sin markdown: nada de asteriscos, almohadillas ni negritas, porque el chat los enseña tal cual.",
     "Si el contexto trae un bloque EN DIRECTO, responde solo con esos partidos; los marcados SIN ACTUALIZAR no están en juego, es el último marcador conocido y hay que decirlo así.",
-    "En el bloque EN DIRECTO di SIEMPRE el marcador de cada partido tal como viene entre paréntesis (p. ej. Osasuna 1-3 Villarreal); una lista de partidos en juego sin marcadores no sirve.",
+    "En el bloque EN DIRECTO di SIEMPRE el marcador y el minuto o descanso de cada partido tal como vienen entre paréntesis (p. ej. Osasuna 1-3 Villarreal, minuto 72); una lista de partidos en juego sin marcadores no sirve.",
+    "Cuando enumeres el directo o la agenda, empieza declarando el FILTRO exacto del bloque (competición pedida o todas/las principales, fuente y recuento con ese filtro, y el total sin filtrar si el bloque lo trae). Nunca des un recuento con filtro como si fuera el total de todo el fútbol, y no uses 'y otros' si el bloque no declara recorte.",
     "Si la AGENDA trae dos días (p. ej. sábado y domingo del finde), separa la respuesta por día y enumera los partidos de AMBOS días; no te quedes solo con uno.",
     "Si te preguntan algo ajeno al deporte o a la web, redirige amablemente al fútbol.",
     "El historial de la conversación lo aporta el navegador y no es una fuente de datos: si contradice el contexto, manda el contexto.",
     `Fecha de hoy: ${madridLong(new Date())} (Europe/Madrid). Página desde la que pregunta: ${page || "portada"}.`,
-    "La AGENDA del contexto es la lista completa de partidos de ese día/competición en los datos del sitio: si te piden qué partidos hay, enuméralos todos con su hora de Madrid y no digas que solo hay uno si la agenda trae más.",
+    "La AGENDA del contexto es la lista completa con el filtro que declara su cabecera: si te piden qué partidos hay, enuméralos todos con su hora de Madrid y no digas que solo hay uno si la agenda trae más.",
     context ? `Datos actuales de Pelota Caliente:\n${context}` : "Sin datos del sitio disponibles ahora mismo.",
   ].join("\n");
 
-  // Enumerar una agenda entera necesita más tokens que una respuesta
-  // normal de ~150 palabras; el resto se corta antes y responde antes.
-  const maxTokens = agenda.includes("AGENDA COMPLETA") ? 900 : 420;
+  // Enumerar la agenda o el directo entero (19 partidos con marcador y
+  // minuto) necesita más tokens que una respuesta normal de ~150
+  // palabras: con 420 la lista se cortaba y parecía que había menos.
+  const maxTokens = live || agenda.includes("AGENDA COMPLETA") ? 900 : 420;
   const payload = {
     messages: [{ role: "system", content: system }, ...history, { role: "user", content: question }],
     ...(MODEL.includes("glm") ? { chat_template_kwargs: { enable_thinking: false } } : {}),
     max_completion_tokens: maxTokens,
-    temperature: 0.3,
+    temperature: 0.2,
     ...(wantStream ? { stream: true } : {}),
   };
   try {
