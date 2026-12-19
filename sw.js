@@ -1,4 +1,4 @@
-/* v62: juegos/IA/seguridad (agente sin inventar goleadores ni
+/* v63: juegos/IA/comunidad (Basket reintenta resultado, Fantasy reintenta guardado, porra borrador local, Carrera foto al salir, chat reconecta, agente estadio/V-E-D y sin inventar TV/arbitro/lesionados). v62: juegos/IA/seguridad (agente sin inventar goleadores ni
    alineaciones, chat con confirmacion y sin salto de scroll,
    rankings al volver, Fantasy sin recarga por token, Basket
    musica al volver, Carrera pausa al ocultar). v61: precargas en cabecera (noticias.json en portada y la
@@ -34,7 +34,7 @@
    comprobacion de sw.js nunca sale de la cache HTTP, asi la app
    instalada deja de quedarse dias en una version vieja (rejilla
    de portada y cabecera incluidas). */
-const CACHE_NAME = "pelota-caliente-v62";
+const CACHE_NAME = "pelota-caliente-v63";
 /* Precache minimo: solo la portada y lo imprescindible para abrirla sin red.
    El resto de paginas se guarda en cache al visitarlas (navegacion network-first),
    para no descargar juegos enteros en la primera visita desde el movil. */

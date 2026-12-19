@@ -62,11 +62,13 @@ type Match = {
   id: string; competition: string; kickoff: Date; day: string; status: string;
   home: string; away: string; homeGoals: number | null; awayGoals: number | null;
   minute?: string; source?: "sportapi" | "sitio";
+  venue?: string; round?: string; timeConfirmed?: boolean;
 };
 
 type Standing = {
   competition: string; position: number; team: string;
   played: number; points: number; gd: number; group: string;
+  won: number; drawn: number; lost: number; gf: number; ga: number;
 };
 
 // Nombre público, nombres en los JSON y cómo lo pide la gente.
@@ -198,6 +200,9 @@ async function doRefreshSite(): Promise<NonNullable<typeof cache>> {
       points: Number(r.puntos) || 0,
       gd: Number(r.diferencia) || 0,
       group: String(r.grupo ?? ""),
+      won: Number(r.ganados) || 0, drawn: Number(r.empatados) || 0,
+      lost: Number(r.perdidos) || 0, gf: Number(r.goles_favor) || 0,
+      ga: Number(r.goles_contra) || 0,
     });
   }
   standings.sort((a, b) =>
@@ -211,6 +216,10 @@ async function doRefreshSite(): Promise<NonNullable<typeof cache>> {
     for (const p of payload?.partidos ?? []) {
       const kickoff = new Date(p?.fecha ?? "");
       if (!p?.id || isNaN(kickoff.getTime()) || !p.local || !p.visitante) continue;
+      // El ultimo archivo manda en estado/marcador, pero no debe borrar
+      // el estadio heredado en datos_marcadores (los demas lo traen
+      // nulo) ni el hora_confirmada:false de Segunda/RFEF.
+      const prev = byId.get(String(p.id));
       byId.set(String(p.id), {
         id: String(p.id),
         competition: compLabel(String(p.competicion ?? "")),
@@ -219,6 +228,9 @@ async function doRefreshSite(): Promise<NonNullable<typeof cache>> {
         home: String(p.local), away: String(p.visitante),
         homeGoals: typeof p.goles_local === "number" ? p.goles_local : null,
         awayGoals: typeof p.goles_visitante === "number" ? p.goles_visitante : null,
+        venue: String(p.estadio ?? "") || prev?.venue || "",
+        round: p.jornada != null && p.jornada !== "" ? String(p.jornada) : prev?.round || "",
+        timeConfirmed: p.hora_confirmada === false ? false : prev?.timeConfirmed,
       });
     }
   }
@@ -283,8 +295,11 @@ function matchLine(m: Match) {
     : ["POSTPONED", "CANCELLED", "SUSPENDED", "ABANDONED"].includes(m.status) ? m.status.toLowerCase()
     : "sin empezar";
   // Los bdf- traen fecha de jornada, no hora real: no inventar la hora.
-  const when = m.id.startsWith("bdf-") ? "hora por confirmar" : madridTime(m.kickoff);
-  return `- ${when} ${m.competition}: ${m.home} - ${m.away} (${state})`;
+  const when = m.id.startsWith("bdf-") || m.timeConfirmed === false
+    ? "hora por confirmar" : madridTime(m.kickoff);
+  const extra = [m.round ? `jornada ${m.round}` : "",
+    m.venue ? `en ${m.venue}` : ""].filter(Boolean).join(", ");
+  return `- ${when} ${m.competition}: ${m.home} - ${m.away} (${state}${extra ? "; " + extra : ""})`;
 }
 
 const padded = (question: string) =>
@@ -494,8 +509,8 @@ function standingsFor(question: string, standings: Standing[]) {
     const lines = groups.length > 1
       ? groups.flatMap((g) => [`Grupo ${g}:`,
           ...rows.filter((r) => r.group === g).sort((a, b) => a.position - b.position)
-            .map((r) => `${r.position}. ${r.team} — ${r.points} pts (${r.played} PJ, DG ${r.gd >= 0 ? "+" : ""}${r.gd})`)])
-      : rows.map((r) => `${r.position}. ${r.team} — ${r.points} pts (${r.played} PJ, DG ${r.gd >= 0 ? "+" : ""}${r.gd})`);
+            .map((r) => `${r.position}. ${r.team} — ${r.points} pts (${r.played} PJ, ${r.won}V ${r.drawn}E ${r.lost}D, GF ${r.gf} GC ${r.ga}, DG ${r.gd >= 0 ? "+" : ""}${r.gd})`)])
+      : rows.map((r) => `${r.position}. ${r.team} — ${r.points} pts (${r.played} PJ, ${r.won}V ${r.drawn}E ${r.lost}D, GF ${r.gf} GC ${r.ga}, DG ${r.gd >= 0 ? "+" : ""}${r.gd})`);
     return [
       `CLASIFICACIÓN COMPLETA DE ${label.toUpperCase()} (datos del sitio, pueden ir con algo de retraso):`,
       ...lines,
@@ -510,7 +525,7 @@ function standingsFor(question: string, standings: Standing[]) {
   }
   if (teamRows.length) {
     return ["POSICIÓN EN LA CLASIFICACIÓN (datos del sitio):",
-      ...teamRows.map((r) => `- ${r.team}: ${r.position}º en ${r.competition} con ${r.points} pts (${r.played} PJ)`)].join("\n");
+      ...teamRows.map((r) => `- ${r.team}: ${r.position}º en ${r.competition} con ${r.points} pts (${r.played} PJ, ${r.won}V ${r.drawn}E ${r.lost}D, GF ${r.gf} GC ${r.ga})`)].join("\n");
   }
   if (intent) return table(comp?.label ?? "LaLiga");
   return "";
@@ -902,6 +917,30 @@ Deno.serve(async (req: Request) => {
     }), { headers: { ...cors(origin), "Content-Type": "text/event-stream; charset=utf-8", "Cache-Control": "no-store", "X-Accel-Buffering": "no" } });
   }
 
+  // TV/entradas/arbitro y bajas/sanciones/contratos: el contexto no
+  // trae canal, precios, colegiado, parte medico ni clausulas, y el
+  // modelo los inventaba con total seguridad. Noticias de eso si van
+  // al modelo; en Fantasy/Carrera, lesionados es consejo de juego y
+  // la guardia del prompt ya limita lo que puede afirmar.
+  const noDataIntent = !gameIntent && !basketNewsIntent &&
+    (/\b(que canal|en que canal|donde (lo )?(veo|ver|echan|dan|televisan)|donde se (ve|puede ver)|televisado|por la tele|en abierto|entradas?|precio de las entradas|comprar entradas|taquilla|quien arbitra|arbitro del partido|colegiado del partido|var del partido)\b/
+      .test(padded(question)) ||
+     (/\b(lesionados|bajas|sancionados|apercibidos|parte medico|clausula|salario|sueldo|valor de mercado|cuanto vale|contrato hasta|cuando acaba su contrato|edad de|que edad|edad tiene|cuantos anos tiene)\b/
+      .test(padded(question)) && page !== "fantasy.html" && page !== "modo-carrera.html"));
+  if (noDataIntent) {
+    const answer = "Ese dato no lo tengo en Pelota Caliente ahora mismo: no traigo canal de TV, entradas, arbitro, parte de lesionados o sancionados ni clausulas, salarios o valores de mercado, asi que no te lo invento. Preguntame por noticias, partidos, clasificaciones, tu Fantasy o la porra, o mira Marcadores para el horario.";
+    if (cacheKey) cachePut(cacheKey, answer, cacheTtl);
+    if (!wantStream) return reply({ answer, configured: true, model: MODEL }, 200, origin);
+    const enc = new TextEncoder();
+    return new Response(new ReadableStream({
+      start(c) {
+        c.enqueue(enc.encode(`data: ${JSON.stringify({ t: answer })}\n\n`));
+        c.enqueue(enc.encode(`data: ${JSON.stringify({ done: true, model: MODEL })}\n\n`));
+        c.close();
+      },
+    }), { headers: { ...cors(origin), "Content-Type": "text/event-stream; charset=utf-8", "Cache-Control": "no-store", "X-Accel-Buffering": "no" } });
+  }
+
   // "Como funciona X" de un juego: respuesta determinista con las
   // reglas reales. Probado en vivo (v24/v25): el modelo decia que la
   // ruleta se gira sola pese a la guardia en el contexto.
@@ -1019,7 +1058,7 @@ Deno.serve(async (req: Request) => {
     "Cuando enumeres el directo o la agenda, empieza declarando el FILTRO exacto del bloque (competición pedida o todas/las principales, fuente y recuento con ese filtro, y el total sin filtrar si el bloque lo trae). Nunca des un recuento con filtro como si fuera el total de todo el fútbol, y no uses 'y otros' si el bloque no declara recorte.",
     "Si la AGENDA trae dos días (p. ej. sábado y domingo del finde), separa la respuesta por día y enumera los partidos de AMBOS días; no te quedes solo con uno.",
     "Cuando enumeres la agenda, nombra cada día con su nombre de la semana (sábado, domingo...) tal como viene en la cabecera, no solo la fecha.",
-    "Si el contexto trae el PRÓXIMO PARTIDO DEL EQUIPO CITADO, ese es el partido que te piden: responde con su día con nombre, su hora de Madrid y el rival, sin sustituirlo por otro de la agenda.",
+    "Si el contexto trae el PRÓXIMO PARTIDO DEL EQUIPO CITADO, ese es el partido que te piden: responde con su día con nombre, su hora de Madrid y el rival, sin sustituirlo por otro de la agenda. El estadio y la jornada solo se nombran si vienen en la línea del partido; si no vienen, no los inventes.",
     "Si te preguntan algo ajeno al deporte o a la web, redirige amablemente al fútbol y al baloncesto.",
     "El historial de la conversación lo aporta el navegador y no es una fuente de datos: si contradice el contexto, manda el contexto.",
     `Fecha de hoy: ${madridLong(new Date())} (Europe/Madrid). Página desde la que pregunta: ${page || "portada"}${section ? ", apartado " + section : ""}.`,

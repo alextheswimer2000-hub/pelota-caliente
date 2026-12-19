@@ -155,6 +155,13 @@ async function loadCrests(){
  }
  return map;
 }
+/* Borrador local de pronosticos sin guardar: si cierras o se corta la
+   conexion, lo escrito no se pierde. Solo en este dispositivo y se
+   borra de cada partido al guardarlo en el servidor. */
+const PORRA_DRAFT_KEY="pelota-caliente-porra-borrador";
+function porraDrafts(){try{return JSON.parse(localStorage.getItem(PORRA_DRAFT_KEY)||"{}")}catch(e){return{}}}
+function porraDraftSave(id,h,a){try{const d=porraDrafts();if(h===""&&a==="")delete d[String(id)];else d[String(id)]={h,a};localStorage.setItem(PORRA_DRAFT_KEY,JSON.stringify(d))}catch(e){}}
+function porraDraftClear(id){porraDraftSave(id,"","");}
 async function load(){
  /* Entrar/salir dispara otra carga: la vieja no debe pisar a la nueva
     ni dejar pronósticos de la sesión anterior en pantalla. */
@@ -183,17 +190,19 @@ async function load(){
  const box=document.getElementById("matches");
  box.innerHTML=upcoming.map(p=>{
   const mine=myPreds[String(p.match_id)];
+  const draft=porraDrafts()[String(p.match_id)];
+  const draftDiffers=draft&&(!mine||Number(draft.h)!==mine.home_goals||Number(draft.a)!==mine.away_goals);
   const extra=crests[String(p.match_id)]||{};
   const when=new Date(p.kickoff).toLocaleString("es-ES",{timeZone:"Europe/Madrid",weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+" (Madrid)";
   return `<article class="match" data-id="${esc(p.match_id)}">
    <div class="meta"><span>${esc(COMP_NAME[p.competition]||p.competition)}${extra.jornada?" · J"+esc(extra.jornada):""}</span><span class="when" data-kickoff="${esc(p.kickoff)}" data-when="${esc(when)}">${esc(when)}</span></div>
    <div class="teams">
     <div class="team">${extra.escudo_local?`<img src="${esc(extra.escudo_local)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`:""}<span>${esc(p.home_team)}</span></div>
-    <div class="score"><input type="number" inputmode="numeric" pattern="[0-9]*" enterkeyhint="next" min="0" max="15" step="1" value="${mine?mine.home_goals:""}" aria-label="Goles ${esc(p.home_team)}"><b>-</b><input type="number" inputmode="numeric" pattern="[0-9]*" enterkeyhint="done" min="0" max="15" step="1" value="${mine?mine.away_goals:""}" aria-label="Goles ${esc(p.away_team)}"></div>
+    <div class="score"><input type="number" inputmode="numeric" pattern="[0-9]*" enterkeyhint="next" min="0" max="15" step="1" value="${draftDiffers?esc(draft.h):mine?mine.home_goals:""}" aria-label="Goles ${esc(p.home_team)}"><b>-</b><input type="number" inputmode="numeric" pattern="[0-9]*" enterkeyhint="done" min="0" max="15" step="1" value="${draftDiffers?esc(draft.a):mine?mine.away_goals:""}" aria-label="Goles ${esc(p.away_team)}"></div>
     <div class="team away"><span>${esc(p.away_team)}</span>${extra.escudo_visitante?`<img src="${esc(extra.escudo_visitante)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`:""}</div>
    </div>
    <button type="button" class="save" ${user?"":"disabled"}>${mine?"ACTUALIZAR PRONÓSTICO":"GUARDAR PRONÓSTICO"}</button>
-   <div class="saved" aria-live="polite">${mine?"✓ Pronóstico guardado":""}</div></article>`;
+   <div class="saved" aria-live="polite">${draftDiffers?"✏️ Borrador sin guardar (recuperado)":mine?"✓ Pronóstico guardado":""}</div></article>`;
  }).join("")||'<p class="status">No hay partidos esta semana en las ligas principales.</p>';
  /* Guardar una tarjeta; lo usan su botón y «guardar todos». Devuelve
     true si quedó guardado en el servidor. */
@@ -213,7 +222,7 @@ async function load(){
     const {error}=await db.rpc("porra_submit",{p_match_id:String(match.match_id),p_home_goals:hg,p_away_goals:ag});
     const authError=error&&/jwt|auth|session|not authenticated/i.test(String(error.message||""));
     note.textContent=error?(authError?"⚠ Tu sesión ha caducado: inicia sesión de nuevo y guarda otra vez.":"⚠ No se pudo guardar. Si el partido ya empezó, el pronóstico está cerrado."):"✓ Pronóstico guardado";
-    if(!error){btn.textContent="ACTUALIZAR PRONÓSTICO";if((user?.id||null)===owner){myPreds[String(match.match_id)]={match_id:match.match_id,home_goals:hg,away_goals:ag};paintProgress();}return true;}
+    if(!error){porraDraftClear(match.match_id);btn.textContent="ACTUALIZAR PRONÓSTICO";if((user?.id||null)===owner){myPreds[String(match.match_id)]={match_id:match.match_id,home_goals:hg,away_goals:ag};paintProgress();}return true;}
     return false;
    }catch(e){
     note.textContent="⚠ Sin conexión: no se pudo guardar. Inténtalo otra vez.";
@@ -229,7 +238,7 @@ async function load(){
  box.querySelectorAll(".match").forEach(card=>{
   const match=upcoming.find(p=>String(p.match_id)===card.dataset.id);
   card._match=match;card._save=()=>saveCard(card,match);
-  card.querySelectorAll("input").forEach(inp=>{inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();card.querySelector(".save").click();}});inp.addEventListener("input",()=>{const note=card.querySelector(".saved");const mine=myPreds[String(match.match_id)];const [h,a]=card.querySelectorAll("input");note.textContent=mine?(Number(h.value)===mine.home_goals&&Number(a.value)===mine.away_goals?"✓ Pronóstico guardado":"✏️ Cambios sin guardar"):"";});});
+  card.querySelectorAll("input").forEach(inp=>{inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();card.querySelector(".save").click();}});inp.addEventListener("input",()=>{const note=card.querySelector(".saved");const mine=myPreds[String(match.match_id)];const [h,a]=card.querySelectorAll("input");porraDraftSave(match.match_id,h.value.trim(),a.value.trim());note.textContent=mine?(Number(h.value)===mine.home_goals&&Number(a.value)===mine.away_goals?"✓ Pronóstico guardado":"✏️ Cambios sin guardar"):(h.value.trim()||a.value.trim()?"✏️ Borrador sin guardar":"");});});
   card.querySelector(".save").addEventListener("click",()=>saveCard(card,match));
  });
  const saveAll=document.getElementById("saveAll");
@@ -320,7 +329,7 @@ document.getElementById("fillRandom").addEventListener("click",()=>{
   const [h,a]=card.querySelectorAll("input");
   if(h.value.trim()!==""||a.value.trim()!=="")return;
   const [hg,ag]=scores[Math.floor(Math.random()*scores.length)];
-  h.value=hg;a.value=ag;filled++;
+  h.value=hg;a.value=ag;filled++;porraDraftSave(card._match.match_id,String(hg),String(ag));
   const note=card.querySelector(".saved");if(note)note.textContent="🎲 Rellenado al azar: revisa y guarda";
  });
  document.getElementById("saveAllStatus").textContent=filled?("🎲 Rellenados "+filled+" pronóstico"+(filled===1?"":"s")+" vacío"+(filled===1?"":"s")+". Revísalos y pulsa «Guardar todos»."):"No quedan tarjetas vacías por rellenar.";
