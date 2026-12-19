@@ -574,7 +574,11 @@ async function load(){
   const editorial=all.map((n,index)=>({n,index,score:editorialScore(n)+favoriteNewsScore(n)*7})).sort((a,b)=>b.score-a.score||a.index-b.index).slice(0,4).map(item=>item.n);
   renderEditorial(editorial);
   const usados=new Set(editorial.map(n=>n.enlace||n.titulo));
-  const tomarUnicos=(lista,limite)=>lista.filter(n=>{const key=n.enlace||n.titulo;if(!key||usados.has(key))return false;usados.add(key);return true}).slice(0,limite);
+  // Solo se marcan como usadas las que de verdad se pintan: antes el
+  // filter marcaba TODAS las de la lista y el slice recortaba después,
+  // así que el resto no salía ni en su sección ni en «cargar más»
+  // (p. ej. 36 de 39 noticias de LaLiga desaparecían de la portada).
+  const tomarUnicos=(lista,limite)=>{const salida=[];for(const n of lista){if(salida.length>=limite)break;const key=n.enlace||n.titulo;if(!key||usados.has(key))continue;usados.add(key);salida.push(n)}return salida};
   const mercado=tomarUnicos(all.filter(n=>n.tipo_contenido==="mercado_fichajes"||n.competicion==="fichajes"),8);
   const porCompeticion=key=>tomarUnicos(all.filter(n=>(n.competicion||"").toLowerCase()===key),3);
   const champions=porCompeticion("champions"),premier=porCompeticion("premier"),laliga=porCompeticion("laliga");
