@@ -36,7 +36,7 @@ main{max-width:1000px;margin:auto;padding:24px 16px 60px}.hero{padding:24px;bord
 .pc-md-event b{color:#ffda8b}
 .pc-md-event small{display:block;color:#c5bdad}
 .pc-md-news a{display:block;color:#ffda8b;padding:10px 0;border-top:1px solid #ffffff1a;text-decoration:none;font-weight:700}
-</style><link rel="stylesheet" href="./accesibilidad.css"></head><body><a class="pc-skip" href="#contenido">Saltar al contenido</a>
+</style><link rel="stylesheet" href="./accesibilidad.css"><link rel="stylesheet" href="./navegacion.css"><link rel="stylesheet" href="./barra-inferior.css"></head><body><a class="pc-skip" href="#contenido">Saltar al contenido</a>
 <header><div class="top"><div class="brand">PELOTA <b>CALIENTE</b> / MARCADORES</div><a class="back" href="./index.html">← PORTADA</a></div></header>
 <main id="contenido" tabindex="-1"><section class="hero"><div class="eyebrow">FÚTBOL · PARTIDOS Y RESULTADOS</div><h1>Marcadores en directo</h1><p>Consulta los encuentros de cada jornada. Desliza hacia los lados o utiliza las flechas para cambiar de día. Los partidos aparecen agrupados por competición: primero las de tus equipos favoritos y las ligas más importantes, ordenados por hora dentro de cada competición.</p></section>
 <div class="day-nav"><button id="prev" type="button" aria-label="Día anterior">‹</button><div class="day-current"><strong id="day-title">Hoy</strong><small id="day-subtitle">PARTIDOS DEL DÍA</small></div><button id="next" type="button" aria-label="Día siguiente">›</button></div>
@@ -348,19 +348,10 @@ window.addEventListener("storage",e=>{if(e.key&&e.key.startsWith("pelota-calient
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&keyOf(selected)===madridDate())load()});
 init();
 })();
-</script><script src="./cookie-consent.js"></script><script src="./integraciones-futuras.js"></script><script src="./community-points.js"></script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}</script><style id="pc-site-nav-style">#pcSiteNav{display:none}@media(max-width:820px){#pcSiteNav{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:repeat(5,1fr);background:#0d1119f2;backdrop-filter:blur(14px);border-top:1px solid #293142;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}#pcSiteNav a{color:#a2aaba;text-decoration:none;font-size:10px;font-weight:900;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;border-radius:10px;min-height:52px}#pcSiteNav a b{font-size:19px;line-height:1}#pcSiteNav a.active{color:#ffbf47}body{padding-bottom:76px}}</style>
+</script><script src="./cookie-consent.js"></script><script src="./integraciones-futuras.js"></script><script src="./community-points.js"></script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}</script>
 <nav id="pcSiteNav" aria-label="Navegación principal"><a href="./index.html" data-pc="index.html"><b>⌂</b>INICIO</a><a href="./marcadores.html" data-pc="marcadores.html"><b>⚽</b>MARCADORES</a><a href="./clasificaciones.html" data-pc="clasificaciones.html"><b>▤</b>LIGAS</a><a href="./juegos.html" data-pc="juegos.html"><b>🎮</b>JUEGOS</a><a href="./modo-carrera.html" data-pc="modo-carrera.html"><b>🏆</b>CARRERA</a></nav>
-<script>(()=>{const here=location.pathname.split("/").pop()||"index.html";document.querySelectorAll("#pcSiteNav a").forEach(a=>a.classList.toggle("active",a.dataset.pc===here));})();</script>
-<style id="pc-drawer-style">
-#pcDrawerBtn{position:fixed;top:14px;left:14px;z-index:1200;width:48px;height:48px;border-radius:50%;border:1px solid #ffffff33;background:#0d1420e6;color:#fff;font-size:20px;cursor:pointer;backdrop-filter:blur(8px)}
-#pcDrawerBackdrop{position:fixed;inset:0;z-index:1201;background:#04070cd9;backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .25s}
-#pcDrawerBackdrop.open{opacity:1;pointer-events:auto}
-#pcDrawer{position:fixed;top:0;left:0;bottom:0;z-index:1202;width:min(320px,84vw);background:linear-gradient(180deg,#0a1220,#070d18);border-right:2px solid #19e3b1;transform:translateX(-105%);transition:transform .28s ease;padding:22px 0;overflow-y:auto}
-#pcDrawer.open{transform:none}
-#pcDrawer h3{margin:0 22px 16px;font-size:20px;color:#fff}
-#pcDrawer a{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;color:#e8eef7;font-size:17px;font-weight:700;text-decoration:none}
-#pcDrawer a:hover{background:#19e3b1;color:#04120d}
-</style>
+
+
 <button id="pcDrawerBtn" aria-expanded="false" aria-controls="pcDrawer" type="button" aria-label="Abrir menú">☰</button>
 <div id="pcDrawerBackdrop"></div>
 <nav id="pcDrawer" inert aria-label="Menú Pelota Caliente">
@@ -373,9 +364,5 @@ init();
 <a href="./marcadores.html">Marcadores <span>⚽</span></a>
 <a href="./clasificaciones.html">Clasificaciones <span>🏆</span></a>
 </nav>
-<script>
-(function(){var b=document.getElementById("pcDrawerBtn"),d=document.getElementById("pcDrawer"),k=document.getElementById("pcDrawerBackdrop");
-function t(o){d.classList.toggle("open",o);k.classList.toggle("open",o);b.setAttribute("aria-expanded",o?"true":"false");if(o)d.removeAttribute("inert");else d.setAttribute("inert","")}
-b.addEventListener("click",function(){t(true)});k.addEventListener("click",function(){t(false)});document.addEventListener("keydown",function(e){if(e.key==="Escape")t(false)});})();
-</script>
+<script src="./navegacion.js"></script>
 <footer class="pc-legal-footer" style="padding:24px;text-align:center;font-size:14px"><a href="aviso-legal.html">Aviso legal</a> · <a href="politica-privacidad.html">Política de privacidad</a> · <a href="politica-cookies.html">Política de cookies</a></footer></body></html>
