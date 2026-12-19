@@ -1,0 +1,49 @@
+// Pulido juegos+comunidad (tras PR #101): solo cliente, sin tocar RPC.
+// - Ruleta: estilos de giro/ganador aunque la flecha venga en el HTML y
+//   botón desactivado sin sesión o con la tirada ya usada.
+// - Nombre público nunca es un correo en clasificaciones/ranking.
+// - Auth sin doble envío y errores en español (Fantasy/Carrera/Basket).
+// - Porra con la navegación común del resto de páginas.
+const assert = require("node:assert");
+const fs = require("node:fs");
+const path = require("node:path");
+
+const root = path.join(__dirname, "..");
+const read = (name) => fs.readFileSync(path.join(root, name), "utf8");
+
+const rewards = read("community-rewards.js");
+const styleAt = rewards.indexOf('el("pc-roulette-pointer-style")');
+const pointerAt = rewards.indexOf('wrap.querySelector(".community-wheel-pointer")');
+assert.ok(styleAt > -1 && pointerAt > styleAt, "estilos de ruleta antes de salir si ya hay flecha");
+assert.ok(rewards.includes("INICIA SESIÓN PARA GIRAR"), "ruleta desactivada sin sesión");
+assert.ok(rewards.includes("usedToday=true"), "tirada usada bloquea el botón");
+assert.ok(rewards.includes("spin_community_daily_roulette"), "premio sigue decidiéndolo el servidor");
+
+const juegos = read("juegos.html");
+assert.ok(juegos.includes("publicName(r.player_name)"), "clasificación sin correos");
+assert.ok(juegos.includes('aria-pressed="true"'), "pestañas de clasificación accesibles");
+assert.ok(juegos.includes("leaderToken"), "respuestas antiguas de clasificación descartadas");
+
+const porra = read("porra.html");
+assert.ok(porra.includes('id="pcSiteNav"') && porra.includes("navegacion.js"), "porra con navegación común");
+assert.ok(porra.includes("publicName(r.username)"), "ranking de porra sin correos");
+assert.ok(porra.includes('type="number"'), "goles como número");
+assert.ok(!porra.includes('"⚠ "+error.message'), "sin errores crudos del servidor en porra");
+assert.ok(porra.includes("porra_submit"), "guardado sigue validándolo el servidor");
+
+for (const page of ["fantasy.html", "modo-carrera.html"]) {
+  const html = read(page);
+  assert.ok(html.includes("authBusy"), `${page}: auth sin doble envío`);
+  assert.ok(html.includes("Correo o contraseña no válidos"), `${page}: error de acceso en español`);
+}
+const fantasy = read("fantasy.html");
+assert.ok(fantasy.includes('includes("@")'), "fantasy no muestra el correo como nombre");
+
+const basket = read("basket-arena.html");
+assert.ok(basket.includes("$('login').disabled=true"), "basket: login sin doble envío");
+assert.ok(basket.includes("includes('@')"), "basket no muestra el correo como nombre");
+assert.ok(basket.includes('aria-label="Correo electrónico"'), "basket: campos etiquetados");
+
+assert.ok(read("sw.js").includes('CACHE_NAME="pelota-caliente-v21"'), "caché renovada");
+
+console.log("juegos-comunidad-pulido.test.js OK");

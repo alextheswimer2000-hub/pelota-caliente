@@ -7,7 +7,7 @@
  /* Orden de los segmentos en la rueda, empezando arriba y en sentido
     horario: la etiqueta i queda a i*60 grados de la flecha superior. */
  const PRIZES=[2,5,10,15,25,50];
- let client=null,userId=null,busy=false,connected=false;
+ let client=null,userId=null,busy=false,connected=false,usedToday=false,sessionKnown=false;
  const el=id=>document.getElementById(id);
  function setText(id,value){const node=el(id);if(node)node.textContent=value;}
  function setStatus(message,error=false){const node=el("community-reward-status");if(node){node.textContent=message;node.classList.toggle("is-error",!!error);}}
@@ -18,7 +18,8 @@
   if(!wheel||!wheel.parentElement)return;
   const wrap=wheel.parentElement;
   if(getComputedStyle(wrap).position==="static")wrap.style.position="relative";
-  if(wrap.querySelector(".community-wheel-pointer"))return;
+  /* Los estilos de giro/espera/ganador se inyectan siempre: la flecha
+     puede venir ya en el HTML (juegos.html) y antes eso saltaba el CSS. */
   if(!el("pc-roulette-pointer-style")){
    const style=document.createElement("style");
    style.id="pc-roulette-pointer-style";
@@ -28,6 +29,7 @@
     +".community-wheel span.is-winner{background:#ff3548;color:#fff;border-radius:999px;padding:1px 5px;box-shadow:0 2px 8px #0008}";
    document.head.appendChild(style);
   }
+  if(wrap.querySelector(".community-wheel-pointer"))return;
   const pointer=document.createElement("div");
   pointer.className="community-wheel-pointer";
   pointer.setAttribute("aria-hidden","true");
@@ -67,6 +69,13 @@
   wheel.style.transition="transform 2.4s cubic-bezier(.12,.72,.08,1)";
   wheel.style.transform="rotate("+(from+1440+extra)+"deg)";
  }
+ function paintSpinButton(){
+  const button=el("community-roulette-spin");
+  if(!button||busy)return;
+  if(usedToday){button.disabled=true;button.textContent="TIRADA DE HOY UTILIZADA";}
+  else if(sessionKnown&&!userId){button.disabled=true;button.textContent="INICIA SESIÓN PARA GIRAR";}
+  else{button.disabled=false;button.textContent="GIRAR RULETA GRATIS";}
+ }
  function updateClaim(data){
   const streak=Math.max(0,Number(data.streak)||0),days=Math.max(0,Number(data.weekly_days)||0);
   setText("community-daily-streak",streak+" "+(streak===1?"día":"días"));
@@ -75,8 +84,8 @@
   if(data.already_claimed)setStatus("Recompensa de hoy recogida. ¡Vuelve mañana!");
   else setStatus("¡Has recibido +"+(Number(data.login_points)||5)+" puntos!"+(bonus>0?" Y +"+bonus+" por completar los 7 días.":""));
   const button=el("community-roulette-spin");
-  if(button&&data.roulette_points!==null&&data.roulette_points!==undefined){
-   button.disabled=true;button.textContent="TIRADA DE HOY UTILIZADA";
+  if(data.roulette_points!==null&&data.roulette_points!==undefined){
+   usedToday=true;paintSpinButton();
    const reward=data.roulette_reward;
    pointWheelAt(data.roulette_points,false);
    if(reward)setText("community-roulette-result",(reward.emoji||"🎁")+" Ya has ganado "+(reward.label||data.roulette_points+" puntos")+".");
@@ -96,7 +105,7 @@
  async function spin(){
   const button=el("community-roulette-spin");
   if(!client||!userId||busy||!button||button.disabled)return;
-  busy=true;button.disabled=true;button.textContent="GIRANDO…";
+  busy=true;button.disabled=true;button.textContent="GIRANDO…";button.setAttribute("aria-busy","true");
   setText("community-roulette-result","La suerte está echada…");
   const wheel=el("community-wheel");
   ensurePointer();
@@ -114,14 +123,13 @@
    pointWheelAt(points,!data?.already_spun);
    await new Promise(resolve=>setTimeout(resolve,data?.already_spun?0:2450));
    setText("community-roulette-result",(reward.emoji||"🎁")+" "+(reward.label||points+" puntos")+" "+(data?.already_spun?"(ya conseguida hoy)":"¡Añadidos a tu monedero!"));
-   button.textContent="TIRADA DE HOY UTILIZADA";
+   usedToday=true;
    window.dispatchEvent(new Event("pelota:refresh-points"));
   }catch(error){
    if(wheel)wheel.classList.remove("is-waiting");
-   button.disabled=false;button.textContent="GIRAR RULETA GRATIS";
-   setStatus(error.message||"No se ha podido girar la ruleta.",true);
+   setStatus("No se ha podido girar la ruleta. Comprueba tu conexión e inténtalo de nuevo.",true);
    setText("community-roulette-result","");
-  }finally{busy=false;}
+  }finally{busy=false;button.removeAttribute("aria-busy");paintSpinButton();}
  }
  function connect(){
   if(connected||!window.supabase?.createClient)return;
@@ -131,12 +139,12 @@
   const button=el("community-roulette-spin");
   if(button&&!button.dataset.bound){button.dataset.bound="1";button.addEventListener("click",spin);}
   client.auth.getSession().then(({data})=>{
-   userId=data.session?.user?.id||null;
+   userId=data.session?.user?.id||null;sessionKnown=true;paintSpinButton();
    if(userId)claim();else setStatus("Inicia sesión para conseguir tus puntos diarios.");
   });
   client.auth.onAuthStateChange((_event,session)=>{
    const next=session?.user?.id||null;
-   if(next!==userId){userId=next;const button=el("community-roulette-spin");if(button){button.disabled=false;button.textContent="GIRAR RULETA GRATIS";}setText("community-roulette-result","");if(userId)claim();else{setStatus("Inicia sesión para conseguir tus puntos diarios.");setText("community-daily-streak","0 días");setText("community-week-checkins","0/7 días");}}
+   if(next!==userId){userId=next;sessionKnown=true;usedToday=false;paintSpinButton();setText("community-roulette-result","");if(userId)claim();else{setStatus("Inicia sesión para conseguir tus puntos diarios.");setText("community-daily-streak","0 días");setText("community-week-checkins","0/7 días");}}
   });
  }
  window.addEventListener("pelota:supabase-ready",connect);

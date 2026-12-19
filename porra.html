@@ -35,7 +35,7 @@ h2{font-size:19px;margin:28px 0 12px}
 footer{text-align:center;color:#7f899a;font-size:10px;padding:24px}
 :focus-visible{outline:3px solid var(--green);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
-</style><link rel="stylesheet" href="./accesibilidad.css"></head><body><a class="pc-skip" href="#contenido">Saltar al contenido</a>
+</style><link rel="stylesheet" href="./accesibilidad.css"><link rel="stylesheet" href="./navegacion.css"><link rel="stylesheet" href="./barra-inferior.css"></head><body><a class="pc-skip" href="#contenido">Saltar al contenido</a>
 <header><div class="top"><a class="brand" href="./index.html">PELOTA <b>CALIENTE</b></a><span data-pc-identity></span><a class="back" href="./juegos.html">← Juegos</a></div></header>
 <main id="contenido" tabindex="-1">
 <section class="hero"><div class="eyebrow">🎯 PORRA SEMANAL</div><h1>Acierta y manda.</h1>
@@ -43,11 +43,11 @@ footer{text-align:center;color:#7f899a;font-size:10px;padding:24px}
 <div class="rules"><span>Resultado exacto · 5 puntos</span><span>Signo 1X2 · 3 puntos</span><span>Ranking semanal</span></div></section>
 
 <h2>Partidos de la semana</h2>
-<p class="status" id="status">Cargando partidos…</p>
+<p class="status" id="status" aria-live="polite">Cargando partidos…</p>
 <div id="matches"></div>
 
 <h2>🏆 Ranking de la semana</h2>
-<div id="ranking"><p class="status">Cargando ranking…</p></div>
+<div id="ranking" aria-live="polite"><p class="status">Cargando ranking…</p></div>
 </main>
 <footer>PELOTA CALIENTE · La pasión se juega también.</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4"></script>
@@ -57,6 +57,7 @@ const SUPABASE_URL="https://dhqyayfjthubyauxfndv.supabase.co";
 const SUPABASE_KEY="sb_publishable_s1ArZIg0iegOt8P9fMtosQ_6mXC48ls";
 const db=window.__pcSupabaseClient||(window.__pcSupabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY));
 const PRIORITY=["Primera Division","Spanish First Division","Premier League","Champions League","Serie A","Bundesliga","Ligue 1","Spanish Second Division","Eredivisie","Primeira Liga"];
+const publicName=n=>{const s=String(n||"").trim();return(!s||s.includes("@"))?"Aficionado":s;};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let user=null,myPreds={},allMatches=[];
 function weekStart(){const d=new Date();const day=(d.getDay()+6)%7;d.setDate(d.getDate()-day);return d.toISOString().slice(0,10);}
@@ -79,14 +80,15 @@ async function load(){
    <div class="meta"><span>${esc(p.competicion)}${p.jornada?" · J"+esc(p.jornada):""}</span><span>${esc(when)}</span></div>
    <div class="teams">
     <div class="team">${p.escudo_local?`<img src="${esc(p.escudo_local)}" alt="" loading="lazy" onerror="this.remove()">`:""}<span>${esc(p.local)}</span></div>
-    <div class="score"><input inputmode="numeric" min="0" max="15" value="${mine?mine.home_goals:""}" aria-label="Goles ${esc(p.local)}"><b>-</b><input inputmode="numeric" min="0" max="15" value="${mine?mine.away_goals:""}" aria-label="Goles ${esc(p.visitante)}"></div>
+    <div class="score"><input type="number" inputmode="numeric" min="0" max="15" step="1" value="${mine?mine.home_goals:""}" aria-label="Goles ${esc(p.local)}"><b>-</b><input type="number" inputmode="numeric" min="0" max="15" step="1" value="${mine?mine.away_goals:""}" aria-label="Goles ${esc(p.visitante)}"></div>
     <div class="team away"><span>${esc(p.visitante)}</span>${p.escudo_visitante?`<img src="${esc(p.escudo_visitante)}" alt="" loading="lazy" onerror="this.remove()">`:""}</div>
    </div>
-   <button class="save" ${user?"":"disabled"}>${mine?"ACTUALIZAR PRONÓSTICO":"GUARDAR PRONÓSTICO"}</button>
+   <button type="button" class="save" ${user?"":"disabled"}>${mine?"ACTUALIZAR PRONÓSTICO":"GUARDAR PRONÓSTICO"}</button>
    <div class="saved" aria-live="polite">${mine?"✓ Pronóstico guardado":""}</div></article>`;
  }).join("")||'<p class="status">No hay partidos esta semana en las ligas principales.</p>';
  box.querySelectorAll(".match").forEach(card=>{
   const match=upcoming.find(p=>String(p.id)===card.dataset.id);
+  card.querySelectorAll("input").forEach(inp=>inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();card.querySelector(".save").click();}}));
   card.querySelector(".save").addEventListener("click",async()=>{
    const [h,a]=card.querySelectorAll("input");
    const hg=parseInt(h.value,10),ag=parseInt(a.value,10);
@@ -95,7 +97,7 @@ async function load(){
    const btn=card.querySelector(".save");btn.disabled=true;
    const {error}=await db.rpc("porra_submit",{p_match_id:String(match.id),p_competition:match.competicion,p_home:match.local,p_away:match.visitante,p_kickoff:match.fecha,p_home_goals:hg,p_away_goals:ag});
    btn.disabled=false;
-   note.textContent=error?("⚠ "+error.message):"✓ Pronóstico guardado";
+   note.textContent=error?"⚠ No se pudo guardar. Si el partido ya empezó, el pronóstico está cerrado.":"✓ Pronóstico guardado";
    if(!error)btn.textContent="ACTUALIZAR PRONÓSTICO";
   });
  });
@@ -108,8 +110,22 @@ async function loadRanking(){
  const {data,error}=await db.rpc("porra_ranking",{p_results:results,p_week_start:ws});
  const box=document.getElementById("ranking");
  if(error){box.innerHTML='<p class="status">No se pudo cargar el ranking.</p>';return;}
- box.innerHTML=(data&&data.length)?data.map((r,i)=>`<div class="rank"><b class="pos">${i+1}</b><div><b>${esc(r.username)}</b><small>${r.exact} exactos · ${r.played} partidos</small></div><span class="pts">${r.points} pts</span></div>`).join("")
+ box.innerHTML=(data&&data.length)?data.map((r,i)=>`<div class="rank"><b class="pos">${i+1}</b><div><b>${esc(publicName(r.username))}</b><small>${r.exact} exactos · ${r.played} partidos</small></div><span class="pts">${r.points} pts</span></div>`).join("")
   :'<p class="status">Todavía nadie ha puntuado esta semana. Sé el primero.</p>';
 }
 load().catch(()=>{document.getElementById("status").textContent="No se pudieron cargar los partidos.";});
-</script><script defer src="./cuenta.js"></script><footer class="pc-legal-footer" style="padding:24px;text-align:center;font-size:14px"><a href="aviso-legal.html">Aviso legal</a> · <a href="politica-privacidad.html">Política de privacidad</a> · <a href="politica-cookies.html">Política de cookies</a></footer></body></html>
+</script><script defer src="./cuenta.js"></script><nav id="pcSiteNav" aria-label="Navegación principal"><a href="./index.html" data-pc="index.html"><b>⌂</b>INICIO</a><a href="./marcadores.html" data-pc="marcadores.html"><b>⚽</b>MARCADORES</a><a href="./clasificaciones.html" data-pc="clasificaciones.html"><b>▤</b>LIGAS</a><a href="./juegos.html" data-pc="juegos.html"><b>🎮</b>JUEGOS</a><a href="./modo-carrera.html" data-pc="modo-carrera.html"><b>🏆</b>CARRERA</a></nav>
+<button id="pcDrawerBtn" aria-expanded="false" aria-controls="pcDrawer" type="button" aria-label="Abrir menú">☰</button>
+<div id="pcDrawerBackdrop"></div>
+<nav id="pcDrawer" inert aria-label="Menú Pelota Caliente">
+<h3>🔥 Pelota Caliente</h3>
+<a href="./index.html">Inicio <span>🏠</span></a>
+<a href="./modo-carrera.html">Modo Carrera <span>♟</span></a>
+<a href="./fantasy.html">Fantasy <span>⭐</span></a>
+<a href="./basket-arena.html">Basket Arena <span>🏀</span></a>
+<a href="./juegos.html">Juegos <span>🎮</span></a>
+<a href="./marcadores.html">Marcadores <span>⚽</span></a>
+<a href="./clasificaciones.html">Clasificaciones <span>🏆</span></a>
+</nav>
+<script src="./navegacion.js"></script>
+<footer class="pc-legal-footer" style="padding:24px;text-align:center;font-size:14px"><a href="aviso-legal.html">Aviso legal</a> · <a href="politica-privacidad.html">Política de privacidad</a> · <a href="politica-cookies.html">Política de cookies</a></footer></body></html>
