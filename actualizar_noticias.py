@@ -1,5 +1,6 @@
 import json
 import re
+import unicodedata
 import requests
 import time
 from requests.adapters import HTTPAdapter
@@ -135,12 +136,101 @@ def motivo_no_resumible(enlace, titulo):
     if "en directo" in titulo or "en vivo" in titulo \
             or "minuto a minuto" in titulo \
             or titulo.lstrip().startswith("directo") \
+            or titulo.lstrip().startswith("live") \
+            or "live blog" in titulo \
             or titulo.rstrip().endswith("live"):
         return "directo_en_vivo"
     if any(x in enlace for x in ("/live/", "minuto-a-minuto",
                                  "liveblog", "live-blog")):
         return "directo_en_vivo"
     return ""
+
+
+# Directos y vídeos del mismo partido en varios medios (2026-12-19:
+# Liverpool-Tottenham x3, Milan-Como x3, Burgos-Girona x2...) ocupaban
+# huecos del top-100 sin resumen posible y desplazaban noticias
+# resumibles. Se conserva uno por partido: el que tenga resumen
+# propio, si no el que tenga foto y si no el más reciente.
+_TOKENS_RUIDO_PARTIDO = {
+    "en", "directo", "vivo", "hoy", "live", "blog", "minuto", "ac",
+    "fc", "cf", "cd", "ud", "rcd", "sd", "rb", "de", "la", "el",
+    "los", "las", "the", "highlights", "melhores", "momentos",
+    "resumen", "goles", "resultado", "resultados", "partido",
+}
+
+
+def tokens_partido(titulo):
+    """Conjunto de palabras de los dos equipos si el titular es un
+    enfrentamiento («X - Y», «X vs Y», «X 4 x 1 Y»); si no, vacío."""
+    texto = unicodedata.normalize("NFKD", (titulo or "").lower())
+    texto = "".join(c for c in texto if not unicodedata.combining(c))
+    texto = texto.replace("_", " ")
+    texto = re.sub(r"^(live blog|directo|en directo)\s*:\s*", "", texto)
+    coincidencia = re.search(
+        r"(.+?)\s+(?:-|vs\.?|v|\d+\s*x\s*\d+)\s+(.+?)"
+        r"(?:,|:|\|| en directo| en vivo| hoy\b| live\b| minuto"
+        r"| por el\b| por la\b|\(|$)",
+        texto)
+    if not coincidencia:
+        return frozenset()
+    tokens = set()
+    for parte in coincidencia.groups():
+        for palabra in re.findall(r"[a-z]+", parte):
+            if len(palabra) > 2 and palabra not in _TOKENS_RUIDO_PARTIDO:
+                tokens.add(palabra)
+    # Sin al menos dos palabras de equipo no hay enfrentamiento fiable
+    # («Barça - Patri: acuerdo...» es una renovación, no un partido).
+    return frozenset(tokens) if len(tokens) >= 2 else frozenset()
+
+
+def deduplicar_directos(noticias):
+    """Quita directos/vídeos repetidos del mismo partido (12 h).
+    Devuelve (noticias, descartadas)."""
+    grupos = []  # lista de listas de índices
+    for indice, noticia in enumerate(noticias):
+        motivo = motivo_no_resumible(
+            noticia.get("enlace", ""), noticia.get("titulo", ""))
+        tokens = tokens_partido(noticia.get("titulo", "")) \
+            if motivo in ("directo_en_vivo", "video_o_galeria") else frozenset()
+        noticia["_tokens_partido"] = tokens
+        if not tokens:
+            continue
+        try:
+            fecha = datetime.fromisoformat(
+                str(noticia.get("fecha", "")).replace("Z", "+00:00"))
+        except ValueError:
+            continue
+        for grupo in grupos:
+            representante = noticias[grupo[0]]
+            otros = representante["_tokens_partido"]
+            if not (tokens <= otros or otros <= tokens):
+                continue
+            try:
+                fecha_otra = datetime.fromisoformat(
+                    str(representante.get("fecha", "")).replace("Z", "+00:00"))
+            except ValueError:
+                continue
+            if abs((fecha - fecha_otra).total_seconds()) <= 12 * 3600:
+                grupo.append(indice)
+                break
+        else:
+            grupos.append([indice])
+    descartar = set()
+    for grupo in grupos:
+        if len(grupo) < 2:
+            continue
+        # Manda resumen propio, luego foto, luego el más reciente
+        # (la lista ya viene ordenada por fecha descendente).
+        mejor = max(grupo, key=lambda i: (
+            bool(noticias[i].get("resumen_propio")),
+            bool(noticias[i].get("imagen")), -i))
+        descartar.update(i for i in grupo if i != mejor)
+    resultado = []
+    for indice, noticia in enumerate(noticias):
+        noticia.pop("_tokens_partido", None)
+        if indice not in descartar:
+            resultado.append(noticia)
+    return resultado, len(descartar)
 
 
 def titulo_es_generico(titulo):
@@ -468,6 +558,13 @@ def clasificar_deporte(medio, titulo, enlace, categoria_base):
     """Identifica el deporte del titular sin asumir que todo es fútbol."""
     texto = " ".join((medio, titulo, enlace)).lower()
     reglas = [
+        # Antes que fútbol: el enlace de ESPN Deportes lleva
+        # «futbol-americano» y la noticia de NFL salía como fútbol.
+        ("futbol-americano", [r"futbol-americano", r"american football", r"\bnfl\b", r"/nfl/"]),
+        ("cricket", [r"/cricket/", r"\bcricket\b"]),
+        ("golf", [r"/golf/", r"\bgolf\b"]),
+        ("rugby", [r"/rugby/", r"\brugby\b"]),
+        ("hipica", [r"horse-racing", r"horse racing"]),
         ("formula1", [r"formula 1", r"fórmula 1", r"\bf1\b", r"gran premio", r"colapinto", r"verstappen", r"leclerc", r"hamilton"]),
         ("tenis", [r"\btenis\b", r"wimbledon", r"roland garros", r"us open", r"atp", r"wta", r"alcaraz", r"nadal"]),
         ("baloncesto", [r"\bnba\b", r"\bwnba\b", r"euroleague", r"euroliga", r"acb", r"basketball", r"baloncesto"]),
@@ -672,18 +769,22 @@ for fuente in FUENTES:
             titular = titular_breve(titulo_sin_medio)
             resumen_propio = resumenes_aprobados.get(enlace_original) or resumenes_editoriales_anteriores.get(enlace_original)
 
+            competicion_noticia = clasificar(
+                medio, titular, enlace_original, fuente["categoria"])
+            deporte_noticia = clasificar_deporte(
+                medio, titular, enlace_original, fuente["categoria"])
+            if deporte_noticia == "deportes" and competicion_noticia in (
+                    "laliga", "premier", "champions", "seriea", "bundesliga",
+                    "ligue1", "europa-league", "conference", "argentina",
+                    "ligamx", "fichajes"):
+                deporte_noticia = "futbol"
             noticia = {
                 "titulo": titular,
                 "medio": medio_publicacion,
                 "enlace": enlace_original,
                 "fecha": fecha,
-                "competicion": clasificar(
-                    medio,
-                    titular,
-                    enlace_original,
-                    fuente["categoria"]
-                ),
-                "deporte": clasificar_deporte(medio, titular, enlace_original, fuente["categoria"]),
+                "competicion": competicion_noticia,
+                "deporte": deporte_noticia,
                 "tipo_contenido": "mercado_fichajes" if fuente["categoria"] == "fichajes" or clasificar(medio, titular, enlace_original, fuente["categoria"]) == "fichajes" else "noticia"
             }
             imagen = extraer_imagen(entrada, url) or url_imagen_valida(
@@ -774,6 +875,10 @@ def dentro_del_periodo(noticia):
 
 noticias = [noticia for noticia in noticias if dentro_del_periodo(noticia)]
 noticias.sort(key=lambda noticia: noticia["fecha"], reverse=True)
+noticias, directos_duplicados_descartados = deduplicar_directos(noticias)
+if directos_duplicados_descartados:
+    print(f"Directos/vídeos duplicados del mismo partido descartados: "
+          f"{directos_duplicados_descartados}")
 
 noticias = noticias[:100]
 
@@ -841,6 +946,7 @@ datos = {
     "pendientes_resumibles_auto": _pendientes_resumibles,
     "diagnostico_resumenes": diagnostico_resumenes,
     "duplicados_descartados": descartadas_duplicadas,
+    "directos_duplicados_descartados": directos_duplicados_descartados,
     "sin_fecha_descartadas": descartadas_sin_fecha,
     "fuentes": estadisticas,
     "incidencias_activas": incidencias_activas,
