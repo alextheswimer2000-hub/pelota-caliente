@@ -10,7 +10,8 @@ const read = (n) => fs.readFileSync(path.join(root, n), "utf8");
 const fn = read("supabase/functions/agente-ia/index.ts");
 assert.ok(fn.includes("const basketStrongData"), "datos fuertes baloncesto");
 assert.ok(fn.includes("const basketNewsIntent"), "noticias baloncesto al modelo");
-assert.ok(fn.includes("esta noche|esta tarde|proximo|proximos"), "hoy/proximo es intencion de datos");
+assert.ok(fn.includes("esta noche|esta tarde|finde|fin de semana"), "hoy/finde es intencion de datos");
+assert.ok(fn.includes("sabado|domingo|proximo|proximos"), "dia citado/proximo es intencion de datos");
 assert.ok(fn.includes("const basketHistory"), "seguimiento de baloncesto por historial");
 assert.ok(fn.includes("no te invento ningún resultado"), "respuesta determinista honesta");
 // Las regex reales del servidor, extraidas y probadas tal cual
