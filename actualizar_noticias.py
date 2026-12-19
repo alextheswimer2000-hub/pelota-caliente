@@ -439,6 +439,19 @@ def extraer_imagen(entrada, base_url):
             re.IGNORECASE
         )
         candidatos.extend((0, encontrado) for encontrado in encontrados)
+        # srcset/data-srcset: variantes con ancho declarado; manda la
+        # mayor. Se parte solo ante «, url descriptor» para no romper
+        # URL con comas (p. ej. transformaciones de CDN).
+        for srcset in re.findall(
+                r'(?:srcset|data-srcset)=["\']([^"\']+)', bloque, re.IGNORECASE):
+            for parte in re.split(r',\s+(?=\S+\s+\d+(?:\.\d+)?[wx](?:\s|,|$))', srcset):
+                coincidencia = re.match(
+                    r'\s*(\S+)\s+(\d+(?:\.\d+)?)([wx])', parte)
+                if coincidencia:
+                    valor = float(coincidencia.group(2))
+                    ancho = int(valor) if coincidencia.group(3) == "w" \
+                        else int(valor * 800)
+                    candidatos.append((ancho, coincidencia.group(1)))
 
     # Entre variantes del mismo medio manda la de mayor ancho declarado
     # (BBC/Guardian ofrecen miniaturas); el resto conserva su orden.
@@ -547,6 +560,13 @@ resumenes_editoriales_anteriores = {
     item.get("enlace"): item.get("resumen_propio")
     for item in datos_anteriores.get("noticias", [])
     if isinstance(item, dict) and item.get("enlace") and item.get("resumen_propio")
+}
+# La imagen ya conseguida (RSS u og:image del artículo) no se pierde si
+# el RSS de la siguiente pasada deja de traerla para el mismo enlace.
+imagenes_anteriores = {
+    item.get("enlace"): item.get("imagen")
+    for item in datos_anteriores.get("noticias", [])
+    if isinstance(item, dict) and item.get("enlace") and item.get("imagen")
 }
 
 # Registro editorial independiente: permite añadir resúmenes sin tocar el recolector.
@@ -666,7 +686,8 @@ for fuente in FUENTES:
                 "deporte": clasificar_deporte(medio, titular, enlace_original, fuente["categoria"]),
                 "tipo_contenido": "mercado_fichajes" if fuente["categoria"] == "fichajes" or clasificar(medio, titular, enlace_original, fuente["categoria"]) == "fichajes" else "noticia"
             }
-            imagen = extraer_imagen(entrada, url)
+            imagen = extraer_imagen(entrada, url) or url_imagen_valida(
+                imagenes_anteriores.get(enlace_original))
             if imagen:
                 noticia["imagen"] = imagen
 

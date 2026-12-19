@@ -522,13 +522,14 @@ async function load(){
   const [r,rf]=await Promise.all([fetch("./noticias.json"),fetch("./datos_fichajes.json").catch(()=>null)]);
   if(!r.ok)throw Error("RSS");
   const d=await r.json(),ahora=Date.now(),antiguedadMaxima=30*24*60*60*1000;
-  let fichajes=[];
-  try{if(rf&&rf.ok){const df=await rf.json();fichajes=Array.isArray(df)?df:(df.noticias||[]);}}catch{}
+  let fichajes=[],fichajesMeta=null;
+  try{if(rf&&rf.ok){const df=await rf.json();fichajes=Array.isArray(df)?df:(df.noticias||[]);if(!Array.isArray(df))fichajesMeta=df;}}catch{}
   const origen=[...fichajes,...(Array.isArray(d)?d:(d.noticias||[]))];
   const all=origen.filter(n=>{const fecha=Date.parse(n.fecha||"");return Number.isFinite(fecha)&&fecha<=ahora&&ahora-fecha<=antiguedadMaxima});
   if(!all.length)throw Error("Sin noticias");
   all.sort((a,b)=>(Date.parse(b.fecha)||0)-(Date.parse(a.fecha)||0));
-  statusBox.textContent="Actualizado automáticamente · "+(d.ultima_actualizacion?new Date(d.ultima_actualizacion).toLocaleString("es-ES"):"última actualización")+" · fuentes revisadas cada 15 minutos";
+  const edadNoticiasMin=d.ultima_actualizacion?Math.max(0,Math.round((ahora-Date.parse(d.ultima_actualizacion))/60000)):null;
+  statusBox.textContent="Actualizado automáticamente · "+(d.ultima_actualizacion?new Date(d.ultima_actualizacion).toLocaleString("es-ES",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Madrid"})+" (hora peninsular)":"última actualización")+(edadNoticiasMin!==null&&edadNoticiasMin>45?" · ⚠ sin actualizar desde hace "+(edadNoticiasMin>=120?Math.round(edadNoticiasMin/60)+" h":edadNoticiasMin+" min")+": puede no estar al día":" · fuentes revisadas cada 15 minutos");
 
   const editorial=all.map((n,index)=>({n,index,score:editorialScore(n)+favoriteNewsScore(n)*7})).sort((a,b)=>b.score-a.score||a.index-b.index).slice(0,4).map(item=>item.n);
   renderEditorial(editorial);
@@ -547,7 +548,7 @@ async function load(){
   const mercadoIntro=document.querySelector("#mercado > .muted");
   const hayFabrizio=mercado.some(n=>/fabrizio romano/i.test(n.medio||""));
   if(mercadoHead)mercadoHead.textContent=hayFabrizio?"🚨 Mercado de fichajes · Fabrizio Romano":"🚨 Mercado de fichajes";
-  if(mercadoIntro)mercadoIntro.textContent=hayFabrizio?"Publicaciones recientes de Fabrizio Romano y actualidad del mercado. Los rumores se identifican como información pendiente de confirmación y enlazan a la fuente original.":"Movimientos y actualidad del mercado de fichajes. Los rumores se identifican como información pendiente de confirmación y enlazan a la fuente original.";
+  if(mercadoIntro){let introMercado=hayFabrizio?"Publicaciones recientes de Fabrizio Romano y actualidad del mercado. Los rumores se identifican como información pendiente de confirmación y enlazan a la fuente original.":"Movimientos y actualidad del mercado de fichajes. Los rumores se identifican como información pendiente de confirmación y enlazan a la fuente original.";if(hayFabrizio&&fichajesMeta){const fmtFab=ts=>new Date(ts).toLocaleString("es-ES",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Madrid"});const revisado=Date.parse(fichajesMeta.ultima_actualizacion||"");const ultimoPost=Math.max(...fichajes.filter(n=>/fabrizio romano/i.test(n.medio||"")).map(n=>Date.parse(n.fecha||"")||0));if(ultimoPost>0)introMercado+=" Último post de Fabrizio: "+fmtFab(ultimoPost)+" (hora peninsular).";if(Number.isFinite(revisado))introMercado+=" Revisado: "+fmtFab(revisado)+"."+(ahora-revisado>12*3600*1000?" ⚠ Lleva más de 12 h sin revisarse: puede faltar algún post.":"");}mercadoIntro.textContent=introMercado;}
 
   document.getElementById("destacada").replaceChildren();
   renderMainNews(personalizeNews(all.filter(n=>!usados.has(n.enlace||n.titulo))));
