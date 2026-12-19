@@ -1937,6 +1937,15 @@ async function renderWorkspaceTab(tab){
      '<div><small>LESIONADOS</small><b>'+pcInjured.length+'</b></div></div>'+
      (pcInjured.length?'<p class="pc-squad-injured">🚑 '+pcInjured.slice(0,5).map(x=>escapeHtml(x.player_name||"Jugador")).join(" · ")+'</p>':'<p class="pc-squad-injured" style="color:#9fe8c0">✅ Sin lesionados. Plantilla al completo.</p>');
     foco.after(status);
+    const pcUpcoming=c.fixtures.filter(f=>f.status!=="finished"&&(f.home_club_id===club.id||f.away_club_id===club.id)).sort((a,b)=>new Date(a.kickoff_at)-new Date(b.kickoff_at)).slice(0,3);
+    if(pcUpcoming.length){
+     const up=document.createElement("section");up.className="pc-lineup-panel";
+     up.innerHTML='<div class="pc-lineup-head"><h3>📅 PRÓXIMOS PARTIDOS</h3><button class="career-text-link" data-pc-calendar>CALENDARIO →</button></div>'+
+      pcUpcoming.map(f=>{const home=f.home_club_id===club.id,opp=clubById.get(home?f.away_club_id:f.home_club_id),when=f.kickoff_at?new Date(f.kickoff_at).toLocaleDateString("es-ES",{weekday:"short",day:"numeric",month:"short"}):"";
+       return '<p class="workspace-note">'+(home?"🏠":"✈️")+" <b>"+escapeHtml(club.club_name||"")+"</b> vs <b>"+escapeHtml(opp?.club_name||"Rival")+"</b> · "+escapeHtml(when)+(f.round_label?" · "+escapeHtml(f.round_label):"")+"</p>";}).join("");
+     status.after(up);
+     up.querySelector("[data-pc-calendar]")?.addEventListener("click",()=>renderWorkspaceTab("calendar"));
+    }
    }
    panel.querySelector("[data-go-tab]")?.addEventListener("click",()=>renderWorkspaceTab("planner"));
   }
