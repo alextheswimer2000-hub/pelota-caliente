@@ -19,8 +19,7 @@
     if ((page === "index.html" || page === "") &&
         ["#acb", "#nba", "#euroliga", "#baloncesto"].indexOf(location.hash) >= 0) {
       return ["¿Qué noticias hay de la Liga ACB?", "¿Qué noticias hay de la NBA?",
-        "¿Qué noticias hay de la Euroliga?", "¿Qué hay en directo ahora?",
-        "¿Qué partidos hay hoy?"];
+        "¿Qué noticias hay de la Euroliga?", "¿Qué noticias de baloncesto hay hoy?"];
     }
     var byPage = {
       "fantasy.html": ["Consejo para mi Fantasy", "¿Qué partidos hay hoy?", "¿Cómo va LaLiga?", "¿Quién va líder?"],
@@ -29,7 +28,7 @@
       "marcadores.html": ["¿Qué hay en directo ahora?", "¿Qué partidos hay hoy?", "¿Qué partidos hay mañana?", "¿Cómo va LaLiga?"],
       "clasificaciones.html": ["¿Cómo va LaLiga?", "¿Quién va líder de la Premier?", "¿Qué hay en directo ahora?", "¿Qué partidos hay hoy?"],
       "modo-carrera.html": ["Consejo para mi Modo Carrera", "¿Cómo va LaLiga?", "¿Qué partidos hay hoy?", "Ayúdame con la porra"],
-      "basket-arena.html": ["¿Qué noticias hay de la NBA?", "¿Qué noticias hay de la Liga ACB?", "¿Qué hay en directo ahora?", "¿Qué partidos hay hoy?"],
+      "basket-arena.html": ["¿Qué noticias hay de la NBA?", "¿Qué noticias hay de la Liga ACB?", "¿Qué noticias hay de la Euroliga?", "¿Qué noticias de baloncesto hay hoy?"],
     };
     return byPage[page] || ["¿Qué hay en directo ahora?", "¿Qué partidos hay hoy?", "¿Cómo va LaLiga?", "Ayúdame con la porra"];
   }
@@ -257,6 +256,7 @@
         question: question,
         history: history.slice(-4),
         page: location.pathname.split("/").pop() || "index.html",
+        section: (location.hash || "").replace("#", ""),
         stream: true,
       }),
     })

@@ -1,0 +1,40 @@
+// Tanda tras PR #155: juegos/comunidad/agente IA.
+// Ejecutar: node tests/tanda-155-juegos-ia.test.js
+const assert = require("node:assert");
+const fs = require("node:fs");
+const path = require("node:path");
+const root = path.join(__dirname, "..");
+const read = (n) => fs.readFileSync(path.join(root, n), "utf8");
+
+// Agente IA backend: baloncesto sin agenda/directo/tabla de fútbol
+const fn = read("supabase/functions/agente-ia/index.ts");
+assert.ok(fn.includes("const isBasketQuestion"), "detección baloncesto");
+assert.ok(fn.includes("if (isBasketQuestion(question) || !isLiveQuestion(question)) return \"\";"), "directo fútbol fuera en baloncesto");
+assert.ok(fn.includes("if (isBasketQuestion(question) || !standings.length) return \"\";"), "tabla LaLiga fuera en ACB/NBA/Euroliga");
+assert.ok(fn.includes("if (isBasketQuestion(question)) return \"\";"), "agenda fútbol fuera en baloncesto");
+assert.ok(fn.includes("BALONCESTO: de NBA, Liga ACB y Euroliga el contexto solo trae NOTICIAS"), "guardia explícita");
+assert.ok(fn.includes("!basket && (isLiveQuestion(question)"), "sin SportAPI en baloncesto");
+assert.ok(fn.includes('page + "|" + section + "|"'), "caché separada por apartado");
+assert.ok(fn.includes('["nba", "acb", "euroliga", "baloncesto"].includes(w) ? 6'), "euroliga/baloncesto pesan en contexto");
+
+// Cliente: chips de baloncesto sin directo de fútbol + section enviada
+const agente = read("agente-ia.js");
+assert.ok(agente.includes("¿Qué noticias de baloncesto hay hoy?"), "chip baloncesto honesto");
+assert.ok(agente.includes('section: (location.hash || "").replace("#", "")'), "apartado al backend");
+const basketChips = agente.split('"basket-arena.html"')[1].split("]")[0];
+assert.ok(!basketChips.includes("en directo"), "Basket Arena sin chip de directo fútbol");
+
+// Ruleta/check-in y visitas: cambio de día sin recargar
+const rewards = read("community-rewards.js");
+assert.ok(rewards.includes("function dayRollover()"), "ruleta nuevo día");
+assert.ok(rewards.includes("claimDay!==today"), "rollover por día Madrid");
+const visitas = read("visitas.js");
+assert.ok(visitas.includes("paintedDay !== madridToday()"), "visitas nuevo día");
+assert.ok(visitas.includes("if (running) return;"), "visitas sin doble petición");
+
+// Porra: ranking vacío no deja resumen viejo
+assert.ok(read("porra.html").includes('sum.textContent="";box.innerHTML'), "resumen limpio sin ranking");
+
+// SW versionado tras tocar precacheados
+assert.ok(read("sw.js").includes("pelota-caliente-v43"), "SW v43");
+console.log("tanda-155-juegos-ia OK");

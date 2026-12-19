@@ -7,7 +7,8 @@
  /* Orden de los segmentos en la rueda, empezando arriba y en sentido
     horario: la etiqueta i queda a i*60 grados de la flecha superior. */
  const PRIZES=[2,5,10,15,25,50];
- let client=null,userId=null,busy=false,claimBusy=false,connected=false,usedToday=false,sessionKnown=false,authSeen=false;
+ let client=null,userId=null,busy=false,claimBusy=false,connected=false,usedToday=false,sessionKnown=false,authSeen=false,claimDay="";
+ const madridDay=()=>{try{return new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Madrid",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());}catch(e){return new Date().toISOString().slice(0,10);}};
  const el=id=>document.getElementById(id);
  function setText(id,value){const node=el(id);if(node)node.textContent=value;}
  function setStatus(message,error=false){const node=el("community-reward-status");if(node){node.textContent=message;node.classList.toggle("is-error",!!error);}}
@@ -81,7 +82,7 @@
   else if(sessionKnown&&!userId){button.disabled=false;button.textContent="INICIA SESIÓN PARA GIRAR ↗";}
   else{button.disabled=false;button.textContent="GIRAR RULETA GRATIS";}
  }
- function updateClaim(data){
+ function updateClaim(data){claimDay=madridDay();
   const streak=Math.max(0,Number(data.streak)||0),days=Math.max(0,Number(data.weekly_days)||0);
   setText("community-daily-streak",streak+" "+(streak===1?"día":"días"));
   setText("community-week-checkins",Math.min(7,days)+"/7 días");
@@ -168,6 +169,11 @@
    if(next!==userId){userId=next;sessionKnown=true;usedToday=false;paintSpinButton();setText("community-roulette-result","");if(userId)claim();else{setStatus("Inicia sesión para conseguir tus puntos diarios.");setText("community-daily-streak","0 días");setText("community-week-checkins","0/7 días");}}
   });
  }
+ /* Pagina abierta a medianoche: nuevo dia, nuevo check-in y tirada
+    sin recargar (antes la ruleta quedaba "utilizada" hasta refrescar). */
+ function dayRollover(){if(!userId||claimBusy||busy)return;const today=madridDay();if(claimDay&&claimDay!==today){claimDay=today;usedToday=false;setText("community-roulette-result","");paintSpinButton();claim();}}
+ document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")dayRollover();});
+ window.setInterval(dayRollover,60000);
  window.addEventListener("pelota:supabase-ready",connect);
  if(window.supabase?.createClient)connect();
  else document.addEventListener("DOMContentLoaded",ensurePointer);
