@@ -927,7 +927,7 @@ if("serviceWorker" in navigator){
 <script>
 (function(){var b=document.getElementById("pcDrawerBtn"),d=document.getElementById("pcDrawer"),k=document.getElementById("pcDrawerBackdrop");
 function t(o){d.classList.toggle("open",o);k.classList.toggle("open",o)}
-b.addEventListener("click",function(){t(true)});k.addEventListener("click",function(){t(false)});})();
+b.addEventListener("click",function(){t(true)});k.addEventListener("click",function(){t(false)});document.addEventListener("keydown",function(e){if(e.key==="Escape")t(false)});})();
 </script>
 <script>
 (function(){var pages=["modo-carrera.html","fantasy.html","basket-arena.html","marcadores.html"];
