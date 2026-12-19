@@ -739,8 +739,21 @@ def motivo_no_resumible(noticia):
                                    "las fotos del", "las fotos de",
                                    "el fotorrelato", "fotorrelato")):
         return "video_o_galeria"
-    if any(p in enlace for p in ("/estadisticas", "/resultados", "/clasificacion", "/calendario", "/home/")):
+    if any(p in enlace for p in ("/estadisticas", "/resultados", "/clasificacion", "/calendario", "/home/", "/standings/")):
         return "pagina_de_datos"
+    if any(p in titulo for p in ("tabla de posiciones",
+                                  "clasificación y puntos",
+                                  "clasificacion y puntos",
+                                  "partidos y tablas",
+                                  "resultados, partidos y tablas")):
+        return "pagina_de_datos"
+    if "estadísticas de goles" in titulo or \
+            "estadisticas de goles" in titulo:
+        if any(p in titulo for p in ("ambos anotan", "arco en cero",
+                                      "más de 2.5", "mas de 2.5",
+                                      "over 2.5")):
+            return "pagina_de_datos"
+
     # Espejo del recolector: galerías/servicio anunciados en el
     # titular no gastan cuota IA (salían sin_texto).
     if any(p in titulo for p in ("mejores fotos", "mejores imágenes",

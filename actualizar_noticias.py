@@ -303,8 +303,21 @@ def motivo_no_resumible(enlace, titulo):
                                    "las fotos del", "las fotos de",
                                    "el fotorrelato", "fotorrelato")):
         return "video_o_galeria"
-    if any(x in enlace for x in ("/estadisticas", "/resultados", "/clasificacion", "/calendario", "/home/")):
+    if any(x in enlace for x in ("/estadisticas", "/resultados", "/clasificacion", "/calendario", "/home/", "/standings/")):
         return "pagina_de_datos"
+    if any(x in titulo for x in ("tabla de posiciones",
+                                  "clasificación y puntos",
+                                  "clasificacion y puntos",
+                                  "partidos y tablas",
+                                  "resultados, partidos y tablas")):
+        return "pagina_de_datos"
+    if "estadísticas de goles" in titulo or \
+            "estadisticas de goles" in titulo:
+        if any(x in titulo for x in ("ambos anotan", "arco en cero",
+                                      "más de 2.5", "mas de 2.5",
+                                      "over 2.5")):
+            return "pagina_de_datos"
+
     # Galerías y páginas de servicio se anuncian en el titular aunque
     # la URL no lleve /galeria: «las mejores fotos de la goleada» y
     # «a qué hora es... dónde ver» gastaban cuota IA y salían
@@ -467,6 +480,36 @@ def titulo_es_pagina_partido(titulo):
         re.search(r"\b\d{1,2}\s+" + meses + r"\.?\s+\d{4}$", texto)
         or re.search(r"\b" + meses + r"\.?\s+\d{1,2},?\s+\d{4}$", texto)
         or re.search(r"\b\d{1,2}/\d{1,2}/\d{2,4}$", texto))
+
+
+def titulo_es_pagina_datos(titulo, enlace=""):
+    """Páginas de datos/apuestas que el RSS cuela como si fueran
+    noticias (2026-12-19 22:19 UTC, panel Champions 0/3 resumen y
+    0/3 foto): «UEFA Champions League: Resultados en vivo, partidos
+    y tablas» (365Scores), «Estadísticas de goles de Inter... más
+    de 2.5, ambos anotan y arco en cero» y «Tabla de Posiciones
+    Ligue 1... Clasificación y Puntos Hoy» (dongqiudi /standings/).
+    No son noticias: sin resumen ni foto posibles ocupaban el cupo
+    de panel y desplazaban crónicas resumibles. Una crónica que
+    mencione la clasificación en el titular no cae: se exige la
+    fórmula de página de servicio, no la palabra suelta."""
+    texto = re.sub(r"\s+", " ", (titulo or "")).strip().lower()
+    enlace = (enlace or "").lower()
+    if "/standings/" in enlace:
+        return True
+    if any(x in texto for x in ("tabla de posiciones",
+                                 "clasificación y puntos",
+                                 "clasificacion y puntos",
+                                 "partidos y tablas",
+                                 "resultados, partidos y tablas")):
+        return True
+    if ("estadísticas de goles" in texto
+            or "estadisticas de goles" in texto) and any(
+            x in texto for x in ("ambos anotan", "arco en cero",
+                                  "más de 2.5", "mas de 2.5",
+                                  "over 2.5")):
+        return True
+    return False
 
 
 def titulo_es_generico(titulo):
@@ -1196,10 +1239,13 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
                                        "/fotos/", "/watch/",
                                        "/multimedia/", "/estadisticas",
                                        "/resultados", "/clasificacion",
-                                       "/calendario")) or any(
+                                       "/calendario", "/standings/")) or any(
                 x in titulo for x in ("mejores fotos", "mejores imágenes",
                                       "mejores imagenes", "a qué hora es",
-                                      "a que hora es", "dónde ver")):
+                                      "a que hora es", "dónde ver",
+                                      "tabla de posiciones",
+                                      "partidos y tablas",
+                                      "clasificación y puntos")):
             motivo = "video_o_galeria"
         elif "en directo" in titulo or "en vivo" in titulo:
             motivo = "directo_en_vivo"
@@ -1240,6 +1286,12 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
     def _fresca(noticia):
         fecha = _fecha(noticia)
         return not (_corte and fecha and fecha < _corte)
+    # Suelo de calidad del cupo: reservar una tarjeta indirecta sin
+    # foto ni resumen posible (calidad negativa) es peor que dejar
+    # el hueco al relleno cronológico; el 2026-12-19 el panel
+    # Champions se reservó con 3 así (0/3 resumen, 0/3 foto) porque
+    # era lo único etiquetado «champions» en el pool. Con suelo 0
+    # entran resumibles/directos con foto y la basura no se reserva.
     for predicado, cupo in ((_es_baloncesto_sin_nba, cupo_baloncesto),
                             (_es_euroliga, cupo_euroliga),
                             (_es_nba, cupo_nba), (_es_acb, cupo_acb)):
@@ -1248,7 +1300,8 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
             if tomadas >= cupo or len(reservadas) >= limite:
                 break
             if predicado(noticia) and id(noticia) not in reservadas \
-                    and _fresca(noticia):
+                    and _fresca(noticia) \
+                    and _calidad_cupo(noticia) >= 0:
                 reservadas.add(id(noticia))
                 tomadas += 1
     # Paneles de competición de portada (Champions/Premier/LaLiga/
@@ -1274,6 +1327,8 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
                 continue
             fecha = _fecha(noticia)
             if _corte and fecha and fecha < _corte:
+                continue
+            if _calidad_cupo(noticia) < 0:
                 continue
             reservadas.add(id(noticia))
             tomadas += 1
@@ -1375,14 +1430,17 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
         return any(x in enlace for x in (
             "/videos/", "/video/", "/galeria", "/fotos/", "/watch/",
             "/multimedia/", "/estadisticas", "/resultados",
-            "/clasificacion", "/calendario", "/home/")) or any(
+            "/clasificacion", "/calendario", "/home/",
+            "/standings/")) or any(
             x in titulo for x in (
                 "mejores fotos", "mejores imágenes", "mejores imagenes",
                 "fotogalería", "fotogaleria", "en imágenes",
                 "en imagenes", "galería de fotos", "galeria de fotos",
                 "a qué hora es", "a que hora es", "horario y dónde ver",
                 "horario y donde ver", "dónde ver el", "donde ver el",
-                "dónde ver hoy", "donde ver hoy"))
+                "dónde ver hoy", "donde ver hoy",
+                "tabla de posiciones", "partidos y tablas",
+                "clasificación y puntos", "clasificacion y puntos"))
     conteo_no_resumibles = sum(
         1 for noticia in noticias
         if id(noticia) in seleccionadas
@@ -1535,6 +1593,9 @@ for indice_fuente, fuente in enumerate(FUENTES):
             if titulo_es_pagina_partido(titulo):
                 print(f"Página de partido descartada en {medio}: {titulo}")
                 continue
+            if titulo_es_pagina_datos(titulo, enlace):
+                print(f"Página de datos descartada en {medio}: {titulo}")
+                continue
             if titular_probablemente_ingles(titulo, enlace):
                 print(f"Titular en inglés descartado para mantener la portada en español: {titulo}")
                 continue
@@ -1586,7 +1647,8 @@ for candidata in ordenar_candidatas(candidatas):
     # UTC pese a la regla de fuente en inglés. Con el destino ya
     # resuelto, BBC/Guardian/Sky/ESPN.com/Eurohoops /en/ caen aquí.
     if titular_probablemente_ingles(titulo, enlace_original) or \
-            titulo_es_pagina_partido(titulo):
+            titulo_es_pagina_partido(titulo) or \
+            titulo_es_pagina_datos(titulo, enlace_original):
         print(f"Titular en inglés descartado tras resolver el enlace: {titulo}")
         continue
     # Dedup tras resolver Google News: dos RSS distintos pueden
