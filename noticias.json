@@ -1,61 +1,61 @@
 {
-  "ultima_actualizacion": "2026-12-19T21:08:02.698056+00:00",
-  "total_noticias": 99,
-  "total_con_resumen_propio": 76,
+  "ultima_actualizacion": "2026-12-19T21:14:21.402997+00:00",
+  "total_noticias": 100,
+  "total_con_resumen_propio": 77,
   "pendientes_de_resumen": 23,
-  "pendientes_resumibles_auto": 18,
+  "pendientes_resumibles_auto": 7,
   "diagnostico_resumenes": {
-    "actualizado": "2026-12-19T21:08:59.880906+00:00",
-    "total": 99,
-    "con_resumen_propio": 76,
+    "actualizado": "2026-12-19T21:14:51.614908+00:00",
+    "total": 100,
+    "con_resumen_propio": 77,
     "pendientes_total": 23,
-    "pendientes_resumibles": 18,
+    "pendientes_resumibles": 7,
     "no_resumibles_auto": {
-      "directo_en_vivo": 5,
-      "video_o_galeria": 4,
-      "enlace_indirecto": 4,
+      "directo_en_vivo": 4,
+      "video_o_galeria": 5,
+      "enlace_indirecto": 5,
       "pagina_de_datos": 2
     },
-    "no_resumibles_total": 15,
-    "cobertura_sobre_resumibles_pct": 78.8,
+    "no_resumibles_total": 16,
+    "cobertura_sobre_resumibles_pct": 91.7,
     "ultima_ejecucion": {
-      "fecha": "2026-12-19T21:08:59.878393+00:00",
-      "revisados": 13,
-      "generados": 9,
+      "fecha": "2026-12-19T21:14:51.611909+00:00",
+      "revisados": 12,
+      "generados": 6,
       "descartes": {
-        "http_fuente": 1,
-        "copia_literal": 1
+        "http_fuente": 5,
+        "sin_texto": 1
       },
-      "en_espera_omitidos": 16,
+      "en_espera_omitidos": 1,
       "segunda_pasada": {
-        "revisados": 2,
-        "generados": 1
+        "revisados": 0,
+        "generados": 0
       },
       "aplazados_segunda_pasada": 0,
       "reintentos_espera": {
         "revisados": 0,
         "generados": 0
       },
-      "imagenes_nuevas": 3,
-      "imagenes_revisadas": 2
+      "imagenes_nuevas": 4,
+      "imagenes_revisadas": 11
     },
     "baloncesto_por_competicion": {
       "nba": {
         "total": 6,
-        "con_resumen_propio": 5,
-        "con_imagen": 5,
+        "con_resumen_propio": 6,
+        "con_imagen": 6,
         "enlace_indirecto": 0
       },
       "acb": {
         "total": 8,
-        "con_resumen_propio": 6,
+        "con_resumen_propio": 8,
         "con_imagen": 8,
         "enlace_indirecto": 0
       },
       "euroliga": {
-        "total": 6,
-        "con_resumen_propio": 6,
-        "con_imagen": 6,
+        "total": 7,
+        "con_resumen_propio": 7,
+        "con_imagen": 7,
         "enlace_indirecto": 0
       },
       "baloncesto": {
@@ -67,12 +67,12 @@
     }
   },
   "diagnostico_imagenes": {
-    "actualizado": "2026-12-19T21:08:59.880975+00:00",
-    "total": 99,
-    "con_imagen": 84,
+    "actualizado": "2026-12-19T21:14:51.614987+00:00",
+    "total": 100,
+    "con_imagen": 85,
     "sin_imagen": 15
   },
-  "duplicados_descartados": 18,
+  "duplicados_descartados": 20,
   "directos_duplicados_descartados": 8,
   "sin_fecha_descartadas": 0,
   "fuentes": [
@@ -138,7 +138,7 @@
     },
     {
       "medio": "Serie A · Actualidad internacional",
-      "noticias": 21,
+      "noticias": 22,
       "estado": "Correcto"
     },
     {
@@ -158,7 +158,7 @@
     },
     {
       "medio": "MLS · Actualidad internacional",
-      "noticias": 25,
+      "noticias": 23,
       "estado": "Correcto"
     },
     {
@@ -173,7 +173,7 @@
     },
     {
       "medio": "ESPN · Fútbol",
-      "noticias": 14,
+      "noticias": 2,
       "estado": "Correcto"
     },
     {
@@ -198,8 +198,8 @@
     },
     {
       "medio": "ESPN · NBA",
-      "noticias": 19,
-      "estado": "Correcto"
+      "noticias": 0,
+      "estado": "Sin titulares válidos"
     },
     {
       "medio": "ACB · Liga Endesa",
@@ -243,7 +243,7 @@
     },
     {
       "medio": "ESPN Deportes",
-      "noticias": 18,
+      "noticias": 19,
       "estado": "Correcto"
     },
     {
@@ -314,6 +314,11 @@
       "detalle": ""
     },
     {
+      "medio": "ESPN · NBA",
+      "estado": "Sin titulares válidos",
+      "detalle": ""
+    },
+    {
       "medio": "BBC Sport · Deportes",
       "estado": "Sin titulares válidos",
       "detalle": ""
@@ -330,6 +335,13 @@
     }
   ],
   "historial_alertas": [
+    {
+      "fecha": "2026-12-19T21:14:21.394281+00:00",
+      "tipo": "incidencia",
+      "medio": "ESPN · NBA",
+      "estado": "Sin titulares válidos",
+      "detalle": ""
+    },
     {
       "fecha": "2026-12-19T20:58:23.073240+00:00",
       "tipo": "incidencia",
@@ -605,18 +617,6 @@
     }
   ],
   "enlaces_resueltos_google": {
-    "9f7ad0484dffad60": "https://m.dongqiudi.com/es/news/421635",
-    "b9020b7cfccd642c": "https://www.tufutbolero.com/novedades/bein-sports-y-la-ligue-1-los-clubes-cobraran-menos-de-lo-anu-2a75f1",
-    "e9eb663398274ab1": "https://www.infobae.com/colombia/deportes/2026/12/19/jorge-bava-alista-la-superliga-y-libertadores-con-junior-sumo-al-mundialista-francisco-calvo-y-espera-a-un-exjugador-de-atletico-nacional/",
-    "8411ba3a65995a0d": "https://www.sport.es/es/noticias/premier-league/arbeloa-hunde-137673237",
-    "709db7d76ca55889": "https://us.marca.com/soccer/premier-league/bournemouth-coventry/2026/12/19/01_0106_20261219_91_9-directo.html",
-    "4d1e9ba26ee5065a": "https://www.premierleague.com/es/news/4763219/daily-who-am-i-play-21-november-premier-league-game",
-    "f1fe1b2586c8ec61": "https://www.seattlepi.com/sports/bayer-leverkusen-sube-a-la-cima-de-la-bundesliga-a22589285",
-    "559c7c0321e9f2c5": "https://www.2playbook.com/media/bein-sports-gana-disney-se-adjudica-derechos-ligue-1-por-300-millones-anuales_24553_102.html",
-    "5bbc60b3b534e037": "https://www.beinsports.com/es-us/football/ligue-1/articles/est%C3%A9ban-lepaul-el-goleador-de-la-ligue-1-que-solo-tiene-por-delante-a-erling-haaland-y-kylian-mbapp%C3%A9-en-un-registro-europeo-2026-12-17",
-    "06a628824d099318": "https://m.dongqiudi.com/es/news/407486",
-    "77e9e40c0f91746c": "https://www.beinsports.com/es-us/football/ligue-1/articles/en-vivo-lyon-vs-marsella-ligue-1-2026-12-13",
-    "9bfc4a1c5ad25477": "https://m.dongqiudi.com/es/news/408450",
     "ad37c86f74aafb8a": "https://m.dongqiudi.com/es/highlights/50764094",
     "4015e655f1e60e16": "https://www.vssports.com.py/versus/2026/12/19/recoleta-y-libertad-ya-tienen-fechas-agendadas-en-la-copa-libertadores",
     "8c6fee089ee96d73": "https://libero.pe/futbol-peruano/alianza-lima/2026/12/19/fichajes-alianza-lima-altas-bajas-renovaciones-rumores-liga-1-copa-libertadores-2027-1461043",
@@ -1104,7 +1104,19 @@
     "2b45cf496769b161": "https://as.com/baloncesto/nba/los-cavs-capean-el-temporal-sin-hezonja-f202612-n/",
     "9703476603b93d5e": "https://www.marca.com/baloncesto/nba/2026/12/17/nba-preve-conceder-franquicias-vegas-seattle-18-500-millones-dolares.html",
     "6ef2bc45ad6b35a6": "https://www.sport.es/es/videos/barca/20261219/notas-fc-barcelona-frente-real/137677394.shtml",
-    "8d91fd816db801ca": "https://www.sport.es/es/noticias/barca/1x1-barca-real-sociedad-descanso-137676105"
+    "8d91fd816db801ca": "https://www.sport.es/es/noticias/barca/1x1-barca-real-sociedad-descanso-137676105",
+    "a30b64f00e77c547": "https://www.eurohoops.net/es/euroleague-es/page/1437/",
+    "22ebd5a83173524e": "https://www.mundodeportivo.com/baloncesto/nba/20261218/1004264466/aday-mara-aldama-firma-mejor-partido-espanol-pasar-mal-rato-lebron-james.html",
+    "ba42c39c2e246607": "https://as.com/baloncesto/euroliga/albert-pedro-martinez-la-vida-son-ciclos-y-este-se-acabo-f202612-n/",
+    "83734f94b198ce4c": "https://www.marca.com/baloncesto/euroliga/2026/12/17/reencuentro-pedro-martinez-valencia-basket.html",
+    "c48dd8b2345856d7": "https://www.mundodeportivo.com/baloncesto/euroliga/20261216/1004264032/88-64-valencia-basket-estrena-segunda-fase-quinta-victoria-seguida.html",
+    "9fb5300a5f631e2f": "https://as.com/baloncesto/nba/dos-posturas-enfrentadas-por-la-lesion-de-lillard-que-investiga-la-nba-f202612-n/",
+    "7f7e61b56ab20f95": "https://www.marca.com/baloncesto/acb/2026/12/16/real-madrid-cede-shulga-laguna-tenerife.html",
+    "3996cab57a792171": "https://as.com/baloncesto/acb/oficial-shulga-sale-cedido-del-madrid-f202612-n/",
+    "d0cc8b30bf7ad854": "https://acb.com/es/liga/noticias/max-shulga-nuevo-jugador-de-la-laguna-tenerife-146705",
+    "0fae2f756fbe9a2c": "https://acb.com/es/liga/noticias/el-real-madrid-y-max-shulga-separan-sus-caminos-146704",
+    "e04810763035f6b6": "https://www.sport.es/es/noticias/barca/pedro-martin-cuestiona-expulsion-barca-137677271",
+    "69ff7e5cc86bff22": "https://www.marca.com/futbol/barcelona/2026/12/19/barca-queda-10-primera-vez-laliga-gerard-martin-expulsado.html"
   },
   "intentos_resolucion_google": {},
   "noticias": [
@@ -1119,6 +1131,15 @@
       "imagen": "https://img.asmedia.epimg.net/resizer/v2/AZEJ6A5FVFBJHFXJHBI2JMEKRQ.jpg?auth=322259200e8dff7b86a948b341adb44c03b16a0c90efbf735a3d73711a543dfe"
     },
     {
+      "titulo": "Pedro Martín cuestiona la expulsión del Barça: \"Lo de Gerard Martín, hace 20 años, no era roja\"",
+      "medio": "SPORT",
+      "enlace": "https://www.sport.es/es/noticias/barca/pedro-martin-cuestiona-expulsion-barca-137677271",
+      "fecha": "2026-12-19T21:05:26+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia"
+    },
+    {
       "titulo": "Barcelona - Real Sociedad, en directo: LaLiga EA Sports, hoy en vivo",
       "medio": "AS",
       "enlace": "https://as.com/futbol/primera/barcelona-real-sociedad-en-directo-laliga-ea-sports-hoy-en-vivo-f202612-d/",
@@ -1128,6 +1149,28 @@
       "tipo_contenido": "noticia",
       "imagen": "https://img.asmedia.epimg.net/resizer/v2/UHFECY7OE5I4VKZYXFKWARE7P4.jpg?auth=6d45409947b797cb6510cfcb90129105b42a8bc6ecabbe9379e12d951c032c5b",
       "resumen_propio": "El Barcelona de Hansi Flick recibe hoy a la Real Sociedad en el Camp Nou con la intención de igualar su mejor racha de victorias consecutivas. El conjunto de Pellegrino Matarazzo, sexto clasificado, llega a la cita tras ganar tres partidos seguidos."
+    },
+    {
+      "titulo": "Vídeo: la polémica en la previa del gol de Deportivo Madryn",
+      "medio": "Olé",
+      "enlace": "https://www.ole.com.ar/futbol-ascenso/b-nacional/deportivomadryn-colon-primeranacional-nazarenosolis-facundocastet_0_NzbGTQWL9r.html",
+      "fecha": "2026-12-19T21:00:29+00:00",
+      "competicion": "argentina",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.ole.com.ar/images/2026/12/19/HmkF-C8Kb_1200x630__1.jpg",
+      "resumen_propio": "El gol de Nazareno Solís en el inicio del partido entre Deportivo Madryn y Colón generó polémica por una posible falta de Leonardo Marinucci sobre Facundo Castet. El árbitro principal no recibió la señal del VAR para revisar la acción."
+    },
+    {
+      "titulo": "El Barça se queda con 10 por primera vez en LaLiga: Gerard Martín, expulsado",
+      "medio": "MARCA",
+      "enlace": "https://www.marca.com/futbol/barcelona/2026/12/19/barca-queda-10-primera-vez-laliga-gerard-martin-expulsado.html",
+      "fecha": "2026-12-19T21:00:20+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/19/6b26f016ac707.jpeg",
+      "resumen_propio": "El Barcelona sufrió la expulsión de Gerard Martín, que vio la roja directa tras una patada a Gorrotxa, y debe jugar la segunda parte con un hombre menos."
     },
     {
       "titulo": "El Unicaja se mete en la pelea por la Copa con récord de triples",
@@ -1161,6 +1204,17 @@
       "tipo_contenido": "noticia",
       "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/19/6b26e7a8844e5.jpeg",
       "resumen_propio": "El portero evitó un gol a Guedes y vio roja tras chocar con Gorrotxategi. El extremo marcó dos goles rápidos y asistió a Rodri."
+    },
+    {
+      "titulo": "Coudet vuelve a dirigir tras su paso por River: reemplazará a Martín Anselmi en Elche",
+      "medio": "Olé",
+      "enlace": "https://www.ole.com.ar/futbol-internacional/espana/coudet-vuelve-dirigir-elche-espana_0_mHWfhOamK7.html",
+      "fecha": "2026-12-19T20:57:34+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.ole.com.ar/images/2026/12/19/f9IZsti87_1200x630__1.jpg",
+      "resumen_propio": "Eduardo Coudet asume la dirección del Elche tras casi cuatro meses de su salida de River, con el objetivo de sacar al equipo de la zona de descenso."
     },
     {
       "titulo": "Las notas del FC Barcelona frente a la Real Sociedad al descanso",
@@ -1374,6 +1428,15 @@
       "resumen_propio": "El centrocampista del Sabadell, Marc Urri, ha declarado a Catalunya Ràdio que, si es posible, quiere terminar la temporada en el club, aunque su futuro sigue en el aire."
     },
     {
+      "titulo": "El reencuentro de Héctor Fort con sus ex compañeros de equipo",
+      "medio": "SPORT",
+      "enlace": "https://www.sport.es/es/videos/barca/20261219/reencuentro-hector-fort-ex-companeros/137676950.shtml",
+      "fecha": "2026-12-19T20:31:40+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia"
+    },
+    {
       "titulo": "115-98: El festival de triples de Unicaja deja KO a la Penya",
       "medio": "Mundo Deportivo",
       "enlace": "https://www.mundodeportivo.com/baloncesto/acb/20261219/1004265056/unicaja-deja-tocado-penya.html",
@@ -1391,7 +1454,9 @@
       "fecha": "2026-12-19T20:27:30+00:00",
       "competicion": "nba",
       "deporte": "baloncesto",
-      "tipo_contenido": "noticia"
+      "tipo_contenido": "noticia",
+      "imagen": "https://img.asmedia.epimg.net/resizer/v2/JPMDU2YYCRJ3FAVZ3N6NAGNPKY.jpg?auth=140ac774f672ebab19eedc53853f51138fe3c2844132cac7817371a3ae8ceb62&width=1472&height=828&focal=2286%2C2067",
+      "resumen_propio": "El Thunder ha sufrido un nuevo mazazo con la lesión de Ajay Mitchell, que se perderá el resto de la temporada tras un desgarro en la rodilla izquierda. El equipo acumula bajas importantes como las de Jalen Williams, Cason Wallace y Thomas Sorber, lo que obliga a Shai Gilgeous-Alexander a mantener la producción del equipo en los puestos de play-in."
     },
     {
       "titulo": "El Atlético no quiere sustos en su estreno copero",
@@ -1435,28 +1500,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/19/6b26e7d631242.jpeg",
       "resumen_propio": "Obolskii, que llevaba cinco partidos sin minutos, entró desde el banquillo y marcó el gol de la victoria ante Las Palmas, reivindicándose ante su técnico."
-    },
-    {
-      "titulo": "Cómo es el ingreso de los hinchas de River y Belgrano al Kempes, lejos del caos de La Plata",
-      "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/futbol-primera/river-belgrano-marioalbertokempes-laplata-cordoba-seguridadprivada_0_E1wU29Ctz1.html",
-      "fecha": "2026-12-19T20:19:37+00:00",
-      "competicion": "argentina",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/12/19/jUOzE_KE0_1200x630__1.jpg",
-      "resumen_propio": "El operativo de seguridad en el Kempes permite el ingreso de los hinchas con tranquilidad, evitando el caos que se vivió en La Plata gracias a la organización y la prevención de la sobrepoblación."
-    },
-    {
-      "titulo": "El parche de campeón que River estrenará ante Belgrano y usará en el 2027",
-      "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/river-plate/river-plate-belgrano-trofeo-campeones_0_P9kV0nVYhy.html",
-      "fecha": "2026-12-19T20:17:43+00:00",
-      "competicion": "argentina",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/12/19/qX-J2S-ij_1200x630__1.jpg",
-      "resumen_propio": "River estrenará este sábado un parche dorado que identifica al campeón vigente y que usará en el Apertura 2027, mientras que Belgrano lo lucirá por última vez."
     },
     {
       "titulo": "El Spotify Camp Nou recibe a Márquez con silbidos y a Puigdemont, con aplausos",
@@ -1596,7 +1639,8 @@
       "competicion": "laliga2",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "imagen": "https://img.asmedia.epimg.net/resizer/v2/EATKU3Z2TNAWRLUTWBF47L66O4.jpeg?auth=5a47ccd5fcb852a0db3b3f498227a31a8d271501ca2a1cd38400509149890bb6"
+      "imagen": "https://img.asmedia.epimg.net/resizer/v2/EATKU3Z2TNAWRLUTWBF47L66O4.jpeg?auth=5a47ccd5fcb852a0db3b3f498227a31a8d271501ca2a1cd38400509149890bb6",
+      "resumen_propio": "El Córdoba empató a dos tras el gol de Mariezkurrena en el tramo final, con la Real Sociedad B jugando con diez tras la expulsión de Fraga."
     },
     {
       "titulo": "Roma - Juventus, en directo: Serie A, hoy en vivo",
@@ -1769,6 +1813,17 @@
       "tipo_contenido": "noticia",
       "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2026/12/19/6b26d5e5d6eff.r_d.1554-1139-0.jpeg",
       "resumen_propio": "El Atlético viaja a Vigo con la novedad de Alejandro Grimaldo, que regresa tras una lesión, y con cinco bajas por lesión, entre ellas Julián Álvarez."
+    },
+    {
+      "titulo": "Euroleague",
+      "medio": "Eurohoops",
+      "enlace": "https://www.eurohoops.net/es/euroleague-es/page/1437/",
+      "fecha": "2026-12-19T19:07:21+00:00",
+      "competicion": "euroliga",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "imagen": "https://images.eurohoops.net/2026/05/004e43a2-alberto-abalde-olympiacos-real-madrid-final-four-600x314.jpg",
+      "resumen_propio": "El jugador del Olympiacos, Alberto Abalde, ha declinado valorar el arbitraje del final de la Euroliga en el OAKA, asegurando que prefiere no hablar para evitar una sanción."
     },
     {
       "titulo": "Javier Aguirre hace autocrítica y se señala como el principal culpable de la debacle del Valencia ante el Espanyol: \"No me gustó…",
@@ -1945,7 +2000,8 @@
       "competicion": "internacional",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "resumen_propio": "América de Cali y Atlético Nacional ya conocen su camino en la segunda fase de la Copa Libertadores 2027: debutarán como visitantes en Chile y Perú, respectivamente, y definirán en casa el pase a la tercera fase previa a los grupos."
+      "resumen_propio": "América de Cali y Atlético Nacional ya conocen su camino en la segunda fase de la Copa Libertadores 2027: debutarán como visitantes en Chile y Perú, respectivamente, y definirán en casa el pase a la tercera fase previa a los grupos.",
+      "imagen": "https://primertiempo.co/wp-content/uploads/2026/12/am-rica-y-nacional-fechas-y-horas-en-la-copa-libertadores-20.jpg"
     },
     {
       "titulo": "América de Cali a la Libertadores: González defiende el cupo",
@@ -1968,28 +2024,6 @@
       "resumen_propio": "El entrenador de los Spurs, Mitch Johnson, asegura que el base está de vuelta en la pista y recuerda que estuvo en sus instalaciones hace dos meses. El técnico del conjunto texano confía en que Núñez continúe creciendo y sano, y añade que le gustaría verle en verano."
     },
     {
-      "titulo": "Thomas Müller destroza a la MLS tras ser campeón con Vancouver: “No les importa defender”",
-      "medio": "Sports Illustrated",
-      "enlace": "https://www.si.com/es-us/thomas-muller-destroza-a-la-mls-tras-ser-campeon-con-vancouver-no-les-importa-defender",
-      "fecha": "2026-12-19T18:16:26+00:00",
-      "competicion": "internacional",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://images2.minutemediacdn.com/image/upload/c_crop,x_0,y_8,w_4247,h_2388/c_fill,w_1440,ar_1440:810,f_auto,q_auto,g_auto/images/GettyImages/mmsport/sports_illustrated_ftbol/01ma7pxjqcz6q1b8bvr4.jpg",
-      "resumen_propio": "Thomas Müller, campeón con el Vancouver Whitecaps, criticó la falta de intensidad defensiva en la MLS, afirmando que \"no les importa\" cuando los rivales hacen desmarques en profundidad."
-    },
-    {
-      "titulo": "El debut soñado de Scuri en LaLiga: en Nervión y con un golazo",
-      "medio": "MARCA",
-      "enlace": "https://www.marca.com/futbol/sevilla/2026/12/19/debut-sonado-scuri-laliga-nervion-golazo.html",
-      "fecha": "2026-12-19T18:14:58+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/19/6b26c13f89ba1.jpeg",
-      "resumen_propio": "El extremo catalán Marc Scuri marcó el 4-0 en su debut en Primera División tras ingresar en la recta final del choque y regatear a Belocian e Iván Martín. El futbolista, que ya había estrenado la camiseta en Copa, confesó sentirse \"súper feliz\" por debutar en el Sánchez-Pizjuán con gol."
-    },
-    {
       "titulo": "Bebé y boda para dos estrellas del baloncesto mundial",
       "medio": "MARCA",
       "enlace": "https://www.marca.com/baloncesto/nba/2026/12/19/bebe-boda-dos-estrellas-baloncesto-mundial.html",
@@ -1999,15 +2033,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/19/6b26c52841bfe.jpeg",
       "resumen_propio": "La jugadora de la WNBA A'ja Wilson espera su primer hijo y se compromete con el pívot de los Miami Heat, Bam Adebayo, tras conocerse en los Juegos de Tokio."
-    },
-    {
-      "titulo": "Bayer Leverkusen sube a la cima de la Bundesliga",
-      "medio": "Seattle Post-Intelligencer",
-      "enlace": "https://www.seattlepi.com/sports/bayer-leverkusen-sube-a-la-cima-de-la-bundesliga-a22589285",
-      "fecha": "2026-12-19T17:55:55+00:00",
-      "competicion": "bundesliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia"
     },
     {
       "titulo": "Scariolo, hasta 2030 en el Hapoel",
@@ -2120,13 +2145,11 @@
     {
       "titulo": "Ligue 1: Olympique de Marsella y Lyon reciben sanciones de la DNCG con consecuencias muy diferentes",
       "medio": "beIN SPORTS",
-      "enlace": "https://www.beinsports.com/es-us/football/ligue-1/articles/ligue-1-olympique-de-marsella-y-lyon-reciben-sanciones-con-consecuencias-muy-diferentes-2026-12-17",
+      "enlace": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxOTnRQNjgyV1NURU50QVlIVmp6OTdTY1BnWmVhZzYyb1FTX0g4YnJkdTVpX3BldVo5MWkxSUM3a1pHdU1yWVI5Z2I4Sm5GVmlTMEtzbURncU1FTEVvU2ZkTlNZbTBGU19BTkxvZGRIbFlJSG5KblFVRGhSZFU2THhsX3hudllnbG4wcW1wOEpoUDViYkNMeDN3ZzdhOTlzWHVrSlp3NDEzZnVDVnFfME1mb1NnYXVuaDFKRk9wd2dhNTBmSW5rUm1nRk9nT2I0YzhzczhmOEdqX1F2M2dfWDRrcXBXLWdpd3NCYlA0YThB?oc=5",
       "fecha": "2026-12-17T20:21:14+00:00",
       "competicion": "ligue1",
       "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://prod-media.beinsports.com/image/1791242498573_f8fd1c1f-82a6-4c63-8473-070f66aea833.1080.png",
-      "resumen_propio": "La DNCG sanciona al Olympique de Marsella con la pérdida de un punto tras haber superado los límites salariales, mientras que al Olympique de Lyon le mantiene el control de su masa salarial."
+      "tipo_contenido": "noticia"
     },
     {
       "titulo": "Estéban Lepaul, el goleador de la Ligue 1 que sigue los pasos de Erling Haaland y Kylian Mbappé",
