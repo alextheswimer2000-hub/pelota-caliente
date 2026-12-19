@@ -37,7 +37,7 @@ for (const page of ["fantasy.html", "modo-carrera.html"]) {
   assert.ok(html.includes("Correo o contraseña no válidos"), `${page}: error de acceso en español`);
 }
 const fantasy = read("fantasy.html");
-assert.ok(fantasy.includes('includes("@")'), "fantasy no muestra el correo como nombre");
+assert.ok(fantasy.includes("[A-Za-z0-9_.-]{3,24}"), "fantasy no muestra el correo como nombre (username validado, sin @)");
 
 const basket = read("basket-arena.html");
 assert.ok(basket.includes("$('login').disabled=true"), "basket: login sin doble envío");
