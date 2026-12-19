@@ -14,6 +14,13 @@
      por el juego, en marcadores/clasificaciones por el directo. */
   function chipsForPage() {
     var page = location.pathname.split("/").pop() || "index.html";
+    /* En portada, si vienes al apartado de baloncesto (#acb/#nba/
+       #baloncesto), las sugerencias son de baloncesto, no de fútbol. */
+    if ((page === "index.html" || page === "") &&
+        ["#acb", "#nba", "#baloncesto"].indexOf(location.hash) >= 0) {
+      return ["¿Qué noticias hay de la Liga ACB?", "¿Qué noticias hay de la NBA?",
+        "¿Qué hay en directo ahora?", "¿Qué partidos hay hoy?"];
+    }
     var byPage = {
       "fantasy.html": ["Consejo para mi Fantasy", "¿Qué partidos hay hoy?", "¿Cómo va LaLiga?", "¿Quién va líder?"],
       "porra.html": ["Ayúdame con la porra", "¿Qué partidos hay hoy?", "¿Qué hay en directo ahora?", "¿Cómo va LaLiga?"],
@@ -21,7 +28,7 @@
       "marcadores.html": ["¿Qué hay en directo ahora?", "¿Qué partidos hay hoy?", "¿Qué partidos hay mañana?", "¿Cómo va LaLiga?"],
       "clasificaciones.html": ["¿Cómo va LaLiga?", "¿Quién va líder de la Premier?", "¿Qué hay en directo ahora?", "¿Qué partidos hay hoy?"],
       "modo-carrera.html": ["Consejo para mi Modo Carrera", "¿Cómo va LaLiga?", "¿Qué partidos hay hoy?", "Ayúdame con la porra"],
-      "basket-arena.html": ["¿Qué hay en directo ahora?", "¿Qué partidos hay hoy?", "¿Cómo va LaLiga?", "Ayúdame con la porra"],
+      "basket-arena.html": ["¿Qué noticias hay de la NBA?", "¿Qué noticias hay de la Liga ACB?", "¿Qué hay en directo ahora?", "¿Qué partidos hay hoy?"],
     };
     return byPage[page] || ["¿Qué hay en directo ahora?", "¿Qué partidos hay hoy?", "¿Cómo va LaLiga?", "Ayúdame con la porra"];
   }
@@ -58,7 +65,7 @@
   panel.setAttribute("role", "dialog");
   panel.setAttribute("aria-label", "Agente IA de Pelota Caliente");
   panel.innerHTML =
-    '<header class="pc-ia-head"><div><strong>Agente IA</strong><small>Fútbol con datos de Pelota Caliente</small></div>' +
+    '<header class="pc-ia-head"><div><strong>Agente IA</strong><small>Fútbol y baloncesto con datos de Pelota Caliente</small></div>' +
     '<span class="pc-ia-head-actions"><button type="button" class="pc-ia-clear" aria-label="Nueva conversación" title="Nueva conversación">↻</button>' +
     '<button type="button" class="pc-ia-close" aria-label="Cerrar el agente IA">×</button></span></header>' +
     '<div class="pc-ia-msgs" aria-live="polite"></div>' +
@@ -67,7 +74,7 @@
       .map(function (q) { return '<button type="button" class="pc-ia-chip">' + q + "</button>"; }).join("") +
     "</div>" +
     '<form class="pc-ia-form"><input class="pc-ia-input" type="text" maxlength="600" ' +
-    'placeholder="Pregunta de fútbol…" aria-label="Tu pregunta para el agente IA" autocomplete="off">' +
+    'placeholder="Pregunta de fútbol o baloncesto…" aria-label="Tu pregunta para el agente IA" autocomplete="off">' +
     '<button type="submit" class="pc-ia-send">Enviar</button></form>' +
     '<p class="pc-ia-note"><span>La IA puede fallar: contrasta resultados y horarios en Marcadores.</span><span class="pc-ia-count" aria-hidden="true"></span></p>';
 
@@ -90,7 +97,7 @@
     return div;
   }
 
-  var GREETING = "¡Hola! Soy el agente IA de Pelota Caliente. Pregúntame por partidos, clasificaciones, fichajes, tu Fantasy o la porra.";
+  var GREETING = "¡Hola! Soy el agente IA de Pelota Caliente. Pregúntame por partidos, clasificaciones, fichajes, la NBA, la Liga ACB, tu Fantasy o la porra.";
   addMsg(GREETING, "bot");
 
   /* Precalienta la Edge Function (isolate + datos) para que la primera

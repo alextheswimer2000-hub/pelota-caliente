@@ -20,7 +20,7 @@ from pathlib import Path
 root = Path(__file__).resolve().parent.parent
 src = (root / "actualizar_noticias.py").read_text(encoding="utf-8")
 tree = ast.parse(src)
-want = {"clasificar_deporte", "clasificar", "_es_nba",
+want = {"clasificar_deporte", "clasificar", "_es_nba", "_es_acb",
         "_es_baloncesto_sin_nba", "seleccionar_top_noticias"}
 partes = [ast.get_source_segment(src, nodo) for nodo in tree.body
           if isinstance(nodo, ast.FunctionDef) and nodo.name in want]

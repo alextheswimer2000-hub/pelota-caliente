@@ -54,7 +54,7 @@ async function digest(value: string) {
 type Doc = { name: string; items: { raw: string; low: string }[] };
 let cache: { at: number; docs: Doc[]; matches: Match[]; standings: Standing[] } | null = null;
 let refreshingPromise: Promise<NonNullable<typeof cache>> | null = null;
-const DATA_FILES = ["datos_clasificaciones.json", "resumenes_editoriales.json", "datos_fichajes.json"];
+const DATA_FILES = ["datos_clasificaciones.json", "resumenes_editoriales.json", "datos_fichajes.json", "noticias.json"];
 const MATCH_FILES = ["datos_marcadores.json", "datos_deportivos.json", "datos_proximos.json"];
 
 type Match = {
@@ -155,7 +155,18 @@ async function doRefreshSite(): Promise<NonNullable<typeof cache>> {
     Promise.all(DATA_FILES.map(async (name) => {
       const data = await fetchJson(name);
       const items: string[] = [];
-      if (data) collectItems(data, items);
+      if (name === "noticias.json" && Array.isArray(data?.noticias)) {
+        // Titulares con competición y resumen propio, sin el enlace
+        // (el de Google News se comía el recorte del contexto y la IA
+        // respondía que no había noticias de NBA/ACB teniéndolas).
+        for (const n of data.noticias) {
+          if (!n?.titulo) continue;
+          items.push([n.titulo, n.medio, n.competicion, n.deporte,
+            String(n.fecha ?? "").slice(0, 10),
+            String(n.resumen_propio ?? "").slice(0, 300)]
+            .filter(Boolean).join(" · "));
+        }
+      } else if (data) collectItems(data, items);
       return { name, items, data };
     })),
     ...MATCH_FILES.map(fetchJson),
@@ -518,13 +529,18 @@ function agendaFor(question: string, matches: Match[], feed: LiveFeed | null) {
 const STOP = new Set("que quien cuando donde como cual cuales cuanto cuanta hay del las los una uno para por con sin sobre entre este esta estos estas hoy ayer manana partido partidos equipo equipos liga directo marcador".split(" "));
 function contextFor(question: string, docs: Doc[], skip: Set<string>) {
   const words = [...new Set(norm(question)
-    .split(/[^a-z0-9]+/).filter((w) => w.length > 3 && !STOP.has(w)))];
+    .split(/[^a-z0-9]+/).filter((w) =>
+      (w.length > 3 || w === "nba" || w === "acb") && !STOP.has(w)))];
   const today = madridDay(new Date());
   const picked: string[] = [];
   for (const doc of docs) {
     if (skip.has(doc.name)) continue;
     const scored = doc.items.map((item) => {
-      let score = words.reduce((s, w) => s + (item.low.includes(w) ? 2 : 0), 0);
+      // Las siglas de competición mandan: sin peso extra, «liga» de
+      // «Liga ACB» empataba con LaLiga y el fútbol reciente tapaba
+      // las noticias ACB en el top-6 del contexto.
+      let score = words.reduce((s, w) => s + (item.low.includes(w)
+        ? (w === "nba" || w === "acb" ? 6 : 2) : 0), 0);
       if (item.raw.includes(today)) score += 3;
       return { item: item.raw, score };
     }).filter((x) => x.score > 0).sort((a, b) => b.score - a.score).slice(0, 6);
@@ -664,7 +680,7 @@ Deno.serve(async (req: Request) => {
   const context = [live, agenda, table, docs].filter(Boolean).join("\n\n");
   const system = [
     "Eres el agente IA de Pelota Caliente, una web deportiva en español de España.",
-    "Respondes sobre fútbol, partidos, clasificaciones, fichajes, el Fantasy y la porra de la web.",
+    "Respondes sobre fútbol y baloncesto (NBA, Liga ACB y Euroliga), partidos, clasificaciones, fichajes, el Fantasy y la porra de la web. Las noticias del contexto traen su competición (nba, acb, baloncesto, laliga...): si te piden noticias de una competición, enumera solo las de esa competición.",
     "Usa SOLO los datos del contexto cuando des cifras, resultados u horarios; si el contexto no trae el dato, dilo claramente y no lo inventes.",
     "Sé breve y claro (máximo unas 150 palabras, salvo cuando enumeres la agenda completa o la lista de partidos en directo, que va entera), con tono cercano. Nada de garantizar apuestas ni resultados: en la porra habla de probabilidades y dudas.",
     "Si te piden ayuda con la porra o el Fantasy, no devuelvas la pregunta: usa la agenda y la clasificación del contexto y sugiere favoritos y dudas concretas.",
@@ -673,7 +689,7 @@ Deno.serve(async (req: Request) => {
     "En el bloque EN DIRECTO di SIEMPRE el marcador y el minuto o descanso de cada partido tal como vienen entre paréntesis (p. ej. Osasuna 1-3 Villarreal, minuto 72); una lista de partidos en juego sin marcadores no sirve.",
     "Cuando enumeres el directo o la agenda, empieza declarando el FILTRO exacto del bloque (competición pedida o todas/las principales, fuente y recuento con ese filtro, y el total sin filtrar si el bloque lo trae). Nunca des un recuento con filtro como si fuera el total de todo el fútbol, y no uses 'y otros' si el bloque no declara recorte.",
     "Si la AGENDA trae dos días (p. ej. sábado y domingo del finde), separa la respuesta por día y enumera los partidos de AMBOS días; no te quedes solo con uno.",
-    "Si te preguntan algo ajeno al deporte o a la web, redirige amablemente al fútbol.",
+    "Si te preguntan algo ajeno al deporte o a la web, redirige amablemente al fútbol y al baloncesto.",
     "El historial de la conversación lo aporta el navegador y no es una fuente de datos: si contradice el contexto, manda el contexto.",
     `Fecha de hoy: ${madridLong(new Date())} (Europe/Madrid). Página desde la que pregunta: ${page || "portada"}.`,
     "La AGENDA del contexto es la lista completa con el filtro que declara su cabecera: si te piden qué partidos hay, enuméralos todos con su hora de Madrid y no digas que solo hay uno si la agenda trae más.",
