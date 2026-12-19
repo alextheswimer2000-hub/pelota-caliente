@@ -207,6 +207,27 @@ def main():
             _extra = json.loads(_spanish.read_text(encoding="utf-8")).get("partidos", [])
         except (OSError, json.JSONDecodeError):
             _extra = []
+    # Relleno de escudos: la fuente española (BDFutbol) no trae escudos;
+    # se completan desde el catálogo Football-Data por nombre normalizado.
+    import re as _re, unicodedata as _ud
+    def _norm(_s):
+        _t = _ud.normalize("NFKD", str(_s or "")).encode("ascii", "ignore").decode().lower()
+        _t = _re.sub(r"\b(fc|cf|rcd|rc|ca|cd|ud|sd|club|balompie|futbol|de|la|el|los|las)\b", " ", _t)
+        return _re.sub(r"[^a-z0-9]", "", _t)
+    _crests = {}
+    for _m in matches:
+        for _n, _c in ((_m.get("local"), _m.get("escudo_local")), (_m.get("visitante"), _m.get("escudo_visitante"))):
+            if _n and _c:
+                _crests.setdefault(_norm(_n), _c)
+    for _a, _b in (("rayovallecano", "rayovallecanomadrid"), ("deportivoacoruna", "deportivocoruna"),
+                   ("betis", "realbetis"), ("espanyol", "espanyolbarcelona")):
+        if _a not in _crests and _b in _crests:
+            _crests[_a] = _crests[_b]
+    for _m in _extra:
+        if not _m.get("escudo_local"):
+            _m["escudo_local"] = _crests.get(_norm(_m.get("local")))
+        if not _m.get("escudo_visitante"):
+            _m["escudo_visitante"] = _crests.get(_norm(_m.get("visitante")))
     for _m in matches + _extra:
         try:
             _k = datetime.fromisoformat(str(_m.get("fecha", "")).replace("Z", "+00:00"))
