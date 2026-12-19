@@ -628,9 +628,14 @@ Deno.serve(async (req: Request) => {
   const section = typeof body?.section === "string" &&
       [...BASKET_SECTIONS, "futbol"].includes(body.section)
     ? body.section : "";
+  // Seguimiento sin repetir la competición ("¿y hoy?" tras hablar de
+  // la ACB): el historial manda si la pregunta no trae fútbol propio.
+  const basketHistory = history.some((m) => m.role === "user" && isBasketQuestion(m.content));
   const basket = isBasketQuestion(question) ||
     (BASKET_SECTIONS.has(section) && !detectComp(question) &&
-     !/\b(porra|fantasy|futbol)\b/.test(padded(question)));
+     !/\b(porra|fantasy|futbol)\b/.test(padded(question))) ||
+    (basketHistory && !detectComp(question) &&
+     !/\b(porra|fantasy|futbol|laliga|premier|champions)\b/.test(padded(question)));
 
   // Antiabuso: 20 preguntas/hora por IP y 400/hora global (RPC ya existente).
   // Sin cliente admin no se puede limitar: se cierra, no se abre.
@@ -643,9 +648,20 @@ Deno.serve(async (req: Request) => {
   // sin modelo. Probado en vivo (v19): con solo la guardia en el prompt
   // el modelo invento una agenda entera de Euroliga con horas y 0-0.
   // De baloncesto solo hay noticias: se dice y se ofrece eso.
-  const basketDataIntent = basket &&
-    /\b(resultado|resultados|marcador|marcadores|clasificacion|tabla|lider|descenso|directo|en juego|jugando|horario|horarios|agenda|calendario|cuando juega|a que hora|que partidos|partidos de|partidos hay|como va|quien va|gano|perdio|quedo)\b/
+  // Probado en vivo (v20): "¿Qué hay hoy en la ACB?" inventó una
+  // agenda entera con horas. Hoy/mañana/próximo/juegan/cuándo también
+  // son intención de datos; las noticias de baloncesto sí van al modelo
+  // salvo que pidan a la vez marcador, tabla, directo u horario.
+  const basketStrongData =
+    /\b(resultado|resultados|marcador|marcadores|clasificacion|tabla|lider|descenso|directo|en juego|jugando|horario|horarios|agenda|calendario|a que hora|como va|quien va|gano|perdio|quedo|ganando|perdiendo|posicion|puesto|puntos)\b/
       .test(padded(question));
+  const basketNewsIntent =
+    /\b(noticia|noticias|titular|titulares|fichaje|fichajes|rumor|rumores|lesion|lesionado|traspaso|renovacion)\b/
+      .test(padded(question));
+  const basketDataIntent = basket && (basketStrongData ||
+    (!basketNewsIntent &&
+     /\b(hoy|manana|ayer|anteayer|esta noche|esta tarde|proximo|proximos|siguiente|juega|juegan|jugado|cuando|que hay|que equipos|equipos|partido|partidos|jornada|primero|ultimo|cuartos|semifinal|final)\b/
+       .test(padded(question))));
   if (basketDataIntent) {
     const answer = "De baloncesto (NBA, Liga ACB y Euroliga) en Pelota Caliente solo tengo noticias ahora mismo, no marcadores, horarios ni clasificaciones, así que no te invento ningún resultado. Pregúntame por las noticias de la NBA, la Liga ACB o la Euroliga y te las cuento; los marcadores de fútbol están en la página de Marcadores.";
     if (cacheKey) cachePut(cacheKey, answer, cacheTtl);
