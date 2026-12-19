@@ -77,7 +77,7 @@
   bootRequested=true;
   const run=()=>{
    if(window.supabase?.createClient){window.dispatchEvent(new Event("pelota:supabase-ready"));boot();return;}
-   const tag=document.createElement("script");tag.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";tag.onload=()=>{window.dispatchEvent(new Event("pelota:supabase-ready"));boot();};tag.onerror=()=>{bootRequested=false;console.warn("No se pudo cargar el servicio de puntos.");};document.head.appendChild(tag);
+   const tag=document.createElement("script");tag.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4";tag.onload=()=>{window.dispatchEvent(new Event("pelota:supabase-ready"));boot();};tag.onerror=()=>{bootRequested=false;console.warn("No se pudo cargar el servicio de puntos.");};document.head.appendChild(tag);
   };
   if(immediate)run();
   else window.setTimeout(()=>{
