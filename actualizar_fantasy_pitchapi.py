@@ -1012,6 +1012,41 @@ def main() -> None:
 
         # Guardar jornadas y puntos por partido. Solo se escriben métricas explícitas
         # devueltas por PitchAPI; no se fabrican minutos, asistencias ni porterías a cero.
+        # Jornadas futuras: sin ellas no hay cuenta atrás ni snapshot al cierre.
+        upcoming_windows: dict[str, dict[str, str | None]] = {}
+        horizon = datetime.now(timezone.utc).timestamp() + 21 * 86400
+        for match in upcoming:
+            match_start = match_timestamp(match)
+            if not match_start:
+                continue
+            start_ts = datetime.fromisoformat(match_start).timestamp()
+            if start_ts <= datetime.now(timezone.utc).timestamp() or start_ts > horizon:
+                continue
+            label = match_round_label(match)
+            window = upcoming_windows.setdefault(label, {"starts_at": None, "ends_at": None})
+            if not window["starts_at"] or match_start < window["starts_at"]:
+                window["starts_at"] = match_start
+            if not window["ends_at"] or match_start > window["ends_at"]:
+                window["ends_at"] = match_start
+        if upcoming_windows:
+            existing_rounds = supabase_request("fantasy_rounds", "GET", {
+                "select": "round_label,status", "competition_slug": f"eq.{slug}",
+            }) or []
+            closed_labels = {x["round_label"] for x in existing_rounds
+                             if x.get("status") in ("finished", "live")}
+            upcoming_rows = [{
+                "competition_slug": slug, "round_label": label,
+                "starts_at": window["starts_at"], "ends_at": window["ends_at"],
+                "status": "upcoming",
+            } for label, window in upcoming_windows.items() if label not in closed_labels]
+            for start in range(0, len(upcoming_rows), 100):
+                supabase_request(
+                    "fantasy_rounds", "POST",
+                    {"on_conflict": "competition_slug,round_label"},
+                    upcoming_rows[start:start + 100],
+                    "resolution=merge-duplicates,return=minimal",
+                )
+            print(f"{slug}: {len(upcoming_rows)} jornadas futuras registradas.")
         round_rows = []
         for label, window in round_windows.items():
             round_rows.append({
@@ -1108,7 +1143,8 @@ def main() -> None:
                 {"on_conflict": "competition_slug,player_id,snapshot_day"},
                 history_rows[start:start + 100], "resolution=merge-duplicates,return=minimal")
         print(f"{slug}: {len(value_rows)} valores de mercado revisados; variacion diaria limitada al 5%.")
-        # Mercado global compartido: diez futbolistas aleatorios y precios internos
+        # Mercado global compartido: ofertas por posición suficientes para
+        # completar una plantilla de 18 (antes solo 10 en total).
         # estimados con la muestra reciente de partidos disponible (no valor real de traspaso). Las ofertas vendidas no se reabren.
         # Cerrar las ofertas del día anterior para que el mercado se renueve.
         supabase_request("market_listings", "PATCH", {
@@ -1116,11 +1152,15 @@ def main() -> None:
             "market_day": f"lt.{today}",
         }, {"status": "expired"}, "return=minimal")
         existing = supabase_request("market_listings", "GET", {
-            "select": "player_id,status", "competition_slug": f"eq.{slug}",
+            "select": "player_id,status,player:players(position)",
+            "competition_slug": f"eq.{slug}",
             "market_day": f"eq.{today}", "status": "in.(available,sold)",
         }) or []
         # El cupo diario cuenta tanto las ofertas activas como las ya vendidas.
         # Así una segunda ejecución no duplica el mercado ni vuelve a ofrecer jugadores.
+        for x in existing:
+            player = x.get("player") or {}
+            x["position"] = player.get("position") if isinstance(player, dict) else None
         already_listed = {x["player_id"] for x in existing}
         available = []
         for p in player_rows:
@@ -1131,10 +1171,28 @@ def main() -> None:
             if price is None:
                 stat = next((x for x in resolved_stats if str(x["player_id"]) == str(player_id)), {})
                 price = player_price(p["position"], stat)
-            available.append({"player_id": player_id, "listed_price": price})
+            available.append({"player_id": player_id, "listed_price": price,
+                              "position": p.get("position")})
         seed = int(today.replace("-", "")) + sum(ord(ch) for ch in slug)
         random.Random(seed).shuffle(available)
-        offers = available[:max(0, 10 - len(existing))]
+        # Cupo de ofertas DISPONIBLES por posición: once + banquillo con margen
+        # para que varios managers puedan completar sus 18. Las ya vendidas hoy
+        # no cuentan como disponibles, así el mercado se repone al reejecutar.
+        quotas = {"POR": 6, "DEF": 18, "MED": 18, "DEL": 12}
+        available_now: dict[str, int] = {}
+        for x in existing:
+            if x.get("status") == "available":
+                pos = x.get("position")
+                if pos:
+                    available_now[pos] = available_now.get(pos, 0) + 1
+        offers = []
+        for pos, quota in quotas.items():
+            need = max(0, quota - available_now.get(pos, 0))
+            offers.extend([x for x in available if x.get("position") == pos][:need])
+        chosen = {x["player_id"] for x in offers}
+        total_target = sum(quotas.values())
+        offers.extend([x for x in available if x["player_id"] not in chosen]
+                      [:max(0, total_target - len(existing) - len(offers))])
         if offers:
             listings = [{
                 "competition_slug": slug, "player_id": x["player_id"],

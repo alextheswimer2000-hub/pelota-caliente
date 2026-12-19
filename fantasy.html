@@ -330,7 +330,7 @@ button{touch-action:manipulation}
 <div id="myLeagues" class="market" style="margin-top:14px"><div class="empty">Inicia sesión para gestionar tus ligas.</div></div>
 <div id="leagueStandings" style="margin-top:12px"></div><div class="toast" id="leagueMsg" aria-live="polite"></div>
 </section>
-<section class="panel" id="howToPlay"><h2>📋 Cómo se juega <span class="section-tag">REGLAS DEL JUEGO</span></h2><p class="sub">La base de la competición. Las puntuaciones automáticas y la evolución de precios se activarán cuando terminemos de conectar los datos oficiales de los partidos.</p><div class="rules-grid"><div class="rule-card"><b>💰 130 millones</b><span>Presupuesto inicial independiente para cada competición.</span></div><div class="rule-card"><b>👥 18 futbolistas</b><span>11 titulares y 7 suplentes en el banquillo. Ficha suplentes en el mercado igual que titulares.</span></div><div class="rule-card"><b>🛒 Mercado diario</b><span>10 ofertas compartidas por competición, disponibles para todos los managers.</span></div><div class="rule-card"><b>⚽ Puntos reales</b><span>Los puntos se calcularán a partir de las estadísticas de los partidos.</span></div><div class="rule-card"><b>📈 Valor de mercado</b><span>Los precios evolucionarán según el rendimiento, una vez activado el motor de puntuación.</span></div><div class="rule-card"><b>🏆 Ligas privadas</b><span>Crea tu grupo, comparte el código y lucha por ser el mejor manager.</span></div></div></section>
+<section class="panel" id="howToPlay"><h2>📋 Cómo se juega <span class="section-tag">REGLAS DEL JUEGO</span></h2><p class="sub">La base de la competición. Las puntuaciones automáticas y la evolución de precios se activarán cuando terminemos de conectar los datos oficiales de los partidos.</p><div class="rules-grid"><div class="rule-card"><b>💰 130 millones</b><span>Presupuesto inicial independiente para cada competición.</span></div><div class="rule-card"><b>👥 18 futbolistas</b><span>11 titulares y 7 suplentes en el banquillo. Ficha suplentes en el mercado igual que titulares.</span></div><div class="rule-card"><b>🛒 Mercado diario</b><span>Ofertas compartidas por posición, suficientes para completar tu plantilla de 18 y repuestas al fichar.</span></div><div class="rule-card"><b>⚽ Puntos reales</b><span>Los puntos se calcularán a partir de las estadísticas de los partidos.</span></div><div class="rule-card"><b>📈 Valor de mercado</b><span>Los precios evolucionarán según el rendimiento, una vez activado el motor de puntuación.</span></div><div class="rule-card"><b>🏆 Ligas privadas</b><span>Crea tu grupo, comparte el código y lucha por ser el mejor manager.</span></div></div></section>
 <div class="footer">PELOTA CALIENTE · FANTASY · EL FÚTBOL SE JUEGA TAMBIÉN DESDE EL BANQUILLO.</div></div>
 <dialog id="playerDialog"><div class="dialog-head"><img id="dialogPhoto" class="photo" alt=""><div><div id="dialogPosition" class="position-chip"></div><h2 id="dialogName" style="margin:8px 0 0"></h2><div id="dialogClub" class="small"></div></div><button class="dialog-close" id="closePlayerDialog" aria-label="Cerrar">✕</button></div><div id="dialogMeta" class="dialog-meta"></div></dialog>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4"></script>
@@ -356,7 +356,7 @@ db.auth.onAuthStateChange((_event,s)=>{const nextUserId=s?.user?.id||null;compet
 function renderAuth(){$("authPanel").classList.toggle("hide",!!session);$("accountPanel").classList.toggle("hide",!session);$("userEmail").textContent=session?.user?.email||"";if(!session)setAuthMessage("")}
 async function loadCompetition(){const requestToken=++competitionLoadToken;if(!session){renderAll();return}message("Cargando equipo y mercado…");const teamRes=await db.from("fantasy_teams").select("*").eq("user_id",session.user.id).eq("competition_slug",competition).maybeSingle();if(requestToken!==competitionLoadToken)return;if(teamRes.error){message("No se pudo cargar el equipo: "+teamRes.error.message);return}team=teamRes.data;if(!team){const created=await db.from("fantasy_teams").insert({user_id:session.user.id,competition_slug:competition,team_name:"Mi equipo",budget:130,total_points:0}).select().single();if(created.error){if(requestToken===competitionLoadToken)message("No se pudo crear tu equipo: "+created.error.message);return}if(requestToken!==competitionLoadToken)return;team=created.data}
 const [marketRes,rosterRes,historyRes,marketValueRes]=await Promise.all([
-db.from("market_listings").select("id,listed_price,market_day,status,player:players(id,name,position,club_name,photo_url,age,nationality,injured)").eq("competition_slug",competition).eq("status","available").order("created_at",{ascending:false}).limit(10),
+db.from("market_listings").select("id,listed_price,market_day,status,player:players(id,name,position,club_name,photo_url,age,nationality,injured)").eq("competition_slug",competition).eq("status","available").order("created_at",{ascending:false}).limit(80),
 db.from("team_players").select("id,purchase_price,player:players(id,name,position,club_name,photo_url,age,nationality,injured)").eq("team_id",team.id).order("joined_at",{ascending:true}),
 db.from("fantasy_transfer_history").select("id,action,amount,created_at,player:players(name,position,club_name)").eq("team_id",team.id).order("created_at",{ascending:false}).limit(12),
 db.from("fantasy_player_market_values").select("player_id,current_value,previous_value,daily_change,target_value,last_snapshot_day").eq("competition_slug",competition)
@@ -440,7 +440,7 @@ function saveLineupAssignments(){try{localStorage.setItem(lineupStorageKey(),JSO
 async function loadTeamSettings(expectedTeamId=team?.id,expectedCompetition=competition,expectedToken=competitionLoadToken){if(!expectedTeamId)return;const {data,error}=await db.from("fantasy_team_settings").select("formation,lineup_assignments,bench_assignments,captain_player_id,tactic_style,tactic_intensity").eq("team_id",expectedTeamId).maybeSingle();if(expectedToken!==competitionLoadToken||team?.id!==expectedTeamId||competition!==expectedCompetition)return;if(error){message("No se pudieron cargar los ajustes del equipo: "+error.message);return}if(!data){teamSettingsNeedsSave=!!(localStorage.getItem(lineupStorageKey())||localStorage.getItem(tacticsStorageKey())||localStorage.getItem(captainStorageKey()));return}try{localStorage.setItem(lineupStorageKey(),JSON.stringify(data.lineup_assignments||{}));localStorage.setItem(captainStorageKey(),data.captain_player_id||"");localStorage.setItem(tacticsStorageKey(),JSON.stringify({style:data.tactic_style||"balanced",intensity:data.tactic_intensity||"normal"}));localStorage.setItem(formationStorageKey(),data.formation||"4-4-2")}catch(e){message("Ajustes cargados, pero no se pudo guardar la copia local.")}}
 async function saveTeamSettings(silent){if(!team||!session)return;const savedTeamId=team.id,requestToken=competitionLoadToken,competitionSlug=competition,formation=$("formationSelect")?.value||"4-4-2";try{localStorage.setItem(formationStorageKey(),formation)}catch(e){}const pcStarters=new Set(Object.values(lineupAssignments||{}).map(String));
 const pcBench={};(typeof rosterRows!=="undefined"?rosterRows:[]).filter(item=>item.player&&!pcStarters.has(String(item.player.id))).slice(0,7).forEach((item,i)=>{pcBench["bench-"+i]=String(item.player.id)});
-const payload={team_id:savedTeamId,formation,lineup_assignments:lineupAssignments||{},bench_assignments:pcBench,captain_player_id:captainId||null,tactic_style:tacticSettings.style||"balanced",tactic_intensity:tacticSettings.intensity||"normal",updated_at:new Date().toISOString()};const {error}=await db.from("fantasy_team_settings").upsert(payload,{onConflict:"team_id"});if(requestToken!==competitionLoadToken||team?.id!==savedTeamId||competition!==competitionSlug)return;if(error){if(!silent)message("No se pudieron guardar alineación y tácticas en tu cuenta: "+error.message);return}const refreshed=await db.from("fantasy_teams").select("total_points").eq("id",savedTeamId).single();if(requestToken!==competitionLoadToken||team?.id!==savedTeamId||competition!==competitionSlug)return;if(!refreshed.error){team.total_points=refreshed.data.total_points;$("points").textContent=Number(team.total_points||0).toLocaleString("es-ES")}if(!silent)message("Alineación, capitán y tácticas guardados en tu cuenta.")}
+const pcOwned=new Set(rosterRows.filter(item=>item.player).map(item=>String(item.player.id)));const pcLineup={};Object.entries(lineupAssignments||{}).forEach(([k,v])=>{if(v&&pcOwned.has(String(v)))pcLineup[k]=String(v)});if(rosterRows.length)lineupAssignments=pcLineup;const pcCaptain=captainId&&Object.values(pcLineup).includes(String(captainId))?captainId:null;const payload={team_id:savedTeamId,formation,lineup_assignments:pcLineup,bench_assignments:pcBench,captain_player_id:pcCaptain,tactic_style:tacticSettings.style||"balanced",tactic_intensity:tacticSettings.intensity||"normal",updated_at:new Date().toISOString()};const {error}=await db.from("fantasy_team_settings").upsert(payload,{onConflict:"team_id"});if(requestToken!==competitionLoadToken||team?.id!==savedTeamId||competition!==competitionSlug)return;if(error){if(!silent)message("No se pudieron guardar alineación y tácticas en tu cuenta: "+error.message);return}const refreshed=await db.from("fantasy_teams").select("total_points").eq("id",savedTeamId).single();if(requestToken!==competitionLoadToken||team?.id!==savedTeamId||competition!==competitionSlug)return;if(!refreshed.error){team.total_points=refreshed.data.total_points;$("points").textContent=Number(team.total_points||0).toLocaleString("es-ES")}if(!silent)message("Alineación, capitán y tácticas guardados en tu cuenta.")}
 function saveTactics(){tacticSettings={style:$("tacticStyle").value,intensity:$("tacticIntensity").value};try{localStorage.setItem(tacticsStorageKey(),JSON.stringify(tacticSettings))}catch(e){message("No se pudieron guardar las tácticas.")}renderTacticsSummary();saveTeamSettings()}
 function renderTacticsSummary(){const names={balanced:"Plan equilibrado para adaptarte al partido.",possession:"Prioriza la posesión y la circulación del balón.",counter:"Busca recuperar y salir rápido al espacio.",pressing:"Presiona arriba para dificultar la salida rival.",lowblock:"Defiende en bloque bajo y protege los espacios."};const levels={calm:"Ritmo conservador",normal:"Intensidad normal",high:"Ritmo e intensidad altos"};const el=$("tacticsSummary");if(el)el.textContent=(names[tacticSettings.style]||names.balanced)+" "+(levels[tacticSettings.intensity]||levels.normal)}
 function applyTactics(){if($("tacticStyle"))$("tacticStyle").value=tacticSettings.style||"balanced";if($("tacticIntensity"))$("tacticIntensity").value=tacticSettings.intensity||"normal";renderTacticsSummary()}
@@ -547,7 +547,7 @@ async function verifyRosterMembership(teamId,playerId){
  return !!data;
 }
 
-async function pcPersistBench(){if(Object.values(lineupAssignments||{}).filter(Boolean).length===11&&captainId)await saveTeamSettings(true)}
+async function pcPersistBench(){await saveTeamSettings(true)}
 async function buyPlayer(row){
  if(!team||!row?.id)return;
  const teamId=team.id,playerId=row.player?.id||row.id,requestToken=competitionLoadToken,competitionSlug=competition,key="player:"+playerId;
@@ -611,12 +611,66 @@ async function sellPlayer(playerId){
  }finally{busyTransfers.delete(key)}
 }
 $("formationSelect").addEventListener("change",()=>{renderSquad();const tag=$("formationSelect").value;const label=$("pitchFormationLabel");if(label)label.textContent="ESQUEMA "+tag;saveTeamSettings()});$("tacticStyle").addEventListener("change",saveTactics);$("tacticIntensity").addEventListener("change",saveTactics);$("captainSelect").addEventListener("change",saveCaptain);let marketSearchTimer=null;$("marketSearch").addEventListener("input",()=>{clearTimeout(marketSearchTimer);marketSearchTimer=setTimeout(renderMarket,120)});$("positionFilter").addEventListener("change",renderMarket);$("marketSort").addEventListener("change",renderMarket);$("marketQuickFilters").addEventListener("click",e=>{const button=e.target.closest("[data-market-position]");if(!button)return;$("positionFilter").value=button.dataset.marketPosition;renderMarket()});$("clearMarketFilters").addEventListener("click",()=>{$("marketSearch").value="";$("positionFilter").value="";$("marketSort").value="featured";renderMarket();$("marketSearch").focus()});$("saveTeamName").addEventListener("click",async()=>{if(!team)return;const name=$("teamNameInput").value.trim();if(name.length<3){message("El nombre debe tener al menos 3 caracteres.");return}const {error}=await db.from("fantasy_teams").update({team_name:name}).eq("id",team.id);if(error){message("No se pudo guardar: "+error.message);return}team.team_name=name;message("Nombre de equipo actualizado.")});$("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-league]");if(!b)return;competition=b.dataset.league;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));team=null;marketRows=[];rosterRows=[];renderAll();if(session)loadCompetition()});
-(async()=>{const {data}=await db.auth.getSession();session=data.session;renderAuth();if(session)await loadCompetition();else renderAll()})();
-});
-</script><script>
-async function pcRandomTeam(){if(!team){message("Inicia sesión primero.");return}if(rosterRows.length){message("El equipo aleatorio solo está disponible con la plantilla vacía.");return}if(!confirm("¿Crear una plantilla aleatoria de 18 (once 4-4-2 + 7 suplentes) dentro de tu presupuesto?"))return;message("Creando tu equipo aleatorio…");const {data,error}=await db.rpc("fantasy_random_team",{p_team_id:team.id});if(error){message(error.message||"No se pudo crear el equipo aleatorio.");return}message("¡Equipo creado! Once, banquillo de 7 y capitán listos por "+money(data.total)+".");await loadCompetition();document.getElementById("squadPanel")?.scrollIntoView({behavior:"smooth"})}
+
+// Equipo aleatorio y cuenta atrás: dentro del closure principal para compartir
+// team, rosterRows, db, competition, message, money y loadCompetition.
+async function pcRandomTeam(){
+  if(!team){message("Inicia sesión primero.");return}
+  if(rosterRows.length){message("El equipo aleatorio solo está disponible con la plantilla vacía.");return}
+  if(!confirm("¿Crear una plantilla aleatoria de 18 (once 4-4-2 + 7 suplentes) dentro de tu presupuesto?"))return;
+  const btn=document.getElementById("pcRandomTeam");if(btn)btn.disabled=true;
+  message("Creando tu equipo aleatorio…");
+  try{
+    const {data,error}=await db.rpc("fantasy_random_team",{p_team_id:team.id});
+    if(error){message(error.message||"No se pudo crear el equipo aleatorio.");return}
+    message("¡Equipo creado! Once, banquillo de 7 y capitán listos por "+money(data?.total)+".");
+    await loadCompetition();
+    document.getElementById("squadPanel")?.scrollIntoView({behavior:"smooth"});
+  }catch(e){message("No se pudo crear el equipo aleatorio. Revisa tu conexión e inténtalo otra vez.")}
+  finally{if(btn)btn.disabled=false}
+}
 document.getElementById("pcRandomTeam")?.addEventListener("click",pcRandomTeam);
 document.getElementById("pcScratchTeam")?.addEventListener("click",()=>document.getElementById("marketPanel")?.scrollIntoView({behavior:"smooth"}));
+(function(){
+  var banner=document.createElement("section");banner.className="pc-deadline";banner.setAttribute("aria-live","polite");
+  banner.innerHTML="<span>⏰</span><div><b id=\"pcDeadlineTitle\">Cierre de jornada</b><br><small id=\"pcDeadlineSub\">Consultando la próxima jornada…</small></div>";
+  var tabs=document.getElementById("tabs");if(tabs)tabs.after(banner);
+  var target=null,label="",live=false,reloading=false;
+  async function load(){
+    try{
+      var nowIso=new Date().toISOString();
+      var res=await db.from("fantasy_rounds").select("round_label,starts_at,ends_at,status")
+        .eq("competition_slug",competition)
+        .or("starts_at.gt."+nowIso+",and(starts_at.lte."+nowIso+",ends_at.gte."+nowIso+")")
+        .order("starts_at",{ascending:true}).limit(1);
+      if(res.data&&res.data.length){
+        target=new Date(res.data[0].starts_at);label=res.data[0].round_label||"Próxima jornada";
+        live=target.getTime()<=Date.now();
+      }else{target=null;label="";live=false;}
+    }catch(e){target=null;live=false;}
+    tick();
+  }
+  function tick(){
+    var title=document.getElementById("pcDeadlineTitle"),sub=document.getElementById("pcDeadlineSub");
+    if(!title)return;
+    if(!target){title.textContent="Sin jornada próxima programada";sub.textContent="Tu once se congelará al comenzar la siguiente jornada.";banner.classList.remove("urgent");return;}
+    var ms=target-Date.now();
+    if(live||ms<=0){
+      title.textContent="Jornada en curso";sub.textContent=label+" · alineación congelada en el snapshot.";
+      banner.classList.remove("urgent");
+      if(!reloading){reloading=true;setTimeout(function(){reloading=false;load();},60000);}
+      return;
+    }
+    var d=Math.floor(ms/86400000),h=Math.floor(ms/3600000)%24,m=Math.floor(ms/60000)%60,sec=Math.floor(ms/1000)%60;
+    title.textContent="Cierre en "+(d?d+"d ":"")+h+"h "+m+"m "+sec+"s";
+    sub.textContent=label+" · deja tu once, capitán y banquillo listos antes del cierre.";
+    banner.classList.toggle("urgent",ms<3600000);
+  }
+  load();setInterval(tick,1000);
+  document.getElementById("tabs")?.addEventListener("click",function(){setTimeout(load,300);});
+})();
+(async()=>{const {data}=await db.auth.getSession();session=data.session;renderAuth();if(session)await loadCompetition();else renderAll()})();
+});
 </script><script defer src="./cookie-consent.js"></script><script defer src="./integraciones-futuras.js"></script><script defer src="./community-points.js"></script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}</script><style id="pc-drawer-style">
 #pcDrawerBtn{position:fixed;top:14px;left:14px;z-index:1200;width:48px;height:48px;border-radius:50%;border:1px solid #ffffff33;background:#0d1420e6;color:#fff;font-size:20px;cursor:pointer;backdrop-filter:blur(8px)}
 #pcDrawerBackdrop{position:fixed;inset:0;z-index:1201;background:#04070cd9;backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .25s}
@@ -643,36 +697,5 @@ document.getElementById("pcScratchTeam")?.addEventListener("click",()=>document.
 (function(){var b=document.getElementById("pcDrawerBtn"),d=document.getElementById("pcDrawer"),k=document.getElementById("pcDrawerBackdrop");
 function t(o){d.classList.toggle("open",o);k.classList.toggle("open",o);b.setAttribute("aria-expanded",o?"true":"false");if(o)d.removeAttribute("inert");else d.setAttribute("inert","")}
 b.addEventListener("click",function(){t(true)});k.addEventListener("click",function(){t(false)});document.addEventListener("keydown",function(e){if(e.key==="Escape")t(false)});})();
-</script>
-<script>
-(function(){
- var banner=document.createElement("section");banner.className="pc-deadline";banner.setAttribute("aria-live","polite");
- banner.innerHTML="<span>⏰</span><div><b id=\"pcDeadlineTitle\">Cierre de jornada</b><br><small id=\"pcDeadlineSub\">Consultando la próxima jornada…</small></div>";
- var tabs=document.getElementById("tabs");if(tabs)tabs.after(banner);
- var target=null,label="";
- async function load(){
-  try{
-   var res=await db.from("fantasy_rounds").select("round_label,starts_at,status")
-     .eq("competition_slug",competition).gt("starts_at",new Date().toISOString())
-     .order("starts_at",{ascending:true}).limit(1);
-   if(res.data&&res.data.length){target=new Date(res.data[0].starts_at);label=res.data[0].round_label||"Próxima jornada";}
-   else{target=null;label="";}
-  }catch(e){target=null;}
-  tick();
- }
- function tick(){
-  var title=document.getElementById("pcDeadlineTitle"),sub=document.getElementById("pcDeadlineSub");
-  if(!title)return;
-  if(!target){title.textContent="Sin jornada próxima programada";sub.textContent="Tu once se congelará al comenzar la siguiente jornada.";banner.classList.remove("urgent");return;}
-  var ms=target-Date.now();
-  if(ms<=0){title.textContent="Jornada en curso";sub.textContent=label+" · alineación congelada en el snapshot.";banner.classList.remove("urgent");load();return;}
-  var d=Math.floor(ms/86400000),h=Math.floor(ms/3600000)%24,m=Math.floor(ms/60000)%60,s=Math.floor(ms/1000)%60;
-  title.textContent="Cierre en "+(d?d+"d ":"")+h+"h "+m+"m "+s+"s";
-  sub.textContent=label+" · deja tu once, capitán y banquillo listos antes del cierre.";
-  banner.classList.toggle("urgent",ms<3600000);
- }
- load();setInterval(tick,1000);
- document.getElementById("tabs")?.addEventListener("click",function(){setTimeout(load,300);});
-})();
 </script>
 <nav class="pc-fantasy-bottom" aria-label="Fantasy"><a href="#marketPanel">🛒<span>Mercado</span></a><a href="#squadPanel">⚽<span>Mi once</span></a><a href="#fantasyRoundPanel">📊<span>Puntos</span></a><a href="#leaguePanel">🏆<span>Liga</span></a></nav><style>.pc-fantasy-bottom{display:none}@media(max-width:760px){.pc-fantasy-bottom{position:fixed;left:10px;right:10px;bottom:10px;z-index:60;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px;border-radius:20px;background:#101826e8;backdrop-filter:blur(14px);border:1px solid #ffffff2b;box-shadow:0 18px 40px #000c}.pc-fantasy-bottom a{display:grid;place-items:center;gap:2px;padding:8px 2px;border-radius:14px;color:#fff;text-decoration:none;font-size:18px}.pc-fantasy-bottom span{font-size:10px;font-weight:900}body{padding-bottom:92px}}</style></body></html>
