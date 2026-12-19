@@ -53,5 +53,5 @@ assert(index.includes("overflow-wrap:break-word"), "titulares sin desborde");
 assert(index.includes("calc(100dvh - 36px)"), "diálogo de cuenta con dvh");
 
 // SW versionado para que la PWA recoja la tanda.
-assert(sw.includes('const CACHE_NAME = "pelota-caliente-v73"'), "SW v73");
+assert(sw.includes('const CACHE_NAME = "pelota-caliente-v74"'), "SW v74");
 console.log("frente-a ok");
