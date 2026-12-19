@@ -7,7 +7,7 @@
  /* Orden de los segmentos en la rueda, empezando arriba y en sentido
     horario: la etiqueta i queda a i*60 grados de la flecha superior. */
  const PRIZES=[2,5,10,15,25,50];
- let client=null,userId=null,busy=false,connected=false,usedToday=false,sessionKnown=false;
+ let client=null,userId=null,busy=false,claimBusy=false,connected=false,usedToday=false,sessionKnown=false;
  const el=id=>document.getElementById(id);
  function setText(id,value){const node=el(id);if(node)node.textContent=value;}
  function setStatus(message,error=false){const node=el("community-reward-status");if(node){node.textContent=message;node.classList.toggle("is-error",!!error);}}
@@ -72,6 +72,7 @@
  function paintSpinButton(){
   const button=el("community-roulette-spin");
   if(!button||busy)return;
+  if(claimBusy){button.disabled=true;button.textContent="UN MOMENTO…";return;}
   if(usedToday){button.disabled=true;button.textContent="TIRADA DE HOY UTILIZADA";}
   /* Sin sesión el botón no muere deshabilitado: lleva a iniciar sesión. */
   else if(sessionKnown&&!userId){button.disabled=false;button.textContent="INICIA SESIÓN PARA GIRAR ↗";}
@@ -94,19 +95,22 @@
   window.dispatchEvent(new Event("pelota:refresh-points"));
  }
  async function claim(){
-  if(!client||!userId||busy)return;
-  busy=true;
+  if(!client||!userId||claimBusy)return;
+  const owner=userId;
+  claimBusy=true;paintSpinButton();
   try{
    const {data,error}=await client.rpc("claim_community_daily_rewards");
    if(error)throw error;
+   if(userId!==owner)return;
    updateClaim(data||{});
-  }catch(error){setStatus("No se pudo cargar tu recompensa diaria. Inténtalo de nuevo en un rato.",true);}
-  finally{busy=false;paintSpinButton();}
+  }catch(error){if(userId===owner)setStatus("No se pudo cargar tu recompensa diaria. Inténtalo de nuevo en un rato.",true);}
+  finally{claimBusy=false;paintSpinButton();}
  }
  async function spin(){
   const button=el("community-roulette-spin");
   if(sessionKnown&&!userId){window.location.href="./index.html";return;}
-  if(!client||!userId||busy||!button||button.disabled)return;
+  if(!client||!userId||busy||claimBusy||!button||button.disabled)return;
+  const owner=userId;
   busy=true;button.disabled=true;button.textContent="GIRANDO…";button.setAttribute("aria-busy","true");
   setText("community-roulette-result","La suerte está echada…");
   const wheel=el("community-wheel");
@@ -120,6 +124,7 @@
   try{
    const {data,error}=await client.rpc("spin_community_daily_roulette");
    if(error)throw error;
+   if(userId!==owner)return;
    const reward=data?.reward||{},points=Number(data?.points_awarded)||0;
    /* El premio lo decide el servidor: la rueda para en su segmento. */
    pointWheelAt(points,!data?.already_spun);

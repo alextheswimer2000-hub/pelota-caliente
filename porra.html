@@ -48,7 +48,7 @@ footer{text-align:center;color:#7f899a;font-size:10px;padding:24px}
 
 <h2>Partidos de la semana</h2>
 <p class="status" id="status" aria-live="polite">Cargando partidos…</p>
-<div id="porraProgress" hidden><p class="status" id="porraProgressText" aria-live="polite"></p><div style="height:8px;background:#1b2230;border-radius:99px;overflow:hidden;margin:6px 0 14px"><div id="porraProgressBar" style="height:100%;width:0;background:linear-gradient(90deg,#ff3548,#ffbf47);border-radius:99px;transition:width .3s ease"></div></div></div>
+<div id="porraProgress" hidden><p class="status" id="porraProgressText" aria-live="polite"></p><div style="height:8px;background:#1b2230;border-radius:99px;overflow:hidden;margin:6px 0 14px"><div id="porraProgressBar" role="progressbar" aria-label="Pronósticos completados" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="height:100%;width:0;background:linear-gradient(90deg,#ff3548,#ffbf47);border-radius:99px;transition:width .3s ease"></div></div></div>
 <div id="matches"></div>
 <button type="button" id="saveAll" class="save" hidden>💾 GUARDAR TODOS MIS PRONÓSTICOS</button>
 <p class="status" id="saveAllStatus" aria-live="polite"></p>
@@ -90,6 +90,7 @@ async function loadCrests(){
  }catch(e){return {};}
 }
 async function load(){
+ myPreds={};
  const now=new Date(),limit=new Date(now.getTime()+7*864e5);
  /* Partidos y resultados viven en porra_matches (servidor): el cliente
     no inventa partidos, horarios ni resultados. */
@@ -117,7 +118,7 @@ async function load(){
    <div class="meta"><span>${esc(COMP_NAME[p.competition]||p.competition)}${extra.jornada?" · J"+esc(extra.jornada):""}</span><span class="when" data-kickoff="${esc(p.kickoff)}" data-when="${esc(when)}">${esc(when)}</span></div>
    <div class="teams">
     <div class="team">${extra.escudo_local?`<img src="${esc(extra.escudo_local)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`:""}<span>${esc(p.home_team)}</span></div>
-    <div class="score"><input type="number" inputmode="numeric" min="0" max="15" step="1" value="${mine?mine.home_goals:""}" aria-label="Goles ${esc(p.home_team)}"><b>-</b><input type="number" inputmode="numeric" min="0" max="15" step="1" value="${mine?mine.away_goals:""}" aria-label="Goles ${esc(p.away_team)}"></div>
+    <div class="score"><input type="number" inputmode="numeric" pattern="[0-9]*" enterkeyhint="next" min="0" max="15" step="1" value="${mine?mine.home_goals:""}" aria-label="Goles ${esc(p.home_team)}"><b>-</b><input type="number" inputmode="numeric" pattern="[0-9]*" enterkeyhint="done" min="0" max="15" step="1" value="${mine?mine.away_goals:""}" aria-label="Goles ${esc(p.away_team)}"></div>
     <div class="team away"><span>${esc(p.away_team)}</span>${extra.escudo_visitante?`<img src="${esc(extra.escudo_visitante)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`:""}</div>
    </div>
    <button type="button" class="save" ${user?"":"disabled"}>${mine?"ACTUALIZAR PRONÓSTICO":"GUARDAR PRONÓSTICO"}</button>
@@ -126,23 +127,27 @@ async function load(){
  /* Guardar una tarjeta; lo usan su botón y «guardar todos». Devuelve
     true si quedó guardado en el servidor. */
  async function saveCard(card,match){
+   if(card._saving)return false;
    const [h,a]=card.querySelectorAll("input");
    const note=card.querySelector(".saved");
    /* Entero estricto: parseInt aceptaría "2.5" como 2 sin avisar. */
    const valid=v=>/^\d{1,2}$/.test(String(v).trim())&&Number(v)<=15;
    if(!valid(h.value)||!valid(a.value)){note.textContent="Pon un resultado válido (0-15).";return false;}
    const hg=Number(h.value),ag=Number(a.value);
-   const btn=card.querySelector(".save");btn.disabled=true;h.disabled=true;a.disabled=true;
+   card._saving=true;
+   const btn=card.querySelector(".save");btn.disabled=true;h.disabled=true;a.disabled=true;btn.setAttribute("aria-busy","true");
    try{
     /* Solo id y goles: competición, equipos y cierre los pone el servidor. */
     const {error}=await db.rpc("porra_submit",{p_match_id:String(match.match_id),p_home_goals:hg,p_away_goals:ag});
-    note.textContent=error?"⚠ No se pudo guardar. Si el partido ya empezó, el pronóstico está cerrado.":"✓ Pronóstico guardado";
+    const authError=error&&/jwt|auth|session|not authenticated/i.test(String(error.message||""));
+    note.textContent=error?(authError?"⚠ Tu sesión ha caducado: inicia sesión de nuevo y guarda otra vez.":"⚠ No se pudo guardar. Si el partido ya empezó, el pronóstico está cerrado."):"✓ Pronóstico guardado";
     if(!error){btn.textContent="ACTUALIZAR PRONÓSTICO";myPreds[String(match.match_id)]={match_id:match.match_id,home_goals:hg,away_goals:ag};paintProgress();return true;}
     return false;
    }catch(e){
     note.textContent="⚠ Sin conexión: no se pudo guardar. Inténtalo otra vez.";
     return false;
    }finally{
+    card._saving=false;btn.removeAttribute("aria-busy");
     /* Si el pitido ya pasó mientras guardabas, la tarjeta queda cerrada. */
     const closed=new Date(match.kickoff)<=new Date();
     btn.disabled=closed;h.disabled=closed;a.disabled=closed;
@@ -170,7 +175,8 @@ function paintProgress(list){
  document.getElementById("porraProgressText").textContent=user
   ?(done===porraMatches.length?"✅ Has pronosticado los "+done+" partidos de la semana. ¡A esperar resultados!":"Llevas "+done+" de "+porraMatches.length+" pronósticos."+(next?" El próximo cierre sin pronóstico: "+next.home_team+" – "+next.away_team+" ("+when+" Madrid).":""))
   :"Hay "+porraMatches.length+" partidos esta semana. Inicia sesión y deja tus pronósticos antes del pitido inicial.";
- document.getElementById("porraProgressBar").style.width=(porraMatches.length?Math.round(done/porraMatches.length*100):0)+"%";
+ const pct=porraMatches.length?Math.round(done/porraMatches.length*100):0;
+ const bar=document.getElementById("porraProgressBar");bar.style.width=pct+"%";bar.setAttribute("aria-valuenow",String(pct));
 }
 /* Cuenta atrás al cierre y tarjetas que se bloquean solas al pitido:
    antes, con la página abierta, podías seguir editando un partido ya
@@ -196,15 +202,21 @@ function paintCountdowns(){
 }
 setInterval(paintCountdowns,30000);
 /* Guardar todos los rellenos de una vez, en orden de cierre. */
+let saveAllBusy=false;
 document.getElementById("saveAll").addEventListener("click",async()=>{
+ if(saveAllBusy)return;
  const btn=document.getElementById("saveAll"),status=document.getElementById("saveAllStatus");
  const cards=[...document.querySelectorAll(".match")].filter(c=>c._save&&new Date(c._match.kickoff)>new Date()
   &&[...c.querySelectorAll("input")].every(i=>/^\d{1,2}$/.test(i.value.trim())&&Number(i.value)<=15));
  if(!cards.length){status.textContent="Rellena al menos un resultado válido (0-15) y vuelve a intentarlo.";return;}
- btn.disabled=true;status.textContent="Guardando "+cards.length+" pronóstico"+(cards.length===1?"":"s")+"…";
+ saveAllBusy=true;btn.disabled=true;btn.setAttribute("aria-busy","true");status.textContent="Guardando "+cards.length+" pronóstico"+(cards.length===1?"":"s")+"…";
  let ok=0;
- for(const card of cards){if(await card._save())ok++;}
- btn.disabled=false;
+ /* En paralelo de 4 en 4: guardar 20 en serie tardaba segundos. */
+ for(let i=0;i<cards.length;i+=4){
+  const results=await Promise.all(cards.slice(i,i+4).map(card=>card._save()));
+  ok+=results.filter(Boolean).length;
+ }
+ saveAllBusy=false;btn.disabled=false;btn.removeAttribute("aria-busy");
  status.textContent=ok===cards.length?"✅ Guardados los "+ok+" pronósticos. ¡A esperar resultados!"
   :"⚠ Guardados "+ok+" de "+cards.length+". Revisa las tarjetas marcadas.";
 });

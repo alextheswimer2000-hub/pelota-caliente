@@ -8,6 +8,7 @@
   var ENDPOINT = "https://dhqyayfjthubyauxfndv.supabase.co/functions/v1/agente-ia";
   var history = [];
   var busy = false;
+  var stopCurrent = null;
 
   /* Sugerencias según la página: en Fantasy/porra/juegos se pregunta
      por el juego, en marcadores/clasificaciones por el directo. */
@@ -28,8 +29,10 @@
   /* El chat pinta texto plano: si el modelo cuela markdown, fuera. */
   function cleanAnswer(text) {
     return String(text || "")
+      .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
       .replace(/\*\*([^*]+)\*\*/g, "$1")
       .replace(/__([^_]+)__/g, "$1")
+      .replace(/(^|\s)\*([^\n*]+)\*/g, "$1$2")
       .replace(/`([^`]+)`/g, "$1")
       .replace(/^#{1,6}\s+/gm, "")
       .trim();
@@ -131,12 +134,19 @@
     question = (question || "").trim();
     if (!question || busy) return;
     busy = true;
-    send.disabled = true;
+    send.disabled = false;
+    send.textContent = "Parar";
+    send.setAttribute("aria-label", "Parar la respuesta del agente IA");
     msgs.setAttribute("aria-busy", "true");
     panel.querySelectorAll(".pc-ia-chip").forEach(function (c) { c.disabled = true; });
     if (!isRetry) addMsg(question, "user");
     var thinking = addMsg("Pensando…", "bot");
+    /* Durante el streaming el lector de pantalla no debe oír cada
+       trozo: la burbuja se oculta a accesibilidad hasta el texto final. */
+    thinking.setAttribute("aria-hidden", "true");
     var ctrl = ("AbortController" in window) ? new AbortController() : null;
+    var stoppedByUser = false, partialText = "";
+    stopCurrent = function () { stoppedByUser = true; if (ctrl) ctrl.abort(); };
     /* Timeout por inactividad: 20 s hasta el primer texto y 15 s entre
        trozos; con streaming la respuesta se va pintando según llega. */
     var timer = null;
@@ -147,6 +157,8 @@
     }
     armTimer(20000);
     function finish(answer, ok) {
+      thinking.removeAttribute("aria-hidden");
+      void thinking.offsetWidth;
       thinking.textContent = answer;
       if (ok) {
         history.push({ role: "user", content: question }, { role: "assistant", content: answer.slice(0, 600) });
@@ -172,6 +184,10 @@
           return r.json().then(function (d) {
             finish(r.ok && d.answer ? cleanAnswer(d.answer)
               : (d && d.error) || "El agente no ha podido responder ahora.", r.ok && !!d.answer);
+          }).catch(function () {
+            finish(r.status === 429
+              ? "Has alcanzado el límite de preguntas por hora. Vuelve en un rato."
+              : "El agente no ha podido responder ahora. Inténtalo en unos segundos.", false);
           });
         }
         var reader = r.body.getReader();
@@ -193,8 +209,10 @@
                 var j = JSON.parse(line.slice(5).trim());
                 if (j.t) {
                   text += j.t;
+                  partialText = text;
+                  var stick = msgs.scrollHeight - msgs.scrollTop - msgs.clientHeight < 80;
                   thinking.textContent = cleanAnswer(text);
-                  msgs.scrollTop = msgs.scrollHeight;
+                  if (stick) msgs.scrollTop = msgs.scrollHeight;
                 }
               } catch (e) { /* línea parcial */ }
             });
@@ -204,14 +222,23 @@
         return pump();
       })
       .catch(function (err) {
-        finish(err && err.name === "AbortError"
-          ? "El agente está tardando demasiado. Inténtalo otra vez."
-          : "Sin conexión con el agente. Revisa tu red e inténtalo otra vez.", false);
+        if (stoppedByUser) {
+          finish(partialText.trim()
+            ? cleanAnswer(partialText) + "\n(Respuesta interrumpida.)"
+            : "Respuesta interrumpida.", false);
+        } else {
+          finish(err && err.name === "AbortError"
+            ? "El agente está tardando demasiado. Inténtalo otra vez."
+            : "Sin conexión con el agente. Revisa tu red e inténtalo otra vez.", false);
+        }
       })
       .finally(function () {
         if (timer) clearTimeout(timer);
         busy = false;
+        stopCurrent = null;
         send.disabled = false;
+        send.textContent = "Enviar";
+        send.removeAttribute("aria-label");
         msgs.removeAttribute("aria-busy");
         panel.querySelectorAll(".pc-ia-chip").forEach(function (c) { c.disabled = false; });
         msgs.scrollTop = msgs.scrollHeight;
@@ -220,7 +247,9 @@
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
-    var q = input.value;
+    if (busy) { if (stopCurrent) stopCurrent(); return; }
+    var q = input.value.trim();
+    if (!q) return;
     input.value = "";
     ask(q);
   });

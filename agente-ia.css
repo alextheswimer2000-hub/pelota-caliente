@@ -20,7 +20,7 @@
 .pc-ia-bot{align-self:flex-start;background:#1c2130;border:1px solid #2a2f42}
 .pc-ia-user{align-self:flex-end;background:#e11d2e;color:#fff}
 .pc-ia-chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 14px 10px}
-.pc-ia-chip{min-height:40px;padding:0 12px;border:1px solid #3a405c;border-radius:999px;
+.pc-ia-chip{min-height:44px;padding:0 12px;border:1px solid #3a405c;border-radius:999px;
   background:transparent;color:#f5c542;cursor:pointer;font:600 13px system-ui,sans-serif}
 .pc-ia-form{display:flex;gap:8px;padding:12px 14px;border-top:1px solid #2a2f42}
 .pc-ia-input{flex:1;min-height:48px;padding:0 12px;border:1px solid #3a405c;border-radius:12px;
@@ -28,6 +28,8 @@
 .pc-ia-send{min-height:48px;padding:0 16px;border:0;border-radius:12px;background:#f5c542;
   color:#191204;font:700 15px system-ui,sans-serif;cursor:pointer}
 .pc-ia-send:disabled{opacity:.55;cursor:wait}
+.pc-ia-chip:disabled{opacity:.55;cursor:wait}
+@media (max-width:480px){.pc-ia-panel{right:8px;left:8px;width:auto}}
 .pc-ia-note{margin:0;padding:0 14px 12px;color:#8f8a7d;font-size:12px}
 @media (min-width:821px){.pc-ia-btn{bottom:24px}.pc-ia-panel{bottom:84px}}
 @media (prefers-reduced-motion:reduce){.pc-ia-btn,.pc-ia-panel{transition:none}}
