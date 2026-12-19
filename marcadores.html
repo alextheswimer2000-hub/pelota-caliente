@@ -192,7 +192,7 @@ function card(m){
  kickoff.append(pill);
  const tv=tvOf(m);if(tv){const chip=document.createElement("span");chip.className="tv-chip";chip.textContent="📺 "+tv;chip.title="Televisión: "+tv;kickoff.append(chip)}
  const hs=getHomeScore(m),as=getAwayScore(m);
- const mk=(name,logo,score,other)=>{const c=clubNode(name,logo);if(isFavTeam(name))c.classList.add("fav-team");const sc=document.createElement("b");sc.className="club-score";sc.textContent=(score===null||score===undefined)?"–":score;c.append(sc);if(isDone(m)&&score!==null&&score!==undefined&&other!==null&&other!==undefined)c.classList.add(Number(score)>Number(other)?"winner":Number(score)<Number(other)?"loser":"");return c};
+ const mk=(name,logo,score,other)=>{const c=clubNode(name,logo);if(isFavTeam(name))c.classList.add("fav-team");const sc=document.createElement("b");sc.className="club-score";sc.textContent=(score===null||score===undefined||(!isLive(m)&&!isDone(m)))?"–":score;c.append(sc);if(isDone(m)&&score!==null&&score!==undefined&&other!==null&&other!==undefined)c.classList.add(Number(score)>Number(other)?"winner":Number(score)<Number(other)?"loser":"");return c};
  const teams=document.createElement("div");teams.className="teams";teams.append(mk(getHome(m),getHomeLogo(m),hs,as),mk(getAway(m),getAwayLogo(m),as,hs));
  if(isFavMatch(m)){article.classList.add("fav");const star=document.createElement("span");star.className="fav-star";star.textContent="★";star.title="Equipo favorito";kickoff.prepend(star)}
  article.append(kickoff,teams);
@@ -205,7 +205,7 @@ function card(m){
 
 function matchDescription(m){
  const home=getHome(m),away=getAway(m),hs=getHomeScore(m),as=getAwayScore(m);
- if(hs===null||hs===undefined||as===null||as===undefined)
+ if(hs===null||hs===undefined||as===null||as===undefined||(!isLive(m)&&!isDone(m)))
   return "Partido programado entre "+home+" y "+away+" en "+getLeague(m)+". Cuando se juegue, aquí verás el resultado y el resumen de lo ocurrido.";
  const total=Number(hs)+Number(as),diff=Math.abs(Number(hs)-Number(as));
  let text;
@@ -427,7 +427,8 @@ function compareLeagueGroups(a,b){
 }
 /* Deduplicación entre fuentes: mismo partido con nombres/horas provisionales distintos */
 const dedupTokens=name=>new Set(normText(name).replace(/[^a-z0-9]+/g," ").split(" ").filter(w=>w&&!["fc","cf","rcd","rc","ca","cd","ud","sd","club","real","de","la","el","los","las","a","balompie","futbol"].includes(w)));
-const sameTeam=(a,b)=>{const ta=dedupTokens(a),tb=dedupTokens(b);if(!ta.size||!tb.size)return false;const sub=(x,y)=>[...x].every(w=>y.has(w));return sub(ta,tb)||sub(tb,ta)};
+const AMBIGUOS=new Set(["madrid","manchester","milan","roma","paris","sevilla","valencia","bilbao","londres","london","united","city","inter","sporting","athletic","atletico"]);
+const sameTeam=(a,b)=>{const ta=dedupTokens(a),tb=dedupTokens(b);if(!ta.size||!tb.size)return false;const menor=ta.size<tb.size?ta:tb;if(menor.size===1&&AMBIGUOS.has([...menor][0]))return false;const sub=(x,y)=>[...x].every(w=>y.has(w));return sub(ta,tb)||sub(tb,ta)};
 const matchQuality=m=>(getHomeLogo(m)?2:0)+(getAwayLogo(m)?2:0)+(/^\d+$/.test(String(m.id||m.fixture_id||""))?2:0)+(((getHomeScore(m)??null)!==null&&!isPastUnresolved(m))?1:0);
 function dedupeMatches(list){
  const out=[];

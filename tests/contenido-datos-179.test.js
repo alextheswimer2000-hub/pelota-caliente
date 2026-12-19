@@ -20,7 +20,7 @@ ok(!index.includes('lista.filter(n=>{const key=n.enlace||n.titulo;if(!key||usado
 // Marcadores: la pastilla HOY es hoy en Madrid, no el día seleccionado;
 // el respaldo completa a SportAPI y Real Madrid no es Atlético Madrid.
 const marc = leer('marcadores.html');
-ok(marc.includes('keyOf(d)===madridDate()?"HOY"'),
+ok(marc.includes('tab("HOY",fmtShort(today)') && marc.includes('keyOf(selected)===keyOf(today)'),
    'marcadores: HOY debe ser el día de hoy, no el seleccionado');
 ok(marc.includes('[...apiMatches,...fallback]'),
    'marcadores: el respaldo debe completar a SportAPI, no desaparecer');
@@ -40,8 +40,8 @@ ok(cal.includes('edadEspanolH>24'),
    'calendario: debe avisar si el fútbol español lleva días sin sincronizar');
 ok(cal.includes('liveCalEnVuelo'),
    'calendario: un solo refresco en directo en vuelo');
-ok(cal.includes('bdfLaLiga.some(b=>mismoPartido(m,b))'),
-   'calendario: solo se descarta el PD que BDFutbol trae de verdad');
+ok(cal.includes('spanishSinDuplicados') && cal.includes('pdLaLiga.find'),
+   'calendario: solo se descarta el duplicado BDF que PD trae de verdad');
 
 // Clasificaciones: sin carrera al cambiar de liga, forma saneada y
 // aviso de tabla incompleta o con posiciones repetidas.

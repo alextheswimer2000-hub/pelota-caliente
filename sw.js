@@ -1,4 +1,8 @@
-/* v65: juegos/IA/comunidad (agente sin inventar cuotas/apuestas, stats individuales, arbitro ni tiempo; chat pinta tu mensaje sin esperar realtime; Fantasy no pierde el guardado pendiente al recargar; Basket no rompe sin localStorage). v64: rendimiento/PWA/movil (cabecera bajo notch iOS, anclas sin tapar por barra inferior, aviso de version sin solapar botones, menu que alterna con cierre en el drawer y actualizacion que no pierde el offline: si el precache nucleo falla habiendo version anterior, la instalacion se aborta y la vieja sigue mandando; activate no borra caches anteriores si la nueva no tiene el nucleo). v63: juegos/IA/comunidad (Basket reintenta resultado, Fantasy reintenta guardado, porra borrador local, Carrera foto al salir, chat reconecta, agente estadio/V-E-D y sin inventar TV/arbitro/lesionados). v62: juegos/IA/seguridad (agente sin inventar goleadores ni
+/* v66: tests en verde tras #204 (regresiones 179 restauradas en
+   portada/marcadores/calendario/clasificaciones), precache de
+   calendario.html (sin red abria la 404 si nunca se habia visitado)
+   y calendarios JSON sin no-cache (cache HTTP + ventana fresca SW).
+   v65: juegos/IA/comunidad (agente sin inventar cuotas/apuestas, stats individuales, arbitro ni tiempo; chat pinta tu mensaje sin esperar realtime; Fantasy no pierde el guardado pendiente al recargar; Basket no rompe sin localStorage). v64: rendimiento/PWA/movil (cabecera bajo notch iOS, anclas sin tapar por barra inferior, aviso de version sin solapar botones, menu que alterna con cierre en el drawer y actualizacion que no pierde el offline: si el precache nucleo falla habiendo version anterior, la instalacion se aborta y la vieja sigue mandando; activate no borra caches anteriores si la nueva no tiene el nucleo). v63: juegos/IA/comunidad (Basket reintenta resultado, Fantasy reintenta guardado, porra borrador local, Carrera foto al salir, chat reconecta, agente estadio/V-E-D y sin inventar TV/arbitro/lesionados). v62: juegos/IA/seguridad (agente sin inventar goleadores ni
    alineaciones, chat con confirmacion y sin salto de scroll,
    rankings al volver, Fantasy sin recarga por token, Basket
    musica al volver, Carrera pausa al ocultar). v61: precargas en cabecera (noticias.json en portada y la
@@ -34,7 +38,7 @@
    comprobacion de sw.js nunca sale de la cache HTTP, asi la app
    instalada deja de quedarse dias en una version vieja (rejilla
    de portada y cabecera incluidas). */
-const CACHE_NAME = "pelota-caliente-v65";
+const CACHE_NAME = "pelota-caliente-v66";
 /* Precache minimo: solo la portada y lo imprescindible para abrirla sin red.
    El resto de paginas se guarda en cache al visitarlas (navegacion network-first),
    para no descargar juegos enteros en la primera visita desde el movil. */
@@ -56,6 +60,10 @@ const APP_SHELL = [
   /* Porra es shortcut del manifest (27 KB): sin red el acceso directo
      de la app instalada abria la 404 en vez de la porra. */
   "./porra.html",
+  /* Calendario (43 KB) es pagina principal enlazada desde portada y
+     marcadores: sin precache, sin red y sin visita previa abria la
+     404. Los JSON grandes siguen fuera (ventana fresca del SW). */
+  "./calendario.html",
   "./manifest.json",
   "./icon.svg",
   "./icon-maskable.svg",
