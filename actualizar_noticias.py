@@ -504,7 +504,13 @@ def titular_probablemente_ingles(titulo, enlace=""):
         # Sky live-blog que sobrevivió a la #169 («Spurs latest:
         # De Zerbi backs Solanke to rediscover form despite
         # Liverpool misses», top-100 20:55 UTC):
-        "backs", "despite", "misses", "rediscover"
+        "backs", "despite", "misses", "rediscover",
+        # Página de partido de ESPN.com colada el 2026-12-19
+        # 21:08 UTC («Liverpool 2-1 Spurs (Dec 19, 2026) Game
+        # Analysis»): con enlace de Google News sin resolver solo
+        # sumaba «game» y no llegaba al umbral de 3 aciertos.
+        "analysis", "preview", "recap", "highlights", "lineups",
+        "predicted", "standings", "schedule", "scores"
     }
     espanol = {
         "el", "la", "los", "las", "del", "de", "en", "con", "para", "por",
@@ -515,6 +521,11 @@ def titular_probablemente_ingles(titulo, enlace=""):
     }
     english_hits = len(palabras & ingles)
     spanish_hits = len(palabras & espanol)
+    # «Game Analysis» / «Match Preview» son páginas de partido en
+    # inglés aunque el enlace aún sea el indirecto de Google News.
+    if {"game", "analysis"} <= palabras or \
+            {"match", "preview"} <= palabras:
+        return True
     # Portugués inequívoco (OneFootball mezcla ediciones).
     if palabras & {"melhores", "confira", "escalacao", "escalação",
                    "gols", "veja"} or "ao vivo" in (titulo or "").lower():
@@ -1320,6 +1331,15 @@ for candidata in ordenar_candidatas(candidatas):
 
     enlace_original = enlace_publicacion(
         candidata["enlace"], fuente["categoria"])
+    # Re-filtro tras resolver Google News: el primer filtro ve el
+    # enlace indirecto (news.google.com) y no la edición real; así
+    # se coló el «Game Analysis» de espn.com el 2026-12-19 21:08
+    # UTC pese a la regla de fuente en inglés. Con el destino ya
+    # resuelto, BBC/Guardian/Sky/ESPN.com/Eurohoops /en/ caen aquí.
+    if titular_probablemente_ingles(titulo, enlace_original) or \
+            titulo_es_pagina_partido(titulo):
+        print(f"Titular en inglés descartado tras resolver el enlace: {titulo}")
+        continue
     # Dedup tras resolver Google News: dos RSS distintos pueden
     # apuntar al mismo artículo (antes entraba dos veces y una
     # copia quedaba sin resumen). El sufijo " - MEDIO" tampoco

@@ -44,10 +44,16 @@ def unwrap(x:Any)->Any:
  return x
 
 def pitch(path:str,params:dict[str,str]|None=None)->Any:
- r=SESSION.get(BASE+path,params=params,timeout=TIMEOUT)
- if r.status_code==429:
-  time.sleep(min(int(r.headers.get("Retry-After","5")),60))
+ # Reintentos ante 429/5xx transitorios: un solo fallo dejaba la
+ # tabla sin refrescar hasta el siguiente cron (4 h después).
+ r=None
+ for intento in range(3):
   r=SESSION.get(BASE+path,params=params,timeout=TIMEOUT)
+  if r.status_code not in (429,500,502,503,504) or intento==2:
+   break
+  espera=min(int(r.headers.get("Retry-After","5") or 5),60) \
+   if r.status_code==429 else 5*(intento+1)
+  time.sleep(espera)
  r.raise_for_status()
  return unwrap(r.json())
 
