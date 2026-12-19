@@ -10,18 +10,25 @@ Estado comprobado el 2026-12-19 (~02:30 UTC):
 - El workflow `sincronizar-bdfutbol.yml` sí funcionó el 17 y el 18; desde que
   se añadió el código RFEF (#72/#73/#86) no ha publicado nada.
 
-## Causas posibles (no verificables sin ver Actions)
+## Causa confirmada (2026-12-19 02:34 UTC)
 
-1. Concurrencia: comparte grupo `publicar-datos-pelota-caliente` con noticias
-   (cada 15 min) y fútbol (cada 3 h). Con `cancel-in-progress: false`, una
-   ejecución en espera se cancela si llega otra del mismo grupo.
-2. Cuota RapidAPI Basic (100 peticiones/mes): una pasada completa usa ~24.
-   Si la cuota se agotó, clasificaciones y partidos fallaban, el script
-   salía con error tras escribir el JSON y el paso de guardado (sin
-   `if: always()`) nunca publicaba el diagnóstico. Esto ya está corregido
-   en `sincronizar_bdfutbol.py`: nunca sale con error tras escribir el JSON,
-   publica `estado`/`ultimo_intento`/`errores`, y en modo ligero (hasta
-   importar leaders) solo gasta ~5 llamadas y ocupa segundos el grupo.
+Al fusionar la PR #91 el workflow corrió y el bot publicó
+`datos_futbol_espanol.json` con `estado: "sin_datos"` y el error
+«RapidAPI ha indicado que se ha alcanzado el límite de peticiones» en la
+primera llamada. **La causa es la cuota RapidAPI Basic (100/mes) agotada**,
+no (al menos esta vez) la concurrencia. Antes esto era invisible: el script
+salía con error tras escribir el JSON y el paso de guardado, sin
+`if: always()`, nunca publicaba el diagnóstico.
+
+Corregido en `sincronizar_bdfutbol.py`: nunca sale con error tras escribir
+el JSON, publica `estado`/`ultimo_intento`/`errores`, en modo ligero (hasta
+importar leaders) gasta ~5 llamadas, y con cuota agotada espera 12 h sin
+gastar llamadas (el lanzamiento manual sí reintenta).
+
+La concurrencia sigue siendo un riesgo secundario: grupo compartido
+`publicar-datos-pelota-caliente` con noticias (cada 15 min); una ejecución
+en espera se cancela si llega otra del grupo. Fusionar justo después de un
+commit del bot de noticias lo evita, como se hizo con la #91.
 
 ## Alternativas sin editar workflows, evaluadas
 
@@ -56,9 +63,12 @@ que este cambio solo puede hacerlo el dueño del repo:
    español" > Run workflow, y comprobar que el secreto
    `BDFUTBOL_RAPIDAPI_KEY` existe en Settings > Secrets and variables >
    Actions (solo el nombre; no pegar el valor en ningún chat).
-6. Si la ejecución falla por 429/límite, es la cuota mensual de RapidAPI:
-   esperar al reinicio del ciclo o subir de plan. El diagnóstico quedará en
-   `datos_futbol_espanol.json` (`estado`, `errores`, `diagnostico_rfef`).
+6. **Lo urgente hoy es la cuota**: en RapidAPI, revisar el plan de BDFutbol
+   (Basic = 100 peticiones/mes, agotadas). Opciones: esperar al reinicio del
+   ciclo mensual o subir de plan. En cuanto haya cuota, Actions > Run
+   workflow importa clasificaciones + leaders en modo ligero (~5 llamadas).
+   Con el plan Basic, el calendario completo (~24 llamadas) solo cabe unas
+   4 veces/mes: no relanzar a mano sin necesidad.
 
 ## Verificación tras una pasada buena
 

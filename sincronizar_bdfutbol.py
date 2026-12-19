@@ -612,6 +612,27 @@ def main():
     modo_ligero = not _leaders_ya_importados(previous_payload)
     DIAGNOSTICS["modo"] = "ligero_solo_rfef" if modo_ligero else "completo"
 
+    # Freno de cuota: si la pasada anterior ya chocó con el límite de
+    # RapidAPI hace menos de 12 h, no gastar otra llamada (ni publicar otro
+    # JSON idéntico). Confirmado el 2026-12-19: el workflow corre, pero la
+    # primera llamada devuelve 429 (cuota Basic mensual agotada). Un
+    # lanzamiento manual (workflow_dispatch) sí reintenta, p. ej. tras
+    # subir de plan o al reiniciarse el ciclo.
+    if (previous_payload.get("estado") == "sin_datos"
+            and any("límite de peticiones" in str(e)
+                    for e in previous_payload.get("errores", []))
+            and os.environ.get("GITHUB_EVENT_NAME") != "workflow_dispatch"):
+        try:
+            ultimo = datetime.fromisoformat(
+                str(previous_payload.get("ultimo_intento", "")).replace("Z", "+00:00"))
+            edad_h = (datetime.now(ZoneInfo("UTC")) - ultimo).total_seconds() / 3600
+        except ValueError:
+            edad_h = None
+        if edad_h is not None and edad_h < 12:
+            print(f"Cuota RapidAPI agotada hace {edad_h:.1f} h; se espera sin gastar llamadas. "
+                  "Lanzamiento manual (workflow_dispatch) para reintentar ya.")
+            return
+
     quota_limited = False
     standings_ok = False
     try:
