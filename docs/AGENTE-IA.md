@@ -12,6 +12,13 @@ partidos y ayuda con el Fantasy y la porra.
   limita preguntas (20/hora por IP, 400/hora global), reúne contexto de los
   JSON públicos del sitio y llama a Cloudflare Workers AI, el mismo proveedor
   de los resúmenes editoriales (`generar_resumenes_ia.py`).
+- La agenda de partidos entra **completa y determinista** en el contexto:
+  fusiona `datos_marcadores.json` (ventana con BDFutbol), `datos_deportivos.json`
+  (resultados frescos) y `datos_proximos.json`, normaliza competiciones
+  («Primera Division» = LaLiga, sin duplicados BDFutbol con fecha de jornada)
+  y lista todos los partidos del día/competición pedidos en hora de Madrid.
+  Antes el contexto puntuaba palabras sueltas y «partidos de hoy en LaLiga»
+  recibía solo los primeros del día (citaba 1 de 4).
 
 ## Activación (una sola vez)
 

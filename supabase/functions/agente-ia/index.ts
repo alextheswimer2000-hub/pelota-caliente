@@ -44,8 +44,47 @@ async function digest(value: string) {
 }
 
 // --- Contexto con datos del sitio (cacheado 10 min en memoria) ---
-let cache: { at: number; docs: { name: string; items: string[] }[] } | null = null;
-const DATA_FILES = ["datos_marcadores.json", "datos_clasificaciones.json", "resumenes_editoriales.json", "datos_fichajes.json"];
+// La agenda de partidos se construye de forma determinista y completa:
+// antes el contexto salía de puntuar palabras sueltas y, como los datos
+// llaman a LaLiga "Primera Division", una pregunta por "los partidos de
+// hoy en LaLiga" solo recibía los primeros partidos del día y el agente
+// citaba uno de cuatro. Ahora la agenda del día pedido (y de la
+// competición pedida) entra entera, con su recuento, antes que el resto.
+let cache: { at: number; docs: { name: string; items: string[] }[]; matches: Match[] } | null = null;
+const DATA_FILES = ["datos_clasificaciones.json", "resumenes_editoriales.json", "datos_fichajes.json"];
+const MATCH_FILES = ["datos_marcadores.json", "datos_deportivos.json", "datos_proximos.json"];
+
+type Match = {
+  id: string; competition: string; kickoff: Date; status: string;
+  home: string; away: string; homeGoals: number | null; awayGoals: number | null;
+};
+
+// Nombre público, nombres en los JSON y cómo lo pide la gente.
+const COMPETITIONS: { label: string; names: string[]; asked: string[] }[] = [
+  { label: "LaLiga", names: ["Primera Division", "Spanish First Division"], asked: ["laliga", "la liga", "primera division", "primera"] },
+  { label: "Segunda División", names: ["Spanish Second Division"], asked: ["segunda division", "segunda", "hypermotion"] },
+  { label: "Premier League", names: ["Premier League"], asked: ["premier"] },
+  { label: "Champions League", names: ["UEFA Champions League", "Champions League"], asked: ["champions"] },
+  { label: "Serie A", names: ["Serie A"], asked: ["serie a"] },
+  { label: "Bundesliga", names: ["Bundesliga"], asked: ["bundesliga"] },
+  { label: "Ligue 1", names: ["Ligue 1"], asked: ["ligue 1"] },
+  { label: "Copa del Rey", names: ["Spanish King's Cup (Copa del Rey)", "Copa del Rey"], asked: ["copa del rey", "copa"] },
+  { label: "Europa League", names: ["UEFA Europa League", "Europa League"], asked: ["europa league"] },
+  { label: "Conference League", names: ["UEFA Conference League", "Conference League"], asked: ["conference"] },
+  { label: "Eredivisie", names: ["Eredivisie"], asked: ["eredivisie"] },
+  { label: "Primeira Liga", names: ["Primeira Liga"], asked: ["primeira", "liga portuguesa"] },
+  { label: "Primera RFEF", names: ["Primera Federación (1st RFEF)"], asked: ["primera rfef", "primera federacion"] },
+  { label: "Segunda RFEF", names: ["Segunda Federación (2nd RFEF)"], asked: ["segunda rfef", "segunda federacion"] },
+  { label: "Championship", names: ["Championship"], asked: ["championship"] },
+];
+const compLabel = (name: string) =>
+  COMPETITIONS.find((c) => c.names.includes(name))?.label ?? name;
+const compPriority = (label: string) => {
+  const i = COMPETITIONS.findIndex((c) => c.label === label);
+  return i < 0 ? COMPETITIONS.length : i;
+};
+const norm = (s: string) =>
+  s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
 function collectItems(value: unknown, out: string[], depth = 0) {
   if (out.length > 4000 || depth > 6) return;
@@ -64,37 +103,135 @@ function collectItems(value: unknown, out: string[], depth = 0) {
   }
 }
 
-async function loadDocs() {
-  if (cache && Date.now() - cache.at < 10 * 60 * 1000) return cache.docs;
-  const docs = await Promise.all(DATA_FILES.map(async (name) => {
-    try {
-      const r = await fetch(`${SITE}/${name}`, { signal: AbortSignal.timeout(8000) });
-      if (!r.ok) return { name, items: [] as string[] };
+async function fetchJson(name: string): Promise<any | null> {
+  try {
+    const r = await fetch(`${SITE}/${name}`, { signal: AbortSignal.timeout(8000) });
+    return r.ok ? await r.json() : null;
+  } catch { return null; }
+}
+
+async function loadSite() {
+  if (cache && Date.now() - cache.at < 10 * 60 * 1000) return cache;
+  const [docs, ...matchPayloads] = await Promise.all([
+    Promise.all(DATA_FILES.map(async (name) => {
+      const data = await fetchJson(name);
       const items: string[] = [];
-      collectItems(await r.json(), items);
+      if (data) collectItems(data, items);
       return { name, items };
-    } catch { return { name, items: [] as string[] }; }
-  }));
-  cache = { at: Date.now(), docs };
-  return docs;
+    })),
+    ...MATCH_FILES.map(fetchJson),
+  ]);
+  // datos_marcadores trae la ventana completa (ayer/hoy/mañana, con
+  // BDFutbol), datos_deportivos los resultados frescos de Football-Data
+  // y datos_proximos los que quedan por jugar: se fusionan por id en ese
+  // orden y el último manda en estado y marcador.
+  const byId = new Map<string, Match>();
+  for (const payload of matchPayloads) {
+    for (const p of payload?.partidos ?? []) {
+      const kickoff = new Date(p?.fecha ?? "");
+      if (!p?.id || isNaN(kickoff.getTime()) || !p.local || !p.visitante) continue;
+      byId.set(String(p.id), {
+        id: String(p.id),
+        competition: compLabel(String(p.competicion ?? "")),
+        kickoff,
+        status: String(p.estado ?? "SCHEDULED").toUpperCase(),
+        home: String(p.local), away: String(p.visitante),
+        homeGoals: typeof p.goles_local === "number" ? p.goles_local : null,
+        awayGoals: typeof p.goles_visitante === "number" ? p.goles_visitante : null,
+      });
+    }
+  }
+  let matches = [...byId.values()];
+  // "Spanish First Division" (BDFutbol) duplica la jornada de LaLiga con
+  // fecha de domingo: si hay LaLiga con horario real, el duplicado fuera.
+  const rawNames = new Set(matchPayloads.flatMap((pl) => (pl?.partidos ?? []).map((p: any) => String(p.competicion ?? ""))));
+  if (rawNames.has("Primera Division")) {
+    matches = matches.filter((m) => !m.id.startsWith("bdf-") || m.competition !== "LaLiga");
+  }
+  matches.sort((a, b) => compPriority(a.competition) - compPriority(b.competition) || a.kickoff.getTime() - b.kickoff.getTime());
+  cache = { at: Date.now(), docs, matches };
+  return cache;
+}
+
+// Día y hora en Europe/Madrid, que es como pregunta la gente.
+const madridDay = (d: Date) =>
+  new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid", year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
+const madridTime = (d: Date) =>
+  new Intl.DateTimeFormat("es-ES", { timeZone: "Europe/Madrid", hour: "2-digit", minute: "2-digit", hour12: false }).format(d);
+const madridLong = (d: Date) =>
+  new Intl.DateTimeFormat("es-ES", { timeZone: "Europe/Madrid", weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(d);
+function dayOffset(base: string, offset: number) {
+  const d = new Date(base + "T12:00:00Z");
+  d.setUTCDate(d.getUTCDate() + offset);
+  return d.toISOString().slice(0, 10);
+}
+
+function matchLine(m: Match) {
+  const score = m.homeGoals !== null && m.awayGoals !== null ? `${m.homeGoals}-${m.awayGoals}` : null;
+  const state = m.status === "FINISHED" ? `finalizado${score ? " " + score : ""}`
+    : m.status === "IN_PLAY" || m.status === "PAUSED" ? `en juego${score ? " " + score : ""}`
+    : ["POSTPONED", "CANCELLED", "SUSPENDED"].includes(m.status) ? m.status.toLowerCase()
+    : "sin empezar";
+  // Los bdf- traen fecha de jornada, no hora real: no inventar la hora.
+  const when = m.id.startsWith("bdf-") ? "hora por confirmar" : madridTime(m.kickoff);
+  return `- ${when} ${m.competition}: ${m.home} - ${m.away} (${state})`;
+}
+
+// Agenda completa del día/competición pedidos; sin filtro, hoy entero y
+// mañana en las competiciones principales.
+function agendaFor(question: string, matches: Match[]) {
+  const q = " " + norm(question).replace(/[^a-z0-9]+/g, " ") + " ";
+  const comp = COMPETITIONS.find((c) => c.asked.some((a) => q.includes(" " + a + " ") || q.includes(" " + a + "s ")));
+  const offset = /\bayer\b/.test(q) ? -1 : /\bmanana\b/.test(q) ? 1 : /\bhoy\b/.test(q) ? 0 : null;
+  const today = madridDay(new Date());
+  const blocks: string[] = [];
+  const offsets = offset !== null ? [offset] : [0, 1];
+  for (const off of offsets) {
+    const day = dayOffset(today, off);
+    let dayMatches = matches.filter((m) => madridDay(m.kickoff) === day);
+    if (comp) dayMatches = dayMatches.filter((m) => m.competition === comp.label);
+    else if (off === 1 && offset === null) dayMatches = dayMatches.filter((m) => compPriority(m.competition) < 8);
+    const when = off === 0 ? "hoy" : off === 1 ? "mañana" : "ayer";
+    if (!dayMatches.length) {
+      if (comp || offset !== null) {
+        blocks.push(`AGENDA ${when.toUpperCase()} (${day}): no hay partidos${comp ? " de " + comp.label : ""} en los datos del sitio.`);
+      }
+      continue;
+    }
+    const shown = dayMatches.slice(0, 60);
+    blocks.push([
+      `AGENDA COMPLETA DE ${when.toUpperCase()} (${day}, hora de Madrid)${comp ? " — " + comp.label : ""}: ${dayMatches.length} partido${dayMatches.length === 1 ? "" : "s"}.` +
+      (shown.length < dayMatches.length ? ` Se listan ${shown.length}; di que hay más.` : " Si te piden la lista, enuméralos TODOS, sin omitir ninguno."),
+      ...shown.map(matchLine),
+    ].join("\n"));
+  }
+  // Competición pedida sin partidos hoy/mañana: los próximos que haya.
+  if (comp && offset === null && !blocks.some((b) => b.includes("AGENDA COMPLETA"))) {
+    const next = matches.filter((m) => m.competition === comp.label && m.kickoff.getTime() > Date.now()).slice(0, 10);
+    if (next.length) {
+      blocks.push([`PRÓXIMOS PARTIDOS DE ${comp.label.toUpperCase()} (hora de Madrid):`,
+        ...next.map((m) => `- ${madridDay(m.kickoff)} ${matchLine(m).slice(2)}`)].join("\n"));
+    }
+  }
+  return blocks.join("\n\n");
 }
 
 const STOP = new Set("que quien cuando donde como cual cuales cuanto cuanta hay del las los una uno para por con sin sobre entre este esta estos estas hoy ayer mañana partido partidos equipo equipos liga".split(" "));
 function contextFor(question: string, docs: { name: string; items: string[] }[]) {
-  const words = [...new Set(question.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+  const words = [...new Set(norm(question)
     .split(/[^a-z0-9]+/).filter((w) => w.length > 3 && !STOP.has(w)))];
-  const today = new Date().toISOString().slice(0, 10);
+  const today = madridDay(new Date());
   const picked: string[] = [];
   for (const doc of docs) {
     const scored = doc.items.map((item) => {
-      const low = item.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      const low = norm(item);
       let score = words.reduce((s, w) => s + (low.includes(w) ? 2 : 0), 0);
       if (item.includes(today)) score += 3;
       return { item, score };
-    }).filter((x) => x.score > 0).sort((a, b) => b.score - a.score).slice(0, 14);
+    }).filter((x) => x.score > 0).sort((a, b) => b.score - a.score).slice(0, 10);
     for (const s of scored) picked.push(`[${doc.name}] ${s.item.slice(0, 500)}`);
   }
-  return picked.join("\n").slice(0, 9000);
+  return picked.join("\n").slice(0, 5000);
 }
 
 Deno.serve(async (req: Request) => {
@@ -136,14 +273,17 @@ Deno.serve(async (req: Request) => {
     }
   }
 
-  const context = contextFor(question, await loadDocs());
+  const site = await loadSite();
+  const agenda = agendaFor(question, site.matches);
+  const context = [agenda, contextFor(question, site.docs)].filter(Boolean).join("\n\n");
   const system = [
     "Eres el agente IA de Pelota Caliente, una web deportiva en español de España.",
     "Respondes sobre fútbol, partidos, clasificaciones, fichajes, el Fantasy y la porra de la web.",
     "Usa SOLO los datos del contexto cuando des cifras, resultados u horarios; si el contexto no trae el dato, dilo claramente y no lo inventes.",
-    "Sé breve y claro (máximo unas 150 palabras), con tono cercano. Nada de garantizar apuestas ni resultados: en la porra habla de probabilidades y dudas.",
+    "Sé breve y claro (máximo unas 150 palabras, salvo cuando enumeres la agenda completa), con tono cercano. Nada de garantizar apuestas ni resultados: en la porra habla de probabilidades y dudas.",
     "Si te preguntan algo ajeno al deporte o a la web, redirige amablemente al fútbol.",
-    `Fecha de hoy: ${new Date().toISOString().slice(0, 10)}. Página desde la que pregunta: ${page || "portada"}.`,
+    `Fecha de hoy: ${madridLong(new Date())} (Europe/Madrid). Página desde la que pregunta: ${page || "portada"}.`,
+    "La AGENDA del contexto es la lista completa de partidos de ese día/competición en los datos del sitio: si te piden qué partidos hay, enuméralos todos con su hora de Madrid y no digas que solo hay uno si la agenda trae más.",
     context ? `Datos actuales de Pelota Caliente:\n${context}` : "Sin datos del sitio disponibles ahora mismo.",
   ].join("\n");
 
@@ -156,8 +296,8 @@ Deno.serve(async (req: Request) => {
         body: JSON.stringify({
           messages: [{ role: "system", content: system }, ...history, { role: "user", content: question }],
           chat_template_kwargs: { enable_thinking: false },
-          max_completion_tokens: 500,
-          temperature: 0.4,
+          max_completion_tokens: 900,
+          temperature: 0.3,
         }),
         signal: AbortSignal.timeout(30000),
       },

@@ -76,6 +76,13 @@ def test_build_rows_dedupes_by_id():
     assert rows[0]["home_team"] == "Otro"
 
 
+def test_bdf_placeholder_competitions_excluded():
+    # Duplicado de LaLiga y Segunda con hora de jornada BDFutbol: fuera,
+    # o se podría pronosticar después de jugarse el partido.
+    assert sp.to_row(match(competicion="Spanish First Division", id="bdf-1"), NOW) is None
+    assert sp.to_row(match(competicion="Spanish Second Division", id="bdf-2"), NOW) is None
+
+
 if __name__ == "__main__":
     for name, fn in sorted(dict(globals()).items()):
         if name.startswith("test_"):

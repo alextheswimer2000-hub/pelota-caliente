@@ -24,17 +24,21 @@ import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-# Mismo orden de prioridad que muestra porra.html.
+# Mismo orden de prioridad que muestra porra.html. Solo competiciones
+# con horario real de Football-Data.org: "Spanish First Division" es la
+# misma LaLiga que "Primera Division" pero con fecha de jornada de
+# BDFutbol (domingo 12:00), y "Spanish Second Division" solo viene de
+# BDFutbol con esa misma hora falsa. Con ellas en la porra se podría
+# pronosticar un partido ya jugado (duplicado o cierre tardío), así que
+# quedan fuera hasta tener horarios reales de Segunda.
 COMPETITIONS = [
     "Primera Division",
-    "Spanish First Division",
     "Premier League",
     "UEFA Champions League",
     "Champions League",
     "Serie A",
     "Bundesliga",
     "Ligue 1",
-    "Spanish Second Division",
     "Eredivisie",
     "Primeira Liga",
 ]
