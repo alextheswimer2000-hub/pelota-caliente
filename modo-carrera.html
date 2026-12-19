@@ -894,6 +894,11 @@ body.career-game-active #workspaceContent .squad-toolbar select{min-height:38px;
 .pc-board-bar{height:14px;border-radius:999px;background:#ffffff1a;overflow:hidden}
 .pc-board-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#ff5252,#ffbf47,#19e3b1);transition:width .6s}
 .pc-board small{color:#c5bdad}
+</style><style id="pc-alerts-style">
+.pc-alerts{margin:18px 0;border:1px solid #ff9f4366;border-radius:18px;padding:16px;background:linear-gradient(150deg,#2a1a08,#101623 65%)}
+.pc-alerts h3{margin:0 0 10px;font-size:16px}
+.pc-alerts ul{margin:0;padding-left:18px;line-height:1.7;color:#f3e6cf}
+.pc-alerts button{margin-top:10px}
 </style></head>
 <body><a class="pc-skip" href="#contenido">Saltar al contenido</a>
 <div id="careerLandscapeGate" aria-live="polite"><div class="landscape-gate-card"><div class="landscape-phone">▯</div><b>GIRA TU MÓVIL</b><span>PELOTA CALIENTE · MODO CARRERA</span><p>Este universo se juega en horizontal. Gira el dispositivo para entrar al terreno de juego.</p></div></div>
@@ -1938,6 +1943,17 @@ async function renderWorkspaceTab(tab){
      '<div><h3>FOCO</h3><b>'+escapeHtml(pcBest.player_name||"Jugador")+'</b><small>'+escapeHtml(club.club_name||"")+" · "+escapeHtml(pcBest.position||"")+'</small></div>'+
      '<div class="pc-foco-ovr"><strong>'+(pcBest.current_overall??"—")+'</strong><small>MEDIA</small></div>';
     panel.after(foco);
+    const pcExpiring=players.filter(p=>p.contract_until&&String(p.contract_until).slice(0,4)<="2027").slice(0,5);
+    const pcUnhappy=players.filter(p=>Number(p.morale??100)<50).slice(0,5);
+    if(pcExpiring.length||pcUnhappy.length){
+     const alerts=document.createElement("section");alerts.className="pc-alerts";
+     alerts.innerHTML="<h3>⚠ AVISOS DEL VESTUARIO</h3><ul>"+
+      pcExpiring.map(p=>"<li>Contrato por vencer: <b>"+escapeHtml(p.player_name||"Jugador")+"</b> ("+escapeHtml(String(p.contract_until).slice(0,10))+")</li>").join("")+
+      pcUnhappy.map(p=>"<li>Moral baja: <b>"+escapeHtml(p.player_name||"Jugador")+"</b> ("+Math.round(Number(p.morale))+"/100)</li>").join("")+
+      '</ul><button class="career-text-link" data-pc-alerts-contracts>REVISAR CONTRATOS →</button>';
+     foco.after(alerts);
+     alerts.querySelector("[data-pc-alerts-contracts]")?.addEventListener("click",()=>renderWorkspaceTab("contracts"));
+    }
     const pcAvg=(arr,key)=>arr.length?Math.round(arr.reduce((s,x)=>s+(Number(x[key])||0),0)/arr.length):0;
     const pcInjured=players.filter(x=>x.injury_status&&String(x.injury_status).toLowerCase()!=="fit"&&String(x.injury_status).toLowerCase()!=="available");
     const status=document.createElement("section");status.className="pc-squad-status";
