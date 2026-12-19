@@ -422,10 +422,12 @@ def resumen_es_previa_caducada(titulo, resumen):
 # propio, si no el que tenga foto y si no el más reciente.
 _TOKENS_RUIDO_PARTIDO = {
     "en", "directo", "vivo", "hoy", "live", "blog", "minuto", "ac",
-    "fc", "cf", "cd", "ud", "rcd", "sd", "rb", "de", "la", "el",
+    "fc", "cf", "cd", "ud", "rcd", "sd", "rb", "de", "del", "la", "el",
     "los", "las", "the", "highlights", "melhores", "momentos",
     "resumen", "goles", "resultado", "resultados", "partido",
+    "ante", "contra", "imagenes", "fotos",
 }
+
 
 
 def tokens_partido(titulo):
@@ -435,8 +437,15 @@ def tokens_partido(titulo):
     texto = "".join(c for c in texto if not unicodedata.combining(c))
     texto = texto.replace("_", " ")
     texto = re.sub(r"^(live blog|directo|en directo)\s*:\s*", "", texto)
+    # Marcador pegado entre equipos («Barcelona 3-0 Real Sociedad:
+    # resumen, goles...», AS 2026-12-19): el patrón con espacios
+    # alrededor del guion no lo cazaba y el mismo partido entraba
+    # tres veces (crónica + vídeo de goles + galería). El marcador
+    # inicial («3-0: Exhibición...») no tiene equipo delante y no
+    # casa: exige palabra antes del marcador.
     coincidencia = re.search(
-        r"(.+?)\s+(?:-|vs\.?|v|\d+\s*x\s*\d+)\s+(.+?)"
+        r"(.+?)\s+(?:\d{1,3}\s*[-–]\s*\d{1,3}|-|vs\.?|v|"
+        r"\d+\s*x\s*\d+)\s+(.+?)"
         r"(?:,|:|\|| en directo| en vivo| hoy\b| live\b| minuto"
         r"| por el\b| por la\b|\(|$)",
         texto)
@@ -445,6 +454,13 @@ def tokens_partido(titulo):
     tokens = set()
     for parte in coincidencia.groups():
         for palabra in re.findall(r"[a-z]+", parte):
+            # El mismo club con dos nombres en titulares del mismo
+            # partido («Barça - Real Sociedad, en imágenes» MD y
+            # «Resumen y goles del FC Barcelona vs. Real Sociedad»
+            # AS no compartían tokens). Local: la función se extrae
+            # suelta en tests (test_contenido_129).
+            palabra = {"barca": "barcelona",
+                       "atleti": "atletico"}.get(palabra, palabra)
             if len(palabra) > 2 and palabra not in _TOKENS_RUIDO_PARTIDO:
                 tokens.add(palabra)
     # Sin al menos dos palabras de equipo no hay enfrentamiento fiable
@@ -473,6 +489,7 @@ def deduplicar_directos(noticias):
             or "live blog" in titulo
             or "mejores fotos" in titulo or "mejores imágenes" in titulo
             or "mejores imagenes" in titulo
+            or "en imágenes" in titulo or "en imagenes" in titulo
             or "resumen, goles" in titulo or "resumen y goles" in titulo
             or "highlights" in titulo or "melhores momentos" in titulo
             or any(x in enlace for x in ("/videos/", "/video/", "/galeria",
@@ -1158,7 +1175,17 @@ def clasificar_deporte(medio, titulo, enlace, categoria_base):
             return deporte
     if categoria_base in ("nba", "acb", "euroliga", "baloncesto"):
         return "baloncesto"
-    if categoria_base in ("laliga", "laliga2", "rfef", "femenino", "champions", "premier", "seriea", "bundesliga", "ligue1", "europa-league", "conference", "argentina", "ligamx", "fichajes", "internacional"):
+    # «general» son los feeds de fútbol sin competición fija (AS
+    # sección fútbol, MD rss/futbol, SPORT vía Google con query
+    # fútbol, BBC/Sky/Guardian football, ESPN soccer, Jijantes):
+    # sin club conocido en el titular, «Dro encuentra una puerta
+    # abierta en París» (SPORT, 2026-12-19) salía «deportes» y
+    # ocupaba hueco de «Más deportes» con insignia genérica. Los
+    # deportes ajenos ya han salido por las reglas de arriba y el
+    # baloncesto también; lo que queda en un feed de fútbol es
+    # fútbol. ESPN Deportes/BBC Deportes usan categoría
+    # «deportes» y no entran aquí.
+    if categoria_base in ("general", "laliga", "laliga2", "rfef", "femenino", "champions", "premier", "seriea", "bundesliga", "ligue1", "europa-league", "conference", "argentina", "ligamx", "fichajes", "internacional"):
         return "futbol"
     return "deportes"
 
@@ -1499,6 +1526,32 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
                 continue
             reservadas.add(id(noticia))
             tomadas += 1
+    # Panel «Más deportes» de portada (pinta 6): sin cupo dependía
+    # del relleno cronológico y el 2026-12-19 solo sobrevivían 4
+    # (tenis x2, fútbol americano y un futbolista mal clasificado
+    # como «deportes»); hockey y boxeo ni siquiera entraban en el
+    # filtro de portada. Se reservan 3 con la misma frescura y
+    # suelo de calidad que los paneles de competición: la sección
+    # no queda medio vacía y el fútbol/baloncesto conserva el
+    # resto del top-100.
+    _DEPORTES_MAS = {"formula1", "tenis", "ciclismo", "motor",
+                     "futbol-americano", "cricket", "golf", "rugby",
+                     "hipica", "hockey", "boxeo", "deportes"}
+    tomadas = 0
+    for noticia in orden_cupo:
+        if tomadas >= 3 or len(reservadas) >= limite:
+            break
+        if id(noticia) in reservadas:
+            continue
+        if str(noticia.get("deporte", "")).lower() not in _DEPORTES_MAS:
+            continue
+        fecha = _fecha(noticia)
+        if _corte and fecha and fecha < _corte:
+            continue
+        if _calidad_cupo(noticia) < 0:
+            continue
+        reservadas.add(id(noticia))
+        tomadas += 1
     seleccionadas = set(reservadas)
     # Hosts que responden 403 a la lectura del artículo (SPORT
     # 0/13 con resumen y 0/13 con foto, DAZN 0/2, 2026-12-19) o

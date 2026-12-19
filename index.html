@@ -613,7 +613,7 @@ async function load(){
   const euroliga=tomarUnicos(all.filter(esEuroliga),6);
   const acb=tomarUnicos(all.filter(esACB),6);
   const nba=tomarUnicos(all.filter(esNBA),6);
-  const deportes=tomarUnicos(all.filter(n=>(n.deporte||"").toLowerCase()==="deportes"||["formula1","tenis","ciclismo","motor","futbol-americano","cricket","golf","rugby","hipica"].includes((n.deporte||"").toLowerCase())),6);
+  const deportes=tomarUnicos(all.filter(n=>(n.deporte||"").toLowerCase()==="deportes"||["formula1","tenis","ciclismo","motor","futbol-americano","cricket","golf","rugby","hipica","hockey","boxeo"].includes((n.deporte||"").toLowerCase())),6);
   const football=tomarUnicos(all.filter(n=>(n.deporte||"").toLowerCase()==="futbol"),6);
 
   const mercadoHead=document.querySelector("#mercado .sectionhead h2");
