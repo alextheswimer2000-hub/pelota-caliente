@@ -53,6 +53,8 @@ assert.ok(fn.includes("weekendOffsets"), "este finde es sábado y domingo");
 assert.ok(fn.includes("esta noche"), "esta noche es hoy");
 assert.ok(fn.includes("agente-ia:ip:"), "límite por IP antes que el global");
 assert.ok(fn.includes("completed && !full.trim()"), "stream vacío da error explícito");
+assert.ok(fn.includes("di SIEMPRE el marcador"), "directo siempre con marcador");
+assert.ok(fn.includes("enumera los partidos de AMBOS días"), "finde con los dos días");
 
 // Migración porra: estados cerrados y grants mínimos
 const mig = read("supabase/migrations/20261219240000_porra_cierre_y_grants.sql");

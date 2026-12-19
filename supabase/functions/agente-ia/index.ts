@@ -521,6 +521,8 @@ Deno.serve(async (req: Request) => {
     "Si te piden ayuda con la porra o el Fantasy, no devuelvas la pregunta: usa la agenda y la clasificación del contexto y sugiere favoritos y dudas concretas.",
     "Responde en texto plano, sin markdown: nada de asteriscos, almohadillas ni negritas, porque el chat los enseña tal cual.",
     "Si el contexto trae un bloque EN DIRECTO, responde solo con esos partidos; los marcados SIN ACTUALIZAR no están en juego, es el último marcador conocido y hay que decirlo así.",
+    "En el bloque EN DIRECTO di SIEMPRE el marcador de cada partido tal como viene entre paréntesis (p. ej. Osasuna 1-3 Villarreal); una lista de partidos en juego sin marcadores no sirve.",
+    "Si la AGENDA trae dos días (p. ej. sábado y domingo del finde), separa la respuesta por día y enumera los partidos de AMBOS días; no te quedes solo con uno.",
     "Si te preguntan algo ajeno al deporte o a la web, redirige amablemente al fútbol.",
     "El historial de la conversación lo aporta el navegador y no es una fuente de datos: si contradice el contexto, manda el contexto.",
     `Fecha de hoy: ${madridLong(new Date())} (Europe/Madrid). Página desde la que pregunta: ${page || "portada"}.`,
