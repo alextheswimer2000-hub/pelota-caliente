@@ -58,16 +58,26 @@ nav a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 <a data-path="juegos.html">Juegos</a>
 </nav>
 </main>
+<footer class="pc-legal-footer" style="padding:24px;text-align:center;font-size:14px"><a href="aviso-legal.html" data-path="aviso-legal.html">Aviso legal</a> · <a href="politica-privacidad.html" data-path="politica-privacidad.html">Política de privacidad</a> · <a href="politica-cookies.html" data-path="politica-cookies.html">Política de cookies</a></footer>
 <script>
 /* GitHub Pages sirve este 404 en cualquier ruta, así que los enlaces se
-   resuelven desde la raíz del sitio (con o sin subdirectorio del repo). */
+   resuelven desde la raíz del sitio (con o sin subdirectorio del repo).
+   El script va tras el footer: si fuera antes, los enlaces legales del
+   pie aún no existirían en el DOM y en una ruta profunda
+   (/pelota-caliente/a/b/...) apuntarían a /pelota-caliente/a/b/aviso-legal.html.
+   Los assets relativos del head (icono, manifest, accesibilidad.css)
+   sufren lo mismo y se re-resuelven igual. */
 (function(){
-  var base=location.pathname.indexOf("/pelota-caliente/")===0?"/pelota-caliente/":"/";
+  var path=location.pathname;
+  var base=(path==="/pelota-caliente"||path.indexOf("/pelota-caliente/")===0)?"/pelota-caliente/":"/";
   document.getElementById("logo").src=base+"icon.svg";
   document.querySelectorAll("[data-path]").forEach(function(a){
     a.href=base+a.getAttribute("data-path");
   });
+  document.querySelectorAll('link[href^="./"]').forEach(function(l){
+    l.href=base+l.getAttribute("href").slice(2);
+  });
 })();
 </script>
-<footer class="pc-legal-footer" style="padding:24px;text-align:center;font-size:14px"><a href="aviso-legal.html">Aviso legal</a> · <a href="politica-privacidad.html">Política de privacidad</a> · <a href="politica-cookies.html">Política de cookies</a></footer></body>
+</body>
 </html>

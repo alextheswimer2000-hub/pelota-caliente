@@ -101,11 +101,16 @@
      carga este script, antes de que los scripts diferidos la pidan. */
 (function () {
   try {
-    var pre = document.createElement("link");
-    pre.rel = "preconnect";
-    pre.href = "https://dhqyayfjthubyauxfndv.supabase.co";
-    pre.crossOrigin = "anonymous";
-    document.head.appendChild(pre);
+    /* La portada (y otras paginas) ya traen el preconnect en el head:
+       anadir otro igual solo duplica la conexion. */
+    if (!document.querySelector(
+      'link[rel="preconnect"][href="https://dhqyayfjthubyauxfndv.supabase.co"]')) {
+      var pre = document.createElement("link");
+      pre.rel = "preconnect";
+      pre.href = "https://dhqyayfjthubyauxfndv.supabase.co";
+      pre.crossOrigin = "anonymous";
+      document.head.appendChild(pre);
+    }
   } catch (e) { /* sin preconnect se sigue igual */ }
 
   var conn = navigator.connection || {};
@@ -133,7 +138,8 @@
   }
   /* Hover sostenido (70 ms), no barrido: pasar el raton por el menu
      precargaba cada pagina rozada (Modo Carrera pesa ~448 KB). Con
-     teclado o toque la intencion ya es clara y se precarga al momento. */
+     teclado la intencion ya es clara; al tacto se espera a que el
+     dedo se quede quieto (ver bloque touch de abajo). */
   var hoverTimer = null, hoverPath = null;
   /* Juegos monoliticos: rozar el menu no debe bajar 130-460 KB; con
      hover sostenido (250 ms) si. El resto mantiene 70 ms. */
@@ -144,6 +150,10 @@
     return HEAVY[file] ? 250 : 70;
   }
   document.addEventListener("pointerover", function (event) {
+    /* En tactil pointerover salta al apoyar el dedo (tambien para
+       hacer scroll): eso no es hover, lo trata el bloque touch. */
+    if (event.pointerType && event.pointerType !== "mouse" &&
+        event.pointerType !== "pen") return;
     var path = targetPath(event);
     if (!path || path === hoverPath) return;
     hoverPath = path;
@@ -151,6 +161,8 @@
     hoverTimer = setTimeout(function () { prefetch(path); }, hoverDelay(path));
   }, { passive: true });
   document.addEventListener("pointerout", function (event) {
+    if (event.pointerType && event.pointerType !== "mouse" &&
+        event.pointerType !== "pen") return;
     if (targetPath(event) !== hoverPath) return;
     var a = event.target.closest("a[href]");
     if (a && event.relatedTarget && a.contains(event.relatedTarget)) return;
@@ -172,9 +184,33 @@
     clearTimeout(focusTimer);
     focusPath = null;
   });
+  /* Tactil: apoyar el dedo para hacer scroll sobre un enlace no es
+     intencion de abrirlo. Se espera 70 ms con el dedo quieto (un toque
+     de verdad sigue precargando antes del click) y cualquier
+     desplazamiento o cancelacion lo anula. Los juegos pesados no se
+     precargan al tacto: rozarlos en el menu bajaba 130-460 KB por
+     nada; si se tocan, la propia navegacion los carga. */
+  var touchTimer = null, touchPath = null;
+  function cancelTouchPrefetch() {
+    clearTimeout(touchTimer);
+    touchTimer = null;
+    touchPath = null;
+  }
   document.addEventListener("touchstart", function (event) {
-    prefetch(targetPath(event));
+    var path = targetPath(event);
+    cancelTouchPrefetch();
+    if (!path || hoverDelay(path) > 70) return;
+    touchPath = path;
+    touchTimer = setTimeout(function () {
+      touchTimer = null;
+      prefetch(touchPath);
+      touchPath = null;
+    }, 70);
   }, { passive: true });
+  document.addEventListener("touchmove", cancelTouchPrefetch,
+    { passive: true });
+  document.addEventListener("touchcancel", cancelTouchPrefetch,
+    { passive: true });
 })();
 
 /* Rendimiento + accesibilidad en medios y enlaces externos.
