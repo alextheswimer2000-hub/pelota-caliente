@@ -1,29 +1,28 @@
 {
-  "ultima_actualizacion": "2026-12-19T21:59:33.672711+00:00",
+  "ultima_actualizacion": "2026-12-19T22:00:50.661641+00:00",
   "total_noticias": 100,
-  "total_con_resumen_propio": 75,
-  "pendientes_de_resumen": 25,
-  "pendientes_resumibles_auto": 12,
+  "total_con_resumen_propio": 79,
+  "pendientes_de_resumen": 21,
+  "pendientes_resumibles_auto": 10,
   "diagnostico_resumenes": {
-    "actualizado": "2026-12-19T21:59:40.373064+00:00",
+    "actualizado": "2026-12-19T22:00:54.953779+00:00",
     "total": 100,
-    "con_resumen_propio": 75,
-    "pendientes_total": 25,
-    "pendientes_resumibles": 12,
+    "con_resumen_propio": 79,
+    "pendientes_total": 21,
+    "pendientes_resumibles": 10,
     "no_resumibles_auto": {
       "directo_en_vivo": 4,
       "video_o_galeria": 3,
-      "pagina_de_datos": 2,
       "enlace_indirecto": 4
     },
-    "no_resumibles_total": 13,
-    "cobertura_sobre_resumibles_pct": 86.2,
+    "no_resumibles_total": 11,
+    "cobertura_sobre_resumibles_pct": 88.8,
     "ultima_ejecucion": {
-      "fecha": "2026-12-19T21:59:40.370104+00:00",
-      "revisados": 5,
-      "generados": 3,
+      "fecha": "2026-12-19T22:00:54.951129+00:00",
+      "revisados": 1,
+      "generados": 0,
       "descartes": {
-        "http_fuente": 2
+        "sin_texto": 1
       },
       "en_espera_omitidos": 10,
       "segunda_pasada": {
@@ -32,11 +31,11 @@
       },
       "aplazados_segunda_pasada": 0,
       "reintentos_espera": {
-        "revisados": 0,
+        "revisados": 1,
         "generados": 0
       },
-      "imagenes_nuevas": 0,
-      "imagenes_revisadas": 2
+      "imagenes_nuevas": 6,
+      "imagenes_revisadas": 6
     },
     "baloncesto_por_competicion": {
       "nba": {
@@ -58,7 +57,7 @@
         "enlace_indirecto": 0
       },
       "baloncesto": {
-        "total": 1,
+        "total": 0,
         "con_resumen_propio": 0,
         "con_imagen": 0,
         "enlace_indirecto": 0
@@ -66,12 +65,12 @@
     }
   },
   "diagnostico_imagenes": {
-    "actualizado": "2026-12-19T21:59:40.373140+00:00",
+    "actualizado": "2026-12-19T22:00:54.953854+00:00",
     "total": 100,
-    "con_imagen": 86,
-    "sin_imagen": 14
+    "con_imagen": 89,
+    "sin_imagen": 11
   },
-  "duplicados_descartados": 21,
+  "duplicados_descartados": 19,
   "directos_duplicados_descartados": 6,
   "sin_fecha_descartadas": 0,
   "fuentes": [
@@ -82,7 +81,7 @@
     },
     {
       "medio": "AS",
-      "noticias": 30,
+      "noticias": 29,
       "estado": "Correcto"
     },
     {
@@ -127,7 +126,7 @@
     },
     {
       "medio": "Premier League · Actualidad internacional",
-      "noticias": 26,
+      "noticias": 28,
       "estado": "Correcto"
     },
     {
@@ -157,7 +156,7 @@
     },
     {
       "medio": "MLS · Actualidad internacional",
-      "noticias": 22,
+      "noticias": 23,
       "estado": "Correcto"
     },
     {
@@ -197,8 +196,8 @@
     },
     {
       "medio": "ESPN · NBA",
-      "noticias": 0,
-      "estado": "Sin titulares válidos"
+      "noticias": 5,
+      "estado": "Correcto"
     },
     {
       "medio": "ACB · Liga Endesa",
@@ -242,7 +241,7 @@
     },
     {
       "medio": "ESPN Deportes",
-      "noticias": 20,
+      "noticias": 21,
       "estado": "Correcto"
     },
     {
@@ -313,11 +312,6 @@
       "detalle": ""
     },
     {
-      "medio": "ESPN · NBA",
-      "estado": "Sin titulares válidos",
-      "detalle": ""
-    },
-    {
       "medio": "BBC Sport · Deportes",
       "estado": "Sin titulares válidos",
       "detalle": ""
@@ -334,6 +328,13 @@
     }
   ],
   "historial_alertas": [
+    {
+      "fecha": "2026-12-19T22:00:50.650897+00:00",
+      "tipo": "recuperacion",
+      "medio": "ESPN · NBA",
+      "estado": "Correcto",
+      "detalle": "La fuente vuelve a responder con noticias válidas."
+    },
     {
       "fecha": "2026-12-19T21:14:21.394281+00:00",
       "tipo": "incidencia",
@@ -616,18 +617,6 @@
     }
   ],
   "enlaces_resueltos_google": {
-    "2d386bd1e9b9308a": "https://www.espn.com/nba/story/_/id/50814303/nuggets-david-adelman-feels-sting-trading-away-aaron-gordon",
-    "6f2cd633b8c11e1e": "https://www.espn.com/nba/story/_/id/50809853/nuggets-nikol-jokic-blazers-ja-morant-fined-25k-each",
-    "f45336adb3b8c050": "https://www.espn.com/nba/story/_/id/50801981/nba-award-vegas-seattle-franchises-walmart-heiress-kraken-owner",
-    "3aca1cac5efa9c20": "https://www.sport.es/es/noticias/barca/futbol-base/jesse-bisiwu-orian-goren-refuerzos-barca-atletic-calamocha-segunda-rfef-137673246",
-    "0248f377b0b8b06e": "https://www.sport.es/es/noticias/espanyol/sarabia-pide-fichajes-enciende-preocupacion-137674355",
-    "3b950bf46ed54ee8": "https://www.sport.es/es/noticias/barca/problemas-livakovic-son-tonterias-137673799",
-    "77058e21bbeb8402": "https://www.sport.es/es/noticias/barca/mendes-desvelo-llevo-rafa-marquez-137673552",
-    "2f58d11f7c5bb2a2": "https://as.com/futbol/uefa/londres-espera-sin-el-guerrero-f202611-n/",
-    "7a62ea7a9854bcb0": "https://www.marca.com/futbol/sevilla/2026/12/19/debut-sonado-scuri-laliga-nervion-golazo.html",
-    "0d2f3232119985aa": "https://caracol.com.co/2026/12/19/junior-anuncia-un-fichaje-mundialista-para-afrontar-la-copa-libertadores-2027/",
-    "68808c187819daca": "https://primertiempo.co/futbol/america-y-nacional-fechas-y-horarios-de-la-copa-libertadores-2027/",
-    "0b886a9ed58362f0": "https://www.si.com/es-us/thomas-muller-destroza-a-la-mls-tras-ser-campeon-con-vancouver-no-les-importa-defender",
     "7ea6d45b18b1e92f": "https://es.mlssoccer.com/noticias/por-que-la-mls-cup-entre-vancouver-y-new-england-es-para-los-romanticos-del-futbol",
     "71093a7ddd6926c0": "https://www.espn.com/soccer/report/_/gameId/401880077",
     "8ebbdb7ab7130cd1": "https://www.espn.com/nba/story/_/id/50813789/nba-hold-preseason-games-doha-amid-europe-league-ambitions",
@@ -1115,7 +1104,19 @@
     "d4efc26c764570b3": "https://www.mundodeportivo.com/baloncesto/acb/20261214/1004263077/dan-hecha-salida-fichajes-real-madrid.html",
     "08a3067916fed67e": "https://as.com/baloncesto/acb/shulga-sale-del-madrid-y-apunta-al-tenerife-f202612-n/",
     "fd38d46198e78efe": "https://www.sport.es/es/noticias/futbol-internacional/terribles-noticias-milan-escalofriante-lesion-137677849",
-    "1d032f594853b8d8": "https://www.sport.es/es/noticias/barca/susto-camp-nou-joan-garcia-137677946"
+    "1d032f594853b8d8": "https://www.sport.es/es/noticias/barca/susto-camp-nou-joan-garcia-137677946",
+    "3ce008a598eff53a": "https://www.espn.com/nba/recap?gameId=401910138",
+    "02a97578eab82b7d": "https://www.espn.com/nba/recap?gameId=401910143",
+    "0d24c383c86856cf": "https://www.espn.com/nba/recap?gameId=401910141",
+    "287c7c30e4b24ee0": "https://www.espn.com/nba/recap?gameId=401910137",
+    "607d0786fd808079": "https://as.com/baloncesto/euroliga/resultados-euroliga-jornada-17-horarios-tv-partidos-y-clasificacion-f202612-n/",
+    "f597f72b9e9f00a7": "https://www.eurohoops.net/es/euroleague-es/2050147/justin-robinson-apela-a-la-calma-antes-de-visitar-al-baskonia-la-tortuga-termino-ganando-la-carrera/",
+    "864c7ba75c003c50": "https://as.com/baloncesto/euroliga/scariolo-rumbo-a-israel-f202612-n/",
+    "503306743bdfd962": "https://www.eurohoops.net/es/euroleague-es/2050040/el-barca-anuncia-el-fichaje-de-dain-dainja/",
+    "9c801ed99706280b": "https://www.marca.com/baloncesto/acb/2026/12/14/dain-dainja-confirma-fichaje-barcelona-guerrero-numero-13-sekulic.html",
+    "d267ffb9acf0a851": "https://as.com/baloncesto/acb/dainja-tambien-se-apunta-al-barca-f202612-n/",
+    "e9ecf4855f2215b7": "https://onefootball.com/es/video/2-bundesliga-vfl-bochum-1848-2-3-1-fc-magdeburg-43993784",
+    "9057c046f8b572fc": "https://onefootball.com/es/video/2-bundesliga-vfl-bochum-1848-2-3-1-fc-magdeburg-43993780"
   },
   "intentos_resolucion_google": {},
   "noticias": [
@@ -1254,6 +1255,16 @@
       "resumen_propio": "El entrenador del Joventut, Dani Miret, lamentó tras la derrota ante el Unicaja que su equipo no ha tenido el nivel para clasificarse para la Copa del Rey y calificó la situación como una decepción."
     },
     {
+      "titulo": "2. Bundesliga - VfL Bochum 1848 2-3 1. FC Magdeburg",
+      "medio": "OneFootball",
+      "enlace": "https://onefootball.com/es/video/2-bundesliga-vfl-bochum-1848-2-3-1-fc-magdeburg-43993784",
+      "fecha": "2026-12-19T21:36:04+00:00",
+      "competicion": "bundesliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://photobooth-api.onefootball.com/api/screenshot/%2Fv2%2Fphotobooth%2Fcms%2Fes%2F43993784%3Fdate=2026-12-19"
+    },
+    {
       "titulo": "Golazo de Cancelo con graciosa dedicatoria a otro árbitro",
       "medio": "Mundo Deportivo",
       "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261219/1004265102/golazo-cancelo-graciosa-dedicatoria-arbitro.html",
@@ -1306,15 +1317,6 @@
       "deporte": "futbol",
       "tipo_contenido": "noticia",
       "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/19/6b26f095b054b.jpeg"
-    },
-    {
-      "titulo": "Pedro Martín cuestiona la expulsión del Barça: \"Lo de Gerard Martín, hace 20 años, no era roja\"",
-      "medio": "SPORT",
-      "enlace": "https://www.sport.es/es/noticias/barca/pedro-martin-cuestiona-expulsion-barca-137677271",
-      "fecha": "2026-12-19T21:05:26+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia"
     },
     {
       "titulo": "La previa y los mejores videos de la final entre River y Belgrano",
@@ -1698,16 +1700,6 @@
       "resumen_propio": "El Liverpool venció al Tottenham con dos goles de Cody Gakpo, recuperando la tercera posición y alejándose del Manchester City, que también quiso fichar al holandés."
     },
     {
-      "titulo": "El Dortmund pierde los papeles y el liderato",
-      "medio": "SPORT",
-      "enlace": "https://www.sport.es/es/noticias/futbol-internacional/dortmund-pierde-papeles-liderato-137676011",
-      "fecha": "2026-12-19T19:53:02+00:00",
-      "competicion": "bundesliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "resumen_propio": "Noche para olvidar del Dortmund en Leipzig: derrota 2-0 con doblete de Nkunku, dos expulsiones y adiós al liderato de la Bundesliga en la última jornada del año. El Bayer Leverkusen cierra 2026 en lo más alto."
-    },
-    {
       "titulo": "Real Sociedad B 2 - Córdoba 2: resumen, goles y resultado",
       "medio": "AS",
       "enlace": "https://as.com/futbol/segunda/real-sociedad-b-cordoba-en-directo-laliga-hypermotion-hoy-en-vivo-f202612-d/",
@@ -1859,16 +1851,6 @@
       "resumen_propio": "El Leipzig venció al Dortmund con dos goles de Nkunku, quien provocó la expulsión de Anton y permitió al Leverkusen tomar el liderato de la Bundesliga."
     },
     {
-      "titulo": "Estadísticas del Barcelona - Real Sociedad de la jornada 17 de la Liga",
-      "medio": "ABC",
-      "enlace": "https://www.abc.es/deportes/futbol/estadisticas-barcelona-real-sociedad-jornada-liga-20261219090838-di.html",
-      "fecha": "2026-12-19T19:24:41+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://s1.abcstatics.com/abc/www/multimedia/deportes/2026/12/19/liga-j17-barcelona-rsociedad_20261215091646-U27584075583BLx-1200x630@diario_abc.jpg"
-    },
-    {
       "titulo": "El Atlético viaja a Vigo con una novedad y cinco bajas",
       "medio": "Mundo Deportivo",
       "enlace": "https://www.mundodeportivo.com/futbol/atletico-madrid/20261219/1004265049/atletico-viaja-vigo-novedad-cinco-bajas.html",
@@ -1942,16 +1924,6 @@
       "tipo_contenido": "noticia"
     },
     {
-      "titulo": "Sevilla - Racing Club: las mejores fotos de la goleada hispalense",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/laliga/20261219/1004265043/sevilla-racing-club-mejores-fotos-goleada-hispalense.html",
-      "fecha": "2026-12-19T18:54:13+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/19/6b26d22392aa5.jpeg"
-    },
-    {
       "titulo": "TODOS LOS GOLES: Manchester City vs Hull City | Premier League",
       "medio": "beIN SPORTS",
       "enlace": "https://www.beinsports.com/es-us/football/premier-league/articles/todos-los-goles-manchester-city-vs-hull-city-premier-league-2026-12-19",
@@ -1994,14 +1966,26 @@
       "resumen_propio": "El entrenador del Surne Bilbao, Jaume Ponsarnau, ha defendido la propuesta de Aleksander Sekulic, señalando que el técnico del Barça está intentando con todas sus fuerzas en un equipo nuevo y con pocos jugadores con experiencia en Europa."
     },
     {
-      "titulo": "A qué hora es el Barcelona - Real Sociedad: horario, dónde ver hoy en TV y canal del partido de LaLiga EA Sports",
-      "medio": "MARCA",
-      "enlace": "https://www.marca.com/futbol/primera-division/2026/12/17/barcelona-real-sociedad-horario-donde-ver-hoy-en-tv-y-canal-del-partido-de-laliga-ea-sports.html",
-      "fecha": "2026-12-19T18:40:22+00:00",
-      "competicion": "laliga",
+      "titulo": "América y Nacional: fechas y horas en la Copa Libertadores 2027",
+      "medio": "PrimerTiempo.CO",
+      "enlace": "https://primertiempo.co/futbol/america-y-nacional-fechas-y-horas-en-la-copa-libertadores-2027/",
+      "fecha": "2026-12-19T18:29:38+00:00",
+      "competicion": "internacional",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/17/17478287672736.png"
+      "resumen_propio": "América de Cali y Atlético Nacional ya conocen su camino en la segunda fase de la Copa Libertadores 2027: debutarán como visitantes en Chile y Perú, respectivamente, y definirán en casa el pase a la tercera fase previa a los grupos.",
+      "imagen": "https://primertiempo.co/wp-content/uploads/2026/12/am-rica-y-nacional-fechas-y-horas-en-la-copa-libertadores-20.jpg"
+    },
+    {
+      "titulo": "América de Cali a la Libertadores: González defiende el cupo",
+      "medio": "PrimerTiempo.CO",
+      "enlace": "https://primertiempo.co/futbol/america-de-cali-a-la-libertadores-gonzalez-defiende-el-cupo/",
+      "fecha": "2026-12-19T18:27:56+00:00",
+      "competicion": "internacional",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "resumen_propio": "El técnico David González aseguró que el América de Cali se merece el cupo a la Libertadores 2027 tras ganar el tercer puesto en la reclasificación, aunque el título de Santa Fe le abrió la puerta.",
+      "imagen": "https://primertiempo.co/wp-content/uploads/2026/12/am-rica-de-cali-a-la-libertadores-gonz-lez-defiende-el-cupo.jpg"
     },
     {
       "titulo": "Los Spurs de Wembanyama, sobre Juan Núñez: “Estuvo aquí hace dos meses. Quiero verle en verano”",
@@ -2013,6 +1997,28 @@
       "tipo_contenido": "noticia",
       "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2026/12/06/6b15658218a27.r_d.1193-856-5039.jpeg",
       "resumen_propio": "El entrenador de los Spurs, Mitch Johnson, asegura que el base está de vuelta en la pista y recuerda que estuvo en sus instalaciones hace dos meses. El técnico del conjunto texano confía en que Núñez continúe creciendo y sano, y añade que le gustaría verle en verano."
+    },
+    {
+      "titulo": "Thomas Müller destroza a la MLS tras ser campeón con Vancouver: “No les importa defender”",
+      "medio": "Sports Illustrated",
+      "enlace": "https://www.si.com/es-us/thomas-muller-destroza-a-la-mls-tras-ser-campeon-con-vancouver-no-les-importa-defender",
+      "fecha": "2026-12-19T18:16:26+00:00",
+      "competicion": "internacional",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "resumen_propio": "Thomas Müller, campeón con el Vancouver Whitecaps, criticó la falta de intensidad defensiva en la MLS, afirmando que \"no les importa\" cuando los rivales hacen desmarques en profundidad.",
+      "imagen": "https://images2.minutemediacdn.com/image/upload/c_crop,x_0,y_8,w_4247,h_2388/c_fill,w_1440,ar_1440:810,f_auto,q_auto,g_auto/images/GettyImages/mmsport/sports_illustrated_ftbol/01ma7pxjqcz6q1b8bvr4.jpg"
+    },
+    {
+      "titulo": "El debut soñado de Scuri en LaLiga: en Nervión y con un golazo",
+      "medio": "MARCA",
+      "enlace": "https://www.marca.com/futbol/sevilla/2026/12/19/debut-sonado-scuri-laliga-nervion-golazo.html",
+      "fecha": "2026-12-19T18:14:58+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "resumen_propio": "El extremo catalán Marc Scuri marcó el 4-0 en su debut en Primera División tras ingresar en la recta final del choque y regatear a Belocian e Iván Martín. El futbolista, que ya había estrenado la camiseta en Copa, confesó sentirse \"súper feliz\" por debutar en el Sánchez-Pizjuán con gol.",
+      "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/19/6b26c13f89ba1.jpeg"
     },
     {
       "titulo": "Bebé y boda para dos estrellas del baloncesto mundial",
@@ -2068,6 +2074,17 @@
       "tipo_contenido": "noticia",
       "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2026/12/19/6b26b463f0aa6.r_d.845-518-6881.jpeg",
       "resumen_propio": "El técnico del Partizan, Joan Peñarroya, fue expulsado tras recibir dos técnicas por protestar una decisión arbitral en el tramo final del encuentro en Grecia, que su equipo perdió por 80-71."
+    },
+    {
+      "titulo": "A Carles Martínez se le pone cara de Xabi Alonso: su Leverkusen también quiere la Bundesliga",
+      "medio": "MARCA",
+      "enlace": "https://www.marca.com/futbol/bundesliga/cronica/2026/12/19/carles-martinez-le-pone-cara-xabi-alonso-leverkusen-tambien-quiere-bundesliga.html",
+      "fecha": "2026-12-19T16:27:55+00:00",
+      "competicion": "bundesliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "resumen_propio": "El Bayer Leverkusen derrotó al Eintracht y enlazó su sexta victoria consecutiva, situándose momentáneamente como líder de la Bundesliga. El equipo, con Carles Martínez Novell al mando, goleó al conjunto alemán gracias a los goles de Schick, Moreira y Tella.",
+      "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/19/6b26aec946085.jpeg"
     },
     {
       "titulo": "Doncic derriba un récord de 53 años e iguala otro de Michael Jordan de 1986",
@@ -2161,15 +2178,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://prod-media.beinsports.com/image/1797258225765_a9761a62-8fc1-42f6-96a0-2310b618e6a6.1080.png",
       "resumen_propio": "El Manchester City podría disputar competiciones europeas la próxima temporada incluso si desciende, ya que la normativa actual no impide su participación tras ganar la Copa de la Liga o la FA Cup, según fuentes consultadas por la BBC."
-    },
-    {
-      "titulo": "Kyrie Irving deja su partido de regreso por molestias en la rodilla izquierda",
-      "medio": "ESPN Deportes",
-      "enlace": "https://espndeportes.espn.com/basquetbol/nota/_/id/17649110/mavericks-kyrie-irving-rodilla-lesion",
-      "fecha": "2026-12-17T02:48:00+00:00",
-      "competicion": "baloncesto",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia"
     },
     {
       "titulo": "Cuántas Ligue 1 tiene el PSG",
