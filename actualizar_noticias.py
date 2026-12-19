@@ -768,6 +768,11 @@ def titular_probablemente_ingles(titulo, enlace=""):
     if {"game", "analysis"} <= palabras or \
             {"match", "preview"} <= palabras:
         return True
+    # «LIVE BLOG: Liverpool vs Tottenham Hotspur | Premier League»
+    # (beIN vía Google, 2026-12-19 23:57 CET) entró sin foto ni
+    # resumen: live/blog no estaban en el vocabulario inglés.
+    if {"live", "blog"} <= palabras:
+        return True
     # Portugués inequívoco (OneFootball mezcla ediciones).
     if palabras & {"melhores", "confira", "escalacao", "escalação",
                    "gols", "veja"} or "ao vivo" in (titulo or "").lower():
@@ -1620,7 +1625,9 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
         if noticia.get("resumen_propio") or not _ahora_pool:
             return False
         titulo = (noticia.get("titulo") or "").lower()
-        if "en directo" not in titulo and "en vivo" not in titulo:
+        if "en directo" not in titulo and "en vivo" not in titulo \
+                and "live blog" not in titulo \
+                and not titulo.lstrip().startswith("live"):
             return False
         fecha = _fecha(noticia)
         return bool(fecha and _ahora_pool - fecha > _td(hours=3))

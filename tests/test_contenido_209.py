@@ -84,6 +84,14 @@ class PaginasSeccionServicioTests(unittest.TestCase):
                 self.r["titulo_es_pagina_datos"](titulo, enlace), titulo)
             self.assertFalse(self.r["titulo_es_generico"](titulo), titulo)
 
+    def test_live_blog_ingles_fuera(self):
+        self.assertTrue(self.r["titular_probablemente_ingles"](
+            "LIVE BLOG: Liverpool vs Tottenham Hotspur | Premier League",
+            "https://news.google.com/rss/articles/x"))
+        self.assertFalse(self.r["titular_probablemente_ingles"](
+            "Liverpool 2-1 Tottenham: Gakpo decide en Anfield",
+            "https://as.com/futbol/internacional/x-f202612-n/"))
+
     def test_espejo_en_generador(self):
         codigo = (RAIZ / "generar_resumenes_ia.py").read_text(
             encoding="utf-8")
