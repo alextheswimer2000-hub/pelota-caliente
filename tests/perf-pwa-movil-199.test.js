@@ -61,9 +61,9 @@ assert(index.indexOf('rel="preload" as="fetch" href="./noticias.json"') <
   index.indexOf("</head>"), "precarga de noticias en la cabecera");
 
 const jugador = read("jugador.html");
-assert(jugador.includes(
-  '<link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js">'),
-  "jugador precarga Chart.js");
+assert(!jugador.includes('rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/chart.js'),
+  "jugador ya no precarga Chart.js (perezoso desde v76)");
+assert(jugador.includes("ensureChart"), "jugador carga Chart.js bajo demanda");
 
 const barra = read("barra-inferior.css");
 assert(barra.includes("body:has(#pcSiteNav) #pc-cookie-banner"),

@@ -462,3 +462,32 @@ body>header{top:env(safe-area-inset-top,0px)}
   #pc-update-toast{left:auto!important;right:16px!important;
     margin:0!important;max-width:420px!important}
 }
+
+/* --- Tanda rendimiento/PWA/movil tras PR #222 (SW v76) --- */
+
+/* Objetivos tactiles de 44px donde la clase de pagina (mas
+   especifica que el `button` generico de arriba) dejaba botones de
+   30-34px: buscador de portada, filtros, barra de herramientas de
+   marcadores/calendario y accesos de cabecera. Solo puntero grueso;
+   en escritorio la densidad no cambia. Los selectores llevan la
+   misma clase que la pagina y esta hoja carga la ultima. */
+@media (pointer:coarse){
+  .searchbar button,.global-search-filter,.filters button,
+  .toolbar button,.tabs button,header .search-nav,
+  .live-day-arrow,.live-day-today{min-height:44px}
+  .live-day-arrow,.live-day-today{min-width:44px}
+}
+
+/* Pantallas muy estrechas (320-380px): la cabecera de seccion
+   (titulo + etiqueta con tracking) se apretaba hasta partir el
+   titulo en dos lineas; que la etiqueta baje a su propia linea. */
+@media (max-width:380px){
+  .sectionhead{flex-wrap:wrap;gap:4px 10px}
+}
+
+/* Apaisado de poca altura: los enlaces del drawer (16px de padding)
+   obligaban a desplazar para ver el menu entero en movil tumbado. */
+@media (orientation:landscape) and (max-height:480px){
+  #pcDrawer a,#pcDrawer button{padding-top:10px;padding-bottom:10px}
+  #pcDrawer h3{margin-bottom:8px}
+}

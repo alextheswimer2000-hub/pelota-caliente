@@ -1,4 +1,4 @@
-/* v75: juegos/seguridad (Fantasy grants por columna: presupuesto/puntos solo servidor; records Basket sin user_id). v74: frente A (identidad en paralelo, mensajes de cuenta en espanol, buscador sin acentos, portada sin repintar si no cambia). v73: Modo Carrera pantalla de inicio. v72: contador de visitas privado (solo administracion, control en servidor; sin hueco para el resto). v71: marcadores Directo de madrugada (hoy+ayer) y vacio claro. v69: contenido/datos (Mas deportes incluye hockey y boxeo en portada). v67: rendimiento/PWA/movil (equipos.html precacheada: hub de
+/* v76: rendimiento/PWA/movil (Chart.js de jugador.html perezoso: sin preload ni descarga hasta acercarse al grafico, y la tabla del historial pinta aunque la libreria tarde o falle; precache de crear-partida.html y estadisticas-jugadores.html, destinos offline de Modo Carrera y de la pestana Estadisticas que sin red abrian la 404; objetivos tactiles de 44px donde la clase de pagina ganaba a la regla generica). v75: juegos/seguridad (Fantasy grants por columna: presupuesto/puntos solo servidor; records Basket sin user_id). v74: frente A (identidad en paralelo, mensajes de cuenta en espanol, buscador sin acentos, portada sin repintar si no cambia). v73: Modo Carrera pantalla de inicio. v72: contador de visitas privado (solo administracion, control en servidor; sin hueco para el resto). v71: marcadores Directo de madrugada (hoy+ayer) y vacio claro. v69: contenido/datos (Mas deportes incluye hockey y boxeo en portada). v67: rendimiento/PWA/movil (equipos.html precacheada: hub de
    busqueda enlazado desde estadisticas, sin red abria la 404;
    equipo/jugador protegidos de la poda porque la portada los
    precarga en idle y son el destino de cada escudo/nombre;
@@ -43,7 +43,7 @@
    comprobacion de sw.js nunca sale de la cache HTTP, asi la app
    instalada deja de quedarse dias en una version vieja (rejilla
    de portada y cabecera incluidas). */
-const CACHE_NAME = "pelota-caliente-v75";
+const CACHE_NAME = "pelota-caliente-v76";
 /* Precache minimo: solo la portada y lo imprescindible para abrirla sin red.
    El resto de paginas se guarda en cache al visitarlas (navegacion network-first),
    para no descargar juegos enteros en la primera visita desde el movil. */
@@ -74,6 +74,13 @@ const APP_SHELL = [
      previa abria la 404. Equipo (61 KB) y jugador (28 KB) no
      entran: la portada los precarga en idle (ver index.html). */
   "./equipos.html",
+  /* Crear partida (22 KB) es el paso siguiente a la pantalla de
+     inicio de Modo Carrera y Estadisticas de jugadores (27 KB) cuelga
+     de la pestana Estadisticas precacheada: sin red y sin visita
+     previa ambas abrian la 404. Los juegos monoliticos (130-475 KB)
+     siguen fuera; se guardan al visitarlos. */
+  "./crear-partida.html",
+  "./estadisticas-jugadores.html",
   "./manifest.json",
   "./icon.svg",
   "./icon-maskable.svg",
