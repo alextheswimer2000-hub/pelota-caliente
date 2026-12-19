@@ -898,7 +898,7 @@ Deno.serve(async (req: Request) => {
   const lineupIntent = /\b(alineacion|alineaciones|once titular|once inicial|convocatoria|convocados)\b/
     .test(padded(question));
   const footballStatsIntent = !basket && !gameIntent &&
-    (/\b(pichichi|maximo goleador|maximos goleadores|tabla de goleadores|goleadores de|maximo asistente|tabla de asistencias|trofeo zamora|porterias a cero)\b/
+    (/\b(pichichi|maximo goleador|maximos goleadores|tabla de goleadores|goleadores de|maximo asistente|tabla de asistencias|trofeo zamora|porterias a cero|cuantos goles (lleva|tiene|ha marcado|marco)|goles lleva|cuantas asistencias|asistencias lleva|paradas de|cuantas paradas|tarjetas amarillas|tarjetas rojas|cuantas tarjetas|minutos jugados|cuantos minutos)\b/
       .test(padded(question)) ||
      // En Fantasy/Carrera, "que alineacion pongo" es consejo de
      // juego, no pedir el once real de un equipo.
@@ -923,12 +923,12 @@ Deno.serve(async (req: Request) => {
   // al modelo; en Fantasy/Carrera, lesionados es consejo de juego y
   // la guardia del prompt ya limita lo que puede afirmar.
   const noDataIntent = !gameIntent && !basketNewsIntent &&
-    (/\b(que canal|en que canal|donde (lo )?(veo|ver|echan|dan|televisan)|donde se (ve|puede ver)|televisado|por la tele|en abierto|entradas?|precio de las entradas|comprar entradas|taquilla|quien arbitra|arbitro del partido|colegiado del partido|var del partido)\b/
+    (/\b(que canal|en que canal|a que canal|donde (lo )?(veo|ver|echan|dan|televisan)|donde se (ve|puede ver)|televisado|por la tele|en abierto|entradas?|precio de las entradas|comprar entradas|taquilla|quien arbitra|quien es el arbitro|arbitro del|colegiado del|var del partido|cuotas?|apostar|apuestas?|casa de apuestas|que tiempo hara|tiempo que hara|clima del partido|llovera|hara frio|hara calor)\b/
       .test(padded(question)) ||
      (/\b(lesionados|bajas|sancionados|apercibidos|parte medico|clausula|salario|sueldo|valor de mercado|cuanto vale|contrato hasta|cuando acaba su contrato|edad de|que edad|edad tiene|cuantos anos tiene)\b/
       .test(padded(question)) && page !== "fantasy.html" && page !== "modo-carrera.html"));
   if (noDataIntent) {
-    const answer = "Ese dato no lo tengo en Pelota Caliente ahora mismo: no traigo canal de TV, entradas, arbitro, parte de lesionados o sancionados ni clausulas, salarios o valores de mercado, asi que no te lo invento. Preguntame por noticias, partidos, clasificaciones, tu Fantasy o la porra, o mira Marcadores para el horario.";
+    const answer = "Ese dato no lo tengo en Pelota Caliente ahora mismo: no traigo canal de TV, entradas, arbitro, cuotas de apuestas, prevision del tiempo, parte de lesionados o sancionados ni clausulas, salarios o valores de mercado, asi que no te lo invento. Preguntame por noticias, partidos, clasificaciones, tu Fantasy o la porra, o mira Marcadores para el horario.";
     if (cacheKey) cachePut(cacheKey, answer, cacheTtl);
     if (!wantStream) return reply({ answer, configured: true, model: MODEL }, 200, origin);
     const enc = new TextEncoder();
