@@ -164,8 +164,25 @@ def ordenar_candidatas(candidatas):
     """
     ordenadas = sorted(
         candidatas, key=lambda c: str(c.get("fecha") or ""), reverse=True)
-    ordenadas.sort(
-        key=lambda c: 0 if es_categoria_baloncesto(c.get("categoria")) else 1)
+    # Paneles de portada con cupo garantizado (Champions/Premier/
+    # Serie A/Bundesliga/Ligue 1/Europa League/Conference) antes que
+    # el resto del fútbol: el presupuesto de resolución de Google
+    # que sobra tras el baloncesto (>=2) se gastaba en la noticia
+    # de LaLiga más reciente vía Google, que suele duplicar a AS/
+    # MARCA directos, mientras el panel Ligue 1 quedaba reservado
+    # con 3 enlaces indirectos de beIN/DAZN sin resumen ni foto
+    # posibles (0/3 y 0/3 el 2026-12-19 21:53 UTC). Resolver
+    # primero lo que seguro entra en portada sube ambas coberturas
+    # sin subir el presupuesto total.
+    paneles = ("champions", "europa-league", "conference", "seriea",
+               "ligue1", "premier", "bundesliga")
+    def _grupo(candidata):
+        if es_categoria_baloncesto(candidata.get("categoria")):
+            return 0
+        if str(candidata.get("categoria") or "").lower() in paneles:
+            return 1
+        return 2
+    ordenadas.sort(key=_grupo)
     return ordenadas
 
 
@@ -857,7 +874,40 @@ def clasificar_deporte(medio, titulo, enlace, categoria_base):
         ("tenis", [r"\btenis\b", r"wimbledon", r"roland garros", r"us open", r"\batp\b", r"\bwta\b", r"alcaraz", r"nadal"]),
         # «basquet» (Olé /basquet/, ESPN basquetbol): la Liga
         # Nacional argentina de básquet salía «argentina»/fútbol.
-        ("baloncesto", [r"\bnba\b", r"\bwnba\b", r"euroleague", r"euroliga", r"\bacb\b", r"liga endesa", r"basketball", r"baloncesto", r"basquet", r"básquet"]),
+        # Franquicias/estrellas NBA y clubes ACB/Euroliga inequívocos:
+        # «Kyrie Irving deja su partido de regreso...» (ESPN Deportes,
+        # enlace /basquetbol/ sin «nba» en el titular) salía en el
+        # cajón genérico «baloncesto» sin foto ni resumen, fuera del
+        # apartado NBA (2026-12-19 21:53 UTC: NBA 6/6 y baloncesto
+        # 0/1 en ambas coberturas). Nombres ambiguos (Heat, Magic,
+        # Jazz, Kings...) solo con su ciudad.
+        ("baloncesto", [r"\bnba\b", r"\bwnba\b", r"euroleague", r"euroliga", r"\bacb\b", r"liga endesa", r"basketball", r"baloncesto", r"basquet", r"básquet",
+                        r"\bmavericks\b", r"\blakers\b", r"\bceltics\b",
+                        r"golden state warriors", r"\bknicks\b",
+                        r"chicago bulls", r"miami heat", r"phoenix suns",
+                        r"milwaukee bucks", r"denver nuggets",
+                        r"\bclippers\b", r"houston rockets",
+                        r"san antonio spurs", r"oklahoma city thunder",
+                        r"\btimberwolves\b", r"cleveland cavaliers",
+                        r"indiana pacers", r"atlanta hawks",
+                        r"charlotte hornets", r"detroit pistons",
+                        r"orlando magic", r"washington wizards",
+                        r"toronto raptors", r"brooklyn nets",
+                        r"philadelphia 76ers", r"\bsixers\b",
+                        r"memphis grizzlies", r"new orleans pelicans",
+                        r"sacramento kings", r"utah jazz",
+                        r"portland trail blazers", r"kyrie irving",
+                        r"lebron james", r"stephen curry",
+                        r"giannis antetokounmpo", r"nikola jokic",
+                        r"joel embiid", r"jayson tatum", r"kevin durant",
+                        r"anthony davis", r"victor wembanyama",
+                        r"\bunicaja\b", r"\bbaskonia\b", r"\bjoventut\b",
+                        r"valencia basket", r"gran canaria",
+                        r"\bbreogan\b", r"\bbreogán\b", r"bilbao basket",
+                        r"ucam murcia", r"casademont zaragoza",
+                        r"panathinaikos", r"olympiacos", r"fenerbahce",
+                        r"anadolu efes", r"maccabi", r"zalgiris",
+                        r"partizan", r"estrella roja", r"virtus bolonia"]),
         ("ciclismo", [r"ciclismo", r"tour de france", r"vuelta a españa", r"giro de italia"]),
         ("motor", [r"motogp", r"moto gp", r"rally", r"motorsport"]),
         ("futbol", [r"fútbol", r"futbol", r"football", r"soccer", r"laliga",
@@ -918,6 +968,37 @@ def clasificar(medio, titulo, enlace, categoria_base):
         if re.search(r"euroliga|euroleague", texto):
             return "euroliga"
         if re.search(r"\bacb\b|liga endesa", texto):
+            return "acb"
+        # Sin la liga en el titular, la franquicia/club inequívoco
+        # decide el apartado (Kyrie/Mavericks -> NBA, Unicaja ->
+        # ACB, Panathinaikos -> Euroliga); ver clasificar_deporte.
+        if re.search(
+                r"\bmavericks\b|\blakers\b|\bceltics\b|"
+                r"golden state warriors|\bknicks\b|chicago bulls|"
+                r"miami heat|phoenix suns|milwaukee bucks|"
+                r"denver nuggets|\bclippers\b|houston rockets|"
+                r"san antonio spurs|oklahoma city thunder|"
+                r"\btimberwolves\b|cleveland cavaliers|"
+                r"indiana pacers|atlanta hawks|charlotte hornets|"
+                r"detroit pistons|orlando magic|washington wizards|"
+                r"toronto raptors|brooklyn nets|philadelphia 76ers|"
+                r"\bsixers\b|memphis grizzlies|new orleans pelicans|"
+                r"sacramento kings|utah jazz|portland trail blazers|"
+                r"kyrie irving|lebron james|stephen curry|"
+                r"giannis antetokounmpo|nikola jokic|joel embiid|"
+                r"jayson tatum|kevin durant|anthony davis|"
+                r"victor wembanyama", texto):
+            return "nba"
+        if re.search(
+                r"panathinaikos|olympiacos|fenerbahce|anadolu efes|"
+                r"maccabi|zalgiris|partizan|estrella roja|"
+                r"virtus bolonia", texto):
+            return "euroliga"
+        if re.search(
+                r"\bunicaja\b|\bbaskonia\b|\bjoventut\b|"
+                r"valencia basket|gran canaria|\bbreogan\b|"
+                r"\bbreogán\b|bilbao basket|ucam murcia|"
+                r"casademont zaragoza", texto):
             return "acb"
         return "baloncesto"
 
@@ -1062,7 +1143,61 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
             return True
         return any(m in medio for m in ("deportes", "as ·", "marca", "acb",
                                         "mundo deportivo", "gigantes"))
-    orden_cupo = sorted(noticias, key=lambda n: 0 if _en_espanol(n) else 1)
+    # Calidad potencial dentro del cupo: antes solo mandaban
+    # español y fecha, así que el panel Ligue 1 se reservaba con
+    # los 3 indirectos de beIN/DAZN más recientes (sin resumen ni
+    # foto posibles, 0/3 el 2026-12-19 21:53 UTC) aunque hubiera
+    # candidatas directas resumibles en el pool, y el cupo de
+    # baloncesto genérico guardaba la única tarjeta sin nada.
+    # Puntúa lo que la tarjeta puede llegar a ser tras la pasada
+    # de resúmenes/fotos: resumen ya propio e imagen suman, ser
+    # resumible suma (lo generará la siguiente pasada), enlace
+    # indirecto y host que bloquea sin foto restan. A igual
+    # puntuación manda la fecha (la lista llega cronológica y el
+    # orden es estable); el español sigue mandando primero.
+    def _calidad_cupo(noticia):
+        enlace = (noticia.get("enlace") or "").lower()
+        host = enlace.split("://", 1)[-1].split("/", 1)[0].split(":", 1)[0]
+        puntos = 0
+        if noticia.get("resumen_propio"):
+            puntos += 3
+        if noticia.get("imagen"):
+            puntos += 2
+        # Sin llamar a motivo_no_resumible: esta función se extrae
+        # suelta en tests (test_basket_portada) y debe ser autónoma.
+        titulo = (noticia.get("titulo") or "").lower()
+        if "news.google." in enlace or "youtube." in enlace \
+                or "youtu.be" in enlace:
+            motivo = "enlace_indirecto"
+        elif any(x in enlace for x in ("/videos/", "/video/", "/galeria",
+                                       "/fotos/", "/watch/",
+                                       "/multimedia/", "/estadisticas",
+                                       "/resultados", "/clasificacion",
+                                       "/calendario")) or any(
+                x in titulo for x in ("mejores fotos", "mejores imágenes",
+                                      "mejores imagenes", "a qué hora es",
+                                      "a que hora es", "dónde ver")):
+            motivo = "video_o_galeria"
+        elif "en directo" in titulo or "en vivo" in titulo:
+            motivo = "directo_en_vivo"
+        else:
+            motivo = ""
+        if not motivo:
+            puntos += 2
+        elif motivo == "enlace_indirecto":
+            puntos -= 4
+        elif motivo in ("video_o_galeria", "pagina_de_datos"):
+            puntos -= 1
+        if not noticia.get("imagen") and (
+                host.endswith("sport.es") or host.endswith("dazn.com")
+                or host.endswith("beinsports.com")
+                or host in ("www.espn.com", "espn.com",
+                            "espndeportes.espn.com")):
+            puntos -= 2
+        return puntos
+    orden_cupo = sorted(
+        noticias,
+        key=lambda n: (0 if _en_espanol(n) else 1, -_calidad_cupo(n)))
     # Frescura de los cupos: 7 días respecto a la noticia más
     # reciente, igual que los paneles de abajo. Sin corte, el cupo
     # de baloncesto reservaba una noticia BBC del 2026-11-21
@@ -1131,8 +1266,19 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
     # cuentan) y el resto de huecos va a las siguientes; si no hay
     # candidatas suficientes, se rellena con las apartadas en su
     # orden, sin dejar la portada corta.
-    TOPES_HOST_BLOQUEADO = {"sport.es": 5, "dazn.com": 3,
-                            "www.espn.com": 3, "espn.com": 3}
+    # Topes ajustados con la medición del 2026-12-19 21:53 UTC
+    # (75/100 resúmenes, 86/100 fotos): las 14 sin foto eran
+    # SPORT 5, DAZN 2, ESPN Deportes 2, beIN 1 e indirectos 4,
+    # todos hosts que responden 403/sin texto también a la AMP
+    # (fallos_imagen en resumenes_editoriales.json). SPORT 5->3 y
+    # DAZN 3->2 dejan hueco a AS/MD con foto sin expulsar a esos
+    # medios de la portada; beIN y ESPN Deportes entran en el
+    # tope solo por sus tarjetas sin foto (las de NBA con foto de
+    # ESPN Deportes no cuentan, como hasta ahora).
+    TOPES_HOST_BLOQUEADO = {"sport.es": 3, "dazn.com": 2,
+                            "www.espn.com": 3, "espn.com": 3,
+                            "beinsports.com": 1,
+                            "espndeportes.espn.com": 1}
     def _host_bloqueado(noticia):
         # Sin urlparse: la función se extrae suelta en tests.
         host = (noticia.get("enlace") or "").lower()
@@ -1141,7 +1287,8 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
             # espn.com solo exacto: espndeportes.espn.com es la
             # fuente NBA en español y no debe heredar el tope.
             if host == bloqueado or (
-                    bloqueado in ("sport.es", "dazn.com")
+                    bloqueado in ("sport.es", "dazn.com",
+                                  "beinsports.com")
                     and host.endswith("." + bloqueado)):
                 return bloqueado
         return ""
@@ -1164,13 +1311,44 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
     # og:image sería la del agregador y no se pueden resumir, así
     # que tampoco deben ocupar más de 3 huecos (beIN metía 4 sin
     # foto el 2026-12-19 21:16 UTC).
-    TOPE_INDIRECTOS_SIN_FOTO = 3
+    TOPE_INDIRECTOS_SIN_FOTO = 2
     conteo_indirectos = sum(
         1 for noticia in noticias
         if id(noticia) in seleccionadas
         and "news.google." in (noticia.get("enlace") or "")
         and not noticia.get("imagen")
         and not noticia.get("resumen_propio"))
+    # Vídeos/galerías y páginas de datos/servicio sin resumen
+    # posible: 6/100 el 2026-12-19 21:53 UTC (4 vídeo/galería +
+    # 2 datos) desplazaban noticias resumibles del relleno. Los
+    # directos se quedan fuera del tope (valor en vivo aunque no
+    # resuman) y las reservadas por cupo cuentan, como en los
+    # topes de host. Si no hay candidatas suficientes, las
+    # apartadas rellenan al final en su orden.
+    TOPE_NO_RESUMIBLES_SIN_DIRECTO = 3
+    def _es_no_resumible_sin_directo(noticia):
+        # Autónomo como _calidad_cupo (extracción en tests).
+        if noticia.get("resumen_propio"):
+            return False
+        enlace = (noticia.get("enlace") or "").lower()
+        titulo = (noticia.get("titulo") or "").lower()
+        if "en directo" in titulo or "en vivo" in titulo:
+            return False
+        return any(x in enlace for x in (
+            "/videos/", "/video/", "/galeria", "/fotos/", "/watch/",
+            "/multimedia/", "/estadisticas", "/resultados",
+            "/clasificacion", "/calendario", "/home/")) or any(
+            x in titulo for x in (
+                "mejores fotos", "mejores imágenes", "mejores imagenes",
+                "fotogalería", "fotogaleria", "en imágenes",
+                "en imagenes", "galería de fotos", "galeria de fotos",
+                "a qué hora es", "a que hora es", "horario y dónde ver",
+                "horario y donde ver", "dónde ver el", "donde ver el",
+                "dónde ver hoy", "donde ver hoy"))
+    conteo_no_resumibles = sum(
+        1 for noticia in noticias
+        if id(noticia) in seleccionadas
+        and _es_no_resumible_sin_directo(noticia))
     apartadas = []
     for noticia in noticias:
         if len(seleccionadas) >= limite:
@@ -1188,12 +1366,19 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
                 and conteo_indirectos >= TOPE_INDIRECTOS_SIN_FOTO:
             apartadas.append(noticia)
             continue
+        if _es_no_resumible_sin_directo(noticia) \
+                and conteo_no_resumibles \
+                >= TOPE_NO_RESUMIBLES_SIN_DIRECTO:
+            apartadas.append(noticia)
+            continue
         if host and _cuenta_para_tope(noticia):
             conteo_bloqueados[host] = conteo_bloqueados.get(host, 0) + 1
         if "news.google." in (noticia.get("enlace") or "") \
                 and not noticia.get("imagen") \
                 and not noticia.get("resumen_propio"):
             conteo_indirectos += 1
+        if _es_no_resumible_sin_directo(noticia):
+            conteo_no_resumibles += 1
         seleccionadas.add(id(noticia))
     for noticia in apartadas:
         if len(seleccionadas) >= limite:
