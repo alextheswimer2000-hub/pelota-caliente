@@ -98,7 +98,7 @@
 const SUPABASE_URL="https://dhqyayfjthubyauxfndv.supabase.co";
 const SUPABASE_KEY="sb_publishable_s1ArZIg0iegOt8P9fMtosQ_6mXC48ls";
 const db=window.__pcSupabaseClient||(window.__pcSupabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY));
-let activeLeader=30,activeLeaderDiff='easy',leaderToken=0;
+let activeLeader=30,activeLeaderDiff='easy',leaderToken=0,leaderStarted=false,communityStarted=false;
 function withTimeout(promise,ms=12000){return Promise.race([promise,new Promise(resolve=>setTimeout(()=>resolve({data:null,error:{message:'timeout'}}),ms))]);}
 function publicName(n){const s=String(n||'').trim().slice(0,40);return(!s||s.includes('@'))?'Aficionado':s;}
 /* Posiciones con empates compartidos (1, 2, 2, 4): dos marcas iguales
@@ -115,7 +115,6 @@ function paintLeaderboard(data){const medals=['🥇','🥈','🥉'];const positi
 async function loadLeaderboard(n){activeLeader=n;const token=++leaderToken;const box=document.getElementById('leaderboard');box.textContent='Cargando…';const {data,error}=await withTimeout(db.rpc('basketball_leaderboard_progress',{p_difficulty:activeLeaderDiff,p_mode_seconds:n}));if(token!==leaderToken)return;if(error){document.getElementById('leaderSummary').textContent='';box.innerHTML='No se pudo cargar la clasificación. <button type="button" class="retry-btn" id="leaderRetry">REINTENTAR</button>';document.getElementById('leaderRetry').addEventListener('click',()=>loadLeaderboard(activeLeader));return;}if(!data||!data.length){lastLeaderRows=null;document.getElementById('leaderSummary').textContent='';box.innerHTML='Todavía no hay puntuaciones en '+({easy:'fácil',medium:'medio',hard:'difícil'}[activeLeaderDiff]||activeLeaderDiff)+' · '+n+' segundos. <a href="./basket-arena.html" style="color:var(--gold);font-weight:900">¡Sé el primero en aparecer! ↗</a>';return;}lastLeaderRows=data;paintLeaderboard(data);stampRankings();}
 document.querySelectorAll('[data-leader]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-leader]').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b));});loadLeaderboard(Number(b.dataset.leader));}));
 document.querySelectorAll('[data-leader-diff]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-leader-diff]').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b));});activeLeaderDiff=b.dataset.leaderDiff;loadLeaderboard(activeLeader);}));
-loadLeaderboard(30);
 /* Ranking de puntos de comunidad: lo sirve una RPC de solo lectura
    (username + avatar + puntos; nunca el correo). Si aún no está
    desplegada, aviso con reintento en vez de hueco roto. */
@@ -123,16 +122,16 @@ const COMMUNITY_LEVELS=[[10000,'💎 Mito'],[6000,'👑 Inmortal'],[3000,'🏆 L
 let lastCommunityRows=null;
 function paintCommunityLeaderboard(data){const medals=['🥇','🥈','🥉'];const positions=rankPositions(data,'points');document.getElementById('communityLeaderboard').innerHTML=data.map((r,i)=>{const name=publicName(r.username);const you=myUsername&&name===myUsername;const pts=Number(r.points)||0;const pos=positions[i];const level=(COMMUNITY_LEVELS.find(l=>pts>=l[0])||COMMUNITY_LEVELS[COMMUNITY_LEVELS.length-1])[1];return '<div class="rank'+(you?' is-you':'')+'"><b>'+(medals[pos-1]||('#'+pos))+'</b><span>'+escapeHtml(String(r.avatar||'⚽').slice(0,8))+' '+escapeHtml(name)+(you?'<span class="you-chip">TÚ</span>':'')+' <small style="color:var(--muted)">'+level+'</small></span><strong>'+pts.toLocaleString('es-ES')+' pts</strong></div>';}).join('');paintRankSummary('communitySummary',data,'username','points','pts','Gira la ruleta diaria y suma tus primeros puntos.');}
 let communityToken=0;async function loadCommunityLeaderboard(){const token=++communityToken;const box=document.getElementById('communityLeaderboard');try{const {data,error}=await withTimeout(db.rpc('community_points_leaderboard'));if(token!==communityToken)return;if(error)throw error;if(!data||!data.length){lastCommunityRows=null;document.getElementById('communitySummary').textContent='';box.innerHTML='Todavía nadie ha sumado puntos. Inicia sesión, gira la <a href="#ruleta" style="color:var(--gold);font-weight:900">ruleta diaria</a> y estrena el ranking.';return;}lastCommunityRows=data;paintCommunityLeaderboard(data);stampRankings();}catch(e){if(token!==communityToken)return;document.getElementById('communitySummary').textContent='';box.innerHTML='No se pudo cargar el ranking de la comunidad. <button type="button" class="retry-btn" id="communityRetry">REINTENTAR</button>';document.getElementById('communityRetry').addEventListener('click',loadCommunityLeaderboard);}}
-loadCommunityLeaderboard();
 /* Actualizar a mano y al volver la conexión, sin recargar la página:
    los tokens de carga ya evitan que una respuesta vieja pise a otra. */
-document.getElementById('leaderRefresh').addEventListener('click',()=>loadLeaderboard(activeLeader));
-document.getElementById('communityRefresh').addEventListener('click',loadCommunityLeaderboard);
-window.addEventListener('online',()=>{if(document.visibilityState==='visible'){loadLeaderboard(activeLeader);loadCommunityLeaderboard();}});
+document.getElementById('leaderRefresh').addEventListener('click',()=>{leaderStarted=true;loadLeaderboard(activeLeader);});
+document.getElementById('communityRefresh').addEventListener('click',()=>{communityStarted=true;loadCommunityLeaderboard();});
+window.addEventListener('online',()=>{if(document.visibilityState!=='visible')return;if(leaderStarted)loadLeaderboard(activeLeader);if(communityStarted)loadCommunityLeaderboard();});
 /* Tras girar la ruleta o sumar puntos, el ranking se pone al día sin
    recargar (con freno para no pedirlo en cada heartbeat). */
 let communityRefreshAt=0,communityRefreshTimer=null;
 window.addEventListener('pelota:refresh-points',()=>{
+ if(!communityStarted)return; /* aún no se ha visto: cargará fresco al bajar */
  const now=Date.now(),wait=20000-(now-communityRefreshAt);
  /* Con freno, pero sin perder el último aviso: si giras la ruleta
     dentro de la ventana, el ranking se refresca al salir de ella. */
@@ -140,6 +139,12 @@ window.addEventListener('pelota:refresh-points',()=>{
  communityRefreshAt=now;
  setTimeout(loadCommunityLeaderboard,1200);
 });
+/* Rendimiento: los dos rankings piden a Supabase solo cuando su panel
+   se acerca a la pantalla (antes, dos RPC en cada visita aunque solo
+   vinieras a jugar). Sin IntersectionObserver cargan como antes. */
+function loadRankingWhenVisible(id,start){const el=document.getElementById(id);if(!el||!('IntersectionObserver' in window)){start();return;}const ob=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){ob.disconnect();start();}},{rootMargin:'320px 0px'});ob.observe(el.closest('.panel')||el);}
+loadRankingWhenVisible('leaderboard',()=>{if(!leaderStarted){leaderStarted=true;loadLeaderboard(activeLeader);}});
+loadRankingWhenVisible('communityLeaderboard',()=>{if(!communityStarted){communityStarted=true;loadCommunityLeaderboard();}});
 </script><script defer src="./cookie-consent.js"></script><script defer src="./integraciones-futuras.js"></script><script defer src="./community-points.js"></script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}</script>
 <nav id="pcSiteNav" aria-label="Navegación principal"><a href="./index.html" data-pc="index.html"><b>⌂</b>INICIO</a><a href="./marcadores.html" data-pc="marcadores.html"><b>⚽</b>MARCADORES</a><a href="./clasificaciones.html" data-pc="clasificaciones.html"><b>▤</b>LIGAS</a><a href="./juegos.html" data-pc="juegos.html"><b>🎮</b>JUEGOS</a><a href="./modo-carrera.html" data-pc="modo-carrera.html"><b>🏆</b>CARRERA</a></nav>
 

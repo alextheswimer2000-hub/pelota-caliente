@@ -241,6 +241,23 @@ def deduplicar_directos(noticias):
     return resultado, len(descartar)
 
 
+def titulo_es_pagina_partido(titulo):
+    """Páginas de partido de ACB.com («Unicaja vs Asisa Joventut Dec 19,
+    2026» y su gemela «19 dic 2026»): no son noticias, no traen foto ni
+    resumen y el 2026-12-19 ocupaban 4 de los 6 huecos del cupo ACB.
+    Solo se descarta el enfrentamiento pelado con la fecha al final y
+    sin dos puntos: «Lakers vs Wolves: Doncic...» sí es noticia."""
+    texto = re.sub(r"\s+", " ", (titulo or "")).strip().lower()
+    if ":" in texto or not re.search(r"\bvs\.?\b", texto):
+        return False
+    meses = (r"(ene|feb|mar|abr|may|jun|jul|ago|sep|sept|oct|nov|dic|"
+             r"jan|apr|aug|dec)")
+    return bool(
+        re.search(r"\b\d{1,2}\s+" + meses + r"\.?\s+\d{4}$", texto)
+        or re.search(r"\b" + meses + r"\.?\s+\d{1,2},?\s+\d{4}$", texto)
+        or re.search(r"\b\d{1,2}/\d{1,2}/\d{2,4}$", texto))
+
+
 def titulo_es_generico(titulo):
     """Evita publicar nombres de secciones o páginas como si fueran noticias."""
     texto = re.sub(r"\s+", " ", (titulo or "")).strip().lower()
@@ -813,6 +830,9 @@ for fuente in FUENTES:
                 continue
             if titulo_es_generico(titulo):
                 print(f"Titular genérico descartado en {medio}: {titulo}")
+                continue
+            if titulo_es_pagina_partido(titulo):
+                print(f"Página de partido descartada en {medio}: {titulo}")
                 continue
             if titular_probablemente_ingles(titulo):
                 print(f"Titular en inglés descartado para mantener la portada en español: {titulo}")
