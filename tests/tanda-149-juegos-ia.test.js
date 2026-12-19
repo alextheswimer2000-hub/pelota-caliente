@@ -14,7 +14,7 @@ assert.ok(agente.includes("warm(); renderChips();"), "chips frescos al abrir");
 
 // Agente IA backend
 const fn = read("supabase/functions/agente-ia/index.ts");
-assert.ok(fn.includes("(primera|segunda) (parte|mitad)"), "segunda parte no es Segunda Division");
+assert.ok(fn.includes("(primera|segunda) (parte|mitad|jornada|vuelta"), "segunda parte no es Segunda Division");
 assert.ok(fn.includes('a === "primera" || a === "segunda"'), "alias sueltos fuera con parte/mitad");
 assert.ok(fn.includes("Respuesta cortada: inténtalo otra vez."), "stream cortado no pasa por bueno");
 assert.ok(fn.includes("Ultimo trozo sin salto de linea"), "resto del stream sin perder");

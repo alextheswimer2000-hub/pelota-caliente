@@ -245,9 +245,13 @@ function paintProgress(list){
  const next=porraMatches.filter(p=>!myPreds[String(p.match_id)]&&new Date(p.kickoff)>new Date()).sort((a,b)=>new Date(a.kickoff)-new Date(b.kickoff))[0];
  const when=next?new Date(next.kickoff).toLocaleString("es-ES",{timeZone:"Europe/Madrid",weekday:"short",hour:"2-digit",minute:"2-digit"}):"";
  box.hidden=false;
- document.getElementById("porraProgressText").textContent=user
+ const progressText=user
   ?(done===porraMatches.length?"✅ Has pronosticado los "+done+" partidos de la semana. ¡A esperar resultados!":"Llevas "+done+" de "+porraMatches.length+" pronósticos."+(next?" El próximo cierre sin pronóstico: "+next.home_team+" – "+next.away_team+" ("+when+" Madrid).":""))
   :"Hay "+porraMatches.length+" partidos esta semana. Inicia sesión y deja tus pronósticos antes del pitido inicial.";
+ /* Solo se toca el texto si cambia: paintCountdowns corre cada 10 s y
+    reasignar el mismo aria-live lo reanunciaba al lector de pantalla. */
+ const progressEl=document.getElementById("porraProgressText");
+ if(progressEl.textContent!==progressText)progressEl.textContent=progressText;
  const pct=porraMatches.length?Math.round(done/porraMatches.length*100):0;
  const bar=document.getElementById("porraProgressBar");bar.style.width=pct+"%";bar.setAttribute("aria-valuenow",String(pct));
 }

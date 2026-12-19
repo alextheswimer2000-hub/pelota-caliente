@@ -73,13 +73,13 @@ const COMPETITIONS: { label: string; names: string[]; asked: string[] }[] = [
   { label: "LaLiga", names: ["Primera Division", "Spanish First Division", "Spanish La Liga"], asked: ["laliga", "la liga", "primera division", "primera"] },
   { label: "Segunda División", names: ["Spanish Second Division", "Spanish La Liga 2"], asked: ["segunda division", "segunda", "hypermotion", "laliga 2", "la liga 2"] },
   { label: "Premier League", names: ["Premier League", "English Premier League"], asked: ["premier"] },
-  { label: "Champions League", names: ["UEFA Champions League", "Champions League"], asked: ["champions"] },
+  { label: "Champions League", names: ["UEFA Champions League", "Champions League"], asked: ["champions", "champions league", "copa de europa", "liga de campeones"] },
   { label: "Serie A", names: ["Serie A", "Italian Serie A"], asked: ["serie a"] },
   { label: "Bundesliga", names: ["Bundesliga", "German Bundesliga"], asked: ["bundesliga"] },
   { label: "Ligue 1", names: ["Ligue 1", "French Ligue 1"], asked: ["ligue 1"] },
   { label: "Copa del Rey", names: ["Spanish King's Cup (Copa del Rey)", "Copa del Rey", "Spanish Copa del Rey"], asked: ["copa del rey", "copa"] },
-  { label: "Europa League", names: ["UEFA Europa League", "Europa League"], asked: ["europa league"] },
-  { label: "Conference League", names: ["UEFA Conference League", "Conference League"], asked: ["conference"] },
+  { label: "Europa League", names: ["UEFA Europa League", "Europa League"], asked: ["europa league", "liga europa", "copa de la uefa"] },
+  { label: "Conference League", names: ["UEFA Conference League", "Conference League"], asked: ["conference", "liga conferencia", "conference league"] },
   { label: "Eredivisie", names: ["Eredivisie", "Dutch Eredivisie"], asked: ["eredivisie"] },
   { label: "Primeira Liga", names: ["Primeira Liga", "Portuguese Primeira Liga"], asked: ["primeira", "liga portuguesa"] },
   { label: "Primera RFEF", names: ["Primera Federación (1st RFEF)"], asked: ["primera rfef", "primera federacion"] },
@@ -283,8 +283,9 @@ const padded = (question: string) =>
 function detectComp(question: string) {
   const q = padded(question);
   let comp: typeof COMPETITIONS[number] | undefined, compLen = 0;
-  // "primera/segunda parte" no es Primera/Segunda Division.
-  const parte = /\b(primera|segunda) (parte|mitad)\b/.test(q);
+  // "primera/segunda parte/jornada/vuelta..." no es Primera/Segunda Division:
+  // "primera jornada de la Premier" no debe filtrar la agenda a LaLiga.
+  const parte = /\b(primera|segunda) (parte|mitad|jornada|vuelta|ronda|fase|vez|victoria|derrota|amarilla|tarjeta|opcion|linea)\b/.test(q);
   for (const c of COMPETITIONS) {
     for (const a of c.asked) {
       if (parte && (a === "primera" || a === "segunda")) continue;
@@ -468,11 +469,16 @@ function agendaFor(question: string, matches: Match[], feed: LiveFeed | null) {
   const q = padded(question);
   const comp = detectComp(question);
   const weekend = /\b(finde|fin de semana)\b/.test(q);
+  // "esta mañana" es hoy y "mañana por la mañana" es mañana: sin este
+  // orden, "partidos de LaLiga esta mañana" devolvía la agenda de
+  // mañana (probado en vivo tras #164).
   const offset = weekend ? null
     : /\bpasado manana\b/.test(q) ? 2
     : /\banteayer\b/.test(q) ? -2
-    : /\bayer\b/.test(q) ? -1 : /\bmanana\b/.test(q) ? 1
-    : /\b(hoy|esta noche|esta tarde|esta jornada)\b/.test(q) ? 0 : null;
+    : /\bayer\b/.test(q) ? -1
+    : /\bmanana (por la|a la)\b/.test(q) ? 1
+    : /\b(hoy|esta manana|esta noche|esta tarde|esta jornada)\b/.test(q) ? 0
+    : /\bmanana\b/.test(q) ? 1 : null;
   const today = madridDay(new Date());
   const blocks: string[] = [];
   // "¿Quién ganó?" / "resultado del Madrid" sin día: ayer y hoy, que es
@@ -556,7 +562,10 @@ function contextFor(question: string, docs: Doc[], skip: Set<string>) {
       if (item.raw.includes(today)) score += 3;
       return { item: item.raw, score };
     }).filter((x) => x.score > 0).sort((a, b) => b.score - a.score).slice(0, 6);
-    for (const s of scored) picked.push(`[${doc.name}] ${s.item.slice(0, 350)}`);
+    for (const s of scored) {
+      const raw = s.item.length > 350 ? s.item.slice(0, s.item.lastIndexOf(" ", 350)) : s.item;
+      picked.push(`[${doc.name}] ${raw}`);
+    }
   }
   return picked.join("\n").slice(0, 2600);
 }
