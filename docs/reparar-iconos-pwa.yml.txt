@@ -1,0 +1,83 @@
+name: Reparar iconos PWA (PNG binario)
+
+# icon-192.png e icon-512.png se subieron como texto base64, no como PNG
+# binario, y el conector de GitHub solo escribe texto UTF-8 (no puede
+# subir binarios). Este workflow es la vía binaria: si un icono es texto
+# base64 lo decodifica a PNG real y lo publica en main. Es idempotente:
+# si el archivo ya es PNG no hace nada. Se puede borrar cuando los
+# iconos lleven tiempo siendo PNG y nadie los vuelva a subir en texto.
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "icon-192.png"
+      - "icon-512.png"
+      - ".github/workflows/reparar-iconos-pwa.yml"
+  workflow_dispatch:
+
+concurrency:
+  # Mismo bloqueo que los workflows que publican en main.
+  group: publicar-datos-pelota-caliente
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  reparar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Decodificar iconos base64 a PNG y publicar
+        run: |
+          git config user.name "Pelota Caliente Bot"
+          git config user.email "bot@users.noreply.github.com"
+
+          reparar() {
+            for icono in icon-192.png icon-512.png; do
+              # PNG real empieza por 89 50 4E 47; si ya lo es, no tocar.
+              if [ "$(head -c 4 "$icono" | od -An -tx1 | tr -d ' \n')" = "89504e47" ]; then
+                echo "$icono ya es PNG binario."
+                continue
+              fi
+              tr -d '[:space:]' < "$icono" | base64 -d > "$icono.tmp"
+              if [ "$(head -c 4 "$icono.tmp" | od -An -tx1 | tr -d ' \n')" != "89504e47" ]; then
+                echo "ERROR: $icono no decodifica a PNG; se deja como está."
+                rm -f "$icono.tmp"
+                return 1
+              fi
+              mv "$icono.tmp" "$icono"
+              echo "$icono decodificado a PNG binario."
+            done
+          }
+
+          for intento in 1 2 3 4 5; do
+            echo "Intento de publicación $intento/5"
+            git fetch origin main
+            git reset --hard origin/main
+            reparar
+            git add icon-192.png icon-512.png
+
+            if git diff --cached --quiet; then
+              echo "Iconos ya correctos; nada que publicar."
+              exit 0
+            fi
+
+            git commit -m "Iconos PWA: PNG binario real (antes texto base64)"
+            if git push origin HEAD:main; then
+              echo "Iconos publicados correctamente."
+              exit 0
+            fi
+
+            echo "La rama cambió durante el envío; se reintenta sobre main."
+            sleep $((intento * 4))
+          done
+
+          echo "No se pudo publicar tras cinco intentos."
+          exit 1

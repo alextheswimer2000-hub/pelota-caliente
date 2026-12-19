@@ -7,6 +7,7 @@ const APP_SHELL = [
   "./404.html",
   "./manifest.json",
   "./icon.svg",
+  "./icon-192.png",
   "./cookie-consent.js",
   "./accesibilidad.css",
   "./navegacion.css",
