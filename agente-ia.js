@@ -66,7 +66,7 @@
   btn.addEventListener("click", function () { toggle(panel.hidden); });
   panel.querySelector(".pc-ia-close").addEventListener("click", function () { toggle(false); btn.focus(); });
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && !panel.hidden) toggle(false);
+    if (e.key === "Escape" && !panel.hidden) { toggle(false); btn.focus(); }
   });
   panel.querySelectorAll(".pc-ia-chip").forEach(function (chip) {
     chip.addEventListener("click", function () { ask(chip.textContent); });
@@ -77,10 +77,14 @@
     if (!question || busy) return;
     busy = true;
     send.disabled = true;
+    panel.querySelectorAll(".pc-ia-chip").forEach(function (c) { c.disabled = true; });
     addMsg(question, "user");
     var thinking = addMsg("Pensando…", "bot");
+    var ctrl = ("AbortController" in window) ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 35000) : null;
     fetch(ENDPOINT, {
       method: "POST",
+      signal: ctrl ? ctrl.signal : undefined,
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         question: question,
@@ -94,16 +98,20 @@
           : (res.d && res.d.error) || "El agente no ha podido responder ahora.";
         thinking.textContent = answer;
         if (res.ok) {
-          history.push({ role: "user", content: question }, { role: "assistant", content: answer });
+          history.push({ role: "user", content: question }, { role: "assistant", content: answer.slice(0, 600) });
           history = history.slice(-12);
         }
       })
-      .catch(function () {
-        thinking.textContent = "Sin conexión con el agente. Revisa tu red e inténtalo otra vez.";
+      .catch(function (err) {
+        thinking.textContent = err && err.name === "AbortError"
+          ? "El agente está tardando demasiado. Inténtalo otra vez."
+          : "Sin conexión con el agente. Revisa tu red e inténtalo otra vez.";
       })
       .finally(function () {
+        if (timer) clearTimeout(timer);
         busy = false;
         send.disabled = false;
+        panel.querySelectorAll(".pc-ia-chip").forEach(function (c) { c.disabled = false; });
         msgs.scrollTop = msgs.scrollHeight;
       });
   }

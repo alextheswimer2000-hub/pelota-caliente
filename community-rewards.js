@@ -99,8 +99,8 @@
    const {data,error}=await client.rpc("claim_community_daily_rewards");
    if(error)throw error;
    updateClaim(data||{});
-  }catch(error){setStatus(error.message||"No se pudo cargar tu recompensa diaria.",true);}
-  finally{busy=false;}
+  }catch(error){setStatus("No se pudo cargar tu recompensa diaria. Inténtalo de nuevo en un rato.",true);}
+  finally{busy=false;paintSpinButton();}
  }
  async function spin(){
   const button=el("community-roulette-spin");
@@ -121,7 +121,8 @@
    const reward=data?.reward||{},points=Number(data?.points_awarded)||0;
    /* El premio lo decide el servidor: la rueda para en su segmento. */
    pointWheelAt(points,!data?.already_spun);
-   await new Promise(resolve=>setTimeout(resolve,data?.already_spun?0:2450));
+   const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+   await new Promise(resolve=>setTimeout(resolve,(data?.already_spun||reduced)?0:2450));
    setText("community-roulette-result",(reward.emoji||"🎁")+" "+(reward.label||points+" puntos")+" "+(data?.already_spun?"(ya conseguida hoy)":"¡Añadidos a tu monedero!"));
    usedToday=true;
    window.dispatchEvent(new Event("pelota:refresh-points"));

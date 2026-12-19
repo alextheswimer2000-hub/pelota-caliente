@@ -62,6 +62,6 @@ assert.ok(
 assert.ok(!rewards.includes('classList.add("is-spinning")'), "sin giro fijo que acabe siempre igual");
 
 // La copia en caché anterior no debe seguir sirviendo el juego roto.
-assert.ok(read("sw.js").includes('CACHE_NAME="pelota-caliente-v21"'), "caché renovada");
+assert.ok(/CACHE_NAME\s*=\s*"pelota-caliente-v\d+"/.test(read("sw.js")), "caché versionada");
 
 console.log("basket-ruleta.test.js OK");

@@ -1212,7 +1212,8 @@ async function renderManagerRoulette(){
   db.from("career_manager_resources").select("energy_drinks,medical_kits,morale_packs,last_spin_date,last_reward").eq("save_id",saveId).maybeSingle(),
   db.from("user_point_wallets").select("points").eq("user_id",session.user.id).maybeSingle()
  ]);
- if(error){$("wheelStatus").textContent=error.message;return}
+ if(!$("spinManagerWheel"))return; /* el usuario cambió de pestaña cargando */
+ if(error){$("wheelStatus").textContent="No se pudieron cargar tus recursos. Inténtalo de nuevo.";return}
  if(walletError){$("managerShopStatus").textContent="No se ha podido cargar tu saldo: "+walletError.message;return}
  const r=resource||{energy_drinks:0,medical_kits:0,morale_packs:0,last_spin_date:null,last_reward:null};
  const today=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Madrid",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
@@ -1225,7 +1226,7 @@ async function renderManagerRoulette(){
  $("workspaceContent").querySelectorAll("[data-shop]").forEach(button=>button.addEventListener("click",async()=>{
   button.disabled=true;const item=button.dataset.shop;const status=$("managerShopStatus");status.textContent="Procesando compra…";
   const {data,error}=await db.rpc("buy_career_manager_shop_item",{p_save_id:saveId,p_item_key:item,p_quantity:1});
-  if(error){status.textContent=error.message;button.disabled=false;return}
+  if(error){status.textContent="No se pudo completar la compra. Inténtalo otra vez.";button.disabled=false;return}
   points=Number(data.points);showPoints();
   $("energyInventory").textContent=data.energy_drinks;$("medicalInventory").textContent=data.medical_kits;$("moraleInventory").textContent=data.morale_packs;
   status.textContent="¡"+data.item_name+" añadido al inventario! Se han descontado "+data.total_price+" puntos.";
@@ -1237,7 +1238,7 @@ async function renderManagerRoulette(){
  list.querySelectorAll("[data-energy]").forEach(b=>b.addEventListener("click",async()=>{b.disabled=true;const {data,error}=await db.rpc("use_career_energy_drink",{p_save_id:saveId,p_player_id:b.dataset.energy});if(error){alert(error.message);b.disabled=false;return}const p=currentCareer.players.find(x=>x.id===b.dataset.energy);if(p)p.fitness=data.fitness;renderManagerRoulette()}));
  list.querySelectorAll("[data-medical]").forEach(b=>b.addEventListener("click",async()=>{if(!confirm("¿Usar un botiquín para tratar esta lesión?"))return;b.disabled=true;const {data,error}=await db.rpc("use_career_medical_kit",{p_save_id:saveId,p_player_id:b.dataset.medical});if(error){alert(error.message);b.disabled=false;return}const p=currentCareer.players.find(x=>x.id===b.dataset.medical);if(p){p.injury_status="fit";p.fitness=data.fitness;if(p.development)delete p.development.injury}renderManagerRoulette()}));
  list.querySelectorAll("[data-morale]").forEach(b=>b.addEventListener("click",async()=>{b.disabled=true;const {data,error}=await db.rpc("use_career_morale_pack",{p_save_id:saveId,p_player_id:b.dataset.morale});if(error){alert(error.message);b.disabled=false;return}const p=currentCareer.players.find(x=>x.id===b.dataset.morale);if(p)p.morale=data.morale;renderManagerRoulette()}));
- spin.addEventListener("click",async()=>{spin.disabled=true;spin.textContent="GIRANDO…";const {data,error}=await db.rpc("spin_career_manager_roulette",{p_save_id:saveId});if(error){alert(error.message);spin.disabled=false;spin.textContent="🎡 GIRAR RULETA GRATIS";return}$("managerWheel").style.transform="rotate(1800deg)";setTimeout(()=>{$("wheelPrize").textContent=data.reward.emoji+" "+data.reward.label;$("wheelStatus").textContent="¡Premio añadido a tu club!";$("energyInventory").textContent=data.energy_drinks;$("medicalInventory").textContent=data.medical_kits;spin.textContent="✓ VUELVE MAÑANA";},2100)});
+ spin.addEventListener("click",async()=>{if(spin.disabled)return;spin.disabled=true;spin.textContent="GIRANDO…";let data,error;try{({data,error}=await db.rpc("spin_career_manager_roulette",{p_save_id:saveId}));}catch(e){error=e}if(error||!data){$("wheelStatus").textContent="No se pudo girar la ruleta. Comprueba tu conexión e inténtalo otra vez.";spin.disabled=false;spin.textContent="🎡 GIRAR RULETA GRATIS";return}const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;const wheel=$("managerWheel");if(wheel&&!reduced)wheel.style.transform="rotate(1800deg)";setTimeout(()=>{if(!spin.isConnected)return;const reward=data.reward||{};$("wheelPrize").textContent=((reward.emoji||"🎁")+" "+(reward.label||"Premio conseguido")).trim();$("wheelStatus").textContent="¡Premio añadido a tu club!";$("energyInventory").textContent=data.energy_drinks??$("energyInventory").textContent;$("medicalInventory").textContent=data.medical_kits??$("medicalInventory").textContent;const morale=$("moraleInventory");if(morale&&data.morale_packs!==undefined)morale.textContent=data.morale_packs;spin.textContent="✓ VUELVE MAÑANA";},reduced?0:2100)});
 }
 
 
