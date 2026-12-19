@@ -68,7 +68,7 @@ async function digest(value: string) {
 // citaba uno de cuatro. Ahora la agenda del día pedido (y de la
 // competición pedida) entra entera, con su recuento, antes que el resto.
 type Doc = { name: string; items: { raw: string; low: string }[] };
-let cache: { at: number; docs: Doc[]; matches: Match[]; standings: Standing[] } | null = null;
+let cache: { at: number; docs: Doc[]; matches: Match[]; standings: Standing[]; matchesAt: string; standingsAt: string } | null = null;
 let refreshingPromise: Promise<NonNullable<typeof cache>> | null = null;
 let lastWarmAt = 0;
 const DATA_FILES = ["datos_clasificaciones.json", "resumenes_editoriales.json", "datos_fichajes.json", "noticias.json"];
@@ -264,12 +264,25 @@ async function doRefreshSite(): Promise<NonNullable<typeof cache>> {
   const gotMatches = matchPayloads.some((p) => Array.isArray(p?.partidos));
   const gotDocs = docsRaw.some((d) => d.data);
   if (cache && !gotMatches && !gotDocs) return cache;
+  // Fecha real de los datos publicados (ultima_actualizacion de cada
+  // JSON), no la de descarga: si el bot lleva horas sin publicar, la
+  // agenda y la tabla deben decir de cuando son en vez de sonar a
+  // dato de ahora mismo.
+  const stamp = (v: unknown) => {
+    const t = typeof v === "string" ? Date.parse(v) : NaN;
+    return Number.isFinite(t) ? new Date(t).toISOString() : "";
+  };
+  const matchesAt = matchPayloads.map((pl) => stamp(pl?.ultima_actualizacion))
+    .filter(Boolean).sort().pop() ?? "";
+  const standingsAt = stamp(clasif?.ultima_actualizacion);
   if (cache && !gotMatches) {
     cache = { at: Date.now(), docs, matches: cache.matches,
-      standings: standings.length ? standings : cache.standings };
+      standings: standings.length ? standings : cache.standings,
+      matchesAt: cache.matchesAt,
+      standingsAt: standings.length ? standingsAt : cache.standingsAt };
     return cache;
   }
-  cache = { at: Date.now(), docs, matches, standings };
+  cache = { at: Date.now(), docs, matches, standings, matchesAt, standingsAt };
   return cache;
 }
 
@@ -430,7 +443,7 @@ const isLiveQuestion = (question: string) =>
 // Sin este corte, "clasificacion de la ACB" recibia la tabla de LaLiga
 // y "partidos de Euroliga hoy" la agenda de futbol: el modelo a veces
 // lo rechazaba, pero el contexto ya era mentira y podia colarse.
-const BASKET_RE = /\b(nba|acb|euroliga|euroleague|baloncesto|basket|canasta|triples?)\b/;
+const BASKET_RE = /\b(nba|wnba|acb|euroliga|euroleague|eurocup|eurocopa de baloncesto|leb oro|leb plata|primera feb|liga femenina de baloncesto|baloncesto femenino|copa del rey de baloncesto|supercopa de baloncesto|baloncesto|basket|canasta|triples?)\b/;
 const isBasketQuestion = (question: string) => BASKET_RE.test(padded(question));
 const BASKET_SECTIONS = new Set(["acb", "nba", "euroliga", "baloncesto"]);
 
@@ -443,6 +456,7 @@ function basketContextTerms(question: string, section: string) {
   const q = padded(question);
   const terms: string[] = [];
   if (/\bnba\b/.test(q) || section === "nba") terms.push("nba");
+  if (/\bwnba\b/.test(q)) terms.push("wnba");
   if (/\bacb\b/.test(q) || section === "acb") terms.push("acb");
   if (/\b(euroliga|euroleague)\b/.test(q) || section === "euroliga") terms.push("euroliga");
   return " " + (terms.length ? terms.join(" ") : "nba acb euroliga baloncesto");
@@ -507,7 +521,7 @@ function liveFor(question: string, matches: Match[], feed: LiveFeed | null) {
 }
 
 // Tabla completa de la competición pedida, o la fila del equipo citado.
-function standingsFor(question: string, standings: Standing[]) {
+function standingsFor(question: string, standings: Standing[], standingsAt = "") {
   if (isBasketQuestion(question) || !standings.length) return "";
   const q = padded(question);
   const intent = /\b(clasificacion|tabla|lider|descenso|puesto|posicion|como va|quien va|quien lidera|primero|ultimo|zona champions|zona europa)\b/.test(q);
@@ -528,7 +542,7 @@ function standingsFor(question: string, standings: Standing[]) {
             .map((r) => `${r.position}. ${r.team} — ${r.points} pts (${r.played} PJ, ${r.won}V ${r.drawn}E ${r.lost}D, GF ${r.gf} GC ${r.ga}, DG ${r.gd >= 0 ? "+" : ""}${r.gd})`)])
       : rows.map((r) => `${r.position}. ${r.team} — ${r.points} pts (${r.played} PJ, ${r.won}V ${r.drawn}E ${r.lost}D, GF ${r.gf} GC ${r.ga}, DG ${r.gd >= 0 ? "+" : ""}${r.gd})`);
     return [
-      `CLASIFICACIÓN COMPLETA DE ${label.toUpperCase()} (datos del sitio, pueden ir con algo de retraso):`,
+       `CLASIFICACIÓN COMPLETA DE ${label.toUpperCase()} (datos del sitio${standingsAt && !isNaN(new Date(standingsAt).getTime()) ? `, actualizados el ${dayName(madridDay(new Date(standingsAt)))} a las ${madridTime(new Date(standingsAt))} hora de Madrid` : ""}; pueden ir con algo de retraso y, si te preguntan si es de ahora mismo, di esa fecha):`,
       ...lines,
     ].join("\n");
   };
@@ -553,7 +567,7 @@ function standingsFor(question: string, standings: Standing[]) {
 // partidos de todas las competiciones y enumerarlos no ayuda a nadie),
 // diciendo cuántos hay con ese filtro y cuántos sin filtrar. El equipo
 // citado entra aunque su competición quede fuera del filtro.
-function agendaFor(question: string, matches: Match[], feed: LiveFeed | null) {
+function agendaFor(question: string, matches: Match[], feed: LiveFeed | null, matchesAt = "") {
   if (isBasketQuestion(question)) return "";
   const q = padded(question);
   const comp = detectComp(question);
@@ -620,9 +634,13 @@ function agendaFor(question: string, matches: Match[], feed: LiveFeed | null) {
     // el sitio y decir "sin filtrar" sería inventar un total.
     const unfiltered = feed && feed.day === day && allDay.length !== dayMatches.length
       ? `; sin filtrar hay ${allDay.length} ese día en todas las competiciones que sigue el sitio` : "";
+    const publishedAgeH = matchesAt && !isNaN(new Date(matchesAt).getTime())
+      ? (Date.now() - new Date(matchesAt).getTime()) / 3600000 : 0;
     const sourceTxt = feed && feed.day === day
       ? "marcadores de SportAPI, la misma fuente que Marcadores"
-      : "datos publicados en el sitio";
+      : publishedAgeH > 3
+        ? `datos publicados en el sitio, actualizados el ${dayName(madridDay(new Date(matchesAt)))} a las ${madridTime(new Date(matchesAt))} hora de Madrid: pueden faltar cambios de horario o resultados posteriores, dilo si te preguntan por lo ultimo`
+        : "datos publicados en el sitio";
     if (!dayMatches.length) {
       if (comp || offset !== null) {
         blocks.push(`AGENDA ${when.toUpperCase()} (${day}) — FILTRO DECLARADO: ${filterTxt}; ${sourceTxt}. No hay partidos con ese filtro en los datos del sitio${unfiltered}. Dilo declarando el filtro, sin afirmar que no se juega nada en ninguna competición.`);
@@ -890,11 +908,11 @@ Deno.serve(async (req: Request) => {
   // Otros deportes con intencion de datos: el contexto es futbol y
   // baloncesto (noticias). Sin corte, el modelo inventaba resultados
   // de tenis/F1/MotoGP con total seguridad.
-  const otherSportData = !basket &&
-    /\b(tenis|tennis|formula 1|formula uno|f1|motogp|moto gp|ciclismo|tour de francia|vuelta a espana|giro de italia|golf|padel|boxeo|ufc|mma|atletismo|natacion|balonmano|rugby|voleibol|hockey|roland garros|wimbledon|abierto de australia|super bowl|nfl|nhl|mlb|juegos olimpicos|medallero|gran premio|rally|esports|futbol sala|futbol playa|dardos|ajedrez|surf|vela|remo|piraguismo|escalada|triatlon|maraton)\b/.test(padded(question)) &&
+  const otherSportData = !basket && !basketNewsIntent &&
+    /\b(tenis|tennis|tenis de mesa|formula 1|formula uno|f1|motogp|moto gp|motociclismo|automovilismo|indycar|nascar|ciclismo|tour de francia|vuelta a espana|giro de italia|golf|padel|boxeo|ufc|mma|atletismo|natacion|balonmano|rugby|voleibol|hockey|roland garros|wimbledon|abierto de australia|super bowl|nfl|nhl|mlb|beisbol|futbol americano|juegos olimpicos|medallero|gran premio|rally|esports|futbol sala|futbol playa|futbol femenino|liga f|champions femenina|dardos|ajedrez|surf|vela|remo|piraguismo|escalada|triatlon|maraton|criquet|cricket|badminton|judo|taekwondo|gimnasia|esqui|snowboard|snooker)\b/.test(padded(question)) &&
     /\b(resultado|resultados|marcador|directo|en juego|jugando|gano|perdio|quedo|clasificacion|lider|hoy|manana|ayer|cuando|horario|a que hora|score|standings|who won)\b/.test(padded(question));
   if (otherSportData) {
-    const answer = "En Pelota Caliente cubro fútbol (marcadores, clasificaciones y noticias) y noticias de baloncesto (NBA, Liga ACB y Euroliga). De ese deporte no tengo datos aquí, así que no te invento ningún resultado. Pregúntame por un partido de fútbol o por las noticias de baloncesto y te ayudo.";
+    const answer = "En Pelota Caliente cubro fútbol (marcadores, clasificaciones y noticias), noticias de baloncesto (NBA, Liga ACB y Euroliga) y titulares sueltos de otros deportes. De ese deporte no tengo marcadores, horarios ni clasificaciones aquí, así que no te invento ningún resultado; si quieres, pregúntame por las noticias que haya. Pregúntame por un partido de fútbol o por las noticias de baloncesto y te ayudo.";
     if (cacheKey) cachePut(cacheKey, answer, cacheTtl);
     if (!wantStream) return reply({ answer, configured: true, model: MODEL }, 200, origin);
     const enc = new TextEncoder();
@@ -915,13 +933,13 @@ Deno.serve(async (req: Request) => {
     .test(padded(question));
   const footballStatsIntent = !basket && !gameIntent &&
     (/\bcampeon (de|del)\b.{0,30}\b(19|20)\d\d\b/.test(padded(question)) ||
-     /\b(pichichi|maximo goleador|maximos goleadores|tabla de goleadores|goleadores de|maximo asistente|tabla de asistencias|trofeo zamora|porterias a cero|cuantos goles (lleva|tiene|ha marcado|marco)|goles lleva|cuantas asistencias|asistencias lleva|paradas de|cuantas paradas|tarjetas amarillas|tarjetas rojas|cuantas tarjetas|minutos jugados|cuantos minutos|posesion|tiros a puerta|tiros totales|xg|goles esperados|faltas cometidas|saques de esquina|corners|paradas del portero|asistencia al estadio|aforo del estadio|espectadores en el estadio|quien marco|quienes marcaron|goleadores del partido|autores de los goles|autor del gol|quien metio|quien anoto|metio el gol|anoto el gol|marco el gol|goleador del partido|minuto del gol|en que minuto fue el gol|resultado al descanso|marcador al descanso|tiros del|disparos del|faltas del|tarjeta roja|expulsado en el partido|cuanta gente fue|cuanta gente habia|asistencia de publico|publico en el estadio|palmares|cuantas champions|cuantos titulos|cuantas ligas tiene|cuantas ligas ha ganado|cuantas copas|en que equipo juega|en que equipo esta|equipo actual de)\b/
+     /\b(pichichi|maximo goleador|maximos goleadores|tabla de goleadores|goleadores de|maximo asistente|tabla de asistencias|trofeo zamora|porterias a cero|cuantos goles (lleva|tiene|ha marcado|marco)|goles lleva|cuantas asistencias|asistencias lleva|paradas de|cuantas paradas|tarjetas amarillas|tarjetas rojas|cuantas tarjetas|minutos jugados|cuantos minutos|posesion|tiros a puerta|tiros totales|xg|goles esperados|faltas cometidas|saques de esquina|corners|paradas del portero|asistencia al estadio|aforo del estadio|espectadores en el estadio|quien marco|quienes marcaron|goleadores del partido|autores de los goles|autor del gol|quien metio|quien anoto|metio el gol|anoto el gol|marco el gol|goleador del partido|minuto del gol|en que minuto fue el gol|entrenador (de|del)|quien entrena|presidente (de|del)|capitan (de|del)|dorsal|que numero lleva|cuando se fundo|ano de fundacion|capacidad del estadio|cuanto costo el fichaje|precio del fichaje|por cuanto ficho|por cuanto se fue|cuantos balones de oro|historial entre|enfrentamientos entre|cuantas veces se han enfrentado|ultimos enfrentamientos|desde cuando juega en|en que ano debuto|resultado al descanso|marcador al descanso|tiros del|disparos del|faltas del|tarjeta roja|expulsado en el partido|cuanta gente fue|cuanta gente habia|asistencia de publico|publico en el estadio|palmares|cuantas champions|cuantos titulos|cuantas ligas tiene|cuantas ligas ha ganado|cuantas copas|en que equipo juega|en que equipo esta|equipo actual de)\b/
       .test(padded(question)) ||
      // En Fantasy/Carrera, "que alineacion pongo" es consejo de
      // juego, no pedir el once real de un equipo.
      (lineupIntent && page !== "fantasy.html" && page !== "modo-carrera.html"));
   if (footballStatsIntent && !basketNewsIntent) {
-    const answer = "Ese dato no lo tengo en Pelota Caliente ahora mismo: no traigo tabla de goleadores o asistencias, alineaciones y convocatorias ni estadisticas del partido (posesion, tiros, xG, autores de los goles o asistencia al estadio), asi que no te invento nombres ni cifras. Mira la pagina de Estadisticas de jugadores o preguntame por noticias, partidos, clasificaciones, tu Fantasy o la porra.";
+    const answer = "Ese dato no lo tengo en Pelota Caliente ahora mismo: no traigo tabla de goleadores o asistencias, alineaciones y convocatorias ni estadisticas del partido (posesion, tiros, xG, autores de los goles o asistencia al estadio) ni datos de historia o plantilla (entrenador, capitan, dorsal, fundacion, precio de un fichaje o historial entre equipos), asi que no te invento nombres ni cifras. Mira la pagina de Estadisticas de jugadores o preguntame por noticias, partidos, clasificaciones, tu Fantasy o la porra.";
     if (cacheKey) cachePut(cacheKey, answer, cacheTtl);
     if (!wantStream) return reply({ answer, configured: true, model: MODEL }, 200, origin);
     const enc = new TextEncoder();
@@ -1038,10 +1056,10 @@ Deno.serve(async (req: Request) => {
   // Con directo manda el bloque EN DIRECTO; la agenda entra en el resto
   // de preguntas de partidos y en consejo de porra/Fantasy (antes el
   // chip "Ayúdame con la porra" no traía ni agenda ni clasificación).
-  const agenda = basket || live || !(wantsMatches || wantsAdvice) ? "" : agendaFor(question, matches, feed);
+  const agenda = basket || live || !(wantsMatches || wantsAdvice) ? "" : agendaFor(question, matches, feed, site.matchesAt);
   const nextTeam = basket || live ? "" : nextTeamMatchFor(question, matches);
-  const table = basket ? "" : standingsFor(question, site.standings) ||
-    (wantsAdvice ? standingsFor("clasificacion de LaLiga", site.standings) : "");
+  const table = basket ? "" : standingsFor(question, site.standings, site.standingsAt) ||
+    (wantsAdvice ? standingsFor("clasificacion de LaLiga", site.standings, site.standingsAt) : "");
   const skipDocs = new Set<string>();
   if (table) skipDocs.add("datos_clasificaciones.json");
   // Con directo, los documentos solo si la pregunta también va de eso:
@@ -1062,6 +1080,7 @@ Deno.serve(async (req: Request) => {
     "Eres el agente IA de Pelota Caliente, una web deportiva en español de España.",
     "Respondes sobre fútbol y baloncesto (NBA, Liga ACB y Euroliga), partidos, clasificaciones, fichajes, el Fantasy y la porra de la web. Las noticias del contexto traen su competición (nba, acb, baloncesto, laliga...): si te piden noticias de una competición, enumera solo las de esa competición.",
     "Usa SOLO los datos del contexto cuando des cifras, resultados u horarios; si el contexto no trae el dato, dilo claramente y no lo inventes.",
+    "Las noticias del contexto traen su fecha: si una no es de hoy, no la presentes como de hoy ni como ultima hora; di de que dia es si viene al caso.",
     "De baloncesto el contexto solo trae noticias (NBA, Liga ACB, Euroliga), no marcadores ni clasificaciones: si te piden un resultado o la tabla de baloncesto y no viene en el contexto, dilo y ofrece las noticias que sí haya, sin inventar el marcador.",
     "Sé breve y claro (máximo unas 150 palabras, salvo cuando enumeres la agenda completa o la lista de partidos en directo, que va entera), con tono cercano. Nada de garantizar apuestas ni resultados: en la porra habla de probabilidades y dudas.",
     "Si te piden ayuda con la porra o el Fantasy, no devuelvas la pregunta: usa la agenda y la clasificación del contexto y sugiere favoritos y dudas concretas.",

@@ -10,7 +10,7 @@ const read = (name) => fs.readFileSync(path.join(root, name), "utf8");
 
 // --- Agente IA (Edge Function) ---
 const fn = read("supabase/functions/agente-ia/index.ts");
-assert.ok(fn.includes("standingsFor(question, site.standings)"), "clasificación en el contexto");
+assert.ok(fn.includes("standingsFor(question, site.standings, site.standingsAt)"), "clasificación en el contexto");
 assert.ok(fn.includes("CLASIFICACIÓN COMPLETA DE"), "tabla completa de la competición pedida");
 assert.ok(fn.includes("liveFor(question, matches, feed)"), "bloque de directo");
 assert.ok(fn.includes("EN DIRECTO AHORA"), "directo sin mezclar sin empezar");

@@ -10,7 +10,7 @@ const path = require("node:path");
 const fn = fs.readFileSync(
   path.join(__dirname, "..", "supabase/functions/agente-ia/index.ts"), "utf8");
 
-assert.ok(fn.includes("agendaFor(question, matches, feed)"), "agenda en el contexto");
+assert.ok(fn.includes("agendaFor(question, matches, feed, site.matchesAt)"), "agenda en el contexto");
 assert.ok(fn.includes('label: "LaLiga", names: ["Primera Division", "Spanish First Division", "Spanish La Liga"]'),
   "LaLiga reconoce su nombre en los datos");
 assert.ok(fn.includes('asked: ["laliga"'), "entiende cómo lo pide la gente");

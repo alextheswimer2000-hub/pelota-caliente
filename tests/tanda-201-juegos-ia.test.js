@@ -11,7 +11,7 @@ assert.ok(fn.includes("footballStatsIntent"), "agente goleadores/alineaciones si
 assert.ok(fn.includes("pichichi|maximo goleador"), "agente pichichi determinista");
 assert.ok(fn.includes("once titular|once inicial|convocatoria"), "agente alineaciones determinista");
 assert.ok(fn.includes("footballStatsIntent && !basketNewsIntent"), "noticias de goleadores si van al modelo");
-assert.ok(fn.includes("futbol sala|futbol playa|dardos|ajedrez"), "otros deportes ampliados");
+assert.ok(fn.includes("futbol sala|futbol playa|futbol femenino|liga f|champions femenina|dardos|ajedrez"), "otros deportes ampliados");
 assert.ok(fn.includes("prompt inicial|mensaje inicial|system message"), "anti-fuga variantes");
 assert.ok(fn.includes("lastWarmAt"), "ping con freno antiabuso");
 

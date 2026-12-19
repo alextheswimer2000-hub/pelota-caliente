@@ -118,6 +118,22 @@ Deno.serve(async (req: Request) => {
     return reply({ ...cached.payload, cache_hit: true }, 200, origin, "no-store");
   }
 
+  // Freno por IP a los fallos de cache: sin el, una sola IP pidiendo
+  // fechas o fixtures distintos quemaba la cuota global del proveedor
+  // (30/min) y dejaba sin directo a todo el mundo. Navegar dias en
+  // Marcadores gasta unos pocos fallos; 15/min por IP sobra.
+  const ipUpstream = await admin.rpc("consume_live_scores_rate_limit",
+    { p_key: `upstream:ip:${ipHash}`, p_limit: 15, p_window_seconds: 60 });
+  if (ipUpstream.error) {
+    console.error("No se pudo validar el limite de proveedor por IP:", ipUpstream.error.message);
+    if (cached?.payload) return staleReply(cached, origin);
+    return reply({ error: "Servicio temporalmente no disponible." }, 503, origin);
+  }
+  if (ipUpstream.data !== true) {
+    if (cached?.payload) return staleReply(cached, origin);
+    return reply({ error: "Demasiadas consultas nuevas. Espera un minuto antes de volver a intentarlo." }, 429, origin, "no-store", { "Retry-After": "60" });
+  }
+
   const globalLimit = await admin.rpc("consume_live_scores_rate_limit", { p_key: "upstream:global", p_limit: 30, p_window_seconds: 60 });
   if (globalLimit.error) {
     console.error("No se pudo validar el límite global:", globalLimit.error.message);
