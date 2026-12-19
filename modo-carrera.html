@@ -880,7 +880,15 @@ body.career-game-active #workspaceContent .squad-toolbar select{min-height:38px;
 .pc-tier-gold{border-color:#ffcf4d!important;background:linear-gradient(160deg,#4a3608,#1c1503 60%)!important;box-shadow:0 14px 34px #ffbf4733}
 .pc-tier-elite{border-color:#b06bff!important;background:linear-gradient(160deg,#341257,#120826 60%)!important;box-shadow:0 14px 38px #8b3dff44}
 .pc-tier-icon{border-color:#ffe98a!important;background:linear-gradient(150deg,#6b4e00,#241a00 45%,#3d2c6b)!important;box-shadow:0 16px 44px #ffd94d55}
-</style><style id="pc-a11y">:focus-visible{outline:3px solid #19e3b1;outline-offset:2px}@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}</style></head>
+</style><style id="pc-a11y">:focus-visible{outline:3px solid #19e3b1;outline-offset:2px}@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}</style><style id="pc-squad-status-style">
+.pc-squad-status{margin:18px 0;border:1px solid #ffffff2a;border-radius:18px;padding:16px;background:linear-gradient(160deg,#121a28,#0b101b)}
+.pc-squad-status h3{margin:0 0 12px;font-size:16px;letter-spacing:1px}
+.pc-squad-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.pc-squad-grid div{border:1px solid #ffffff1a;border-radius:12px;padding:12px;background:#ffffff06}
+.pc-squad-grid small{display:block;color:#c5bdad;font-size:11px;letter-spacing:1px}
+.pc-squad-grid b{font-size:24px;color:#ffda8b}
+.pc-squad-injured{margin-top:10px;color:#ffb3b3;font-size:13px}
+</style></head>
 <body>
 <div id="careerLandscapeGate" aria-live="polite"><div class="landscape-gate-card"><div class="landscape-phone">▯</div><b>GIRA TU MÓVIL</b><span>PELOTA CALIENTE · MODO CARRERA</span><p>Este universo se juega en horizontal. Gira el dispositivo para entrar al terreno de juego.</p></div></div>
 <aside class="sidebar">
@@ -1919,6 +1927,16 @@ async function renderWorkspaceTab(tab){
      '<div><h3>FOCO</h3><b>'+escapeHtml(pcBest.player_name||"Jugador")+'</b><small>'+escapeHtml(club.club_name||"")+" · "+escapeHtml(pcBest.position||"")+'</small></div>'+
      '<div class="pc-foco-ovr"><strong>'+(pcBest.current_overall??"—")+'</strong><small>MEDIA</small></div>';
     panel.after(foco);
+    const pcAvg=(arr,key)=>arr.length?Math.round(arr.reduce((s,x)=>s+(Number(x[key])||0),0)/arr.length):0;
+    const pcInjured=players.filter(x=>x.injury_status&&String(x.injury_status).toLowerCase()!=="fit"&&String(x.injury_status).toLowerCase()!=="available");
+    const status=document.createElement("section");status.className="pc-squad-status";
+    status.innerHTML='<h3>🩺 ESTADO DE LA PLANTILLA</h3><div class="pc-squad-grid">'+
+     '<div><small>MEDIA DEL ONCE</small><b>'+pcAvg(pcXI,"current_overall")+'</b></div>'+
+     '<div><small>FORMA FÍSICA</small><b>'+pcAvg(players,"fitness")+'</b></div>'+
+     '<div><small>MORAL</small><b>'+pcAvg(players,"morale")+'</b></div>'+
+     '<div><small>LESIONADOS</small><b>'+pcInjured.length+'</b></div></div>'+
+     (pcInjured.length?'<p class="pc-squad-injured">🚑 '+pcInjured.slice(0,5).map(x=>escapeHtml(x.player_name||"Jugador")).join(" · ")+'</p>':'<p class="pc-squad-injured" style="color:#9fe8c0">✅ Sin lesionados. Plantilla al completo.</p>');
+    foco.after(status);
    }
    panel.querySelector("[data-go-tab]")?.addEventListener("click",()=>renderWorkspaceTab("planner"));
   }
