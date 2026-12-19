@@ -84,10 +84,24 @@
 
   addMsg("¡Hola! Soy el agente IA de Pelota Caliente. Pregúntame por partidos, clasificaciones, fichajes, tu Fantasy o la porra.", "bot");
 
+  /* Precalienta la Edge Function (isolate + datos) para que la primera
+     pregunta no pague el arranque en frío. */
+  var warmed = false;
+  function warm() {
+    if (warmed) return;
+    warmed = true;
+    fetch(ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ping: true }),
+    }).catch(function () { warmed = false; });
+  }
+  setTimeout(warm, 4000);
+
   function toggle(open) {
     panel.hidden = !open;
     btn.setAttribute("aria-expanded", open ? "true" : "false");
-    if (open) input.focus({ preventScroll: true });
+    if (open) { warm(); input.focus({ preventScroll: true }); }
   }
   btn.addEventListener("click", function () { toggle(panel.hidden); });
   panel.querySelector(".pc-ia-close").addEventListener("click", function () { toggle(false); btn.focus(); });
@@ -123,34 +137,76 @@
     if (!isRetry) addMsg(question, "user");
     var thinking = addMsg("Pensando…", "bot");
     var ctrl = ("AbortController" in window) ? new AbortController() : null;
-    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 35000) : null;
+    /* Timeout por inactividad: 20 s hasta el primer texto y 15 s entre
+       trozos; con streaming la respuesta se va pintando según llega. */
+    var timer = null;
+    function armTimer(ms) {
+      if (!ctrl) return;
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(function () { ctrl.abort(); }, ms);
+    }
+    armTimer(20000);
+    function finish(answer, ok) {
+      thinking.textContent = answer;
+      if (ok) {
+        history.push({ role: "user", content: question }, { role: "assistant", content: answer.slice(0, 600) });
+        history = history.slice(-8);
+      } else {
+        addRetry(thinking, question);
+      }
+    }
     fetch(ENDPOINT, {
       method: "POST",
       signal: ctrl ? ctrl.signal : undefined,
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         question: question,
-        history: history.slice(-6),
+        history: history.slice(-4),
         page: location.pathname.split("/").pop() || "index.html",
+        stream: true,
       }),
     })
-      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
-      .then(function (res) {
-        var answer = res.ok && res.d.answer ? cleanAnswer(res.d.answer)
-          : (res.d && res.d.error) || "El agente no ha podido responder ahora.";
-        thinking.textContent = answer;
-        if (res.ok) {
-          history.push({ role: "user", content: question }, { role: "assistant", content: answer.slice(0, 600) });
-          history = history.slice(-12);
-        } else {
-          addRetry(thinking, question);
+      .then(function (r) {
+        var ctype = r.headers.get("content-type") || "";
+        if (!r.ok || ctype.indexOf("text/event-stream") < 0 || !r.body || !r.body.getReader) {
+          return r.json().then(function (d) {
+            finish(r.ok && d.answer ? cleanAnswer(d.answer)
+              : (d && d.error) || "El agente no ha podido responder ahora.", r.ok && !!d.answer);
+          });
         }
+        var reader = r.body.getReader();
+        var dec = new TextDecoder();
+        var buf = "", text = "";
+        function pump() {
+          return reader.read().then(function (res) {
+            if (res.done) {
+              finish(text ? cleanAnswer(text) : "El agente no ha podido responder ahora.", !!text);
+              return;
+            }
+            armTimer(15000);
+            buf += dec.decode(res.value, { stream: true });
+            var lines = buf.split("\n");
+            buf = lines.pop();
+            lines.forEach(function (line) {
+              if (line.indexOf("data:") !== 0) return;
+              try {
+                var j = JSON.parse(line.slice(5).trim());
+                if (j.t) {
+                  text += j.t;
+                  thinking.textContent = cleanAnswer(text);
+                  msgs.scrollTop = msgs.scrollHeight;
+                }
+              } catch (e) { /* línea parcial */ }
+            });
+            return pump();
+          });
+        }
+        return pump();
       })
       .catch(function (err) {
-        thinking.textContent = err && err.name === "AbortError"
+        finish(err && err.name === "AbortError"
           ? "El agente está tardando demasiado. Inténtalo otra vez."
-          : "Sin conexión con el agente. Revisa tu red e inténtalo otra vez.";
-        addRetry(thinking, question);
+          : "Sin conexión con el agente. Revisa tu red e inténtalo otra vez.", false);
       })
       .finally(function () {
         if (timer) clearTimeout(timer);
