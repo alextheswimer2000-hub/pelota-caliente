@@ -189,6 +189,38 @@ def _tablas_clasificacion(html,equipos):
    tablas.append(filas)
  return tablas
 
+# Alias cerrados RFEF: nombre en la tabla (Wikipedia/BDFutbol) ->
+# nombre del club en career_clubs, para que clasificaciones.html y
+# equipo.html enlacen la ficha de los 130 clubes. Verificado contra
+# Supabase el 2026-12-19: enlazaban 126/130; faltaban Barça Atlètic,
+# C. A. Osasuna Promesas, U. D. Logroñés "B" y Atlético Albacete.
+# Sin matching difuso: SD Logroñés != UD Logroñés.
+ALIAS_RFEF={
+ "Barça Atlètic":"Barcelona Atlètic",
+ "C. A. Osasuna Promesas":"Osasuna B",
+ 'U. D. Logroñés "B"':"UD Logroñés B",
+ "Atlético Albacete":"Albacete B",
+ # Nombres cortos BDFutbol -> club semilla (misma lista que
+ # sincronizar_bdfutbol.RFEF_CLUB_ALIASES).
+ "Lugo":"CD Lugo","Bilbao Athletic":"Athletic Club 'B'",
+ "Avilés Industrial":"Real Avilés Industrial","Mérida AD":"AD Mérida",
+ "Real Unión":"Real Unión Club","Mirandés":"CD Mirandés",
+ "Pontevedra":"Pontevedra CF","Ponferradina":"SD Ponferradina",
+ "Racing de Ferrol":"Racing Club Ferrol","Barakaldo":"Barakaldo CF",
+ "Cultural Leonesa":"CyD Leonesa","Zamora":"Zamora CF",
+ "Cacereño":"CP Cacereño","Unionistas de Salamanca":"Unionistas de Salamanca CF",
+ "Deportivo Fabril":"RC Deportivo Fabril","Arenas de Getxo":"Arenas Club",
+ "Zaragoza":"Real Zaragoza","Alcorcón":"AD Alcorcón",
+ "Villarreal B":"Villarreal CF 'B'","Murcia":"Real Murcia CF",
+ "Hércules":"Hércules de Alicante CF","Antequera":"Antequera CCF",
+ "Jaén":"Real Jaén CF","Sant Andreu":"UE Sant Andreu",
+ "Huesca":"SD Huesca","Europa":"CE Europa","Algeciras":"Algeciras CF",
+ "Teruel":"CD Teruel","Rayo Majadahonda":"CF Rayo Majadahonda",
+ "Juventud de Torremolinos":"Juventud de Torremolinos CF",
+}
+def _canonico_rfef(nombre):
+ return ALIAS_RFEF.get(str(nombre or "").strip(),str(nombre or "").strip())
+
 def _clave_club(nombre):
  texto=unicodedata.normalize("NFKD",str(nombre or "").lower())
  texto="".join(c for c in texto if not unicodedata.combining(c))
@@ -198,8 +230,10 @@ def _clave_club(nombre):
 
 def _emparejar(nombre,existentes):
  clave=_clave_club(nombre)
+ canonico=_clave_club(_canonico_rfef(nombre))
  for fila in existentes:
-  if _clave_club(fila.get("club_name"))==clave: return fila
+  if _clave_club(fila.get("club_name")) in (clave,canonico): return fila
+  if _clave_club(fila.get("club_short_name")) in (clave,canonico): return fila
  candidatos=[f for f in existentes
   if set(_clave_club(f.get("club_name")))<=set(clave) or set(clave)<=set(_clave_club(f.get("club_name")))]
  return candidatos[0] if len(candidatos)==1 else None
@@ -278,7 +312,11 @@ def _publicar_grupo_rfef(slug,nombre_comp,filas,temporada,ahora):
      "position":fila["position"],
      # Nombre/escudo previos si el club ya existía: no romper fichas ni logos.
      "club_name":nombre_final,
-     "club_short_name":(previa or {}).get("club_short_name"),
+     # Nombre canónico en career_clubs si hay alias: es la llave que
+     # usa clasificaciones.html para enlazar la ficha del club.
+     "club_short_name":(_canonico_rfef(fila["club_name"])
+       if _canonico_rfef(fila["club_name"])!=fila["club_name"]
+       else (previa or {}).get("club_short_name")),
      "provider_club_id":(previa or {}).get("provider_club_id"),
      "logo_url":(previa or {}).get("logo_url"),
      "played":fila["played"],"won":fila["won"],"drawn":fila["drawn"],

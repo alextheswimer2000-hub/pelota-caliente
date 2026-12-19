@@ -5,7 +5,13 @@ Pipeline (cada 15 min desde GitHub Actions):
   Cloudflare AI 2-3 frases originales en español.
 - Solo publica si valida longitud, cierre de frase, que no haya copia
   literal (8 palabras seguidas del original) y que toda cifra del
-  resumen aparezca en el titular o en el texto original.
+  resumen aparezca en el titular o en el texto original, también
+  cuando la cifra va escrita en palabras («tres goles», «thirty»)
+  en cualquiera de los dos textos.
+- Segunda pasada: si tras escanear los pendientes no se completa la
+  cuota, se reintentan en la misma ejecución los artículos que
+  fallaron validación o salieron no publicables, con instrucción
+  guiada por el motivo, antes de darlos por descartados.
 - Escanea pendientes hasta completar la cuota de resúmenes de la
   ejecución (no un lote fijo que se desperdicia con medios que bloquean),
   con memoria de fallos y espera por URL para no atascarse siempre en
@@ -214,7 +220,113 @@ def hay_copia_literal(resumen, original, n=8):
     return False
 
 
+# Cifras escritas en palabras (español e inglés, porque el original
+# puede venir en inglés y el resumen siempre va en español). Se excluyen
+# «un/una» (artículos) para no rechazar resúmenes por gramática.
+_UNIDADES = {
+    "cero": 0, "uno": 1, "dos": 2, "tres": 3, "cuatro": 4, "cinco": 5,
+    "seis": 6, "siete": 7, "ocho": 8, "nueve": 9, "diez": 10,
+    "once": 11, "doce": 12, "trece": 13, "catorce": 14, "quince": 15,
+    "dieciseis": 16, "diecisiete": 17, "dieciocho": 18, "diecinueve": 19,
+    "veinte": 20, "veintiuno": 21, "veintidos": 22, "veintitres": 23,
+    "veinticuatro": 24, "veinticinco": 25, "veintiseis": 26,
+    "veintisiete": 27, "veintiocho": 28, "veintinueve": 29,
+    "zero": 0, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5,
+    "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10,
+    "eleven": 11, "twelve": 12, "thirteen": 13, "fourteen": 14,
+    "fifteen": 15, "sixteen": 16, "seventeen": 17, "eighteen": 18,
+    "nineteen": 19, "twenty": 20,
+}
+_DECENAS = {
+    "treinta": 30, "cuarenta": 40, "cincuenta": 50, "sesenta": 60,
+    "setenta": 70, "ochenta": 80, "noventa": 90,
+    "thirty": 30, "forty": 40, "fifty": 50, "sixty": 60,
+    "seventy": 70, "eighty": 80, "ninety": 90,
+}
+_CENTENAS = {
+    "cien": 100, "ciento": 100, "doscientos": 200, "trescientos": 300,
+    "cuatrocientos": 400, "quinientos": 500, "seiscientos": 600,
+    "setecientos": 700, "ochocientos": 800, "novecientos": 900,
+    "hundred": 100,
+}
+_MULTIPLICADORES = {"mil": 1000, "thousand": 1000,
+                    "millon": 1000000, "millones": 1000000,
+                    "million": 1000000, "millions": 1000000}
+# Ordinales y colectivos deportivos frecuentes: cuentan como cifra.
+_ORDINALES = {
+    "primero": 1, "primera": 1, "segundo": 2, "segunda": 2,
+    "tercero": 3, "tercera": 3, "cuarto": 4, "cuarta": 4,
+    "quinto": 5, "quinta": 5, "sexto": 6, "sexta": 6,
+    "septimo": 7, "septima": 7, "octavo": 8, "octava": 8,
+    "noveno": 9, "novena": 9, "decimo": 10, "decima": 10,
+    "first": 1, "second": 2, "third": 3, "fourth": 4, "fifth": 5,
+    "doblete": 2, "triplete": 3, "brace": 2,
+}
+
+
+def _cifras_en_palabras(texto):
+    """Valores numéricos escritos en palabras, con compuestos.
+
+    «treinta y cinco» -> 35, «ciento veinte mil» -> 120000,
+    «thirty-five» -> 35. Solo se aceptan secuencias bien formadas:
+    una palabra suelta de decena/centena también cuenta («treinta»).
+    """
+    palabras = _palabras(texto)
+    valores = set()
+    i = 0
+    while i < len(palabras):
+        palabra = palabras[i]
+        if palabra in _ORDINALES:
+            valores.add(str(_ORDINALES[palabra]))
+            i += 1
+            continue
+        if palabra not in _UNIDADES and palabra not in _DECENAS \
+                and palabra not in _CENTENAS and palabra not in _MULTIPLICADORES:
+            i += 1
+            continue
+        total = 0
+        actual = 0
+        consumidas = 0
+        j = i
+        while j < len(palabras):
+            w = palabras[j]
+            if w in _CENTENAS:
+                actual = (actual or 1) * _CENTENAS[w] if w == "hundred" \
+                    else actual + _CENTENAS[w]
+            elif w in _DECENAS:
+                actual += _DECENAS[w]
+            elif w in _UNIDADES:
+                actual += _UNIDADES[w]
+            elif w in _MULTIPLICADORES:
+                total += (actual or 1) * _MULTIPLICADORES[w]
+                actual = 0
+            elif w in ("y", "and") and consumidas and j + 1 < len(palabras) \
+                    and palabras[j + 1] in _UNIDADES:
+                j += 1
+                continue
+            else:
+                break
+            consumidas += 1
+            j += 1
+        if consumidas:
+            valores.add(str(total + actual))
+            i = j
+        else:
+            i += 1
+    return valores
+
+
 def _cifras(texto):
+    # «35 millones» / «120 mil»: el multiplicador en palabra se aplica
+    # a la cifra, para que case con «treinta y cinco millones».
+    def _aplicar(match):
+        bruto, palabra = match.group(1), _palabras(match.group(2))[0]
+        valor = float(bruto.replace(".", "").replace(",", "."))
+        return str(int(valor * _MULTIPLICADORES[palabra]))
+
+    texto = re.sub(
+        r"(\d+(?:[.,]\d+)*)\s+(millones|millon|mil|millions|million|thousand)\b",
+        _aplicar, texto or "", flags=re.IGNORECASE)
     cifras = set()
     for bruto in re.findall(r"\d+(?:[.,]\d+)*", texto or ""):
         valor = bruto.replace(".", "").replace(",", ".")
@@ -223,7 +335,7 @@ def _cifras(texto):
         except ValueError:
             continue
         cifras.add(str(int(numero)) if numero == int(numero) else str(numero))
-    return cifras
+    return cifras | _cifras_en_palabras(texto)
 
 
 def validar_resumen(texto, titulo, original):
@@ -393,14 +505,10 @@ def main():
         }
 
     pendientes_por_enlace = {}
-    no_resumibles = Counter()
     for noticia in noticias:
-        if noticia.get("resumen_propio"):
+        if noticia.get("resumen_propio") or motivo_no_resumible(noticia):
             continue
-        motivo = motivo_no_resumible(noticia)
-        if motivo:
-            no_resumibles[motivo] += 1
-        elif noticia["enlace"] not in pendientes_por_enlace:
+        if noticia["enlace"] not in pendientes_por_enlace:
             pendientes_por_enlace[noticia["enlace"]] = noticia
     pendientes = sorted(
         pendientes_por_enlace.values(),
@@ -410,7 +518,10 @@ def main():
     generados = 0
     revisados = 0
     descartes = Counter()
+    en_espera_omitidos = 0
+    segunda_pasada = {"revisados": 0, "generados": 0}
     cuota_agotada = False
+    originales = {}  # url -> texto, para no releer la fuente en la 2ª pasada
 
     def guardar():
         registro["resumenes"] = registro.get("resumenes", [])[-1500:]
@@ -419,104 +530,168 @@ def main():
             "revisados": revisados,
             "generados": generados,
             "descartes": dict(descartes),
+            "en_espera_omitidos": en_espera_omitidos,
+            "segunda_pasada": dict(segunda_pasada),
         }
         _guardar_json("resumenes_editoriales.json", registro)
+        # Diagnóstico recalculado siempre desde el estado actual, para
+        # que total = con_resumen + pendientes_resumibles +
+        # no_resumibles en cualquier guardado intermedio o final.
         con_resumen = sum(1 for n in noticias if n.get("resumen_propio"))
+        no_resumibles = Counter(
+            motivo for n in noticias if not n.get("resumen_propio")
+            for motivo in [motivo_no_resumible(n)] if motivo)
+        pendientes_resumibles = sum(
+            1 for n in noticias
+            if not n.get("resumen_propio") and not motivo_no_resumible(n))
         datos["total_con_resumen_propio"] = con_resumen
         datos["pendientes_de_resumen"] = len(noticias) - con_resumen
+        datos["pendientes_resumibles_auto"] = pendientes_resumibles
+        denominador = con_resumen + pendientes_resumibles
         datos["diagnostico_resumenes"] = {
             "actualizado": datetime.now(timezone.utc).isoformat(),
             "total": len(noticias),
             "con_resumen_propio": con_resumen,
-            "pendientes_resumibles": sum(
-                1 for n in noticias
-                if not n.get("resumen_propio") and not motivo_no_resumible(n)
-            ),
+            "pendientes_total": len(noticias) - con_resumen,
+            "pendientes_resumibles": pendientes_resumibles,
             "no_resumibles_auto": dict(no_resumibles),
+            "no_resumibles_total": sum(no_resumibles.values()),
+            "cobertura_sobre_resumibles_pct": (
+                round(100 * con_resumen / denominador, 1) if denominador else None),
             "ultima_ejecucion": progreso["ultima_ejecucion"],
         }
         _guardar_json("noticias.json", datos)
 
-    for noticia in pendientes:
-        if generados >= MAX_RESUMENES_POR_EJECUCION:
-            break
-        if revisados >= MAX_ARTICULOS_A_REVISAR:
-            break
-        if time.monotonic() - inicio > MAX_SEGUNDOS_EJECUCION:
-            print("Presupuesto de tiempo alcanzado; se continúa en la siguiente ejecución.")
-            break
+    EXTRA_POR_MOTIVO = {
+        "longitud": "IMPORTANTE: el resumen debe tener entre 150 y 380 caracteres.",
+        "copia_literal": "IMPORTANTE: no reproduzcas ninguna frase del texto; reescribe por completo.",
+        "cifras_sin_respaldo": (
+            "IMPORTANTE: no incluyas ninguna cifra, ni en dígitos ni en "
+            "palabras, que no aparezca en el titular o en el texto."),
+        "sin_cierre": "IMPORTANTE: termina con punto.",
+        "sin_respuesta": "IMPORTANTE: devuelve el resumen en 2 o 3 frases completas.",
+        "no_publicable": (
+            "IMPORTANTE: si el texto contiene hechos concretos suficientes, "
+            "resúmelos sin añadir nada; solo responde NO_PUBLICABLE si de "
+            "verdad no hay hechos contrastables."),
+    }
+
+    def intentar(noticia, extra="", es_segunda=False):
+        """Un artículo. Devuelve (estado, motivo) con estado en
+        generado/reintentable/descartado/cuota. Solo registra el fallo
+        (y su espera) cuando ya no habrá otra pasada en esta ejecución."""
+        nonlocal generados, revisados, cuota_agotada
         url = noticia["enlace"]
-        if en_espera(url):
-            descartes["en_espera"] += 1
-            continue
-        revisados += 1
         titulo = (noticia.get("titulo") or "").strip()
         medio = (noticia.get("medio") or "").strip()
+        revisados += 1
+        if es_segunda:
+            segunda_pasada["revisados"] += 1
         progreso["ultima_url_revisada"] = url
+        if url in originales:
+            original = originales[url]
+        else:
+            try:
+                original, detalle = obtener_texto_original(url)
+            except requests.HTTPError as error:
+                codigo = error.response.status_code if error.response is not None else "HTTP"
+                print(f"Fuente no disponible ({codigo}): {titulo}")
+                registrar_fallo(url, "http_fuente")
+                return "descartado", "http_fuente"
+            except requests.RequestException as error:
+                print(f"No se pudo leer la fuente {titulo}: {str(error)[:160]}")
+                registrar_fallo(url, "error")
+                return "descartado", "error_fuente"
+            if len(original) < MIN_TEXTO_ORIGINAL:
+                print(f"Sin texto original suficiente: {titulo} ({detalle})")
+                registrar_fallo(url, "sin_texto")
+                return "descartado", "sin_texto"
+            originales[url] = original
+        resumen, motivo = "", ""
         try:
-            original, detalle = obtener_texto_original(url)
-        except requests.HTTPError as error:
-            codigo = error.response.status_code if error.response is not None else "HTTP"
-            print(f"Fuente no disponible ({codigo}): {titulo}")
-            descartes["http_fuente"] += 1
-            registrar_fallo(url, "http_fuente")
-            continue
-        except requests.RequestException as error:
-            print(f"No se pudo leer la fuente {titulo}: {str(error)[:160]}")
-            descartes["error_fuente"] += 1
-            registrar_fallo(url, "error")
-            continue
-        if len(original) < MIN_TEXTO_ORIGINAL:
-            print(f"Sin texto original suficiente: {titulo} ({detalle})")
-            descartes["sin_texto"] += 1
-            registrar_fallo(url, "sin_texto")
-            continue
-        try:
-            resumen, motivo_ia = generar_resumen(titulo, medio, url, original)
-            if resumen:
-                ok, motivo = validar_resumen(resumen, titulo, original)
-                if not ok:
-                    extra = {
-                        "longitud": "IMPORTANTE: el resumen debe tener entre 150 y 380 caracteres.",
-                        "copia_literal": "IMPORTANTE: no reproduzcas ninguna frase del texto; reescribe por completo.",
-                        "cifras_sin_respaldo": "IMPORTANTE: no incluyas ninguna cifra que no aparezca en el texto.",
-                        "sin_cierre": "IMPORTANTE: termina con punto.",
-                    }.get(motivo, "")
-                    resumen, motivo_ia = generar_resumen(titulo, medio, url, original, extra)
-                    if resumen:
-                        ok, motivo = validar_resumen(resumen, titulo, original)
-                    if not resumen or not ok:
-                        print(f"Resumen descartado ({motivo or motivo_ia}): {titulo}")
-                        descartes[motivo or motivo_ia or "validacion"] += 1
-                        registrar_fallo(url, "validacion")
-                        continue
-            if not resumen:
-                print(f"No publicable ({motivo_ia}): {titulo}")
-                descartes[motivo_ia or "no_publicable"] += 1
-                registrar_fallo(url, "no_publicable" if motivo_ia == "no_publicable" else "error")
-                continue
+            for intento in range(2):
+                resumen, motivo_ia = generar_resumen(
+                    titulo, medio, url, original, extra if intento == 0 else
+                    EXTRA_POR_MOTIVO.get(motivo, ""))
+                if resumen:
+                    ok, motivo = validar_resumen(resumen, titulo, original)
+                    if ok:
+                        break
+                    resumen = ""
+                else:
+                    motivo = motivo_ia or "sin_respuesta"
+                    if motivo == "no_publicable":
+                        break  # a la segunda pasada, no insistir al momento
         except CuotaIA:
             print("Cuota temporal de IA alcanzada; se continuará en la siguiente ejecución.")
             cuota_agotada = True
-            break
+            return "cuota", "cuota_ia"
         except (requests.RequestException, ValueError, KeyError) as error:
             print(f"IA no disponible para {titulo}: {str(error)[:180]}")
-            descartes["error_ia"] += 1
             registrar_fallo(url, "error")
-            continue
-
+            return "descartado", "error_ia"
+        if not resumen:
+            if not es_segunda:
+                return "reintentable", motivo or "validacion"
+            print(f"Resumen descartado en segunda pasada ({motivo}): {titulo}")
+            registrar_fallo(url, "no_publicable" if motivo == "no_publicable"
+                            else "validacion" if motivo in EXTRA_POR_MOTIVO
+                            and motivo != "sin_respuesta" else "error")
+            return "descartado", motivo or "validacion"
         registro.setdefault("resumenes", []).append(
-            {"enlace": url, "resumen_propio": resumen}
-        )
+            {"enlace": url, "resumen_propio": resumen})
         aprobados[url] = resumen
         fallos.pop(url, None)
         for otra in noticias:
             if otra.get("enlace") == url:
                 otra["resumen_propio"] = resumen
         generados += 1
+        if es_segunda:
+            segunda_pasada["generados"] += 1
         print(f"Resumen propio generado: {titulo}")
         guardar()
         time.sleep(0.5)
+        return "generado", ""
+
+    def presupuesto_agotado():
+        if generados >= MAX_RESUMENES_POR_EJECUCION:
+            return True
+        if revisados >= MAX_ARTICULOS_A_REVISAR:
+            return True
+        if time.monotonic() - inicio > MAX_SEGUNDOS_EJECUCION:
+            print("Presupuesto de tiempo alcanzado; se continúa en la siguiente ejecución.")
+            return True
+        return False
+
+    reintentables = []
+    for noticia in pendientes:
+        if cuota_agotada or presupuesto_agotado():
+            break
+        if en_espera(noticia["enlace"]):
+            en_espera_omitidos += 1
+            continue
+        estado, motivo = intentar(noticia)
+        if estado == "reintentable":
+            reintentables.append((noticia, motivo))
+        elif estado == "descartado":
+            descartes[motivo] += 1
+
+    # Segunda pasada: con la cuota aún sin completar, reintentar los
+    # que fallaron validación/no publicable con instrucción guiada,
+    # en vez de dejarlos esperando horas por un solo intento malo.
+    for noticia, motivo in reintentables:
+        if cuota_agotada or presupuesto_agotado():
+            # Sin presupuesto para la segunda pasada: registrar el
+            # fallo de la primera para que conste la espera.
+            registrar_fallo(noticia["enlace"],
+                            "no_publicable" if motivo == "no_publicable"
+                            else "validacion")
+            descartes[motivo] += 1
+            continue
+        estado, motivo_final = intentar(
+            noticia, EXTRA_POR_MOTIVO.get(motivo, ""), es_segunda=True)
+        if estado == "descartado":
+            descartes[motivo_final] += 1
 
     vigentes = {n["enlace"] for n in noticias if not n.get("resumen_propio")}
     progreso["fallos"] = {
@@ -527,7 +702,8 @@ def main():
     print(f"Resúmenes propios nuevos en esta ejecución: {generados}")
     print(f"Descartes: {dict(descartes)}")
     print(f"Pendientes resumibles al comenzar: {len(pendientes)}; "
-          f"no resumibles automáticos: {sum(no_resumibles.values())} {dict(no_resumibles)}")
+          f"en espera omitidos: {en_espera_omitidos}; "
+          f"segunda pasada: {segunda_pasada}")
     if cuota_agotada:
         print("Ejecución detenida por cuota de IA (sin gastar más llamadas).")
 

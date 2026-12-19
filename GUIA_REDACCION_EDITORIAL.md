@@ -68,3 +68,31 @@ Publicar resúmenes propios de 2–3 frases, redactados en español y basados en
 - El recolector deduplica tras resolver Google News (enlace canónico
   sin parámetros de seguimiento y titular sin sufijo del medio): el
   mismo artículo ya no entra dos veces dejando una copia sin resumen.
+
+## Pipeline v3 (2026-12-19, tanda A contenido/RFEF)
+
+- **Cifras en palabras**: la validación ya no solo mira dígitos.
+  «Tres goles», «treinta y cinco millones», «thirty-five», ordinales
+  («segundo») y colectivos («doblete») cuentan como cifra y deben
+  estar respaldados por el titular o el texto original, en dígitos o
+  en palabras y en español o inglés. «Un/una» no cuenta (artículo).
+- **Segunda pasada**: si tras escanear los pendientes no se completa
+  la cuota de la ejecución, los artículos que fallaron validación o
+  salieron no publicables se reintentan en la misma ejecución con
+  instrucción guiada por el motivo, sin releer la fuente. Solo si la
+  segunda pasada también falla se registra la espera por URL.
+- **Diagnóstico coherente**: `actualizar_noticias.py` y
+  `generar_resumenes_ia.py` usan el mismo filtro de no resumibles y
+  la misma forma de `diagnostico_resumenes`, de modo que siempre
+  cuadra: total = con resumen propio + pendientes resumibles +
+  no resumibles automáticos. Incluye `cobertura_sobre_resumibles_pct`
+  y el detalle de la segunda pasada en `ultima_ejecucion`. El
+  recolector ya no borra el diagnóstico ni la última ejecución.
+- **Alias RFEF 130/130**: las tablas Primera/Segunda RFEF enlazan la
+  ficha de los 130 clubes. Faltaban Barça Atlètic, C. A. Osasuna
+  Promesas, U. D. Logroñés "B" y Atlético Albacete (126/130); la
+  lista cerrada de alias vive en `clasificaciones.html`,
+  `equipo.html` y `sincronizar_clasificaciones.py` (que además
+  publica el nombre canónico en `club_short_name`). Sin matching
+  difuso: SD Logroñés y UD Logroñés siguen siendo clubes distintos.
+  La página de clasificaciones muestra «N/N con ficha enlazada».
