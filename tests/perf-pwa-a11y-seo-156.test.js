@@ -1,4 +1,4 @@
-/* Tanda rendimiento/PWA/accesibilidad/SEO tras PR #155 (SW v43):
+/* Tanda rendimiento/PWA/accesibilidad/SEO tras PR #155 (SW v44):
    - Imagenes cross-origin (fotos/escudos) en cache propia solo con
      copia CORS real; host sin CORS: peticion original y no se
      reintenta el CORS en cada foto. Supabase nunca se intercepta
@@ -16,7 +16,7 @@ const read = (name) => fs.readFileSync(name, "utf8");
 
 const sw = read("sw.js");
 assert(Number((sw.match(/CACHE_NAME = "pelota-caliente-v(\d+)"/) || [])[1]) >= 43,
-  "SW v43 o posterior");
+  "SW v44 o posterior");
 assert(sw.includes('IMG_CACHE = "pelota-caliente-img-v1"'), "cache de imagenes propia");
 assert(sw.includes('request.destination === "image"'), "solo imagenes cross-origin");
 assert(sw.includes('!url.hostname.endsWith(".supabase.co")'),
@@ -162,7 +162,7 @@ async function checkServiceWorker() {
   assert.strictEqual(r.responded, null, "contador de visitas sin interceptar");
 
   /* 4) Marcadores sigue network-first: con copia en cache, la red manda. */
-  const main = await sandbox.caches.open("pelota-caliente-v43");
+  const main = await sandbox.caches.open("pelota-caliente-v44");
   await main.put("https://example.test/pelota-caliente/datos_marcadores.json",
     new Response('{"partidos":["viejo"]}', { status: 200 }));
   r = fire(req("https://example.test/pelota-caliente/datos_marcadores.json",

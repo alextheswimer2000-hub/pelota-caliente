@@ -1,4 +1,4 @@
-const CACHE_NAME = "pelota-caliente-v43";
+const CACHE_NAME = "pelota-caliente-v44";
 /* Precache minimo: solo la portada y lo imprescindible para abrirla sin red.
    El resto de paginas se guarda en cache al visitarlas (navegacion network-first),
    para no descargar juegos enteros en la primera visita desde el movil. */
@@ -95,7 +95,7 @@ async function cdnResponse(event, request, staleWhileRevalidate) {
      original, con su modo y credenciales, como antes de la v40. */
   return fetch(request);
 }
-/* Imagenes de terceros (fotos de noticias y escudos): hasta la v42 el
+/* Imagenes de terceros (fotos de noticias y escudos): hasta la v43 el
    SW las dejaba pasar y cada visita dependia solo de la cache HTTP,
    que el movil expulsa con facilidad. Se cachean SOLO si el host
    responde CORS (copia legible, sin relleno de cuota opaco): se pide
