@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101116"><link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://dhqyayfjthubyauxfndv.supabase.co" crossorigin><link rel="preconnect" href="https://crests.football-data.org" crossorigin>
+<title>Estadísticas | Pelota Caliente</title><meta name="description" content="Marcadores en directo, clasificaciones, estadísticas de equipos y jugadores y últimas noticias de fichajes. Pulsa un equipo para ver su ficha completa.">
+<link rel="canonical" href="https://alextheswimer2000-hub.github.io/pelota-caliente/estadisticas.html">
+<style>
+:root{color-scheme:dark;--bg:#090c12;--line:#303b4e;--red:#f0444f;--gold:#e8b65b;--txt:#f7f5f0;--muted:#9ba6b7;--green:#50d6a0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#202638 0,transparent 55%),var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+button{font:inherit;cursor:pointer}a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:10;background:#090c12ed;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}.top{max-width:1000px;margin:auto;padding:15px 18px;display:flex;justify-content:space-between;align-items:center}.brand{font-size:21px;font-weight:1000;letter-spacing:-1px}.brand b{color:var(--red)}
+main{max-width:1000px;margin:auto;padding:20px 16px 90px}h1{font-size:clamp(26px,4vw,38px);letter-spacing:-1px;margin:4px 0 6px}.sub{color:#b5becc;font-size:12px;line-height:1.6;margin:0 0 16px}
+.tabs{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#101722;margin-bottom:16px}
+.tabs button{flex:1;background:transparent;border:0;color:#aeb9ca;padding:13px 4px;font-size:11px;font-weight:1000;letter-spacing:1px}
+.tabs button+button{border-left:1px solid #ffffff14}.tabs button.active{background:linear-gradient(180deg,#3a2c14,#241b0d);color:#ffd98a;box-shadow:inset 0 -3px 0 var(--gold)}
+.tabs .live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);margin-right:5px;animation:p 1.2s infinite}@keyframes p{50%{opacity:.25}}
+.card{border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#151d2b,#101620);overflow:hidden;margin-bottom:14px}
+.card h2{font-size:13px;letter-spacing:.6px;margin:0;padding:13px 16px;border-bottom:1px solid var(--line);background:#ffffff08;display:flex;justify-content:space-between;gap:10px}
+.card h2 a{color:var(--gold);font-size:10px}
+.row{display:grid;grid-template-columns:70px minmax(0,1fr);gap:12px;align-items:center;padding:11px 16px;border-bottom:1px solid #ffffff0b}.row:last-child{border-bottom:0}
+.pill{font-size:10px;font-weight:1000;letter-spacing:.8px;padding:4px 8px;border-radius:999px;background:#2a2113;color:#ffd98a;text-align:center;white-space:nowrap}
+.pill.live{background:var(--red);color:#fff}.pill.fin{background:#123528;color:#5fe3ae}
+.teams{display:grid;gap:8px;min-width:0}.club{display:flex;align-items:center;gap:11px;font-size:14px;font-weight:800;min-width:0}
+.club button{display:flex;align-items:center;gap:11px;flex:1;min-width:0;background:none;border:0;color:inherit;font:inherit;text-align:left;padding:0}
+.club button:hover span{color:#ffd98a;text-decoration:underline}
+.club img{width:32px;height:32px;object-fit:contain;flex:none}.club span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.club b{font-size:16px;min-width:24px;text-align:right}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:9px 10px;border-bottom:1px solid #ffffff0b;text-align:center}td.team{text-align:left;font-weight:800}
+td.team button{background:none;border:0;color:inherit;font:inherit;display:flex;align-items:center;gap:9px;padding:0}td.team img{width:26px;height:26px;object-fit:contain}
+.news a{display:block;padding:12px 16px;border-bottom:1px solid #ffffff0b;font-size:13px;line-height:1.5}.news a:hover{color:#ffd98a}.news small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.empty{padding:22px;color:var(--muted);text-align:center;font-size:12px}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.links a{border:1px solid var(--line);border-radius:12px;padding:16px;background:#121925;font-weight:900;font-size:13px}.links a small{display:block;color:var(--muted);font-weight:600;margin-top:5px;line-height:1.5}
+[hidden]{display:none!important}
+</style><link rel="stylesheet" href="./navegacion.css"><link rel="stylesheet" href="./barra-inferior.css"></head>
+<body>
+<header><div class="top"><a class="brand" href="./index.html">PELOTA <b>CALIENTE</b></a><a href="./marcadores.html" style="color:var(--gold);font-size:10px;font-weight:900">MARCADORES →</a></div></header>
+<main id="contenido">
+<h1>Estadísticas</h1><p class="sub">Directo, clasificaciones y fichajes en un sitio. Pulsa cualquier equipo para abrir sus estadísticas completas y su plantilla.</p>
+<nav class="tabs" aria-label="Secciones de estadísticas">
+<button type="button" data-tab="directo" class="active"><span class="live-dot"></span>DIRECTO</button>
+<button type="button" data-tab="stats">ESTADÍSTICAS</button>
+<button type="button" data-tab="fichajes">FICHAJES</button>
+</nav>
+<section id="tab-directo"><div class="card"><h2>⚽ MARCADORES DE HOY <a href="./marcadores.html">VER TODOS →</a></h2><div id="liveList"><div class="empty">Cargando partidos…</div></div></div></section>
+<section id="tab-stats" hidden>
+<div class="links">
+<a href="./clasificaciones.html">🏆 Clasificaciones<small>Todas las ligas, posición a posición</small></a>
+<a href="./estadisticas-jugadores.html">👟 Estadísticas de jugadores<small>Goles, asistencias y rendimiento</small></a>
+<a href="./equipos.html">🛡️ Equipos<small>Busca un club y abre su ficha completa</small></a>
+</div>
+<div class="card"><h2>🇪🇸 LALIGA · CLASIFICACIÓN <a href="./clasificaciones.html">COMPLETA →</a></h2><div id="tableWrap"><div class="empty">Cargando clasificación…</div></div></div>
+</section>
+<section id="tab-fichajes" hidden><div class="card"><h2>🔁 ÚLTIMOS FICHAJES Y MERCADO</h2><div class="news" id="newsList"><div class="empty">Cargando fichajes…</div></div></div></section>
+<p class="sub" id="sourceNote"></p>
+</main>
+<nav id="pcSiteNav" aria-label="Navegación principal"><a href="./index.html" data-pc="index.html"><b>⌂</b>INICIO</a><a href="./marcadores.html" data-pc="marcadores.html"><b>⚽</b>MARCADORES</a><a href="./estadisticas.html" data-pc="estadisticas.html"><b>▤</b>ESTADÍSTICAS</a><a href="./juegos.html" data-pc="juegos.html"><b>🎮</b>JUEGOS</a><a href="./modo-carrera.html" data-pc="modo-carrera.html"><b>🏆</b>CARRERA</a></nav>
+<script>
+(()=>{
+const KEY="sb_publishable_s1ArZIg0iegOt8P9fMtosQ_6mXC48ls";
+const $=id=>document.getElementById(id);
+const norm=s=>String(s||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/\b(fc|cf|rcd|rc|ca|cd|ud|sd|club|de|la|el)\b/g," ").replace(/[^a-z0-9]/g,"");
+const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!==undefined)n.textContent=x;return n};
+document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>{
+ document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("active",x===b));
+ ["directo","stats","fichajes"].forEach(t=>$("tab-"+t).hidden=t!==b.dataset.tab);
+}));
+const cache=new Map();
+async function openTeam(name){
+ const k=norm(name);
+ try{
+  if(!cache.has(k)){
+   const q=encodeURIComponent("%"+String(name).replace(/[%_,()]/g," ").trim()+"%");
+   const r=await fetch("https://dhqyayfjthubyauxfndv.supabase.co/rest/v1/career_clubs?select=id,name,short_name&active=eq.true&or=(name.ilike."+q+",short_name.ilike."+q+")&limit=8",{headers:{apikey:KEY,Authorization:"Bearer "+KEY}});
+   const rows=r.ok?await r.json():[];
+   const hit=(Array.isArray(rows)?rows:[]).find(t=>norm(t.name)===k||norm(t.short_name)===k)||(Array.isArray(rows)?rows[0]:null);
+   cache.set(k,hit?hit.id:null);
+  }
+  const id=cache.get(k);
+  if(id){location.href="./equipo.html?id="+encodeURIComponent(id);return}
+ }catch(_){}
+ alert("Todavía no tenemos la ficha completa de "+name+" en el catálogo.");
+}
+function clubRow(name,logo,score){
+ const c=el("div","club"),b=el("button");b.type="button";b.title="Estadísticas completas de "+name;
+ if(logo){const img=el("img");img.src=logo;img.alt="";img.loading="lazy";img.decoding="async";img.referrerPolicy="no-referrer";img.onerror=()=>img.remove();b.append(img)}
+ b.append(el("span","",name));b.addEventListener("click",()=>openTeam(name));
+ c.append(b,el("b","",score===null||score===undefined?"–":score));return c;
+}
+async function loadLive(){
+ const day=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Madrid",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+ let matches=[];
+ try{
+  const r=await fetch("https://dhqyayfjthubyauxfndv.supabase.co/functions/v1/live-scores?date="+day,{headers:{apikey:KEY,Accept:"application/json"}});
+  const d=r.ok?await r.json():{};matches=Array.isArray(d.fixtures)?d.fixtures:[];
+ }catch(_){}
+ if(!matches.length){
+  try{const r=await fetch("./datos_proximos.json");const d=r.ok?await r.json():{};
+   matches=(d.partidos||[]).filter(m=>String(m.fecha||"").slice(0,10)===day).map(m=>({home_team:m.local,away_team:m.visitante,home_logo:m.escudo_local,away_logo:m.escudo_visitante,home_score:m.goles_local,away_score:m.goles_visitante,status:m.estado,kickoff_utc:m.fecha,league_name:m.competicion}));
+  }catch(_){}
+ }
+ const live=m=>["LIVE","1H","2H","HT","INPLAY","IN_PLAY","PAUSED"].includes(String(m.status||"").toUpperCase());
+ const done=m=>["FT","AET","FINISHED"].includes(String(m.status||"").toUpperCase());
+ matches.sort((a,b)=>(live(b)-live(a))||String(a.kickoff_utc||a.date||"").localeCompare(String(b.kickoff_utc||b.date||"")));
+ const root=$("liveList");root.replaceChildren();
+ if(!matches.length){root.append(el("div","empty","No hay partidos registrados para hoy."));return}
+ matches.slice(0,30).forEach(m=>{
+  const row=el("div","row");
+  const pill=el("span","pill"+(live(m)?" live":done(m)?" fin":""),
+    live(m)?"LIVE"+(m.minute||m.elapsed?" "+(m.minute||m.elapsed)+"′":""):done(m)?"FIN":
+    new Date(m.kickoff_utc||m.date||"").toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Madrid"}));
+  const teams=el("div","teams");
+  teams.append(clubRow(m.home_team||m.local,m.home_logo||m.escudo_local,m.home_score??m.goles_local),
+               clubRow(m.away_team||m.visitante,m.away_logo||m.escudo_visitante,m.away_score??m.goles_visitante));
+  row.append(pill,teams);root.append(row);
+ });
+}
+async function loadTable(){
+ try{
+  const r=await fetch("./datos_clasificaciones.json");const d=r.ok?await r.json():{};
+  const rows=(d.clasificaciones||[]).filter(x=>/primera division|laliga/i.test(x.competicion||"")&&!/segunda/i.test(x.competicion||""))
+    .sort((a,b)=>a.posicion-b.posicion).slice(0,20);
+  const wrap=$("tableWrap");wrap.replaceChildren();
+  if(!rows.length){wrap.append(el("div","empty","Clasificación no disponible ahora mismo."));return}
+  const table=el("table"),head=el("tr");
+  ["#","Equipo","PJ","DG","Pts"].forEach(h=>head.append(el("th","",h)));table.append(head);
+  rows.forEach(x=>{
+   const tr=el("tr");tr.append(el("td","",x.posicion));
+   const td=el("td","team"),b=el("button");b.type="button";b.title="Estadísticas completas de "+x.equipo;
+   if(x.escudo){const img=el("img");img.src=x.escudo;img.alt="";img.loading="lazy";img.referrerPolicy="no-referrer";img.onerror=()=>img.remove();b.append(img)}
+   b.append(el("span","",x.equipo));b.addEventListener("click",()=>openTeam(x.equipo));td.append(b);tr.append(td);
+   tr.append(el("td","",x.jugados),el("td","",x.diferencia),el("td","",x.puntos));table.append(tr);
+  });
+  wrap.append(table);
+ }catch(_){$("tableWrap").replaceChildren(el("div","empty","No se ha podido cargar la clasificación."))}
+}
+async function loadNews(){
+ try{
+  const r=await fetch("./datos_fichajes.json");const d=r.ok?await r.json():{};
+  const root=$("newsList");root.replaceChildren();
+  const items=(d.noticias||[]).slice(0,25);
+  if(!items.length){root.append(el("div","empty","Sin noticias de fichajes ahora mismo."));return}
+  items.forEach(n=>{
+   const a=el("a");a.href=n.enlace||"#";a.target="_blank";a.rel="noopener noreferrer";
+   a.append(document.createTextNode(n.titulo||"Fichaje"));
+   a.append(el("small","",[n.medio,n.fecha?new Date(n.fecha).toLocaleString("es-ES",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Madrid"}):""].filter(Boolean).join(" · ")));
+   root.append(a);
+  });
+  if(d.ultima_actualizacion)$("sourceNote").textContent="Fichajes actualizados: "+new Date(d.ultima_actualizacion).toLocaleString("es-ES",{timeZone:"Europe/Madrid"})+" (hora peninsular).";
+ }catch(_){$("newsList").replaceChildren(el("div","empty","No se han podido cargar los fichajes."))}
+}
+loadLive();loadTable();loadNews();
+setInterval(()=>{if(!document.hidden)loadLive()},30000);
+})();
+</script>
+<script defer src="./cookie-consent.js"></script>
+<script defer src="./navegacion.js"></script>
+<script defer src="./cuenta.js"></script>
+</body></html>

@@ -4,7 +4,7 @@ const fs=require('fs'),path=require('path'),root=path.join(__dirname,'..');
 let f=0;const ok=(c,m)=>{if(!c){f++;console.error('FALLO:',m)}};
 const s=fs.readFileSync(path.join(root,'marcadores.html'),'utf8');
 ok(s.includes('EUROPEAN_LEAGUES')&&s.includes('if(famous===0)return [0,'),'orden: LaLiga primera');
-ok(s.includes('TUS FAVORITOS')&&s.includes('isFavMatch'),'favoritos destacados arriba');
+ok(s.includes('isFavMatch')&&s.includes('fav-star'),'favoritos destacados con estrella');
 ok(s.includes('"celtavigo","celta","extremadura"'),'favoritos por defecto Celta y Extremadura');
 ok(s.includes('crests.football-data.org/558.png'),'escudo real Celta');
 ok(s.includes('CD_Extremadura_logo.svg'),'escudo real CD Extremadura');
