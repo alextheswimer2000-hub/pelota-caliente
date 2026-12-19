@@ -2,7 +2,8 @@
 // Proveedor: Cloudflare Workers AI (el mismo de los resúmenes editoriales).
 // Secretos necesarios en Supabase (Edge Functions > Secrets):
 //   CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_API_TOKEN
-// Opcional: CLOUDFLARE_AI_MODEL (por defecto @cf/zai-org/glm-4.7-flash).
+// Opcional: CLOUDFLARE_AI_MODEL (por defecto @cf/meta/llama-3.1-8b-instruct-fast,
+// mucho más rápido que glm-4.7-flash con estos contextos; medido 2026-12-19).
 // Sin esos secretos responde 503 configured:false y el widget lo explica.
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
@@ -13,7 +14,7 @@ const ALLOWED_ORIGINS = new Set([
   "http://127.0.0.1:8000",
 ]);
 const SITE = "https://alextheswimer2000-hub.github.io/pelota-caliente";
-const MODEL = Deno.env.get("CLOUDFLARE_AI_MODEL") || "@cf/zai-org/glm-4.7-flash";
+const MODEL = Deno.env.get("CLOUDFLARE_AI_MODEL") || "@cf/meta/llama-3.1-8b-instruct-fast";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL") ?? "";
 let SECRET_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
@@ -50,12 +51,14 @@ async function digest(value: string) {
 // hoy en LaLiga" solo recibía los primeros partidos del día y el agente
 // citaba uno de cuatro. Ahora la agenda del día pedido (y de la
 // competición pedida) entra entera, con su recuento, antes que el resto.
-let cache: { at: number; docs: { name: string; items: string[] }[]; matches: Match[]; standings: Standing[] } | null = null;
+type Doc = { name: string; items: { raw: string; low: string }[] };
+let cache: { at: number; docs: Doc[]; matches: Match[]; standings: Standing[] } | null = null;
+let refreshing = false;
 const DATA_FILES = ["datos_clasificaciones.json", "resumenes_editoriales.json", "datos_fichajes.json"];
 const MATCH_FILES = ["datos_marcadores.json", "datos_deportivos.json", "datos_proximos.json"];
 
 type Match = {
-  id: string; competition: string; kickoff: Date; status: string;
+  id: string; competition: string; kickoff: Date; day: string; status: string;
   home: string; away: string; homeGoals: number | null; awayGoals: number | null;
 };
 
@@ -110,13 +113,26 @@ function collectItems(value: unknown, out: string[], depth = 0) {
 
 async function fetchJson(name: string): Promise<any | null> {
   try {
-    const r = await fetch(`${SITE}/${name}`, { signal: AbortSignal.timeout(8000) });
+    const r = await fetch(`${SITE}/${name}`, { signal: AbortSignal.timeout(4000) });
     return r.ok ? await r.json() : null;
   } catch { return null; }
 }
 
-async function loadSite() {
+async function loadSite(): Promise<NonNullable<typeof cache>> {
+  // Fresco 10 min; hasta 60 min se sirve al instante y se refresca en
+  // segundo plano (antes, cada 10 min una pregunta pagaba los 6 JSON).
   if (cache && Date.now() - cache.at < 10 * 60 * 1000) return cache;
+  if (cache && Date.now() - cache.at < 60 * 60 * 1000) {
+    if (!refreshing) {
+      refreshing = true;
+      refreshSite().catch(() => {}).finally(() => { refreshing = false; });
+    }
+    return cache;
+  }
+  return refreshSite();
+}
+
+async function refreshSite(): Promise<NonNullable<typeof cache>> {
   const [docsRaw, ...matchPayloads] = await Promise.all([
     Promise.all(DATA_FILES.map(async (name) => {
       const data = await fetchJson(name);
@@ -126,7 +142,9 @@ async function loadSite() {
     })),
     ...MATCH_FILES.map(fetchJson),
   ]);
-  const docs = docsRaw.map(({ name, items }) => ({ name, items }));
+  const docs: Doc[] = docsRaw.map(({ name, items }) => ({
+    name, items: items.map((raw) => ({ raw, low: norm(raw) })),
+  }));
   // Clasificación estructurada: "¿cómo va LaLiga?" no encontraba nada
   // puntuando palabras, porque los datos la llaman "Primera Division"
   // y la pregunta no trae ninguna palabra de las filas. Ahora la tabla
@@ -158,7 +176,7 @@ async function loadSite() {
       byId.set(String(p.id), {
         id: String(p.id),
         competition: compLabel(String(p.competicion ?? "")),
-        kickoff,
+        kickoff, day: "",
         status: String(p.estado ?? "SCHEDULED").toUpperCase(),
         home: String(p.local), away: String(p.visitante),
         homeGoals: typeof p.goles_local === "number" ? p.goles_local : null,
@@ -174,17 +192,18 @@ async function loadSite() {
     matches = matches.filter((m) => !m.id.startsWith("bdf-") || m.competition !== "LaLiga");
   }
   matches.sort((a, b) => compPriority(a.competition) - compPriority(b.competition) || a.kickoff.getTime() - b.kickoff.getTime());
+  for (const m of matches) m.day = madridDay(m.kickoff);
   cache = { at: Date.now(), docs, matches, standings };
   return cache;
 }
 
 // Día y hora en Europe/Madrid, que es como pregunta la gente.
-const madridDay = (d: Date) =>
-  new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid", year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
-const madridTime = (d: Date) =>
-  new Intl.DateTimeFormat("es-ES", { timeZone: "Europe/Madrid", hour: "2-digit", minute: "2-digit", hour12: false }).format(d);
-const madridLong = (d: Date) =>
-  new Intl.DateTimeFormat("es-ES", { timeZone: "Europe/Madrid", weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(d);
+const FMT_DAY = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid", year: "numeric", month: "2-digit", day: "2-digit" });
+const FMT_TIME = new Intl.DateTimeFormat("es-ES", { timeZone: "Europe/Madrid", hour: "2-digit", minute: "2-digit", hour12: false });
+const FMT_LONG = new Intl.DateTimeFormat("es-ES", { timeZone: "Europe/Madrid", weekday: "long", day: "numeric", month: "long", year: "numeric" });
+const madridDay = (d: Date) => FMT_DAY.format(d);
+const madridTime = (d: Date) => FMT_TIME.format(d);
+const madridLong = (d: Date) => FMT_LONG.format(d);
 function dayOffset(base: string, offset: number) {
   const d = new Date(base + "T12:00:00Z");
   d.setUTCDate(d.getUTCDate() + offset);
@@ -294,7 +313,7 @@ function agendaFor(question: string, matches: Match[]) {
   const offsets = offset !== null ? [offset] : [0, 1];
   for (const off of offsets) {
     const day = dayOffset(today, off);
-    let dayMatches = matches.filter((m) => madridDay(m.kickoff) === day);
+    let dayMatches = matches.filter((m) => m.day === day);
     if (comp) dayMatches = dayMatches.filter((m) => m.competition === comp.label);
     else if (off === 1 && offset === null) dayMatches = dayMatches.filter((m) => compPriority(m.competition) < 8);
     const when = off === 0 ? "hoy" : off === 1 ? "mañana" : off === 2 ? "pasado mañana"
@@ -317,28 +336,43 @@ function agendaFor(question: string, matches: Match[]) {
     const next = matches.filter((m) => m.competition === comp.label && m.kickoff.getTime() > Date.now()).slice(0, 10);
     if (next.length) {
       blocks.push([`PRÓXIMOS PARTIDOS DE ${comp.label.toUpperCase()} (hora de Madrid):`,
-        ...next.map((m) => `- ${madridDay(m.kickoff)} ${matchLine(m).slice(2)}`)].join("\n"));
+        ...next.map((m) => `- ${m.day} ${matchLine(m).slice(2)}`)].join("\n"));
     }
   }
   return blocks.join("\n\n");
 }
 
 const STOP = new Set("que quien cuando donde como cual cuales cuanto cuanta hay del las los una uno para por con sin sobre entre este esta estos estas hoy ayer mañana partido partidos equipo equipos liga".split(" "));
-function contextFor(question: string, docs: { name: string; items: string[] }[]) {
+function contextFor(question: string, docs: Doc[], skip: Set<string>) {
   const words = [...new Set(norm(question)
     .split(/[^a-z0-9]+/).filter((w) => w.length > 3 && !STOP.has(w)))];
   const today = madridDay(new Date());
   const picked: string[] = [];
   for (const doc of docs) {
+    if (skip.has(doc.name)) continue;
     const scored = doc.items.map((item) => {
-      const low = norm(item);
-      let score = words.reduce((s, w) => s + (low.includes(w) ? 2 : 0), 0);
-      if (item.includes(today)) score += 3;
-      return { item, score };
-    }).filter((x) => x.score > 0).sort((a, b) => b.score - a.score).slice(0, 10);
-    for (const s of scored) picked.push(`[${doc.name}] ${s.item.slice(0, 500)}`);
+      let score = words.reduce((s, w) => s + (item.low.includes(w) ? 2 : 0), 0);
+      if (item.raw.includes(today)) score += 3;
+      return { item: item.raw, score };
+    }).filter((x) => x.score > 0).sort((a, b) => b.score - a.score).slice(0, 6);
+    for (const s of scored) picked.push(`[${doc.name}] ${s.item.slice(0, 350)}`);
   }
-  return picked.join("\n").slice(0, 5000);
+  return picked.join("\n").slice(0, 2600);
+}
+
+// Respuestas frecuentes (los chips del widget se repiten mucho): sin
+// historial y 5 min de vida, en memoria del isolate. No gastan modelo
+// ni cuota; los datos que citan tienen como mucho esos 5 min.
+const answerCache = new Map<string, { at: number; answer: string }>();
+function cacheGet(key: string) {
+  const hit = answerCache.get(key);
+  if (!hit) return null;
+  if (Date.now() - hit.at > 5 * 60 * 1000) { answerCache.delete(key); return null; }
+  return hit.answer;
+}
+function cachePut(key: string, answer: string) {
+  if (answerCache.size > 120) answerCache.clear();
+  answerCache.set(key, { at: Date.now(), answer });
 }
 
 Deno.serve(async (req: Request) => {
@@ -358,13 +392,19 @@ Deno.serve(async (req: Request) => {
 
   let body: any;
   try { body = await req.json(); } catch { return reply({ error: "Petición no válida." }, 400, origin); }
+  // Precalentamiento del widget al abrir el chat: despierta el isolate
+  // y deja los datos del sitio en caché antes de la primera pregunta.
+  if (body?.ping === true) {
+    loadSite().catch(() => {});
+    return reply({ ok: true }, 200, origin);
+  }
   const question = typeof body?.question === "string" ? body.question.trim() : "";
   if (question.length < 2 || question.length > 600) {
     return reply({ error: "Escribe una pregunta de entre 2 y 600 caracteres." }, 400, origin);
   }
   const history = Array.isArray(body?.history)
     ? body.history.filter((m: any) => m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string")
-        .slice(-6).map((m: any) => ({ role: m.role, content: m.content.slice(0, 600) }))
+        .slice(-4).map((m: any) => ({ role: m.role, content: m.content.slice(0, 400) }))
     : [];
   // Solo un nombre de página del sitio: el texto libre del cliente no
   // entra en el prompt del sistema (inyección de instrucciones).
@@ -373,30 +413,53 @@ Deno.serve(async (req: Request) => {
 
   // Antiabuso: 20 preguntas/hora por IP y 400/hora global (RPC ya existente).
   // Sin cliente admin no se puede limitar: se cierra, no se abre.
-  if (!admin) return reply({ error: "Servicio temporalmente no disponible." }, 503, origin);
-  {
-    const ip = req.headers.get("cf-connecting-ip") || req.headers.get("x-real-ip") ||
-      req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
-    const ipHash = await digest(ip);
-    for (const [key, limit] of [[`agente-ia:ip:${ipHash}`, 20], ["agente-ia:global", 400]] as const) {
-      const r = await admin.rpc("consume_live_scores_rate_limit", { p_key: key, p_limit: limit, p_window_seconds: 3600 });
-      if (r.error) return reply({ error: "Servicio temporalmente no disponible." }, 503, origin);
-      if (r.data !== true) return reply({ error: "Has alcanzado el límite de preguntas por hora. Vuelve en un rato." }, 429, origin);
-    }
+  const wantStream = body?.stream === true;
+  const cacheKey = history.length ? "" : norm(question).replace(/[^a-z0-9]+/g, " ").trim();
+  const cached = cacheKey ? cacheGet(cacheKey) : null;
+  if (cached) {
+    if (!wantStream) return reply({ answer: cached, configured: true, model: MODEL, cached: true }, 200, origin);
+    const enc = new TextEncoder();
+    return new Response(new ReadableStream({
+      start(c) {
+        c.enqueue(enc.encode(`data: ${JSON.stringify({ t: cached })}\n\n`));
+        c.enqueue(enc.encode(`data: ${JSON.stringify({ done: true, model: MODEL, cached: true })}\n\n`));
+        c.close();
+      },
+    }), { headers: { ...cors(origin), "Content-Type": "text/event-stream; charset=utf-8", "Cache-Control": "no-store", "X-Accel-Buffering": "no" } });
   }
 
-  const site = await loadSite();
+  if (!admin) return reply({ error: "Servicio temporalmente no disponible." }, 503, origin);
+  const ip = req.headers.get("cf-connecting-ip") || req.headers.get("x-real-ip") ||
+    req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+  // Antiabuso y datos del sitio a la vez: antes eran 3 esperas en serie.
+  const [ipHash, site] = await Promise.all([digest(ip), loadSite()]);
+  const limits = await Promise.all(
+    ([[`agente-ia:ip:${ipHash}`, 20], ["agente-ia:global", 400]] as const).map(([key, limit]) =>
+      admin.rpc("consume_live_scores_rate_limit", { p_key: key, p_limit: limit, p_window_seconds: 3600 })),
+  );
+  if (limits.some((r) => r.error)) return reply({ error: "Servicio temporalmente no disponible." }, 503, origin);
+  if (limits.some((r) => r.data !== true)) {
+    return reply({ error: "Has alcanzado el límite de preguntas por hora. Vuelve en un rato." }, 429, origin);
+  }
   const live = liveFor(question, site.matches);
-  // Con pregunta de directo manda el bloque EN DIRECTO; la agenda de
-  // hoy/mañana solo metería partidos sin empezar en la respuesta.
-  const agenda = live ? "" : agendaFor(question, site.matches);
+  // La agenda (hoy + mañana, el bloque más grande) solo entra si la
+  // pregunta va de partidos u horarios: "¿cómo va LaLiga?" no la
+  // necesita y cada token de contexto es latencia. Con directo manda
+  // el bloque EN DIRECTO, como antes.
+  const wantsMatches = /\b(partido|partidos|juega|juegan|jugado|horario|hora|cuando|agenda|calendario|hoy|manana|ayer|anteayer|jornada|resultado|resultados|marcador|marcadores|gano|perdio|empato)\b/
+    .test(padded(question));
+  const agenda = live || !wantsMatches ? "" : agendaFor(question, site.matches);
   const table = standingsFor(question, site.standings);
-  const context = [live, agenda, table, contextFor(question, site.docs)].filter(Boolean).join("\n\n");
+  const skipDocs = new Set<string>();
+  if (table) skipDocs.add("datos_clasificaciones.json");
+  const docs = live ? "" : contextFor(question, site.docs, skipDocs);
+  const context = [live, agenda, table, docs].filter(Boolean).join("\n\n");
   const system = [
     "Eres el agente IA de Pelota Caliente, una web deportiva en español de España.",
     "Respondes sobre fútbol, partidos, clasificaciones, fichajes, el Fantasy y la porra de la web.",
     "Usa SOLO los datos del contexto cuando des cifras, resultados u horarios; si el contexto no trae el dato, dilo claramente y no lo inventes.",
     "Sé breve y claro (máximo unas 150 palabras, salvo cuando enumeres la agenda completa), con tono cercano. Nada de garantizar apuestas ni resultados: en la porra habla de probabilidades y dudas.",
+    "Si te piden ayuda con la porra o el Fantasy, no devuelvas la pregunta: usa la agenda y la clasificación del contexto y sugiere favoritos y dudas concretas.",
     "Responde en texto plano, sin markdown: nada de asteriscos, almohadillas ni negritas, porque el chat los enseña tal cual.",
     "Si el contexto trae un bloque EN DIRECTO, responde solo con esos partidos; los marcados SIN ACTUALIZAR no están en juego, es el último marcador conocido y hay que decirlo así.",
     "Si te preguntan algo ajeno al deporte o a la web, redirige amablemente al fútbol.",
@@ -406,21 +469,74 @@ Deno.serve(async (req: Request) => {
     context ? `Datos actuales de Pelota Caliente:\n${context}` : "Sin datos del sitio disponibles ahora mismo.",
   ].join("\n");
 
+  // Enumerar una agenda entera necesita más tokens que una respuesta
+  // normal de ~150 palabras; el resto se corta antes y responde antes.
+  const maxTokens = agenda.includes("AGENDA COMPLETA") ? 800 : 420;
+  const payload = {
+    messages: [{ role: "system", content: system }, ...history, { role: "user", content: question }],
+    ...(MODEL.includes("glm") ? { chat_template_kwargs: { enable_thinking: false } } : {}),
+    max_completion_tokens: maxTokens,
+    temperature: 0.3,
+    ...(wantStream ? { stream: true } : {}),
+  };
   try {
     const upstream = await fetch(
       `https://api.cloudflare.com/client/v4/accounts/${accountId}/ai/run/${MODEL}`,
       {
         method: "POST",
         headers: { "Authorization": `Bearer ${apiToken}`, "Content-Type": "application/json" },
-        body: JSON.stringify({
-          messages: [{ role: "system", content: system }, ...history, { role: "user", content: question }],
-          chat_template_kwargs: { enable_thinking: false },
-          max_completion_tokens: 900,
-          temperature: 0.3,
-        }),
-        signal: AbortSignal.timeout(30000),
+        body: JSON.stringify(payload),
+        signal: AbortSignal.timeout(wantStream ? 45000 : 25000),
       },
     );
+    if (wantStream && upstream.ok && upstream.body) {
+      // Streaming: el primer texto llega en ~1 s en vez de esperar la
+      // respuesta entera. Se reenvía como SSE propio {t} / {done} y se
+      // guarda el texto completo en la caché de frecuentes.
+      const enc = new TextEncoder();
+      const dec = new TextDecoder();
+      const reader = upstream.body.getReader();
+      let buf = "", full = "";
+      // Bomba continua en start(): con pull() el flujo se atascaba a
+      // mitad de respuesta (backpressure del runtime).
+      const stream = new ReadableStream({
+        async start(controller) {
+          try {
+            for (;;) {
+              const { done, value } = await reader.read();
+              if (done) break;
+              buf += dec.decode(value, { stream: true });
+              const lines = buf.split("\n");
+              buf = lines.pop() ?? "";
+              for (const line of lines) {
+                const data = line.replace(/^data:\s*/, "").trim();
+                if (!data || data === "[DONE]") continue;
+                try {
+                  const j = JSON.parse(data);
+                  const t = typeof j.response === "string" ? j.response
+                    : j.choices?.[0]?.delta?.content ?? "";
+                  if (t) {
+                    full += t;
+                    controller.enqueue(enc.encode(`data: ${JSON.stringify({ t })}\n\n`));
+                  }
+                } catch { /* línea parcial o de control */ }
+              }
+            }
+          } catch (e) {
+            console.error("Agente IA stream", e instanceof Error ? e.message : e);
+          }
+          if (cacheKey && full.trim()) cachePut(cacheKey, full.trim());
+          try {
+            controller.enqueue(enc.encode(`data: ${JSON.stringify({ done: true, model: MODEL })}\n\n`));
+            controller.close();
+          } catch { /* cliente desconectado */ }
+        },
+        cancel() { reader.cancel().catch(() => {}); },
+      });
+      return new Response(stream, {
+        headers: { ...cors(origin), "Content-Type": "text/event-stream; charset=utf-8", "Cache-Control": "no-store", "X-Accel-Buffering": "no" },
+      });
+    }
     const data = await upstream.json().catch(() => null);
     if (!upstream.ok || !data?.success) {
       console.error("Cloudflare AI error", upstream.status, JSON.stringify(data?.errors ?? "").slice(0, 300));
@@ -430,6 +546,7 @@ Deno.serve(async (req: Request) => {
     let answer = typeof result.response === "string" ? result.response : "";
     if (!answer) answer = result.choices?.[0]?.message?.content ?? "";
     if (!answer.trim()) return reply({ error: "El agente no ha podido responder ahora." }, 502, origin);
+    if (cacheKey) cachePut(cacheKey, answer.trim());
     return reply({ answer: answer.trim(), configured: true, model: MODEL }, 200, origin);
   } catch (e) {
     console.error("Agente IA fallo", e instanceof Error ? e.message : e);
