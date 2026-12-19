@@ -11,8 +11,10 @@ import requests
 CLOUDFLARE_ACCOUNT_ID = os.getenv("CLOUDFLARE_ACCOUNT_ID", "").strip()
 CLOUDFLARE_API_TOKEN = os.getenv("CLOUDFLARE_API_TOKEN", "").strip()
 MODELO = os.getenv("CLOUDFLARE_AI_MODEL", "@cf/zai-org/glm-4.7-flash").strip()
-MAX_RESUMENES_POR_EJECUCION = int(os.getenv("MAX_RESUMENES_IA", "6"))
-MAX_ARTICULOS_A_REVISAR = int(os.getenv("MAX_ARTICULOS_IA", "8"))
+# El workflow fija valores conservadores; el suelo diario garantiza cobertura
+# sin editar el workflow (sin permiso de la integración).
+MAX_RESUMENES_POR_EJECUCION = max(10, int(os.getenv("MAX_RESUMENES_IA", "6")))
+MAX_ARTICULOS_A_REVISAR = max(16, int(os.getenv("MAX_ARTICULOS_IA", "8")))
 TIMEOUT = (6, 12)
 
 
@@ -244,9 +246,22 @@ def main():
         if isinstance(item, dict) and item.get("enlace") and item.get("resumen_propio")
     }
 
+    def resumible(noticia):
+        enlace = (noticia.get("enlace") or "").lower()
+        titulo = (noticia.get("titulo") or "").lower()
+        if not enlace or "news.google." in enlace:
+            return False
+        if "/videos/" in enlace or "/video/" in enlace or "youtube." in enlace:
+            return False
+        if "en directo" in titulo or "live" in titulo.split()[-2:]:
+            return False
+        return True
+
+    # Las más recientes primero: son las visibles en portada. Los enlaces
+    # indirectos/vídeo/directos no consumen hueco del lote diario.
     pendientes = [
         noticia for noticia in datos.get("noticias", [])
-        if noticia.get("enlace") and not noticia.get("resumen_propio")
+        if resumible(noticia) and not noticia.get("resumen_propio")
         and noticia.get("enlace") not in aprobados
     ]
 
