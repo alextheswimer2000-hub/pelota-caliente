@@ -34,7 +34,7 @@ assert.ok(mig.includes("revoke select on table public.basketball_scores from ano
 assert.ok(mig.includes("grant select (id, display_name, message, created_at)"), "migracion chat anon solo columnas publicas");
 assert.ok(!/grant select on table public\.live_chat_messages to anon/.test(mig), "migracion chat sin tabla entera a anon");
 
-// SW v67 o posterior para que la PWA recoja la tanda.
-assert.ok(Number((read("sw.js").match(/CACHE_NAME = "pelota-caliente-v(\d+)"/) || [])[1]) >= 67, "SW v67+");
+// SW v68 o posterior para que la PWA recoja la tanda.
+assert.ok(Number((read("sw.js").match(/CACHE_NAME = "pelota-caliente-v(\d+)"/) || [])[1]) >= 68, "SW v68+");
 
 console.log("tanda-209-juegos-ia: OK");

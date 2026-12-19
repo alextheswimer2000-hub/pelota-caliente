@@ -497,7 +497,7 @@ nav{overflow:visible}
 </section>
 <div class="home-section-label"><span>✦</span> LO MÁS DESTACADO <i>LAS CLAVES DEL DÍA</i></div>
 <section class="editorial-zone favorite-team-section" id="portada-editorial"><div class="editorial-kicker">✦ PORTADA EDITORIAL <span style="color:var(--muted);font-weight:600;letter-spacing:0">· LAS CLAVES DEL DÍA</span></div><div id="editorial-portada"><div class="empty">Preparando la selección de actualidad…</div></div><p class="editorial-disclaimer">Selección automática orientativa según relevancia del titular y actualidad. Consulta siempre la publicación original.</p></section>
-<section class="section" id="ultimas"><div class="sectionhead"><h2>Última hora</h2><span>ACTUALIDAD · MÁS RECIENTES PRIMERO</span></div><div id="status" class="status">Conectando con las noticias…</div><div class="searchbar"><span>⌕</span><input id="buscador" type="search" placeholder="Filtrar solo las noticias de última hora…" aria-label="Filtrar noticias de última hora"><button id="limpiar-busqueda" type="button">Limpiar</button></div><div id="resultado-busqueda" class="grid"></div><div id="destacada"></div><div id="noticias" class="grid"></div></section>
+<section class="section" id="ultimas"><div class="sectionhead"><h2>Última hora</h2><span>ACTUALIDAD · MÁS RECIENTES PRIMERO</span></div><div id="status" class="status">Conectando con las noticias…</div><div class="searchbar"><span>⌕</span><input id="buscador" type="search" placeholder="Filtrar solo las noticias de última hora…" aria-label="Filtrar noticias de última hora" enterkeyhint="search" autocomplete="off"><button id="limpiar-busqueda" type="button">Limpiar</button></div><div id="resultado-busqueda" class="grid"></div><div id="destacada"></div><div id="noticias" class="grid"></div></section>
 <div class="pc-ad-slot" data-pc-publicidad="portada-ultima-hora"></div>
 <section class="section" id="mercado"><div class="sectionhead"><h2>🚨 Mercado de fichajes · Fabrizio Romano</h2><span>RUMORES Y MOVIMIENTOS</span></div><p class="muted">Publicaciones recientes de Fabrizio Romano. Los rumores se identifican como información pendiente de confirmación y enlazan a la fuente original.</p><div id="noticias-mercado" class="grid"></div></section>
 <section class="section" id="futbol"><div class="sectionhead"><h2>⚽ Fútbol</h2><span>ESPAÑA Y EUROPA</span></div><div id="noticias-futbol" class="grid"></div></section>
@@ -528,7 +528,7 @@ nav{overflow:visible}
 </section><section class="section" id="partidos"><div class="sectionhead"><h2>⚽ Próximos partidos</h2><span>LA PREVIA</span></div><div id="partidos-lista" class="grid"><div class="empty">Cargando calendario de partidos…</div></div></section><section class="section" id="pronosticos" hidden><div class="sectionhead"><h2>Pronósticos</h2><span>ANÁLISIS, NO GARANTÍAS</span></div><div id="pronosticos-lista" class="empty">En cuanto conectemos estadísticas fiables, publicaremos probabilidades 1-X-2 y análisis de cada encuentro.</div></section>
 <section class="global-search" id="busqueda-global">
  <div class="global-search-heading"><div><div class="global-search-kicker">BUSCADOR DE PELOTA CALIENTE</div><h2>¿Qué quieres encontrar?</h2><p>Busca noticias, clubes y futbolistas en un solo sitio.</p></div><span class="global-search-icon">⌕</span></div>
- <div class="global-search-input"><span>⌕</span><input id="busqueda-global-input" type="search" placeholder="Ej. Mbappé, Real Madrid, fichajes..." aria-label="Buscar noticias, equipos y jugadores"><button id="busqueda-global-clear" type="button">Limpiar</button></div>
+ <div class="global-search-input"><span>⌕</span><input id="busqueda-global-input" type="search" placeholder="Ej. Mbappé, Real Madrid, fichajes..." aria-label="Buscar noticias, equipos y jugadores" enterkeyhint="search" autocomplete="off"><button id="busqueda-global-clear" type="button">Limpiar</button></div>
  <div class="global-search-filters" role="group" aria-label="Filtrar resultados de búsqueda"><button type="button" class="global-search-filter active" data-search-filter="todos" aria-pressed="true">Todo</button><button type="button" class="global-search-filter" data-search-filter="noticias" aria-pressed="false">📰 Noticias</button><button type="button" class="global-search-filter" data-search-filter="equipos" aria-pressed="false">⚽ Equipos</button><button type="button" class="global-search-filter" data-search-filter="jugadores" aria-pressed="false">👤 Jugadores</button></div>
  <div id="busqueda-global-status" class="global-search-status" aria-live="polite">Escribe al menos dos letras para empezar.</div>
  <div id="busqueda-global-results" class="global-search-results"></div>
@@ -1043,8 +1043,13 @@ html{scroll-padding-top:136px}
 </nav>
 <script defer src="./navegacion.js"></script>
 <script>
-(function(){var pages=["marcadores.html","clasificaciones.html"];
-function prefetch(){var c=navigator.connection;if(c&&(c.saveData||/2g|3g/.test(c.effectiveType||"")))return;pages.forEach(function(p){var l=document.createElement("link");l.rel="prefetch";l.href="./"+p;document.head.appendChild(l);});}
+(function(){/* Marcadores/clasificaciones ya estan en el precache del SW:
+   precargarlas en idle no aportaba nada. En su lugar, las fichas
+   de equipo y jugador (destino de cada escudo/nombre, fuera del
+   precache por peso): quedan en cache para el primer toque y
+   para abrirlas sin red. Mismo peso aprox. que antes en gzip. */
+var pages=["equipo.html","jugador.html"];
+function prefetch(){var c=navigator.connection;if(c&&(c.saveData||/2g|3g/.test(c.effectiveType||"")))return;pages.forEach(function(p){var l=document.createElement("link");l.rel="prefetch";l.as="document";try{l.fetchPriority="low";}catch(e){}l.href="./"+p;document.head.appendChild(l);});}
 if("requestIdleCallback" in window)requestIdleCallback(prefetch,{timeout:4000});else setTimeout(prefetch,2500);})();
 </script>
 <script defer src="./cuenta.js"></script><footer class="pc-legal-footer" style="padding:24px;text-align:center;font-size:14px"><a href="aviso-legal.html">Aviso legal</a> · <a href="politica-privacidad.html">Política de privacidad</a> · <a href="politica-cookies.html">Política de cookies</a></footer>
