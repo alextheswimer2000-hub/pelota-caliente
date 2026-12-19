@@ -256,3 +256,12 @@ input:-webkit-autofill{
 /* Enlaces largos (fuentes de noticias) no desbordan la tarjeta en
    movil: parten solo cuando no caben, sin tocar la navegacion. */
 p a,li a{overflow-wrap:anywhere}
+
+/* --- Tanda rendimiento/PWA/a11y/SEO tras PR #161 --- */
+
+/* Deslizadores (volumen, filtros de juegos) con objetivo tactil de
+   44px en puntero grueso: el rango quedaba fuera de la lista de
+   controles con min-height y era casi imposible de agarrar. */
+@media (pointer:coarse){
+  input[type="range"]{min-height:44px}
+}

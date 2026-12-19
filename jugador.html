@@ -27,7 +27,42 @@
 :root{color-scheme:dark;--bg:#0b0d12;--panel:#141821;--line:#293142;--red:#ff3548;--gold:#ffbf47;--txt:#f5f7fb;--muted:#a2aaba;--green:#50d6a0}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#38202a66,transparent 35%),var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}a{color:inherit;text-decoration:none}header{position:sticky;top:0;z-index:5;background:#10131bea;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}.top{max-width:1120px;margin:auto;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:1000;font-size:21px;letter-spacing:-1px}.brand b{color:var(--red)}.back{font-size:11px;color:#c5ccda;font-weight:900}main{max-width:1050px;margin:auto;padding:28px 20px 65px}.hero{position:relative;display:grid;grid-template-columns:230px 1fr;gap:30px;align-items:center;overflow:hidden;padding:28px;border:1px solid #55313b;border-radius:18px;background:radial-gradient(circle at 85% 20%,#ff354822,transparent 28%),linear-gradient(120deg,#24151d,#151923 70%)}.photo-wrap{height:260px;display:grid;place-items:end center;overflow:hidden;border-radius:13px;background:linear-gradient(145deg,#293344,#141a24);border:1px solid #475064}.photo-wrap img{width:100%;height:100%;object-fit:contain;object-position:center bottom}.photo-placeholder{font-size:75px;color:#ffcf77;font-weight:1000}.eyebrow{font-size:9px;color:var(--red);font-weight:1000;letter-spacing:2px}.hero h1{font-size:clamp(32px,5vw,54px);line-height:1.04;margin:10px 0}.subtitle{color:#c0c6d2;font-size:13px;line-height:1.7}.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.chip{padding:8px 11px;border:1px solid #465064;border-radius:30px;background:#ffffff08;font-size:10px;font-weight:900;color:#e5e9f1}.section{margin-top:27px}.section h2{font-size:19px;border-bottom:1px solid var(--line);padding-bottom:12px}.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.fact{padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}.fact small{display:block;color:var(--muted);font-size:9px;letter-spacing:1px;font-weight:900;text-transform:uppercase}.fact strong{display:block;margin-top:8px;font-size:15px}.team-link{display:inline-flex;margin-top:16px;padding:11px 14px;border:1px solid #6c5935;border-radius:9px;color:#ffda8b;background:#282219;font-size:10px;font-weight:1000}.news{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.news-card{padding:15px;border:1px solid var(--line);border-radius:11px;background:var(--panel)}.news-card strong{font-size:12px;line-height:1.5}.news-card small{display:block;margin-top:9px;color:var(--muted);font-size:9px}.note,.empty{padding:17px;border:1px dashed #465064;border-radius:11px;color:var(--muted);font-size:11px;line-height:1.6}.status{color:var(--muted);font-size:11px;line-height:1.6}
 @media(max-width:650px){.top{padding:14px}.brand{font-size:18px}main{padding:17px 12px 45px}.hero{grid-template-columns:105px 1fr;gap:15px;padding:16px}.photo-wrap{height:145px}.hero h1{font-size:27px}.subtitle{font-size:11px}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.news{grid-template-columns:1fr}}
-.history-filters{display:grid;grid-template-columns:repeat(2,minmax(0,320px));gap:12px}.history-filter{display:grid;gap:7px;max-width:320px;margin:12px 0;color:var(--muted);font-size:9px;font-weight:900;letter-spacing:1px}.history-filter select{background:#111923;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:12px}.history-chart{height:250px;position:relative;background:#111923;border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0 16px}.history-table-wrap{overflow:auto}.history-table{width:100%;border-collapse:collapse;min-width:540px}.history-table th,.history-table td{padding:10px;border-bottom:1px solid var(--line);font-size:10px;text-align:right}.history-table th:first-child,.history-table td:first-child{text-align:left}.history-table th{color:var(--muted);font-size:9px}@media(max-width:600px){.history-filters{grid-template-columns:1fr}.history-chart{height:220px;padding:8px}}</style><link rel="stylesheet" href="./accesibilidad.css"></head><body><a class="pc-skip" href="#contenido">Saltar al contenido</a>
+.history-filters{display:grid;grid-template-columns:repeat(2,minmax(0,320px));gap:12px}.history-filter{display:grid;gap:7px;max-width:320px;margin:12px 0;color:var(--muted);font-size:9px;font-weight:900;letter-spacing:1px}.history-filter select{background:#111923;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:12px}.history-chart{height:250px;position:relative;background:#111923;border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0 16px}.history-table-wrap{overflow:auto}.history-table{width:100%;border-collapse:collapse;min-width:540px}.history-table th,.history-table td{padding:10px;border-bottom:1px solid var(--line);font-size:10px;text-align:right}.history-table th:first-child,.history-table td:first-child{text-align:left}.history-table th{color:var(--muted);font-size:9px}@media(max-width:600px){.history-filters{grid-template-columns:1fr}.history-chart{height:220px;padding:8px}}</style><link rel="stylesheet" href="./accesibilidad.css"><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "Ficha de jugador | Pelota Caliente",
+      "description": "Ficha de futbolista: equipo, posición, nacionalidad y datos disponibles en Pelota Caliente.",
+      "url": "https://alextheswimer2000-hub.github.io/pelota-caliente/jugador.html",
+      "inLanguage": "es-ES",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Pelota Caliente",
+        "url": "https://alextheswimer2000-hub.github.io/pelota-caliente/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Pelota Caliente",
+          "item": "https://alextheswimer2000-hub.github.io/pelota-caliente/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Ficha de jugador",
+          "item": "https://alextheswimer2000-hub.github.io/pelota-caliente/jugador.html"
+        }
+      ]
+    }
+  ]
+}
+</script></head><body><a class="pc-skip" href="#contenido">Saltar al contenido</a>
 <header><div class="top"><div class="brand">PELOTA <b>CALIENTE</b> / JUGADOR</div><a class="back" href="./index.html">← PORTADA</a></div></header>
 <main id="contenido" tabindex="-1">
  <div class="status" id="status">Cargando ficha del futbolista…</div>
@@ -74,7 +109,13 @@ async function load(){
   const response=await fetch(url,{headers});if(!response.ok)throw Error("No se pudo consultar la ficha.");
   const rows=await response.json();const p=rows[0];if(!p){$("status").textContent="No encontramos este jugador en el catálogo.";return}
   let club=null;if(p.current_club_id){const cr=await fetch(SUPABASE_URL+"/rest/v1/career_clubs?"+new URLSearchParams({select:"id,name,country_code",id:"eq."+p.current_club_id,limit:"1"}),{headers});if(cr.ok){const clubs=await cr.json();club=clubs[0]||null}}
-  $("playerName").textContent=p.name;$("playerSubtitle").textContent=[positionName(p.position),club?.name].filter(Boolean).join(" · ")||"Ficha del catálogo";
+  $("playerName").textContent=p.name;
+  /* Titulo y metas con el jugador real (ver equipo.html). */
+  document.title=p.name+(club?.name?" · "+club.name:"")+" | Pelota Caliente";
+  const md=document.querySelector('meta[name="description"]');
+  if(md)md.content="Ficha de "+p.name+": equipo, posición, nacionalidad y datos disponibles en Pelota Caliente.";
+  const og=document.querySelector('meta[property="og:title"]');
+  if(og)og.content=document.title;$("playerSubtitle").textContent=[positionName(p.position),club?.name].filter(Boolean).join(" · ")||"Ficha del catálogo";
   $("initials").textContent=(p.name||"PC").split(/\s+/).slice(0,2).map(x=>x[0]).join("").toUpperCase();
   if(p.photo_url&&p.photo_rights_status==="approved"){const img=document.createElement("img");img.src=p.photo_url;img.alt="Fotografía de "+p.name;img.loading="lazy";img.decoding="async";img.onerror=()=>img.remove();$("photoWrap").replaceChildren(img)}
   const chips=[positionName(p.position),club?.name,countryName(p.nationality)].filter(Boolean);
