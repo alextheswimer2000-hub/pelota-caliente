@@ -19,9 +19,9 @@ assert.ok(!agente.includes('placeholder="Pregunta de fútbol…"'), "sin placeho
 const fn = read("supabase/functions/agente-ia/index.ts");
 assert.ok(fn.includes('"noticias.json"'), "noticias en el contexto IA");
 assert.ok(fn.includes('name === "noticias.json"'), "titulares sin enlace Google");
-assert.ok(fn.includes('w === "nba" || w === "acb"'), "siglas NBA/ACB puntúan");
+assert.ok(fn.includes('["nba", "acb", "euroliga", "baloncesto"]'), "siglas NBA/ACB puntúan");
 assert.ok(fn.includes("baloncesto (NBA, Liga ACB y Euroliga)"), "prompt baloncesto");
-assert.ok(fn.includes('w === "nba" || w === "acb" ? 6 : 2'), "siglas con peso en contexto");
+assert.ok(fn.includes('["nba", "acb", "euroliga", "baloncesto"].includes(w) ? 6 : 2'), "siglas con peso en contexto");
 assert.ok(!fn.includes("redirige amablemente al fútbol.\""), "sin redirigir solo a fútbol");
 
 // Juegos: rankings al hacerse visibles, refresco manual intacto

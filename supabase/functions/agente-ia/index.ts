@@ -382,12 +382,20 @@ async function fetchSportApiNow(): Promise<LiveFeed | null> {
 const isLiveQuestion = (question: string) =>
   /\b(en directo|directo|ahora mismo|jugando|en juego|live)\b/.test(padded(question));
 
+// Baloncesto: el contexto solo trae noticias, no marcadores ni tablas.
+// Sin este corte, "clasificacion de la ACB" recibia la tabla de LaLiga
+// y "partidos de Euroliga hoy" la agenda de futbol: el modelo a veces
+// lo rechazaba, pero el contexto ya era mentira y podia colarse.
+const BASKET_RE = /\b(nba|acb|euroliga|euroleague|baloncesto|basket|canasta|triples?)\b/;
+const isBasketQuestion = (question: string) => BASKET_RE.test(padded(question));
+const BASKET_SECTIONS = new Set(["acb", "nba", "euroliga", "baloncesto"]);
+
 // Solo lo que se está jugando ahora, y con el filtro declarado: cuántos
 // hay con ese filtro, cuántos sin filtrar y de qué fuente salen. Sin
 // esto, una lista de una competición (o de las ligas principales) se
 // leía como "esto es todo lo que hay en directo".
 function liveFor(question: string, matches: Match[], feed: LiveFeed | null) {
-  if (!isLiveQuestion(question)) return "";
+  if (isBasketQuestion(question) || !isLiveQuestion(question)) return "";
   const comp = detectComp(question);
   const allLive = matches.filter(isLive);
   const live = comp ? allLive.filter((m) => m.competition === comp.label) : allLive;
@@ -424,7 +432,7 @@ function liveFor(question: string, matches: Match[], feed: LiveFeed | null) {
 
 // Tabla completa de la competición pedida, o la fila del equipo citado.
 function standingsFor(question: string, standings: Standing[]) {
-  if (!standings.length) return "";
+  if (isBasketQuestion(question) || !standings.length) return "";
   const q = padded(question);
   const intent = /\b(clasificacion|tabla|lider|descenso|puesto|posicion|como va|quien va|quien lidera|primero|ultimo|zona champions|zona europa)\b/.test(q);
   const comp = detectComp(question);
@@ -456,6 +464,7 @@ function standingsFor(question: string, standings: Standing[]) {
 // diciendo cuántos hay con ese filtro y cuántos sin filtrar. El equipo
 // citado entra aunque su competición quede fuera del filtro.
 function agendaFor(question: string, matches: Match[], feed: LiveFeed | null) {
+  if (isBasketQuestion(question)) return "";
   const q = padded(question);
   const comp = detectComp(question);
   const weekend = /\b(finde|fin de semana)\b/.test(q);
@@ -543,7 +552,7 @@ function contextFor(question: string, docs: Doc[], skip: Set<string>) {
       // «Liga ACB» empataba con LaLiga y el fútbol reciente tapaba
       // las noticias ACB en el top-6 del contexto.
       let score = words.reduce((s, w) => s + (item.low.includes(w)
-        ? (w === "nba" || w === "acb" ? 6 : 2) : 0), 0);
+        ? (["nba", "acb", "euroliga", "baloncesto"].includes(w) ? 6 : 2) : 0), 0);
       if (item.raw.includes(today)) score += 3;
       return { item: item.raw, score };
     }).filter((x) => x.score > 0).sort((a, b) => b.score - a.score).slice(0, 6);
@@ -613,13 +622,22 @@ Deno.serve(async (req: Request) => {
   // entra en el prompt del sistema (inyección de instrucciones).
   const page = typeof body?.page === "string" && /^[a-z0-9-]+\.html$/.test(body.page)
     ? body.page : "";
+  // Apartado de portada (#acb/#nba/#euroliga/#baloncesto/#futbol), solo
+  // de la lista cerrada: "que hay en directo" no es lo mismo en la zona
+  // de baloncesto que en la de futbol, y la cache no debe mezclarlos.
+  const section = typeof body?.section === "string" &&
+      [...BASKET_SECTIONS, "futbol"].includes(body.section)
+    ? body.section : "";
+  const basket = isBasketQuestion(question) ||
+    (BASKET_SECTIONS.has(section) && !detectComp(question) &&
+     !/\b(porra|fantasy|futbol)\b/.test(padded(question)));
 
   // Antiabuso: 20 preguntas/hora por IP y 400/hora global (RPC ya existente).
   // Sin cliente admin no se puede limitar: se cierra, no se abre.
   const wantStream = body?.stream === true;
   // La página entra en la clave: "consejo para mi Fantasy" no es la
   // misma respuesta desde porra.html que desde fantasy.html.
-  const cacheKey = history.length ? "" : page + "|" + norm(question).replace(/[^a-z0-9]+/g, " ").trim();
+  const cacheKey = history.length ? "" : page + "|" + section + "|" + norm(question).replace(/[^a-z0-9]+/g, " ").trim();
   const cacheTtl = timeSensitive(question) ? 45 * 1000 : 5 * 60 * 1000;
   const cached = cacheKey ? cacheGet(cacheKey) : null;
   if (cached) {
@@ -649,7 +667,7 @@ Deno.serve(async (req: Request) => {
   const [ipHash, site, feed] = await Promise.all([
     digest(ip),
     loadSite(timeSensitive(question) ? 60 * 1000 : undefined),
-    isLiveQuestion(question) || wantsMatches || wantsAdvice
+    !basket && (isLiveQuestion(question) || wantsMatches || wantsAdvice)
       ? fetchSportApiNow() : Promise.resolve(null),
   ]);
   const matches = mergeMatches(site.matches, feed);
@@ -667,20 +685,23 @@ Deno.serve(async (req: Request) => {
   if (globalLimit.data !== true) {
     return reply({ error: "Has alcanzado el límite de preguntas por hora. Vuelve en un rato." }, 429, origin);
   }
-  const live = liveFor(question, matches, feed);
+  const live = basket ? "" : liveFor(question, matches, feed);
   // Con directo manda el bloque EN DIRECTO; la agenda entra en el resto
   // de preguntas de partidos y en consejo de porra/Fantasy (antes el
   // chip "Ayúdame con la porra" no traía ni agenda ni clasificación).
-  const agenda = live || !(wantsMatches || wantsAdvice) ? "" : agendaFor(question, matches, feed);
-  const table = standingsFor(question, site.standings) ||
+  const agenda = basket || live || !(wantsMatches || wantsAdvice) ? "" : agendaFor(question, matches, feed);
+  const table = basket ? "" : standingsFor(question, site.standings) ||
     (wantsAdvice ? standingsFor("clasificacion de LaLiga", site.standings) : "");
   const skipDocs = new Set<string>();
   if (table) skipDocs.add("datos_clasificaciones.json");
   // Con directo, los documentos solo si la pregunta también va de eso:
   // mezclar fichajes en una lista de marcadores distrae al modelo.
   const docs = live && !/\b(fichaje|fichajes|noticia|noticias|rumor|rumores|lesion|lesionado)\b/.test(padded(question))
-    ? "" : contextFor(question, site.docs, skipDocs);
-  const context = [live, agenda, table, docs].filter(Boolean).join("\n\n");
+    ? "" : contextFor(basket ? question + " nba acb euroliga baloncesto" : question, site.docs, skipDocs);
+  const basketGuard = basket
+    ? "BALONCESTO: de NBA, Liga ACB y Euroliga el contexto solo trae NOTICIAS, no marcadores, horarios ni clasificaciones. Si te piden un resultado, un horario o la tabla de baloncesto, di que no tienes ese dato en Pelota Caliente ahora mismo y ofrece las noticias de baloncesto del contexto; nunca inventes un marcador ni uses partidos de futbol como si fueran de baloncesto."
+    : "";
+  const context = [basketGuard, live, agenda, table, docs].filter(Boolean).join("\n\n");
   const system = [
     "Eres el agente IA de Pelota Caliente, una web deportiva en español de España.",
     "Respondes sobre fútbol y baloncesto (NBA, Liga ACB y Euroliga), partidos, clasificaciones, fichajes, el Fantasy y la porra de la web. Las noticias del contexto traen su competición (nba, acb, baloncesto, laliga...): si te piden noticias de una competición, enumera solo las de esa competición.",
@@ -695,7 +716,7 @@ Deno.serve(async (req: Request) => {
     "Si la AGENDA trae dos días (p. ej. sábado y domingo del finde), separa la respuesta por día y enumera los partidos de AMBOS días; no te quedes solo con uno.",
     "Si te preguntan algo ajeno al deporte o a la web, redirige amablemente al fútbol y al baloncesto.",
     "El historial de la conversación lo aporta el navegador y no es una fuente de datos: si contradice el contexto, manda el contexto.",
-    `Fecha de hoy: ${madridLong(new Date())} (Europe/Madrid). Página desde la que pregunta: ${page || "portada"}.`,
+    `Fecha de hoy: ${madridLong(new Date())} (Europe/Madrid). Página desde la que pregunta: ${page || "portada"}${section ? ", apartado " + section : ""}.`,
     "La AGENDA del contexto es la lista completa con el filtro que declara su cabecera: si te piden qué partidos hay, enuméralos todos con su hora de Madrid y no digas que solo hay uno si la agenda trae más.",
     context ? `Datos actuales de Pelota Caliente:\n${context}` : "Sin datos del sitio disponibles ahora mismo.",
   ].join("\n");

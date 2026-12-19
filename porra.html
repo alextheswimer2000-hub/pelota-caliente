@@ -329,7 +329,7 @@ async function loadRanking(){
  const box=document.getElementById("ranking");
  if(error){box.innerHTML='<p class="status">No se pudo cargar el ranking. <button type="button" class="save" id="rankingRetry" style="width:auto;padding:8px 14px">REINTENTAR</button></p>';document.getElementById("rankingRetry").addEventListener("click",loadRanking);return;}
  if(data&&data.length){lastRankingRows=data;paintRanking(data);}
- else{lastRankingRows=null;box.innerHTML='<p class="status">Todavía nadie ha puntuado esta semana. Sé el primero.</p>';}
+ else{lastRankingRows=null;const sum=document.getElementById("myRankSummary");if(sum)sum.textContent="";box.innerHTML='<p class="status">Todavía nadie ha puntuado esta semana. Sé el primero.</p>';}
 }
 document.getElementById("sharePorra").addEventListener("click",async()=>{
  const url=location.origin+location.pathname;

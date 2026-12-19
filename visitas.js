@@ -85,9 +85,13 @@
     });
   }
 
+  var running = false;
+  var paintedDay = "";
   function run() {
+    if (running) return;
     var nodes = placeholders();
     if (!nodes.length) return;
+    running = true;
     var alreadyCounted = readMarker() === madridToday();
     var request = alreadyCounted
       ? rpc("visitas_hoy", {})
@@ -96,11 +100,19 @@
       if (!data || typeof data.visitas !== "number" || !data.dia) return;
       /* Solo la fecha, ningun identificador: manana vuelve a contar. */
       saveMarker(String(data.dia));
+      paintedDay = String(data.dia);
       paint(nodes, data.visitas);
     }).catch(function () {
       /* Sin respuesta del servidor no se muestra ninguna cifra. */
-    });
+    }).then(function () { running = false; });
   }
+
+  /* Portada abierta a medianoche: al volver a la pestana con el dia
+     cambiado se cuenta/lee el dia nuevo, sin recargar. */
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible" && paintedDay &&
+        paintedDay !== madridToday()) run();
+  });
 
   /* En idle para no competir con la carga de la portada. */
   if (window.requestIdleCallback) {
