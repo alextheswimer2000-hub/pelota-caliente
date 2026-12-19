@@ -6,14 +6,14 @@ const crear = fs.readFileSync("crear-partida.html", "utf8");
 const carrera = fs.readFileSync("modo-carrera.html", "utf8");
 const sw = fs.readFileSync("sw.js", "utf8");
 
-test("enlace pequeñito Crear partida en Modo Carrera abre la pagina propia", () => {
+test("Crear partida en el menu de inicio abre la pagina propia", () => {
   assert.ok(
     carrera.includes(
-      '<a class="pc-create-game-link" href="./crear-partida.html">Crear partida</a>',
+      '<a class="pc-start-item pc-create-game-link" href="./crear-partida.html">',
     ),
     "enlace a crear-partida.html",
   );
-  assert.ok(carrera.includes(".pc-create-game-link{"), "estilo de enlace pequeño");
+  assert.ok(carrera.includes("<b>Crear partida</b>"), "opcion grande del menu");
   // El menu de siempre no desaparece: crear desde la pagina principal sigue.
   assert.ok(carrera.includes('id="createSave"'), "crear en la pagina principal sigue");
   assert.ok(carrera.includes('data-pc-start="create"'), "menu principal intacto");
