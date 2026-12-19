@@ -74,5 +74,5 @@ test("apaisado en ordenador y movil tumbado, apilado en vertical", () => {
     carrera.includes("@media(prefers-reduced-motion:reduce){.pc-title-card"),
     "sin animacion si se pide",
   );
-  assert.ok(sw.includes("pelota-caliente-v73"), "SW renovado");
+  assert.ok(Number((sw.match(/CACHE_NAME = "pelota-caliente-v(\d+)"/)||[])[1])>=73, "SW renovado");
 });

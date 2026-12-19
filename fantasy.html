@@ -631,7 +631,7 @@ async function saveTeamSettingsNow(silent,captured,pendingKey,seq){
  const pcOwned=new Set(captured.rosterIds);const pcLineup={};
  Object.entries(captured.lineup).forEach(([k,v])=>{if(v&&pcOwned.has(String(v)))pcLineup[k]=String(v)});
  const pcCaptain=captured.captainId&&Object.values(pcLineup).includes(captured.captainId)?captured.captainId:null;
- const payload={team_id:savedTeamId,formation:captured.formation,lineup_assignments:pcLineup,bench_assignments:pcBench,captain_player_id:pcCaptain,tactic_style:captured.tactics.style,tactic_intensity:captured.tactics.intensity,updated_at:new Date().toISOString()};
+ const payload={team_id:savedTeamId,formation:captured.formation,lineup_assignments:pcLineup,bench_assignments:pcBench,captain_player_id:pcCaptain,tactic_style:captured.tactics.style,tactic_intensity:captured.tactics.intensity};/* updated_at lo sella el servidor (trigger), el cliente ya no tiene grant sobre esa columna */
  let error=null;
  try{({error}=await db.from("fantasy_team_settings").upsert(payload,{onConflict:"team_id"}))}catch(e){error=e}
  const stillCurrent=team?.id===savedTeamId&&competition===competitionSlug;
