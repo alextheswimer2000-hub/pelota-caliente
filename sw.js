@@ -1,4 +1,4 @@
-/* v63: juegos/IA/comunidad (Basket reintenta resultado, Fantasy reintenta guardado, porra borrador local, Carrera foto al salir, chat reconecta, agente estadio/V-E-D y sin inventar TV/arbitro/lesionados). v62: juegos/IA/seguridad (agente sin inventar goleadores ni
+/* v64: rendimiento/PWA/movil (cabecera bajo notch iOS, anclas sin tapar por barra inferior, aviso de version sin solapar botones, menu que alterna con cierre en el drawer y actualizacion que no pierde el offline: si el precache nucleo falla habiendo version anterior, la instalacion se aborta y la vieja sigue mandando; activate no borra caches anteriores si la nueva no tiene el nucleo). v63: juegos/IA/comunidad (Basket reintenta resultado, Fantasy reintenta guardado, porra borrador local, Carrera foto al salir, chat reconecta, agente estadio/V-E-D y sin inventar TV/arbitro/lesionados). v62: juegos/IA/seguridad (agente sin inventar goleadores ni
    alineaciones, chat con confirmacion y sin salto de scroll,
    rankings al volver, Fantasy sin recarga por token, Basket
    musica al volver, Carrera pausa al ocultar). v61: precargas en cabecera (noticias.json en portada y la
@@ -34,7 +34,7 @@
    comprobacion de sw.js nunca sale de la cache HTTP, asi la app
    instalada deja de quedarse dias en una version vieja (rejilla
    de portada y cabecera incluidas). */
-const CACHE_NAME = "pelota-caliente-v63";
+const CACHE_NAME = "pelota-caliente-v64";
 /* Precache minimo: solo la portada y lo imprescindible para abrirla sin red.
    El resto de paginas se guarda en cache al visitarlas (navegacion network-first),
    para no descargar juegos enteros en la primera visita desde el movil. */
@@ -77,6 +77,20 @@ const APP_SHELL = [
      entonces manifest/apple-touch/og apuntan al icon.svg valido. */
   "./agente-ia.js",
   "./agente-ia.css"
+];
+/* Nucleo offline: sin estas piezas la app instalada no abre sin
+   red. Si una actualizacion no consigue precachearlas (red que se
+   cae a mitad) y ya habia una version anterior, se aborta la
+   instalacion y la anterior sigue controlando: antes se hacia
+   skipWaiting igual y activate borraba la cache buena, dejando la
+   PWA sin offline hasta la siguiente visita con red. */
+const CORE_SHELL = [
+  "./",
+  "./404.html",
+  "./manifest.json",
+  "./accesibilidad.css",
+  "./navegacion.css",
+  "./navegacion.js"
 ];
 /* CDN y fuentes de terceros con URL versionada/inmutable: Supabase JS y
    Chart.js (jsDelivr, cache-control immutable de 1 ano) y los woff2 de
@@ -366,13 +380,29 @@ self.addEventListener("install", (event) => {
         const add = (url) => cache.add(new Request(
           new URL(url, self.location.href),
           { cache: "reload", priority: "low" }));
-        const results = await Promise.allSettled(APP_SHELL.map(add));
-        /* Un fallo suelto (red movil que parpadea al instalar) dejaba
-           la PWA sin esa pieza offline para siempre: un reintento de
-           solo las que fallaron, sin tumbar la instalacion si aun
-           asi no llegan. */
-        const failed = APP_SHELL.filter((_, i) => results[i].status === "rejected");
-        if (failed.length) await Promise.allSettled(failed.map(add));
+        let pending = APP_SHELL;
+        for (let attempt = 0; attempt < 2 && pending.length; attempt += 1) {
+          const results = await Promise.allSettled(pending.map(add));
+          pending = pending.filter((_, i) => results[i].status === "rejected");
+        }
+        /* Un fallo suelto no tumba la instalacion, salvo que sea del
+           nucleo offline y ya exista una version anterior con su
+           cache: entonces se aborta (throw) y la anterior sigue
+           mandando con su offline intacto; el navegador reintentara
+           la actualizacion en la siguiente visita con red. En la
+           primera instalacion no hay nada que preservar y se sigue
+           con lo que haya llegado. */
+        const coreFailed = pending.filter((u) => CORE_SHELL.includes(u));
+        if (coreFailed.length) {
+          const keys = await caches.keys();
+          const hadPrevious = keys.some((key) =>
+            key.startsWith("pelota-caliente-") && key !== CACHE_NAME &&
+            key !== CDN_CACHE && key !== IMG_CACHE);
+          if (hadPrevious) {
+            throw new Error("precache nucleo incompleto: " +
+              coreFailed.join(","));
+          }
+        }
       })
       .then(() => self.skipWaiting())
   );
@@ -385,14 +415,23 @@ self.addEventListener("activate", (event) => {
         catch (error) { /* sin preload se sigue igual */ }
       }
     })()
-      .then(() => caches.keys())
-      .then((keys) => Promise.all(
-        keys
-          .filter((key) => key.startsWith("pelota-caliente-") &&
-          key !== CACHE_NAME && key !== CDN_CACHE &&
-          key !== IMG_CACHE)
-          .map((key) => caches.delete(key))
-      ))
+      .then(async () => {
+        /* No borrar las caches anteriores si la nueva no tiene el
+           nucleo offline (instalacion parcial): caches.match busca
+           en todas y la copia anterior sigue sirviendo sin red. */
+        const cache = await caches.open(CACHE_NAME);
+        const core = await Promise.all(CORE_SHELL.map((u) =>
+          cache.match(new URL(u, self.location.href))));
+        if (core.some((hit) => !hit)) return;
+        const keys = await caches.keys();
+        await Promise.all(
+          keys
+            .filter((key) => key.startsWith("pelota-caliente-") &&
+            key !== CACHE_NAME && key !== CDN_CACHE &&
+            key !== IMG_CACHE)
+            .map((key) => caches.delete(key))
+        );
+      })
       .then(() => trimCache())
       .then(() => self.clients.claim())
   );

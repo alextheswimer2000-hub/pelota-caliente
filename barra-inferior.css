@@ -36,3 +36,10 @@
     bottom:calc(84px + env(safe-area-inset-bottom,0px));
     max-height:calc(100dvh - 116px - env(safe-area-inset-bottom,0px))}
 }
+
+/* Tanda tras PR #203 (SW v64): las anclas y el foco por teclado no
+   quedan tapados por la barra inferior fija (76px + safe-area). */
+@media(max-width:820px){
+  html:has(#pcSiteNav){
+    scroll-padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+}
