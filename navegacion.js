@@ -63,3 +63,15 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
 })();
+
+/* Agente IA: se carga diferido para no frenar la página. */
+(function () {
+  function load() {
+    var s = document.createElement("script");
+    s.src = "agente-ia.js";
+    s.defer = true;
+    document.body.appendChild(s);
+  }
+  if ("requestIdleCallback" in window) requestIdleCallback(load, { timeout: 3000 });
+  else setTimeout(load, 1200);
+})();
