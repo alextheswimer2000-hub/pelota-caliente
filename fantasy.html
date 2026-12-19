@@ -399,7 +399,7 @@ const SUPABASE_URL="https://dhqyayfjthubyauxfndv.supabase.co";
 const SUPABASE_KEY="sb_publishable_s1ArZIg0iegOt8P9fMtosQ_6mXC48ls";
 const db=window.__pcSupabaseClient||(window.__pcSupabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY));
 const competitions={laliga:"LaLiga",premier:"Premier League",champions:"Champions League"};
-let competition="laliga",session=null,team=null,marketRows=[],rosterRows=[],marketStats=[],marketValues=[],transferRows=[],comparePlayerIds=new Set(),competitionLoadToken=0,standingsLoadToken=0,fantasyRounds=[],fantasyMatchPoints=[],teamSettingsNeedsSave=false;
+let competition="laliga",session=null,team=null,marketRows=[],rosterRows=[],marketStats=[],marketValues=[],transferRows=[],comparePlayerIds=new Set(),competitionLoadToken=0,standingsLoadToken=0,fantasyRounds=[],fantasyMatchPoints=[],fantasySnapshots=[],teamSettingsNeedsSave=false;
 const busyTransfers=new Set();
 const $=id=>document.getElementById(id);
 function money(v){return Number(v||0).toLocaleString("es-ES",{minimumFractionDigits:1,maximumFractionDigits:1})+" M€"}
@@ -411,7 +411,7 @@ let authBusy=false;async function authAction(kind){if(authBusy)return;const emai
 $("login").addEventListener("click",()=>authAction("login"));$("signup").addEventListener("click",()=>authAction("signup"));
 $("createLeague").addEventListener("click",createLeague);$("joinLeague").addEventListener("click",joinLeague);$("joinPublicLeague").addEventListener("click",joinPublicLeague);
 $("logout").addEventListener("click",async()=>{await db.auth.signOut();});
-let lastAuthUserId="__none__";db.auth.onAuthStateChange((event,s)=>{const nextUserId=s?.user?.id||null;/* Renovar el token o la sesion inicial del mismo usuario no recarga equipo/mercado ni cancela guardados en vuelo. */if(nextUserId===lastAuthUserId&&(event==="TOKEN_REFRESHED"||event==="INITIAL_SESSION")){session=s;renderAuth();return}lastAuthUserId=nextUserId;competitionLoadToken++;standingsLoadToken++;session=s;renderAuth();if(s)setTimeout(()=>{if(session?.user?.id===nextUserId)loadCompetition()},0);else{team=null;marketRows=[];rosterRows=[];transferRows=[];marketValues=[];marketStats=[];fantasyRounds=[];fantasyMatchPoints=[];teamSettingsNeedsSave=false;renderAll()}});
+let lastAuthUserId="__none__";db.auth.onAuthStateChange((event,s)=>{const nextUserId=s?.user?.id||null;/* Renovar el token o la sesion inicial del mismo usuario no recarga equipo/mercado ni cancela guardados en vuelo. */if(nextUserId===lastAuthUserId&&(event==="TOKEN_REFRESHED"||event==="INITIAL_SESSION")){session=s;renderAuth();return}lastAuthUserId=nextUserId;competitionLoadToken++;standingsLoadToken++;session=s;renderAuth();if(s)setTimeout(()=>{if(session?.user?.id===nextUserId)loadCompetition()},0);else{team=null;marketRows=[];rosterRows=[];transferRows=[];marketValues=[];marketStats=[];fantasyRounds=[];fantasyMatchPoints=[];fantasySnapshots=[];teamSettingsNeedsSave=false;renderAll()}});
 function renderAuth(){$("authPanel").classList.toggle("hide",!!session);$("accountPanel").classList.toggle("hide",!session);if(!window.PcCuenta?.identity)$("userEmail").textContent=session?"👤 "+([session.user.user_metadata?.username,session.user.user_metadata?.display_name].find(n=>/^[A-Za-z0-9_.-]{3,24}$/.test(String(n||"").trim()))||"Aficionado"):"";if(!session)setAuthMessage("")}
 async function loadCompetition(){const requestToken=++competitionLoadToken;if(!session){renderAll();return}message("Cargando equipo y mercado…");const teamRes=await db.from("fantasy_teams").select("*").eq("user_id",session.user.id).eq("competition_slug",competition).maybeSingle();if(requestToken!==competitionLoadToken)return;if(teamRes.error){message("No se pudo cargar el equipo: "+teamRes.error.message);return}team=teamRes.data;if(!team){const created=await db.from("fantasy_teams").insert({user_id:session.user.id,competition_slug:competition,team_name:"Mi equipo",budget:130,total_points:0}).select().single();if(created.error){if(requestToken===competitionLoadToken)message("No se pudo crear tu equipo: "+created.error.message);return}if(requestToken!==competitionLoadToken)return;team=created.data}
 const [marketRes,rosterRes,historyRes,marketValueRes]=await Promise.all([
@@ -422,13 +422,18 @@ db.from("fantasy_player_market_values").select("player_id,current_value,previous
  ]);if(requestToken!==competitionLoadToken)return;if(marketRes.error){message("Error al consultar el mercado: "+marketRes.error.message);return}if(rosterRes.error){message("Error al cargar la plantilla: "+rosterRes.error.message);return}marketRows=marketRes.data||[];rosterRows=rosterRes.data||[];transferRows=historyRes.error?[]:(historyRes.data||[]);marketValues=marketValueRes.error?[]:(marketValueRes.data||[]);const marketPlayerIds=marketRows.map(row=>row.player?.id).filter(Boolean);if(marketPlayerIds.length){const statsRes=await db.from("player_season_stats").select("player_id,appearances,minutes,rating,goals,assists,yellow_cards,red_cards").eq("competition_slug",competition).in("player_id",marketPlayerIds);marketStats=statsRes.error?[]:(statsRes.data||[])}else marketStats=[];if(requestToken!==competitionLoadToken)return;const loadedTeamId=team.id,loadedCompetition=competition;await loadTeamSettings(loadedTeamId,loadedCompetition,requestToken);if(requestToken!==competitionLoadToken||team?.id!==loadedTeamId||competition!==loadedCompetition)return;renderAll();if(teamSettingsNeedsSave){teamSettingsNeedsSave=false;await saveTeamSettings();if(requestToken!==competitionLoadToken)return}message(marketRows.length?"Mercado actualizado.":"Aún no hay ofertas publicadas. Esperamos a la sincronización de futbolistas reales.");await loadFantasyScores();if(requestToken!==competitionLoadToken)return;await loadLeagues();}
 async function loadFantasyScores(){
  const box=$("fantasyRoundBreakdown"),requestToken=competitionLoadToken,teamId=team?.id,competitionSlug=competition;
- if(!team){fantasyRounds=[];fantasyMatchPoints=[];renderFantasyScores();return}
- const playerIds=[...new Set(rosterRows.filter(r=>r.player?.id).map(r=>String(r.player.id)))];
+ if(!team){fantasyRounds=[];fantasyMatchPoints=[];fantasySnapshots=[];renderFantasyScores();return}
  const roundsPromise=db.from("fantasy_rounds").select("id,round_label,starts_at,ends_at,status").eq("competition_slug",competition).order("starts_at",{ascending:false,nullsFirst:false}).limit(40);
+ const snapshotsPromise=db.from("fantasy_round_snapshots").select("round_id,formation,lineup_assignments,bench_assignments,captain_player_id,tactic_style,tactic_intensity,locked_at").eq("team_id",teamId);
  try{
-  const roundsRes=await roundsPromise;
+  const [roundsRes,snapshotsRes]=await Promise.all([roundsPromise,snapshotsPromise]);
   if(requestToken!==competitionLoadToken||team?.id!==teamId||competition!==competitionSlug)return;
   if(roundsRes.error){box.replaceChildren(node("div","empty","No se pudieron cargar las jornadas: "+roundsRes.error.message));return}
+  // Sin snapshots (p. ej. cliente anterior a la migracion) el desglose
+  // se marca provisional; con snapshot manda la alineacion congelada.
+  const loadedSnapshots=snapshotsRes.error?[]:(snapshotsRes.data||[]);
+  const snapshotIds=loadedSnapshots.flatMap(snap=>[...Object.values(snap.lineup_assignments||{}),...Object.values(snap.bench_assignments||{})]).map(String);
+  const playerIds=[...new Set([...rosterRows.filter(r=>r.player?.id).map(r=>String(r.player.id)),...snapshotIds])];
   const allPoints=[];
   if(playerIds.length){
    const pageSize=500;let from=0,hasMore=true;
@@ -440,7 +445,7 @@ async function loadFantasyScores(){
    }
   }
   if(requestToken!==competitionLoadToken||team?.id!==teamId||competition!==competitionSlug)return;
-  fantasyRounds=roundsRes.data||[];fantasyMatchPoints=allPoints;renderFantasyScores();
+  fantasyRounds=roundsRes.data||[];fantasyMatchPoints=allPoints;fantasySnapshots=loadedSnapshots;renderFantasyScores();
  }catch(error){
   if(requestToken===competitionLoadToken&&team?.id===teamId&&competition===competitionSlug)box.replaceChildren(node("div","empty","No se pudieron cargar las puntuaciones. Comprueba tu conexión e inténtalo de nuevo."));
  }
@@ -451,30 +456,122 @@ function renderFantasyScores(){
  const previous=select.value;select.replaceChildren();
  if(!fantasyRounds.length){const opt=node("option","","Aún no hay jornadas registradas");opt.value="";select.append(opt);select.disabled=true;totalEl.textContent="0,0 puntos";box.replaceChildren(node("div","empty","Las puntuaciones aparecerán cuando se sincronicen partidos finalizados."));return}
  select.disabled=false;
- fantasyRounds.forEach(round=>{const opt=node("option","",round.round_label+(round.status==="finished"?" · Finalizada":round.status==="live"?" · En directo":""));opt.value=round.round_label;select.append(opt)});
- select.value=fantasyRounds.some(r=>r.round_label===previous)?previous:(fantasyRounds.find(r=>r.status==="finished"||r.status==="live")||fantasyRounds[fantasyRounds.length-1]).round_label;
- const roundLabel=select.value,starters=new Set(Object.values(lineupAssignments||{}).map(String)),pointsByPlayerRound=new Map();
- fantasyMatchPoints.forEach(point=>{const key=String(point.player_id)+"|"+point.round_label;if(!pointsByPlayerRound.has(key))pointsByPlayerRound.set(key,[]);pointsByPlayerRound.get(key).push(point)});
- const rows=rosterRows.filter(r=>r.player).map(r=>{
-  const player=r.player,playerPoints=pointsByPlayerRound.get(String(player.id)+"|"+roundLabel)||[];
-  const base=playerPoints.reduce((sum,p)=>sum+Number(p.points||0),0),isStarter=starters.has(String(player.id)),isCaptain=isStarter&&String(captainId)===String(player.id),style=tacticSettings.style||"balanced",intensity=tacticSettings.intensity||"normal";let tacticalFactor=1;if((style==="possession"&&player.position==="MED")||(style==="counter"&&player.position==="DEL")||(style==="pressing"&&["MED","DEL"].includes(player.position))||(style==="lowblock"&&["POR","DEF"].includes(player.position)))tacticalFactor=style==="pressing"?1.03:1.05;tacticalFactor*=intensity==="high" ? 1.02 : intensity==="calm" ? 0.98 : 1;const round2=value=>Math.sign(value)*Math.round(Math.abs(value)*100)/100,adjusted=playerPoints.reduce((sum,p)=>sum+round2(Number(p.points||0)*tacticalFactor),0),captainTotal=isCaptain?playerPoints.reduce((sum,p)=>sum+round2(Number(p.points||0)*tacticalFactor*1.5),0):adjusted,tacticalBonus=adjusted-base,captainBonus=captainTotal-adjusted;
-  return {player,base,isStarter,isCaptain,captainBonus,tacticalBonus,total:isStarter?captainTotal:0,details:playerPoints};
- }).filter(r=>r.details.length);
- const total=rows.reduce((sum,r)=>sum+r.total,0);totalEl.textContent=total.toLocaleString("es-ES",{minimumFractionDigits:1,maximumFractionDigits:2})+" puntos";
+ fantasyRounds.forEach(round=>{const opt=node("option","",round.round_label+(round.status==="finished"?" · Finalizada":round.status==="live"?" · En directo":""));opt.value=round.id;select.append(opt)});
+ const previousRound=fantasyRounds.find(r=>r.id===previous||r.round_label===previous);
+ select.value=(previousRound||fantasyRounds.find(r=>r.status==="finished"||r.status==="live")||fantasyRounds[fantasyRounds.length-1]).id;
+ const round=fantasyRounds.find(r=>r.id===select.value)||fantasyRounds[0];
+ const snapshot=(fantasySnapshots||[]).find(snap=>snap.round_id===round.id)||null;
+ const roundLabel=round.round_label;
+ const pointsByPlayer=new Map(),playerInfo=new Map();
+ rosterRows.filter(r=>r.player).forEach(r=>playerInfo.set(String(r.player.id),r.player));
+ fantasyMatchPoints.forEach(point=>{
+  if(point.player)playerInfo.set(String(point.player_id),point.player);
+  if(point.round_label!==roundLabel)return;
+  const key=String(point.player_id);
+  if(!pointsByPlayer.has(key))pointsByPlayer.set(key,[]);
+  pointsByPlayer.get(key).push(point);
+ });
+ const finalPoints=id=>(pointsByPlayer.get(String(id))||[]).filter(p=>p.is_final);
+ const hasFinal=id=>finalPoints(id).length>0;
+ const owned=new Set(rosterRows.filter(r=>r.player).map(r=>String(r.player.id)));
+ // Fuente de la alineacion: snapshot congelado si existe; si la jornada
+ // aun no ha empezado, el once actual como provisional; si ya paso sin
+ // snapshot, no computo (igual que el total del servidor).
+ const upcoming=round.starts_at&&new Date(round.starts_at).getTime()>Date.now();
+ let starters=[],bench=[],captain="",style="balanced",intensity="normal",mode="none";
+ if(snapshot){
+  mode="snapshot";
+  starters=Object.entries(snapshot.lineup_assignments||{}).sort((a,b)=>a[0].localeCompare(b[0])).map(([,v])=>String(v));
+  bench=Object.entries(snapshot.bench_assignments||{}).sort((a,b)=>{
+   const order=k=>{const m=/^bench-(\d+)$/.exec(k);return m?Number(m[1]):1000};
+   return order(a[0])-order(b[0])||a[0].localeCompare(b[0]);
+  }).map(([,v])=>String(v));
+  captain=snapshot.captain_player_id?String(snapshot.captain_player_id):"";
+  style=snapshot.tactic_style||"balanced";intensity=snapshot.tactic_intensity||"normal";
+ }else if(upcoming){
+  mode="provisional";
+  starters=Object.values(lineupAssignments||{}).filter(Boolean).map(String);
+  bench=rosterRows.filter(r=>r.player&&!starters.includes(String(r.player.id))).slice(0,7).map(r=>String(r.player.id));
+  captain=captainId?String(captainId):"";style=tacticSettings.style||"balanced";intensity=tacticSettings.intensity||"normal";
+ }
+ starters=[...new Set(starters)];bench=[...new Set(bench)].filter(id=>!starters.includes(id));
+ // Sustituciones automaticas (solo jornada finalizada, como el servidor):
+ // titular sin puntos finales entra por suplente con puntos finales,
+ // misma posicion primero y luego orden de banquillo.
+ const subIn=new Map(),subOut=new Set();
+ if(mode==="snapshot"&&round.status==="finished"){
+  const missing=starters.filter(id=>!hasFinal(id));
+  const eligible=bench.filter(id=>hasFinal(id));
+  const used=new Set();
+  const positionOf=id=>playerInfo.get(id)?.position||"";
+  missing.forEach(outId=>{
+   const inId=eligible.find(id=>!used.has(id)&&positionOf(id)===positionOf(outId));
+   if(inId){used.add(inId);subIn.set(inId,outId);subOut.add(outId)}
+  });
+  missing.filter(id=>!subOut.has(id)).forEach(outId=>{
+   const inId=eligible.find(id=>!used.has(id));
+   if(inId){used.add(inId);subIn.set(inId,outId);subOut.add(outId)}
+  });
+ }
+ const effective=new Set();
+ if(mode!=="none"){
+  starters.forEach(id=>{if(hasFinal(id))effective.add(id)});
+  subIn.forEach((outId,inId)=>effective.add(inId));
+ }
+ const round2=value=>Math.sign(value)*Math.round(Math.abs(value)*100)/100;
+ const tacticalFactorFor=player=>{
+  let factor=1;
+  if((style==="possession"&&player.position==="MED")||(style==="counter"&&player.position==="DEL")||(style==="pressing"&&["MED","DEL"].includes(player.position))||(style==="lowblock"&&["POR","DEF"].includes(player.position)))factor=style==="pressing"?1.03:1.05;
+  factor*=intensity==="high"?1.02:intensity==="calm"?0.98:1;
+  return factor;
+ };
+ const allIds=[...new Set([...starters,...bench,...[...pointsByPlayer.keys()].filter(id=>owned.has(id))])];
+ const rows=allIds.map(id=>{
+  const player=playerInfo.get(id)||{id,name:"Futbolista",position:"",club_name:""};
+  const finals=finalPoints(id),all=pointsByPlayer.get(id)||[];
+  const base=finals.reduce((sum,p)=>sum+Number(p.points||0),0);
+  const isCaptain=effective.has(id)&&captain===id;
+  const factor=tacticalFactorFor(player);
+  // Mismo redondeo que el servidor: por partido, todo el factor junto.
+  const adjusted=finals.reduce((sum,p)=>sum+round2(Number(p.points||0)*factor),0);
+  const counted=effective.has(id)&&owned.has(id)
+   ? finals.reduce((sum,p)=>sum+round2(Number(p.points||0)*factor*(isCaptain?1.5:1)),0)
+   : 0;
+  let role="NO COMPUTA";
+  if(mode==="none")role="SIN ALINEACIÓN CONGELADA";
+  else if(subIn.has(id))role="ENTRA POR SUSTITUCIÓN";
+  else if(starters.includes(id))role=subOut.has(id)?"SUSTITUIDO":"TITULAR";
+  else if(bench.includes(id))role="BANQUILLO";
+  else role=mode==="snapshot"?"NO ESTABA EN EL ONCE CONGELADO":"FUERA DEL ONCE";
+  if(effective.has(id)&&!owned.has(id))role+=" · VENDIDO, YA NO COMPUTA";
+  return {id,player,base,isStarter:starters.includes(id),isCaptain,role,counted,
+   tacticalBonus:adjusted-base,captainBonus:counted-adjusted,details:finals,provisional:all.filter(p=>!p.is_final)};
+ }).filter(r=>r.details.length||r.provisional.length||starters.includes(r.id)||bench.includes(r.id));
+ const total=rows.reduce((sum,r)=>sum+r.counted,0);
+ totalEl.textContent=total.toLocaleString("es-ES",{minimumFractionDigits:1,maximumFractionDigits:2})+" puntos";
  box.replaceChildren();
+ const note=node("div","empty",mode==="snapshot"
+  ?"Alineación congelada al comenzar la jornada"+(snapshot.locked_at?" ("+new Date(snapshot.locked_at).toLocaleString("es-ES",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+")":"")+". Solo cuentan puntos finales; cambiar tu once ahora no altera esta jornada."
+  :mode==="provisional"
+  ?"Jornada aún sin empezar: desglose provisional con tu once actual. Se congelará al comenzar."
+  :"No hay alineación congelada para esta jornada, así que no sumó puntos a tu total.");
+ box.append(note);
  if(!rows.length){box.append(node("div","empty","Todavía no hay puntuaciones publicadas para tus futbolistas en esta jornada."));return}
- rows.sort((a,b)=>b.total-a.total);
+ rows.sort((a,b)=>b.counted-a.counted||b.base-a.base);
  rows.forEach(r=>{
   const card=node("div","round-score-player"),identity=node("div","round-score-identity");
   identity.append(playerPhoto(r.player,"round-score-photo"));
-  const names=node("div","round-score-names");names.append(node("strong","",r.player.name),node("small","",r.player.position+" · "+(r.player.club_name||"Club sin datos")+(r.isStarter?" · TITULAR":" · BANQUILLO")+(r.isCaptain?" · 🧢 CAPITÁN":"")));identity.append(names);
-  const points=node("div","round-score-value");points.append(node("strong","",r.total.toLocaleString("es-ES",{minimumFractionDigits:1,maximumFractionDigits:2})),node("small","",r.isStarter?"puntos":"no computa"));card.append(identity,points);
+  const names=node("div","round-score-names");names.append(node("strong","",r.player.name),node("small","",r.player.position+" · "+(r.player.club_name||"Club sin datos")+" · "+r.role+(r.isCaptain?" · 🧢 CAPITÁN":"")));identity.append(names);
+  const points=node("div","round-score-value");points.append(node("strong","",r.counted.toLocaleString("es-ES",{minimumFractionDigits:1,maximumFractionDigits:2})),node("small","",r.counted?"puntos":"no computa"));card.append(identity,points);
   const breakdown=r.details.flatMap(d=>Object.entries(d.breakdown||{}).filter(([k])=>k!=="total").map(([k,v])=>({key:k,value:Number(v)})));
   if(breakdown.length){const detail=node("small","round-score-detail",breakdown.map(x=>x.key.replaceAll("_"," ")+": "+(x.value>0?"+":"")+x.value).join(" · "));card.append(detail)}
-  if(r.isStarter&&Math.abs(r.tacticalBonus)>.001){card.append(node("small","round-score-detail","Bonus táctico: "+(r.tacticalBonus>0?"+":"")+r.tacticalBonus.toLocaleString("es-ES",{maximumFractionDigits:2})+" puntos"))}if(r.isCaptain&&r.base){card.append(node("small","round-score-detail","Bonus de capitán: +"+r.captainBonus.toLocaleString("es-ES",{maximumFractionDigits:2})+" puntos"))}
+  if(r.counted&&Math.abs(r.tacticalBonus)>.001){card.append(node("small","round-score-detail","Bonus táctico: "+(r.tacticalBonus>0?"+":"")+r.tacticalBonus.toLocaleString("es-ES",{maximumFractionDigits:2})+" puntos"))}
+  if(r.isCaptain&&r.counted&&Math.abs(r.captainBonus)>.001){card.append(node("small","round-score-detail","Bonus de capitán: +"+r.captainBonus.toLocaleString("es-ES",{maximumFractionDigits:2})+" puntos"))}
+  if(r.provisional.length){card.append(node("small","round-score-detail","Puntos aún no finales (no cuentan todavía): "+r.provisional.reduce((sum,p)=>sum+Number(p.points||0),0).toLocaleString("es-ES",{maximumFractionDigits:2})))}
   box.append(card);
  });
- const captainBonus=rows.reduce((sum,r)=>sum+r.captainBonus,0),tacticalBonus=rows.reduce((sum,r)=>sum+(r.isStarter?r.tacticalBonus:0),0);
+ const countedRows=rows.filter(r=>r.counted);
+ const captainBonus=countedRows.reduce((sum,r)=>sum+r.captainBonus,0),tacticalBonus=countedRows.reduce((sum,r)=>sum+r.tacticalBonus,0);
  box.append(node("div","round-score-footer","Puntos base: "+(total-captainBonus-tacticalBonus).toLocaleString("es-ES",{maximumFractionDigits:2})+" · Táctica: "+(tacticalBonus>0?"+":"")+tacticalBonus.toLocaleString("es-ES",{maximumFractionDigits:2})+" · Capitán: +"+captainBonus.toLocaleString("es-ES",{maximumFractionDigits:2})));
 }
 $("refreshFantasyScores").addEventListener("click",loadFantasyScores);
@@ -502,9 +599,57 @@ if(!data){teamSettingsNeedsSave=!!(localStorage.getItem(lineupStorageKey())||loc
 let teamSettingsPendingSave=false,teamSettingsRetryAt=0;
 function teamSettingsPendingKey(){return "pc-fantasy-pending-"+(team?.id||"guest")+"-"+competition}
 function markTeamSettingsPending(v){teamSettingsPendingSave=v;try{if(v)localStorage.setItem(teamSettingsPendingKey(),"1");else localStorage.removeItem(teamSettingsPendingKey())}catch(e){}}
-async function saveTeamSettings(silent){if(!team||!session)return;const savedTeamId=team.id,requestToken=competitionLoadToken,competitionSlug=competition,formation=$("formationSelect")?.value||"4-4-2";try{localStorage.setItem(formationStorageKey(),formation)}catch(e){}const pcStarters=new Set(Object.values(lineupAssignments||{}).map(String));
-const pcBench={};(typeof rosterRows!=="undefined"?rosterRows:[]).filter(item=>item.player&&!pcStarters.has(String(item.player.id))).slice(0,7).forEach((item,i)=>{pcBench["bench-"+i]=String(item.player.id)});
-const pcOwned=new Set(rosterRows.filter(item=>item.player).map(item=>String(item.player.id)));const pcLineup={};Object.entries(lineupAssignments||{}).forEach(([k,v])=>{if(v&&pcOwned.has(String(v)))pcLineup[k]=String(v)});if(rosterRows.length)lineupAssignments=pcLineup;const pcCaptain=captainId&&Object.values(pcLineup).includes(String(captainId))?captainId:null;const payload={team_id:savedTeamId,formation,lineup_assignments:pcLineup,bench_assignments:pcBench,captain_player_id:pcCaptain,tactic_style:tacticSettings.style||"balanced",tactic_intensity:tacticSettings.intensity||"normal",updated_at:new Date().toISOString()};const {error}=await db.from("fantasy_team_settings").upsert(payload,{onConflict:"team_id"});if(requestToken!==competitionLoadToken||team?.id!==savedTeamId||competition!==competitionSlug)return;if(error){markTeamSettingsPending(true);if(!silent)message("No se pudieron guardar alineación y tácticas en tu cuenta: se reintentará al recuperar la conexión. ("+error.message+")");return}markTeamSettingsPending(false);const refreshed=await db.from("fantasy_teams").select("total_points").eq("id",savedTeamId).single();if(requestToken!==competitionLoadToken||team?.id!==savedTeamId||competition!==competitionSlug)return;if(!refreshed.error){team.total_points=refreshed.data.total_points;$("points").textContent=Number(team.total_points||0).toLocaleString("es-ES")}if(!silent)message("Alineación, capitán y tácticas guardados en tu cuenta.")}
+/* Guardados en serie con el estado capturado al pulsar: dos cambios
+   rapidos ya no compiten en red (el viejo podia aterrizar despues y
+   pisar al nuevo en servidor) y cambiar de competicion con un guardado
+   en cola no mezcla alineaciones. El pendiente solo se limpia cuando
+   aterriza el ultimo guardado de ese equipo. */
+let teamSettingsSaveChain=Promise.resolve();
+const teamSettingsSaveSeqByKey=new Map();
+function saveTeamSettings(silent){
+ if(!team||!session)return Promise.resolve();
+ const captured={
+  teamId:team.id,competitionSlug:competition,
+  formation:$("formationSelect")?.value||"4-4-2",
+  lineup:{...(lineupAssignments||{})},captainId:captainId?String(captainId):"",
+  tactics:{style:tacticSettings.style||"balanced",intensity:tacticSettings.intensity||"normal"},
+  rosterIds:rosterRows.filter(item=>item.player).map(item=>String(item.player.id))
+ };
+ const pendingKey="pc-fantasy-pending-"+captured.teamId+"-"+captured.competitionSlug;
+ const seq=(teamSettingsSaveSeqByKey.get(pendingKey)||0)+1;
+ teamSettingsSaveSeqByKey.set(pendingKey,seq);
+ try{localStorage.setItem(pendingKey,"1");localStorage.setItem("pc-fantasy-formation-"+captured.teamId+"-"+captured.competitionSlug,captured.formation)}catch(e){}
+ if(team?.id===captured.teamId&&competition===captured.competitionSlug)teamSettingsPendingSave=true;
+ const run=()=>saveTeamSettingsNow(silent,captured,pendingKey,seq);
+ teamSettingsSaveChain=teamSettingsSaveChain.then(run,run);
+ return teamSettingsSaveChain;
+}
+async function saveTeamSettingsNow(silent,captured,pendingKey,seq){
+ const savedTeamId=captured.teamId,competitionSlug=captured.competitionSlug;
+ const pcStarters=new Set(Object.values(captured.lineup).filter(Boolean).map(String));
+ const pcBench={};captured.rosterIds.filter(id=>!pcStarters.has(id)).slice(0,7).forEach((id,i)=>{pcBench["bench-"+i]=id});
+ const pcOwned=new Set(captured.rosterIds);const pcLineup={};
+ Object.entries(captured.lineup).forEach(([k,v])=>{if(v&&pcOwned.has(String(v)))pcLineup[k]=String(v)});
+ const pcCaptain=captured.captainId&&Object.values(pcLineup).includes(captured.captainId)?captured.captainId:null;
+ const payload={team_id:savedTeamId,formation:captured.formation,lineup_assignments:pcLineup,bench_assignments:pcBench,captain_player_id:pcCaptain,tactic_style:captured.tactics.style,tactic_intensity:captured.tactics.intensity,updated_at:new Date().toISOString()};
+ let error=null;
+ try{({error}=await db.from("fantasy_team_settings").upsert(payload,{onConflict:"team_id"}))}catch(e){error=e}
+ const stillCurrent=team?.id===savedTeamId&&competition===competitionSlug;
+ if(error){
+  try{localStorage.setItem(pendingKey,"1")}catch(e){}
+  if(stillCurrent){teamSettingsPendingSave=true;if(!silent)message("No se pudieron guardar alineación y tácticas en tu cuenta: se reintentará al recuperar la conexión. ("+(error.message||error)+")")}
+  return;
+ }
+ if(teamSettingsSaveSeqByKey.get(pendingKey)===seq){
+  try{localStorage.removeItem(pendingKey)}catch(e){}
+  if(stillCurrent)teamSettingsPendingSave=false;
+ }
+ if(!stillCurrent)return;
+ const refreshed=await db.from("fantasy_teams").select("total_points").eq("id",savedTeamId).single();
+ if(team?.id!==savedTeamId||competition!==competitionSlug)return;
+ if(!refreshed.error){team.total_points=refreshed.data.total_points;$("points").textContent=Number(team.total_points||0).toLocaleString("es-ES")}
+ if(!silent&&teamSettingsSaveSeqByKey.get(pendingKey)===seq)message("Alineación, capitán y tácticas guardados en tu cuenta.");
+}
 function saveTactics(){tacticSettings={style:$("tacticStyle").value,intensity:$("tacticIntensity").value};try{localStorage.setItem(tacticsStorageKey(),JSON.stringify(tacticSettings))}catch(e){message("No se pudieron guardar las tácticas.")}renderTacticsSummary();saveTeamSettings()}
 function renderTacticsSummary(){const names={balanced:"Plan equilibrado para adaptarte al partido.",possession:"Prioriza la posesión y la circulación del balón.",counter:"Busca recuperar y salir rápido al espacio.",pressing:"Presiona arriba para dificultar la salida rival.",lowblock:"Defiende en bloque bajo y protege los espacios."};const levels={calm:"Ritmo conservador",normal:"Intensidad normal",high:"Ritmo e intensidad altos"};const el=$("tacticsSummary");if(el)el.textContent=(names[tacticSettings.style]||names.balanced)+" "+(levels[tacticSettings.intensity]||levels.normal)}
 function applyTactics(){if($("tacticStyle"))$("tacticStyle").value=tacticSettings.style||"balanced";if($("tacticIntensity"))$("tacticIntensity").value=tacticSettings.intensity||"normal";renderTacticsSummary()}
