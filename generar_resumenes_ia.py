@@ -747,6 +747,15 @@ def motivo_no_resumible(noticia):
                                   "partidos y tablas",
                                   "resultados, partidos y tablas")):
         return "pagina_de_datos"
+    if titulo.lstrip().startswith(("así está la clasificación",
+                                   "asi esta la clasificacion",
+                                   "así queda la clasificación",
+                                   "asi queda la clasificacion",
+                                   "así va la clasificación",
+                                   "asi va la clasificacion",
+                                   "cómo queda la clasificación",
+                                   "como queda la clasificacion")):
+        return "pagina_de_datos"
     if "estadísticas de goles" in titulo or \
             "estadisticas de goles" in titulo:
         if any(p in titulo for p in ("ambos anotan", "arco en cero",
