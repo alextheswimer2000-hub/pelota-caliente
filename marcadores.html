@@ -31,6 +31,10 @@ main{max-width:1000px;margin:auto;padding:24px 16px 60px}.hero{padding:24px;bord
 .pc-md-fact{border:1px solid #ffffff1f;border-radius:12px;padding:10px;background:#ffffff08}
 .pc-md-fact small{display:block;color:#c5bdad;font-size:11px;letter-spacing:1px}
 .pc-md-fact b{font-size:15px}
+.pc-md-events{margin:14px 0}
+.pc-md-event{display:grid;grid-template-columns:52px 30px 1fr;gap:8px;align-items:center;padding:9px 0;border-top:1px solid #ffffff1a;font-size:13px}
+.pc-md-event b{color:#ffda8b}
+.pc-md-event small{display:block;color:#c5bdad}
 .pc-md-news a{display:block;color:#ffda8b;padding:10px 0;border-top:1px solid #ffffff1a;text-decoration:none;font-weight:700}
 </style></head><body><a class="pc-skip" href="#contenido">Saltar al contenido</a>
 <header><div class="top"><div class="brand">PELOTA <b>CALIENTE</b> / MARCADORES</div><a class="back" href="./index.html">← PORTADA</a></div></header>
@@ -106,6 +110,46 @@ function matchDescription(m){
  else if(isDone(m))text+="El encuentro ya ha finalizado.";
  return text;
 }
+
+const EVENT_LABELS={goal:"⚽ Gol",own_goal:"⚽ Gol en propia",penalty_goal:"⚽ Gol de penalti",missed_penalty:"❌ Penalti fallado",yellow_card:"🟨 Tarjeta amarilla",red_card:"🟥 Tarjeta roja",second_yellow:"🟨🟥 Segunda amarilla",substitution:"🔄 Cambio",var:"📺 VAR",half_time:"⏸ Descanso",full_time:"🏁 Final"};
+async function loadMatchEvents(m,box){
+ const id=m.id||m.fixture_id;
+ if(!id||!/^\d{1,12}$/.test(String(id))){box.textContent="Acontecimientos no disponibles para este partido.";return}
+ try{
+  const r=await fetch(API+"?fixture="+encodeURIComponent(id),{headers:{apikey:KEY,Accept:"application/json"},cache:"no-store"});
+  const data=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(data.error||"No disponible");
+  const fixture=data.fixture||data;
+  const events=(fixture.events||data.events||[]).slice().sort((a,b)=>(Number(a.minute||a.time||0)-Number(b.minute||b.time||0)));
+  const lineups=fixture.lineups||data.lineups||null;
+  box.replaceChildren();box.className="";
+  if(!events.length&&!lineups){box.className="pc-md-desc";box.textContent="Todavía no hay acontecimientos disponibles para este partido.";return}
+  events.forEach(ev=>{
+   const row=document.createElement("div");row.className="pc-md-event";
+   const min=document.createElement("b");min.textContent=(ev.minute??ev.time??"")+"′";
+   const type=String(ev.event_type||ev.type||"").toLowerCase();
+   const icon=document.createElement("span");icon.textContent=(EVENT_LABELS[type]||"•").split(" ")[0];
+   const main=document.createElement("div");
+   const label=document.createElement("span");
+   label.textContent=(EVENT_LABELS[type]||ev.event_type||ev.type||"Acontecimiento")+(ev.player_name||ev.player?" · "+(ev.player_name||ev.player):"");
+   main.append(label);
+   const extra=[ev.team_name||ev.team,ev.assist_name||ev.assist?("Asistencia: "+(ev.assist_name||ev.assist)):"",ev.detail||ev.description||""].filter(Boolean).join(" · ");
+   if(extra){const sm=document.createElement("small");sm.textContent=extra;main.append(sm);}
+   row.append(min,icon,main);box.append(row);
+  });
+  if(lineups){
+   const lh=document.createElement("div");lh.className="pc-md-meta";lh.style.marginTop="14px";lh.textContent="Alineaciones";box.append(lh);
+   const sides=Array.isArray(lineups)?lineups:Object.entries(lineups).map(([k,v])=>({team:k,...(v||{})}));
+   sides.forEach(side=>{
+    const players=side.starting_xi||side.startXI||side.players||side.lineup||[];
+    if(!players.length)return;
+    const p=document.createElement("p");p.className="pc-md-desc";
+    p.textContent=(side.team_name||side.team||"Equipo")+": "+players.map(x=>x.player_name||x.name||x).join(", ");
+    box.append(p);
+   });
+  }
+ }catch(err){box.className="pc-md-desc";box.textContent=err.message||"No se pudieron cargar los acontecimientos."}
+}
 async function openMatchDetail(m){
  const back=$("pcMatchBackdrop"),sheet=$("pcMatchSheet");
  const home=getHome(m),away=getAway(m),hs=getHomeScore(m),as=getAwayScore(m);
@@ -134,10 +178,15 @@ async function openMatchDetail(m){
  factData.forEach(([k,v])=>{const f=document.createElement("div");f.className="pc-md-fact";
   const sm=document.createElement("small");sm.textContent=k.toUpperCase();
   const b=document.createElement("b");b.textContent=v;f.append(sm,b);facts.append(f);});
+ const evBox=document.createElement("div");evBox.className="pc-md-events";
+ const evTitle=document.createElement("div");evTitle.className="pc-md-meta";evTitle.textContent="Acontecimientos del partido";
+ const evBody=document.createElement("div");evBody.className="pc-md-desc";evBody.textContent="Cargando acontecimientos…";
+ evBox.append(evTitle,evBody);
  const newsBox=document.createElement("div");newsBox.className="pc-md-news";
  const newsTitle=document.createElement("div");newsTitle.className="pc-md-meta";newsTitle.textContent="Noticias relacionadas";
  newsBox.append(newsTitle);
- sheet.append(close,meta,teams,st,desc,facts,newsBox);
+ sheet.append(close,meta,teams,st,desc,facts,evBox,newsBox);
+ loadMatchEvents(m,evBody);
  back.classList.add("open");close.focus();
  try{
   const r=await fetch("./noticias.json",{cache:"no-cache"});
