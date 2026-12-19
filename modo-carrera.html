@@ -1103,7 +1103,7 @@ body.career-game-active #workspaceContent .squad-toolbar select{min-height:38px;
   </section>
   <section class="panel span-12 hidden" id="careerWorkspace">
   <div class="panel-head"><div><h2 id="workspaceTitle">DESPACHO DEL CLUB</h2><span class="panel-kicker" id="workspaceSubtitle">TU PROYECTO DEPORTIVO</span></div><div class="career-header-actions"><div class="career-audio-controls"><button class="btn secondary" id="careerMusicToggle" type="button" aria-pressed="false" aria-label="Activar música ambiental">♫ Música OFF</button><label class="career-volume-label" for="careerMusicVolume">VOL.</label><input id="careerMusicVolume" type="range" min="0" max="100" value="22" aria-label="Volumen de la música"></div><button class="btn secondary" id="closeWorkspace">CERRAR</button></div></div>
-  <div id="careerClubHeader" class="career-club-header" aria-live="polite"></div>
+  <div id="careerClubHeader" class="career-club-header"></div>
   <div class="workspace-tabs" id="workspaceTabs">
    <button class="active" data-tab="overview">RESUMEN</button><button data-tab="inbox">DESPACHO</button><button data-tab="planner">PLANIFICADOR</button><button data-tab="squad">PLANTILLA</button><button data-tab="academy">CANTERA</button><button data-tab="facilities">INSTALACIONES</button><button data-tab="contracts">CONTRATOS</button><button data-tab="calendar">CALENDARIO DE PARTIDA</button><button data-tab="tactics">TÁCTICAS</button><button data-tab="market">MERCADO</button><button data-tab="league">CLASIFICACIÓN</button><button data-tab="stats">ESTADÍSTICAS</button><button data-tab="challenge">DESAFÍO</button><button data-tab="training">ENTRENAMIENTO</button><button data-tab="roulette" id="managerRouletteTab" hidden>🎡 RULETA DIARIA</button>
   </div>
@@ -1986,12 +1986,15 @@ function syncCareerClubHeader(){
  const dateLabel=fixture?.kickoff_at?new Date(fixture.kickoff_at).toLocaleDateString("es-ES",{day:"2-digit",month:"short"}):"Sin partido";
  const initials=String(club.club_name||"PC").split(/\\s+/).filter(Boolean).slice(0,2).map(x=>x[0]).join("").toUpperCase();
  const money=value=>typeof formatMoney==="function"?formatMoney(Number(value)||0):"—";
- host.innerHTML='<div class="career-club-identity"><div class="career-club-crest">'+escapeHtml(initials||"PC")+'</div><div><strong>'+escapeHtml(club.club_name||c.save.save_name)+'</strong><small>'+escapeHtml(c.save.current_season||"TEMPORADA")+' · '+escapeHtml(c.save.mode==="manager"?"PRIMER EQUIPO":"CARRERA DE JUGADOR")+'</small></div></div>'+
+ const headerHtml='<div class="career-club-identity"><div class="career-club-crest">'+escapeHtml(initials||"PC")+'</div><div><strong>'+escapeHtml(club.club_name||c.save.save_name)+'</strong><small>'+escapeHtml(c.save.current_season||"TEMPORADA")+' · '+escapeHtml(c.save.mode==="manager"?"PRIMER EQUIPO":"CARRERA DE JUGADOR")+'</small></div></div>'+
  '<div class="career-club-metric"><small>POSICIÓN EN LIGA</small><b>'+(rank>0?rank+"º":"—")+'</b><em>'+table.length+' equipos</em></div>'+
  '<div class="career-club-metric"><small>PRESUPUESTO</small><b>'+money(club.budget)+'</b><em>Disponible</em></div>'+
  '<div class="career-club-metric"><small>MASA SALARIAL</small><b>'+money(club.wage_budget)+'</b><em>Margen semanal</em></div>'+
  '<div class="career-club-metric"><small>PUNTOS</small><b>'+Number(club.points||0)+'</b><em>'+Number(club.played||0)+' partidos jugados</em></div>'+
  '<div class="career-club-next"><div><small>PRÓXIMO PARTIDO · '+dateLabel.toUpperCase()+'</small><strong>'+(opponent?escapeHtml(club.club_name+" vs "+opponent.club_name):"Calendario al día")+'</strong></div><button type="button" data-career-tab="'+(fixture?"tactics":"calendar")+'">'+(fixture?"PREPARAR PARTIDO":"VER CALENDARIO")+'</button></div>';
+ /* Solo repintar si cambia: reasignar el innerHTML en cada sync
+    robaba el foco del boton PREPARAR PARTIDO y reanunciaba todo. */
+ if(host.innerHTML!==headerHtml)host.innerHTML=headerHtml;
 }
 $("careerClubHeader")?.addEventListener("click",event=>{
  const button=event.target.closest("[data-career-tab]");

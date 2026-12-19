@@ -72,6 +72,12 @@
   wheel.style.transition="transform 2.4s cubic-bezier(.12,.72,.08,1)";
   wheel.style.transform="rotate("+(from+1440+extra)+"deg)";
  }
+ function stopWheel(){
+  const wheel=el("community-wheel");if(!wheel)return;
+  wheel.classList.remove("is-waiting","is-spinning");
+  wheel.style.transition="none";wheel.style.transform="";
+  wheel.querySelectorAll("span.is-winner").forEach(span=>span.classList.remove("is-winner"));
+ }
  function paintSpinButton(){
   const button=el("community-roulette-spin");
   if(!button||busy)return;
@@ -134,13 +140,13 @@
   try{
    const {data,error}=await client.rpc("spin_community_daily_roulette");
    if(error)throw error;
-   if(userId!==owner)return;
+   if(userId!==owner){stopWheel();return;}
    const reward=data?.reward||{},points=Number(data?.points_awarded)||0;
    /* El premio lo decide el servidor: la rueda para en su segmento. */
    pointWheelAt(points,!data?.already_spun);
    const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
    await new Promise(resolve=>setTimeout(resolve,(data?.already_spun||reduced)?0:2450));
-   if(userId!==owner)return; // salió/entró otra sesión durante el giro
+   if(userId!==owner){stopWheel();return;} // salió/entró otra sesión durante el giro
    setText("community-roulette-result",(reward.emoji||"🎁")+" "+(reward.label||points+" puntos")+" "+(data?.already_spun?"(ya conseguida hoy)":"¡Añadidos a tu monedero!"));
    usedToday=true;
    window.dispatchEvent(new Event("pelota:refresh-points"));
@@ -166,7 +172,7 @@
   client.auth.onAuthStateChange((_event,session)=>{
    authSeen=true;
    const next=session?.user?.id||null;
-   if(next!==userId){userId=next;sessionKnown=true;usedToday=false;paintSpinButton();setText("community-roulette-result","");if(userId)claim();else{setStatus("Inicia sesión para conseguir tus puntos diarios.");setText("community-daily-streak","0 días");setText("community-week-checkins","0/7 días");}}
+   if(next!==userId){userId=next;sessionKnown=true;usedToday=false;stopWheel();paintSpinButton();setText("community-roulette-result","");if(userId)claim();else{setStatus("Inicia sesión para conseguir tus puntos diarios.");setText("community-daily-streak","0 días");setText("community-week-checkins","0/7 días");}}
   });
  }
  /* Pagina abierta a medianoche: nuevo dia, nuevo check-in y tirada

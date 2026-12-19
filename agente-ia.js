@@ -24,11 +24,11 @@
     var byPage = {
       "fantasy.html": ["Consejo para mi Fantasy", "¿Qué partidos hay hoy?", "¿Cómo va LaLiga?", "¿Quién va líder?"],
       "porra.html": ["Ayúdame con la porra", "¿Qué partidos hay hoy?", "¿Qué hay en directo ahora?", "¿Cómo va LaLiga?"],
-      "juegos.html": ["¿Qué hay en directo ahora?", "Ayúdame con la porra", "Consejo para mi Fantasy", "¿Qué partidos hay mañana?"],
+      "juegos.html": ["¿Cómo funciona la ruleta diaria?", "Ayúdame con la porra", "Consejo para mi Fantasy", "¿Qué noticias hay de la NBA?"],
       "marcadores.html": ["¿Qué hay en directo ahora?", "¿Qué partidos hay hoy?", "¿Qué partidos hay mañana?", "¿Cómo va LaLiga?"],
       "clasificaciones.html": ["¿Cómo va LaLiga?", "¿Quién va líder de la Premier?", "¿Qué hay en directo ahora?", "¿Qué partidos hay hoy?"],
       "modo-carrera.html": ["Consejo para mi Modo Carrera", "¿Cómo va LaLiga?", "¿Qué partidos hay hoy?", "Ayúdame con la porra"],
-      "basket-arena.html": ["¿Qué noticias hay de la NBA?", "¿Qué noticias hay de la Liga ACB?", "¿Qué noticias hay de la Euroliga?", "¿Qué noticias de baloncesto hay hoy?"],
+      "basket-arena.html": ["¿Cómo funciona Basket Arena?", "¿Qué noticias hay de la NBA?", "¿Qué noticias hay de la Liga ACB?", "¿Qué noticias de baloncesto hay hoy?"],
     };
     return byPage[page] || ["¿Qué hay en directo ahora?", "¿Qué partidos hay hoy?", "¿Cómo va LaLiga?", "Ayúdame con la porra"];
   }

@@ -472,20 +472,33 @@ function agendaFor(question: string, matches: Match[], feed: LiveFeed | null) {
   // "esta mañana" es hoy y "mañana por la mañana" es mañana: sin este
   // orden, "partidos de LaLiga esta mañana" devolvía la agenda de
   // mañana (probado en vivo tras #164).
+  const today = madridDay(new Date());
+  const dowToday = new Date(today + "T12:00:00Z").getUTCDay();
+  // Dia de la semana citado ("el sabado", "el lunes que viene",
+  // "el domingo pasado"): sin esto caia en hoy+manana y la agenda
+  // era de otro dia. "Anoche" es ayer, no hoy+manana.
+  const weekday = q.match(/\b(lunes|martes|miercoles|jueves|viernes|sabado|domingo)\b/);
+  const weekdayOffset = weekday ? (() => {
+    const days: Record<string, number> = { domingo: 0, lunes: 1, martes: 2, miercoles: 3, jueves: 4, viernes: 5, sabado: 6 };
+    const target = days[weekday[1]];
+    if (/\b(pasado|pasada)\b/.test(q)) return -(((dowToday - target) % 7 + 7) % 7 || 7);
+    const ahead = ((target - dowToday) % 7 + 7) % 7;
+    return ahead === 0 && /\b(proximo|proxima|que viene)\b/.test(q) ? 7 : ahead;
+  })() : null;
   const offset = weekend ? null
     : /\bpasado manana\b/.test(q) ? 2
     : /\banteayer\b/.test(q) ? -2
-    : /\bayer\b/.test(q) ? -1
+    : /\b(anoche|ayer)\b/.test(q) ? -1
     : /\bmanana (por la|a la)\b/.test(q) ? 1
     : /\b(hoy|esta manana|esta noche|esta tarde|esta jornada)\b/.test(q) ? 0
+    : weekdayOffset !== null ? weekdayOffset
     : /\bmanana\b/.test(q) ? 1 : null;
-  const today = madridDay(new Date());
   const blocks: string[] = [];
   // "¿Quién ganó?" / "resultado del Madrid" sin día: ayer y hoy, que es
   // donde está el resultado; hoy+mañana dejaba al modelo sin el dato.
   const resultIntent = /\b(resultado|resultados|gano|perdio|empato|ultimo partido|como quedo|como quedo el|marcador final)\b/.test(q);
   // "¿Qué hay este finde?" es sábado+domingo, no hoy+mañana a secas.
-  const dow = new Date(today + "T12:00:00Z").getUTCDay();
+  const dow = dowToday;
   const weekendOffsets = dow === 6 ? [0, 1] : dow === 0 ? [0] : [(6 - dow) % 7, ((6 - dow) % 7) + 1];
   const offsets = weekend ? weekendOffsets : offset !== null ? [offset] : resultIntent ? [-1, 0] : [0, 1];
   const mentionsTeam = (m: Match) =>
@@ -640,11 +653,13 @@ Deno.serve(async (req: Request) => {
   // Seguimiento sin repetir la competición ("¿y hoy?" tras hablar de
   // la ACB): el historial manda si la pregunta no trae fútbol propio.
   const basketHistory = history.some((m) => m.role === "user" && isBasketQuestion(m.content));
-  const basket = isBasketQuestion(question) ||
+  const basketArenaGame = /\bbasket arena\b/.test(padded(question)) &&
+    !/\b(nba|acb|euroliga|euroleague|baloncesto)\b/.test(padded(question));
+  const basket = !basketArenaGame && (isBasketQuestion(question) ||
     (BASKET_SECTIONS.has(section) && !detectComp(question) &&
      !/\b(porra|fantasy|futbol)\b/.test(padded(question))) ||
     (basketHistory && !detectComp(question) &&
-     !/\b(porra|fantasy|futbol|laliga|premier|champions)\b/.test(padded(question)));
+     !/\b(porra|fantasy|futbol|laliga|premier|champions)\b/.test(padded(question))));
 
   // Antiabuso: 20 preguntas/hora por IP y 400/hora global (RPC ya existente).
   // Sin cliente admin no se puede limitar: se cierra, no se abre.
@@ -662,12 +677,18 @@ Deno.serve(async (req: Request) => {
   // son intención de datos; las noticias de baloncesto sí van al modelo
   // salvo que pidan a la vez marcador, tabla, directo u horario.
   const basketStrongData =
-    /\b(resultado|resultados|marcador|marcadores|clasificacion|tabla|lider|descenso|directo|en juego|jugando|horario|horarios|agenda|calendario|a que hora|como va|quien va|gano|perdio|quedo|ganando|perdiendo|posicion|puesto|puntos)\b/
+    /\b(resultado|resultados|marcador|marcadores|directo|en juego|jugando|horario|horarios|agenda|calendario|a que hora|como va|quien va|gano|perdio|quedo|ganando|perdiendo)\b/
+      .test(padded(question));
+  // Tabla/lider/puntos con intencion de noticias ("noticias del lider
+  // de la ACB") si van al modelo: antes el rechazo determinista tapaba
+  // las noticias que si tenemos. Sin noticias, sigue el rechazo.
+  const basketTableData =
+    /\b(clasificacion|tabla|lider|descenso|posicion|puesto|puntos)\b/
       .test(padded(question));
   const basketNewsIntent =
     /\b(noticia|noticias|titular|titulares|fichaje|fichajes|rumor|rumores|lesion|lesionado|traspaso|renovacion)\b/
       .test(padded(question));
-  const basketDataIntent = basket && (basketStrongData ||
+  const basketDataIntent = basket && (basketStrongData || (basketTableData && !basketNewsIntent) ||
     (!basketNewsIntent &&
      /\b(hoy|manana|ayer|anteayer|esta noche|esta tarde|proximo|proximos|siguiente|juega|juegan|jugado|cuando|que hay|que equipos|equipos|partido|partidos|jornada|primero|ultimo|cuartos|semifinal|final)\b/
        .test(padded(question))));
@@ -704,7 +725,7 @@ Deno.serve(async (req: Request) => {
   // La agenda (hoy + mañana, el bloque más grande) solo entra si la
   // pregunta va de partidos, horarios o consejo de porra/Fantasy:
   // "¿cómo va LaLiga?" no la necesita y cada token es latencia.
-  const wantsMatches = /\b(partido|partidos|juega|juegan|jugado|horario|hora|cuando|agenda|calendario|hoy|manana|ayer|anteayer|jornada|resultado|resultados|marcador|marcadores|gano|perdio|empato)\b/
+  const wantsMatches = /\b(partido|partidos|juega|juegan|jugado|horario|hora|cuando|agenda|calendario|hoy|manana|ayer|anteayer|anoche|finde|fin de semana|lunes|martes|miercoles|jueves|viernes|sabado|domingo|jornada|resultado|resultados|marcador|marcadores|gano|perdio|empato)\b/
     .test(padded(question));
   const wantsAdvice = /\b(porra|fantasy)\b/.test(padded(question));
   // Antiabuso, datos del sitio y directo de SportAPI a la vez. SportAPI
@@ -747,7 +768,12 @@ Deno.serve(async (req: Request) => {
   const basketGuard = basket
     ? "BALONCESTO: de NBA, Liga ACB y Euroliga el contexto solo trae NOTICIAS, no marcadores, horarios ni clasificaciones. Si te piden un resultado, un horario o la tabla de baloncesto, di que no tienes ese dato en Pelota Caliente ahora mismo y ofrece las noticias de baloncesto del contexto; nunca inventes un marcador ni uses partidos de futbol como si fueran de baloncesto."
     : "";
-  const context = [basketGuard, live, agenda, table, docs].filter(Boolean).join("\n\n");
+  const wantsGameRules = /\b(ruleta|porra|fantasy|basket arena|modo carrera|ranking de la comunidad|puntos de comunidad)\b/
+    .test(padded(question));
+  const gameRules = wantsGameRules
+    ? "JUEGOS DE PELOTA CALIENTE (reglas reales, no inventes otras): Porra semanal: pronosticas resultados antes del pitido, exacto 5 puntos y signo 1X2 3 puntos, cierre validado en servidor y ranking semanal. Fantasy: plantilla de 18 (11 titulares + 7 suplentes) con 130 M€ de presupuesto, equipo aleatorio o creado por ti, capitan con +50% sobre sus puntos del once. Ruleta diaria: una tirada gratis al dia con sesion, premio decidido en servidor de 2, 5, 10, 15, 25 o 50 puntos de comunidad. Basket Arena: tiros y duelos validados en servidor, clasificacion por dificultad y duracion. Modo Carrera: diriges tu club (plantilla, fichajes y tactica), en movil se juega apaisado con el telefono tumbado y en ordenador con el mismo diseno apaisado. Comunidad: puntos por entrar cada dia, racha y ruleta; niveles de Canterano a Mito."
+    : "";
+  const context = [basketGuard, gameRules, live, agenda, table, docs].filter(Boolean).join("\n\n");
   const system = [
     "Eres el agente IA de Pelota Caliente, una web deportiva en español de España.",
     "Respondes sobre fútbol y baloncesto (NBA, Liga ACB y Euroliga), partidos, clasificaciones, fichajes, el Fantasy y la porra de la web. Las noticias del contexto traen su competición (nba, acb, baloncesto, laliga...): si te piden noticias de una competición, enumera solo las de esa competición.",
