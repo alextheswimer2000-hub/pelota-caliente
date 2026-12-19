@@ -116,3 +116,81 @@
   document.addEventListener("focusin", intent);
   document.addEventListener("touchstart", intent, { passive: true });
 })();
+
+/* Rendimiento + accesibilidad en medios y enlaces externos.
+   - Imagenes/iframes fuera de la primera pantalla pasan a carga
+     diferida (loading=lazy) y decodificacion asincrona si la pagina
+     no dijo otra cosa; lo visible o con fetchpriority=high /
+     data-pc-eager no se toca, para no frenar el LCP. Un observador
+     cubre el contenido que cada pagina inyecta tras pedir datos
+     (tarjetas de noticias, escudos, fotos), que es la mayoria.
+   - Enlaces a otra pestana (target=_blank): rel=noopener noreferrer
+     siempre (seguridad y no bloquear el hilo de la pagina origen) y,
+     si ya llevan aria-label, aviso de que abren pestana nueva. */
+(function () {
+  function farBelow(el) {
+    try {
+      var r = el.getBoundingClientRect();
+      return r.top > window.innerHeight * 1.25;
+    } catch (e) { return false; }
+  }
+  function tuneMedia(el) {
+    if (!el || el.dataset.pcTuned) return;
+    el.dataset.pcTuned = "1";
+    var eager = el.getAttribute("fetchpriority") === "high" ||
+      el.hasAttribute("data-pc-eager");
+    if (el.tagName === "IMG" && !el.hasAttribute("decoding")) {
+      el.setAttribute("decoding", "async");
+    }
+    if (!eager && !el.hasAttribute("loading") && farBelow(el)) {
+      el.setAttribute("loading", "lazy");
+      if (el.tagName === "IMG" && !el.hasAttribute("fetchpriority")) {
+        el.setAttribute("fetchpriority", "low");
+      }
+    }
+  }
+  function tuneLink(a) {
+    if (!a || a.dataset.pcTuned) return;
+    a.dataset.pcTuned = "1";
+    if (a.target !== "_blank") return;
+    var rel = (a.getAttribute("rel") || "").split(/\s+/).filter(Boolean);
+    ["noopener", "noreferrer"].forEach(function (t) {
+      if (rel.indexOf(t) === -1) rel.push(t);
+    });
+    a.setAttribute("rel", rel.join(" "));
+    var label = a.getAttribute("aria-label");
+    if (label && label.indexOf("pesta") === -1) {
+      a.setAttribute("aria-label",
+        label + " (se abre en una pesta\u00f1a nueva)");
+    }
+  }
+  function scan(root) {
+    if (!root || !root.querySelectorAll) return;
+    root.querySelectorAll("img,iframe").forEach(tuneMedia);
+    root.querySelectorAll('a[target="_blank"]').forEach(tuneLink);
+    if (root.tagName === "IMG" || root.tagName === "IFRAME") tuneMedia(root);
+    if (root.tagName === "A") tuneLink(root);
+  }
+  scan(document);
+  if ("MutationObserver" in window) {
+    var pending = [];
+    var queued = false;
+    var observer = new MutationObserver(function (mutations) {
+      mutations.forEach(function (m) {
+        m.addedNodes.forEach(function (n) {
+          if (n.nodeType === 1) pending.push(n);
+        });
+      });
+      if (queued || !pending.length) return;
+      queued = true;
+      /* Agrupar en el siguiente frame: inyectar 100 tarjetas no debe
+         lanzar 100 escaneos ni bloquear el hilo principal. */
+      requestAnimationFrame(function () {
+        queued = false;
+        var nodes = pending; pending = [];
+        nodes.forEach(scan);
+      });
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+  }
+})();

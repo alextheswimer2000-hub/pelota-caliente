@@ -136,3 +136,69 @@ p,li{overflow-wrap:break-word}
   .pc-skip,.skip-link{border:2px solid ButtonText}
   button,[role="button"]{border:1px solid ButtonText}
 }
+
+/* --- Tanda rendimiento/accesibilidad tras PR #123 --- */
+
+/* Esquema oscuro declarado en la capa compartida: controles de
+   formulario, barras de scroll y fondo previo a la pintura en oscuro
+   en todas las paginas (algunas no lo declaraban y podian destellar
+   en blanco o pintar inputs claros sobre fondo oscuro). */
+:root{color-scheme:dark}
+
+/* Sin scroll horizontal accidental en movil por elementos que se
+   salen unos pixeles. overflow-x:clip (no hidden) no crea contenedor
+   de scroll, asi que el header sticky sigue funcionando. */
+html,body{overflow-x:clip}
+
+/* Imagenes aun sin src (se rellena por JS, p. ej. el logo del 404):
+   no pintar el icono de imagen rota ni su texto alternativo suelto
+   mientras llega la URL; el hueco ya lo reserva el layout. */
+img:not([src]),img[src=""]{visibility:hidden}
+
+/* Texto solo para lectores de pantalla, disponible para cualquier
+   pagina sin redefinirlo. */
+.pc-sr-only{position:absolute!important;width:1px;height:1px;
+  padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);
+  clip-path:inset(50%);white-space:nowrap;border:0}
+
+/* Mas contraste cuando el sistema lo pide: el texto auxiliar
+   (--muted) sube de luminosidad y el foco se engrosa. La capa se
+   carga la ultima, asi que gana a la definicion de cada pagina. */
+@media (prefers-contrast:more){
+  :root{--muted:#c9d2e0}
+  a:focus-visible,button:focus-visible,input:focus-visible,
+  select:focus-visible,textarea:focus-visible,summary:focus-visible,
+  [tabindex]:focus-visible,[role="button"]:focus-visible{
+    outline-width:4px;
+  }
+}
+
+/* Menos transparencia cuando el sistema lo pide: fuera el desenfoque
+   de cabeceras/barras (tambien es de lo mas caro de pintar en movil);
+   los fondos ya son casi opacos, el texto gana legibilidad. */
+@media (prefers-reduced-transparency:reduce){
+  *,*::before,*::after{backdrop-filter:none!important;
+    -webkit-backdrop-filter:none!important}
+}
+
+/* Ahorro de datos / red lenta declarado por el sistema: sin
+   animaciones ni desenfoques decorativos. */
+@media (prefers-reduced-data:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms!important;animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+    backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  }
+}
+
+/* Impresion: papel blanco, sin navegacion, barra inferior, agente IA
+   ni fondos oscuros que gasten tinta y dejen el texto ilegible. */
+@media print{
+  :root{color-scheme:light}
+  body{background:#fff!important;color:#111!important}
+  header,nav,footer,#pcSiteNav,#pcDrawer,#pcDrawerBackdrop,#pcDrawerBtn,
+  .pc-skip,.skip-link{display:none!important}
+  main{max-width:none!important;padding:0!important}
+  a{color:#111!important;text-decoration:underline}
+  img{max-width:100%!important}
+}
