@@ -1,4 +1,4 @@
-/* v72: contador de visitas privado (solo administracion, control en servidor; sin hueco para el resto). v71: marcadores Directo de madrugada (hoy+ayer) y vacio claro. v69: contenido/datos (Mas deportes incluye hockey y boxeo en portada). v67: rendimiento/PWA/movil (equipos.html precacheada: hub de
+/* v74: frente A (identidad en paralelo, mensajes de cuenta en espanol, buscador sin acentos, portada sin repintar si no cambia). v73: Modo Carrera pantalla de inicio. v72: contador de visitas privado (solo administracion, control en servidor; sin hueco para el resto). v71: marcadores Directo de madrugada (hoy+ayer) y vacio claro. v69: contenido/datos (Mas deportes incluye hockey y boxeo en portada). v67: rendimiento/PWA/movil (equipos.html precacheada: hub de
    busqueda enlazado desde estadisticas, sin red abria la 404;
    equipo/jugador protegidos de la poda porque la portada los
    precarga en idle y son el destino de cada escudo/nombre;
@@ -43,7 +43,7 @@
    comprobacion de sw.js nunca sale de la cache HTTP, asi la app
    instalada deja de quedarse dias en una version vieja (rejilla
    de portada y cabecera incluidas). */
-const CACHE_NAME = "pelota-caliente-v73";
+const CACHE_NAME = "pelota-caliente-v74";
 /* Precache minimo: solo la portada y lo imprescindible para abrirla sin red.
    El resto de paginas se guarda en cache al visitarlas (navegacion network-first),
    para no descargar juegos enteros en la primera visita desde el movil. */
