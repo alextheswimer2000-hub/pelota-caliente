@@ -880,11 +880,7 @@ body.career-game-active #workspaceContent .squad-toolbar select{min-height:38px;
 .pc-tier-gold{border-color:#ffcf4d!important;background:linear-gradient(160deg,#4a3608,#1c1503 60%)!important;box-shadow:0 14px 34px #ffbf4733}
 .pc-tier-elite{border-color:#b06bff!important;background:linear-gradient(160deg,#341257,#120826 60%)!important;box-shadow:0 14px 38px #8b3dff44}
 .pc-tier-icon{border-color:#ffe98a!important;background:linear-gradient(150deg,#6b4e00,#241a00 45%,#3d2c6b)!important;box-shadow:0 16px 44px #ffd94d55}
-</style><style id="pc-a11y">:focus-visible{outline:3px solid #19e3b1;outline-offset:2px}@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}</style><style id="pc-previa-style">
-.pc-previa{margin:18px 0;border:1px solid #19e3b155;border-radius:18px;padding:16px;background:linear-gradient(150deg,#0a1f1a,#0d1420 65%)}
-.pc-previa h3{margin:0 0 8px;font-size:15px;letter-spacing:1.5px;color:#19e3b1}
-.pc-previa p{margin:4px 0;color:#dbe7f3;line-height:1.55}
-</style></head>
+</style><style id="pc-a11y">:focus-visible{outline:3px solid #19e3b1;outline-offset:2px}@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}</style></head>
 <body>
 <div id="careerLandscapeGate" aria-live="polite"><div class="landscape-gate-card"><div class="landscape-phone">▯</div><b>GIRA TU MÓVIL</b><span>PELOTA CALIENTE · MODO CARRERA</span><p>Este universo se juega en horizontal. Gira el dispositivo para entrar al terreno de juego.</p></div></div>
 <aside class="sidebar">
@@ -1712,7 +1708,7 @@ async function sellChallengeStar(){
  const buyer=buyers[choice-1],value=estimatedPlayerValue(player),suggested=Math.round(value/50000)*50000;
  const raw=window.prompt("Precio de venta por "+player.player_name+". Valor estimado: "+formatMoney(value),String(suggested));
  if(raw===null)return;
- const fee=Number(raw);
+ let fee=Number(raw);
  if(!Number.isFinite(fee)||fee<=0||fee>Number(buyer.budget)){alert("El precio debe ser válido y no superar el presupuesto del comprador.");return;}
  if(!confirm("Vender a "+player.player_name+" al "+buyer.club_name+" por "+formatMoney(fee)+"?"))return;
  const oldSeller={budget:Number(seller.budget||0),wage_budget:Number(seller.wage_budget||0)};
@@ -1909,13 +1905,6 @@ async function renderWorkspaceTab(tab){
    panel.innerHTML='<div class="pc-lineup-head"><h3>⚽ TU ONCE · PLANTILLA</h3><button class="career-text-link" data-go-tab="planner">EDITAR ALINEACIÓN →</button></div><div class="pc-lineup-grid">'+
     pcXI.map(p=>'<button class="pc-lineup-player" type="button" data-player-sheet="'+p.id+'">'+(p.photo_url?'<img src="'+escapeHtml(p.photo_url)+'" alt="" loading="lazy" onerror="this.outerHTML=\'<span class=&quot;pc-lineup-fallback&quot;>'+escapeHtml(playerInitials(p))+'</span>\'">':'<span class="pc-lineup-fallback">'+escapeHtml(playerInitials(p))+'</span>')+'<span><b>'+escapeHtml(p.player_name||"Jugador")+'</b><small>'+escapeHtml(p.position||"")+'</small></span><span class="pc-lineup-ovr">'+(p.current_overall??"—")+'</span></button>').join("")+"</div>";
    pcStars.after(panel);
-   if(next&&opponent){
-    const previa=document.createElement("section");previa.className="pc-previa";
-    previa.innerHTML="<h3>📋 PREVIA DEL PARTIDO</h3><p><b>"+escapeHtml(club.club_name||"")+" vs "+escapeHtml(opponent.club_name||"")+"</b> · "+escapeHtml(nextDate)+"</p>"+
-     "<p>Tu posición: <b>"+(clubRank>=0?(clubRank+1)+"º":"—")+"</b> · Puntos: <b>"+(club.points||0)+"</b> · Forma reciente: <b>"+(form.length?form.map(x=>x==="W"?"V":x==="D"?"E":"D").join(" "):"sin partidos")+"</b></p>"+
-     "<p>Revisa tu once y la táctica antes de dar a Continuar: el rival no espera.</p>";
-    panel.after(previa);
-   }
    const pcTier=o=>o>=90?"pc-tier-icon":o>=85?"pc-tier-elite":o>=75?"pc-tier-gold":o>=65?"pc-tier-silver":"pc-tier-bronze";
    panel.querySelectorAll(".pc-lineup-player").forEach((el,i)=>el.classList.add(pcTier(Number(pcXI[i]?.current_overall)||0)));
    content.querySelectorAll(".career-hero-player").forEach((el,i)=>el.classList.add(pcTier(Number(clubPlayers[i]?.current_overall)||0)));
@@ -2910,13 +2899,21 @@ async function makeTransferOffer(playerId){
  if(yearsRaw===null)return;
  const years=Number(yearsRaw);
  if(!Number.isInteger(years)||years<1||years>5){alert("El contrato debe durar entre 1 y 5 años.");return}
- const acceptance=fee>=value*(.82+(Number(sellingClub.reputation||1)-Number(buyer.reputation||1))*.004);
+ const pcThreshold=value*(.82+(Number(sellingClub.reputation||1)-Number(buyer.reputation||1))*.004);
+ let pcCounter=null;
+ if(fee<pcThreshold&&fee>=value*.6){
+  pcCounter=Math.round((fee+pcThreshold)/2/1000)*1000;
+  if(pcCounter<=Number(buyer.budget)&&window.confirm("🤝 CONTRAOFERTA del "+sellingClub.club_name+": aceptan "+formatMoney(pcCounter)+" por "+player.player_name+". ¿Aceptas la contraoferta?")){
+   fee=pcCounter;
+  }else pcCounter=null;
+ }
+ const acceptance=fee>=pcThreshold;
  const accepted=acceptance&&weeklyWage<=Number(buyer.wage_budget);
  const status=accepted?"accepted":"rejected";
  const {data:offer,error}=await db.from("career_save_transfer_offers").insert({
   save_id:currentCareer.save.id,player_id:player.id,selling_club_id:sellingClub.id,
   buying_club_id:buyer.id,offer_type:"transfer",fee,weekly_wage:weeklyWage,contract_years:years,
-  status,terms:{source:"career_market_simulation",estimated_value:value,decision_reason:accepted?"fee_and_wage_accepted":"selling_club_rejected"}
+  status,terms:{source:"career_market_simulation",estimated_value:value,decision_reason:accepted?(pcCounter?"counter_offer_accepted":"fee_and_wage_accepted"):"selling_club_rejected",counter_offer:pcCounter}
  }).select("*").single();
  if(error){alert("No se pudo registrar la negociación: "+error.message);return}
  if(!accepted){
