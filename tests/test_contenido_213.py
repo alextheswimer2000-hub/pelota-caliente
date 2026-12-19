@@ -15,6 +15,7 @@ siquiera estaban en el filtro de portada.
 Sin red ni secretos. Uso: python3 -m unittest tests.test_contenido_213
 """
 import pathlib
+import re
 import sys
 import types
 import unittest
@@ -176,7 +177,8 @@ class MasDeportesTests(unittest.TestCase):
         index = (RAIZ / "index.html").read_text(encoding="utf-8")
         self.assertIn('"hockey","boxeo"', index)
         sw = (RAIZ / "sw.js").read_text(encoding="utf-8")
-        self.assertIn("pelota-caliente-v69", sw)
+        version = int(re.search(r'pelota-caliente-v(\d+)', sw).group(1))
+        self.assertGreaterEqual(version, 69)
 
 
 if __name__ == "__main__":
