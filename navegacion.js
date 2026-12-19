@@ -258,6 +258,16 @@
     if (label && label.indexOf("pesta") === -1) {
       a.setAttribute("aria-label",
         label + " (se abre en una pesta\u00f1a nueva)");
+    } else if (!label) {
+      /* Sin aria-label el lector anunciaba solo el texto y el cambio
+         de pestana pillaba por sorpresa: se compone la etiqueta con
+         el texto visible (recortado) mas el aviso. Enlaces solo con
+         imagen (sin texto) se dejan como estan: su alt ya manda. */
+      var text = (a.textContent || "").replace(/\s+/g, " ").trim();
+      if (text && text.indexOf("pesta") === -1) {
+        a.setAttribute("aria-label",
+          text.slice(0, 120) + " (se abre en una pesta\u00f1a nueva)");
+      }
     }
   }
   function scan(root) {
