@@ -103,6 +103,34 @@ class OrdenCandidatasPanelesTests(unittest.TestCase):
             orden,
             ["nba", "ligue1-panel", "laliga-reciente", "general"])
 
+    def test_ligue1_antes_que_champions_y_presupuesto_futbol(self):
+        candidatas = [
+            {"categoria": "champions",
+             "fecha": "2026-12-19T21:00:00+00:00",
+             "titulo": "champions-reciente"},
+            {"categoria": "ligue1",
+             "fecha": "2026-12-19T15:00:00+00:00",
+             "titulo": "ligue1-vieja"},
+            {"categoria": "premier",
+             "fecha": "2026-12-19T20:00:00+00:00",
+             "titulo": "premier"},
+            {"categoria": "seriea",
+             "fecha": "2026-12-19T16:00:00+00:00",
+             "titulo": "seriea"},
+        ]
+        orden = [c["titulo"]
+                 for c in self.r["ordenar_candidatas"](candidatas)]
+        self.assertEqual(
+            orden,
+            ["ligue1-vieja", "seriea", "champions-reciente", "premier"])
+        # Baloncesto agota su tope (8) y al fútbol le quedan >=4
+        # del total de 12, sin subir el presupuesto contra Google.
+        r = self.r
+        r["RESOLUCIONES_GOOGLE_ESTA_EJECUCION"] = 8
+        r["RESOLUCIONES_POR_CATEGORIA"] = {"nba": 4, "acb": 4}
+        self.assertFalse(r["puede_resolver_google"]("euroliga"))
+        self.assertTrue(r["puede_resolver_google"]("ligue1"))
+
 
 class CupoCalidadTests(unittest.TestCase):
     @classmethod

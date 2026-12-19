@@ -119,7 +119,14 @@ RESOLUCIONES_GOOGLE_ESTA_EJECUCION = 0
 RESOLUCIONES_POR_CATEGORIA = {}
 MAX_RESOLUCIONES_GOOGLE_POR_EJECUCION = 12
 # Tope de baloncesto dentro del total: garantiza hueco al resto.
-MAX_RESOLUCIONES_BALONCESTO = 10
+# 8 (antes 10): con NBA/ACB/Euroliga ya en 6/6, 9/9 y 6/6 con
+# resumen y foto (2026-12-19 22:00 UTC, tras #193) y la caché de
+# resueltos en 500 enlaces, el baloncesto no necesita 10 de 12;
+# el fútbol pasa de >=2 a >=4 resoluciones por ejecución, que es
+# lo que le faltaba al panel Ligue 1 (3 indirectos sin resolver
+# pasada tras pasada porque los 2 huecos se gastaban en paneles
+# más recientes). El total no sube: no se martillea más a Google.
+MAX_RESOLUCIONES_BALONCESTO = 8
 # Tope por liga: NBA, ACB y Euroliga (fuentes Google News desde
 # #153) no pueden comerse el hueco entre ellas; con el cupo de
 # portada en 6-7 por liga, 4 por liga y 10 de baloncesto (total
@@ -174,14 +181,21 @@ def ordenar_candidatas(candidatas):
     # posibles (0/3 y 0/3 el 2026-12-19 21:53 UTC). Resolver
     # primero lo que seguro entra en portada sube ambas coberturas
     # sin subir el presupuesto total.
-    paneles = ("champions", "europa-league", "conference", "seriea",
-               "ligue1", "premier", "bundesliga")
+    # Dentro de los paneles, primero las competiciones con menos
+    # fuentes directas en español (Ligue 1/Europa League/Conference
+    # llegan casi solo vía Google News de beIN/DAZN; Premier/
+    # Champions también entran por AS/MARCA/MD directos): por fecha
+    # a secas, los huecos de resolución se los llevaban siempre
+    # Champions/Premier recientes y Ligue 1 quedaba 0/3 en resumen
+    # y foto (2026-12-19 22:00 UTC).
+    paneles = {"ligue1": 1, "europa-league": 1, "conference": 1,
+               "seriea": 2, "bundesliga": 2,
+               "premier": 3, "champions": 3}
     def _grupo(candidata):
         if es_categoria_baloncesto(candidata.get("categoria")):
             return 0
-        if str(candidata.get("categoria") or "").lower() in paneles:
-            return 1
-        return 2
+        return paneles.get(
+            str(candidata.get("categoria") or "").lower(), 4)
     ordenadas.sort(key=_grupo)
     return ordenadas
 
