@@ -46,10 +46,10 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}button:not
 /* Reduce trabajo de pintura sin alterar el área interactiva del juego. */
 @media(max-width:700px){header{backdrop-filter:none;-webkit-backdrop-filter:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-</style><style id="pc-a11y">:focus-visible{outline:3px solid #19e3b1;outline-offset:2px}@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}</style></head>
-<body>
+</style><style id="pc-a11y">:focus-visible{outline:3px solid #19e3b1;outline-offset:2px}@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}</style><style id="pc-skip-link">.pc-skip{position:absolute;left:-9999px;top:0;z-index:2000;background:#19e3b1;color:#04120d;padding:12px 18px;font-weight:900;border-radius:0 0 12px 0}.pc-skip:focus{left:0}</style></head>
+<body><a class="pc-skip" href="#contenido">Saltar al contenido</a>
 <header><div class="top"><div class="brand">PELOTA <b>CALIENTE</b> <span style="color:#8193aa">/ BASKET ARENA</span></div><div class="topright"><a class="back" href="./juegos.html">← ZONA DE JUEGOS</a><div class="wallet">🪙 <span id="coinsTop">0</span></div></div></div></header>
-<main>
+<main id="contenido">
 <section class="hero"><div class="eyebrow">ARCADE · TEMPORADA 01</div><h1>DOMINA LA <span>CANASTA.</span></h1><p>Apunta, lanza y encadena canastas. Supera cada dificultad para desbloquear la siguiente, gana monedas y personaliza tu balón. La canasta no se va a quedar quieta.</p></section>
 <div class="layout">
 <section class="left">
@@ -60,7 +60,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}button:not
   <div class="court-select" role="group" aria-label="Elegir escenario"><span>ESCENARIO</span><button type="button" data-court="arena" class="court-choice active">🏟️ PABELLÓN</button><button type="button" data-court="street" class="court-choice">🌆 STREET</button><button type="button" data-court="sunset" class="court-choice">🌅 ATARDECER</button></div>
  </div>
  <div class="card"><div class="cardhead"><h2>🏆 TU PROGRESO</h2><span class="tag" id="stageTag">NIVEL 1 · FÁCIL</span></div>
-  <div class="stats"><div class="stat"><small>CANASTAS</small><strong id="score" aria-live="polite">0</strong></div><div class="stat"><small>TIEMPO</small><strong class="orange" id="time">30</strong></div><div class="stat"><small>OBJETIVO</small><strong class="gold" id="target">5</strong></div></div>
+  <div class="stats"><div class="stat"><small>CANASTAS</small><strong id="score">0</strong></div><div class="stat"><small>TIEMPO</small><strong class="orange" id="time">30</strong></div><div class="stat"><small>OBJETIVO</small><strong class="gold" id="target">5</strong></div></div>
   <div class="game-stats"><div class="game-mini"><small>LANZAMIENTOS</small><strong id="shotsCount">0</strong></div><div class="game-mini"><small>ACIERTOS</small><strong id="accuracy">0%</strong></div><div class="game-mini"><small>RACHA</small><strong class="hot" id="streak">0</strong></div><div class="game-mini"><small>MEJOR RACHA</small><strong id="bestStreak">0</strong></div><div class="game-mini"><small>FALLOS</small><strong id="misses">0</strong></div></div><div class="progress"><div class="progress-line"><span id="progressLabel">PROGRESO DEL NIVEL</span><span id="progressValue">0 / 5</span></div><div class="bar"><i id="progressBar"></i></div></div>
  </div>
 </section>
