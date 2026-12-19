@@ -156,6 +156,26 @@ def test_quota_exhausted_stops_without_burning_calls():
     assert attempted == ["seriea", "leagueone"], attempted
 
 
+def test_upsert_groups_rows_with_different_keys():
+    # Regresión 2026-12-19 (PGRST102): filas de players con y sin
+    # club_name en el mismo lote tumbaban la competición entera.
+    calls = []
+    original = fp.supabase_request
+    fp.supabase_request = lambda table, method="GET", params=None, body=None, prefer=None: calls.append((table, body))
+    try:
+        fp.supabase_upsert_rows("players", [
+            {"provider_player_id": "p1", "name": "Con club", "club_name": "FC Ejemplo"},
+            {"provider_player_id": "p2", "name": "Sin club"},
+            {"provider_player_id": "p3", "name": "Otro con club", "club_name": "CD Ejemplo"},
+        ], "provider,provider_player_id")
+    finally:
+        fp.supabase_request = original
+    assert len(calls) == 2, calls
+    for _, body in calls:
+        assert len({tuple(sorted(row)) for row in body}) == 1, body
+    assert sum(len(body) for _, body in calls) == 3
+
+
 if __name__ == "__main__":
     test_pool_quota_keeps_goalkeepers()
     test_keeper_evidence_and_scoring()
@@ -163,4 +183,5 @@ if __name__ == "__main__":
     test_finished_round_not_downgraded()
     test_one_competition_failure_does_not_block_the_rest()
     test_quota_exhausted_stops_without_burning_calls()
+    test_upsert_groups_rows_with_different_keys()
     print("fantasy-porteros: OK")
