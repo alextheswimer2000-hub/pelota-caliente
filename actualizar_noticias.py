@@ -822,7 +822,15 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
     # Fuentes en español primero en el cupo: la sección NBA salía solo
     # con titulares en inglés de ESPN/BBC y Alejandro no la reconocía.
     def _en_espanol(noticia):
-        medio = str(noticia.get("medio", "")).lower()
+        medio = str(noticia.get("medio", "")).strip().lower()
+        # El medio ya viene como editor original («AS», no «AS · NBA»):
+        # buscar «as ·» dejaba a AS fuera del cupo en español y las 6
+        # plazas NBA/ACB las ocupaban siempre Mundo Deportivo/MARCA
+        # aunque AS hubiera publicado después. «sport»/«abc» solo como
+        # nombre exacto para no colar BBC Sport/Sky Sports.
+        if medio in ("as", "diario as", "sport", "abc", "el país",
+                     "el pais"):
+            return True
         return any(m in medio for m in ("deportes", "as ·", "marca", "acb",
                                         "mundo deportivo", "gigantes"))
     orden_cupo = sorted(noticias, key=lambda n: 0 if _en_espanol(n) else 1)

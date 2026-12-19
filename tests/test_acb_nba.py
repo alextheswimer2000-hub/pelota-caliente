@@ -62,6 +62,19 @@ class TestAcbNba(unittest.TestCase):
         self.assertEqual(len(sel), 100)
         self.assertEqual(sum(1 for n in sel if n["competicion"] == "acb"), 6)
 
+    def test_cupo_as_cuenta_como_espanol(self):
+        # El medio publicado es el editor original («AS»), no la fuente
+        # («AS · NBA»): si AS no cuenta como español, el cupo NBA lo
+        # llenan Mundo Deportivo/MARCA aunque AS sea más reciente.
+        ns = ([{"competicion": "nba", "deporte": "baloncesto",
+                "medio": "AS", "titulo": "as-reciente"}]
+              + [{"competicion": "nba", "deporte": "baloncesto",
+                  "medio": "Mundo Deportivo", "titulo": "md" + str(i)}
+                 for i in range(6)])
+        sel = self.r["seleccionar_top_noticias"](ns, 6)
+        self.assertIn("as-reciente", [n["titulo"] for n in sel])
+        self.assertEqual(len(sel), 6)
+
     def test_apartados_en_portada(self):
         for marca in ('id="acb"', 'id="noticias-acb"', 'id="nba"',
                       'href="#acb"', "Liga ACB", "basket-subnav",
