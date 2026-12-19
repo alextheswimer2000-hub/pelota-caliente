@@ -7,7 +7,7 @@
  /* Orden de los segmentos en la rueda, empezando arriba y en sentido
     horario: la etiqueta i queda a i*60 grados de la flecha superior. */
  const PRIZES=[2,5,10,15,25,50];
- let client=null,userId=null,busy=false,claimBusy=false,connected=false,usedToday=false,sessionKnown=false;
+ let client=null,userId=null,busy=false,claimBusy=false,connected=false,usedToday=false,sessionKnown=false,authSeen=false;
  const el=id=>document.getElementById(id);
  function setText(id,value){const node=el(id);if(node)node.textContent=value;}
  function setStatus(message,error=false){const node=el("community-reward-status");if(node){node.textContent=message;node.classList.toggle("is-error",!!error);}}
@@ -130,11 +130,13 @@
    pointWheelAt(points,!data?.already_spun);
    const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
    await new Promise(resolve=>setTimeout(resolve,(data?.already_spun||reduced)?0:2450));
+   if(userId!==owner)return; // salió/entró otra sesión durante el giro
    setText("community-roulette-result",(reward.emoji||"🎁")+" "+(reward.label||points+" puntos")+" "+(data?.already_spun?"(ya conseguida hoy)":"¡Añadidos a tu monedero!"));
    usedToday=true;
    window.dispatchEvent(new Event("pelota:refresh-points"));
   }catch(error){
    if(wheel)wheel.classList.remove("is-waiting");
+   if(userId!==owner)return;
    setStatus("No se ha podido girar la ruleta. Comprueba tu conexión e inténtalo de nuevo.",true);
    setText("community-roulette-result","");
   }finally{busy=false;button.removeAttribute("aria-busy");paintSpinButton();}
@@ -147,10 +149,12 @@
   const button=el("community-roulette-spin");
   if(button&&!button.dataset.bound){button.dataset.bound="1";button.addEventListener("click",spin);}
   client.auth.getSession().then(({data})=>{
+   if(authSeen)return; // un evento posterior manda sobre esta foto
    userId=data.session?.user?.id||null;sessionKnown=true;paintSpinButton();
    if(userId)claim();else setStatus("Inicia sesión para conseguir tus puntos diarios.");
   });
   client.auth.onAuthStateChange((_event,session)=>{
+   authSeen=true;
    const next=session?.user?.id||null;
    if(next!==userId){userId=next;sessionKnown=true;usedToday=false;paintSpinButton();setText("community-roulette-result","");if(userId)claim();else{setStatus("Inicia sesión para conseguir tus puntos diarios.");setText("community-daily-streak","0 días");setText("community-week-checkins","0/7 días");}}
   });

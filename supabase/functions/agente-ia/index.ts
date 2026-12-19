@@ -53,7 +53,7 @@ async function digest(value: string) {
 // competición pedida) entra entera, con su recuento, antes que el resto.
 type Doc = { name: string; items: { raw: string; low: string }[] };
 let cache: { at: number; docs: Doc[]; matches: Match[]; standings: Standing[] } | null = null;
-let refreshing = false;
+let refreshingPromise: Promise<NonNullable<typeof cache>> | null = null;
 const DATA_FILES = ["datos_clasificaciones.json", "resumenes_editoriales.json", "datos_fichajes.json"];
 const MATCH_FILES = ["datos_marcadores.json", "datos_deportivos.json", "datos_proximos.json"];
 
@@ -118,21 +118,38 @@ async function fetchJson(name: string): Promise<any | null> {
   } catch { return null; }
 }
 
-async function loadSite(): Promise<NonNullable<typeof cache>> {
+async function loadSite(maxAgeMs = 10 * 60 * 1000): Promise<NonNullable<typeof cache>> {
   // Fresco 10 min; hasta 60 min se sirve al instante y se refresca en
   // segundo plano (antes, cada 10 min una pregunta pagaba los 6 JSON).
-  if (cache && Date.now() - cache.at < 10 * 60 * 1000) return cache;
-  if (cache && Date.now() - cache.at < 60 * 60 * 1000) {
-    if (!refreshing) {
-      refreshing = true;
-      refreshSite().catch(() => {}).finally(() => { refreshing = false; });
-    }
+  if (cache && Date.now() - cache.at < maxAgeMs) return cache;
+  if (cache && maxAgeMs >= 10 * 60 * 1000 && Date.now() - cache.at < 60 * 60 * 1000) {
+    refreshSite().catch(() => {});
     return cache;
+  }
+  if (cache) {
+    // Directo/marcadores: la respuesta se cachea 45 s, pero los datos
+    // podían tener 10 min y un gol no salía. Se intenta refrescar con
+    // un tope de espera; si la red va lenta se sirve lo que hay y el
+    // refresco sigue en segundo plano para la siguiente pregunta.
+    return Promise.race([
+      refreshSite(),
+      new Promise<NonNullable<typeof cache>>((resolve) =>
+        setTimeout(() => resolve(cache as NonNullable<typeof cache>), 1800)),
+    ]);
   }
   return refreshSite();
 }
 
-async function refreshSite(): Promise<NonNullable<typeof cache>> {
+// Un solo refresco en vuelo: sin esto, varias preguntas con la caché
+// caducada descargaban los 6 JSON a la vez.
+function refreshSite(): Promise<NonNullable<typeof cache>> {
+  if (!refreshingPromise) {
+    refreshingPromise = doRefreshSite().finally(() => { refreshingPromise = null; });
+  }
+  return refreshingPromise;
+}
+
+async function doRefreshSite(): Promise<NonNullable<typeof cache>> {
   const [docsRaw, ...matchPayloads] = await Promise.all([
     Promise.all(DATA_FILES.map(async (name) => {
       const data = await fetchJson(name);
@@ -193,6 +210,16 @@ async function refreshSite(): Promise<NonNullable<typeof cache>> {
   }
   matches.sort((a, b) => compPriority(a.competition) - compPriority(b.competition) || a.kickoff.getTime() - b.kickoff.getTime());
   for (const m of matches) m.day = madridDay(m.kickoff);
+  // Si la red falló, no borrar la caché buena con un vacío de 10 min:
+  // se conserva lo último conocido (y su fecha, para reintentar pronto).
+  const gotMatches = matchPayloads.some((p) => Array.isArray(p?.partidos));
+  const gotDocs = docsRaw.some((d) => d.data);
+  if (cache && !gotMatches && !gotDocs) return cache;
+  if (cache && !gotMatches) {
+    cache = { at: Date.now(), docs, matches: cache.matches,
+      standings: standings.length ? standings : cache.standings };
+    return cache;
+  }
   cache = { at: Date.now(), docs, matches, standings };
   return cache;
 }
@@ -305,22 +332,28 @@ function standingsFor(question: string, standings: Standing[]) {
 function agendaFor(question: string, matches: Match[]) {
   const q = padded(question);
   const comp = detectComp(question);
-  const offset = /\bpasado manana\b/.test(q) ? 2
+  const weekend = /\b(finde|fin de semana)\b/.test(q);
+  const offset = weekend ? null
+    : /\bpasado manana\b/.test(q) ? 2
     : /\banteayer\b/.test(q) ? -2
-    : /\bayer\b/.test(q) ? -1 : /\bmanana\b/.test(q) ? 1 : /\bhoy\b/.test(q) ? 0 : null;
+    : /\bayer\b/.test(q) ? -1 : /\bmanana\b/.test(q) ? 1
+    : /\b(hoy|esta noche|esta tarde|esta jornada)\b/.test(q) ? 0 : null;
   const today = madridDay(new Date());
   const blocks: string[] = [];
   // "¿Quién ganó?" / "resultado del Madrid" sin día: ayer y hoy, que es
   // donde está el resultado; hoy+mañana dejaba al modelo sin el dato.
   const resultIntent = /\b(resultado|resultados|gano|perdio|empato|ultimo partido|como quedo|como quedo el|marcador final)\b/.test(q);
-  const offsets = offset !== null ? [offset] : resultIntent ? [-1, 0] : [0, 1];
+  // "¿Qué hay este finde?" es sábado+domingo, no hoy+mañana a secas.
+  const dow = new Date(today + "T12:00:00Z").getUTCDay();
+  const weekendOffsets = dow === 6 ? [0, 1] : dow === 0 ? [0] : [(6 - dow) % 7, ((6 - dow) % 7) + 1];
+  const offsets = weekend ? weekendOffsets : offset !== null ? [offset] : resultIntent ? [-1, 0] : [0, 1];
   for (const off of offsets) {
     const day = dayOffset(today, off);
     let dayMatches = matches.filter((m) => m.day === day);
     if (comp) dayMatches = dayMatches.filter((m) => m.competition === comp.label);
-    else if (off === 1 && offset === null) dayMatches = dayMatches.filter((m) => compPriority(m.competition) < 8);
+    else if (off === 1 && offset === null && !weekend) dayMatches = dayMatches.filter((m) => compPriority(m.competition) < 8);
     const when = off === 0 ? "hoy" : off === 1 ? "mañana" : off === 2 ? "pasado mañana"
-      : off === -1 ? "ayer" : "anteayer";
+      : off === -1 ? "ayer" : off === -2 ? "anteayer" : "el " + day;
     if (!dayMatches.length) {
       if (comp || offset !== null) {
         blocks.push(`AGENDA ${when.toUpperCase()} (${day}): no hay partidos${comp ? " de " + comp.label : ""} en los datos del sitio.`);
@@ -345,7 +378,7 @@ function agendaFor(question: string, matches: Match[]) {
   return blocks.join("\n\n");
 }
 
-const STOP = new Set("que quien cuando donde como cual cuales cuanto cuanta hay del las los una uno para por con sin sobre entre este esta estos estas hoy ayer mañana partido partidos equipo equipos liga".split(" "));
+const STOP = new Set("que quien cuando donde como cual cuales cuanto cuanta hay del las los una uno para por con sin sobre entre este esta estos estas hoy ayer manana partido partidos equipo equipos liga directo marcador".split(" "));
 function contextFor(question: string, docs: Doc[], skip: Set<string>) {
   const words = [...new Set(norm(question)
     .split(/[^a-z0-9]+/).filter((w) => w.length > 3 && !STOP.has(w)))];
@@ -374,7 +407,12 @@ function cacheGet(key: string) {
   return hit.answer;
 }
 function cachePut(key: string, answer: string, ttl = 5 * 60 * 1000) {
-  if (answerCache.size > 120) answerCache.clear();
+  // Fuera la más vieja, no toda la caché de golpe.
+  if (answerCache.size >= 120) {
+    const oldest = answerCache.keys().next().value;
+    if (oldest !== undefined) answerCache.delete(oldest);
+  }
+  answerCache.delete(key);
   answerCache.set(key, { at: Date.now(), ttl, answer });
 }
 // Lo que cambia en minutos (directo, marcadores, agenda de hoy) no puede
@@ -444,13 +482,22 @@ Deno.serve(async (req: Request) => {
   const ip = req.headers.get("cf-connecting-ip") || req.headers.get("x-real-ip") ||
     req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
   // Antiabuso y datos del sitio a la vez: antes eran 3 esperas en serie.
-  const [ipHash, site] = await Promise.all([digest(ip), loadSite()]);
-  const limits = await Promise.all(
-    ([[`agente-ia:ip:${ipHash}`, 20], ["agente-ia:global", 400]] as const).map(([key, limit]) =>
-      admin.rpc("consume_live_scores_rate_limit", { p_key: key, p_limit: limit, p_window_seconds: 3600 })),
-  );
-  if (limits.some((r) => r.error)) return reply({ error: "Servicio temporalmente no disponible." }, 503, origin);
-  if (limits.some((r) => r.data !== true)) {
+  const [ipHash, site] = await Promise.all([
+    digest(ip),
+    loadSite(timeSensitive(question) ? 60 * 1000 : undefined),
+  ]);
+  // Primero la IP y solo si pasa, el global: al revés, una IP bloqueada
+  // seguía gastando la cuota global de todos en cada intento.
+  const ipLimit = await admin.rpc("consume_live_scores_rate_limit",
+    { p_key: `agente-ia:ip:${ipHash}`, p_limit: 20, p_window_seconds: 3600 });
+  if (ipLimit.error) return reply({ error: "Servicio temporalmente no disponible." }, 503, origin);
+  if (ipLimit.data !== true) {
+    return reply({ error: "Has alcanzado el límite de preguntas por hora. Vuelve en un rato." }, 429, origin);
+  }
+  const globalLimit = await admin.rpc("consume_live_scores_rate_limit",
+    { p_key: "agente-ia:global", p_limit: 400, p_window_seconds: 3600 });
+  if (globalLimit.error) return reply({ error: "Servicio temporalmente no disponible." }, 503, origin);
+  if (globalLimit.data !== true) {
     return reply({ error: "Has alcanzado el límite de preguntas por hora. Vuelve en un rato." }, 429, origin);
   }
   const live = liveFor(question, site.matches);
@@ -541,6 +588,11 @@ Deno.serve(async (req: Request) => {
           // un error de red no debe servirse 5 min como si fuera buena.
           if (cacheKey && completed && full.trim()) cachePut(cacheKey, full.trim(), cacheTtl);
           try {
+            // Stream vacío (el modelo no dijo nada): error explícito para
+            // que el widget ofrezca reintentar, no una burbuja en blanco.
+            if (completed && !full.trim()) {
+              controller.enqueue(enc.encode(`data: ${JSON.stringify({ error: "El agente no ha podido responder ahora. Inténtalo otra vez." })}\n\n`));
+            }
             controller.enqueue(enc.encode(`data: ${JSON.stringify({ done: true, model: MODEL })}\n\n`));
             controller.close();
           } catch { /* cliente desconectado */ }

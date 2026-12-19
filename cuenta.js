@@ -17,6 +17,9 @@
 
   let client = null;
   let identity = null; // {id, username, avatar, points, coins}
+  let identityToken = 0; // una carga vieja nunca pinta sobre una sesión nueva
+  let identityLoadedAt = 0;
+  let profileBusy = false;
   let resolveReady;
   const ready = new Promise((r) => (resolveReady = r));
 
@@ -67,8 +70,14 @@
     });
   }
 
-  async function loadIdentity(user) {
+  async function loadIdentity(user, options = {}) {
+    /* INITIAL_SESSION + getSession pedían la identidad dos veces seguidas
+       (6 consultas); si es el mismo usuario y acaba de cargarse, vale. */
+    if (user && !options.force && identity?.id === user.id && Date.now() - identityLoadedAt < 15000)
+      return identity;
+    const token = ++identityToken;
     if (!user) {
+      identityLoadedAt = 0;
       identity = null;
       paintIdentity();
       /* Avisar también al salir: sin esto, las clasificaciones seguían
@@ -88,6 +97,7 @@
       username = data?.username || null;
       avatar = data?.avatar_choice || null;
     } catch (e) { /* se usa el respaldo de metadatos */ }
+    if (token !== identityToken) return identity; // la sesión cambió en vuelo
     if (!username || username.includes("@")) {
       const meta = user.user_metadata || {};
       const candidate = String(meta.username || meta.display_name || "").trim();
@@ -97,8 +107,10 @@
       const metaAvatar = user.user_metadata?.avatar_choice;
       avatar = AVATARS.includes(metaAvatar) ? metaAvatar : "⚽";
     }
-    let points = identity?.points ?? 0;
-    let coins = identity?.coins ?? null;
+    /* El saldo anterior solo se conserva si es del mismo usuario:
+       heredar el de otra sesión enseñaba puntos ajenos al cambiar. */
+    let points = identity?.id === user.id ? identity.points : 0;
+    let coins = identity?.id === user.id ? identity.coins : null;
     try {
       const { data } = await client
         .from("user_point_wallets")
@@ -107,6 +119,7 @@
         .maybeSingle();
       if (data) points = Number(data.points) || 0;
     } catch (e) { /* saldo no disponible todavía */ }
+    if (token !== identityToken) return identity;
     try {
       const { data } = await client
         .from("basketball_profiles")
@@ -115,7 +128,9 @@
         .maybeSingle();
       if (data) coins = Number(data.coins) || 0;
     } catch (e) { /* sin perfil de Basket todavía */ }
+    if (token !== identityToken) return identity;
     identity = { id: user.id, username, avatar, points, coins };
+    identityLoadedAt = Date.now();
     paintIdentity();
     window.dispatchEvent(new CustomEvent("pelota:identidad", { detail: { ...identity } }));
     resolveReady(identity);
@@ -217,13 +232,19 @@
     if (client) return;
     if (!window.__pcSupabaseClient && !window.supabase?.createClient) return;
     client = window.__pcSupabaseClient || (window.__pcSupabaseClient = window.supabase.createClient(URL, KEY));
+    let authSeen = false;
     client.auth.onAuthStateChange((event, session) => {
+      authSeen = true;
       if (event === "PASSWORD_RECOVERY") showRecoveryForm();
+      /* Refrescar el token no cambia quién eres: no recargar todo. */
+      if (event === "TOKEN_REFRESHED" && identity?.id === session?.user?.id) return;
       loadIdentity(session?.user || null);
     });
     client.auth.getSession().then(({ data }) => {
       if (recoveryRequested && data.session) showRecoveryForm();
-      loadIdentity(data.session?.user || null);
+      /* Si un evento de sesión ya llegó, getSession puede traer la foto
+         vieja (p. ej. antes de cerrar sesión) y resucitar la identidad. */
+      if (!authSeen) loadIdentity(data.session?.user || null);
     });
   }
 
@@ -258,7 +279,7 @@
     window.addEventListener("pelota:supabase-ready", () => { clearInterval(timer); boot(); }, { once: true });
   }
   window.addEventListener("pelota:refresh-points", () => {
-    if (client && identity) setTimeout(() => client.auth.getUser().then(({ data }) => loadIdentity(data.user)), 1600);
+    if (client && identity) setTimeout(() => client.auth.getUser().then(({ data }) => loadIdentity(data.user, { force: true })), 1600);
   });
 
   window.__pcCuenta = true;
@@ -270,7 +291,7 @@
     async refresh() {
       if (!client) return identity;
       const { data } = await client.auth.getUser();
-      return loadIdentity(data.user);
+      return loadIdentity(data.user, { force: true });
     },
     /* Guarda username único + avatar en profiles (servidor) y sincroniza Auth. */
     async setProfile(username, avatar) {
@@ -279,6 +300,9 @@
       if (!USERNAME_RE.test(name))
         throw new Error("Nombre de usuario no válido: " + window.PcCuenta.usernameHint);
       const chosenAvatar = AVATARS.includes(avatar) ? avatar : "⚽";
+      if (profileBusy) throw new Error("Ya se está guardando tu perfil. Espera un momento.");
+      profileBusy = true;
+      try {
       const { data, error } = await client.rpc("claim_username", {
         p_username: name,
         p_avatar: chosenAvatar,
@@ -292,8 +316,9 @@
         data: { username: name, display_name: name, avatar_choice: chosenAvatar },
       });
       if (metaError) throw metaError;
-      await loadIdentity(userData.user);
+      await loadIdentity(userData.user, { force: true });
       return data;
+      } finally { profileBusy = false; }
     },
   };
 })();

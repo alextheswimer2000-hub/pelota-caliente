@@ -18,7 +18,7 @@
  function boot(){
   if(!window.supabase?.createClient)return;
   const client=window.__pcSupabaseClient||(window.__pcSupabaseClient=window.supabase.createClient(URL,KEY));
-  let userId=null,lastActivity=Date.now(),busy=false,pendingRefresh=false;
+  let userId=null,lastActivity=Date.now(),busy=false,pendingRefresh=false,authSeen=false;
   const byId=id=>document.getElementById(id);
   const paint=points=>{const el=byId("account-user-points");if(el)el.textContent=Number(points||0)+" PUNTOS";};
   function renderProgress(data={}){
@@ -54,13 +54,15 @@
    if(busy){if(force)pendingRefresh=true;return;}
    if(!force&&Date.now()-lastActivity>120000)return;
    busy=true;
+   const owner=userId;
    try{
     const {data,error}=await client.rpc("heartbeat_user_points");
     if(error)throw error;
+    if(userId!==owner)return; // cambió la sesión: no pintar puntos ajenos
     renderProgress(data||{});
     if(Number(data?.awarded)>0){
      const el=byId("account-user-points");
-     if(el){el.textContent="+"+data.awarded+" · "+data.points+" PUNTOS";el.classList.remove("point-earned");void el.offsetWidth;el.classList.add("point-earned");window.setTimeout(()=>paint(data.points),2200);}
+     if(el){el.textContent="+"+data.awarded+" · "+data.points+" PUNTOS";el.classList.remove("point-earned");void el.offsetWidth;el.classList.add("point-earned");window.setTimeout(()=>{if(userId===owner)paint(data.points);},2200);}
     }
    }catch(error){console.warn("Puntos de comunidad:",error.message)}
    finally{busy=false;if(pendingRefresh){pendingRefresh=false;heartbeat(true);}}
@@ -71,8 +73,8 @@
   window.addEventListener("pelota:refresh-points",()=>window.__pcRefreshPoints?.());
   ["pointerdown","keydown","scroll","touchstart"].forEach(name=>document.addEventListener(name,()=>{lastActivity=Date.now();},{passive:true}));
   document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")lastActivity=Date.now();});
-  client.auth.getSession().then(({data})=>{userId=data.session?.user?.id||null;if(userId){lastActivity=Date.now();heartbeat();}else renderProgress({});});
-  client.auth.onAuthStateChange((_event,session)=>{userId=session?.user?.id||null;if(userId){lastActivity=Date.now();heartbeat();}else{paint(0);renderProgress({});}});
+  client.auth.getSession().then(({data})=>{if(authSeen)return;userId=data.session?.user?.id||null;if(userId){lastActivity=Date.now();heartbeat();}else renderProgress({});});
+  client.auth.onAuthStateChange((_event,session)=>{const next=session?.user?.id||null;if(authSeen&&next===userId)return;authSeen=true;userId=next;if(userId){lastActivity=Date.now();heartbeat();}else{paint(0);renderProgress({});}});
   window.setInterval(heartbeat,60000);
  }
  let bootRequested=false;

@@ -10,7 +10,7 @@ const assert = require("assert");
 const read = (name) => fs.readFileSync(name, "utf8");
 
 const sw = read("sw.js");
-assert(sw.includes('CACHE_NAME = "pelota-caliente-v31"'), "SW v31 (v30 es de la PR #129)");
+assert(sw.includes('CACHE_NAME = "pelota-caliente-v32"'), "SW v31 (v30 es de la PR #129)");
 assert(sw.includes("navigationPreload"), "SW con navigation preload");
 assert(sw.includes("event.preloadResponse"), "SW reutiliza el preload");
 assert(sw.includes("SLOW_DATA_FRESH_MS = 3 * 60 * 1000"),
