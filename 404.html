@@ -48,9 +48,9 @@ nav a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 <a class="pc-skip" href="#contenido">Saltar al contenido</a>
 <main id="contenido" tabindex="-1">
 <img id="logo" alt="Pelota Caliente" width="88" height="88">
-<p class="code">404</p>
-<h1>Esta página se ha ido fuera de banda</h1>
-<p>El enlace puede estar roto o la página ya no existe. Vuelve a la portada o sigue el fútbol desde los marcadores.</p>
+<p class="code" id="pc404code">404</p>
+<h1 id="pc404title">Esta página se ha ido fuera de banda</h1>
+<p id="pc404text">El enlace puede estar roto o la página ya no existe. Vuelve a la portada o sigue el fútbol desde los marcadores.</p>
 <nav aria-label="Enlaces principales">
 <a class="primary" data-path="">Ir a la portada</a>
 <a data-path="marcadores.html">Marcadores</a>
@@ -74,6 +74,21 @@ nav a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
   document.querySelectorAll("[data-path]").forEach(function(a){
     a.href=base+a.getAttribute("data-path");
   });
+  /* Sin red, el SW sirve esta 404 para paginas nunca visitadas:
+     decir "enlace roto" era mentira, el problema es la conexion.
+     Se cambia el texto y, al volver la red, se recarga sola para
+     abrir la pagina que se pidio. Con red no cambia nada. */
+  if(typeof navigator!=="undefined"&&navigator.onLine===false){
+    document.getElementById("pc404code").textContent="Sin red";
+    document.getElementById("pc404title").textContent=
+      "Estás sin conexión";
+    document.getElementById("pc404text").textContent=
+      "Esta página aún no está guardada en tu dispositivo. " +
+      "Cuando vuelva la conexión se abrirá sola; mientras, la " +
+      "portada y los marcadores guardados siguen disponibles.";
+    window.addEventListener("online",function(){location.reload();},
+      {once:true});
+  }
   document.querySelectorAll('link[href^="./"]').forEach(function(l){
     l.href=base+l.getAttribute("href").slice(2);
   });

@@ -417,3 +417,60 @@
     document.body.appendChild(toast);
   });
 })();
+
+/* Aviso de conexion (PWA/movil): sin red, la pagina precacheada se
+   veia igual que con red y los datos viejos parecian de ahora; el
+   usuario no sabia si el directo estaba parado o era su conexion.
+   Pildora fija arriba (bajo el notch, sin tapar la pila de botones
+   de abajo ni el aviso de version), role=status para lector de
+   pantalla, sin capturar toques. Al recuperar la conexion se
+   confirma unos segundos y desaparece; nunca se recarga solo. */
+(function () {
+  var pill = null;
+  var hideTimer = null;
+  var wasOffline = false;
+  function ensurePill() {
+    if (pill || !document.body) return pill;
+    pill = document.createElement("div");
+    pill.id = "pc-offline-pill";
+    pill.setAttribute("role", "status");
+    pill.style.cssText =
+      "position:fixed;left:50%;transform:translateX(-50%);" +
+      "top:calc(10px + env(safe-area-inset-top,0px));z-index:99991;" +
+      "max-width:calc(100vw - 24px);padding:9px 16px;" +
+      "border:1px solid #39465b;border-radius:999px;" +
+      "background:#141821f2;color:#f5f7fb;pointer-events:none;" +
+      "box-shadow:0 10px 34px #0009;text-align:center;" +
+      "font:700 13px/1.35 system-ui,sans-serif";
+    pill.hidden = true;
+    document.body.appendChild(pill);
+    return pill;
+  }
+  function show(text, autoHideMs) {
+    var el = ensurePill();
+    if (!el) return;
+    el.textContent = text;
+    el.hidden = false;
+    clearTimeout(hideTimer);
+    if (autoHideMs) {
+      hideTimer = setTimeout(function () { el.hidden = true; },
+        autoHideMs);
+    }
+  }
+  function onOffline() {
+    wasOffline = true;
+    show("Sin conexión · estás viendo la copia guardada", 0);
+  }
+  function onOnline() {
+    if (!wasOffline) return;
+    wasOffline = false;
+    show("Conexión recuperada", 2600);
+  }
+  window.addEventListener("offline", onOffline);
+  window.addEventListener("online", onOnline);
+  if (navigator.onLine === false) {
+    if (document.body) onOffline();
+    else document.addEventListener("DOMContentLoaded", onOffline,
+      { once: true });
+  }
+})();
