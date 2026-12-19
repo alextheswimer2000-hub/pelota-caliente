@@ -60,6 +60,16 @@ assert.ok(migration.includes("pr.username like '%@%'"), "ranking servidor sin co
 assert.ok(migration.includes("budget = any (array[100.00, 130.00])"),
   "presupuesto inicial validado en servidor");
 
-assert.ok(read("sw.js").includes('CACHE_NAME = "pelota-caliente-v24"'), "caché renovada");
+assert.ok(read("sw.js").includes('CACHE_NAME = "pelota-caliente-v25"'), "caché renovada");
+
+// Pendiente fuera del conector (la GitHub App no tiene permiso de
+// workflows): añadir a sincronizar-futbol.yml el paso
+// "python sincronizar_porra.py" con los secretos de Supabase y guardar
+// datos_marcadores.json en el commit. Ver cuerpo de la PR.
+assert.ok(!sync.includes('"Spanish First Division",') && !sync.includes('"Spanish Second Division",'),
+  "sync sin duplicados BDFutbol con hora falsa");
+assert.ok(!porra.includes("Spanish First Division") && !porra.includes("Spanish Second Division"),
+  "porra sin duplicados BDFutbol");
+assert.ok(porra.includes('"Primera Division":"LaLiga"'), "LaLiga con su nombre");
 
 console.log("porra-servidor.test.js OK");

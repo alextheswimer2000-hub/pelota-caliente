@@ -85,3 +85,17 @@ th{font-size:11px!important}
 .card-price-label{
   font-size:10px!important;
 }
+
+/* Movimiento reducido: quien lo pide en su sistema no debe sufrir
+   animaciones, transiciones ni scroll suave en ninguna página.
+   La duración casi cero (en vez de none) evita romper JS que
+   escucha transitionend/animationend. */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important}
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+    scroll-behavior:auto!important;
+  }
+}
