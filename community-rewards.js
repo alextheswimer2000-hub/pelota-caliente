@@ -7,7 +7,7 @@
  /* Orden de los segmentos en la rueda, empezando arriba y en sentido
     horario: la etiqueta i queda a i*60 grados de la flecha superior. */
  const PRIZES=[2,5,10,15,25,50];
- let client=null,userId=null,busy=false,claimBusy=false,connected=false,usedToday=false,sessionKnown=false,authSeen=false,claimDay="";
+ let client=null,userId=null,busy=false,claimBusy=false,connected=false,usedToday=false,sessionKnown=false,authSeen=false,claimDay="",lastClaimAt=0;
  const madridDay=()=>{try{return new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Madrid",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());}catch(e){return new Date().toISOString().slice(0,10);}};
  const el=id=>document.getElementById(id);
  function setText(id,value){const node=el(id);if(node)node.textContent=value;}
@@ -107,6 +107,7 @@
  async function claim(retried=false){
   if(!client||!userId||claimBusy)return;
   const owner=userId;
+  lastClaimAt=Date.now();
   claimBusy=true;paintSpinButton();
   try{
    const {data,error}=await client.rpc("claim_community_daily_rewards");
@@ -177,8 +178,9 @@
  }
  /* Pagina abierta a medianoche: nuevo dia, nuevo check-in y tirada
     sin recargar (antes la ruleta quedaba "utilizada" hasta refrescar). */
- function dayRollover(){if(!userId||claimBusy||busy)return;const today=madridDay();if(claimDay&&claimDay!==today){usedToday=false;setText("community-roulette-result","");paintSpinButton();claim();}}
+ function dayRollover(){if(!userId||claimBusy||busy)return;const today=madridDay();if(claimDay&&claimDay!==today){usedToday=false;setText("community-roulette-result","");paintSpinButton();claim();}else if(!claimDay&&Date.now()-lastClaimAt>60000){/* Check-in que fallo al entrar: al volver a la pestaña o recuperar conexion se reintenta, con freno. */claim();}}
  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")dayRollover();});
+ window.addEventListener("online",dayRollover);
  window.setInterval(dayRollover,60000);
  window.addEventListener("pelota:supabase-ready",connect);
  if(window.supabase?.createClient)connect();

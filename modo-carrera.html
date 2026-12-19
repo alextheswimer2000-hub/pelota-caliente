@@ -2895,6 +2895,19 @@ function stopMatchClock(){
  const m=liveMatch;
  if(m?.clockTimer){clearInterval(m.clockTimer);m.clockTimer=null;}
 }
+/* Pestaña oculta: el reloj se pausa de verdad (antes el navegador
+   lo estrangulaba a un tick por minuto y el partido avanzaba a
+   trompicones sin que lo vieras) y al volver sigue donde iba. */
+let matchClockPausedByVisibility=false;
+document.addEventListener("visibilitychange",()=>{
+ const m=liveMatch;
+ if(document.hidden){
+  if(m?.clockTimer){matchClockPausedByVisibility=true;stopMatchClock();}
+ }else if(matchClockPausedByVisibility){
+  matchClockPausedByVisibility=false;
+  if(m&&liveMatch===m&&!m.finished&&!m.pending&&!m.finishing&&$("workspaceContent")?.querySelector(".match-broadcast"))startMatchClock();
+ }
+});
 function startMatchClock(){
  const m=liveMatch;
  if(!m||m.finished||m.pending||m.finishing||m.clockTimer)return;
@@ -2915,11 +2928,14 @@ function startMatchClock(){
     stopMatchClock();
    }
    await renderLiveMatch();
+   m.clockErrors=0;
    if(m.minute>=90&&!m.pending){stopMatchClock();await finishInteractiveMatch();}
   }catch(error){
    console.error("Error en el reloj del partido:",error);
-   addMatchEvent("system",m.minute,null,"Se ha producido un problema durante la simulación.");
+   m.clockErrors=(m.clockErrors||0)+1;
+   addMatchEvent("system",m.minute,null,m.clockErrors<3?"Se ha producido un problema durante la simulación. Reintentando…":"Se ha producido un problema durante la simulación. Recarga la página para seguir el partido.");
    stopMatchClock();
+   if(m.clockErrors<3&&liveMatch===m&&!m.finished&&!m.pending)setTimeout(()=>{if(liveMatch===m&&!document.hidden)startMatchClock();},2000);
    await renderLiveMatch();
   }finally{m.tickBusy=false;}
  },850);

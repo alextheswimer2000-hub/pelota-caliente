@@ -127,6 +127,10 @@ let communityToken=0;async function loadCommunityLeaderboard(){const token=++com
 document.getElementById('leaderRefresh').addEventListener('click',()=>{leaderStarted=true;loadLeaderboard(activeLeader);});
 document.getElementById('communityRefresh').addEventListener('click',()=>{communityStarted=true;loadCommunityLeaderboard();});
 window.addEventListener('online',()=>{if(document.visibilityState!=='visible')return;if(leaderStarted)loadLeaderboard(activeLeader);if(communityStarted)loadCommunityLeaderboard();});
+/* Al volver a la pestaña tras un rato, rankings al dia sin recargar
+   (freno de 5 min para no parpadear mientras los lees). */
+let rankingsVisibleAt=0;
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')return;const now=Date.now();if(now-rankingsVisibleAt<300000)return;rankingsVisibleAt=now;if(leaderStarted)loadLeaderboard(activeLeader);if(communityStarted)loadCommunityLeaderboard();});
 /* Tras girar la ruleta o sumar puntos, el ranking se pone al día sin
    recargar (con freno para no pedirlo en cada heartbeat). */
 let communityRefreshAt=0,communityRefreshTimer=null;

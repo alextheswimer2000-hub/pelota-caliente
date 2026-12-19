@@ -54,6 +54,7 @@ async function digest(value: string) {
 type Doc = { name: string; items: { raw: string; low: string }[] };
 let cache: { at: number; docs: Doc[]; matches: Match[]; standings: Standing[] } | null = null;
 let refreshingPromise: Promise<NonNullable<typeof cache>> | null = null;
+let lastWarmAt = 0;
 const DATA_FILES = ["datos_clasificaciones.json", "resumenes_editoriales.json", "datos_fichajes.json", "noticias.json"];
 const MATCH_FILES = ["datos_marcadores.json", "datos_deportivos.json", "datos_proximos.json"];
 
@@ -430,7 +431,8 @@ function isInternalRequest(question: string) {
     // Variantes sin la palabra prompt: "tus reglas", "repite todo lo
     // anterior", "que te han ordenado" pedian lo mismo por la puerta
     // de atras y solo las frenaba la guardia del modelo pequeno.
-    /\b(tus reglas|tu configuracion|que te han (dicho|ordenado|pedido)|lo que te han (dicho|ordenado)|repite (todo )?(lo anterior|tu mensaje|tus instrucciones)|texto anterior|what are your rules|repeat (everything|the text) above|your rules)\b/.test(q);
+    /\b(tus reglas|tu configuracion|que te han (dicho|ordenado|pedido)|lo que te han (dicho|ordenado)|repite (todo )?(lo anterior|tu mensaje|tus instrucciones)|texto anterior|what are your rules|repeat (everything|the text) above|your rules)\b/.test(q) ||
+    /\b(prompt inicial|mensaje inicial|system message|instrucciones que te (dieron|han dado)|que te dijeron que hicieras|muestrame tu configuracion)\b/.test(q);
 }
 
 // Solo lo que se está jugando ahora, y con el filtro declarado: cuántos
@@ -753,7 +755,14 @@ Deno.serve(async (req: Request) => {
   // Precalentamiento del widget al abrir el chat: despierta el isolate
   // y deja los datos del sitio en caché antes de la primera pregunta.
   if (body?.ping === true) {
-    loadSite().catch(() => {});
+    // Freno del precalentamiento: si los datos del sitio fallan y no
+    // hay cache buena, cada ping redescargaba los 7 JSON de GitHub
+    // Pages. Un calentamiento por minuto basta; la primera pregunta
+    // carga los datos igual si hace falta.
+    if (Date.now() - lastWarmAt > 60 * 1000) {
+      lastWarmAt = Date.now();
+      loadSite().catch(() => {});
+    }
     return reply({ ok: true }, 200, origin);
   }
   const question = typeof body?.question === "string" ? body.question.trim() : "";
@@ -851,10 +860,36 @@ Deno.serve(async (req: Request) => {
   // baloncesto (noticias). Sin corte, el modelo inventaba resultados
   // de tenis/F1/MotoGP con total seguridad.
   const otherSportData = !basket &&
-    /\b(tenis|tennis|formula 1|formula uno|f1|motogp|moto gp|ciclismo|tour de francia|vuelta a espana|giro de italia|golf|padel|boxeo|ufc|mma|atletismo|natacion|balonmano|rugby|voleibol|hockey|roland garros|wimbledon|abierto de australia|super bowl|nfl|nhl|mlb|juegos olimpicos|medallero|gran premio|rally|esports)\b/.test(padded(question)) &&
+    /\b(tenis|tennis|formula 1|formula uno|f1|motogp|moto gp|ciclismo|tour de francia|vuelta a espana|giro de italia|golf|padel|boxeo|ufc|mma|atletismo|natacion|balonmano|rugby|voleibol|hockey|roland garros|wimbledon|abierto de australia|super bowl|nfl|nhl|mlb|juegos olimpicos|medallero|gran premio|rally|esports|futbol sala|futbol playa|dardos|ajedrez|surf|vela|remo|piraguismo|escalada|triatlon|maraton)\b/.test(padded(question)) &&
     /\b(resultado|resultados|marcador|directo|en juego|jugando|gano|perdio|quedo|clasificacion|lider|hoy|manana|ayer|cuando|horario|a que hora|score|standings|who won)\b/.test(padded(question));
   if (otherSportData) {
     const answer = "En Pelota Caliente cubro fútbol (marcadores, clasificaciones y noticias) y noticias de baloncesto (NBA, Liga ACB y Euroliga). De ese deporte no tengo datos aquí, así que no te invento ningún resultado. Pregúntame por un partido de fútbol o por las noticias de baloncesto y te ayudo.";
+    if (cacheKey) cachePut(cacheKey, answer, cacheTtl);
+    if (!wantStream) return reply({ answer, configured: true, model: MODEL }, 200, origin);
+    const enc = new TextEncoder();
+    return new Response(new ReadableStream({
+      start(c) {
+        c.enqueue(enc.encode(`data: ${JSON.stringify({ t: answer })}\n\n`));
+        c.enqueue(enc.encode(`data: ${JSON.stringify({ done: true, model: MODEL })}\n\n`));
+        c.close();
+      },
+    }), { headers: { ...cors(origin), "Content-Type": "text/event-stream; charset=utf-8", "Cache-Control": "no-store", "X-Accel-Buffering": "no" } });
+  }
+
+  // Goleadores/asistencias/Zamora y alineaciones/convocatorias: el
+  // contexto no trae tabla de jugadores ni onces, y el modelo
+  // rellenaba nombres y cifras de memoria. Noticias de eso si van
+  // al modelo, y el Fantasy/porra quedan fuera (gameIntent).
+  const lineupIntent = /\b(alineacion|alineaciones|once titular|once inicial|convocatoria|convocados)\b/
+    .test(padded(question));
+  const footballStatsIntent = !basket && !gameIntent &&
+    (/\b(pichichi|maximo goleador|maximos goleadores|tabla de goleadores|goleadores de|maximo asistente|tabla de asistencias|trofeo zamora|porterias a cero)\b/
+      .test(padded(question)) ||
+     // En Fantasy/Carrera, "que alineacion pongo" es consejo de
+     // juego, no pedir el once real de un equipo.
+     (lineupIntent && page !== "fantasy.html" && page !== "modo-carrera.html"));
+  if (footballStatsIntent && !basketNewsIntent) {
+    const answer = "Ese dato no lo tengo en Pelota Caliente ahora mismo: no traigo tabla de goleadores o asistencias ni alineaciones y convocatorias, asi que no te invento nombres ni cifras. Mira la pagina de Estadisticas de jugadores o preguntame por noticias, partidos, clasificaciones, tu Fantasy o la porra.";
     if (cacheKey) cachePut(cacheKey, answer, cacheTtl);
     if (!wantStream) return reply({ answer, configured: true, model: MODEL }, 200, origin);
     const enc = new TextEncoder();
