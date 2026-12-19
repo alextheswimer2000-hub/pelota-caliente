@@ -29,7 +29,7 @@ assert(sw.includes('if (request.method !== "GET") return;'),
   "POST (contador de visitas) sin interceptar");
 
 const notFound = read("404.html");
-assert(notFound.includes('navigator.serviceWorker.register(base+"sw.js")'),
+assert(notFound.includes('navigator.serviceWorker.register(base+"sw.js",{updateViaCache:"none"})'),
   "la 404 registra el SW con la base resuelta");
 assert(read("accesibilidad.css").includes(":root{color-scheme:dark}"),
   "color-scheme oscuro compartido");

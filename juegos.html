@@ -145,7 +145,7 @@ window.addEventListener('pelota:refresh-points',()=>{
 function loadRankingWhenVisible(id,start){const el=document.getElementById(id);if(!el||!('IntersectionObserver' in window)){start();return;}const ob=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){ob.disconnect();start();}},{rootMargin:'320px 0px'});ob.observe(el.closest('.panel')||el);}
 loadRankingWhenVisible('leaderboard',()=>{if(!leaderStarted){leaderStarted=true;loadLeaderboard(activeLeader);}});
 loadRankingWhenVisible('communityLeaderboard',()=>{if(!communityStarted){communityStarted=true;loadCommunityLeaderboard();}});
-</script><script defer src="./cookie-consent.js"></script><script defer src="./integraciones-futuras.js"></script><script defer src="./community-points.js"></script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}</script>
+</script><script defer src="./cookie-consent.js"></script><script defer src="./integraciones-futuras.js"></script><script defer src="./community-points.js"></script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}))}</script>
 <nav id="pcSiteNav" aria-label="Navegación principal"><a href="./index.html" data-pc="index.html"><b>⌂</b>INICIO</a><a href="./marcadores.html" data-pc="marcadores.html"><b>⚽</b>MARCADORES</a><a href="./clasificaciones.html" data-pc="clasificaciones.html"><b>▤</b>LIGAS</a><a href="./juegos.html" data-pc="juegos.html"><b>🎮</b>JUEGOS</a><a href="./modo-carrera.html" data-pc="modo-carrera.html"><b>🏆</b>CARRERA</a></nav>
 
 

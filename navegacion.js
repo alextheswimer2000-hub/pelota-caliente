@@ -323,8 +323,12 @@
    comprobaban si habia service worker nuevo, y cuando el nuevo
    tomaba el control la pagina seguia con el HTML/JS viejos sin
    avisar: mezcla de versiones hasta cerrar del todo.
-   - Al volver a la pestana o recuperar conexion se pide
-     registration.update(), como mucho una vez cada 30 min.
+   - Al cargar la pagina, al volver a la pestana o recuperar
+     conexion se pide registration.update(), como mucho una vez
+     cada 30 min. El registro se hace con updateViaCache:"none"
+     en cada pagina: la comprobacion nunca sale de la cache HTTP,
+     que en GitHub Pages podia servir un sw.js viejo y retrasar
+     la actualizacion dias en la app instalada.
    - Si el controlador cambia y ya habia uno (no es la primera
      instalacion), se ofrece recargar con un aviso descartable.
      Nunca se recarga solo: en pleno directo o partida seria peor. */
@@ -337,8 +341,20 @@
     if (now - lastCheck < 30 * 60 * 1000) return;
     lastCheck = now;
     navigator.serviceWorker.getRegistration()
-      .then(function (reg) { if (reg) return reg.update(); })
-      .catch(function () { /* sin red se reintenta al volver */ });
+      .then(function (reg) {
+        if (reg) return reg.update();
+        /* Aun no hay registro (navegacion.js diferido puede correr
+           antes del registro en load): no gastar el cupo de 30 min,
+           el chequeo de load lo reintenta ya registrado. */
+        lastCheck = 0;
+      })
+      .catch(function () { lastCheck = 0; /* sin red se reintenta */ });
+  }
+  /* Chequeo al cargar: sin esto, abrir la app instalada no buscaba
+     version nueva hasta cambiar de pestana o de conexion. */
+  checkUpdate();
+  if (document.readyState !== "complete") {
+    window.addEventListener("load", checkUpdate);
   }
   document.addEventListener("visibilitychange", function () {
     if (document.visibilityState === "visible") checkUpdate();

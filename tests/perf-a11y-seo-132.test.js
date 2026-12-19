@@ -57,7 +57,7 @@ for (const page of pages) {
   assert(html.includes('<link rel="stylesheet" href="./accesibilidad.css"></head>'),
     page + ": accesibilidad.css debe seguir siendo la ultima hoja");
 }
-assert(read("porra.html").includes('navigator.serviceWorker.register("./sw.js")'),
+assert(read("porra.html").includes('navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"})'),
   "porra registra el service worker como el resto");
 for (const page of ["index.html", "marcadores.html"]) {
   assert(read(page).includes('<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>'),
