@@ -1,17 +1,31 @@
 {
   "ultima_actualizacion": "2026-12-18T00:04:52.326538+00:00",
+  "ultimo_intento": "2026-12-19T02:34:41.045378+00:00",
+  "estado": "sin_datos",
   "proveedor": "BDFutbol vía RapidAPI",
   "temporada": "2026",
-  "competiciones_consultadas": [
-    "spain-1",
-    "spain-2",
-    "spain-rfef-1",
-    "spain-rfef-2",
-    "spain-cup",
-    "spain-super-cup"
+  "anio_calendario_consultado": 2026,
+  "rango_consultado": {
+    "desde": "2026-07-01",
+    "hasta": "2027-06-30"
+  },
+  "competiciones_consultadas": [],
+  "peticiones_realizadas": 1,
+  "diagnostico_rfef": {
+    "fuente": "BDFutbol vía RapidAPI",
+    "escudos_en_clasificaciones": null,
+    "catalogo_rfef": null,
+    "leaders": {},
+    "plantilla_sonda": null,
+    "modo": "ligero_solo_rfef",
+    "calendario": "omitido_por_limite_de_cuota",
+    "estado": "sin_datos",
+    "ultimo_intento": "2026-12-19T02:34:41.045378+00:00",
+    "peticiones_realizadas": 1
+  },
+  "errores": [
+    "Clasificaciones RFEF: RuntimeError: RapidAPI ha indicado que se ha alcanzado el límite de peticiones."
   ],
-  "peticiones_realizadas": 19,
-  "errores": [],
   "partidos": [
     {
       "id": "bdf-505660",
