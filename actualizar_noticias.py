@@ -102,6 +102,33 @@ def clave_titulo(titulo):
     return re.sub(r"[^a-z0-9]+", " ", texto).strip()
 
 
+def enlace_canonico(enlace):
+    """URL comparable: sin parámetros de seguimiento ni fragmento."""
+    from urllib.parse import parse_qsl, urlencode, urlunparse
+    partes = urlparse(enlace or "")
+    consulta = urlencode([
+        (k, v) for k, v in parse_qsl(partes.query)
+        if not k.lower().startswith("utm_") and k.lower() not in ("fbclid", "gclid", "ref")
+    ])
+    return urlunparse((partes.scheme.lower(), partes.netloc.lower(),
+                       partes.path.rstrip("/") or "/", "", consulta, ""))
+
+
+def motivo_no_resumible(enlace, titulo):
+    """Espejo ligero del filtro de generar_resumenes_ia.py para la cola."""
+    enlace = (enlace or "").lower()
+    titulo = (titulo or "").lower()
+    if not enlace or "news.google." in enlace or "youtube." in enlace:
+        return "enlace_indirecto"
+    if any(x in enlace for x in ("/videos/", "/video/", "/galeria", "/fotos/")):
+        return "video_o_galeria"
+    if any(x in enlace for x in ("/estadisticas", "/resultados", "/clasificacion", "/calendario", "/home/")):
+        return "pagina_de_datos"
+    if "en directo" in titulo or "en vivo" in titulo or "/live/" in enlace:
+        return "directo_en_vivo"
+    return ""
+
+
 def titulo_es_generico(titulo):
     """Evita publicar nombres de secciones o páginas como si fueran noticias."""
     texto = re.sub(r"\s+", " ", (titulo or "")).strip().lower()
@@ -573,18 +600,27 @@ for fuente in FUENTES:
                 descartadas_sin_fecha += 1
                 continue
 
-            clave = clave_titulo(titulo)
-            if enlace in vistos or (clave and clave in titulares_vistos):
+            medio_publicacion = fuente_publicacion(entrada, medio)
+            enlace_original = enlace_publicacion(enlace)
+            # Dedup tras resolver Google News: dos RSS distintos pueden
+            # apuntar al mismo artículo (antes entraba dos veces y una
+            # copia quedaba sin resumen). El sufijo " - MEDIO" tampoco
+            # debe convertir el mismo titular en dos noticias.
+            titulo_sin_medio = re.sub(
+                r"\s*[-|]\s*" + re.escape(medio_publicacion) + r"$", "",
+                titulo, flags=re.IGNORECASE,
+            ).strip() or titulo
+            clave = clave_titulo(titulo_sin_medio)
+            canonico = enlace_canonico(enlace_original)
+            if canonico in vistos or (clave and clave in titulares_vistos):
                 descartadas_duplicadas += 1
                 continue
 
-            vistos.add(enlace)
+            vistos.add(canonico)
             if clave:
                 titulares_vistos.add(clave)
 
-            medio_publicacion = fuente_publicacion(entrada, medio)
-            enlace_original = enlace_publicacion(enlace)
-            titular = titular_breve(titulo)
+            titular = titular_breve(titulo_sin_medio)
             resumen_propio = resumenes_aprobados.get(enlace_original) or resumenes_editoriales_anteriores.get(enlace_original)
 
             noticia = {
@@ -692,6 +728,7 @@ noticias.sort(key=lambda noticia: noticia["fecha"], reverse=True)
 noticias = noticias[:100]
 
 # Cola editorial: prioriza actualidad y deja fuera lo que ya tiene resumen aprobado.
+pendientes_todas = [n for n in noticias if not n.get("resumen_propio")]
 cola_editorial = [
     {
         "titulo": noticia.get("titulo", ""),
@@ -700,10 +737,17 @@ cola_editorial = [
         "fecha": noticia.get("fecha"),
         "competicion": noticia.get("competicion", ""),
         "deporte": noticia.get("deporte", ""),
-        "estado": "pendiente_de_redaccion"
+        "estado": "pendiente_de_redaccion",
+        "resumible_auto": not motivo_no_resumible(
+            noticia.get("enlace", ""), noticia.get("titulo", "")),
+        "motivo_no_resumible": motivo_no_resumible(
+            noticia.get("enlace", ""), noticia.get("titulo", "")) or None,
     }
-    for noticia in noticias
-    if not noticia.get("resumen_propio")
+    # Primero las que la IA puede resumir; directos/vídeos al final.
+    for noticia in sorted(
+        pendientes_todas,
+        key=lambda n: 1 if motivo_no_resumible(n.get("enlace", ""), n.get("titulo", "")) else 0,
+    )
 ][:20]
 
 datos = {
@@ -711,6 +755,11 @@ datos = {
     "total_noticias": len(noticias),
     "total_con_resumen_propio": sum(1 for noticia in noticias if noticia.get("resumen_propio")),
     "pendientes_de_resumen": sum(1 for noticia in noticias if not noticia.get("resumen_propio")),
+    "pendientes_resumibles_auto": sum(
+        1 for noticia in noticias
+        if not noticia.get("resumen_propio")
+        and not motivo_no_resumible(noticia.get("enlace", ""), noticia.get("titulo", ""))
+    ),
     "duplicados_descartados": descartadas_duplicadas,
     "sin_fecha_descartadas": descartadas_sin_fecha,
     "fuentes": estadisticas,
@@ -727,7 +776,8 @@ with open("noticias.json", "w", encoding="utf-8") as archivo:
 with open("cola_editorial.json", "w", encoding="utf-8") as archivo:
     json.dump({
         "ultima_actualizacion": datetime.now(timezone.utc).isoformat(),
-        "total_pendientes": len(cola_editorial),
+        "total_pendientes": len(pendientes_todas),
+        "en_cola": len(cola_editorial),
         "instrucciones": "Redactar 2-3 frases originales tras contrastar la publicación enlazada. No copiar el RSS ni inventar datos.",
         "noticias": cola_editorial
     }, archivo, ensure_ascii=False, indent=2)

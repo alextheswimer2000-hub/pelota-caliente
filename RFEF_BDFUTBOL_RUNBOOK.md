@@ -78,3 +78,35 @@ que este cambio solo puede hacerlo el dueño del repo:
   `primera-rfef`/`segunda-rfef` y jugadores `provider='bdfutbol'` > 0.
 - Cobertura: leaders es parcial (máximos), no plantilla completa; la
   interfaz debe decirlo.
+
+## Alternativa real sin cuota (2026-12-19, tras PR #101)
+
+Comprobado sin gastar cuota de ningún proveedor:
+
+- **SportAPI no cubre RFEF.** La caché de la Edge Function `live-scores`
+  del 2026-12-19 (197 partidos, jornada 17 de Primera Federación en
+  juego) solo trae de España LaLiga (id 1) y LaLiga 2 (id 68102).
+  La clave `SPORTAPI_API_KEY` de Supabase sirve para acontecimientos,
+  no para clasificaciones RFEF.
+- PitchAPI y Football-Data tampoco cubren Primera/Segunda Federación
+  (ya constaba). API-Football gratuito no cubre la temporada en curso.
+- La fuente oficial es marcadores.rfef.es (Novanet ATR, actas en tiempo
+  real), pero sin API pública documentada ni códigos de competición
+  verificados: queda como vía futura si se inspecciona en navegador.
+
+**Respaldo implantado:** `sincronizar_clasificaciones.py` (workflow que
+ya corre con secretos de Supabase, sin editar workflows) lee las tablas
+de clasificación de Wikipedia en español —Primera Federación 2026-27
+(2 grupos de 20, actualizada a partidos del 18/12) y Segunda Federación
+2026-27 (5 grupos de 18)—, que citan a BeSoccer como fuente. Antes de
+publicar valida posiciones 1..N, puntos=3·G+E, PJ=G+E+P y DG=GF-GC, y
+solo sustituye si el avance (partidos acumulados) no va por detrás de
+la tabla actual ni pisa una tabla BDFutbol fresca (<24 h) con el mismo
+avance. Conserva nombre/escudo previos de cada club y atribuye la
+fuente en `football_standings.source` (visible en clasificaciones.html,
+que además avisa si la tabla lleva ≥2 días sin actualizar).
+
+Límites honestos: Wikipedia puede ir horas/días por detrás en Segunda
+Federación y no aporta forma (racha) ni stats de jugadores; los leaders
+de Modo Carrera siguen esperando cuota BDFutbol. Cuando vuelva la
+cuota, BDFutbol vuelve a ser la fuente preferente automáticamente.
