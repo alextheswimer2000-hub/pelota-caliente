@@ -311,6 +311,19 @@ def motivo_no_resumible(enlace, titulo):
                                   "partidos y tablas",
                                   "resultados, partidos y tablas")):
         return "pagina_de_datos"
+    # «Así está la clasificación de LaLiga... tras los resultados de
+    # la jornada 17» (La Vanguardia vía Google, 2026-12-19 22:00 UTC)
+    # es la página de servicio de la tabla, no una crónica: sin foto
+    # ni resumen posible ocupaba hueco de LaLiga en el top-100.
+    if titulo.lstrip().startswith(("así está la clasificación",
+                                   "asi esta la clasificacion",
+                                   "así queda la clasificación",
+                                   "asi queda la clasificacion",
+                                   "así va la clasificación",
+                                   "asi va la clasificacion",
+                                   "cómo queda la clasificación",
+                                   "como queda la clasificacion")):
+        return "pagina_de_datos"
     if "estadísticas de goles" in titulo or \
             "estadisticas de goles" in titulo:
         if any(x in titulo for x in ("ambos anotan", "arco en cero",
@@ -502,6 +515,15 @@ def titulo_es_pagina_datos(titulo, enlace=""):
                                  "clasificacion y puntos",
                                  "partidos y tablas",
                                  "resultados, partidos y tablas")):
+        return True
+    if texto.startswith(("así está la clasificación",
+                         "asi esta la clasificacion",
+                         "así queda la clasificación",
+                         "asi queda la clasificacion",
+                         "así va la clasificación",
+                         "asi va la clasificacion",
+                         "cómo queda la clasificación",
+                         "como queda la clasificacion")):
         return True
     if ("estadísticas de goles" in texto
             or "estadisticas de goles" in texto) and any(
@@ -1245,6 +1267,9 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
                                       "a que hora es", "dónde ver",
                                       "tabla de posiciones",
                                       "partidos y tablas",
+                                      "así está la clasificación",
+                                      "asi esta la clasificacion",
+                                      "así queda la clasificación",
                                       "clasificación y puntos")):
             motivo = "video_o_galeria"
         elif "en directo" in titulo or "en vivo" in titulo:
@@ -1440,11 +1465,28 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
                 "horario y donde ver", "dónde ver el", "donde ver el",
                 "dónde ver hoy", "donde ver hoy",
                 "tabla de posiciones", "partidos y tablas",
+                "así está la clasificación", "asi esta la clasificacion",
+                "así queda la clasificación",
                 "clasificación y puntos", "clasificacion y puntos"))
     conteo_no_resumibles = sum(
         1 for noticia in noticias
         if id(noticia) in seleccionadas
         and _es_no_resumible_sin_directo(noticia))
+    # Directos caducados: un «en directo» de hace >3 h respecto a la
+    # noticia más reciente ya no es directo (2026-12-19 22:34 UTC:
+    # Ceuta-Eibar y Real Sociedad B-Córdoba, de las 17:24 y 19:31
+    # UTC, ocupaban 2 huecos sin resumen posible con el partido ya
+    # acabado). Se apartan como los no resumibles: solo rellenan si
+    # no hay candidatas suficientes. El directo reciente no se toca.
+    _ahora_pool = max(_fechas) if _fechas else None
+    def _es_directo_caducado(noticia):
+        if noticia.get("resumen_propio") or not _ahora_pool:
+            return False
+        titulo = (noticia.get("titulo") or "").lower()
+        if "en directo" not in titulo and "en vivo" not in titulo:
+            return False
+        fecha = _fecha(noticia)
+        return bool(fecha and _ahora_pool - fecha > _td(hours=3))
     apartadas = []
     for noticia in noticias:
         if len(seleccionadas) >= limite:
@@ -1465,6 +1507,9 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
         if _es_no_resumible_sin_directo(noticia) \
                 and conteo_no_resumibles \
                 >= TOPE_NO_RESUMIBLES_SIN_DIRECTO:
+            apartadas.append(noticia)
+            continue
+        if _es_directo_caducado(noticia):
             apartadas.append(noticia)
             continue
         if host and _cuenta_para_tope(noticia):
