@@ -6,10 +6,11 @@
      unico script bloqueante al final del body; el drawer ya nace
      inert en el markup y nada posterior depende de el (cuenta.js ya
      era defer y el orden entre diferidos se respeta).
-   - Contador de visitas sin CLS: la pastilla reserva su hueco con
-     visibility:hidden y min-width/min-height; visitas.js solo la
-     hace visible al pintar la cifra (si el servidor no responde,
-     hueco invisible y ninguna cifra inventada).
+   - Contador de visitas privado (solo administracion, desde la
+     migracion 20261220040000): nace hidden/display:none y sin hueco
+     reservado, asi visitantes y cuentas normales no ven ni la
+     cifra ni un hueco; visitas.js solo lo muestra si el servidor
+     devuelve la cifra a la sesion administradora.
    - Boton de cierre del chat en directo con aria-label (era solo ✕).
    Ejecutar: node tests/perf-pwa-a11y-seo-175.test.js */
 const fs = require("fs");
@@ -36,19 +37,19 @@ for (const page of pages) {
 }
 assert(withNav >= 13, "13+ paginas con navegacion.js diferido (estadisticas se sumo despues)");
 
-/* Contador: hueco reservado, sin hidden que empuje al aparecer. */
+/* Contador privado: oculto y sin hueco para quien no es admin. */
 const index = read("index.html");
-assert(!index.includes("data-pc-visitas-hoy hidden"),
-  "contador con hidden: apareceria empujando el layout");
-assert(index.includes("visibility:hidden;display:inline-block;min-width:118px"),
-  "pastilla de visitas sin hueco reservado");
-assert(index.includes("visibility:hidden;min-height:18px"),
-  "visitas del pie sin hueco reservado");
+assert.strictEqual(index.split("data-pc-visitas-hoy hidden").length - 1, 2,
+  "contador privado: las dos pastillas nacen hidden");
+assert(!/data-pc-visitas-hoy[^>]*min-width/.test(index),
+  "contador privado sin hueco reservado en cabecera");
+assert(!/data-pc-visitas-hoy[^>]*min-height/.test(index),
+  "contador privado sin hueco reservado en el pie");
 const visitas = read("visitas.js");
 assert(visitas.includes('node.style.visibility = "visible"'),
   "visitas.js no hace visible la pastilla al pintar");
-assert(visitas.includes("visibility:hidden;min-height:18px"),
-  "pastilla creada sin placeholder sin hueco reservado");
+assert(visitas.includes("pill.hidden = true"),
+  "pastilla creada sin placeholder nace oculta");
 /* Directo y contador intactos: mismas RPC y mismo marcador. */
 assert(visitas.includes("registrar_visita") && visitas.includes("visitas_hoy"));
 assert(visitas.includes('MARKER_KEY = "pc_visita_dia_v1"'));
