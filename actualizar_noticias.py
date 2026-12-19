@@ -945,6 +945,14 @@ datos = {
     "pendientes_de_resumen": len(noticias) - _con_resumen,
     "pendientes_resumibles_auto": _pendientes_resumibles,
     "diagnostico_resumenes": diagnostico_resumenes,
+    # Mismo diagnóstico que publica generar_resumenes_ia.py: el
+    # recolector no debe borrarlo al regenerar noticias.json.
+    "diagnostico_imagenes": {
+        "actualizado": datetime.now(timezone.utc).isoformat(),
+        "total": len(noticias),
+        "con_imagen": sum(1 for noticia in noticias if noticia.get("imagen")),
+        "sin_imagen": sum(1 for noticia in noticias if not noticia.get("imagen")),
+    },
     "duplicados_descartados": descartadas_duplicadas,
     "directos_duplicados_descartados": directos_duplicados_descartados,
     "sin_fecha_descartadas": descartadas_sin_fecha,
