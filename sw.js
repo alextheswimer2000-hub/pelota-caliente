@@ -1,4 +1,6 @@
-/* v53: pagina propia de crear partida del Modo Carrera
+/* v55: chat en directo visible en portada (lanzador izquierda sobre
+   la barra inferior, panel 100dvh) y debate/porra visible.
+   v53: pagina propia de crear partida del Modo Carrera
    (crear-partida.html, solo entrenador/liga/club en apaisado).
    v51: suscripcion por correo, compartir y huecos de publicidad
    (suscripcion-compartir.js precacheado). v50: actualizacion forzada de la PWA. El registro pasa a
@@ -7,7 +9,7 @@
    comprobacion de sw.js nunca sale de la cache HTTP, asi la app
    instalada deja de quedarse dias en una version vieja (rejilla
    de portada y cabecera incluidas). */
-const CACHE_NAME = "pelota-caliente-v54";
+const CACHE_NAME = "pelota-caliente-v55";
 /* Precache minimo: solo la portada y lo imprescindible para abrirla sin red.
    El resto de paginas se guarda en cache al visitarlas (navegacion network-first),
    para no descargar juegos enteros en la primera visita desde el movil. */
