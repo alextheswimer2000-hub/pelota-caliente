@@ -122,16 +122,31 @@
   function toggle(open) {
     panel.hidden = !open;
     btn.setAttribute("aria-expanded", open ? "true" : "false");
-    if (open) { warm(); input.focus({ preventScroll: true }); }
+    if (open) { warm(); renderChips(); input.focus({ preventScroll: true }); }
   }
   btn.addEventListener("click", function () { toggle(panel.hidden); });
   panel.querySelector(".pc-ia-close").addEventListener("click", function () { toggle(false); btn.focus(); });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && !panel.hidden) { toggle(false); btn.focus(); }
   });
-  panel.querySelectorAll(".pc-ia-chip").forEach(function (chip) {
-    chip.addEventListener("click", function () { ask(chip.textContent); });
-  });
+  /* Chips segun la seccion actual: en portada, pasar de futbol a
+     #acb/#nba sin recargar debe cambiar las sugerencias (antes se
+     quedaban las de futbol de la primera carga). */
+  var chipsBox = panel.querySelector(".pc-ia-chips");
+  function renderChips() {
+    chipsBox.innerHTML = "";
+    chipsForPage().forEach(function (q) {
+      var chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "pc-ia-chip";
+      chip.textContent = q;
+      chip.disabled = busy;
+      chip.addEventListener("click", function () { ask(chip.textContent); });
+      chipsBox.appendChild(chip);
+    });
+  }
+  renderChips();
+  window.addEventListener("hashchange", renderChips);
   /* Nueva conversación: historial y burbujas fuera, sin recargar.
      Durante una respuesta no se puede (el botón va deshabilitado). */
   clearBtn.addEventListener("click", function () {

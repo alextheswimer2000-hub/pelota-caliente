@@ -30,6 +30,6 @@ assert.ok(!porra.includes("porra_predictions\").insert"), "sin insert directo");
 
 // Resumen propio en el ranking.
 assert.ok(porra.includes('id="myRankSummary"'));
-assert.ok(porra.includes("Vas \"+(me+1)+\"º con \""));
+assert.ok(porra.includes("Vas \"+myPos+\"º con \""), "puesto propio con empates");
 
 console.log("fantasy-porra-plantilla18: OK");

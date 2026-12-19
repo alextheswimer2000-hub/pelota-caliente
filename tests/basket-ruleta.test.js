@@ -40,7 +40,8 @@ for (const m of juegos.matchAll(/getElementById\(['"]([^'"]+)['"]\)/g)) {
   assert.ok(ids.has(m[1]), `juegos.html: #${m[1]} existe en el HTML`);
 }
 assert.ok(!juegos.includes("basketball_start_run"), "sin el basket incrustado antiguo");
-assert.ok(juegos.includes("loadLeaderboard(30)"), "la clasificación de Juegos carga");
+assert.ok(juegos.includes("let activeLeader=30"), "clasificación Basket: 30 s por defecto");
+assert.ok(juegos.includes("loadRankingWhenVisible('leaderboard'"), "la clasificación de Juegos carga al verse");
 
 // --- Ruleta: flecha, etiquetas y parada en el premio del servidor ---
 assert.ok(juegos.includes('class="community-wheel-pointer"'), "flecha visible en Juegos");

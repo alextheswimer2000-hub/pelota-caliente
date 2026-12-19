@@ -51,7 +51,7 @@
   }
   const heartbeat=async(force=false)=>{
    if(!userId||document.visibilityState!=="visible")return;
-   if(busy){if(force)pendingRefresh=true;return;}
+   if(busy){pendingRefresh=true;return;}
    if(!force&&Date.now()-lastActivity>120000)return;
    busy=true;
    const owner=userId;
@@ -65,7 +65,7 @@
      if(el){el.textContent="+"+data.awarded+" · "+(Number(data.points)||0).toLocaleString("es-ES")+" PUNTOS";el.classList.remove("point-earned");void el.offsetWidth;el.classList.add("point-earned");window.setTimeout(()=>{if(userId===owner)paint(data.points);},2200);}
     }
    }catch(error){console.warn("Puntos de comunidad:",error.message)}
-   finally{busy=false;if(pendingRefresh){pendingRefresh=false;heartbeat(true);}}
+   finally{busy=false;if(pendingRefresh&&userId){pendingRefresh=false;heartbeat(true);}else pendingRefresh=false;}
   };
   /* Tras ruleta/check-in el monedero se refresca ya, aunque el último
      toque fuera hace más de 2 min o hubiera un heartbeat en curso. */
