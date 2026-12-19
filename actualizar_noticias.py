@@ -115,16 +115,25 @@ def enlace_canonico(enlace):
 
 
 def motivo_no_resumible(enlace, titulo):
-    """Espejo ligero del filtro de generar_resumenes_ia.py para la cola."""
+    """Espejo EXACTO de motivo_no_resumible() en generar_resumenes_ia.py.
+
+    Si divergen, el diagnóstico de noticias.json deja de cuadrar entre
+    el recolector y el generador (pasó: 32 pendientes resumibles aquí
+    frente a 25 allí por no contar los directos «live» ni youtu.be).
+    """
     enlace = (enlace or "").lower()
     titulo = (titulo or "").lower()
-    if not enlace or "news.google." in enlace or "youtube." in enlace:
+    if not enlace:
+        return "sin_enlace"
+    if "news.google." in enlace or "youtube." in enlace or "youtu.be" in enlace:
         return "enlace_indirecto"
     if any(x in enlace for x in ("/videos/", "/video/", "/galeria", "/fotos/")):
         return "video_o_galeria"
     if any(x in enlace for x in ("/estadisticas", "/resultados", "/clasificacion", "/calendario", "/home/")):
         return "pagina_de_datos"
-    if "en directo" in titulo or "en vivo" in titulo or "/live/" in enlace:
+    if "en directo" in titulo or "en vivo" in titulo or titulo.rstrip().endswith("live"):
+        return "directo_en_vivo"
+    if "/live/" in enlace:
         return "directo_en_vivo"
     return ""
 
@@ -750,16 +759,46 @@ cola_editorial = [
     )
 ][:20]
 
+# Diagnóstico de resúmenes con la misma forma y reglas que
+# generar_resumenes_ia.py: antes el recolector lo borraba al regenerar
+# noticias.json y su contador de resumibles divergía del generador.
+# total = con_resumen_propio + pendientes_resumibles + no_resumibles.
+_con_resumen = sum(1 for noticia in noticias if noticia.get("resumen_propio"))
+_no_resumibles = {}
+for _noticia in noticias:
+    if not _noticia.get("resumen_propio"):
+        _motivo = motivo_no_resumible(_noticia.get("enlace", ""), _noticia.get("titulo", ""))
+        if _motivo:
+            _no_resumibles[_motivo] = _no_resumibles.get(_motivo, 0) + 1
+_pendientes_resumibles = sum(
+    1 for noticia in noticias
+    if not noticia.get("resumen_propio")
+    and not motivo_no_resumible(noticia.get("enlace", ""), noticia.get("titulo", ""))
+)
+_diagnostico_anterior = datos_anteriores.get("diagnostico_resumenes") or {}
+_denominador = _con_resumen + _pendientes_resumibles
+diagnostico_resumenes = {
+    "actualizado": datetime.now(timezone.utc).isoformat(),
+    "total": len(noticias),
+    "con_resumen_propio": _con_resumen,
+    "pendientes_total": len(noticias) - _con_resumen,
+    "pendientes_resumibles": _pendientes_resumibles,
+    "no_resumibles_auto": _no_resumibles,
+    "no_resumibles_total": sum(_no_resumibles.values()),
+    "cobertura_sobre_resumibles_pct": (
+        round(100 * _con_resumen / _denominador, 1) if _denominador else None),
+    # La última ejecución del generador se conserva tal cual: el
+    # recolector no debe inventar ni borrar ese dato.
+    "ultima_ejecucion": _diagnostico_anterior.get("ultima_ejecucion"),
+}
+
 datos = {
     "ultima_actualizacion": datetime.now(timezone.utc).isoformat(),
     "total_noticias": len(noticias),
-    "total_con_resumen_propio": sum(1 for noticia in noticias if noticia.get("resumen_propio")),
-    "pendientes_de_resumen": sum(1 for noticia in noticias if not noticia.get("resumen_propio")),
-    "pendientes_resumibles_auto": sum(
-        1 for noticia in noticias
-        if not noticia.get("resumen_propio")
-        and not motivo_no_resumible(noticia.get("enlace", ""), noticia.get("titulo", ""))
-    ),
+    "total_con_resumen_propio": _con_resumen,
+    "pendientes_de_resumen": len(noticias) - _con_resumen,
+    "pendientes_resumibles_auto": _pendientes_resumibles,
+    "diagnostico_resumenes": diagnostico_resumenes,
     "duplicados_descartados": descartadas_duplicadas,
     "sin_fecha_descartadas": descartadas_sin_fecha,
     "fuentes": estadisticas,
