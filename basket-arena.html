@@ -46,7 +46,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}button:not
 /* Reduce trabajo de pintura sin alterar el área interactiva del juego. */
 @media(max-width:700px){header{backdrop-filter:none;-webkit-backdrop-filter:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-</style></head>
+</style><style id="pc-a11y">:focus-visible{outline:3px solid #19e3b1;outline-offset:2px}@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}</style></head>
 <body>
 <header><div class="top"><div class="brand">PELOTA <b>CALIENTE</b> <span style="color:#8193aa">/ BASKET ARENA</span></div><div class="topright"><a class="back" href="./juegos.html">← ZONA DE JUEGOS</a><div class="wallet">🪙 <span id="coinsTop">0</span></div></div></div></header>
 <main>
