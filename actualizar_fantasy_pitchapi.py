@@ -12,7 +12,7 @@ import re
 import sys
 import time
 import unicodedata
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Any
 
 import requests
@@ -323,7 +323,7 @@ def calculate_match_points(position: str | None, stats: dict[str, Any]) -> dict[
     pos = position or ""
     breakdown: dict[str, float] = {}
     total = 0.0
-    has_minutes, minutes = first_stat(stats, ("minutes", "minutes_played", "playing_time", "minutes played"))
+    has_minutes, minutes = first_stat(stats, ("minutes", "minutes_played", "playing_time", "minutes played", "minute__played"))
     if has_minutes and minutes > 0:
         breakdown["participation"] = 2.0
         total += 2.0
@@ -347,11 +347,11 @@ def calculate_match_points(position: str | None, stats: dict[str, Any]) -> dict[
     if has_red and red:
         breakdown["red_cards"] = red * -3.0
         total -= red * 3.0
-    has_own, own = first_stat(stats, ("own_goals", "own_goal"))
+    has_own, own = first_stat(stats, ("own_goals", "own_goal", "owngoal"))
     if has_own and own:
         breakdown["own_goals"] = own * -2.0
         total -= own * 2.0
-    has_saves, saves = first_stat(stats, ("saves", "goalkeeper_saves", "total_saves"))
+    has_saves, saves = first_stat(stats, ("saves", "goalkeeper_saves", "total_saves", "_ave_"))
     if pos == "POR" and has_saves and saves >= 3:
         save_points = float(int(saves // 3))
         breakdown["saves"] = save_points
@@ -360,7 +360,7 @@ def calculate_match_points(position: str | None, stats: dict[str, Any]) -> dict[
     if pos == "POR" and has_penalty_save and penalty_save:
         breakdown["penalty_saves"] = penalty_save * 5.0
         total += penalty_save * 5.0
-    has_penalty_miss, penalty_miss = first_stat(stats, ("penalties_missed", "penalty_missed"))
+    has_penalty_miss, penalty_miss = first_stat(stats, ("penalties_missed", "penalty_missed", "missed_penalty"))
     if has_penalty_miss and penalty_miss:
         breakdown["penalties_missed"] = penalty_miss * -2.0
         total -= penalty_miss * 2.0
@@ -748,6 +748,119 @@ def player_price(position: str, stats: dict[str, Any]) -> float:
     return round(max(1.0, min(20.0, value)), 2)
 
 
+# Claves que solo aparecen en las estadísticas de un portero. Sirven para
+# rescatar porteros reales cuya posición llega vacía o como casilla de la
+# formación (p. ej. Josep Martínez puntuó sin paradas pese a hacer 3).
+KEEPER_STAT_KEYS = (
+    "saves", "_ave_", "keeper_sweeper", "keeper__weeper", "keeper_high_claim",
+    "keeper_diving_save", "keeper_diving__ave", "punches", "punche_",
+    "goals_conceded", "goal__conceded",
+)
+
+
+def has_keeper_evidence(raw_stats: Any) -> bool:
+    return isinstance(raw_stats, dict) and any(k in raw_stats for k in KEEPER_STAT_KEYS)
+
+
+# Cupo del pool por posición. El corte anterior (top 50 por partidos/goles/
+# asistencias) dejaba fuera a casi todos los porteros y defensas: Premier
+# quedó con 0 POR con valor y el equipo aleatorio era imposible.
+POOL_QUOTAS = {"POR": 8, "DEF": 20, "MED": 20, "DEL": 16}
+
+
+def select_player_pool(player_pool, season_totals, quotas=None):
+    quotas = quotas or POOL_QUOTAS
+    ranked = sorted(
+        player_pool.items(),
+        key=lambda pair: (
+            season_totals.get(pair[0], {}).get("appearances", 0),
+            season_totals.get(pair[0], {}).get("minutes", 0),
+            season_totals.get(pair[0], {}).get("goals", 0),
+            season_totals.get(pair[0], {}).get("assists", 0),
+        ),
+        reverse=True,
+    )
+    if len(ranked) <= sum(quotas.values()):
+        return dict(ranked)
+    chosen: dict[str, dict[str, Any]] = {}
+    for position, quota in quotas.items():
+        for pid, item in ranked:
+            if len([x for x in chosen.values() if x.get("position") == position]) >= quota:
+                break
+            if item.get("position") == position and pid not in chosen:
+                chosen[pid] = item
+    for pid, item in ranked:
+        if len(chosen) >= sum(quotas.values()):
+            break
+        chosen.setdefault(pid, item)
+    return chosen
+
+
+def upsert_round_windows(slug: str, windows: dict[str, dict[str, Any]]) -> int:
+    """Registra jornadas sin mover nunca su inicio a más tarde ni degradar
+    su estado: si el primer partido del día ya empezó, una reejecución solo
+    ve los partidos restantes y no debe reabrir el cierre del snapshot."""
+    if not windows:
+        return 0
+    existing = supabase_request("fantasy_rounds", "GET", {
+        "select": "round_label,status,starts_at,ends_at",
+        "competition_slug": f"eq.{slug}",
+    }) or []
+    by_label = {x["round_label"]: x for x in existing}
+    rows = []
+    for label, window in windows.items():
+        old = by_label.get(label, {})
+        if old.get("status") == "finished" and window.get("status") != "finished":
+            continue
+        starts = [x for x in (old.get("starts_at"), window.get("starts_at")) if x]
+        ends = [x for x in (old.get("ends_at"), window.get("ends_at")) if x]
+        status = window.get("status") or "upcoming"
+        if old.get("status") == "live" and status == "upcoming":
+            status = "live"
+        rows.append({
+            "competition_slug": slug, "round_label": label,
+            "starts_at": min(starts) if starts else None,
+            "ends_at": max(ends) if ends else None,
+            "status": status,
+        })
+    for start in range(0, len(rows), 100):
+        supabase_request(
+            "fantasy_rounds", "POST",
+            {"on_conflict": "competition_slug,round_label"},
+            rows[start:start + 100],
+            "resolution=merge-duplicates,return=minimal",
+        )
+    return len(rows)
+
+
+def register_future_rounds(slug: str, upcoming: list, live: list) -> None:
+    """Jornadas futuras/en directo antes de procesar jugadores: si la cuota
+    del proveedor se agota a mitad, la cuenta atrás y el snapshot no se
+    quedan sin jornada. Horizonte 45 días (Champions puede tardar >21)."""
+    now = datetime.now(timezone.utc)
+    horizon = now + timedelta(days=45)
+    windows: dict[str, dict[str, Any]] = {}
+    for match, status in [(m, "upcoming") for m in upcoming] + [(m, "live") for m in live]:
+        match_start = match_timestamp(match)
+        if not match_start:
+            continue
+        start_dt = datetime.fromisoformat(match_start)
+        if status == "upcoming" and not (now < start_dt <= horizon):
+            continue
+        label = match_round_label(match)
+        window = windows.setdefault(label, {"starts_at": None, "ends_at": None, "status": status})
+        if status == "live":
+            window["status"] = "live"
+        end_iso = (start_dt + timedelta(hours=2)).isoformat()
+        if not window["starts_at"] or match_start < window["starts_at"]:
+            window["starts_at"] = match_start
+        if not window["ends_at"] or end_iso > window["ends_at"]:
+            window["ends_at"] = end_iso
+    count = upsert_round_windows(slug, windows)
+    if count:
+        print(f"{slug}: {count} jornadas futuras/en directo registradas.")
+
+
 def main() -> None:
     catalogue_data = pitch_get("/leagues")
     catalogue = rows(catalogue_data, ("leagues", "items", "results"))
@@ -785,14 +898,19 @@ def main() -> None:
 
         finished = []
         upcoming = []
+        live = []
         for match in matches:
             status = str(match.get("status") or "").casefold()
             if status in ("finished", "ft", "played", "after_extra_time", "after_penalties"):
                 finished.append(match)
             elif status in ("not_started", "scheduled", "upcoming"):
                 upcoming.append(match)
+            elif status in ("live", "in_play", "inplay", "1st_half", "2nd_half",
+                            "half_time", "halftime", "extra_time", "penalties"):
+                live.append(match)
         finished.sort(key=lambda m: str(m.get("time_utc") or m.get("date") or ""), reverse=True)
         upcoming.sort(key=lambda m: str(m.get("time_utc") or m.get("date") or ""))
+        register_future_rounds(slug, upcoming, live)
         sync_team_match_stats(slug, season_value, finished)
         player_pool: dict[str, dict[str, Any]] = {}
         season_totals: dict[str, dict[str, Any]] = {}
@@ -817,10 +935,11 @@ def main() -> None:
             match_start = match_timestamp(match)
             window = round_windows.setdefault(match_label, {"starts_at": None, "ends_at": None})
             if match_start:
+                end_iso = (datetime.fromisoformat(match_start) + timedelta(hours=2)).isoformat()
                 if not window["starts_at"] or match_start < window["starts_at"]:
                     window["starts_at"] = match_start
-                if not window["ends_at"] or match_start > window["ends_at"]:
-                    window["ends_at"] = match_start
+                if not window["ends_at"] or end_iso > window["ends_at"]:
+                    window["ends_at"] = end_iso
             match_items = collect_player_stats(match_stats)
             # Relacionar el ID de equipo de cada futbolista con los nombres
             # oficiales incluidos en el calendario del mismo encuentro.
@@ -833,6 +952,8 @@ def main() -> None:
                     if verified_club:
                         item["club_name"] = verified_club
                 pid = item["provider_player_id"]
+                if has_keeper_evidence(item.get("raw_stats", {})):
+                    item["position"] = "POR"
                 scored = calculate_match_points(item.get("position"), item.get("raw_stats", {}))
                 if scored:
                     match_points_pending.append({
@@ -855,12 +976,12 @@ def main() -> None:
                 })
                 raw = item.get("raw_stats", {})
                 for field, aliases in {
-                    "minutes": ("minutes", "minutes_played", "playing_time"),
+                    "minutes": ("minutes", "minutes_played", "playing_time", "minute__played"),
                     "goals": ("goals", "total_goals"),
                     "assists": ("assists", "goal_assist"),
                     "yellow_cards": ("yellow_cards", "yellow_card"),
                     "red_cards": ("red_cards", "red_card"),
-                    "rating": ("rating", "player_rating"),
+                    "rating": ("rating", "player_rating", "rating_title"),
                 }.items():
                     val = next((raw[k] for k in aliases if k in raw), None)
                     if val is not None:
@@ -890,21 +1011,18 @@ def main() -> None:
         if not player_pool:
             raise RuntimeError(f"No se han encontrado futbolistas reales en {slug}; se cancela para no publicar un mercado vacío.")
 
-        # Mantener una selección amplia de futbolistas con participación real,
-        # evitando cientos de consultas de ficha innecesarias por competición.
-        max_players = 50
-        if len(player_pool) > max_players:
-            ranked_pool = sorted(
-                player_pool.items(),
-                key=lambda pair: (
-                    season_totals.get(pair[0], {}).get("appearances", 0),
-                    season_totals.get(pair[0], {}).get("goals", 0),
-                    season_totals.get(pair[0], {}).get("assists", 0),
-                ),
-                reverse=True,
-            )
-            player_pool = dict(ranked_pool[:max_players])
-            print(f"{slug}: selección optimizada de {len(player_pool)} jugadores con más participación.")
+        # Selección por cupo de posición: un top global por goles dejaba
+        # fuera a porteros y defensas (Premier sin POR, aleatorio imposible).
+        for pid, item in player_pool.items():
+            if has_keeper_evidence(season_totals.get(pid, {}).get("raw_stats", {})):
+                item["position"] = "POR"
+        before = len(player_pool)
+        player_pool = select_player_pool(player_pool, season_totals)
+        if len(player_pool) < before:
+            by_position: dict[str, int] = {}
+            for item in player_pool.values():
+                by_position[item.get("position") or "?"] = by_position.get(item.get("position") or "?", 0) + 1
+            print(f"{slug}: selección por posición de {len(player_pool)} jugadores {by_position}.")
 
         # Completar perfiles, posición y fotografía mediante los IDs estables de PitchAPI.
         player_rows = []
@@ -920,8 +1038,10 @@ def main() -> None:
             )
             position = (
                 PLAYER_POSITION_OVERRIDES.get(player_name_key(name))
-                or item.get("position")
+                or ("POR" if has_keeper_evidence(
+                    season_totals.get(pid, {}).get("raw_stats", {})) else None)
                 or normalize_profile_position(raw_position)
+                or item.get("position")
             )
             if profile_index < 10:
                 print(
@@ -1012,58 +1132,14 @@ def main() -> None:
 
         # Guardar jornadas y puntos por partido. Solo se escriben métricas explícitas
         # devueltas por PitchAPI; no se fabrican minutos, asistencias ni porterías a cero.
-        # Jornadas futuras: sin ellas no hay cuenta atrás ni snapshot al cierre.
-        upcoming_windows: dict[str, dict[str, str | None]] = {}
-        horizon = datetime.now(timezone.utc).timestamp() + 21 * 86400
-        for match in upcoming:
-            match_start = match_timestamp(match)
-            if not match_start:
-                continue
-            start_ts = datetime.fromisoformat(match_start).timestamp()
-            if start_ts <= datetime.now(timezone.utc).timestamp() or start_ts > horizon:
-                continue
-            label = match_round_label(match)
-            window = upcoming_windows.setdefault(label, {"starts_at": None, "ends_at": None})
-            if not window["starts_at"] or match_start < window["starts_at"]:
-                window["starts_at"] = match_start
-            if not window["ends_at"] or match_start > window["ends_at"]:
-                window["ends_at"] = match_start
-        if upcoming_windows:
-            existing_rounds = supabase_request("fantasy_rounds", "GET", {
-                "select": "round_label,status", "competition_slug": f"eq.{slug}",
-            }) or []
-            closed_labels = {x["round_label"] for x in existing_rounds
-                             if x.get("status") in ("finished", "live")}
-            upcoming_rows = [{
-                "competition_slug": slug, "round_label": label,
-                "starts_at": window["starts_at"], "ends_at": window["ends_at"],
-                "status": "upcoming",
-            } for label, window in upcoming_windows.items() if label not in closed_labels]
-            for start in range(0, len(upcoming_rows), 100):
-                supabase_request(
-                    "fantasy_rounds", "POST",
-                    {"on_conflict": "competition_slug,round_label"},
-                    upcoming_rows[start:start + 100],
-                    "resolution=merge-duplicates,return=minimal",
-                )
-            print(f"{slug}: {len(upcoming_rows)} jornadas futuras registradas.")
-        round_rows = []
-        for label, window in round_windows.items():
-            round_rows.append({
-                "competition_slug": slug,
-                "round_label": label,
-                "starts_at": window["starts_at"],
-                "ends_at": window["ends_at"],
-                "status": "finished",
-            })
-        if round_rows:
-            for start in range(0, len(round_rows), 100):
-                supabase_request(
-                    "fantasy_rounds", "POST",
-                    {"on_conflict": "competition_slug,round_label"},
-                    round_rows[start:start + 100],
-                    "resolution=merge-duplicates,return=minimal",
-                )
+        # Las jornadas futuras/en directo ya se registraron al principio
+        # (register_future_rounds); aquí solo se cierran las disputadas,
+        # fusionando la ventana sin mover su inicio a más tarde.
+        finished_windows = {
+            label: {**window, "status": "finished"}
+            for label, window in round_windows.items()
+        }
+        round_rows_count = upsert_round_windows(slug, finished_windows)
         points_rows = []
         for pending in match_points_pending:
             player_id = id_map.get(pending["provider_player_id"])
@@ -1089,7 +1165,7 @@ def main() -> None:
             body={"p_competition_slug": slug},
             prefer="return=minimal",
         )
-        print(f"{slug}: {len(round_rows)} jornadas registradas, {len(points_rows)} puntuaciones guardadas y clasificaciones recalculadas.")
+        print(f"{slug}: {round_rows_count} jornadas registradas, {len(points_rows)} puntuaciones guardadas y clasificaciones recalculadas.")
 
         # Revalorizar el mercado una sola vez al dia por jugador y competicion.
         # Las estadisticas recientes verificadas mueven el valor objetivo; el precio vigente

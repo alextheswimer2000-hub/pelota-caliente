@@ -394,7 +394,7 @@ function renderFantasyScores(){
  if(!fantasyRounds.length){const opt=node("option","","Aún no hay jornadas registradas");opt.value="";select.append(opt);select.disabled=true;totalEl.textContent="0,0 puntos";box.replaceChildren(node("div","empty","Las puntuaciones aparecerán cuando se sincronicen partidos finalizados."));return}
  select.disabled=false;
  fantasyRounds.forEach(round=>{const opt=node("option","",round.round_label+(round.status==="finished"?" · Finalizada":round.status==="live"?" · En directo":""));opt.value=round.round_label;select.append(opt)});
- select.value=fantasyRounds.some(r=>r.round_label===previous)?previous:fantasyRounds[0].round_label;
+ select.value=fantasyRounds.some(r=>r.round_label===previous)?previous:(fantasyRounds.find(r=>r.status==="finished"||r.status==="live")||fantasyRounds[fantasyRounds.length-1]).round_label;
  const roundLabel=select.value,starters=new Set(Object.values(lineupAssignments||{}).map(String)),pointsByPlayerRound=new Map();
  fantasyMatchPoints.forEach(point=>{const key=String(point.player_id)+"|"+point.round_label;if(!pointsByPlayerRound.has(key))pointsByPlayerRound.set(key,[]);pointsByPlayerRound.get(key).push(point)});
  const rows=rosterRows.filter(r=>r.player).map(r=>{
