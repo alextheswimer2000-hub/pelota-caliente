@@ -41,6 +41,6 @@ assert(!/grant[^;]*\buser_point_wallets\b[^;]*to anon/.test(mig),
 
 /* Service worker renovado para que la portada nueva llegue a la PWA. */
 const sw = fs.readFileSync("sw.js", "utf8");
-assert(sw.includes('CACHE_NAME = "pelota-caliente-v55"'), "SW v55");
+assert(Number((sw.match(/CACHE_NAME = "pelota-caliente-v(\d+)"/) || [])[1]) >= 55, "SW v55 o posterior");
 
 console.log("chat-grants-188 OK");
