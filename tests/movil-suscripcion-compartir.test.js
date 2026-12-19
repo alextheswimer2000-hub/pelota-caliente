@@ -75,7 +75,7 @@ assert(Number((sw.match(/CACHE_NAME = "pelota-caliente-v(\d+)"/) || [])[1]) >= 5
 
 /* Migración: RLS sin políticas, consentimiento exigido en servidor,
    token de baja hasheado, respuesta genérica y tope por red. */
-const sql = read("supabase/migrations/20261219260000_suscripciones_correo.sql");
+const sql = read("supabase/migrations/20261219260001_suscripciones_correo.sql");
 for (const table of ["suscripciones_correo", "suscripciones_sal",
                      "suscripciones_red_dia"]) {
   assert(sql.includes("alter table public." + table + " enable row level security"),
