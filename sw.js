@@ -1,4 +1,4 @@
-const CACHE_NAME="pelota-caliente-v12";
+const CACHE_NAME="pelota-caliente-v13";
 const APP_SHELL=[
  "./",
  "./index.html",
@@ -18,6 +18,8 @@ const DATA_FILES=new Set([
  "datos_proximos.json",
  "datos_futbol_espanol.json",
  "datos_clasificaciones.json",
+ "datos_marcadores.json",
+ "datos_fichajes.json",
  "resumenes_editoriales.json"
 ]);
 const isDataFile=pathname=>DATA_FILES.has(pathname.split("/").pop());
