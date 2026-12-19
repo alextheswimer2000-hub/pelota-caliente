@@ -1,4 +1,6 @@
-/* v59: precache de porra.html (shortcut del manifest: sin red abria
+/* v60: juegos/IA/comunidad (chat borrar propio+Escape, porra ranking
+   semana pasada, ruleta tras medianoche, Basket sin repeat, Fantasy
+   safe-area lateral, Carrera apaisado de poca altura). v59: precache de porra.html (shortcut del manifest: sin red abria
    la 404), precache y refrescos en segundo plano con prioridad baja
    (no compiten con datos/fotos de la primera pantalla), barra
    inferior sin tapar el pie con safe-area y pila de botones fijos
@@ -21,7 +23,7 @@
    comprobacion de sw.js nunca sale de la cache HTTP, asi la app
    instalada deja de quedarse dias en una version vieja (rejilla
    de portada y cabecera incluidas). */
-const CACHE_NAME = "pelota-caliente-v59";
+const CACHE_NAME = "pelota-caliente-v60";
 /* Precache minimo: solo la portada y lo imprescindible para abrirla sin red.
    El resto de paginas se guarda en cache al visitarlas (navegacion network-first),
    para no descargar juegos enteros en la primera visita desde el movil. */

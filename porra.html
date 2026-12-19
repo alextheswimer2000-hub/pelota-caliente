@@ -325,14 +325,14 @@ document.getElementById("fillRandom").addEventListener("click",()=>{
  });
  document.getElementById("saveAllStatus").textContent=filled?("🎲 Rellenados "+filled+" pronóstico"+(filled===1?"":"s")+" vacío"+(filled===1?"":"s")+". Revísalos y pulsa «Guardar todos»."):"No quedan tarjetas vacías por rellenar.";
 });
-let myUsername="",lastRankingRows=null;
+let myUsername="",lastRankingRows=null,rankingWeekLabel="esta semana";
 window.addEventListener("pelota:identidad",e=>{myUsername=String(e.detail?.username||"");if(lastRankingRows)paintRanking(lastRankingRows);});
 function paintRanking(data){
  const medals=["🥇","🥈","🥉"];
  const me=data.findIndex(r=>myUsername&&publicName(r.username)===myUsername);
  const sum=document.getElementById("myRankSummary");
  const myPos=me>=0?1+data.filter(r=>(Number(r.points)||0)>(Number(data[me].points)||0)).length:0;
- if(sum)sum.textContent=me>=0?("⭐ Vas "+myPos+"º con "+(Number(data[me].points)||0)+" puntos ("+(Number(data[me].exact)||0)+" exactos) esta semana."):(user?"Aún no puntúas esta semana: deja tus pronósticos y a por el ranking.":"");
+ if(sum)sum.textContent=me>=0?("⭐ "+(rankingWeekLabel==="esta semana"?"Vas ":"Quedaste ")+myPos+"º con "+(Number(data[me].points)||0)+" puntos ("+(Number(data[me].exact)||0)+" exactos) "+rankingWeekLabel+"."):(user?"Aún no puntúas "+rankingWeekLabel+": deja tus pronósticos y a por el ranking.":"");
  let pos=0,prevPts=null;
  document.getElementById("ranking").innerHTML=data.map((r,i)=>{
   const name=publicName(r.username),you=myUsername&&name===myUsername;
@@ -348,12 +348,24 @@ async function loadRanking(){
  if(token!==rankingToken)return;
  const box=document.getElementById("ranking");
  if(error){box.innerHTML='<p class="status">No se pudo cargar el ranking. <button type="button" class="save" id="rankingRetry" style="width:auto;padding:8px 14px">REINTENTAR</button></p>';document.getElementById("rankingRetry").addEventListener("click",loadRanking);return;}
- if(data&&data.length){lastRankingRows=data;paintRanking(data);}
- else{lastRankingRows=null;const sum=document.getElementById("myRankSummary");if(sum)sum.textContent="";box.innerHTML='<p class="status">Todavía nadie ha puntuado esta semana. Sé el primero.</p>';}
+ if(data&&data.length){rankingWeekLabel="esta semana";lastRankingRows=data;paintRanking(data);}
+ else{
+  /* Lunes sin puntos todavia: el ranking de la semana pasada con su
+     etiqueta, en vez de un hueco vacio que parece que nadie juega. */
+  const prev=new Date(weekStart()+"T12:00:00Z");prev.setUTCDate(prev.getUTCDate()-7);
+  const {data:prevData}=await db.rpc("porra_ranking",{p_week_start:prev.toISOString().slice(0,10)});
+  if(token!==rankingToken)return;
+  if(prevData&&prevData.length){rankingWeekLabel="la semana pasada";lastRankingRows=prevData;paintRanking(prevData);return;}
+  lastRankingRows=null;const sum=document.getElementById("myRankSummary");if(sum)sum.textContent="";box.innerHTML='<p class="status">Todavía nadie ha puntuado esta semana. Sé el primero.</p>';
+ }
 }
 document.getElementById("sharePorra").addEventListener("click",async()=>{
  const url=location.origin+location.pathname;
- const text="🎯 Te reto en la Porra Semanal de Pelota Caliente: resultado exacto 5 puntos, signo 3. ¿Me superas en el ranking?";
+ const me=lastRankingRows&&myUsername?lastRankingRows.findIndex(r=>publicName(r.username)===myUsername):-1;
+ const myPos=me>=0?1+lastRankingRows.filter(r=>(Number(r.points)||0)>(Number(lastRankingRows[me].points)||0)).length:0;
+ const text=me>=0
+  ?"🎯 Voy "+myPos+"º con "+(Number(lastRankingRows[me].points)||0)+" puntos "+rankingWeekLabel+" en la Porra Semanal de Pelota Caliente. ¿Me superas en el ranking?"
+  :"🎯 Te reto en la Porra Semanal de Pelota Caliente: resultado exacto 5 puntos, signo 3. ¿Me superas en el ranking?";
  try{
   if(navigator.share){await navigator.share({title:"Porra Semanal · Pelota Caliente",text,url});}
   else{await navigator.clipboard.writeText(text+" "+url);document.getElementById("shareStatus").textContent="✅ Reto copiado. Pégalo donde quieras.";}
