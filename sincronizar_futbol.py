@@ -4,7 +4,9 @@ El token solo se lee desde el entorno; nunca se escribe en los JSON.
 """
 import json
 import os
+import re
 import time
+import unicodedata
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -51,6 +53,138 @@ def conservar_tablas_anteriores(tables, previous):
     presentes = {row.get("codigo_competicion") for row in tables}
     return tables + [row for row in previous
                      if row.get("codigo_competicion") not in presentes]
+
+
+def _tokens_equipo(nombre):
+    texto = unicodedata.normalize(
+        "NFKD", str(nombre or "")).encode(
+        "ascii", "ignore").decode().lower()
+    return {p for p in re.findall(r"[a-z0-9]+", texto)
+            if p not in ("fc", "cf", "rcd", "rc", "ca", "cd", "ud", "sd",
+                         "club", "real", "de", "la", "el", "los", "las",
+                         "balompie", "futbol")}
+
+
+def _mismo_equipo(a, b):
+    ta, tb = _tokens_equipo(a), _tokens_equipo(b)
+    return bool(ta and tb and (ta <= tb or tb <= ta))
+
+
+def _fecha_partido(partido):
+    try:
+        return datetime.fromisoformat(
+            str(partido.get("fecha", "")).replace("Z", "+00:00"))
+    except (TypeError, ValueError):
+        return None
+
+
+# BDFutbol publica LaLiga y Segunda con la jornada entera el domingo a
+# las 11:00 UTC (12:00 peninsular): es una hora de jornada, no el
+# horario real. En LaLiga Football-Data sí trae día y hora reales, así
+# que el duplicado BDFutbol creaba partidos fantasma el domingo (el
+# 2026-12-20 salían Barça-Real Sociedad y Osasuna-Villarreal ya
+# jugados el 19, y Athletic-Betis antes de jugarse el 21). En Segunda
+# no hay otra fuente: se conserva el partido marcando la hora como no
+# confirmada para no inventar un horario.
+def ventana_marcadores(matches, extra, ahora):
+    """Ventana ligera [-14, +21] días sin duplicados entre fuentes.
+
+    Football-Data manda en LaLiga (día/hora reales); del duplicado
+    BDFutbol solo se heredan el estadio y, si Football-Data aún no
+    trae el resultado, los goles de un partido ya finalizado.
+    """
+    lo, hi = ahora - timedelta(days=14), ahora + timedelta(days=21)
+    fields = ["id", "competicion", "fecha", "estado", "local", "visitante",
+              "escudo_local", "escudo_visitante", "goles_local",
+              "goles_visitante", "jornada", "estadio", "fuente"]
+    # Relleno de escudos: la fuente española (BDFutbol) no trae escudos;
+    # se completan desde el catálogo Football-Data por nombre normalizado.
+    def norm(s):
+        t = unicodedata.normalize("NFKD", str(s or "")).encode(
+            "ascii", "ignore").decode().lower()
+        t = re.sub(r"\b(fc|cf|rcd|rc|ca|cd|ud|sd|club|balompie|futbol|"
+                   r"de|la|el|los|las)\b", " ", t)
+        return re.sub(r"[^a-z0-9]", "", t)
+
+    crests = {}
+    for m in matches:
+        for n, c in ((m.get("local"), m.get("escudo_local")),
+                     (m.get("visitante"), m.get("escudo_visitante"))):
+            if n and c:
+                crests.setdefault(norm(n), c)
+    for a, b in (("rayovallecano", "rayovallecanomadrid"),
+                 ("deportivoacoruna", "deportivocoruna"),
+                 ("betis", "realbetis"),
+                 ("espanyol", "espanyolbarcelona")):
+        if a not in crests and b in crests:
+            crests[a] = crests[b]
+
+    laliga = [m for m in matches
+              if m.get("codigo_competicion") == "PD"
+              or m.get("competicion") in ("Primera Division", "LaLiga")]
+    slim = {}
+    for es_extra, m in [(False, m) for m in matches] + \
+            [(True, m) for m in extra]:
+        kickoff = _fecha_partido(m)
+        if kickoff is None or not lo <= kickoff <= hi:
+            continue
+        fila = {f: m.get(f) for f in fields}
+        if es_extra:
+            if not fila.get("escudo_local"):
+                fila["escudo_local"] = crests.get(norm(m.get("local")))
+            if not fila.get("escudo_visitante"):
+                fila["escudo_visitante"] = crests.get(
+                    norm(m.get("visitante")))
+            if m.get("competicion") == "Spanish First Division" \
+                    or m.get("codigo_competicion") == "BDF_spain-1":
+                contraparte = None
+                for pd in laliga:
+                    fecha_pd = _fecha_partido(pd)
+                    if fecha_pd is None:
+                        continue
+                    if abs((fecha_pd - kickoff).days) <= 4 \
+                            and _mismo_equipo(m.get("local"),
+                                              pd.get("local")) \
+                            and _mismo_equipo(m.get("visitante"),
+                                              pd.get("visitante")):
+                        contraparte = pd
+                        break
+                if contraparte is not None:
+                    if not contraparte.get("estadio") and m.get("estadio"):
+                        contraparte["estadio"] = m["estadio"]
+                    if contraparte.get("goles_local") is None \
+                            and m.get("goles_local") is not None \
+                            and str(m.get("estado", "")).upper() \
+                            == "FINISHED":
+                        contraparte["goles_local"] = m["goles_local"]
+                        contraparte["goles_visitante"] = \
+                            m.get("goles_visitante")
+                        contraparte["estado"] = "FINISHED"
+                    continue
+            # Todo lo programado de BDFutbol a las 11:00 UTC es hora
+            # de jornada (Segunda y RFEF: 81/81 y 135/135 así el
+            # 2026-12-19; los finalizados sí traen hora real variada).
+            if str(m.get("estado", "")).upper() not in (
+                        "FINISHED", "AWARDED", "CANCELLED") \
+                    and kickoff.hour == 11 and kickoff.minute == 0 \
+                    and "cup" not in str(
+                        m.get("competicion", "")).lower():
+                fila["hora_confirmada"] = False
+        clave = str(m.get("id") or (m.get("fecha"), m.get("local"),
+                                    m.get("visitante")))
+        slim[clave] = fila
+    # El estadio heredado puede llegar tras pintar la fila PD.
+    for m in laliga:
+        fila = slim.get(str(m.get("id")))
+        if fila is not None and m.get("estadio") \
+                and not fila.get("estadio"):
+            fila["estadio"] = m["estadio"]
+        if fila is not None and fila.get("goles_local") is None \
+                and m.get("goles_local") is not None:
+            fila["goles_local"] = m["goles_local"]
+            fila["goles_visitante"] = m.get("goles_visitante")
+            fila["estado"] = m.get("estado")
+    return sorted(slim.values(), key=lambda x: x.get("fecha") or "")
 
 
 SESSION = requests.Session()
@@ -245,51 +379,23 @@ def main():
         json.dumps(upcoming_doc, ensure_ascii=False, separators=(",", ":")),
         encoding="utf-8",
     )
-    # Ventana ligera para marcadores: evita descargar la temporada completa (MB) en el móvil.
-    from datetime import timedelta as _td
-    _lo, _hi = now - _td(days=14), now + _td(days=21)
-    _fields = ["id", "competicion", "fecha", "estado", "local", "visitante",
-               "escudo_local", "escudo_visitante", "goles_local", "goles_visitante", "jornada",
-               "estadio", "fuente"]
-    _slim = {}
+    # Ventana ligera para marcadores: evita descargar la temporada
+    # completa (MB) en el móvil. ventana_marcadores deduplica el
+    # LaLiga de BDFutbol (domingo 12:00 de jornada) contra el de
+    # Football-Data (hora real) y marca la hora de Segunda como no
+    # confirmada en vez de inventarla.
     _extra = []
     _spanish = Path("datos_futbol_espanol.json")
     if _spanish.exists():
         try:
-            _extra = json.loads(_spanish.read_text(encoding="utf-8")).get("partidos", [])
+            _extra = json.loads(
+                _spanish.read_text(encoding="utf-8")).get("partidos", [])
         except (OSError, json.JSONDecodeError):
             _extra = []
-    # Relleno de escudos: la fuente española (BDFutbol) no trae escudos;
-    # se completan desde el catálogo Football-Data por nombre normalizado.
-    import re as _re, unicodedata as _ud
-    def _norm(_s):
-        _t = _ud.normalize("NFKD", str(_s or "")).encode("ascii", "ignore").decode().lower()
-        _t = _re.sub(r"\b(fc|cf|rcd|rc|ca|cd|ud|sd|club|balompie|futbol|de|la|el|los|las)\b", " ", _t)
-        return _re.sub(r"[^a-z0-9]", "", _t)
-    _crests = {}
-    for _m in matches:
-        for _n, _c in ((_m.get("local"), _m.get("escudo_local")), (_m.get("visitante"), _m.get("escudo_visitante"))):
-            if _n and _c:
-                _crests.setdefault(_norm(_n), _c)
-    for _a, _b in (("rayovallecano", "rayovallecanomadrid"), ("deportivoacoruna", "deportivocoruna"),
-                   ("betis", "realbetis"), ("espanyol", "espanyolbarcelona")):
-        if _a not in _crests and _b in _crests:
-            _crests[_a] = _crests[_b]
-    for _m in _extra:
-        if not _m.get("escudo_local"):
-            _m["escudo_local"] = _crests.get(_norm(_m.get("local")))
-        if not _m.get("escudo_visitante"):
-            _m["escudo_visitante"] = _crests.get(_norm(_m.get("visitante")))
-    for _m in matches + _extra:
-        try:
-            _k = datetime.fromisoformat(str(_m.get("fecha", "")).replace("Z", "+00:00"))
-        except (TypeError, ValueError):
-            continue
-        if _lo <= _k <= _hi:
-            _slim[str(_m.get("id") or (_m.get("fecha"), _m.get("local"), _m.get("visitante")))] = {f: _m.get(f) for f in _fields}
     Path("datos_marcadores.json").write_text(
-        json.dumps({"ultima_actualizacion": updated, "ventana_dias": [-14, 21],
-                    "partidos": sorted(_slim.values(), key=lambda x: x.get("fecha") or "")},
+        json.dumps({"ultima_actualizacion": updated,
+                    "ventana_dias": [-14, 21],
+                    "partidos": ventana_marcadores(matches, _extra, now)},
                    ensure_ascii=False, separators=(",", ":")),
         encoding="utf-8",
     )

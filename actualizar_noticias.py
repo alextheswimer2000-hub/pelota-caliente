@@ -53,7 +53,7 @@ FUENTES = [
     {"medio":"AS · NBA","url":"https://news.google.com/rss/search?q=site%3Aas.com%2Fbaloncesto%2Fnba&hl=es&gl=ES&ceid=ES%3Aes","categoria":"nba"},
     {"medio":"MARCA · NBA","url":"https://news.google.com/rss/search?q=site%3Amarca.com%2Fbaloncesto%2Fnba&hl=es&gl=ES&ceid=ES%3Aes","categoria":"nba"},
     {"medio":"Mundo Deportivo · NBA","url":"https://news.google.com/rss/search?q=site%3Amundodeportivo.com%2Fbaloncesto%2Fnba&hl=es&gl=ES&ceid=ES%3Aes","categoria":"nba"},
-    {"medio":"ESPN · NBA","url":"https://news.google.com/rss/search?q=site%3Aespn.com%2Fnba&hl=en-US&gl=US&ceid=US%3Aen","categoria":"nba"},
+    {"medio":"ESPN · NBA","idioma":"en","url":"https://news.google.com/rss/search?q=site%3Aespn.com%2Fnba&hl=en-US&gl=US&ceid=US%3Aen","categoria":"nba"},
     {"medio":"ACB · Liga Endesa","url":"https://news.google.com/rss/search?q=site%3Aacb.com&hl=es&gl=ES&ceid=ES%3Aes","categoria":"acb"},
     {"medio":"MARCA · ACB","url":"https://news.google.com/rss/search?q=site%3Amarca.com%2Fbaloncesto%2Facb&hl=es&gl=ES&ceid=ES%3Aes","categoria":"acb"},
     {"medio":"AS · ACB","url":"https://news.google.com/rss/search?q=site%3Aas.com%2Fbaloncesto%2Facb&hl=es&gl=ES&ceid=ES%3Aes","categoria":"acb"},
@@ -292,7 +292,16 @@ def motivo_no_resumible(enlace, titulo):
     if "news.google." in enlace or "youtube." in enlace or "youtu.be" in enlace:
         return "enlace_indirecto"
     if any(x in enlace for x in ("/videos/", "/video/", "/galeria", "/fotos/",
-                                 "/watch/", "/multimedia/")):
+                                 "/watch/", "/multimedia/", "/fotorrelato",
+                                 "/fotogaleria", "/galerias/")):
+        return "video_o_galeria"
+    # «Las imágenes del Osasuna-Villarreal» (MD) y el fotorrelato de AS
+    # gastaban cuota IA y salían sin_texto el 2026-12-19: son galerías
+    # aunque el titular no diga «mejores fotos».
+    if titulo.lstrip().startswith(("las imágenes del", "las imágenes de",
+                                   "las imagenes del", "las imagenes de",
+                                   "las fotos del", "las fotos de",
+                                   "el fotorrelato", "fotorrelato")):
         return "video_o_galeria"
     if any(x in enlace for x in ("/estadisticas", "/resultados", "/clasificacion", "/calendario", "/home/")):
         return "pagina_de_datos"
