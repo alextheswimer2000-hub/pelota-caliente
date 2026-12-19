@@ -85,10 +85,13 @@ class CacheGoogleCompactaTests(unittest.TestCase):
         self.assertEqual(
             len(datos["enlaces_resueltos_google"]),
             len(json.loads(antes)["enlaces_resueltos_google"]))
-        # ...y el archivo que baja el navegador encoge de verdad.
-        self.assertLess(len(despues), len(antes) * 0.6)
-        self.assertLess(len(gzip.compress(despues)),
-                        len(gzip.compress(antes)) * 0.4)
+        # ...y el publicado ya viene compacto (2026-12-19: claves hash
+        # de 16 hex; compactar de nuevo ya no encoge el archivo, que
+        # era lo que este test medía cuando la caché era histórica).
+        for clave in datos["enlaces_resueltos_google"]:
+            self.assertRegex(clave, r"^[0-9a-f]{16}$")
+        self.assertLessEqual(len(despues), len(antes) + 1024)
+        self.assertLess(len(antes), 220_000)
 
 
 if __name__ == "__main__":

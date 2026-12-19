@@ -188,7 +188,7 @@ function card(m){
  if(isPastUnresolved(m)){pill.className="pill stale";pill.textContent="SIN ACT."}
  else if(isLive(m)){pill.className="pill live";pill.textContent=state(m)}
  else if(isDone(m)){pill.className="pill fin";pill.textContent="FIN"}
- else{pill.className="pill time";pill.textContent=fmtTime(getDate(m))}
+ else if(m.hora_confirmada===false){pill.className="pill time";pill.textContent="HORA POR CONFIRMAR";pill.title="La fuente publica la jornada sin horario confirmado; no se inventa una hora"}else{pill.className="pill time";pill.textContent=fmtTime(getDate(m))}
  kickoff.append(pill);
  const tv=tvOf(m);if(tv){const chip=document.createElement("span");chip.className="tv-chip";chip.textContent="📺 "+tv;chip.title="Televisión: "+tv;kickoff.append(chip)}
  const hs=getHomeScore(m),as=getAwayScore(m);
@@ -289,7 +289,7 @@ async function openMatchDetail(m){
  const back=$("pcMatchBackdrop"),sheet=$("pcMatchSheet");
  const home=getHome(m),away=getAway(m),hs=getHomeScore(m),as=getAwayScore(m);
  const date=new Date(getDate(m));
- const dateText=Number.isNaN(date.getTime())?"":date.toLocaleString("es-ES",{weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Madrid"});
+ const dateText=Number.isNaN(date.getTime())?"":m.hora_confirmada===false?date.toLocaleString("es-ES",{weekday:"long",day:"numeric",month:"long",timeZone:"Europe/Madrid"})+" · hora por confirmar":date.toLocaleString("es-ES",{weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Madrid"});
  sheet.replaceChildren();
  const close=document.createElement("button");close.className="pc-md-close";close.textContent="✕";close.setAttribute("aria-label","Cerrar ficha");
  close.addEventListener("click",()=>back.classList.remove("open"));
@@ -432,7 +432,7 @@ const matchQuality=m=>(getHomeLogo(m)?2:0)+(getAwayLogo(m)?2:0)+(/^\d+$/.test(St
 function dedupeMatches(list){
  const out=[];
  list.forEach(m=>{
-  const i=out.findIndex(x=>canonicalLeague(getLeague(x))===canonicalLeague(getLeague(m))&&sameTeam(getHome(x),getHome(m))&&sameTeam(getAway(x),getAway(m)));
+  const i=out.findIndex(x=>canonicalLeague(getLeague(x))===canonicalLeague(getLeague(m))&&sameTeam(getHome(x),getHome(m))&&sameTeam(getAway(x),getAway(m))&&Math.abs((Date.parse(getDate(x))||0)-(Date.parse(getDate(m))||0))<=4*24*3600*1000);
   if(i<0)out.push(m);else if(matchQuality(m)>matchQuality(out[i]))out[i]=m;
  });
  return out;

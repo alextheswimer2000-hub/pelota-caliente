@@ -731,7 +731,13 @@ def motivo_no_resumible(noticia):
     if "news.google." in enlace or "youtube." in enlace or "youtu.be" in enlace:
         return "enlace_indirecto"
     if any(p in enlace for p in ("/videos/", "/video/", "/galeria", "/fotos/",
-                                 "/watch/", "/multimedia/")):
+                                 "/watch/", "/multimedia/", "/fotorrelato",
+                                 "/fotogaleria", "/galerias/")):
+        return "video_o_galeria"
+    if titulo.lstrip().startswith(("las imágenes del", "las imágenes de",
+                                   "las imagenes del", "las imagenes de",
+                                   "las fotos del", "las fotos de",
+                                   "el fotorrelato", "fotorrelato")):
         return "video_o_galeria"
     if any(p in enlace for p in ("/estadisticas", "/resultados", "/clasificacion", "/calendario", "/home/")):
         return "pagina_de_datos"
