@@ -310,7 +310,10 @@ function agendaFor(question: string, matches: Match[]) {
     : /\bayer\b/.test(q) ? -1 : /\bmanana\b/.test(q) ? 1 : /\bhoy\b/.test(q) ? 0 : null;
   const today = madridDay(new Date());
   const blocks: string[] = [];
-  const offsets = offset !== null ? [offset] : [0, 1];
+  // "¿Quién ganó?" / "resultado del Madrid" sin día: ayer y hoy, que es
+  // donde está el resultado; hoy+mañana dejaba al modelo sin el dato.
+  const resultIntent = /\b(resultado|resultados|gano|perdio|empato|ultimo partido|como quedo|como quedo el|marcador final)\b/.test(q);
+  const offsets = offset !== null ? [offset] : resultIntent ? [-1, 0] : [0, 1];
   for (const off of offsets) {
     const day = dayOffset(today, off);
     let dayMatches = matches.filter((m) => m.day === day);
@@ -363,17 +366,23 @@ function contextFor(question: string, docs: Doc[], skip: Set<string>) {
 // Respuestas frecuentes (los chips del widget se repiten mucho): sin
 // historial y 5 min de vida, en memoria del isolate. No gastan modelo
 // ni cuota; los datos que citan tienen como mucho esos 5 min.
-const answerCache = new Map<string, { at: number; answer: string }>();
+const answerCache = new Map<string, { at: number; ttl: number; answer: string }>();
 function cacheGet(key: string) {
   const hit = answerCache.get(key);
   if (!hit) return null;
-  if (Date.now() - hit.at > 5 * 60 * 1000) { answerCache.delete(key); return null; }
+  if (Date.now() - hit.at > hit.ttl) { answerCache.delete(key); return null; }
   return hit.answer;
 }
-function cachePut(key: string, answer: string) {
+function cachePut(key: string, answer: string, ttl = 5 * 60 * 1000) {
   if (answerCache.size > 120) answerCache.clear();
-  answerCache.set(key, { at: Date.now(), answer });
+  answerCache.set(key, { at: Date.now(), ttl, answer });
 }
+// Lo que cambia en minutos (directo, marcadores, agenda de hoy) no puede
+// vivir 5 min en caché: un gol dejaría la respuesta mintiendo. Esas
+// preguntas se cachean 45 s; el resto, 5 min como antes.
+const timeSensitive = (question: string) =>
+  /\b(en directo|directo|ahora|jugando|en juego|marcador|resultado|resultados|gano|perdio|empato|hoy|manana|ayer|clasificacion|lider|como va|quien va)\b/
+    .test(padded(question));
 
 Deno.serve(async (req: Request) => {
   const origin = req.headers.get("origin");
@@ -414,7 +423,10 @@ Deno.serve(async (req: Request) => {
   // Antiabuso: 20 preguntas/hora por IP y 400/hora global (RPC ya existente).
   // Sin cliente admin no se puede limitar: se cierra, no se abre.
   const wantStream = body?.stream === true;
-  const cacheKey = history.length ? "" : norm(question).replace(/[^a-z0-9]+/g, " ").trim();
+  // La página entra en la clave: "consejo para mi Fantasy" no es la
+  // misma respuesta desde porra.html que desde fantasy.html.
+  const cacheKey = history.length ? "" : page + "|" + norm(question).replace(/[^a-z0-9]+/g, " ").trim();
+  const cacheTtl = timeSensitive(question) ? 45 * 1000 : 5 * 60 * 1000;
   const cached = cacheKey ? cacheGet(cacheKey) : null;
   if (cached) {
     if (!wantStream) return reply({ answer: cached, configured: true, model: MODEL, cached: true }, 200, origin);
@@ -496,7 +508,7 @@ Deno.serve(async (req: Request) => {
       const enc = new TextEncoder();
       const dec = new TextDecoder();
       const reader = upstream.body.getReader();
-      let buf = "", full = "";
+      let buf = "", full = "", completed = false;
       // Bomba continua en start(): con pull() el flujo se atascaba a
       // mitad de respuesta (backpressure del runtime).
       const stream = new ReadableStream({
@@ -504,7 +516,7 @@ Deno.serve(async (req: Request) => {
           try {
             for (;;) {
               const { done, value } = await reader.read();
-              if (done) break;
+              if (done) { completed = true; break; }
               buf += dec.decode(value, { stream: true });
               const lines = buf.split("\n");
               buf = lines.pop() ?? "";
@@ -525,7 +537,9 @@ Deno.serve(async (req: Request) => {
           } catch (e) {
             console.error("Agente IA stream", e instanceof Error ? e.message : e);
           }
-          if (cacheKey && full.trim()) cachePut(cacheKey, full.trim());
+          // Solo se cachea la respuesta entera: una cortada a mitad por
+          // un error de red no debe servirse 5 min como si fuera buena.
+          if (cacheKey && completed && full.trim()) cachePut(cacheKey, full.trim(), cacheTtl);
           try {
             controller.enqueue(enc.encode(`data: ${JSON.stringify({ done: true, model: MODEL })}\n\n`));
             controller.close();
@@ -546,7 +560,7 @@ Deno.serve(async (req: Request) => {
     let answer = typeof result.response === "string" ? result.response : "";
     if (!answer) answer = result.choices?.[0]?.message?.content ?? "";
     if (!answer.trim()) return reply({ error: "El agente no ha podido responder ahora." }, 502, origin);
-    if (cacheKey) cachePut(cacheKey, answer.trim());
+    if (cacheKey) cachePut(cacheKey, answer.trim(), cacheTtl);
     return reply({ answer: answer.trim(), configured: true, model: MODEL }, 200, origin);
   } catch (e) {
     console.error("Agente IA fallo", e instanceof Error ? e.message : e);

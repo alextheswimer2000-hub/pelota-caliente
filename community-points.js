@@ -18,7 +18,7 @@
  function boot(){
   if(!window.supabase?.createClient)return;
   const client=window.__pcSupabaseClient||(window.__pcSupabaseClient=window.supabase.createClient(URL,KEY));
-  let userId=null,lastActivity=Date.now(),busy=false;
+  let userId=null,lastActivity=Date.now(),busy=false,pendingRefresh=false;
   const byId=id=>document.getElementById(id);
   const paint=points=>{const el=byId("account-user-points");if(el)el.textContent=Number(points||0)+" PUNTOS";};
   function renderProgress(data={}){
@@ -46,11 +46,13 @@
    if(weeklyProgress){weeklyProgress.setAttribute("aria-valuemax",String(goal));weeklyProgress.setAttribute("aria-valuenow",String(Math.min(goal,weekly)));}
    const daily=Math.max(0,Number(data.daily_points)||0),dailyLimit=Math.max(1,Number(data.daily_limit)||20),remaining=Math.max(0,Number(data.seconds_to_next_point)||0);
    const dailyNote=byId("community-daily-note");
-   if(dailyNote)dailyNote.textContent=daily>=dailyLimit?"¡Límite diario alcanzado! Vuelve mañana para seguir sumando.":"Hoy: "+daily+" / "+dailyLimit+" puntos · "+Math.ceil(remaining/60)+" min aprox. para el siguiente punto.";
+   if(dailyNote)dailyNote.textContent=daily>=dailyLimit?"¡Límite diario alcanzado! Vuelve mañana para seguir sumando.":"Hoy: "+daily+" / "+dailyLimit+" puntos"+(remaining>0?" · "+Math.ceil(remaining/60)+" min aprox. para el siguiente punto.":" · sigue navegando para el siguiente punto.");
    paint(points);
   }
-  const heartbeat=async()=>{
-   if(!userId||busy||document.visibilityState!=="visible"||Date.now()-lastActivity>120000)return;
+  const heartbeat=async(force=false)=>{
+   if(!userId||document.visibilityState!=="visible")return;
+   if(busy){if(force)pendingRefresh=true;return;}
+   if(!force&&Date.now()-lastActivity>120000)return;
    busy=true;
    try{
     const {data,error}=await client.rpc("heartbeat_user_points");
@@ -61,9 +63,11 @@
      if(el){el.textContent="+"+data.awarded+" · "+data.points+" PUNTOS";el.classList.remove("point-earned");void el.offsetWidth;el.classList.add("point-earned");window.setTimeout(()=>paint(data.points),2200);}
     }
    }catch(error){console.warn("Puntos de comunidad:",error.message)}
-   finally{busy=false;}
+   finally{busy=false;if(pendingRefresh){pendingRefresh=false;heartbeat(true);}}
   };
-  window.__pcRefreshPoints=()=>{if(userId)heartbeat();};
+  /* Tras ruleta/check-in el monedero se refresca ya, aunque el último
+     toque fuera hace más de 2 min o hubiera un heartbeat en curso. */
+  window.__pcRefreshPoints=()=>{if(userId)heartbeat(true);};
   window.addEventListener("pelota:refresh-points",()=>window.__pcRefreshPoints?.());
   ["pointerdown","keydown","scroll","touchstart"].forEach(name=>document.addEventListener(name,()=>{lastActivity=Date.now();},{passive:true}));
   document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")lastActivity=Date.now();});

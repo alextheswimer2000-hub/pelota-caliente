@@ -348,7 +348,7 @@ button{touch-action:manipulation}
 </div>
 <div class="private-leagues-heading"><h2>🔒 Ligas privadas</h2><p class="sub">Crea una competición con tus amigos o entra con un código. Cada liga pertenece a una competición concreta.</p></div>
 <div class="auth" style="grid-template-columns:1fr auto;margin-bottom:10px"><div class="field"><label for="leagueName">Nombre de tu liga</label><input id="leagueName" maxlength="40" placeholder="La liga de los colegas"></div><button class="btn" id="createLeague">Crear liga privada</button></div>
-<div class="auth" style="grid-template-columns:1fr auto"><div class="field"><label for="inviteCode">Código de invitación</label><input id="inviteCode" maxlength="20" placeholder="Pega aquí el código"></div><button class="btn secondary" id="joinLeague">Unirme a una liga</button></div>
+<div class="auth" style="grid-template-columns:1fr auto"><div class="field"><label for="inviteCode">Código de invitación</label><input id="inviteCode" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Pega aquí el código"></div><button class="btn secondary" id="joinLeague">Unirme a una liga</button></div>
 <div id="myLeagues" class="market" style="margin-top:14px"><div class="empty">Inicia sesión para gestionar tus ligas.</div></div>
 <div id="leagueStandings" style="margin-top:12px"></div><div class="toast" id="leagueMsg" aria-live="polite"></div>
 </section>
@@ -522,31 +522,40 @@ async function joinPublicLeague(){
  if(requestToken!==competitionLoadToken||team?.id!==teamId||competition!==competitionSlug)return;
  await loadStandings(data.league_id,data.league_name||"Liga Global");
 }
+let leagueBusy=false;
 async function createLeague(){
+ if(leagueBusy)return;
  if(!session){$("leagueMsg").textContent="Inicia sesión para crear una liga.";return}if(!team){$("leagueMsg").textContent="Selecciona una competición para crear tu liga.";return}
  const requestToken=competitionLoadToken,teamId=team.id,competitionSlug=competition;
  const name=$("leagueName").value.trim();
  if(name.length<3){$("leagueMsg").textContent="El nombre debe tener al menos 3 caracteres.";return}
+ leagueBusy=true;$("createLeague").disabled=true;$("joinLeague").disabled=true;
+ try{
  $("leagueMsg").textContent="Creando liga…";
  const {data,error}=await db.rpc("create_fantasy_league",{p_team_id:teamId,p_name:name,p_is_public:false});
  if(requestToken!==competitionLoadToken||team?.id!==teamId||competition!==competitionSlug)return;
- if(error){$("leagueMsg").textContent="No se pudo crear: "+error.message;return}
+ if(error){$("leagueMsg").textContent="No se pudo crear la liga. Comprueba tu conexión e inténtalo otra vez.";return}
  $("leagueName").value="";
  $("leagueMsg").textContent="¡Liga creada! Código de invitación: "+(data.invite_code||"");
  await loadLeagues();
+ }finally{leagueBusy=false;$("createLeague").disabled=false;$("joinLeague").disabled=false;}
 }
 async function joinLeague(){
+ if(leagueBusy)return;
  if(!session){$("leagueMsg").textContent="Inicia sesión para unirte a una liga.";return}if(!team){$("leagueMsg").textContent="Selecciona una competición para unirte a una liga.";return}
  const requestToken=competitionLoadToken,teamId=team.id,competitionSlug=competition;
  const code=$("inviteCode").value.trim().toUpperCase();
  if(!code){$("leagueMsg").textContent="Introduce un código de invitación.";return}
+ leagueBusy=true;$("createLeague").disabled=true;$("joinLeague").disabled=true;
+ try{
  $("leagueMsg").textContent="Comprobando invitación…";
  const {data,error}=await db.rpc("join_fantasy_league",{p_invite_code:code,p_team_id:teamId});
  if(requestToken!==competitionLoadToken||team?.id!==teamId||competition!==competitionSlug)return;
- if(error){$("leagueMsg").textContent="No se pudo entrar: "+error.message;return}
+ if(error){$("leagueMsg").textContent="No se pudo entrar: revisa el código de invitación e inténtalo otra vez.";return}
  $("inviteCode").value="";
  $("leagueMsg").textContent="¡Te has unido a "+(data.league_name||"la liga")+"!";
  await loadLeagues();
+ }finally{leagueBusy=false;$("createLeague").disabled=false;$("joinLeague").disabled=false;}
 }
 async function loadStandings(leagueId,leagueName){
  const box=$("leagueStandings"),requestToken=competitionLoadToken,standingsRequest=++standingsLoadToken,teamId=team?.id,competitionSlug=competition;
@@ -638,7 +647,7 @@ async function sellPlayer(playerId){
   }catch(refreshError){message("No se pudo verificar la venta en el servidor. No repitas la operación todavía; recarga tu equipo cuando vuelva la conexión.");}
  }finally{busyTransfers.delete(key)}
 }
-$("formationSelect").addEventListener("change",()=>{renderSquad();const tag=$("formationSelect").value;const label=$("pitchFormationLabel");if(label)label.textContent="ESQUEMA "+tag;saveTeamSettings()});$("tacticStyle").addEventListener("change",saveTactics);$("tacticIntensity").addEventListener("change",saveTactics);$("captainSelect").addEventListener("change",saveCaptain);let marketSearchTimer=null;$("marketSearch").addEventListener("input",()=>{clearTimeout(marketSearchTimer);marketSearchTimer=setTimeout(renderMarket,120)});$("positionFilter").addEventListener("change",renderMarket);$("marketSort").addEventListener("change",renderMarket);$("marketQuickFilters").addEventListener("click",e=>{const button=e.target.closest("[data-market-position]");if(!button)return;$("positionFilter").value=button.dataset.marketPosition;renderMarket()});$("clearMarketFilters").addEventListener("click",()=>{$("marketSearch").value="";$("positionFilter").value="";$("marketSort").value="featured";renderMarket();$("marketSearch").focus()});$("saveTeamName").addEventListener("click",async()=>{if(!team)return;const name=$("teamNameInput").value.trim();if(name.length<3){message("El nombre debe tener al menos 3 caracteres.");return}const {error}=await db.from("fantasy_teams").update({team_name:name}).eq("id",team.id);if(error){message("No se pudo guardar: "+error.message);return}team.team_name=name;message("Nombre de equipo actualizado.")});$("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-league]");if(!b)return;competition=b.dataset.league;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));team=null;marketRows=[];rosterRows=[];renderAll();if(session)loadCompetition()});
+$("formationSelect").addEventListener("change",()=>{renderSquad();const tag=$("formationSelect").value;const label=$("pitchFormationLabel");if(label)label.textContent="ESQUEMA "+tag;saveTeamSettings()});$("tacticStyle").addEventListener("change",saveTactics);$("tacticIntensity").addEventListener("change",saveTactics);$("captainSelect").addEventListener("change",saveCaptain);let marketSearchTimer=null;$("marketSearch").addEventListener("input",()=>{clearTimeout(marketSearchTimer);marketSearchTimer=setTimeout(renderMarket,120)});$("positionFilter").addEventListener("change",renderMarket);$("marketSort").addEventListener("change",renderMarket);$("marketQuickFilters").addEventListener("click",e=>{const button=e.target.closest("[data-market-position]");if(!button)return;$("positionFilter").value=button.dataset.marketPosition;renderMarket()});$("clearMarketFilters").addEventListener("click",()=>{$("marketSearch").value="";$("positionFilter").value="";$("marketSort").value="featured";renderMarket();$("marketSearch").focus()});$("saveTeamName").addEventListener("click",async()=>{if(!team||$("saveTeamName").disabled)return;const name=$("teamNameInput").value.trim();if(name.length<3){message("El nombre debe tener al menos 3 caracteres.");return}$("saveTeamName").disabled=true;try{const {error}=await db.from("fantasy_teams").update({team_name:name}).eq("id",team.id);if(error){message("No se pudo guardar el nombre. Inténtalo otra vez.");return}team.team_name=name;message("Nombre de equipo actualizado.")}finally{$("saveTeamName").disabled=false;}});$("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-league]");if(!b)return;competition=b.dataset.league;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));team=null;marketRows=[];rosterRows=[];renderAll();if(session)loadCompetition()});
 
 // Equipo aleatorio y cuenta atrás: dentro del closure principal para compartir
 // team, rosterRows, db, competition, message, money y loadCompetition.
