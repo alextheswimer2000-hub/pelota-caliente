@@ -1,5 +1,16 @@
 #!/usr/bin/env python3
-"""Importa plantillas de Primera RFEF desde API-Football (plan gratuito)."""
+"""Importa plantillas y máximos de Primera RFEF desde API-Football.
+
+Estado 2026-12-19: sin filas en Supabase (0 clubes/jugadores de
+primera-rfef). La documentación del proyecto indica que el secreto
+API_FOOTBALL_API_KEY no estaba configurado y el plan gratuito de
+API-Football no cubre la temporada en curso (solo temporadas
+pasadas), así que este importador no es hoy una fuente real de
+escudos/stats 2026-27. La fuente activa es BDFutbol
+(sincronizar_bdfutbol.py). Si se configura una clave con acceso a la
+temporada, este script importa escudos (team.logo), plantillas y
+stats de máximos goleadores/asistentes a career_player_season_stats.
+"""
 from __future__ import annotations
 import os
 import time
@@ -81,7 +92,7 @@ def main()->None:
     # Presupuesto del plan gratuito: 100 llamadas/día. Contamos la consulta
     # de ligas, una consulta de equipos por grupo y una plantilla por club.
     # Así permitimos importar los cinco grupos completos (sin cortar equipos).
-    estimated_requests = 1 + len(groups) + len(team_records)
+    estimated_requests = 1 + len(groups) + len(team_records) + 2 * len(groups)
     daily_limit = int(os.getenv("API_FOOTBALL_DAILY_LIMIT", "100"))
     if estimated_requests > daily_limit:
         raise RuntimeError(
@@ -118,7 +129,7 @@ def main()->None:
     links=[];players_by_id={}
     for i,item in enumerate(team_records,1):
         team=item["team"];team_id=str(team["id"]);club_id=club_map[team_id]
-        links.append({"club_id":club_id,"competition_slug":"primera-rfef","season":f"{SEASON}/{SEASON+1}",
+        links.append({"club_id":club_id,"competition_slug":"primera-rfef","season":f"{SEASON}-{str(SEASON + 1)[-2:]}",
             "group_name":item["group"]})
         payload=api_get("/players/squads",{"team":team_id})
         squad=next((x.get("players",[]) for x in payload if str(x.get("team",{}).get("id"))==team_id),[])
@@ -145,11 +156,73 @@ def main()->None:
         resolved.extend(sb("career_players","GET",{"select":"id,provider_player_id","provider":"eq.api-football",
             "provider_player_id":"in.("+",".join(player_keys[start:start+100])+")"}) or [])
     id_map={x["provider_player_id"]:x["id"] for x in resolved}
-    player_links=[{"player_id":id_map[pid],"competition_slug":"primera-rfef","season":f"{SEASON}/{SEASON+1}"}
+    player_links=[{"player_id":id_map[pid],"competition_slug":"primera-rfef","season":f"{SEASON}-{str(SEASON + 1)[-2:]}"}
         for pid in player_keys if pid in id_map]
     for batch in batches(player_links):
         sb("career_player_competitions","POST",{"on_conflict":"player_id,competition_slug,season"},batch,
             "resolution=merge-duplicates,return=minimal")
+    # Stats reales de máximos (2 llamadas por grupo): goles, asistencias,
+    # partidos, minutos y tarjetas a career_player_season_stats. Cobertura
+    # parcial (rankings), no plantilla completa con stats de todos.
+    season_label = f"{SEASON}-{str(SEASON + 1)[-2:]}"
+    stats_by_player = {}
+    for group in groups:
+        for endpoint in ("/players/topscorers", "/players/topassists"):
+            try:
+                rows = api_get(endpoint, {"league": group["id"], "season": SEASON})
+            except Exception as exc:
+                print(f"AVISO {endpoint} grupo {group['id']}: {exc}")
+                continue
+            for row in rows if isinstance(rows, list) else []:
+                player = row.get("player") or {}
+                pid = player.get("id")
+                if pid is None:
+                    continue
+                for stat in row.get("statistics") or []:
+                    if str((stat.get("league") or {}).get("id")) not in (group["id"], "None"):
+                        continue
+                    games = stat.get("games") or {}
+                    goals = stat.get("goals") or {}
+                    cards = stat.get("cards") or {}
+                    shots = stat.get("shots") or {}
+                    entry = stats_by_player.setdefault(str(pid), {"raw": {}})
+                    for field, value in (("appearances", games.get("appearences") or games.get("appearances")),
+                                         ("minutes", games.get("minutes")),
+                                         ("goals", goals.get("total")),
+                                         ("assists", goals.get("assists"))):
+                        if value is not None:
+                            entry[field] = value
+                    if cards.get("yellow") is not None:
+                        entry["raw"]["yellow_cards"] = cards["yellow"]
+                    if cards.get("red") is not None:
+                        entry["raw"]["red_cards"] = cards["red"]
+                    if shots.get("total") is not None:
+                        entry["raw"]["total_shots"] = shots["total"]
+                    if shots.get("on") is not None:
+                        entry["raw"]["shots_on_target"] = shots["on"]
+                    rating = games.get("rating")
+                    if rating is not None:
+                        try:
+                            entry["average_rating"] = float(rating)
+                        except (TypeError, ValueError):
+                            pass
+    stat_rows = []
+    for pid, entry in stats_by_player.items():
+        if pid not in id_map:
+            continue
+        stat_rows.append({"player_id": id_map[pid], "competition_slug": "primera-rfef",
+                          "season": season_label, "appearances": entry.get("appearances"),
+                          "minutes": entry.get("minutes"), "goals": entry.get("goals"),
+                          "assists": entry.get("assists"),
+                          "average_rating": entry.get("average_rating"),
+                          "raw_totals": entry["raw"],
+                          "source": "API-Football · topscorers/topassists (cobertura parcial)",
+                          "source_updated_at": datetime.now(timezone.utc).isoformat()})
+    for batch in batches(stat_rows):
+        sb("career_player_season_stats", "POST",
+           {"on_conflict": "player_id,competition_slug,season"}, batch,
+           "resolution=merge-duplicates,return=minimal")
+    print(f"Stats de máximos Primera RFEF publicadas: {len(stat_rows)} jugadores.")
     print(f"IMPORTACIÓN RFEF COMPLETADA: {len(team_records)} clubes; {len(player_rows)} jugadores; {len(groups)} grupos.")
     print("Edades guardadas cuando las proporciona la API. Medias y derechos de imágenes siguen pendientes de verificación.")
 
