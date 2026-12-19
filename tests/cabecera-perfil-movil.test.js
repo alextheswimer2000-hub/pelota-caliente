@@ -1,0 +1,52 @@
+/* Cabecera de perfil compacta en todas las páginas y juegos.
+   Ejecutar: node tests/cabecera-perfil-movil.test.js */
+const fs = require("fs");
+const assert = require("assert");
+const read = (name) => fs.readFileSync(name, "utf8");
+const pages = fs.readdirSync(".").filter((f) => f.endsWith(".html"));
+
+/* Todas las páginas (menos la 404, sin cabecera) cargan cuenta.js una vez:
+   es quien inyecta/pinta el chip de perfil en la cabecera. */
+for (const page of pages) {
+  const html = read(page);
+  assert.strictEqual(
+    html.split("cuenta.js").length - 1,
+    page === "404.html" ? 0 : 1,
+    page + " carga cuenta.js exactamente una vez");
+}
+
+/* Juegos con chip propio en cabecera o panel. */
+for (const page of ["juegos.html", "porra.html", "basket-arena.html", "modo-carrera.html", "fantasy.html"])
+  assert(read(page).includes("data-pc-identity"), page + " con chip de identidad");
+
+const cuenta = read("cuenta.js");
+/* Inyección en cabecera cuando la página no trae chip (Fantasy, marcadores…). */
+assert(cuenta.includes("ensureHeaderChip"), "cuenta inyecta el chip en la cabecera");
+assert(cuenta.includes('document.getElementById("account-open")'),
+  "la portada conserva su botón de cuenta como chip");
+/* Username elegido validado: nunca el correo. */
+assert(cuenta.includes("!USERNAME_RE.test(String(username).trim())"),
+  "username de profiles validado antes de pintarlo");
+assert(!cuenta.includes("user.email"), "cuenta nunca pinta el correo");
+/* Escudos favoritos junto al nombre y puntos debajo. */
+assert(cuenta.includes("favorite_team_ids,favorite_team_id"), "lee los favoritos de profiles");
+assert(cuenta.includes('.from("career_clubs")'), "escudos desde career_clubs");
+assert(cuenta.includes("pc-id-crests") && cuenta.includes("pc-id-balance"),
+  "chip con escudos y saldo");
+assert(cuenta.indexOf("row.append(name, crests)") < cuenta.indexOf("meta.append(row, balance)"),
+  "nombre+escudos arriba, puntos debajo");
+/* Compacto en móvil y logo visible: chip acotado, cabecera sin salto. */
+assert(cuenta.includes("@media(max-width:720px)"), "reglas móviles de cabecera");
+assert(cuenta.includes("max-width:47vw"), "chip móvil acotado, no tapa el logo");
+assert(cuenta.includes("flex-wrap:nowrap"), "cabecera en una fila");
+assert(cuenta.includes("text-overflow:ellipsis"), "username largo con elipsis");
+/* Sin sesión no se descarga supabase-js solo para pintar «Acceder». */
+assert(!cuenta.includes('document.querySelector("[data-pc-identity]")) loadLibrary()'),
+  "anónimo no descarga la librería de cuentas");
+
+/* Respaldos de juegos/portada tampoco pintan correo como nombre. */
+for (const page of ["index.html", "fantasy.html", "modo-carrera.html", "basket-arena.html"])
+  assert(read(page).includes("[A-Za-z0-9_.-]{3,24}"), page + " valida el nombre público");
+
+assert(read("sw.js").includes("pelota-caliente-v52"), "caché PWA renovada");
+console.log("cabecera-perfil-movil: OK");
