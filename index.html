@@ -481,9 +481,7 @@ nav{overflow:visible}
  <div class="home-shortcuts" aria-label="Accesos rápidos">
   <a href="#futbol"><span>⚽</span><b>Fútbol</b><small>España y Europa</small></a>
   <a class="search-shortcut" href="#busqueda-global"><span>⌕</span><b>Buscador</b><small>Noticias, equipos y jugadores</small></a>
-  <a href="#nba"><span>🏀</span><b>NBA</b><small>Baloncesto</small></a>
-  <a href="#acb"><span>🏀</span><b>Liga ACB</b><small>Baloncesto español</small></a>
-  <a href="#euroliga"><span>🏀</span><b>Euroliga</b><small>Baloncesto europeo</small></a>
+  <a href="#baloncesto"><span>🏀</span><b>Baloncesto</b><small>NBA, ACB y Euroliga</small></a>
   <a href="./fantasy.html"><span>🃏</span><b>Fantasy</b><small>Crea tu equipo</small></a>
   <a href="./modo-carrera.html"><span>🎮</span><b>Modo Carrera</b><small>Construye tu club</small></a>
   <a href="./basket-arena.html"><span>🏀</span><b>Basket Arena</b><small>Juega y compite</small></a>
@@ -971,6 +969,31 @@ if("serviceWorker" in navigator){
 (()=>{const mark=img=>{if(!(img instanceof HTMLImageElement)||img.closest(".featured"))return;img.loading="lazy";img.decoding="async"};document.querySelectorAll("img").forEach(mark);if("MutationObserver" in window){const observer=new MutationObserver(records=>records.forEach(record=>record.addedNodes.forEach(node=>{if(node.nodeType!==1)return;if(node.matches?.("img"))mark(node);node.querySelectorAll?.("img").forEach(mark)})));observer.observe(document.body,{childList:true,subtree:true});}})();
 </script>
 <style id="pc-portada-movil">@media(max-width:620px){.home-welcome{margin-bottom:16px}.home-welcome-top{padding:10px 14px}.home-edition{display:none}.home-welcome-main{min-height:0;padding:20px 18px 16px}.home-brand-art{display:none}.home-welcome h1{font-size:36px;letter-spacing:-1.6px}.home-intro{font-size:13px}.home-shortcuts{grid-template-columns:repeat(4,minmax(0,1fr))}.home-shortcuts a{grid-template-columns:1fr;grid-template-rows:auto auto;justify-items:center;text-align:center;min-height:58px;padding:9px 4px;row-gap:5px}.home-shortcuts a>span{grid-row:auto;width:30px;height:30px;font-size:15px}.home-shortcuts small{display:none}.home-shortcuts b{font-size:10px}.editorial-zone,.favorite-team-section,.global-search{margin-bottom:20px}.section{margin-bottom:26px}}</style>
+<style id="pc-portada-cabecera">
+/* Portada: la cabecera no tapa logo ni hero (captura de Alejandro).
+   - El boton de menu (#pcDrawerBtn, fijo arriba a la izquierda en
+     navegacion.css) caia sobre el logo PELOTA CALIENTE: en ordenador
+     se reserva su hueco en la fila del logo y queda alineado con ella.
+   - El margen de ancla era 84px (accesibilidad.css) con una cabecera
+     sticky de ~121px en ordenador y mucho mas en movil (menu en varias
+     filas): al saltar a una seccion, el menu la tapaba. En ordenador
+     el margen pasa a la altura real de la cabecera; en movil/tablet la
+     cabecera deja de ser fija (la navegacion sigue en la barra
+     inferior y en el drawer, cuyo boton baja a la esquina inferior
+     izquierda, sobre esa barra y frente al boton del agente IA), asi
+     el menu superior nunca se solapa con el hero ni con las secciones. */
+html{scroll-padding-top:136px}
+.section,#baloncesto,#nba,#acb,#euroliga{scroll-margin-top:136px}
+@media(max-width:1280px){.top{padding-left:78px}}
+@media(max-width:1100px) and (min-width:821px){html{scroll-padding-top:176px}.section,#baloncesto,#nba,#acb,#euroliga{scroll-margin-top:176px}}
+@media(max-width:820px){
+ header{position:static}
+ .top{padding-left:14px}
+ html{scroll-padding-top:16px}
+ .section,#baloncesto,#nba,#acb,#euroliga{scroll-margin-top:16px}
+ #pcDrawerBtn{top:auto;bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+}
+</style>
 <nav id="pcSiteNav" aria-label="Navegación principal"><a href="./index.html" data-pc="index.html"><b>⌂</b>INICIO</a><a href="./marcadores.html" data-pc="marcadores.html"><b>⚽</b>MARCADORES</a><a href="./clasificaciones.html" data-pc="clasificaciones.html"><b>▤</b>LIGAS</a><a href="./juegos.html" data-pc="juegos.html"><b>🎮</b>JUEGOS</a><a href="./modo-carrera.html" data-pc="modo-carrera.html"><b>🏆</b>CARRERA</a></nav>
 
 
