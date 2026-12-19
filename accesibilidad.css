@@ -362,3 +362,28 @@ main,section,article,div{min-width:0}
     -webkit-backdrop-filter:none!important}
 }
 
+
+/* --- Tanda rendimiento/PWA/movil tras PR #195 (SW v59) --- */
+
+/* Cabeceras secundarias en movil: la marca con seccion
+   ("PELOTA CALIENTE / CLASIFICACIONES", 21px) mas el enlace de
+   vuelta no cabian en 360px: la marca partia en dos lineas y la
+   cabecera sticky crecia tapando contenido al hacer scroll.
+   Solo paginas con enlace .back directo en la fila (la portada,
+   con su boton de cuenta, no se toca). */
+@media (max-width:600px){
+  header .top:has(> .back){gap:10px}
+  header .top:has(> .back) .brand{
+    font-size:16px;line-height:1.15;min-width:0}
+  header .top > .back{flex:none;white-space:nowrap;font-size:11px}
+}
+
+/* Lanzador del chat en directo (portada): en movil va a la izquierda
+   sobre la barra inferior, pero el boton de menu tambien bajo a esa
+   esquina en la v58 y se solapaban. El chat se desplaza a la derecha
+   del menu (14 + 48 + 12) y se alinea con el. */
+@media (max-width:820px){
+  body .live-chat-launcher{
+    left:calc(74px + env(safe-area-inset-left,0px));
+    bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+}

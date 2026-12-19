@@ -143,6 +143,9 @@
     var link = document.createElement("link");
     link.rel = "prefetch";
     link.as = "document";
+    /* Prioridad baja: precargar la siguiente pagina nunca debe
+       quitar ancho de banda a los datos/fotos de la actual. */
+    try { link.fetchPriority = "low"; } catch (e) { /* sin soporte */ }
     link.href = path;
     document.head.appendChild(link);
   }

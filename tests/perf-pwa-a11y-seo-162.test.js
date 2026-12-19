@@ -20,7 +20,7 @@ const read = (name) => fs.readFileSync(name, "utf8");
 const sw = read("sw.js");
 assert(Number((sw.match(/CACHE_NAME = "pelota-caliente-v(\d+)"/) || [])[1]) >= 45,
   "SW v45 o posterior");
-assert(sw.includes('{ cache: "reload" }'), "precache saltando la cache HTTP");
+assert(sw.includes('cache: "reload"'), "precache saltando la cache HTTP");
 assert(sw.includes("IMG_FRESH_MS = 7 * 24 * 60 * 60 * 1000"),
   "ventana de frescura de imagenes de 7 dias");
 /* Frescura del directo y de los datos intacta tras la tanda. */
