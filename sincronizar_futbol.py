@@ -171,7 +171,7 @@ def main():
         "clasificaciones": tables
     }
     Path("datos_deportivos.json").write_text(
-        json.dumps(matches_doc, ensure_ascii=False, indent=2), encoding="utf-8"
+        json.dumps(matches_doc, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
     )
     upcoming = []
     excluded_statuses = {"FINISHED", "CANCELLED", "POSTPONED", "ABANDONED", "AWARDED"}
@@ -242,7 +242,7 @@ def main():
         encoding="utf-8",
     )
     Path("datos_clasificaciones.json").write_text(
-        json.dumps(tables_doc, ensure_ascii=False, indent=2), encoding="utf-8"
+        json.dumps(tables_doc, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
     )
     print(f"Partidos guardados: {len(matches)} | Filas de clasificación: {len(tables)}")
     if not matches and not tables:

@@ -92,6 +92,22 @@ assert.ok(!sw.includes('"./index.html",\n "./manifest.json"'), "sin portada dupl
 assert.ok(sw.includes("STALE_WHILE_REVALIDATE"));
 assert.ok(sw.includes('"noticias.json"'));
 
+
+// Scripts de cola (cookies/integraciones/puntos) siempre con defer:
+// no bloquean el parseo y su orden relativo se respeta.
+for (const name of fs.readdirSync(root).filter((n) => n.endsWith(".html"))) {
+  const html = read(name);
+  for (const s of ["cookie-consent.js", "integraciones-futuras.js", "community-points.js"]) {
+    assert.ok(!html.includes(`<script src="./${s}"></script>`), `${name}: ${s} sin defer`);
+  }
+  // Imágenes perezosas con decodificación asíncrona.
+  assert.ok(!/loading="lazy"(?! decoding="async")/.test(html), `${name}: img lazy sin decoding async`);
+  assert.ok(!/\.loading="lazy";(?!\w+\.decoding="async")/.test(html), `${name}: img creada sin decoding async`);
+}
+assert.ok(sw.includes('"./cuenta.js"'), "cuenta.js en el precache");
+assert.ok(read("sincronizar_futbol.py").includes('separators=(",", ":")'), "JSON deportivo minificado");
+assert.ok(read("sincronizar_bdfutbol.py").includes('separators=(",", ":")'), "JSON español minificado");
+
 // 404 ligera: sin scripts externos.
 const notFound = read("404.html");
 assert.ok(!/<script[^>]+src=/.test(notFound), "404 sin scripts externos");

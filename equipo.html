@@ -223,7 +223,7 @@ async function loadCompetition(link){
   if(!filtered.length){body.append(el("tr"));const tr=body.lastChild,td=el("td","empty","No hay jugadores que coincidan con esos filtros.");td.colSpan=12;tr.append(td)}
   for(const p of filtered){
    const s=stats.get(p.id)||{},tr=el("tr"),td=el("td"),wrap=el("div","player"),avatar=el("div","avatar");
-   if(p.photo_url&&p.photo_rights_status==="approved"){const img=el("img");img.src=p.photo_url;img.alt="";img.loading="lazy";img.onerror=()=>{img.remove();avatar.textContent=initials(p.name)};avatar.append(img)}else avatar.textContent=initials(p.name);
+   if(p.photo_url&&p.photo_rights_status==="approved"){const img=el("img");img.src=p.photo_url;img.alt="";img.loading="lazy";img.decoding="async";img.onerror=()=>{img.remove();avatar.textContent=initials(p.name)};avatar.append(img)}else avatar.textContent=initials(p.name);
    const copy=el("div"),a=el("a","player-link",p.name);a.href="./jugador.html?id="+encodeURIComponent(p.id);const sub=el("small","",positionLabels[p.position]||p.position||"Jugador");copy.append(a,sub);wrap.append(avatar,copy);td.append(wrap);tr.append(td);
    const raw=s.raw_totals||{},rawValue=(...keys)=>{for(const key of keys)if(raw[key]!==undefined&&raw[key]!==null)return raw[key];return null};
    [[s.appearances],[s.minutes],[s.goals],[s.assists],[rawValue("yellow_cards","yellow_card")],[rawValue("red_cards","red_card")],[rawValue("total_shots","shots")],[rawValue("shotsontarget","shots_on_target")],[s.expected_goals],[s.expected_assists],[s.average_rating]].forEach((v,i)=>tr.append(el("td","num",i>=8?fmtMetric(v[0]):num(v[0]))));
@@ -241,7 +241,7 @@ async function loadCompetition(link){
  const statSource=(statsRes.data||[]).map(x=>x.source).filter(Boolean)[0];$("sourceNote").textContent="Fuente: "+(statSource||"proveedor externo")+". Temporada "+link.season+(latest?" · Actualizado: "+new Date(latest).toLocaleString("es-ES"):"")+". Las métricas no publicadas se muestran como «—»."+(isRfef(link.competition_slug)?" En RFEF la cobertura es parcial (rankings de máximos de BDFutbol: goleadores, minutos y tarjetas), no la plantilla completa; BDFutbol no facilita escudos, por eso se ven las iniciales.":"");
  $("status").textContent="Datos cargados para "+(labels[link.competition_slug]||link.competition_slug)+(link.group_name?" · "+link.group_name:"")+". La lista recoge futbolistas con datos en la fuente sincronizada; no se presenta como plantilla oficial completa.";
 }
-function renderCrest(logoUrl){const crest=$("crest");crest.replaceChildren();crest.setAttribute("aria-label",logoUrl?"Escudo de "+club.name:"Iniciales de "+club.name+" (la fuente no facilita escudo)");if(logoUrl){const img=el("img");img.src=logoUrl;img.alt="Escudo de "+club.name;img.loading="lazy";img.referrerPolicy="no-referrer";img.onerror=()=>{crest.replaceChildren();crest.textContent=clubInitials(club.name)};crest.append(img)}else crest.textContent=clubInitials(club.name)}
+function renderCrest(logoUrl){const crest=$("crest");crest.replaceChildren();crest.setAttribute("aria-label",logoUrl?"Escudo de "+club.name:"Iniciales de "+club.name+" (la fuente no facilita escudo)");if(logoUrl){const img=el("img");img.src=logoUrl;img.alt="Escudo de "+club.name;img.loading="lazy";img.decoding="async";img.referrerPolicy="no-referrer";img.onerror=()=>{crest.replaceChildren();crest.textContent=clubInitials(club.name)};crest.append(img)}else crest.textContent=clubInitials(club.name)}
 function showError(e){$("status").textContent="No se han podido cargar todos los datos: "+(e?.message||"error desconocido");}
 async function init(){
  const id=new URLSearchParams(location.search).get("id");
@@ -262,5 +262,5 @@ async function init(){
 }
 init().catch(showError);
 </script>
-<script src="./cookie-consent.js"></script><script src="./integraciones-futuras.js"></script><script src="./community-points.js"></script>
+<script defer src="./cookie-consent.js"></script><script defer src="./integraciones-futuras.js"></script><script defer src="./community-points.js"></script>
 <footer class="pc-legal-footer" style="padding:24px;text-align:center;font-size:14px"><a href="aviso-legal.html">Aviso legal</a> · <a href="politica-privacidad.html">Política de privacidad</a> · <a href="politica-cookies.html">Política de cookies</a></footer></body></html>

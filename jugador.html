@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101116"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="dns-prefetch" href="https://dhqyayfjthubyauxfndv.supabase.co">
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101116"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://dhqyayfjthubyauxfndv.supabase.co" crossorigin>
 <title>Ficha de jugador | Pelota Caliente</title><meta name="description" content="Ficha de futbolista: equipo, posición, nacionalidad y datos disponibles en Pelota Caliente."><meta property="og:image" content="https://alextheswimer2000-hub.github.io/pelota-caliente/pelota-caliente-logo.svg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://alextheswimer2000-hub.github.io/pelota-caliente/pelota-caliente-logo.svg">
 <style>
 :root{color-scheme:dark;--bg:#0b0d12;--panel:#141821;--line:#293142;--red:#ff3548;--gold:#ffbf47;--txt:#f5f7fb;--muted:#a2aaba;--green:#50d6a0}
@@ -54,7 +54,7 @@ async function load(){
   let club=null;if(p.current_club_id){const cr=await fetch(SUPABASE_URL+"/rest/v1/career_clubs?"+new URLSearchParams({select:"id,name,country_code",id:"eq."+p.current_club_id,limit:"1"}),{headers});if(cr.ok){const clubs=await cr.json();club=clubs[0]||null}}
   $("playerName").textContent=p.name;$("playerSubtitle").textContent=[positionName(p.position),club?.name].filter(Boolean).join(" · ")||"Ficha del catálogo";
   $("initials").textContent=(p.name||"PC").split(/\s+/).slice(0,2).map(x=>x[0]).join("").toUpperCase();
-  if(p.photo_url&&p.photo_rights_status==="approved"){const img=document.createElement("img");img.src=p.photo_url;img.alt="Fotografía de "+p.name;img.loading="lazy";img.onerror=()=>img.remove();$("photoWrap").replaceChildren(img)}
+  if(p.photo_url&&p.photo_rights_status==="approved"){const img=document.createElement("img");img.src=p.photo_url;img.alt="Fotografía de "+p.name;img.loading="lazy";img.decoding="async";img.onerror=()=>img.remove();$("photoWrap").replaceChildren(img)}
   const chips=[positionName(p.position),club?.name,countryName(p.nationality)].filter(Boolean);
   chips.forEach(t=>{const el=document.createElement("span");el.className="chip";el.textContent=t;$("chips").append(el)});
   addFact("Equipo actual",club?.name);addFact("Posición",positionName(p.position));addFact("Nacionalidad",countryName(p.nationality));addFact("Edad",ageFrom(p.birth_date)!==null?ageFrom(p.birth_date)+" años":(p.metadata?.age? p.metadata.age+" años":null));addFact("Fecha de nacimiento",p.birth_date?new Date(p.birth_date+"T00:00:00").toLocaleDateString("es-ES"):null);addFact("Altura",p.height_cm?p.height_cm+" cm":null);addFact("Pie preferido",p.preferred_foot);addFact("Dorsal",p.metadata?.shirt_number||null);
@@ -137,4 +137,4 @@ async function load(){
 }
 load();
 </script>
-<script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script><script src="./cookie-consent.js"></script><script src="./integraciones-futuras.js"></script><script src="./community-points.js"></script><footer class="pc-legal-footer" style="padding:24px;text-align:center;font-size:14px"><a href="aviso-legal.html">Aviso legal</a> · <a href="politica-privacidad.html">Política de privacidad</a> · <a href="politica-cookies.html">Política de cookies</a></footer></body></html>
+<script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script><script defer src="./cookie-consent.js"></script><script defer src="./integraciones-futuras.js"></script><script defer src="./community-points.js"></script><footer class="pc-legal-footer" style="padding:24px;text-align:center;font-size:14px"><a href="aviso-legal.html">Aviso legal</a> · <a href="politica-privacidad.html">Política de privacidad</a> · <a href="politica-cookies.html">Política de cookies</a></footer></body></html>

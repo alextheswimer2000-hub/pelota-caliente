@@ -57,11 +57,31 @@ main:focus{outline:none;box-shadow:none}
 /* Suelos de fuente en móvil para texto auxiliar. Comprobado sobre el
    CSS actual: ningún `small` supera 11px, ningún `th` supera 11px,
    ningún `td`/`label` supera 12px; por tanto esto solo sube tamaños,
-   nunca los baja. Las etiquetas decorativas de 7-9px de las UIs densas
-   (campo Fantasy, Modo Carrera) se quedan como están a propósito:
-   subirlas en bloque rompería tarjetas de tamaño fijo. */
+   nunca los baja. Las etiquetas de 7-9px tienen su propio suelo
+   más abajo; solo quedan fuera las micro-etiquetas de tarjetas de
+   tamaño fijo de los juegos. */
 @media (max-width:760px){
   small{font-size:11px!important}
   th{font-size:11px!important}
   td,label{font-size:12px!important}
+}
+
+/* Suelos para etiquetas pequeñas (7-9px) en cualquier ancho.
+   Comprobado clase a clase sobre el CSS actual: ninguna de las de
+   11px supera hoy 11px y ninguna de las de 10px supera hoy 10px,
+   así que esto solo sube tamaños, nunca los baja. Quedan fuera a
+   propósito las micro-etiquetas dentro de tarjetas/campos de tamaño
+   fijo de los juegos (pitch, cartas, HUD), donde subir en bloque
+   desbordaría la tarjeta; esas se revisan juego a juego. */
+th{font-size:11px!important}
+[class*="eyebrow"],[class*="kicker"],[class*="overline"],
+.nav-label,.side-label,.account-user-name,.account-user-points,
+.competition-badge,.position-chip,.league-you-tag,
+.inbox-priority-label,.tactic-pitch-label,.career-volume-label{
+  font-size:11px!important;
+}
+.tag,.market-chip,.favorite-team-chip,.save-status,.match-live-status,
+.player-card-club,.player-card-meta,.pitch-player-club,.pitch-legend,
+.card-price-label{
+  font-size:10px!important;
 }
