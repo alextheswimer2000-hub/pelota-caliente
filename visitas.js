@@ -24,8 +24,10 @@
     if (!footer) return [];
     var pill = document.createElement("p");
     pill.setAttribute("data-pc-visitas-hoy", "");
-    pill.hidden = true;
-    pill.style.cssText = "margin:10px 0 0;color:#a2aaba;font-size:12px;font-weight:700";
+    /* Hueco reservado desde el principio: al pintar la cifra no
+       empuja el pie (CLS). Si el servidor no responde queda un
+       hueco invisible de una linea, nunca una cifra inventada. */
+    pill.style.cssText = "visibility:hidden;min-height:18px;margin:10px 0 0;color:#a2aaba;font-size:12px;font-weight:700";
     footer.appendChild(pill);
     return [pill];
   }
@@ -67,6 +69,7 @@
       node.textContent = text;
       node.title = "Visitas de hoy a Pelota Caliente (una por navegador y día, conteo agregado sin cookies)";
       node.hidden = false;
+      node.style.visibility = "visible";
     });
   }
 
