@@ -169,8 +169,12 @@ def _tablas_clasificacion(html,equipos):
   filas=[]
   for fila in tabla[1:]:
    if len(fila)<10: continue
-   pos,pts,pj,g,e,per,gf,gc,dif=(_entero(fila[i]) for i in (0,2,3,4,5,6,7,8,9))
-   nombre=re.sub(r"\s+"," ",fila[1]).strip(" *")
+   # Nombre en la 2ª celda; si viene vacía (escudo aparte), en la 3ª.
+   desplazamiento=1 if re.search(r"[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]",fila[1]) else 2
+   if len(fila)<9+desplazamiento: continue
+   pos=_entero(fila[0])
+   pts,pj,g,e,per,gf,gc,dif=(_entero(fila[desplazamiento+i]) for i in range(1,9))
+   nombre=re.sub(r"\s+"," ",fila[desplazamiento]).strip(" *")
    if None in (pos,pts,pj,g,e,per,gf,gc,dif) or not nombre: continue
    # Validación aritmética: una tabla corrupta o a medio editar no se publica.
    if pts!=3*g+e or pj!=g+e+per or dif!=gf-gc: continue
@@ -210,11 +214,20 @@ def sincronizar_rfef_wikipedia():
   r.raise_for_status()
   html=((r.json().get("parse") or {}).get("text") or "")
   tablas=_tablas_clasificacion(html,comp["equipos"])
-  if len(tablas)!=comp["grupos"]:
-   print(f"RFEF Wikipedia: {pagina} devuelve {len(tablas)} tablas válidas "
-         f"(esperadas {comp['grupos']}); no se publica nada de esta competición.")
+  print(f"RFEF Wikipedia: {pagina} HTTP {r.status_code}, {len(html)} caracteres, "
+        f"{len(tablas)} tablas de {comp['equipos']} equipos válidas "
+        f"(grupos esperados {comp['grupos']}).")
+  if len(tablas)<comp["grupos"]:
+   print("RFEF Wikipedia: tablas insuficientes; no se publica esta competición.")
    continue
+  tablas=tablas[:comp["grupos"]]
   for slug,nombre_comp,filas in zip(comp["slugs"],comp["nombres"],tablas):
+   try:
+    _publicar_grupo_rfef(slug,nombre_comp,filas,temporada,ahora)
+   except Exception as exc:
+    print(f"RFEF {slug}: no publicado ({str(exc)[:300]}); se conserva la tabla actual.")
+
+def _publicar_grupo_rfef(slug,nombre_comp,filas,temporada,ahora):
    existentes=sb("football_standings","GET",{
     "select":"club_name,club_short_name,provider_club_id,logo_url,played,form,source,updated_at",
     "competition_slug":f"eq.{slug}","season":f"eq.{temporada}"}) or []
@@ -223,7 +236,7 @@ def sincronizar_rfef_wikipedia():
    if existentes and jugados_wiki<jugados_actual:
     print(f"RFEF {slug}: Wikipedia va por detrás ({jugados_wiki}<{jugados_actual} "
           "partidos); se conserva la tabla actual.")
-    continue
+    return
    # No pisar BDFutbol fresco con el mismo avance: es la fuente preferente.
    fuentes={str(f.get("source") or "") for f in existentes}
    if existentes and jugados_wiki==jugados_actual and any("BDFutbol" in f for f in fuentes):
@@ -232,17 +245,21 @@ def sincronizar_rfef_wikipedia():
                 for f in existentes if f.get("updated_at"))
      if (ahora-ultima).total_seconds()<24*3600:
       print(f"RFEF {slug}: BDFutbol fresco con el mismo avance; no se pisa.")
-      continue
+      return
     except (TypeError,ValueError):
      pass
-   filas_publicar=[]
+   filas_publicar=[];nombres_usados=set()
    for fila in filas:
     previa=_emparejar(fila["club_name"],existentes)
+    nombre_final=(previa or {}).get("club_name") or fila["club_name"]
+    if nombre_final in nombres_usados:
+     nombre_final=fila["club_name"]
+    nombres_usados.add(nombre_final)
     filas_publicar.append({
      "competition_slug":slug,"competition_name":nombre_comp,"season":temporada,
      "position":fila["position"],
      # Nombre/escudo previos si el club ya existía: no romper fichas ni logos.
-     "club_name":(previa or {}).get("club_name") or fila["club_name"],
+     "club_name":nombre_final,
      "club_short_name":(previa or {}).get("club_short_name"),
      "provider_club_id":(previa or {}).get("provider_club_id"),
      "logo_url":(previa or {}).get("logo_url"),
