@@ -1,4 +1,4 @@
-/* v69: contenido/datos (Mas deportes incluye hockey y boxeo en portada). v67: rendimiento/PWA/movil (equipos.html precacheada: hub de
+/* v71: marcadores Directo de madrugada (hoy+ayer) y vacio claro. v69: contenido/datos (Mas deportes incluye hockey y boxeo en portada). v67: rendimiento/PWA/movil (equipos.html precacheada: hub de
    busqueda enlazado desde estadisticas, sin red abria la 404;
    equipo/jugador protegidos de la poda porque la portada los
    precarga en idle y son el destino de cada escudo/nombre;
