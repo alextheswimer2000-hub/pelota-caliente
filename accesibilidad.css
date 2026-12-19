@@ -99,3 +99,40 @@ th{font-size:11px!important}
     scroll-behavior:auto!important;
   }
 }
+
+/* --- Rendimiento percibido y accesibilidad (capa compartida) --- */
+
+/* Reserva el hueco de la barra de scroll: sin salto lateral (CLS)
+   cuando aparece al cargar contenido. Y los anclas no quedan tapadas
+   por la cabecera fija al saltar a una seccion. */
+html{scrollbar-gutter:stable;scroll-padding-top:84px}
+
+/* Medios fluidos: ninguna imagen/video/iframe desborda su contenedor
+   en movil. Selectores de elemento (especificidad minima): cualquier
+   clase de pagina o juego que fije su tamano sigue mandando. */
+img,video,iframe{max-width:100%}
+img,video{height:auto}
+
+/* Sin espera de doble toque en enlaces y botones: respuesta tactil
+   inmediata sin quitar el zoom de accesibilidad de la pagina. */
+a,button,[role="button"],summary,label{touch-action:manipulation}
+a,button{-webkit-tap-highlight-color:transparent}
+
+/* Titulares equilibrados y palabras largas que no rompen el layout. */
+h1,h2{text-wrap:balance}
+p,li{overflow-wrap:break-word}
+
+/* Seleccion de texto con contraste suficiente sobre fondo oscuro. */
+::selection{background:#e5b84b;color:#17120a}
+
+/* Modo de colores forzados (Windows HC): el foco y el enlace de salto
+   deben seguir viendose cuando el sistema sustituye la paleta. */
+@media (forced-colors:active){
+  a:focus-visible,button:focus-visible,input:focus-visible,
+  select:focus-visible,textarea:focus-visible,summary:focus-visible,
+  [tabindex]:focus-visible,[role="button"]:focus-visible{
+    outline:3px solid Highlight;outline-offset:2px;box-shadow:none;
+  }
+  .pc-skip,.skip-link{border:2px solid ButtonText}
+  button,[role="button"]{border:1px solid ButtonText}
+}

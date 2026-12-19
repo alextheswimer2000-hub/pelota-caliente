@@ -1,4 +1,4 @@
-const CACHE_NAME = "pelota-caliente-v26";
+const CACHE_NAME = "pelota-caliente-v27";
 /* Precache minimo: solo la portada y lo imprescindible para abrirla sin red.
    El resto de paginas se guarda en cache al visitarlas (navegacion network-first),
    para no descargar juegos enteros en la primera visita desde el movil. */
@@ -16,7 +16,13 @@ const APP_SHELL = [
   "./integraciones-futuras.js",
   "./community-points.js",
   "./community-rewards.js",
-  "./supabase-guard.js"
+  "./supabase-guard.js",
+  /* El agente IA se carga en idle en las paginas principales: precachearlo
+     (unos 8 KB entre JS y CSS) evita dos peticiones en cada visita. Los
+     iconos PNG no entran: hoy son texto base64 (~189 KB entre los dos) y
+     no deben ocupar cache hasta que sean PNG binario real. */
+  "./agente-ia.js",
+  "./agente-ia.css"
 ];
 const DATA_FILES = new Set([
   "noticias.json",
@@ -58,23 +64,39 @@ function unavailableJson(pathname) {
     { status: 503, headers: { "Content-Type": "application/json" } }
   );
 }
+/* Clave sin query: equipo.html?id=1 e id=2 comparten el mismo HTML y no
+   deben guardar dos copias de una pagina monolitica en cache. */
 const cacheKeyFor = (url) => new Request(url.origin + url.pathname, { method: "GET" });
 async function storeResponse(key, response) {
-  if (response && response.ok) {
-    const cache = await caches.open(CACHE_NAME);
-    await cache.put(key, response.clone());
+  /* Solo 200 completos: un 206 (rango) no se puede guardar y un 404 no
+     debe sustituir a la copia buena. Si la cuota de cache se agota, el
+     fallo al guardar no debe tumbar la respuesta que ya llego de red. */
+  if (response && response.status === 200) {
+    try {
+      const cache = await caches.open(CACHE_NAME);
+      await cache.put(key, response.clone());
+    } catch (error) { /* sin cache esta vez; la pagina sigue */ }
   }
   return response;
 }
+/* Edad de la copia en cache segun su cabecera Date (GitHub Pages la
+   manda siempre). Sin Date parseable se considera vieja y se revalida. */
+function cacheAgeMs(response) {
+  const date = response && response.headers.get("date");
+  const parsed = date ? Date.parse(date) : NaN;
+  return Number.isFinite(parsed) ? Date.now() - parsed : Infinity;
+}
 /* Red primero con limite de espera: con cache se sirve la copia si la red
-   tarda; sin cache tampoco se espera para siempre en una red colgada. */
+   tarda. Sin cache el limite NO abandona: antes, en una red lenta la
+   primera visita a una pagina caia a la portada (y los datos a un 503)
+   aunque la respuesta estuviera a punto de llegar. */
 async function networkFirst(event, request, key, timeoutMs) {
   const network = fetch(request).then((response) => storeResponse(key, response));
   event.waitUntil(network.catch(() => null));
   const cached = await caches.match(key);
   let timer;
   const slow = new Promise((resolve) => {
-    timer = setTimeout(() => resolve(cached || null), timeoutMs);
+    if (cached) timer = setTimeout(() => resolve(cached), timeoutMs);
   });
   try {
     const winner = await Promise.race([network, slow]);
@@ -109,6 +131,8 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
   const request = event.request;
   if (request.method !== "GET") return;
+  /* Peticiones de rango (audio/video): directas a red, sin cache. */
+  if (request.headers.has("range")) return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
   if (isDataFile(url.pathname)) {
@@ -133,21 +157,31 @@ self.addEventListener("fetch", (event) => {
     return;
   }
   if (request.mode === "navigate") {
+    const key = cacheKeyFor(url);
     event.respondWith(
-      networkFirst(event, request, request, 2000).catch(async () =>
-        (await caches.match(request)) ||
+      networkFirst(event, request, key, 1500).catch(async () =>
+        (await caches.match(key)) ||
         (await caches.match("./")) ||
         Response.error()
       )
     );
     return;
   }
-  const refresh = fetch(request)
-    .then((response) => storeResponse(request, response))
-    .catch(() => null);
-  event.waitUntil(refresh);
+  /* Estaticos: copia en cache al instante. Antes se revalidaba TODO en
+     cada visita (una peticion por CSS/JS/imagen aunque no hubiera
+     cambiado nada); ahora solo se refresca si la copia pasa su ventana:
+     imagenes y fuentes 7 dias, CSS/JS y resto 10 minutos (el max-age
+     que ya manda GitHub Pages). Asi un icono reparado o un CSS nuevo
+     entra solo, pero sin gastar datos ni bateria en cada carga. */
   event.respondWith((async () => {
     const cached = await caches.match(request);
+    const isMedia = /\.(?:png|jpe?g|gif|webp|avif|svg|ico|woff2?|ttf)$/i.test(url.pathname);
+    const freshMs = isMedia ? 7 * 24 * 60 * 60 * 1000 : 10 * 60 * 1000;
+    if (cached && cacheAgeMs(cached) < freshMs) return cached;
+    const refresh = fetch(request)
+      .then((response) => storeResponse(request, response))
+      .catch(() => null);
+    event.waitUntil(refresh);
     return cached || (await refresh) || Response.error();
   })());
 });

@@ -75,3 +75,44 @@
   if ("requestIdleCallback" in window) requestIdleCallback(load, { timeout: 3000 });
   else setTimeout(load, 1200);
 })();
+
+/* Rendimiento: prefetch por intencion + preconnect a Supabase.
+   - Al pasar el raton, enfocar con teclado o tocar un enlace interno se
+     precarga esa pagina (una sola vez por URL): al hacer clic ya esta en
+     cache HTTP/SW y la navegacion se siente instantanea. No se precarga
+     nada sin intencion, ni con ahorro de datos o red 2G.
+   - La conexion a Supabase (cuenta, porra, agente) se abre en cuanto
+     carga este script, antes de que los scripts diferidos la pidan. */
+(function () {
+  try {
+    var pre = document.createElement("link");
+    pre.rel = "preconnect";
+    pre.href = "https://dhqyayfjthubyauxfndv.supabase.co";
+    pre.crossOrigin = "anonymous";
+    document.head.appendChild(pre);
+  } catch (e) { /* sin preconnect se sigue igual */ }
+
+  var conn = navigator.connection || {};
+  if (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || "")) return;
+  var done = new Set();
+  function intent(event) {
+    var a = event.target && event.target.closest
+      ? event.target.closest("a[href]") : null;
+    if (!a || a.target === "_blank" || a.hasAttribute("download")) return;
+    var url;
+    try { url = new URL(a.href, location.href); } catch (e) { return; }
+    if (url.origin !== location.origin) return;
+    if (!/(\.html|\/)$/.test(url.pathname)) return;
+    if (url.pathname === location.pathname) return;
+    if (done.has(url.pathname)) return;
+    done.add(url.pathname);
+    var link = document.createElement("link");
+    link.rel = "prefetch";
+    link.as = "document";
+    link.href = url.pathname;
+    document.head.appendChild(link);
+  }
+  document.addEventListener("pointerover", intent, { passive: true });
+  document.addEventListener("focusin", intent);
+  document.addEventListener("touchstart", intent, { passive: true });
+})();
