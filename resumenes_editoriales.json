@@ -1599,10 +1599,14 @@
     {
       "enlace": "https://www.clarosports.com/futbol/europa-league/la-uefa-sanciona-al-marsella-jugara-sin-publico-el-resto-de-la-europa-league/",
       "resumen_propio": "El Olympique de Marsella deberá jugar a puerta cerrada sus partidos de Europa League y pagar una multa de 200.000 euros tras los incidentes con aficionados del Levski Sofía, según anunció la UEFA. El club francés, que considera la sanción injusta, ya ha anunciado que recurrirá al TAS."
+    },
+    {
+      "enlace": "https://www.mundodeportivo.com/baloncesto/acb/20261219/1004265106/lleida-da-golpe-sobre-mesa-breogan.html",
+      "resumen_propio": "El iLERNA Lleida venció al Río Breogán por 95-91 y encadenó su segunda victoria consecutiva en la Liga Endesa, con Bakary Dibba como protagonista."
     }
   ],
   "progreso_revision": {
-    "ultima_url_revisada": "https://as.com/futbol/internacional/la-juve-compromete-la-roma-f202612-n/",
+    "ultima_url_revisada": "https://m.dongqiudi.com/es/standings/12",
     "fallos": {
       "https://www.mundodeportivo.com/futbol/laliga/20261219/1004265046/imagenes-osasuna-villarreal-duelo-sadar.html": {
         "intentos": 3,
@@ -1622,12 +1626,6 @@
         "motivo": "http_fuente",
         "via": 3,
         "detalle": "HTTP 403"
-      },
-      "https://as.com/futbol/fotorrelato/la-brutal-patada-de-gerard-martina-jon-gorrotxategi-f202612-f/": {
-        "intentos": 1,
-        "ultimo": "2026-12-19T22:13:03.886798+00:00",
-        "motivo": "sin_texto",
-        "via": 3
       },
       "https://as.com/futbol/la-real-b-rescata-un-punto-en-la-peor-noche-de-fraga-f202612-n/": {
         "intentos": 1,
@@ -1655,14 +1653,23 @@
         "ultimo": "2026-12-19T22:13:18.905997+00:00",
         "motivo": "validacion",
         "via": 3
+      },
+      "https://m.dongqiudi.com/es/standings/12": {
+        "intentos": 1,
+        "ultimo": "2026-12-19T22:18:26.116087+00:00",
+        "motivo": "http_fuente",
+        "via": 3,
+        "detalle": "HTTP 403"
       }
     },
     "ultima_ejecucion": {
-      "fecha": "2026-12-19T22:14:04.852692+00:00",
-      "revisados": 0,
-      "generados": 0,
-      "descartes": {},
-      "en_espera_omitidos": 8,
+      "fecha": "2026-12-19T22:18:27.668643+00:00",
+      "revisados": 2,
+      "generados": 1,
+      "descartes": {
+        "http_fuente": 1
+      },
+      "en_espera_omitidos": 7,
       "segunda_pasada": {
         "revisados": 0,
         "generados": 0
@@ -1672,8 +1679,8 @@
         "revisados": 0,
         "generados": 0
       },
-      "imagenes_nuevas": 0,
-      "imagenes_revisadas": 0
+      "imagenes_nuevas": 1,
+      "imagenes_revisadas": 1
     },
     "fallos_imagen": {
       "https://www.sport.es/es/noticias/futbol-internacional/terribles-noticias-milan-escalofriante-lesion-137677849": {
@@ -1689,6 +1696,11 @@
       "https://www.sport.es/es/noticias/barca/bournemouth-fija-precio-junior-kroupi-137665002": {
         "intentos": 1,
         "ultimo": "2026-12-19T22:13:20.311157+00:00",
+        "via": 3
+      },
+      "https://m.dongqiudi.com/es/standings/12": {
+        "intentos": 1,
+        "ultimo": "2026-12-19T22:18:27.668576+00:00",
         "via": 3
       }
     }
