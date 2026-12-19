@@ -387,3 +387,40 @@ main,section,article,div{min-width:0}
     left:calc(74px + env(safe-area-inset-left,0px));
     bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 }
+
+/* --- Tanda rendimiento/PWA/movil tras PR #198 (SW v61) --- */
+
+/* Dialogos nativos (ficha de jugador en Fantasy): nunca mas altos
+   ni anchos que la pantalla util, con scroll interno. 100dvh (no
+   90vh) para que la barra del navegador movil no recorte el boton
+   de cierre en apaisado de poca altura. Especificidad de elemento:
+   cualquier clase de pagina que fije su tamano sigue mandando. */
+dialog{max-width:calc(100vw - 32px);max-height:calc(100dvh - 32px);
+  overflow:auto;overscroll-behavior:contain}
+
+/* Banner y panel de cookies: en apaisado de poca altura el panel
+   (titulo + texto + botones apilados) superaba la pantalla y los
+   botones quedaban fuera sin forma de llegar. Alto util con
+   scroll interno. body #id gana al <style> que cookie-consent.js
+   inyecta en el head despues de esta hoja. */
+body #pc-cookie-banner,body #pc-cookie-settings{
+  max-height:calc(100dvh - 32px);overflow:auto;
+  overscroll-behavior:contain}
+
+/* Aviso de version nueva: nacia a bottom:96px a todo el ancho y
+   tapaba la fila de botones fijos (menu, chat y agente IA a
+   bottom:92px) hasta cerrarlo. Sube por encima de esa fila
+   (92 + 48 + 12), alineado con el panel del agente. El estilo va
+   en linea en navegacion.js, de ahi el !important. */
+@media (max-width:1100px){
+  #pc-update-toast{
+    bottom:calc(152px + env(safe-area-inset-bottom,0px))!important}
+}
+
+/* Impresion: tampoco salen en papel la barra inferior, el banner
+   de cookies, el agente IA ni el chat en directo. */
+@media print{
+  #pcSiteNav,#pc-cookie-banner,#pc-cookie-settings,
+  .pc-cookie-settings-trigger,.pc-ia-btn,.pc-ia-panel,
+  .live-chat-launcher,.live-chat-panel{display:none!important}
+}

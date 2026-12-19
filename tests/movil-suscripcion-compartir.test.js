@@ -70,7 +70,8 @@ assert(css.includes("@media (max-width:560px)"));
 /* SW: JS nuevo precacheado y versión subida para que llegue al móvil. */
 const sw = read("sw.js");
 assert(sw.includes('"./suscripcion-compartir.js"'));
-assert(/pelota-caliente-v5[1-9]/.test(sw), "caché v51 o posterior");
+assert(Number((sw.match(/CACHE_NAME = "pelota-caliente-v(\d+)"/) || [])[1]) >= 51,
+  "caché v51 o posterior");
 
 /* Migración: RLS sin políticas, consentimiento exigido en servidor,
    token de baja hasheado, respuesta genérica y tope por red. */

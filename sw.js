@@ -1,4 +1,12 @@
-/* v60: juegos/IA/comunidad (chat borrar propio+Escape, porra ranking
+/* v61: precargas en cabecera (noticias.json en portada y la
+   libreria Supabase+guard en las 11 paginas que la cargan al final
+   del body: la descarga arranca con el HTML, no al llegar el parser
+   al <script>), precache sin community-rewards.js (solo la portada
+   lo pide, y en idle) ni integraciones-futuras.js (configuracion
+   desactivada: sin red no aporta nada) y espera de red en
+   navegaciones/datos vivos de 1,5s a 1s antes de servir la copia
+   en cache (en 3G la pagina guardada se ve antes; la respuesta de
+   red sigue llegando y actualiza la cache). v60: juegos/IA/comunidad (chat borrar propio+Escape, porra ranking
    semana pasada, ruleta tras medianoche, Basket sin repeat, Fantasy
    safe-area lateral, Carrera apaisado de poca altura). v59: precache de porra.html (shortcut del manifest: sin red abria
    la 404), precache y refrescos en segundo plano con prioridad baja
@@ -55,11 +63,9 @@ const APP_SHELL = [
   "./barra-inferior.css",
   "./navegacion.js",
   "./cuenta.js",
-  "./integraciones-futuras.js",
   "./suscripcion-compartir.js",
   "./pwa-instalar.js",
   "./community-points.js",
-  "./community-rewards.js",
   "./supabase-guard.js",
   /* El agente IA se carga en idle en las paginas principales: precachearlo
      (unos 8 KB entre JS y CSS) evita dos peticiones en cada visita. Los
@@ -428,14 +434,14 @@ self.addEventListener("fetch", (event) => {
         if (cached && cacheAgeMs(cached) < BIG_CALENDAR_FRESH_MS) {
           return cached;
         }
-        return networkFirst(event, request, key, 1500).catch(async () =>
+        return networkFirst(event, request, key, 1000).catch(async () =>
           (await caches.match(key)) || unavailableJson(url.pathname)
         );
       })());
       return;
     }
     event.respondWith(
-      networkFirst(event, request, key, 1500).catch(async () => {
+      networkFirst(event, request, key, 1000).catch(async () => {
         const cached = await caches.match(key);
         return cached || unavailableJson(url.pathname);
       })
@@ -445,7 +451,7 @@ self.addEventListener("fetch", (event) => {
   if (request.mode === "navigate") {
     const key = cacheKeyFor(url);
     event.respondWith(
-      networkFirst(event, request, key, 1500).catch(async () =>
+      networkFirst(event, request, key, 1000).catch(async () =>
         (await caches.match(key)) ||
         /* Sin red y pagina nunca visitada: la 404 precacheada (con
            enlaces a portada/marcadores/juegos) en vez de servir la
