@@ -1,4 +1,4 @@
-/* Tanda rendimiento/PWA/tests tras PR #204 (SW v65):
+/* Tanda rendimiento/PWA/tests tras PR #204 (SW v66):
    - Los 3 tests que fallaban quedan en verde: regresiones de la
      tanda 179 restauradas (tomarUnicos, ambiguos, 0-0 programado,
      dia de Madrid, proximos, aviso caducidad, guarda en vuelo,
@@ -14,8 +14,8 @@ const assert = require("assert");
 const read = (name) => fs.readFileSync(name, "utf8");
 
 const sw = read("sw.js");
-assert(Number((sw.match(/CACHE_NAME = "pelota-caliente-v(\d+)"/) || [])[1]) >= 65,
-  "SW v65 o posterior");
+assert(Number((sw.match(/CACHE_NAME = "pelota-caliente-v(\d+)"/) || [])[1]) >= 66,
+  "SW v66 o posterior");
 assert(sw.includes('"./calendario.html"'), "calendario precacheado");
 
 const cal = read("calendario.html");
