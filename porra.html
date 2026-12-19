@@ -57,17 +57,41 @@ footer{text-align:center;color:#7f899a;font-size:10px;padding:24px}
 const SUPABASE_URL="https://dhqyayfjthubyauxfndv.supabase.co";
 const SUPABASE_KEY="sb_publishable_s1ArZIg0iegOt8P9fMtosQ_6mXC48ls";
 const db=window.__pcSupabaseClient||(window.__pcSupabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY));
-const PRIORITY=["Primera Division","Spanish First Division","Premier League","Champions League","Serie A","Bundesliga","Ligue 1","Spanish Second Division","Eredivisie","Primeira Liga"];
+const PRIORITY=["Primera Division","Spanish First Division","Premier League","UEFA Champions League","Champions League","Serie A","Bundesliga","Ligue 1","Spanish Second Division","Eredivisie","Primeira Liga"];
+const CLOSED=["FINISHED","CANCELLED","POSTPONED","ABANDONED","AWARDED"];
+/* Nombre público: siempre el username; un correo jamás se muestra. */
 const publicName=n=>{const s=String(n||"").trim();return(!s||s.includes("@"))?"Aficionado":s;};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let user=null,myPreds={},allMatches=[];
-function weekStart(){const d=new Date();const day=(d.getDay()+6)%7;d.setDate(d.getDate()-day);return d.toISOString().slice(0,10);}
+let user=null,myPreds={};
+/* Lunes de la semana en curso en Europe/Madrid, como el servidor. */
+function weekStart(){
+ const today=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Madrid",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+ const d=new Date(today+"T12:00:00Z");const day=(d.getUTCDay()+6)%7;d.setUTCDate(d.getUTCDate()-day);
+ return d.toISOString().slice(0,10);
+}
+/* Escudos y jornada son solo adorno visual: salen del JSON público y si
+   falta, la porra sigue funcionando con los datos del servidor. */
+async function loadCrests(){
+ try{
+  const res=await fetch("./datos_marcadores.json",{cache:"no-cache"});
+  const data=await res.json();const map={};
+  (data.partidos||[]).forEach(p=>{map[String(p.id)]=p;});
+  return map;
+ }catch(e){return {};}
+}
 async function load(){
- const res=await fetch("./datos_marcadores.json",{cache:"no-cache"});
- const data=await res.json();allMatches=data.partidos||[];
- const now=Date.now(),limit=now+7*864e5;
- const upcoming=allMatches.filter(p=>{const t=new Date(p.fecha).getTime();return t>now&&t<limit&&PRIORITY.includes(p.competicion);})
-  .sort((a,b)=>PRIORITY.indexOf(a.competicion)-PRIORITY.indexOf(b.competicion)||new Date(a.fecha)-new Date(b.fecha)).slice(0,20);
+ const now=new Date(),limit=new Date(now.getTime()+7*864e5);
+ /* Partidos y resultados viven en porra_matches (servidor): el cliente
+    no inventa partidos, horarios ni resultados. */
+ const {data:rows,error}=await db.from("porra_matches")
+  .select("match_id,competition,home_team,away_team,kickoff,status")
+  .gt("kickoff",now.toISOString()).lt("kickoff",limit.toISOString())
+  .not("status","in","("+CLOSED.join(",")+")")
+  .order("kickoff",{ascending:true}).limit(200);
+ if(error)throw error;
+ const upcoming=(rows||[]).filter(p=>PRIORITY.includes(p.competition))
+  .sort((a,b)=>PRIORITY.indexOf(a.competition)-PRIORITY.indexOf(b.competition)||new Date(a.kickoff)-new Date(b.kickoff)).slice(0,20);
+ const crests=await loadCrests();
  const {data:session}=await db.auth.getSession();user=session.session?.user||null;
  if(user){const {data:mine}=await db.rpc("porra_my_predictions");(mine||[]).forEach(p=>myPreds[String(p.match_id)]=p);}
  document.getElementById("status").textContent=user
@@ -75,20 +99,21 @@ async function load(){
   :"Inicia sesión desde la portada para guardar tus pronósticos. El ranking es público.";
  const box=document.getElementById("matches");
  box.innerHTML=upcoming.map(p=>{
-  const mine=myPreds[String(p.id)];
-  const when=new Date(p.fecha).toLocaleString("es-ES",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
-  return `<article class="match" data-id="${esc(p.id)}">
-   <div class="meta"><span>${esc(p.competicion)}${p.jornada?" · J"+esc(p.jornada):""}</span><span>${esc(when)}</span></div>
+  const mine=myPreds[String(p.match_id)];
+  const extra=crests[String(p.match_id)]||{};
+  const when=new Date(p.kickoff).toLocaleString("es-ES",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+  return `<article class="match" data-id="${esc(p.match_id)}">
+   <div class="meta"><span>${esc(p.competition)}${extra.jornada?" · J"+esc(extra.jornada):""}</span><span>${esc(when)}</span></div>
    <div class="teams">
-    <div class="team">${p.escudo_local?`<img src="${esc(p.escudo_local)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`:""}<span>${esc(p.local)}</span></div>
-    <div class="score"><input type="number" inputmode="numeric" min="0" max="15" step="1" value="${mine?mine.home_goals:""}" aria-label="Goles ${esc(p.local)}"><b>-</b><input type="number" inputmode="numeric" min="0" max="15" step="1" value="${mine?mine.away_goals:""}" aria-label="Goles ${esc(p.visitante)}"></div>
-    <div class="team away"><span>${esc(p.visitante)}</span>${p.escudo_visitante?`<img src="${esc(p.escudo_visitante)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`:""}</div>
+    <div class="team">${extra.escudo_local?`<img src="${esc(extra.escudo_local)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`:""}<span>${esc(p.home_team)}</span></div>
+    <div class="score"><input type="number" inputmode="numeric" min="0" max="15" step="1" value="${mine?mine.home_goals:""}" aria-label="Goles ${esc(p.home_team)}"><b>-</b><input type="number" inputmode="numeric" min="0" max="15" step="1" value="${mine?mine.away_goals:""}" aria-label="Goles ${esc(p.away_team)}"></div>
+    <div class="team away"><span>${esc(p.away_team)}</span>${extra.escudo_visitante?`<img src="${esc(extra.escudo_visitante)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`:""}</div>
    </div>
    <button type="button" class="save" ${user?"":"disabled"}>${mine?"ACTUALIZAR PRONÓSTICO":"GUARDAR PRONÓSTICO"}</button>
    <div class="saved" aria-live="polite">${mine?"✓ Pronóstico guardado":""}</div></article>`;
  }).join("")||'<p class="status">No hay partidos esta semana en las ligas principales.</p>';
  box.querySelectorAll(".match").forEach(card=>{
-  const match=upcoming.find(p=>String(p.id)===card.dataset.id);
+  const match=upcoming.find(p=>String(p.match_id)===card.dataset.id);
   card.querySelectorAll("input").forEach(inp=>inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();card.querySelector(".save").click();}}));
   card.querySelector(".save").addEventListener("click",async()=>{
    const [h,a]=card.querySelectorAll("input");
@@ -96,7 +121,8 @@ async function load(){
    const note=card.querySelector(".saved");
    if(!Number.isInteger(hg)||!Number.isInteger(ag)||hg<0||ag<0||hg>15||ag>15){note.textContent="Pon un resultado válido (0-15).";return;}
    const btn=card.querySelector(".save");btn.disabled=true;
-   const {error}=await db.rpc("porra_submit",{p_match_id:String(match.id),p_competition:match.competicion,p_home:match.local,p_away:match.visitante,p_kickoff:match.fecha,p_home_goals:hg,p_away_goals:ag});
+   /* Solo id y goles: competición, equipos y cierre los pone el servidor. */
+   const {error}=await db.rpc("porra_submit",{p_match_id:String(match.match_id),p_home_goals:hg,p_away_goals:ag});
    btn.disabled=false;
    note.textContent=error?"⚠ No se pudo guardar. Si el partido ya empezó, el pronóstico está cerrado.":"✓ Pronóstico guardado";
    if(!error)btn.textContent="ACTUALIZAR PRONÓSTICO";
@@ -105,10 +131,9 @@ async function load(){
  loadRanking();
 }
 async function loadRanking(){
- const ws=weekStart();
- const results=allMatches.filter(p=>p.estado==="FINISHED"&&p.goles_local!==null&&p.goles_visitante!==null)
-  .map(p=>({match_id:String(p.id),home_goals:Number(p.goles_local),away_goals:Number(p.goles_visitante)}));
- const {data,error}=await db.rpc("porra_ranking",{p_results:results,p_week_start:ws});
+ /* Puntos calculados en servidor desde los resultados de porra_matches;
+    el cliente ya no manda resultados. */
+ const {data,error}=await db.rpc("porra_ranking",{p_week_start:weekStart()});
  const box=document.getElementById("ranking");
  if(error){box.innerHTML='<p class="status">No se pudo cargar el ranking.</p>';return;}
  box.innerHTML=(data&&data.length)?data.map((r,i)=>`<div class="rank"><b class="pos">${i+1}</b><div><b>${esc(publicName(r.username))}</b><small>${r.exact} exactos · ${r.played} partidos</small></div><span class="pts">${r.points} pts</span></div>`).join("")
