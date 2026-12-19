@@ -676,14 +676,13 @@ def main():
         "rango_consultado": {"desde": season_start.isoformat(), "hasta": season_end.isoformat()},
         "competiciones_consultadas": successful,
         "peticiones_realizadas": calls,
+        "diagnostico_rfef": DIAGNOSTICS,
         "errores": errors,
         "partidos": rows,
     }
-    output_path.write_text(json.dumps(output, ensure_ascii=False, indent=2), encoding="utf-8")
     DIAGNOSTICS["ultima_actualizacion"] = datetime.now(ZoneInfo("UTC")).isoformat()
     DIAGNOSTICS["peticiones_realizadas"] = calls
-    Path("datos_rfef_diagnostico.json").write_text(
-        json.dumps(DIAGNOSTICS, ensure_ascii=False, indent=2), encoding="utf-8")
+    output_path.write_text(json.dumps(output, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"BDFutbol: {len(rows)} partidos; {calls} peticiones; {len(successful)} competiciones.")
     if not successful:
         raise RuntimeError("No se pudo consultar ninguna competición española.")

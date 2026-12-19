@@ -105,7 +105,7 @@ Verificado en vivo en Supabase (`football_standings`, `career_clubs`,
   y Segunda (2 llamadas) a `career_player_season_stats` si la respuesta es
   reconocible — cobertura parcial, etiquetada como tal en la interfaz — y
   (3) hace una sonda de 1 llamada a `/clubs/{id}/squad` y deja la forma de
-  la respuesta en `datos_rfef_diagnostico.json` para decidir el siguiente
+  la respuesta en el campo `diagnostico_rfef` de `datos_futbol_espanol.json` para decidir el siguiente
   paso con evidencia. Si `leaders`/`squad` no devuelven datos utilizables,
   no se escribe ninguna cifra inventada y el diagnóstico lo registra.
 - Siguiente paso si se quiere plantilla completa + escudos: contratar un
