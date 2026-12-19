@@ -242,7 +242,7 @@ function paintProgress(list){
  porraMatches=list||porraMatches;
  const box=document.getElementById("porraProgress");if(!box)return;if(!porraMatches.length){box.hidden=true;return;}
  const done=porraMatches.filter(p=>myPreds[String(p.match_id)]).length;
- const next=porraMatches.filter(p=>!myPreds[String(p.match_id)]).sort((a,b)=>new Date(a.kickoff)-new Date(b.kickoff))[0];
+ const next=porraMatches.filter(p=>!myPreds[String(p.match_id)]&&new Date(p.kickoff)>new Date()).sort((a,b)=>new Date(a.kickoff)-new Date(b.kickoff))[0];
  const when=next?new Date(next.kickoff).toLocaleString("es-ES",{timeZone:"Europe/Madrid",weekday:"short",hour:"2-digit",minute:"2-digit"}):"";
  box.hidden=false;
  document.getElementById("porraProgressText").textContent=user
@@ -272,8 +272,16 @@ function paintCountdowns(){
    span.textContent=span.dataset.when;
   }
  });
+ /* Al pitido, guardar-todos/rellenar y el progreso se ponen al dia
+    sin recargar: antes quedaban visibles con todo ya cerrado y el
+    proximo cierre podia ser un partido ya empezado. */
+ const openCards=[...document.querySelectorAll(".match")].some(c=>c._match&&new Date(c._match.kickoff)>now);
+ const saveAllBtn=document.getElementById("saveAll"),fillBtn=document.getElementById("fillRandom");
+ if(saveAllBtn)saveAllBtn.hidden=!(user&&openCards);
+ if(fillBtn)fillBtn.hidden=!(user&&openCards);
+ if(porraMatches.length)paintProgress();
 }
-setInterval(paintCountdowns,30000);
+setInterval(paintCountdowns,10000);
 /* Guardar todos los rellenos de una vez, en orden de cierre. */
 let saveAllBusy=false;
 document.getElementById("saveAll").addEventListener("click",async()=>{

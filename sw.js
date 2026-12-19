@@ -1,4 +1,4 @@
-const CACHE_NAME = "pelota-caliente-v44";
+const CACHE_NAME = "pelota-caliente-v45";
 /* Precache minimo: solo la portada y lo imprescindible para abrirla sin red.
    El resto de paginas se guarda en cache al visitarlas (navegacion network-first),
    para no descargar juegos enteros en la primera visita desde el movil. */
