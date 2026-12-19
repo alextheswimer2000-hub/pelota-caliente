@@ -994,7 +994,7 @@
     }
   ],
   "progreso_revision": {
-    "ultima_url_revisada": "https://as.com/futbol/segunda/obolskii-funde-a-las-palmas-y-le-da-candela-a-un-apasionante-sabadelll-f202612-n/",
+    "ultima_url_revisada": "https://www.sport.es/es/noticias/barca/ronald-araujo-salud-mental-familia-bienestar-ayuda-descanso-futbol-137669858",
     "fallos": {
       "https://as.com/futbol/primera/la-superpica-de-biwenger-elige-el-mejor-jugador-de-cada-partido-de-la-jornada-17-en-laliga-ea-sports-f202612-n/": {
         "intentos": 2,
@@ -1020,9 +1020,10 @@
         "detalle": "HTTP 403"
       },
       "https://www.sport.es/es/noticias/barca/ronald-araujo-salud-mental-familia-bienestar-ayuda-descanso-futbol-137669858": {
-        "intentos": 1,
-        "ultimo": "2026-12-19T16:10:25.033164+00:00",
-        "motivo": "http_fuente"
+        "intentos": 2,
+        "ultimo": "2026-12-19T18:14:13.438631+00:00",
+        "motivo": "http_fuente",
+        "detalle": "HTTP 403"
       },
       "https://as.com/futbol/primera/las-polemicas-de-la-jornada-17-de-laliga-ea-sports-penaltis-expulsiones-y-jugadas-controvertidas-f202612-n/": {
         "intentos": 1,
@@ -1086,11 +1087,13 @@
       }
     },
     "ultima_ejecucion": {
-      "fecha": "2026-12-19T18:05:06.218982+00:00",
-      "revisados": 0,
+      "fecha": "2026-12-19T18:14:13.439178+00:00",
+      "revisados": 1,
       "generados": 0,
-      "descartes": {},
-      "en_espera_omitidos": 17,
+      "descartes": {
+        "http_fuente": 1
+      },
+      "en_espera_omitidos": 16,
       "segunda_pasada": {
         "revisados": 0,
         "generados": 0
