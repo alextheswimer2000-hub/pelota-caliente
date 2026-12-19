@@ -4,10 +4,69 @@
  window.__pcCommunityRewards=true;
  const URL="https://dhqyayfjthubyauxfndv.supabase.co";
  const KEY="sb_publishable_s1ArZIg0iegOt8P9fMtosQ_6mXC48ls";
+ /* Orden de los segmentos en la rueda, empezando arriba y en sentido
+    horario: la etiqueta i queda a i*60 grados de la flecha superior. */
+ const PRIZES=[2,5,10,15,25,50];
  let client=null,userId=null,busy=false,connected=false;
  const el=id=>document.getElementById(id);
  function setText(id,value){const node=el(id);if(node)node.textContent=value;}
  function setStatus(message,error=false){const node=el("community-reward-status");if(node){node.textContent=message;node.classList.toggle("is-error",!!error);}}
+ /* Flecha fija arriba del todo: marca el segmento ganador. Si la página
+    ya la trae en su HTML no se duplica; si no, se crea aquí. */
+ function ensurePointer(){
+  const wheel=el("community-wheel");
+  if(!wheel||!wheel.parentElement)return;
+  const wrap=wheel.parentElement;
+  if(getComputedStyle(wrap).position==="static")wrap.style.position="relative";
+  if(wrap.querySelector(".community-wheel-pointer"))return;
+  if(!el("pc-roulette-pointer-style")){
+   const style=document.createElement("style");
+   style.id="pc-roulette-pointer-style";
+   style.textContent=".community-wheel-pointer{position:absolute;z-index:3;top:0;left:50%;transform:translateX(-50%);width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-top:24px solid #ff3548;filter:drop-shadow(0 2px 3px #000a)}"
+    +"@keyframes pc-roulette-waiting{to{transform:rotate(360deg)}}"
+    +".community-wheel.is-waiting{animation:pc-roulette-waiting 1.1s linear infinite}"
+    +".community-wheel span.is-winner{background:#ff3548;color:#fff;border-radius:999px;padding:1px 5px;box-shadow:0 2px 8px #0008}";
+   document.head.appendChild(style);
+  }
+  const pointer=document.createElement("div");
+  pointer.className="community-wheel-pointer";
+  pointer.setAttribute("aria-hidden","true");
+  wrap.appendChild(pointer);
+ }
+ function currentAngle(wheel){
+  const transform=getComputedStyle(wheel).transform;
+  if(!transform||transform==="none")return 0;
+  const values=transform.match(/matrix\(([^)]+)\)/);
+  if(!values)return 0;
+  const parts=values[1].split(",").map(Number);
+  return Math.atan2(parts[1],parts[0])*180/Math.PI;
+ }
+ /* Deja el segmento del premio justo bajo la flecha. Con animate la
+    rueda da varias vueltas antes de parar en ese segmento. */
+ function pointWheelAt(points,animate){
+  const wheel=el("community-wheel");
+  const index=PRIZES.indexOf(Number(points));
+  if(!wheel||index<0)return;
+  ensurePointer();
+  const from=currentAngle(wheel);
+  wheel.classList.remove("is-waiting","is-spinning");
+  wheel.querySelectorAll("span").forEach(span=>{
+   span.classList.toggle("is-winner",Number(span.textContent)===Number(points));
+  });
+  const target=(360-index*60)%360;
+  const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(!animate||reduced){
+   wheel.style.transition="none";
+   wheel.style.transform="rotate("+target+"deg)";
+   return;
+  }
+  const extra=((target-from)%360+360)%360;
+  wheel.style.transition="none";
+  wheel.style.transform="rotate("+from+"deg)";
+  void wheel.offsetWidth;
+  wheel.style.transition="transform 2.4s cubic-bezier(.12,.72,.08,1)";
+  wheel.style.transform="rotate("+(from+1440+extra)+"deg)";
+ }
  function updateClaim(data){
   const streak=Math.max(0,Number(data.streak)||0),days=Math.max(0,Number(data.weekly_days)||0);
   setText("community-daily-streak",streak+" "+(streak===1?"día":"días"));
@@ -19,6 +78,7 @@
   if(button&&data.roulette_points!==null&&data.roulette_points!==undefined){
    button.disabled=true;button.textContent="TIRADA DE HOY UTILIZADA";
    const reward=data.roulette_reward;
+   pointWheelAt(data.roulette_points,false);
    if(reward)setText("community-roulette-result",(reward.emoji||"🎁")+" Ya has ganado "+(reward.label||data.roulette_points+" puntos")+".");
   }
   window.dispatchEvent(new Event("pelota:refresh-points"));
@@ -38,17 +98,26 @@
   if(!client||!userId||busy||!button||button.disabled)return;
   busy=true;button.disabled=true;button.textContent="GIRANDO…";
   setText("community-roulette-result","La suerte está echada…");
-  const wheel=el("community-wheel"),spinStarted=Date.now();
-  if(wheel){wheel.classList.remove("is-spinning");void wheel.offsetWidth;wheel.classList.add("is-spinning");}
+  const wheel=el("community-wheel");
+  ensurePointer();
+  if(wheel){
+   wheel.querySelectorAll("span.is-winner").forEach(span=>span.classList.remove("is-winner"));
+   wheel.style.transition="none";
+   wheel.style.transform="";
+   wheel.classList.add("is-waiting");
+  }
   try{
    const {data,error}=await client.rpc("spin_community_daily_roulette");
    if(error)throw error;
-   await new Promise(resolve=>setTimeout(resolve,Math.max(0,1400-(Date.now()-spinStarted))));
    const reward=data?.reward||{},points=Number(data?.points_awarded)||0;
+   /* El premio lo decide el servidor: la rueda para en su segmento. */
+   pointWheelAt(points,!data?.already_spun);
+   await new Promise(resolve=>setTimeout(resolve,data?.already_spun?0:2450));
    setText("community-roulette-result",(reward.emoji||"🎁")+" "+(reward.label||points+" puntos")+" "+(data?.already_spun?"(ya conseguida hoy)":"¡Añadidos a tu monedero!"));
    button.textContent="TIRADA DE HOY UTILIZADA";
    window.dispatchEvent(new Event("pelota:refresh-points"));
   }catch(error){
+   if(wheel)wheel.classList.remove("is-waiting");
    button.disabled=false;button.textContent="GIRAR RULETA GRATIS";
    setStatus(error.message||"No se ha podido girar la ruleta.",true);
    setText("community-roulette-result","");
@@ -58,6 +127,7 @@
   if(connected||!window.supabase?.createClient)return;
   connected=true;
   client=window.__pcSupabaseClient||(window.__pcSupabaseClient=window.supabase.createClient(URL,KEY));
+  ensurePointer();
   const button=el("community-roulette-spin");
   if(button&&!button.dataset.bound){button.dataset.bound="1";button.addEventListener("click",spin);}
   client.auth.getSession().then(({data})=>{
@@ -71,4 +141,5 @@
  }
  window.addEventListener("pelota:supabase-ready",connect);
  if(window.supabase?.createClient)connect();
+ else document.addEventListener("DOMContentLoaded",ensurePointer);
 })();
