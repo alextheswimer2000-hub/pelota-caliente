@@ -283,3 +283,71 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
     backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
   }
 }
+
+/* --- Tanda móvil/suscripción/compartir/publicidad --- */
+
+/* Nada desborda de lado en el móvil: clip (no hidden, que rompe el
+   sticky) en la raíz y medios que nunca superan su contenedor. Las
+   tablas anchas siguen desplazándose dentro de su caja. */
+html,body{overflow-x:clip}
+img,video,iframe,canvas,svg{max-width:100%}
+img,video{height:auto}
+main,section,article,div{min-width:0}
+
+/* Suscripción «Recibe lo mejor del día»: bloque en flujo al final
+   del contenido, objetivos de 48px y fila que se apila en móvil. */
+.pc-suscripcion{margin:34px auto 10px;padding:24px 22px;max-width:860px;
+  border:1px solid #6c5935;border-radius:16px;color:#f5f7fb;
+  background:radial-gradient(circle at 90% 10%,#ffbf471f,transparent 32%),
+    linear-gradient(115deg,#211e19,#141821 70%)}
+.pc-suscripcion h2{margin:0 0 8px;font-size:clamp(21px,4.5vw,28px);line-height:1.15}
+.pc-suscripcion p{margin:0 0 16px;color:#c1c8d4;font-size:14px;line-height:1.6}
+.pc-correo-etiqueta{display:block;margin:0 0 8px;font-size:12px;
+  font-weight:900;letter-spacing:.6px;color:#ffda8b}
+.pc-correo-fila{display:flex;gap:10px;flex-wrap:wrap}
+.pc-correo-fila input[type="email"]{flex:1 1 240px;min-width:0;min-height:48px;
+  padding:12px 14px;border:1px solid #4b586d;border-radius:10px;
+  background:#0d121b;color:#f5f7fb;font:inherit}
+.pc-correo-fila button{min-height:48px;padding:12px 20px;border:0;border-radius:10px;
+  background:linear-gradient(110deg,#ffb43f,#ffdc85);color:#25190a;
+  font:inherit;font-weight:1000;cursor:pointer}
+.pc-correo-fila button:disabled{opacity:.6;cursor:default}
+.pc-consentimiento{display:flex;gap:10px;align-items:flex-start;margin:14px 0 0;
+  color:#c1c8d4;font-size:13px;line-height:1.55;cursor:pointer}
+.pc-consentimiento input{flex:none;margin-top:2px}
+.pc-consentimiento a{color:#ffda8b;text-decoration:underline}
+.pc-trampa{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.pc-estado{min-height:20px;margin:12px 0 0;font-size:13px;font-weight:700}
+.pc-estado[data-tipo="ok"]{color:#8fe3b0}
+.pc-estado[data-tipo="error"]{color:#ff9aa6}
+.pc-alternar{min-height:44px;margin-top:6px;padding:8px 2px;border:0;
+  background:none;color:#ffda8b;font:inherit;font-size:13px;font-weight:800;
+  text-decoration:underline;cursor:pointer}
+
+/* Compartir: enlaces normales de 44px, sin SDKs de redes. */
+.pc-compartir{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:20px 0 0}
+.pc-compartir-etiqueta{font-size:11px;font-weight:1000;letter-spacing:1.2px;
+  text-transform:uppercase;color:#a2aaba}
+.pc-compartir a,.pc-compartir button{display:inline-flex;align-items:center;
+  min-height:44px;padding:9px 15px;border:1px solid #42495a;border-radius:99px;
+  background:#ffffff08;color:#f5f7fb;font:inherit;font-size:13px;
+  font-weight:800;text-decoration:none;cursor:pointer}
+.pc-compartir a:hover,.pc-compartir button:hover{border-color:#ffbf47;color:#ffda8b}
+
+/* Hueco de publicidad: siempre en el flujo, con la altura reservada
+   desde el principio (sin saltos) y etiquetado. Nunca fijo, nunca
+   sobre el contenido y sin tapar botones ni texto. En móvil la
+   altura es la de un banner grande; en escritorio, la de un
+   leaderboard. Sin proveedor no se carga ningún anuncio. */
+.pc-ad-slot{display:grid;place-items:center;min-height:100px;margin:26px auto;
+  max-width:860px;border:1px dashed #3a4356;border-radius:12px;
+  background:#ffffff05;color:#7f899a;font-size:11px;font-weight:900;
+  letter-spacing:1.6px;text-transform:uppercase}
+.pc-ad-slot:empty::before{content:"Publicidad"}
+@media (min-width:760px){.pc-ad-slot{min-height:120px}}
+@media (max-width:560px){
+  .pc-suscripcion{padding:20px 16px}
+  .pc-correo-fila{flex-direction:column}
+  .pc-correo-fila button{width:100%}
+  .pc-compartir a,.pc-compartir button{flex:1 1 30%;justify-content:center}
+}

@@ -1,10 +1,11 @@
-/* v50: actualizacion forzada de la PWA. El registro pasa a
+/* v51: suscripcion por correo, compartir y huecos de publicidad
+   (suscripcion-compartir.js precacheado). v50: actualizacion forzada de la PWA. El registro pasa a
    updateViaCache:"none" con registration.update() al cargar en
    todas las paginas (y chequeo al cargar en navegacion.js): la
    comprobacion de sw.js nunca sale de la cache HTTP, asi la app
    instalada deja de quedarse dias en una version vieja (rejilla
    de portada y cabecera incluidas). */
-const CACHE_NAME = "pelota-caliente-v50";
+const CACHE_NAME = "pelota-caliente-v51";
 /* Precache minimo: solo la portada y lo imprescindible para abrirla sin red.
    El resto de paginas se guarda en cache al visitarlas (navegacion network-first),
    para no descargar juegos enteros en la primera visita desde el movil. */
@@ -25,6 +26,7 @@ const APP_SHELL = [
   "./navegacion.js",
   "./cuenta.js",
   "./integraciones-futuras.js",
+  "./suscripcion-compartir.js",
   "./community-points.js",
   "./community-rewards.js",
   "./supabase-guard.js",
