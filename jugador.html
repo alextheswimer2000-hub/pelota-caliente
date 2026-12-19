@@ -88,7 +88,7 @@
    </label>
   </div>
   <div class="history-chart"><canvas id="playerHistoryChart" aria-label="Evolución estadística por partido"></canvas></div>
-  <div class="history-table-wrap"><table class="history-table"><thead><tr><th>PARTIDO / FECHA</th><th>MIN</th><th>GOL</th><th>ASI</th><th>xG</th><th>xA</th><th>VAL.</th></tr></thead><tbody id="historyRows"></tbody></table></div>
+  <div class="history-table-wrap"><table class="history-table"><thead><tr><th scope="col">PARTIDO / FECHA</th><th scope="col">MIN</th><th scope="col">GOL</th><th scope="col">ASI</th><th scope="col">xG</th><th scope="col">xA</th><th scope="col">VAL.</th></tr></thead><tbody id="historyRows"></tbody></table></div>
  </section>
  <p class="note">Los datos se muestran cuando están disponibles en el catálogo deportivo. Las estadísticas se atribuyen a la competición y temporada consultadas; los campos sin cobertura no se estiman.</p>
 </main>
@@ -115,7 +115,21 @@ async function load(){
   const md=document.querySelector('meta[name="description"]');
   if(md)md.content="Ficha de "+p.name+": equipo, posición, nacionalidad y datos disponibles en Pelota Caliente.";
   const og=document.querySelector('meta[property="og:title"]');
-  if(og)og.content=document.title;$("playerSubtitle").textContent=[positionName(p.position),club?.name].filter(Boolean).join(" · ")||"Ficha del catálogo";
+  if(og)og.content=document.title;
+  /* Canonical y og:url con el id validado (ver equipo.html): cada
+     ficha es su propia URL indexable, no la pagina generica. */
+  const canonicalUrl=location.origin+location.pathname+"?id="+encodeURIComponent(id);
+  const canonical=document.querySelector('link[rel="canonical"]');
+  if(canonical)canonical.href=canonicalUrl;
+  const ogUrl=document.querySelector('meta[property="og:url"]');
+  if(ogUrl)ogUrl.content=canonicalUrl;
+  const ogDesc=document.querySelector('meta[property="og:description"]');
+  if(ogDesc&&md)ogDesc.content=md.content;
+  const twTitle=document.querySelector('meta[name="twitter:title"]');
+  if(twTitle)twTitle.content=document.title;
+  const twDesc=document.querySelector('meta[name="twitter:description"]');
+  if(twDesc&&md)twDesc.content=md.content;
+  $("playerSubtitle").textContent=[positionName(p.position),club?.name].filter(Boolean).join(" · ")||"Ficha del catálogo";
   $("initials").textContent=(p.name||"PC").split(/\s+/).slice(0,2).map(x=>x[0]).join("").toUpperCase();
   if(p.photo_url&&p.photo_rights_status==="approved"){const img=document.createElement("img");img.src=p.photo_url;img.alt="Fotografía de "+p.name;img.loading="lazy";img.decoding="async";img.onerror=()=>img.remove();$("photoWrap").replaceChildren(img)}
   const chips=[positionName(p.position),club?.name,countryName(p.nationality)].filter(Boolean);
@@ -201,4 +215,5 @@ async function load(){
 load();
 </script>
 <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script><script defer src="./cookie-consent.js"></script><script defer src="./integraciones-futuras.js"></script><script defer src="./community-points.js"></script><footer class="pc-legal-footer" style="padding:24px;text-align:center;font-size:14px"><a href="aviso-legal.html">Aviso legal</a> · <a href="politica-privacidad.html">Política de privacidad</a> · <a href="politica-cookies.html">Política de cookies</a></footer><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}</script>
+<script src="./navegacion.js"></script>
 </body></html>

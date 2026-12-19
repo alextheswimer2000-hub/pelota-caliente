@@ -80,7 +80,10 @@
   });
 })();
 
-/* Agente IA: se carga diferido para no frenar la página. */
+/* Agente IA: se carga diferido para no frenar la página. Se espera al
+   evento load y luego a un hueco idle: antes el idle podia caer en
+   plena carga de datos/fotos y el agente (JS+CSS) competia con el
+   contenido principal por red e hilo en movil. */
 (function () {
   function load() {
     var s = document.createElement("script");
@@ -88,8 +91,13 @@
     s.defer = true;
     document.body.appendChild(s);
   }
-  if ("requestIdleCallback" in window) requestIdleCallback(load, { timeout: 3000 });
-  else setTimeout(load, 1200);
+  function idle() {
+    if ("requestIdleCallback" in window) {
+      requestIdleCallback(load, { timeout: 3000 });
+    } else setTimeout(load, 1200);
+  }
+  if (document.readyState === "complete") idle();
+  else window.addEventListener("load", idle, { once: true });
 })();
 
 /* Rendimiento: prefetch por intencion + preconnect a Supabase.
@@ -309,4 +317,70 @@
     });
     observer.observe(document.body, { childList: true, subtree: true });
   }
+})();
+
+/* PWA: sesiones largas (app instalada abierta todo el dia) nunca
+   comprobaban si habia service worker nuevo, y cuando el nuevo
+   tomaba el control la pagina seguia con el HTML/JS viejos sin
+   avisar: mezcla de versiones hasta cerrar del todo.
+   - Al volver a la pestana o recuperar conexion se pide
+     registration.update(), como mucho una vez cada 30 min.
+   - Si el controlador cambia y ya habia uno (no es la primera
+     instalacion), se ofrece recargar con un aviso descartable.
+     Nunca se recarga solo: en pleno directo o partida seria peor. */
+(function () {
+  if (!("serviceWorker" in navigator)) return;
+  var hadController = !!navigator.serviceWorker.controller;
+  var lastCheck = 0;
+  function checkUpdate() {
+    var now = Date.now();
+    if (now - lastCheck < 30 * 60 * 1000) return;
+    lastCheck = now;
+    navigator.serviceWorker.getRegistration()
+      .then(function (reg) { if (reg) return reg.update(); })
+      .catch(function () { /* sin red se reintenta al volver */ });
+  }
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible") checkUpdate();
+  });
+  window.addEventListener("online", checkUpdate);
+
+  var toastShown = false;
+  navigator.serviceWorker.addEventListener("controllerchange", function () {
+    if (!hadController || toastShown) return;
+    toastShown = true;
+    if (!document.body || document.getElementById("pc-update-toast")) return;
+    var toast = document.createElement("div");
+    toast.id = "pc-update-toast";
+    toast.setAttribute("role", "status");
+    toast.style.cssText =
+      "position:fixed;left:12px;right:12px;z-index:99990;" +
+      "bottom:calc(96px + env(safe-area-inset-bottom));" +
+      "max-width:520px;margin:auto;display:flex;flex-wrap:wrap;" +
+      "align-items:center;gap:10px;padding:12px 14px;" +
+      "border:1px solid #39465b;border-radius:12px;background:#141821;" +
+      "color:#f5f7fb;box-shadow:0 16px 55px #0009;" +
+      "font:600 13px/1.45 system-ui,sans-serif";
+    var text = document.createElement("span");
+    text.textContent = "Hay una versión nueva de Pelota Caliente.";
+    text.style.cssText = "flex:1 1 180px";
+    var reload = document.createElement("button");
+    reload.type = "button";
+    reload.textContent = "Recargar";
+    reload.style.cssText =
+      "min-height:44px;padding:10px 16px;border:1px solid #ffbf47;" +
+      "border-radius:8px;background:#ffbf47;color:#171717;" +
+      "font:inherit;font-weight:800;cursor:pointer";
+    reload.addEventListener("click", function () { location.reload(); });
+    var dismiss = document.createElement("button");
+    dismiss.type = "button";
+    dismiss.textContent = "Ahora no";
+    dismiss.style.cssText =
+      "min-height:44px;padding:10px 14px;border:1px solid #566176;" +
+      "border-radius:8px;background:#202a3a;color:#fff;" +
+      "font:inherit;font-weight:700;cursor:pointer";
+    dismiss.addEventListener("click", function () { toast.remove(); });
+    toast.append(text, reload, dismiss);
+    document.body.appendChild(toast);
+  });
 })();
