@@ -112,7 +112,7 @@ footer{text-align:center;color:#7f899a;font-size:10px;padding:24px}
 
 <h2>🏆 Ranking de la semana</h2>
 <p class="status" id="myRankSummary" aria-live="polite"></p>
-<div id="ranking" aria-live="polite"><p class="status">Cargando ranking…</p></div>
+<div id="ranking"><p class="status">Cargando ranking…</p></div>
 <button type="button" id="sharePorra" class="save" style="margin-top:14px">📣 RETAR A TUS AMIGOS</button><p class="status" id="shareStatus" aria-live="polite"></p>
 </main>
 <footer>PELOTA CALIENTE · La pasión se juega también.</footer>
@@ -229,7 +229,7 @@ async function load(){
  box.querySelectorAll(".match").forEach(card=>{
   const match=upcoming.find(p=>String(p.match_id)===card.dataset.id);
   card._match=match;card._save=()=>saveCard(card,match);
-  card.querySelectorAll("input").forEach(inp=>{inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();card.querySelector(".save").click();}});inp.addEventListener("input",()=>{const note=card.querySelector(".saved");if(myPreds[String(match.match_id)])note.textContent="✏️ Cambios sin guardar";});});
+  card.querySelectorAll("input").forEach(inp=>{inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();card.querySelector(".save").click();}});inp.addEventListener("input",()=>{const note=card.querySelector(".saved");const mine=myPreds[String(match.match_id)];const [h,a]=card.querySelectorAll("input");note.textContent=mine?(Number(h.value)===mine.home_goals&&Number(a.value)===mine.away_goals?"✓ Pronóstico guardado":"✏️ Cambios sin guardar"):"";});});
   card.querySelector(".save").addEventListener("click",()=>saveCard(card,match));
  });
  const saveAll=document.getElementById("saveAll");
