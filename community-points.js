@@ -95,6 +95,23 @@
   },6000);
  }
  window.addEventListener("pelota:need-supabase",()=>scheduleBoot(true));
- if(document.readyState==="complete")scheduleBoot();
- else window.addEventListener("load",()=>scheduleBoot(),{once:true});
+ /* Anonimo sin sesion guardada ni enlace de acceso en la URL: no se
+    descarga supabase-js (~100 KB) solo para pintar 0 puntos; el HTML
+    ya nace en 0/Canterano. Con sesion, con la libreria ya en la
+    pagina (juegos) o al pedirla (pelota:need-supabase) se arranca
+    como siempre, y si el login llega desde otra pestana el evento
+    storage despierta el monedero sin recargar. */
+ const hasSessionLike=()=>{
+  if(window.supabase?.createClient||window.__pcSupabaseClient)return true;
+  if(/access_token=|type=(signup|recovery|magiclink|invite)|error_description=/.test(location.hash))return true;
+  try{return Object.keys(localStorage).some(k=>/^sb-.*-auth-token$/.test(k))}catch(e){return false}
+ };
+ if(hasSessionLike()){
+  if(document.readyState==="complete")scheduleBoot();
+  else window.addEventListener("load",()=>scheduleBoot(),{once:true});
+ }else{
+  window.addEventListener("storage",e=>{
+   if(e.key&&/^sb-.*-auth-token$/.test(e.key)&&e.newValue)scheduleBoot(true);
+  });
+ }
 })();

@@ -311,9 +311,17 @@ self.addEventListener("install", (event) => {
      precachear la portada de hace 10 minutos como si fuera la nueva. */
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => Promise.allSettled(APP_SHELL.map((url) =>
-        cache.add(new Request(new URL(url, self.location.href),
-          { cache: "reload" })))))
+      .then(async (cache) => {
+        const add = (url) => cache.add(new Request(
+          new URL(url, self.location.href), { cache: "reload" }));
+        const results = await Promise.allSettled(APP_SHELL.map(add));
+        /* Un fallo suelto (red movil que parpadea al instalar) dejaba
+           la PWA sin esa pieza offline para siempre: un reintento de
+           solo las que fallaron, sin tumbar la instalacion si aun
+           asi no llegan. */
+        const failed = APP_SHELL.filter((_, i) => results[i].status === "rejected");
+        if (failed.length) await Promise.allSettled(failed.map(add));
+      })
       .then(() => self.skipWaiting())
   );
 });
