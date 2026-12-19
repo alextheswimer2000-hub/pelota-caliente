@@ -30,7 +30,8 @@ assert.ok(!/\.email\b/.test(porra), "porra nunca muestra el correo");
 
 for (const page of ["juegos.html", "cuenta.js"]) {
   const src = read(page);
-  assert.ok(src.includes('includes("@")') || src.includes("includes('@')"),
+  assert.ok(src.includes('includes("@")') || src.includes("includes('@')") ||
+    src.includes("[A-Za-z0-9_.-]{3,24}"),
     `${page}: nombre público sin correos`);
 }
 assert.ok(!/textContent\s*=\s*[^;]*\.email/.test(read("cuenta.js")),

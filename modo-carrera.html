@@ -932,7 +932,7 @@ body.career-game-active #workspaceContent .squad-toolbar select{min-height:38px;
  body.career-game-active #workspaceTabs::before{content:"🔥 PELOTA CALIENTE";display:block;padding:4px 8px 12px;font:900 13px 'Barlow Condensed';letter-spacing:1.2px;color:#ffda8b}
  body.career-game-active #workspaceTabs button{width:100%;text-align:left;border-radius:10px;padding:11px 12px;background:#ffffff08}
  body.career-game-active #workspaceTabs button.active{background:linear-gradient(90deg,#ff3548,#ff7a3d);border-color:transparent;color:#fff;box-shadow:0 6px 20px #ff354855}
- #pcBottomNav,#pcDrawerBtn{display:none!important}
+ body.career-game-active #pcBottomNav,body.career-game-active #pcDrawerBtn{display:none!important}
  body.career-game-active #workspaceContent[data-tab="overview"]{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(340px,.88fr);gap:12px;align-content:start}
  body.career-game-active #workspaceContent[data-tab="overview"]>.pc-hub-strip,body.career-game-active #workspaceContent[data-tab="overview"]>.pc-tasks{grid-column:1/-1}
  body.career-game-active #workspaceContent[data-tab="overview"]>.pc-lineup-pitch-panel{grid-column:2;grid-row:span 4;position:sticky;top:0;margin:0}
@@ -945,6 +945,15 @@ body.career-game-active #workspaceContent .squad-toolbar select{min-height:38px;
  body.career-game-active #workspaceContent[data-tab="overview"]{grid-template-columns:minmax(0,1fr) minmax(300px,.92fr)}
  .pc-pitch-row .pc-lineup-player{flex-basis:92px;padding:5px}
  .pc-lineup-player img,.pc-lineup-fallback{width:34px;height:34px;flex-basis:34px}
+}
+</style><style id="pc-landscape-audit">
+/* Apaisado movil estrecho (tumbado, notch a un lado): rail mas fino y
+   safe-area lateral para que el feed/alineacion no queden bajo el notch. */
+@media (orientation:landscape) and (max-width:880px){
+ body.career-game-active #careerWorkspace{grid-template-columns:132px minmax(0,1fr);column-gap:8px;padding-left:calc(7px + env(safe-area-inset-left));padding-right:calc(7px + env(safe-area-inset-right));padding-bottom:calc(7px + env(safe-area-inset-bottom))}
+ body.career-game-active #workspaceTabs{padding:8px 6px}
+ body.career-game-active #workspaceTabs button{padding:7px 8px;font-size:9px}
+ body.career-game-active #workspaceContent[data-tab="overview"]{grid-template-columns:minmax(0,1fr) minmax(260px,.92fr);gap:8px}
 }
 </style><style id="pc-card-tiers">
 .pc-tier-bronze{border-color:#b0763c!important;background:linear-gradient(160deg,#3a2413,#17100a 60%)!important}
@@ -4002,6 +4011,19 @@ document.querySelectorAll("[data-pc-start]").forEach(function(b){b.addEventListe
 (function(){
  var status=document.getElementById("pcLandscapeStatus");
  document.getElementById("pcPortraitBtn")?.addEventListener("click",function(){document.body.classList.add("pc-portrait-ok")});
+ /* Escape = seguir en vertical; Tab queda atrapado en la puerta
+    mientras tapa la pantalla (dialogo modal de verdad). */
+ document.addEventListener("keydown",function(e){
+  var gateEl=document.getElementById("careerLandscapeGate");
+  if(!gateEl||getComputedStyle(gateEl).display==="none")return;
+  if(e.key==="Escape"){document.body.classList.add("pc-portrait-ok");return;}
+  if(e.key!=="Tab")return;
+  var btns=[document.getElementById("pcLandscapeBtn"),document.getElementById("pcPortraitBtn")].filter(Boolean);
+  if(!btns.length)return;
+  var i=btns.indexOf(document.activeElement);
+  e.preventDefault();
+  btns[(i+(e.shiftKey?-1:1)+btns.length)%btns.length].focus();
+ });
  /* La puerta tapa todo en vertical: el foco va a su boton al aparecer
     (girar o entrar en partida), no se queda detras del overlay. */
  var gate=document.getElementById("careerLandscapeGate");

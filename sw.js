@@ -1,4 +1,5 @@
-/* v56: instalador PWA visible (pwa-instalar.js, tarjeta en flujo
+/* v57: juegos/comunidad (Basket teclado+reintentos, Fantasy safe-area,
+   Carrera apaisado estrecho, chat sin doble envio). v56: instalador PWA visible (pwa-instalar.js, tarjeta en flujo
    al final del main, sin tapar chat/cookies/barra) y estadisticas.html
    al estandar de la casa (manifest, accesibilidad, SW, precache).
    v55: chat en directo visible en portada (lanzador izquierda sobre
@@ -12,7 +13,7 @@
    comprobacion de sw.js nunca sale de la cache HTTP, asi la app
    instalada deja de quedarse dias en una version vieja (rejilla
    de portada y cabecera incluidas). */
-const CACHE_NAME = "pelota-caliente-v56";
+const CACHE_NAME = "pelota-caliente-v57";
 /* Precache minimo: solo la portada y lo imprescindible para abrirla sin red.
    El resto de paginas se guarda en cache al visitarlas (navegacion network-first),
    para no descargar juegos enteros en la primera visita desde el movil. */

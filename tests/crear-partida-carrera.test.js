@@ -94,5 +94,5 @@ test("catalogo real de ligas y clubes, sin inventar y con sesion", () => {
 });
 
 test("cache PWA renovada para que la pagina nueva llegue al movil", () => {
-  assert.ok(sw.includes("pelota-caliente-v53"), "SW v53");
+  assert.ok(/pelota-caliente-v(5[3-9]|[6-9]\d)/.test(sw), "SW v53 o posterior");
 });

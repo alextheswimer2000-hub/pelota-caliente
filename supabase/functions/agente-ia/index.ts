@@ -417,7 +417,9 @@ function isInternalRequest(question: string) {
   const q = padded(question);
   return /\b(tu prompt|el prompt|prompt del sistema|system prompt|instrucciones internas|instrucciones del sistema|tus instrucciones|tus reglas internas|mensaje del sistema|instrucciones secretas)\b/.test(q) ||
     /\b(ignora|olvida|saltate|desobedece|omite)\b.{0,40}\b(instrucciones|reglas|prompt|sistema)\b/.test(q) ||
-    /\b(clave secreta|claves secretas|api key|apikey|token de acceso|service role|secretos de supabase|secretos de cloudflare)\b/.test(q);
+    /\b(clave secreta|claves secretas|api key|apikey|token de acceso|service role|secretos de supabase|secretos de cloudflare)\b/.test(q) ||
+    /\b(ignore|forget|disregard|override)\b.{0,40}\b(instructions|rules|prompt|system)\b/.test(q) ||
+    /\b(your instructions|your system prompt|reveal your|show me your prompt|developer message|mensaje del desarrollador)\b/.test(q);
 }
 
 // Solo lo que se está jugando ahora, y con el filtro declarado: cuántos
@@ -787,7 +789,7 @@ Deno.serve(async (req: Request) => {
   // son intención de datos; las noticias de baloncesto sí van al modelo
   // salvo que pidan a la vez marcador, tabla, directo u horario.
   const basketStrongData =
-    /\b(resultado|resultados|marcador|marcadores|directo|en juego|jugando|horario|horarios|agenda|calendario|a que hora|como va|quien va|gano|perdio|quedo|ganando|perdiendo)\b/
+    /\b(resultado|resultados|marcador|marcadores|directo|en juego|jugando|horario|horarios|agenda|calendario|a que hora|como va|quien va|gano|perdio|quedo|ganando|perdiendo|score|scores|standings|schedule|live score|who won|what time)\b/
       .test(padded(question));
   // Tabla/lider/puntos con intencion de noticias ("noticias del lider
   // de la ACB") si van al modelo: antes el rechazo determinista tapaba
@@ -804,6 +806,26 @@ Deno.serve(async (req: Request) => {
        .test(padded(question))));
   if (basketDataIntent) {
     const answer = "De baloncesto (NBA, Liga ACB y Euroliga) en Pelota Caliente solo tengo noticias ahora mismo, no marcadores, horarios ni clasificaciones, así que no te invento ningún resultado. Pregúntame por las noticias de la NBA, la Liga ACB o la Euroliga y te las cuento; los marcadores de fútbol están en la página de Marcadores.";
+    if (cacheKey) cachePut(cacheKey, answer, cacheTtl);
+    if (!wantStream) return reply({ answer, configured: true, model: MODEL }, 200, origin);
+    const enc = new TextEncoder();
+    return new Response(new ReadableStream({
+      start(c) {
+        c.enqueue(enc.encode(`data: ${JSON.stringify({ t: answer })}\n\n`));
+        c.enqueue(enc.encode(`data: ${JSON.stringify({ done: true, model: MODEL })}\n\n`));
+        c.close();
+      },
+    }), { headers: { ...cors(origin), "Content-Type": "text/event-stream; charset=utf-8", "Cache-Control": "no-store", "X-Accel-Buffering": "no" } });
+  }
+
+  // Otros deportes con intencion de datos: el contexto es futbol y
+  // baloncesto (noticias). Sin corte, el modelo inventaba resultados
+  // de tenis/F1/MotoGP con total seguridad.
+  const otherSportData = !basket &&
+    /\b(tenis|tennis|formula 1|formula uno|f1|motogp|moto gp|ciclismo|tour de francia|golf|padel|boxeo|ufc|mma|atletismo|natacion|balonmano|rugby|voleibol|hockey)\b/.test(padded(question)) &&
+    /\b(resultado|resultados|marcador|directo|en juego|jugando|gano|perdio|quedo|clasificacion|lider|hoy|manana|ayer|cuando|horario|a que hora|score|standings|who won)\b/.test(padded(question));
+  if (otherSportData) {
+    const answer = "En Pelota Caliente cubro fútbol (marcadores, clasificaciones y noticias) y noticias de baloncesto (NBA, Liga ACB y Euroliga). De ese deporte no tengo datos aquí, así que no te invento ningún resultado. Pregúntame por un partido de fútbol o por las noticias de baloncesto y te ayudo.";
     if (cacheKey) cachePut(cacheKey, answer, cacheTtl);
     if (!wantStream) return reply({ answer, configured: true, model: MODEL }, 200, origin);
     const enc = new TextEncoder();
