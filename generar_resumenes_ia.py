@@ -635,6 +635,8 @@ def validar_resumen(texto, titulo, original):
         return False, "sin_cierre"
     if hay_copia_literal(texto, original):
         return False, "copia_literal"
+    if resumen_es_previa_caducada(titulo, texto):
+        return False, "previa_caducada"
     respaldadas = _cifras(titulo) | _cifras(original)
     if _cifras(texto) - respaldadas:
         return False, "cifras_sin_respaldo"
@@ -756,6 +758,34 @@ def motivo_no_resumible(noticia):
                                    "cómo queda la clasificación",
                                    "como queda la clasificacion")):
         return "pagina_de_datos"
+
+    # Página-sección paginada («Euroleague», eurohoops.net/es/
+    # euroleague-es/page/1437/, 2026-12-19 23:07 CET): el RSS la
+    # colaba como noticia de Euroliga y el generador le pegó el
+    # resumen de otra pieza (Abalde). Una URL /page/N/ es un
+    # listado, nunca un artículo.
+    # Sin re: esta función se extrae suelta en tests (espejo).
+    _partes = enlace.split("/")
+    if any(p in ("page", "pagina") and i + 1 < len(_partes)
+           and _partes[i + 1].split("?")[0].isdigit()
+           for i, p in enumerate(_partes)):
+        return "pagina_de_datos"
+    # Página de servicio de jornada («Jornada 17 de la Liga:
+    # horarios, resultados de los partidos y resumen», EL PAÍS
+    # 2026-12-19): se actualiza en vivo, el resumen generado
+    # caduca en horas y llegó a afirmar resultados contrarios.
+    if "horarios, resultados" in titulo or \
+            "horarios y resultados" in titulo or \
+            "resultados y horarios" in titulo:
+        return "pagina_de_datos"
+    # Índice genérico de partido («Noticias Barcelona - Real
+    # Sociedad: La Liga - Fútbol», Eurosport vía Google,
+    # 2026-12-19): sin foto ni resumen posibles ocupaba hueco
+    # de LaLiga. «Noticias del Barça: ...» sí puede ser noticia.
+    _t = titulo.lstrip()
+    if _t.startswith("noticias ") and " - " in _t and \
+            ":" in _t.split(" - ", 1)[1]:
+        return "pagina_de_datos"
     if "estadísticas de goles" in titulo or \
             "estadisticas de goles" in titulo:
         if any(p in titulo for p in ("ambos anotan", "arco en cero",
@@ -789,6 +819,33 @@ def motivo_no_resumible(noticia):
         return "directo_en_vivo"
     return ""
 
+
+
+def resumen_es_previa_caducada(titulo, resumen):
+    """Resumen de previa bajo un titular que ya trae el resultado.
+
+    «Barcelona 3-0 Real Sociedad: resumen, goles y resultado» salió
+    con «El Barcelona de Flick recibe hoy a la Real Sociedad...»
+    (2026-12-19 23:42 CET): el directo de AS se resumió antes del
+    partido y el resumen se reutilizaba por URL para siempre.
+    Solo cae si el titular anuncia marcador/crónica final Y el
+    resumen habla en clave de previa; una previa legítima (titular
+    sin resultado) no se toca.
+    """
+    titulo = (titulo or "").lower()
+    resumen = (resumen or "").lower()
+    if not resumen:
+        return False
+    titular_final = bool(
+        re.search(r"\b\d{1,3}\s*[-–]\s*\d{1,3}\b", titulo)
+        or "resumen, goles" in titulo or "resumen y goles" in titulo)
+    if not titular_final:
+        return False
+    return any(x in resumen for x in (
+        "recibe hoy", "recibirá", "se enfrenta hoy", "se enfrentará",
+        "buscará", "intentará", "llega a la cita", "antes del partido",
+        "en la previa", "previa del partido", "esta noche se",
+        "hoy a las", "quiere igualar su", "con la intención de igualar"))
 
 def es_baloncesto(noticia):
     """NBA, ACB y Euroliga (competición «baloncesto») de la portada."""
@@ -948,7 +1005,27 @@ def main():
         if isinstance(item, dict) and item.get("enlace") and item.get("resumen_propio")
     }
     noticias = datos.get("noticias", [])
+    # Purga de previas caducadas ya guardadas: sin esto el resumen
+    # de antes del partido se reutilizaba por URL para siempre
+    # bajo el titular con el resultado. Al caer, la noticia vuelve
+    # a pendiente y se regenera en esta misma pasada.
+    enlaces_caducados = {
+        n.get("enlace") for n in noticias
+        if resumen_es_previa_caducada(
+            n.get("titulo"), n.get("resumen_propio")
+            or aprobados.get(n.get("enlace")))}
+    if enlaces_caducados:
+        registro["resumenes"] = [
+            item for item in registro.get("resumenes", [])
+            if not (isinstance(item, dict)
+                    and item.get("enlace") in enlaces_caducados)]
+        for enlace in enlaces_caducados:
+            aprobados.pop(enlace, None)
+        print(f"Resúmenes de previa caducados purgados: "
+              f"{len(enlaces_caducados)}")
     for noticia in noticias:
+        if noticia.get("enlace") in enlaces_caducados:
+            noticia.pop("resumen_propio", None)
         if not noticia.get("resumen_propio") and noticia.get("enlace") in aprobados:
             noticia["resumen_propio"] = aprobados[noticia["enlace"]]
 
@@ -1073,6 +1150,10 @@ def main():
     EXTRA_POR_MOTIVO = {
         "longitud": "IMPORTANTE: el resumen debe tener entre 150 y 380 caracteres.",
         "copia_literal": "IMPORTANTE: no reproduzcas ninguna frase del texto; reescribe por completo.",
+        "previa_caducada": (
+            "IMPORTANTE: el titular ya trae el resultado final; "
+            "redacta la crónica en pasado con ese marcador, nada "
+            "de previa ni de lo que buscará cada equipo."),
         "cifras_sin_respaldo": (
             "IMPORTANTE: no incluyas ninguna cifra, ni en dígitos ni en "
             "palabras, que no aparezca en el titular o en el texto."),
