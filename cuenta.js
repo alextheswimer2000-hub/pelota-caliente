@@ -264,7 +264,17 @@
   else if (recoveryRequested || document.querySelector("[data-pc-identity]")) loadLibrary();
   else {
     /* En la portada el cliente llega con community-points.js; se espera sin
-       cargar la librería dos veces. Si no aparece, se carga aquí. */
+       cargar la librería dos veces. Si no aparece y hay sesión guardada (o
+       enlace de acceso), se carga aquí; en anónimo no se descarga
+       supabase-js solo para confirmar que no hay sesión: la identidad ya
+       nace pintada como «Sin iniciar sesión» y el clic en la cuenta pide
+       la librería por pelota:need-supabase -> pelota:supabase-ready. */
+    const hasSessionLike = () => {
+      if (recoveryRequested || recoveryError) return true;
+      if (/access_token=|type=(signup|recovery|magiclink|invite)/.test(location.hash)) return true;
+      try { return Object.keys(localStorage).some((k) => /^sb-.*-auth-token$/.test(k)); }
+      catch (e) { return false; }
+    };
     let waited = 0;
     const timer = setInterval(() => {
       waited += 500;
@@ -273,7 +283,8 @@
         boot();
       } else if (waited >= 20000) {
         clearInterval(timer);
-        loadLibrary();
+        if (hasSessionLike()) loadLibrary();
+        else resolveReady(null);
       }
     }, 500);
     window.addEventListener("pelota:supabase-ready", () => { clearInterval(timer); boot(); }, { once: true });

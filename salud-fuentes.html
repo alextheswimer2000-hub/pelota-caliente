@@ -32,7 +32,7 @@
 <style>
 :root{color-scheme:dark;--bg:#0b0d12;--panel:#141821;--line:#293142;--red:#ff3548;--gold:#ffbf47;--txt:#f5f7fb;--muted:#a2aaba;--green:#50d6a0;--yellow:#ffd166}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}a{color:var(--gold);text-decoration:none}.wrap{max-width:1000px;margin:auto;padding:24px 18px 60px}header{border-bottom:1px solid var(--line);background:#10131b;padding:16px 18px}.top{max-width:1000px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:14px}.brand{font-weight:1000;font-size:22px}.brand b{color:var(--red)}.back{font-size:12px;font-weight:800}.hero{padding:26px;margin:22px 0;background:linear-gradient(120deg,#24151d,#151923);border:1px solid #45232b;border-radius:16px}.eyebrow{font-size:10px;letter-spacing:1.6px;color:var(--red);font-weight:900}.hero h1{font-size:clamp(28px,5vw,42px);margin:10px 0}.hero p,.muted{color:var(--muted);line-height:1.6}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.stat,.source{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}.stat strong{display:block;font-size:25px;margin-top:8px}.stat span,.source small{color:var(--muted);font-size:11px}.section-title{margin:30px 0 12px;font-size:19px}.source-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.source-head{display:flex;justify-content:space-between;gap:10px;align-items:center}.source h3{font-size:14px;margin:0}.pill{font-size:9px;font-weight:900;border-radius:30px;padding:5px 8px;background:#ffffff12}.ok{color:var(--green)}.warn{color:var(--yellow)}.bad{color:#ff8290}.footer{margin-top:24px;font-size:11px;color:var(--muted)}button{background:#242d3c;color:var(--txt);border:1px solid #394459;padding:9px 13px;border-radius:9px;font-weight:800} @media(max-width:650px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.source-list{grid-template-columns:1fr}.wrap{padding-inline:14px}}
-</style><link rel="stylesheet" href="./accesibilidad.css"><script type="application/ld+json">
+</style><script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -67,7 +67,7 @@
     }
   ]
 }
-</script></head>
+</script><link rel="stylesheet" href="./accesibilidad.css"></head>
 <body><a class="pc-skip" href="#contenido">Saltar al contenido</a><header><div class="top"><a class="brand" href="./">PELOTA <b>CALIENTE</b></a><a class="back" href="./">← VOLVER A PORTADA</a></div></header>
 <main class="wrap" id="contenido" tabindex="-1"><section class="hero"><div class="eyebrow">TRANSPARENCIA EDITORIAL</div><h1>Salud de las fuentes</h1><p>Comprueba cuándo se actualizaron las noticias, cuántas fuentes responden y si hay incidencias en los canales RSS.</p><div id="updated" class="muted">Consultando estado…</div></section>
 <section class="stats" aria-label="Resumen"><article class="stat"><span>NOTICIAS PUBLICADAS</span><strong id="total">—</strong></article><article class="stat"><span>FUENTES CORRECTAS</span><strong id="working">—</strong></article><article class="stat"><span>FUENTES CON INCIDENCIAS</span><strong id="issues">—</strong></article><article class="stat"><span>SIN FECHA DESCARTADAS</span><strong id="undated">—</strong></article></section>
