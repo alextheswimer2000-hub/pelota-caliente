@@ -1395,10 +1395,46 @@
     {
       "enlace": "https://www.mundodeportivo.com/futbol/villarreal/20261219/1004265062/mikautadze-golpea-dos-veces-villarreal-remonta-sadar.html",
       "resumen_propio": "El georgiano Georges Mikautadze marcó un doblete en cuatro minutos que permitió al Villarreal remontar al Osasuna en El Sadar, que jugó con un hombre menos tras la expulsión de Boyomo."
+    },
+    {
+      "enlace": "https://acb.com/es/liga/noticias/unicaja-se-luce-ante-asisa-joventut-haciendo-historia-desde-el-675-115-98-146725",
+      "resumen_propio": "El Unicaja igualó el récord histórico de triples de la Liga Endesa (24) para golejar al Asisa Joventut por 115-98, con 18 y 19 puntos de Kevin Knox y Kendrick Perry respectivamente."
+    },
+    {
+      "enlace": "https://acb.com/es/liga/noticias/el-unicaja-iguala-el-record-de-triples-de-la-liga-endesa-146724",
+      "resumen_propio": "El Unicaja igualó el récord histórico de triples de la Liga Endesa con 24 canastas para derrotar por 115-98 al Asisa Joventut, liderado por Kendrick Perry con 5 triples."
+    },
+    {
+      "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261219/1004265073/marquez-confio-digo-champions-barca-ano.html",
+      "resumen_propio": "Marc Márquez, retirado del motociclismo, mostró su confianza en que el FC Barcelona pueda ganar la Champions League esta temporada y destacó la calidad del equipo de Flick."
+    },
+    {
+      "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261219/1004265050/1x1-barca-real-descanso.html",
+      "resumen_propio": "El portero evitó un gol a Guedes y vio roja tras chocar con Gorrotxategi. El extremo marcó dos goles rápidos y asistió a Rodri."
+    },
+    {
+      "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261219/1004265090/expulsion-gerard-martin-pierde-derbi.html",
+      "resumen_propio": "Gerard Martín fue expulsado tras patear a Gorrotxa en la cara y revisada la jugada por el VAR. El defensa del Barça se pierde el derbi del 2 de enero ante el Espanyol."
+    },
+    {
+      "enlace": "https://www.ole.com.ar/futbol-ascenso/primera-nacional-deportivo-madryn-colon-partido-resultado-gol-36-segundos-reducido-ascenso_0_aYuNYwKfVX.html",
+      "resumen_propio": "El ex Boca Solís marcó el gol a los 36 segundos tras un centro de Sosa, que el VAR validó tras una falta inicial de Marinucci."
+    },
+    {
+      "enlace": "https://www.ole.com.ar/futbol-internacional/heroe-total-arquero-atajo-penal-convirtio-gol-agonico-clasico-hungria_0_nMfaHmtAa2.html",
+      "resumen_propio": "Peter Szappanos, arquero del Újpest, atajó un penal y marcó de cabeza el gol del empate en el último minuto del clásico húngaro ante el Ferencvaros."
+    },
+    {
+      "enlace": "https://www.mundodeportivo.com/futbol/20261219/1004265085/urri-quiero-acabar-temporada-sabadell.html",
+      "resumen_propio": "El centrocampista del Sabadell, Marc Urri, ha declarado a Catalunya Ràdio que, si es posible, quiere terminar la temporada en el club, aunque su futuro sigue en el aire."
+    },
+    {
+      "enlace": "https://www.ole.com.ar/futbol-internacional/espana/video-raphinha-intratable-clavo-goles-minutos-real-sociedad_0_eRLbIHE3Vw.html",
+      "resumen_propio": "El brasileño, capitán del Barcelona, marcó dos goles en menos de cinco minutos frente a la Real Sociedad, uno tras una combinación con Adeyemi y otro desde un tiro libre."
     }
   ],
   "progreso_revision": {
-    "ultima_url_revisada": "https://primertiempo.co/futbol/america-y-nacional-fechas-y-horas-en-la-copa-libertadores-2027/",
+    "ultima_url_revisada": "https://www.ole.com.ar/futbol-internacional/espana/video-raphinha-intratable-clavo-goles-minutos-real-sociedad_0_eRLbIHE3Vw.html",
     "fallos": {
       "https://www.mundodeportivo.com/futbol/laliga/20261219/1004265043/sevilla-racing-club-mejores-fotos-goleada-hispalense.html": {
         "intentos": 2,
@@ -1517,27 +1553,41 @@
         "motivo": "error",
         "via": 2,
         "detalle": "ConnectionError"
+      },
+      "https://www.sport.es/es/noticias/barca/1x1-barca-real-sociedad-descanso-137676105": {
+        "intentos": 1,
+        "ultimo": "2026-12-19T21:08:48.736095+00:00",
+        "motivo": "http_fuente",
+        "via": 2,
+        "detalle": "HTTP 403"
+      },
+      "https://www.marca.com/baloncesto/acb/2026/12/19/unicaja-mete-pelea-copa-record-triples.html": {
+        "intentos": 1,
+        "ultimo": "2026-12-19T21:08:58.179441+00:00",
+        "motivo": "validacion",
+        "via": 2
       }
     },
     "ultima_ejecucion": {
-      "fecha": "2026-12-19T20:58:47.219928+00:00",
-      "revisados": 1,
-      "generados": 0,
+      "fecha": "2026-12-19T21:08:59.878393+00:00",
+      "revisados": 13,
+      "generados": 9,
       "descartes": {
-        "error_fuente": 1
+        "http_fuente": 1,
+        "copia_literal": 1
       },
-      "en_espera_omitidos": 15,
+      "en_espera_omitidos": 16,
       "segunda_pasada": {
-        "revisados": 0,
-        "generados": 0
+        "revisados": 2,
+        "generados": 1
       },
       "aplazados_segunda_pasada": 0,
       "reintentos_espera": {
         "revisados": 0,
         "generados": 0
       },
-      "imagenes_nuevas": 0,
-      "imagenes_revisadas": 1
+      "imagenes_nuevas": 3,
+      "imagenes_revisadas": 2
     },
     "fallos_imagen": {
       "https://www.dazn.com/es-ES/news/futbol/alineaciones-fc-barcelona-real-sociedad-once-inicial-banquillo-suplentes-hansi-flick-pellegrino-matarazzo-laliga-202627/katswgmnf2di1uqkkxcr0ldp0": {
@@ -1565,16 +1615,6 @@
         "ultimo": "2026-12-19T20:34:29.390229+00:00",
         "via": 2
       },
-      "https://www.sport.es/es/videos/barca/20261219/reencuentro-hector-fort-ex-companeros/137676950.shtml": {
-        "intentos": 1,
-        "ultimo": "2026-12-19T20:49:01.680185+00:00",
-        "via": 2
-      },
-      "https://www.sport.es/es/videos/barca/20261219/pau-cubarsi-ofrecio-golden-boy/137676818.shtml": {
-        "intentos": 1,
-        "ultimo": "2026-12-19T20:55:27.764504+00:00",
-        "via": 2
-      },
       "https://www.espn.com/soccer/report/_/gameId/401879200": {
         "intentos": 1,
         "ultimo": "2026-12-19T20:55:28.099409+00:00",
@@ -1598,6 +1638,16 @@
       "https://primertiempo.co/futbol/america-y-nacional-fechas-y-horas-en-la-copa-libertadores-2027/": {
         "intentos": 1,
         "ultimo": "2026-12-19T20:58:47.219864+00:00",
+        "via": 2
+      },
+      "https://www.sport.es/es/videos/barca/20261219/notas-fc-barcelona-frente-real/137677394.shtml": {
+        "intentos": 1,
+        "ultimo": "2026-12-19T21:08:59.652579+00:00",
+        "via": 2
+      },
+      "https://www.sport.es/es/noticias/barca/1x1-barca-real-sociedad-descanso-137676105": {
+        "intentos": 1,
+        "ultimo": "2026-12-19T21:08:59.878326+00:00",
         "via": 2
       }
     }
