@@ -579,8 +579,10 @@ def main():
     seen = set()
 
     quota_limited = False
+    standings_ok = False
     try:
         total_standings, published = sync_spanish_standings()
+        standings_ok = True
         print(f"RFEF: {total_standings} equipos publicados en siete grupos.")
         logos = sum(1 for _, _, items, _ in published for i in items if i.get("logo_url"))
         DIAGNOSTICS["escudos_en_clasificaciones"] = f"{logos}/{total_standings}"
@@ -684,8 +686,13 @@ def main():
     output_path.write_text(json.dumps(output, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"BDFutbol: {len(rows)} partidos; {calls} peticiones; {len(successful)} competiciones.")
     print(f"DIAGNÓSTICO RFEF: {DIAGNOSTICS}")
-    if not successful:
+    if not successful and not standings_ok:
         raise RuntimeError("No se pudo consultar ninguna competición española.")
+    if not successful:
+        # Las clasificaciones RFEF y el diagnóstico sí se publicaron; el
+        # JSON conserva los partidos anteriores. No tumbar el workflow:
+        # el fallo de partidos queda en "errores" del propio JSON.
+        print("AVISO: sin partidos nuevos; se publica el diagnóstico RFEF.")
 
 
 if __name__ == "__main__":
