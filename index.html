@@ -539,8 +539,14 @@ async function load(){
   const porCompeticion=key=>tomarUnicos(all.filter(n=>(n.competicion||"").toLowerCase()===key),3);
   const champions=porCompeticion("champions"),premier=porCompeticion("premier"),laliga=porCompeticion("laliga");
   const seriea=porCompeticion("seriea"),bundesliga=porCompeticion("bundesliga"),ligue1=porCompeticion("ligue1"),europa=porCompeticion("europa-league");
-  const basket=tomarUnicos(all.filter(n=>(n.deporte||"").toLowerCase()==="baloncesto"),6);
-  const nba=tomarUnicos(all.filter(n=>(n.deporte||"").toLowerCase()==="nba"),6);
+  // El recolector clasifica la NBA como deporte «baloncesto» y competición
+  // «nba» (nunca deporte «nba»): filtrar solo por deporte dejaba la sección
+  // NBA siempre vacía. Baloncesto excluye NBA para no consumir sus huecos
+  // en tomarUnicos antes de pintar la sección NBA.
+  const esNBA=n=>(n.deporte||"").toLowerCase()==="nba"||(n.competicion||"").toLowerCase()==="nba";
+  const esBaloncesto=n=>!esNBA(n)&&((n.deporte||"").toLowerCase()==="baloncesto"||(n.competicion||"").toLowerCase()==="baloncesto");
+  const basket=tomarUnicos(all.filter(esBaloncesto),6);
+  const nba=tomarUnicos(all.filter(esNBA),6);
   const deportes=tomarUnicos(all.filter(n=>(n.deporte||"").toLowerCase()==="deportes"||["formula1","tenis","ciclismo","motor","futbol-americano","cricket","golf","rugby","hipica"].includes((n.deporte||"").toLowerCase())),6);
   const football=tomarUnicos(all.filter(n=>(n.deporte||"").toLowerCase()==="futbol"),6);
 
