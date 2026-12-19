@@ -72,6 +72,7 @@
  function paintSpinButton(){
   const button=el("community-roulette-spin");
   if(!button||busy)return;
+  if(!sessionKnown){button.disabled=true;button.textContent="CARGANDO TU RULETA…";return;}
   if(claimBusy){button.disabled=true;button.textContent="UN MOMENTO…";return;}
   if(usedToday){button.disabled=true;button.textContent="TIRADA DE HOY UTILIZADA";}
   /* Sin sesión el botón no muere deshabilitado: lleva a iniciar sesión. */
@@ -145,7 +146,7 @@
   if(connected||!window.supabase?.createClient)return;
   connected=true;
   client=window.__pcSupabaseClient||(window.__pcSupabaseClient=window.supabase.createClient(URL,KEY));
-  ensurePointer();
+  ensurePointer();paintSpinButton();
   const button=el("community-roulette-spin");
   if(button&&!button.dataset.bound){button.dataset.bound="1";button.addEventListener("click",spin);}
   client.auth.getSession().then(({data})=>{
