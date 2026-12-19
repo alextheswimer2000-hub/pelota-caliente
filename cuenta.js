@@ -71,6 +71,9 @@
     if (!user) {
       identity = null;
       paintIdentity();
+      /* Avisar también al salir: sin esto, las clasificaciones seguían
+         marcando tu fila (TÚ) con la sesión ya cerrada. */
+      window.dispatchEvent(new CustomEvent("pelota:identidad", { detail: { username: "" } }));
       resolveReady(null);
       return null;
     }

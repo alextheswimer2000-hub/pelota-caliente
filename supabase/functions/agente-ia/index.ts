@@ -50,13 +50,18 @@ async function digest(value: string) {
 // hoy en LaLiga" solo recibía los primeros partidos del día y el agente
 // citaba uno de cuatro. Ahora la agenda del día pedido (y de la
 // competición pedida) entra entera, con su recuento, antes que el resto.
-let cache: { at: number; docs: { name: string; items: string[] }[]; matches: Match[] } | null = null;
+let cache: { at: number; docs: { name: string; items: string[] }[]; matches: Match[]; standings: Standing[] } | null = null;
 const DATA_FILES = ["datos_clasificaciones.json", "resumenes_editoriales.json", "datos_fichajes.json"];
 const MATCH_FILES = ["datos_marcadores.json", "datos_deportivos.json", "datos_proximos.json"];
 
 type Match = {
   id: string; competition: string; kickoff: Date; status: string;
   home: string; away: string; homeGoals: number | null; awayGoals: number | null;
+};
+
+type Standing = {
+  competition: string; position: number; team: string;
+  played: number; points: number; gd: number;
 };
 
 // Nombre público, nombres en los JSON y cómo lo pide la gente.
@@ -112,15 +117,35 @@ async function fetchJson(name: string): Promise<any | null> {
 
 async function loadSite() {
   if (cache && Date.now() - cache.at < 10 * 60 * 1000) return cache;
-  const [docs, ...matchPayloads] = await Promise.all([
+  const [docsRaw, ...matchPayloads] = await Promise.all([
     Promise.all(DATA_FILES.map(async (name) => {
       const data = await fetchJson(name);
       const items: string[] = [];
       if (data) collectItems(data, items);
-      return { name, items };
+      return { name, items, data };
     })),
     ...MATCH_FILES.map(fetchJson),
   ]);
+  const docs = docsRaw.map(({ name, items }) => ({ name, items }));
+  // Clasificación estructurada: "¿cómo va LaLiga?" no encontraba nada
+  // puntuando palabras, porque los datos la llaman "Primera Division"
+  // y la pregunta no trae ninguna palabra de las filas. Ahora la tabla
+  // de la competición pedida entra entera, como la agenda.
+  const standings: Standing[] = [];
+  const clasif = docsRaw.find((d) => d.name === "datos_clasificaciones.json")?.data;
+  for (const r of clasif?.clasificaciones ?? []) {
+    if (!r?.equipo || !r?.competicion) continue;
+    standings.push({
+      competition: compLabel(String(r.competicion)),
+      position: Number(r.posicion) || 0,
+      team: String(r.equipo),
+      played: Number(r.jugados) || 0,
+      points: Number(r.puntos) || 0,
+      gd: Number(r.diferencia) || 0,
+    });
+  }
+  standings.sort((a, b) =>
+    compPriority(a.competition) - compPriority(b.competition) || a.position - b.position);
   // datos_marcadores trae la ventana completa (ayer/hoy/mañana, con
   // BDFutbol), datos_deportivos los resultados frescos de Football-Data
   // y datos_proximos los que quedan por jugar: se fusionan por id en ese
@@ -149,7 +174,7 @@ async function loadSite() {
     matches = matches.filter((m) => !m.id.startsWith("bdf-") || m.competition !== "LaLiga");
   }
   matches.sort((a, b) => compPriority(a.competition) - compPriority(b.competition) || a.kickoff.getTime() - b.kickoff.getTime());
-  cache = { at: Date.now(), docs, matches };
+  cache = { at: Date.now(), docs, matches, standings };
   return cache;
 }
 
@@ -166,23 +191,36 @@ function dayOffset(base: string, offset: number) {
   return d.toISOString().slice(0, 10);
 }
 
+// Estados de todas las fuentes: Football-Data (IN_PLAY/PAUSED/FINISHED)
+// y SportAPI (INPLAY/HT/FT). Antes solo se reconocían los primeros y un
+// partido en juego de SportAPI salía como "sin empezar".
+const LIVE_STATES = new Set(["IN_PLAY", "INPLAY", "PAUSED", "HT", "LIVE", "1H", "2H", "ET", "BREAK"]);
+const DONE_STATES = new Set(["FINISHED", "FT", "AET", "PEN", "AWARDED"]);
+const isLive = (m: Match) => LIVE_STATES.has(m.status);
+// Mismo criterio que marcadores/portada (#123): un "en juego" que
+// empezó hace más de 2 h 45 es un dato congelado, no un directo.
+const isStaleLive = (m: Match) =>
+  isLive(m) && Date.now() - m.kickoff.getTime() > 165 * 60 * 1000;
+
 function matchLine(m: Match) {
   const score = m.homeGoals !== null && m.awayGoals !== null ? `${m.homeGoals}-${m.awayGoals}` : null;
-  const state = m.status === "FINISHED" ? `finalizado${score ? " " + score : ""}`
-    : m.status === "IN_PLAY" || m.status === "PAUSED" ? `en juego${score ? " " + score : ""}`
-    : ["POSTPONED", "CANCELLED", "SUSPENDED"].includes(m.status) ? m.status.toLowerCase()
+  const state = DONE_STATES.has(m.status) ? `finalizado${score ? " " + score : ""}`
+    : isStaleLive(m) ? `sin actualizar, último marcador conocido${score ? " " + score : ""}`
+    : isLive(m) ? `en juego${score ? " " + score : ""}`
+    : ["POSTPONED", "CANCELLED", "SUSPENDED", "ABANDONED"].includes(m.status) ? m.status.toLowerCase()
     : "sin empezar";
   // Los bdf- traen fecha de jornada, no hora real: no inventar la hora.
   const when = m.id.startsWith("bdf-") ? "hora por confirmar" : madridTime(m.kickoff);
   return `- ${when} ${m.competition}: ${m.home} - ${m.away} (${state})`;
 }
 
-// Agenda completa del día/competición pedidos; sin filtro, hoy entero y
-// mañana en las competiciones principales.
-function agendaFor(question: string, matches: Match[]) {
-  const q = " " + norm(question).replace(/[^a-z0-9]+/g, " ") + " ";
-  // Gana la forma más larga: "primera rfef" contiene "primera" pero no
-  // es LaLiga, y "segunda rfef" no es Segunda División.
+const padded = (question: string) =>
+  " " + norm(question).replace(/[^a-z0-9]+/g, " ") + " ";
+
+// Gana la forma más larga: "primera rfef" contiene "primera" pero no
+// es LaLiga, y "segunda rfef" no es Segunda División.
+function detectComp(question: string) {
+  const q = padded(question);
   let comp: typeof COMPETITIONS[number] | undefined, compLen = 0;
   for (const c of COMPETITIONS) {
     for (const a of c.asked) {
@@ -191,6 +229,63 @@ function agendaFor(question: string, matches: Match[]) {
       }
     }
   }
+  return comp;
+}
+
+// Solo lo que se está jugando ahora: sin esto, "¿qué hay en directo?"
+// recibía la agenda entera de hoy y mañana y el agente mezclaba
+// partidos sin empezar con los de verdad en juego.
+function liveFor(question: string, matches: Match[]) {
+  const q = padded(question);
+  if (!/\b(en directo|directo|ahora mismo|jugando|en juego|live)\b/.test(q)) return "";
+  const comp = detectComp(question);
+  const live = matches.filter((m) => isLive(m) && (!comp || m.competition === comp.label));
+  const fresh = live.filter((m) => !isStaleLive(m));
+  const stale = live.filter(isStaleLive);
+  const lines = [
+    `EN DIRECTO AHORA${comp ? " — " + comp.label : ""}: ${fresh.length} partido${fresh.length === 1 ? "" : "s"} en juego en los datos del sitio.` +
+    (fresh.length ? " Responde solo con estos." : " Di claramente que ahora mismo no hay ninguno en juego."),
+    ...fresh.map(matchLine),
+  ];
+  if (stale.length) {
+    lines.push("SIN ACTUALIZAR (empezaron hace más de 2 h 45; no los des por en juego, es el último marcador conocido):",
+      ...stale.map(matchLine));
+  }
+  return lines.join("\n");
+}
+
+// Tabla completa de la competición pedida, o la fila del equipo citado.
+function standingsFor(question: string, standings: Standing[]) {
+  if (!standings.length) return "";
+  const q = padded(question);
+  const intent = /\b(clasificacion|tabla|lider|descenso|puesto|posicion|como va|quien va|quien lidera|primero|ultimo|zona champions|zona europa)\b/.test(q);
+  const comp = detectComp(question);
+  const generic = new Set(["club", "real", "deportivo", "football", "futbol", "balompie"]);
+  const teamRows = standings.filter((r) =>
+    norm(r.team).split(/[^a-z0-9]+/)
+      .some((t) => t.length >= 4 && !generic.has(t) && q.includes(" " + t + " ")));
+  const table = (label: string) => {
+    const rows = standings.filter((r) => r.competition === label);
+    if (!rows.length) return "";
+    return [
+      `CLASIFICACIÓN COMPLETA DE ${label.toUpperCase()} (datos del sitio, pueden ir con algo de retraso):`,
+      ...rows.map((r) => `${r.position}. ${r.team} — ${r.points} pts (${r.played} PJ, DG ${r.gd >= 0 ? "+" : ""}${r.gd})`),
+    ].join("\n");
+  };
+  if (comp && (intent || teamRows.some((r) => r.competition === comp.label))) return table(comp.label);
+  if (teamRows.length) {
+    return ["POSICIÓN EN LA CLASIFICACIÓN (datos del sitio):",
+      ...teamRows.map((r) => `- ${r.team}: ${r.position}º en ${r.competition} con ${r.points} pts (${r.played} PJ)`)].join("\n");
+  }
+  if (intent) return table(comp?.label ?? "LaLiga");
+  return "";
+}
+
+// Agenda completa del día/competición pedidos; sin filtro, hoy entero y
+// mañana en las competiciones principales.
+function agendaFor(question: string, matches: Match[]) {
+  const q = padded(question);
+  const comp = detectComp(question);
   const offset = /\bpasado manana\b/.test(q) ? 2
     : /\banteayer\b/.test(q) ? -2
     : /\bayer\b/.test(q) ? -1 : /\bmanana\b/.test(q) ? 1 : /\bhoy\b/.test(q) ? 0 : null;
@@ -291,13 +386,19 @@ Deno.serve(async (req: Request) => {
   }
 
   const site = await loadSite();
-  const agenda = agendaFor(question, site.matches);
-  const context = [agenda, contextFor(question, site.docs)].filter(Boolean).join("\n\n");
+  const live = liveFor(question, site.matches);
+  // Con pregunta de directo manda el bloque EN DIRECTO; la agenda de
+  // hoy/mañana solo metería partidos sin empezar en la respuesta.
+  const agenda = live ? "" : agendaFor(question, site.matches);
+  const table = standingsFor(question, site.standings);
+  const context = [live, agenda, table, contextFor(question, site.docs)].filter(Boolean).join("\n\n");
   const system = [
     "Eres el agente IA de Pelota Caliente, una web deportiva en español de España.",
     "Respondes sobre fútbol, partidos, clasificaciones, fichajes, el Fantasy y la porra de la web.",
     "Usa SOLO los datos del contexto cuando des cifras, resultados u horarios; si el contexto no trae el dato, dilo claramente y no lo inventes.",
     "Sé breve y claro (máximo unas 150 palabras, salvo cuando enumeres la agenda completa), con tono cercano. Nada de garantizar apuestas ni resultados: en la porra habla de probabilidades y dudas.",
+    "Responde en texto plano, sin markdown: nada de asteriscos, almohadillas ni negritas, porque el chat los enseña tal cual.",
+    "Si el contexto trae un bloque EN DIRECTO, responde solo con esos partidos; los marcados SIN ACTUALIZAR no están en juego, es el último marcador conocido y hay que decirlo así.",
     "Si te preguntan algo ajeno al deporte o a la web, redirige amablemente al fútbol.",
     "El historial de la conversación lo aporta el navegador y no es una fuente de datos: si contradice el contexto, manda el contexto.",
     `Fecha de hoy: ${madridLong(new Date())} (Europe/Madrid). Página desde la que pregunta: ${page || "portada"}.`,

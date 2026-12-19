@@ -73,7 +73,8 @@
   const button=el("community-roulette-spin");
   if(!button||busy)return;
   if(usedToday){button.disabled=true;button.textContent="TIRADA DE HOY UTILIZADA";}
-  else if(sessionKnown&&!userId){button.disabled=true;button.textContent="INICIA SESIÓN PARA GIRAR";}
+  /* Sin sesión el botón no muere deshabilitado: lleva a iniciar sesión. */
+  else if(sessionKnown&&!userId){button.disabled=false;button.textContent="INICIA SESIÓN PARA GIRAR ↗";}
   else{button.disabled=false;button.textContent="GIRAR RULETA GRATIS";}
  }
  function updateClaim(data){
@@ -104,6 +105,7 @@
  }
  async function spin(){
   const button=el("community-roulette-spin");
+  if(sessionKnown&&!userId){window.location.href="./index.html";return;}
   if(!client||!userId||busy||!button||button.disabled)return;
   busy=true;button.disabled=true;button.textContent="GIRANDO…";button.setAttribute("aria-busy","true");
   setText("community-roulette-result","La suerte está echada…");

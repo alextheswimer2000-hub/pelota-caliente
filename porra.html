@@ -33,6 +33,9 @@ h2{font-size:19px;margin:28px 0 12px}
 .rank{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px}
 .rank b.pos{color:var(--gold);font-size:17px}.rank small{color:var(--muted);display:block}
 .rank .pts{font-weight:1000;font-size:17px;color:var(--green)}
+.rank.is-you{border-color:#80632e;background:#2a2113}
+.you-chip{color:#25190a;background:var(--gold);border-radius:999px;padding:2px 7px;font-size:9px;font-weight:1000;margin-left:7px}
+.match.closed{opacity:.65}
 footer{text-align:center;color:#7f899a;font-size:10px;padding:24px}
 :focus-visible{outline:3px solid var(--green);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
@@ -47,6 +50,8 @@ footer{text-align:center;color:#7f899a;font-size:10px;padding:24px}
 <p class="status" id="status" aria-live="polite">Cargando partidos…</p>
 <div id="porraProgress" hidden><p class="status" id="porraProgressText" aria-live="polite"></p><div style="height:8px;background:#1b2230;border-radius:99px;overflow:hidden;margin:6px 0 14px"><div id="porraProgressBar" style="height:100%;width:0;background:linear-gradient(90deg,#ff3548,#ffbf47);border-radius:99px;transition:width .3s ease"></div></div></div>
 <div id="matches"></div>
+<button type="button" id="saveAll" class="save" hidden>💾 GUARDAR TODOS MIS PRONÓSTICOS</button>
+<p class="status" id="saveAllStatus" aria-live="polite"></p>
 
 <h2>🏆 Ranking de la semana</h2>
 <div id="ranking" aria-live="polite"><p class="status">Cargando ranking…</p></div>
@@ -109,7 +114,7 @@ async function load(){
   const extra=crests[String(p.match_id)]||{};
   const when=new Date(p.kickoff).toLocaleString("es-ES",{timeZone:"Europe/Madrid",weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+" (Madrid)";
   return `<article class="match" data-id="${esc(p.match_id)}">
-   <div class="meta"><span>${esc(COMP_NAME[p.competition]||p.competition)}${extra.jornada?" · J"+esc(extra.jornada):""}</span><span>${esc(when)}</span></div>
+   <div class="meta"><span>${esc(COMP_NAME[p.competition]||p.competition)}${extra.jornada?" · J"+esc(extra.jornada):""}</span><span class="when" data-kickoff="${esc(p.kickoff)}" data-when="${esc(when)}">${esc(when)}</span></div>
    <div class="teams">
     <div class="team">${extra.escudo_local?`<img src="${esc(extra.escudo_local)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`:""}<span>${esc(p.home_team)}</span></div>
     <div class="score"><input type="number" inputmode="numeric" min="0" max="15" step="1" value="${mine?mine.home_goals:""}" aria-label="Goles ${esc(p.home_team)}"><b>-</b><input type="number" inputmode="numeric" min="0" max="15" step="1" value="${mine?mine.away_goals:""}" aria-label="Goles ${esc(p.away_team)}"></div>
@@ -118,27 +123,40 @@ async function load(){
    <button type="button" class="save" ${user?"":"disabled"}>${mine?"ACTUALIZAR PRONÓSTICO":"GUARDAR PRONÓSTICO"}</button>
    <div class="saved" aria-live="polite">${mine?"✓ Pronóstico guardado":""}</div></article>`;
  }).join("")||'<p class="status">No hay partidos esta semana en las ligas principales.</p>';
- box.querySelectorAll(".match").forEach(card=>{
-  const match=upcoming.find(p=>String(p.match_id)===card.dataset.id);
-  card.querySelectorAll("input").forEach(inp=>{inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();card.querySelector(".save").click();}});inp.addEventListener("input",()=>{const note=card.querySelector(".saved");if(myPreds[String(match.match_id)])note.textContent="✏️ Cambios sin guardar";});});
-  card.querySelector(".save").addEventListener("click",async()=>{
+ /* Guardar una tarjeta; lo usan su botón y «guardar todos». Devuelve
+    true si quedó guardado en el servidor. */
+ async function saveCard(card,match){
    const [h,a]=card.querySelectorAll("input");
    const note=card.querySelector(".saved");
    /* Entero estricto: parseInt aceptaría "2.5" como 2 sin avisar. */
    const valid=v=>/^\d{1,2}$/.test(String(v).trim())&&Number(v)<=15;
-   if(!valid(h.value)||!valid(a.value)){note.textContent="Pon un resultado válido (0-15).";return;}
+   if(!valid(h.value)||!valid(a.value)){note.textContent="Pon un resultado válido (0-15).";return false;}
    const hg=Number(h.value),ag=Number(a.value);
    const btn=card.querySelector(".save");btn.disabled=true;h.disabled=true;a.disabled=true;
    try{
     /* Solo id y goles: competición, equipos y cierre los pone el servidor. */
     const {error}=await db.rpc("porra_submit",{p_match_id:String(match.match_id),p_home_goals:hg,p_away_goals:ag});
     note.textContent=error?"⚠ No se pudo guardar. Si el partido ya empezó, el pronóstico está cerrado.":"✓ Pronóstico guardado";
-    if(!error){btn.textContent="ACTUALIZAR PRONÓSTICO";myPreds[String(match.match_id)]={match_id:match.match_id,home_goals:hg,away_goals:ag};paintProgress();}
+    if(!error){btn.textContent="ACTUALIZAR PRONÓSTICO";myPreds[String(match.match_id)]={match_id:match.match_id,home_goals:hg,away_goals:ag};paintProgress();return true;}
+    return false;
    }catch(e){
     note.textContent="⚠ Sin conexión: no se pudo guardar. Inténtalo otra vez.";
-   }finally{btn.disabled=false;h.disabled=false;a.disabled=false;}
-  });
+    return false;
+   }finally{
+    /* Si el pitido ya pasó mientras guardabas, la tarjeta queda cerrada. */
+    const closed=new Date(match.kickoff)<=new Date();
+    btn.disabled=closed;h.disabled=closed;a.disabled=closed;
+   }
+ }
+ box.querySelectorAll(".match").forEach(card=>{
+  const match=upcoming.find(p=>String(p.match_id)===card.dataset.id);
+  card._match=match;card._save=()=>saveCard(card,match);
+  card.querySelectorAll("input").forEach(inp=>{inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();card.querySelector(".save").click();}});inp.addEventListener("input",()=>{const note=card.querySelector(".saved");if(myPreds[String(match.match_id)])note.textContent="✏️ Cambios sin guardar";});});
+  card.querySelector(".save").addEventListener("click",()=>saveCard(card,match));
  });
+ const saveAll=document.getElementById("saveAll");
+ saveAll.hidden=!(user&&upcoming.length);
+ paintCountdowns();
  loadRanking();
 }
 let porraMatches=[];
@@ -154,14 +172,59 @@ function paintProgress(list){
   :"Hay "+porraMatches.length+" partidos esta semana. Inicia sesión y deja tus pronósticos antes del pitido inicial.";
  document.getElementById("porraProgressBar").style.width=(porraMatches.length?Math.round(done/porraMatches.length*100):0)+"%";
 }
+/* Cuenta atrás al cierre y tarjetas que se bloquean solas al pitido:
+   antes, con la página abierta, podías seguir editando un partido ya
+   empezado y solo te enterabas por el error al guardar. */
+function paintCountdowns(){
+ const now=new Date();
+ document.querySelectorAll(".match .when").forEach(span=>{
+  const kickoff=new Date(span.dataset.kickoff),card=span.closest(".match");
+  const mins=Math.round((kickoff-now)/60000);
+  if(mins<=0){
+   span.textContent=span.dataset.when+" · 🔒 cerrado";
+   card.classList.add("closed");
+   card.querySelectorAll("input,.save").forEach(el=>el.disabled=true);
+   const note=card.querySelector(".saved");
+   if(note&&!note.textContent)note.textContent="🔒 Pronóstico cerrado: el partido ya empezó.";
+  }else if(mins<60*24){
+   const h=Math.floor(mins/60),m=mins%60;
+   span.textContent=span.dataset.when+" · cierra en "+(h?h+" h ":"")+m+" min";
+  }else{
+   span.textContent=span.dataset.when;
+  }
+ });
+}
+setInterval(paintCountdowns,30000);
+/* Guardar todos los rellenos de una vez, en orden de cierre. */
+document.getElementById("saveAll").addEventListener("click",async()=>{
+ const btn=document.getElementById("saveAll"),status=document.getElementById("saveAllStatus");
+ const cards=[...document.querySelectorAll(".match")].filter(c=>c._save&&new Date(c._match.kickoff)>new Date()
+  &&[...c.querySelectorAll("input")].every(i=>/^\d{1,2}$/.test(i.value.trim())&&Number(i.value)<=15));
+ if(!cards.length){status.textContent="Rellena al menos un resultado válido (0-15) y vuelve a intentarlo.";return;}
+ btn.disabled=true;status.textContent="Guardando "+cards.length+" pronóstico"+(cards.length===1?"":"s")+"…";
+ let ok=0;
+ for(const card of cards){if(await card._save())ok++;}
+ btn.disabled=false;
+ status.textContent=ok===cards.length?"✅ Guardados los "+ok+" pronósticos. ¡A esperar resultados!"
+  :"⚠ Guardados "+ok+" de "+cards.length+". Revisa las tarjetas marcadas.";
+});
+let myUsername="",lastRankingRows=null;
+window.addEventListener("pelota:identidad",e=>{myUsername=String(e.detail?.username||"");if(lastRankingRows)paintRanking(lastRankingRows);});
+function paintRanking(data){
+ const medals=["🥇","🥈","🥉"];
+ document.getElementById("ranking").innerHTML=data.map((r,i)=>{
+  const name=publicName(r.username),you=myUsername&&name===myUsername;
+  return `<div class="rank${you?" is-you":""}"><b class="pos">${medals[i]||(i+1)}</b><div><b>${esc(name)}${you?'<span class="you-chip">TÚ</span>':""}</b><small>${Number(r.exact)||0} exactos · ${Number(r.played)||0} partidos</small></div><span class="pts">${Number(r.points)||0} pts</span></div>`;
+ }).join("");
+}
 async function loadRanking(){
  /* Puntos calculados en servidor desde los resultados de porra_matches;
     el cliente ya no manda resultados. */
  const {data,error}=await db.rpc("porra_ranking",{p_week_start:weekStart()});
  const box=document.getElementById("ranking");
  if(error){box.innerHTML='<p class="status">No se pudo cargar el ranking. <button type="button" class="save" id="rankingRetry" style="width:auto;padding:8px 14px">REINTENTAR</button></p>';document.getElementById("rankingRetry").addEventListener("click",loadRanking);return;}
- box.innerHTML=(data&&data.length)?data.map((r,i)=>`<div class="rank"><b class="pos">${i+1}</b><div><b>${esc(publicName(r.username))}</b><small>${Number(r.exact)||0} exactos · ${Number(r.played)||0} partidos</small></div><span class="pts">${Number(r.points)||0} pts</span></div>`).join("")
-  :'<p class="status">Todavía nadie ha puntuado esta semana. Sé el primero.</p>';
+ if(data&&data.length){lastRankingRows=data;paintRanking(data);}
+ else{lastRankingRows=null;box.innerHTML='<p class="status">Todavía nadie ha puntuado esta semana. Sé el primero.</p>';}
 }
 document.getElementById("sharePorra").addEventListener("click",async()=>{
  const url=location.origin+location.pathname;
@@ -172,6 +235,8 @@ document.getElementById("sharePorra").addEventListener("click",async()=>{
  }catch(e){if(e?.name!=="AbortError")document.getElementById("shareStatus").textContent="Copia este enlace: "+url;}
 });
 function loadWithRetry(){load().catch(()=>{const s=document.getElementById("status");s.innerHTML='No se pudieron cargar los partidos. <button type="button" class="save" id="matchesRetry" style="width:auto;padding:8px 14px">REINTENTAR</button>';document.getElementById("matchesRetry").addEventListener("click",loadWithRetry);});}
+/* Entrar o salir sin recargar: botones y pronósticos se refrescan. */
+db.auth.onAuthStateChange(event=>{if(event==="SIGNED_IN"||event==="SIGNED_OUT")loadWithRetry();});
 loadWithRetry();
 </script><script defer src="./cuenta.js"></script><nav id="pcSiteNav" aria-label="Navegación principal"><a href="./index.html" data-pc="index.html"><b>⌂</b>INICIO</a><a href="./marcadores.html" data-pc="marcadores.html"><b>⚽</b>MARCADORES</a><a href="./clasificaciones.html" data-pc="clasificaciones.html"><b>▤</b>LIGAS</a><a href="./juegos.html" data-pc="juegos.html"><b>🎮</b>JUEGOS</a><a href="./modo-carrera.html" data-pc="modo-carrera.html"><b>🏆</b>CARRERA</a></nav>
 <button id="pcDrawerBtn" aria-expanded="false" aria-controls="pcDrawer" type="button" aria-label="Abrir menú">☰</button>

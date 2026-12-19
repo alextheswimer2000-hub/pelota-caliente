@@ -9,6 +9,32 @@
   var history = [];
   var busy = false;
 
+  /* Sugerencias según la página: en Fantasy/porra/juegos se pregunta
+     por el juego, en marcadores/clasificaciones por el directo. */
+  function chipsForPage() {
+    var page = location.pathname.split("/").pop() || "index.html";
+    var byPage = {
+      "fantasy.html": ["Consejo para mi Fantasy", "¿Qué partidos hay hoy?", "¿Cómo va LaLiga?", "¿Quién va líder?"],
+      "porra.html": ["Ayúdame con la porra", "¿Qué partidos hay hoy?", "¿Qué hay en directo ahora?", "¿Cómo va LaLiga?"],
+      "juegos.html": ["¿Qué hay en directo ahora?", "Ayúdame con la porra", "Consejo para mi Fantasy", "¿Qué partidos hay mañana?"],
+      "marcadores.html": ["¿Qué hay en directo ahora?", "¿Qué partidos hay hoy?", "¿Qué partidos hay mañana?", "¿Cómo va LaLiga?"],
+      "clasificaciones.html": ["¿Cómo va LaLiga?", "¿Quién va líder de la Premier?", "¿Qué hay en directo ahora?", "¿Qué partidos hay hoy?"],
+      "modo-carrera.html": ["Consejo para mi Modo Carrera", "¿Cómo va LaLiga?", "¿Qué partidos hay hoy?", "Ayúdame con la porra"],
+      "basket-arena.html": ["¿Qué hay en directo ahora?", "¿Qué partidos hay hoy?", "¿Cómo va LaLiga?", "Ayúdame con la porra"],
+    };
+    return byPage[page] || ["¿Qué hay en directo ahora?", "¿Qué partidos hay hoy?", "¿Cómo va LaLiga?", "Ayúdame con la porra"];
+  }
+
+  /* El chat pinta texto plano: si el modelo cuela markdown, fuera. */
+  function cleanAnswer(text) {
+    return String(text || "")
+      .replace(/\*\*([^*]+)\*\*/g, "$1")
+      .replace(/__([^_]+)__/g, "$1")
+      .replace(/`([^`]+)`/g, "$1")
+      .replace(/^#{1,6}\s+/gm, "")
+      .trim();
+  }
+
   var css = document.createElement("link");
   css.rel = "stylesheet";
   css.href = "agente-ia.css";
@@ -31,7 +57,7 @@
     '<button type="button" class="pc-ia-close" aria-label="Cerrar el agente IA">×</button></header>' +
     '<div class="pc-ia-msgs" aria-live="polite"></div>' +
     '<div class="pc-ia-chips">' +
-    ["¿Qué partidos hay hoy?", "¿Cómo va LaLiga?", "Consejo para mi Fantasy", "Ayúdame con la porra"]
+    chipsForPage()
       .map(function (q) { return '<button type="button" class="pc-ia-chip">' + q + "</button>"; }).join("") +
     "</div>" +
     '<form class="pc-ia-form"><input class="pc-ia-input" type="text" maxlength="600" ' +
@@ -72,13 +98,29 @@
     chip.addEventListener("click", function () { ask(chip.textContent); });
   });
 
-  function ask(question) {
+  /* Reintentar sin reescribir ni duplicar tu mensaje en el chat. */
+  function addRetry(bubble, question) {
+    var retry = document.createElement("button");
+    retry.type = "button";
+    retry.className = "pc-ia-chip";
+    retry.textContent = "↻ Reintentar";
+    retry.style.display = "block";
+    retry.style.marginTop = "8px";
+    retry.addEventListener("click", function () {
+      bubble.remove();
+      ask(question, true);
+    });
+    bubble.appendChild(retry);
+  }
+
+  function ask(question, isRetry) {
     question = (question || "").trim();
     if (!question || busy) return;
     busy = true;
     send.disabled = true;
+    msgs.setAttribute("aria-busy", "true");
     panel.querySelectorAll(".pc-ia-chip").forEach(function (c) { c.disabled = true; });
-    addMsg(question, "user");
+    if (!isRetry) addMsg(question, "user");
     var thinking = addMsg("Pensando…", "bot");
     var ctrl = ("AbortController" in window) ? new AbortController() : null;
     var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 35000) : null;
@@ -94,23 +136,27 @@
     })
       .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
       .then(function (res) {
-        var answer = res.ok && res.d.answer ? res.d.answer
+        var answer = res.ok && res.d.answer ? cleanAnswer(res.d.answer)
           : (res.d && res.d.error) || "El agente no ha podido responder ahora.";
         thinking.textContent = answer;
         if (res.ok) {
           history.push({ role: "user", content: question }, { role: "assistant", content: answer.slice(0, 600) });
           history = history.slice(-12);
+        } else {
+          addRetry(thinking, question);
         }
       })
       .catch(function (err) {
         thinking.textContent = err && err.name === "AbortError"
           ? "El agente está tardando demasiado. Inténtalo otra vez."
           : "Sin conexión con el agente. Revisa tu red e inténtalo otra vez.";
+        addRetry(thinking, question);
       })
       .finally(function () {
         if (timer) clearTimeout(timer);
         busy = false;
         send.disabled = false;
+        msgs.removeAttribute("aria-busy");
         panel.querySelectorAll(".pc-ia-chip").forEach(function (c) { c.disabled = false; });
         msgs.scrollTop = msgs.scrollHeight;
       });
