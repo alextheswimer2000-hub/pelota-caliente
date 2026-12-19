@@ -243,7 +243,7 @@ async function init(){
  $("clubMeta").textContent=[club.country_code,club.stadium,club.founded?"Fundado en "+club.founded:null].filter(Boolean).join(" · ")||"Ficha del club";
  const linkRes=await db.from("career_club_competitions").select("competition_slug,season,group_name").eq("club_id",club.id).order("season",{ascending:false});
  if(linkRes.error)throw linkRes.error;links=linkRes.data||[];
- const preferred=club.country_code==="ESP"?["laliga","laliga2"]:club.country_code==="ENG"?["premier","championship"]:["champions"];
+ const compParam=new URLSearchParams(location.search).get("comp");const preferred=[compParam,...(club.country_code==="ESP"?["laliga","laliga2"]:club.country_code==="ENG"?["premier","championship"]:["champions"])].filter(Boolean);
  links.sort((a,b)=>{const pa=preferred.indexOf(a.competition_slug),pb=preferred.indexOf(b.competition_slug);return (pa<0?99:pa)-(pb<0?99:pb)||String(b.season).localeCompare(String(a.season));});
  const select=$("competitionSelect");select.replaceChildren();
  if(!links.length){select.disabled=true;select.append(el("option","","Sin competición vinculada"));showStats(null);$("status").textContent="El equipo existe en el catálogo, pero todavía no tiene una competición enlazada.";return}
