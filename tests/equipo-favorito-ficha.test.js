@@ -57,5 +57,5 @@ assert(equipo.includes("Rendimiento del equipo"), "estadísticas del equipo");
 assert(equipo.includes("Jugadores y estadísticas"), "plantilla con estadísticas");
 assert(equipo.includes("Partido a partido"), "historial partido a partido");
 
-assert(read("sw.js").includes("pelota-caliente-v55"), "caché PWA renovada");
+assert(Number((read("sw.js").match(/pelota-caliente-v(\d+)/) || [])[1]) >= 55, "caché PWA renovada");
 console.log("equipo-favorito-ficha: OK");

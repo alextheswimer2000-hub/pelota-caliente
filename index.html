@@ -1049,4 +1049,4 @@ function aplicar(){var h=location.hash;document.body.classList.toggle("en-balonc
 window.addEventListener("hashchange",aplicar);aplicar();
 if("IntersectionObserver" in window){var dentro=new Set();var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)dentro.add(e.target);else dentro.delete(e.target);});document.body.classList.toggle("en-baloncesto",dentro.size>0);},{rootMargin:"-35% 0px -45% 0px"});zonas.forEach(function(z){obs.observe(z);});}})();
 </script>
-<script defer src="./suscripcion-compartir.js"></script></body></html>
+<script defer src="./suscripcion-compartir.js"></script><script defer src="./pwa-instalar.js"></script></body></html>

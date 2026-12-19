@@ -1,4 +1,7 @@
-/* v55: chat en directo visible en portada (lanzador izquierda sobre
+/* v56: instalador PWA visible (pwa-instalar.js, tarjeta en flujo
+   al final del main, sin tapar chat/cookies/barra) y estadisticas.html
+   al estandar de la casa (manifest, accesibilidad, SW, precache).
+   v55: chat en directo visible en portada (lanzador izquierda sobre
    la barra inferior, panel 100dvh) y debate/porra visible.
    v53: pagina propia de crear partida del Modo Carrera
    (crear-partida.html, solo entrenador/liga/club en apaisado).
@@ -9,7 +12,7 @@
    comprobacion de sw.js nunca sale de la cache HTTP, asi la app
    instalada deja de quedarse dias en una version vieja (rejilla
    de portada y cabecera incluidas). */
-const CACHE_NAME = "pelota-caliente-v55";
+const CACHE_NAME = "pelota-caliente-v56";
 /* Precache minimo: solo la portada y lo imprescindible para abrirla sin red.
    El resto de paginas se guarda en cache al visitarlas (navegacion network-first),
    para no descargar juegos enteros en la primera visita desde el movil. */
@@ -20,6 +23,9 @@ const APP_SHELL = [
      hace que sin red abra marcadores de verdad y no la portada. Los
      juegos siguen fuera a proposito (130-460 KB cada uno). */
   "./marcadores.html",
+  /* Estadisticas es pestaña de la barra inferior: precachearla (13 KB)
+     hace que sin red abra de verdad. Juegos/Carrera siguen fuera. */
+  "./estadisticas.html",
   "./manifest.json",
   "./icon.svg",
   "./cookie-consent.js",
@@ -31,6 +37,7 @@ const APP_SHELL = [
   "./cuenta.js",
   "./integraciones-futuras.js",
   "./suscripcion-compartir.js",
+  "./pwa-instalar.js",
   "./community-points.js",
   "./community-rewards.js",
   "./supabase-guard.js",

@@ -34,7 +34,7 @@ for (const page of pages) {
       page + ": drawer sin inert en el markup");
   }
 }
-assert.strictEqual(withNav, 13, "13 paginas con navegacion.js diferido");
+assert(withNav >= 13, "13+ paginas con navegacion.js diferido (estadisticas se sumo despues)");
 
 /* Contador: hueco reservado, sin hidden que empuje al aparecer. */
 const index = read("index.html");
