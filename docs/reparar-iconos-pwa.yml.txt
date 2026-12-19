@@ -1,11 +1,16 @@
+# ACTIVACION MANUAL (2 minutos, una sola vez):
+# La app de GitHub de Muse no tiene permiso `workflows`, asi que no puede
+# crear ni editar archivos en .github/workflows/ (403 confirmado el
+# 2026-12-19). Para activar este workflow: en GitHub, Add file > Create new
+# file > ruta .github/workflows/reparar-iconos-pwa.yml y pegar TODO el
+# contenido de este archivo desde la linea `name:` en adelante. Al hacer
+# commit en main se dispara solo (push con esa ruta) y convierte
+# icon-192.png e icon-512.png de texto base64 a PNG binario real.
+# Alternativa: dar permiso Workflows (read/write) a la app Muse en
+# Settings > Applications y pedir que lo suba Muse.
+#
 name: Reparar iconos PWA (PNG binario)
 
-# icon-192.png e icon-512.png se subieron como texto base64, no como PNG
-# binario, y el conector de GitHub solo escribe texto UTF-8 (no puede
-# subir binarios). Este workflow es la vía binaria: si un icono es texto
-# base64 lo decodifica a PNG real y lo publica en main. Es idempotente:
-# si el archivo ya es PNG no hace nada. Se puede borrar cuando los
-# iconos lleven tiempo siendo PNG y nadie los vuelva a subir en texto.
 
 on:
   push:
@@ -18,7 +23,6 @@ on:
   workflow_dispatch:
 
 concurrency:
-  # Mismo bloqueo que los workflows que publican en main.
   group: publicar-datos-pelota-caliente
   cancel-in-progress: false
 
@@ -29,7 +33,6 @@ jobs:
   reparar:
     runs-on: ubuntu-latest
     timeout-minutes: 5
-
     steps:
       - name: Descargar repositorio
         uses: actions/checkout@v4
@@ -39,45 +42,55 @@ jobs:
           git config user.name "Pelota Caliente Bot"
           git config user.email "bot@users.noreply.github.com"
 
+          validar() {
+            # $1 = archivo, $2 = lado esperado (192 o 512)
+            python3 - "$1" "$2" <<'PYEOF'
+          import struct, sys
+          data = open(sys.argv[1], "rb").read()
+          esperado = int(sys.argv[2])
+          if data[:8] != b"\x89PNG\r\n\x1a\n":
+              sys.exit(1)
+          ancho, alto = struct.unpack(">II", data[16:24])
+          print(sys.argv[1], ancho, "x", alto, len(data), "bytes")
+          sys.exit(0 if (ancho, alto) == (esperado, esperado) else 1)
+          PYEOF
+          }
+
           reparar() {
-            for icono in icon-192.png icon-512.png; do
-              # PNG real empieza por 89 50 4E 47; si ya lo es, no tocar.
-              if [ "$(head -c 4 "$icono" | od -An -tx1 | tr -d ' \n')" = "89504e47" ]; then
-                echo "$icono ya es PNG binario."
+            for par in "icon-192.png 192" "icon-512.png 512"; do
+              set -- $par
+              if validar "$1" "$2"; then
+                echo "$1 ya es PNG binario correcto."
                 continue
               fi
-              tr -d '[:space:]' < "$icono" | base64 -d > "$icono.tmp"
-              if [ "$(head -c 4 "$icono.tmp" | od -An -tx1 | tr -d ' \n')" != "89504e47" ]; then
-                echo "ERROR: $icono no decodifica a PNG; se deja como está."
-                rm -f "$icono.tmp"
+              tr -d '[:space:]' < "$1" | base64 -d > "$1.tmp" || return 1
+              if ! validar "$1.tmp" "$2"; then
+                echo "ERROR: $1 no decodifica a PNG de $2 x $2; se deja como esta."
+                rm -f "$1.tmp"
                 return 1
               fi
-              mv "$icono.tmp" "$icono"
-              echo "$icono decodificado a PNG binario."
+              mv "$1.tmp" "$1"
+              echo "$1 decodificado a PNG binario."
             done
           }
 
           for intento in 1 2 3 4 5; do
-            echo "Intento de publicación $intento/5"
+            echo "Intento de publicacion $intento/5"
             git fetch origin main
             git reset --hard origin/main
             reparar
             git add icon-192.png icon-512.png
-
             if git diff --cached --quiet; then
               echo "Iconos ya correctos; nada que publicar."
               exit 0
             fi
-
             git commit -m "Iconos PWA: PNG binario real (antes texto base64)"
             if git push origin HEAD:main; then
               echo "Iconos publicados correctamente."
               exit 0
             fi
-
-            echo "La rama cambió durante el envío; se reintenta sobre main."
+            echo "La rama cambio durante el envio; se reintenta sobre main."
             sleep $((intento * 4))
           done
-
           echo "No se pudo publicar tras cinco intentos."
           exit 1
