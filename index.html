@@ -41,8 +41,8 @@
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="manifest" href="./manifest.json">
 <style>
-/* La cuenta está habilitada también en la versión móvil instalada. */
-#debate,#live-chat-launcher,#live-chat-panel{display:none!important}
+/* La cuenta está habilitada también en la versión móvil instalada.
+   Chat en directo y debate visibles: son comunidad real (Supabase + porra). */
 :root{--bg:#0b0d12;--panel:#141821;--panel2:#1b2230;--line:#293142;--red:#ff3548;--gold:#ffbf47;--txt:#f5f7fb;--muted:#a2aaba;--green:#50d6a0}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:3px}button{font:inherit;cursor:pointer}.skip-link{position:absolute;left:12px;top:-60px;z-index:200;padding:10px 14px;border-radius:8px;background:var(--gold);color:#17120a;font-weight:900}.skip-link:focus{top:12px}
 header{position:sticky;top:0;z-index:20;background:#10131bea;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
@@ -345,11 +345,16 @@ footer{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
 @media(max-width:420px){.global-search-filters{gap:6px}.global-search-filter{min-height:32px;padding:7px 10px;font-size:9px}}
 
 
-/* Chat móvil: evitar zoom automático al enfocar y mantener el panel estable */
-.live-chat-panel{height:min(460px,calc(100vh - 100px));max-height:calc(100vh - 100px);flex-shrink:0}
+/* Chat móvil: evitar zoom automático al enfocar, panel con 100dvh (teclado)
+   y lanzador a la izquierda sobre la barra inferior, sin tapar el botón IA. */
+.live-chat-launcher{left:16px;right:auto;bottom:calc(16px + env(safe-area-inset-bottom));min-height:44px}
+.live-chat-panel{left:16px;right:auto;height:min(460px,calc(100dvh - 100px));max-height:calc(100dvh - 100px);flex-shrink:0}
 .live-chat-form input{font-size:16px;line-height:1.35;transform:none}
+@media(max-width:820px){
+ .live-chat-launcher{bottom:calc(84px + env(safe-area-inset-bottom))}
+ .live-chat-panel{bottom:calc(140px + env(safe-area-inset-bottom));height:min(460px,calc(100dvh - 156px));max-height:calc(100dvh - 156px)}
+}
 @media(max-width:620px){
- .live-chat-panel{height:min(460px,calc(100vh - 100px));bottom:72px}
  .live-chat-form input{font-size:16px!important;min-height:42px}
 }
 
