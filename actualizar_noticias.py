@@ -55,6 +55,10 @@ FUENTES = [
     {"medio":"Sky Sports · Fútbol","url":"https://www.skysports.com/rss/11095","categoria":"general"},
     {"medio":"The Guardian · Fútbol","url":"https://www.theguardian.com/football/rss","categoria":"general"},
     {"medio":"ESPN · Fútbol","url":"https://news.google.com/rss/search?q=site%3Aespn.com%2Fsoccer&hl=en-US&gl=US&ceid=US%3Aen","categoria":"general"},
+    {"medio":"ESPN Deportes · NBA","url":"https://news.google.com/rss/search?q=site%3Aespndeportes.espn.com%2Fbasquetbol%2Fnba&hl=es&gl=ES&ceid=ES%3Aes","categoria":"nba"},
+    {"medio":"AS · NBA","url":"https://news.google.com/rss/search?q=site%3Aas.com%2Fbaloncesto%2Fnba&hl=es&gl=ES&ceid=ES%3Aes","categoria":"nba"},
+    {"medio":"MARCA · NBA","url":"https://news.google.com/rss/search?q=site%3Amarca.com%2Fbaloncesto%2Fnba&hl=es&gl=ES&ceid=ES%3Aes","categoria":"nba"},
+    {"medio":"Mundo Deportivo · NBA","url":"https://news.google.com/rss/search?q=site%3Amundodeportivo.com%2Fbaloncesto%2Fnba&hl=es&gl=ES&ceid=ES%3Aes","categoria":"nba"},
     {"medio":"ESPN · NBA","url":"https://news.google.com/rss/search?q=site%3Aespn.com%2Fnba&hl=en-US&gl=US&ceid=US%3Aen","categoria":"nba"},
     {"medio":"ESPN Deportes","url":"https://news.google.com/rss/search?q=site%3Aespndeportes.espn.com&hl=es&gl=ES&ceid=ES%3Aes","categoria":"deportes"},
     {"medio":"Olé","url":"https://www.ole.com.ar/rss/ultimas-noticias/","categoria":"argentina"},
@@ -671,10 +675,17 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
     if limite <= 0:
         return []
     reservadas = set()
+    # Fuentes en español primero en el cupo: la sección NBA salía solo
+    # con titulares en inglés de ESPN/BBC y Alejandro no la reconocía.
+    def _en_espanol(noticia):
+        medio = str(noticia.get("medio", "")).lower()
+        return any(m in medio for m in ("deportes", "as ·", "marca",
+                                        "mundo deportivo", "gigantes"))
+    orden_cupo = sorted(noticias, key=lambda n: 0 if _en_espanol(n) else 1)
     for predicado, cupo in ((_es_baloncesto_sin_nba, cupo_baloncesto),
                             (_es_nba, cupo_nba)):
         tomadas = 0
-        for noticia in noticias:
+        for noticia in orden_cupo:
             if tomadas >= cupo or len(reservadas) >= limite:
                 break
             if predicado(noticia) and id(noticia) not in reservadas:

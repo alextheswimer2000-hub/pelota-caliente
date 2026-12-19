@@ -138,6 +138,18 @@ footer{border-top:1px solid var(--line);padding:28px 20px;text-align:center;colo
 .comp-ligue1{border-top:3px solid #20a4a8}.comp-ligue1 .competition-badge{background:linear-gradient(100deg,#075b68,#20a4a8);border-left-color:#b6ffff}
 .comp-europa-league{border-top:3px solid #f47b20}.comp-europa-league .competition-badge{background:linear-gradient(100deg,#8d3900,#f47b20);border-left-color:#ffddb8}
 .comp-conference{border-top:3px solid #66a84f}.comp-conference .competition-badge{background:linear-gradient(100deg,#285a26,#66a84f);border-left-color:#d8ffc8}
+
+/* Zona Baloncesto/NBA: apartado propio, separado del fútbol. Al entrar
+   (scroll o enlace #baloncesto/#nba) la página cambia de color: naranja
+   cancha y azul NBA frente al verde/dorado del fútbol. */
+.zona-baloncesto{background:linear-gradient(160deg,rgba(20,44,85,.55),rgba(227,74,74,.16) 60%,rgba(255,122,26,.20));border:1px solid rgba(255,122,26,.45);border-radius:18px;padding:18px 14px;margin-top:26px}
+.zona-baloncesto .sectionhead h2{color:#ffb26b}
+.zona-baloncesto .sectionhead span{color:#9fc1ff}
+.zona-baloncesto .card{border-top:3px solid #ff7a1a}
+.zona-nba .card{border-top-color:#e34a4a}
+body.en-baloncesto{--pc-accent:#ff7a1a}
+body.en-baloncesto header{box-shadow:0 2px 0 #ff7a1a,0 10px 30px rgba(227,74,74,.35)}
+body.en-baloncesto .nav a[href="#baloncesto"]{color:#ffb26b}
 .comp-nba{border-top:3px solid #e34a4a}.comp-nba .competition-badge{background:linear-gradient(100deg,#142c55,#e34a4a);border-left-color:#fff}
 .comp-argentina{border-top:3px solid #74c8ed}.comp-argentina .competition-badge{background:linear-gradient(100deg,#287ca7,#74c8ed);border-left-color:#fff}
 .comp-ligamx{border-top:3px solid #14a66b}.comp-ligamx .competition-badge{background:linear-gradient(100deg,#075d40,#14a66b);border-left-color:#c8ffe3}
@@ -457,6 +469,8 @@ nav{overflow:visible}
 <section class="section" id="ultimas"><div class="sectionhead"><h2>Última hora</h2><span>ACTUALIDAD · MÁS RECIENTES PRIMERO</span></div><div id="status" class="status">Conectando con las noticias…</div><div class="searchbar"><span>⌕</span><input id="buscador" type="search" placeholder="Filtrar solo las noticias de última hora…" aria-label="Filtrar noticias de última hora"><button id="limpiar-busqueda" type="button">Limpiar</button></div><div id="resultado-busqueda" class="grid"></div><div id="destacada"></div><div id="noticias" class="grid"></div></section>
 <section class="section" id="mercado"><div class="sectionhead"><h2>🚨 Mercado de fichajes · Fabrizio Romano</h2><span>RUMORES Y MOVIMIENTOS</span></div><p class="muted">Publicaciones recientes de Fabrizio Romano. Los rumores se identifican como información pendiente de confirmación y enlazan a la fuente original.</p><div id="noticias-mercado" class="grid"></div></section>
 <section class="section" id="futbol"><div class="sectionhead"><h2>⚽ Fútbol</h2><span>ESPAÑA Y EUROPA</span></div><div id="noticias-futbol" class="grid"></div></section>
+<section class="section zona-baloncesto" id="baloncesto"><div class="sectionhead"><h2>🏀 Baloncesto</h2><span>ACB · NBA · EUROLIGA</span></div><div id="noticias-basket" class="grid"></div></section>
+<section class="section zona-baloncesto zona-nba" id="nba"><div class="sectionhead"><h2>🏀 NBA</h2><span>LA MEJOR LIGA DEL MUNDO</span></div><div id="noticias-nba" class="grid"></div></section>
 <section class="section" id="competiciones"><div class="sectionhead"><h2>🏆 Las grandes ligas europeas</h2><span>ACTUALIDAD POR COMPETICIÓN</span></div>
 <div class="competition-grid">
  <article class="competition-panel comp-champions"><div class="competition-title">⭐ UEFA CHAMPIONS LEAGUE</div><div id="noticias-champions" class="grid"></div></article>
@@ -467,8 +481,6 @@ nav{overflow:visible}
  <article class="competition-panel comp-ligue1"><div class="competition-title">🇫🇷 LIGUE 1</div><div id="noticias-ligue1" class="grid"></div></article>
  <article class="competition-panel comp-europa-league"><div class="competition-title">🟠 UEFA EUROPA LEAGUE</div><div id="noticias-europa" class="grid"></div></article>
 </div></section>
-<section class="section" id="baloncesto"><div class="sectionhead"><h2>🏀 Baloncesto</h2><span>ACB · NBA · EUROLIGA</span></div><div id="noticias-basket" class="grid"></div></section>
-<section class="section" id="nba"><div class="sectionhead"><h2>🏀 NBA</h2><span>LA MEJOR LIGA DEL MUNDO</span></div><div id="noticias-nba" class="grid"></div></section>
 <section class="section" id="deportes"><div class="sectionhead"><h2>🌍 Más deportes</h2><span>ACTUALIDAD INTERNACIONAL</span></div><div id="noticias-deportes" class="grid"></div></section>
 <section class="section" id="marcadores-directo">
  <div class="sectionhead"><h2>⚡ MARCADORES EN DIRECTO</h2><span>LIVE · JORNADAS</span></div>
@@ -944,4 +956,11 @@ if("serviceWorker" in navigator){
 function prefetch(){var c=navigator.connection;if(c&&(c.saveData||/2g|3g/.test(c.effectiveType||"")))return;pages.forEach(function(p){var l=document.createElement("link");l.rel="prefetch";l.href="./"+p;document.head.appendChild(l);});}
 if("requestIdleCallback" in window)requestIdleCallback(prefetch,{timeout:4000});else setTimeout(prefetch,2500);})();
 </script>
-<script defer src="./cuenta.js"></script><footer class="pc-legal-footer" style="padding:24px;text-align:center;font-size:14px"><a href="aviso-legal.html">Aviso legal</a> · <a href="politica-privacidad.html">Política de privacidad</a> · <a href="politica-cookies.html">Política de cookies</a></footer></body></html>
+<script defer src="./cuenta.js"></script><footer class="pc-legal-footer" style="padding:24px;text-align:center;font-size:14px"><a href="aviso-legal.html">Aviso legal</a> · <a href="politica-privacidad.html">Política de privacidad</a> · <a href="politica-cookies.html">Política de cookies</a></footer>
+<script>
+(function(){var zonas=document.querySelectorAll(".zona-baloncesto");if(!zonas.length)return;
+function aplicar(){var h=location.hash;document.body.classList.toggle("en-baloncesto",h==="#baloncesto"||h==="#nba");}
+window.addEventListener("hashchange",aplicar);aplicar();
+if("IntersectionObserver" in window){var dentro=new Set();var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)dentro.add(e.target);else dentro.delete(e.target);});document.body.classList.toggle("en-baloncesto",dentro.size>0);},{rootMargin:"-35% 0px -45% 0px"});zonas.forEach(function(z){obs.observe(z);});}})();
+</script>
+</body></html>
