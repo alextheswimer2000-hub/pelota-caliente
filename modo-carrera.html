@@ -3890,7 +3890,7 @@ body.career-game-active #careerWorkspace .career-header-actions .btn{border-colo
 }
 @media(prefers-reduced-motion:reduce){body.career-game-active #careerWorkspace .workspace-tabs button{transition:none}}
 </style>
-<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}</script><style id="pc-app-nav-style">
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}))}</script><style id="pc-app-nav-style">
 .pc-hub-strip{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:linear-gradient(120deg,#171c28,#12161f);border:1px solid #293142;border-radius:14px;padding:14px 16px;margin-bottom:16px}
 .pc-hub-strip small{display:block;font-size:10px;letter-spacing:1.4px;color:#a2aaba;font-weight:900}
 .pc-hub-strip b{font-size:15px;text-transform:capitalize}

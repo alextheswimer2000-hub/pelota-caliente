@@ -1,6 +1,10 @@
-/* v49: portada/marcadores precacheadas con navegacion.js diferido y
-   hueco del contador de visitas reservado (sin CLS al pintarse). */
-const CACHE_NAME = "pelota-caliente-v49";
+/* v50: actualizacion forzada de la PWA. El registro pasa a
+   updateViaCache:"none" con registration.update() al cargar en
+   todas las paginas (y chequeo al cargar en navegacion.js): la
+   comprobacion de sw.js nunca sale de la cache HTTP, asi la app
+   instalada deja de quedarse dias en una version vieja (rejilla
+   de portada y cabecera incluidas). */
+const CACHE_NAME = "pelota-caliente-v50";
 /* Precache minimo: solo la portada y lo imprescindible para abrirla sin red.
    El resto de paginas se guarda en cache al visitarlas (navegacion network-first),
    para no descargar juegos enteros en la primera visita desde el movil. */

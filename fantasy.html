@@ -757,7 +757,7 @@ document.getElementById("pcScratchTeam")?.addEventListener("click",()=>document.
 })();
 (async()=>{const {data}=await db.auth.getSession();session=data.session;renderAuth();if(session)await loadCompetition();else renderAll()})();
 });
-</script><script defer src="./cookie-consent.js"></script><script defer src="./integraciones-futuras.js"></script><script defer src="./community-points.js"></script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}</script>
+</script><script defer src="./cookie-consent.js"></script><script defer src="./integraciones-futuras.js"></script><script defer src="./community-points.js"></script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}))}</script>
 <button id="pcDrawerBtn" aria-expanded="false" aria-controls="pcDrawer" type="button" aria-label="Abrir menú">☰</button>
 <div id="pcDrawerBackdrop"></div>
 <nav id="pcDrawer" inert aria-label="Menú Pelota Caliente">
