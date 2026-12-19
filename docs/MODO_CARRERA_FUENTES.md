@@ -67,3 +67,49 @@ Se ha preparado `sincronizar_primera_rfef.py` y el workflow `.github/workflows/s
 - Condiciones de uso de PitchAPI (actualizadas el 11-12-2026): https://pitchapi.dev/terms. Permiten uso comercial, redistribución y obras derivadas de los datos devueltos. El proyecto conserva fuente y fecha de actualización.
 - La tabla `career_player_season_stats` agrega los datos por jugador, competición y temporada. La nota media del proveedor se presenta como rendimiento observado; no se transforma ni se etiqueta como media oficial de EA FC.
 - Los retratos y escudos continúan con estado de derechos pendiente. Las condiciones del API no se interpretan como una licencia independiente sobre fotografías o marcas de terceros.
+
+## Escudos y stats Primera/Segunda RFEF — evidencia 2026-12-19
+
+Verificado en vivo en Supabase (`football_standings`, `career_clubs`,
+`career_club_competitions`, `career_player_season_stats`) y en
+`datos_futbol_espanol.json`:
+
+- Clasificaciones RFEF reales desde BDFutbol: Primera 2 grupos × 20 y
+  Segunda 5 grupos × 18 = **130 equipos**, temporada 2026-27.
+- **Escudos: la fuente no los da.** `logo_url` es nulo en 130/130 filas de
+  clasificación RFEF y `escudo_local/visitante` es nulo en 688/688 partidos
+  BDFutbol (incluidos 160 de Primera RFEF y 321 de Segunda RFEF). El código
+  ya buscaba campos `image_url/logo_url/crest_url/crest/badge/logo/image`.
+  Football-Data.org (plan gratuito) no cubre RFEF y PitchAPI tampoco
+  incluye Primera/Segunda RFEF en su catálogo. Por tanto no hay escudos
+  reales que conectar hoy sin contratar otra fuente o usar imágenes con
+  derechos no verificados. Fallback digno: iniciales del club en
+  clasificaciones y ficha de equipo, con explicación visible; si un club
+  ya tiene escudo real en el catálogo (coincidencia exacta de nombre), se
+  muestra ese. Nunca se asigna el escudo del primer equipo a un filial ni
+  se hace matching difuso por ciudad (SD Logroñés ≠ UD Logroñés).
+- **API-Football no es fuente activa**: 0 clubes, 0 jugadores y 0 stats de
+  `primera-rfef` en Supabase. El secreto `API_FOOTBALL_API_KEY` no consta
+  configurado y el plan gratuito no cubre la temporada en curso. El
+  importador queda preparado (escudos `team.logo`, plantillas y máximos
+  goleadores/asistentes) por si se configura una clave con acceso.
+- **Stats de jugadores vía BDFutbol**: la API v3 documenta
+  `/competitions/{code}/seasons/{season}/leaders` (goleadores, partidos,
+  minutos, tarjetas) y `/clubs/{id}/squad` (plantillas). Cuota RapidAPI
+  Basic: ~100 peticiones/mes; la sincronización actual usa ~19 por
+  ejecución, 3 veces al mes. Importar las 130 plantillas costaría 130
+  llamadas extra y supera la cuota, así que `sincronizar_bdfutbol.py`
+  ahora: (1) enlaza los 130 clubes con `career_clubs`/
+  `career_club_competitions` reutilizando los 40 clubes semilla de Primera
+  mediante alias verificados a mano, (2) importa los `leaders` de Primera
+  y Segunda (2 llamadas) a `career_player_season_stats` si la respuesta es
+  reconocible — cobertura parcial, etiquetada como tal en la interfaz — y
+  (3) hace una sonda de 1 llamada a `/clubs/{id}/squad` y deja la forma de
+  la respuesta en el campo `diagnostico_rfef` de `datos_futbol_espanol.json` para decidir el siguiente
+  paso con evidencia. Si `leaders`/`squad` no devuelven datos utilizables,
+  no se escribe ninguna cifra inventada y el diagnóstico lo registra.
+- Siguiente paso si se quiere plantilla completa + escudos: contratar un
+  plan BDFutbol con más cuota (y comprobar si `squad` trae escudo según la
+  sonda) o una clave API-Football con temporada actual. Sin eso, la
+  cobertura honesta es: clasificación completa, stats parciales de
+  máximos e iniciales como fallback de escudo.
