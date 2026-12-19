@@ -5,13 +5,14 @@ const assert = require("assert");
 const read = (name) => fs.readFileSync(name, "utf8");
 const pages = fs.readdirSync(".").filter((f) => f.endsWith(".html"));
 
-/* Todas las páginas (menos la 404, sin cabecera) cargan cuenta.js una vez:
+/* Todas las páginas (menos la 404, sin cabecera, y crear-partida, pantalla
+   de juego apaisada solo para crear la partida) cargan cuenta.js una vez:
    es quien inyecta/pinta el chip de perfil en la cabecera. */
 for (const page of pages) {
   const html = read(page);
   assert.strictEqual(
     html.split("cuenta.js").length - 1,
-    page === "404.html" ? 0 : 1,
+    page === "404.html" || page === "crear-partida.html" ? 0 : 1,
     page + " carga cuenta.js exactamente una vez");
 }
 
@@ -48,5 +49,5 @@ assert(!cuenta.includes('document.querySelector("[data-pc-identity]")) loadLibra
 for (const page of ["index.html", "fantasy.html", "modo-carrera.html", "basket-arena.html"])
   assert(read(page).includes("[A-Za-z0-9_.-]{3,24}"), page + " valida el nombre público");
 
-assert(read("sw.js").includes("pelota-caliente-v52"), "caché PWA renovada");
+assert(read("sw.js").includes("pelota-caliente-v53"), "caché PWA renovada");
 console.log("cabecera-perfil-movil: OK");

@@ -36,7 +36,7 @@ for (const page of pages) {
     html.includes(".then(function(r){return r.update();})"),
     page + ": falta registration.update() tras registrar en load");
 }
-assert.strictEqual(registered, 21, "21 paginas registran el SW");
+assert.strictEqual(registered, 22, "22 paginas registran el SW");
 
 const nav = read("navegacion.js");
 assert(nav.includes("checkUpdate();\n  if (document.readyState"),

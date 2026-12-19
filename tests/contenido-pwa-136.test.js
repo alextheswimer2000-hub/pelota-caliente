@@ -34,7 +34,7 @@ assert(manifest.icons.some((i) => i.purpose === "maskable"),
   "manifest con icono maskable");
 
 const pages = fs.readdirSync(".").filter((f) => f.endsWith(".html"));
-assert.strictEqual(pages.length, 21, "21 paginas");
+assert.strictEqual(pages.length, 22, "22 paginas");
 for (const page of pages) {
   const html = read(page);
   assert(!html.includes("icon-192.png") && !html.includes("icon-512.png"),
