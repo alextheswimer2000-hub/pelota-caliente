@@ -126,7 +126,7 @@
   function addRetry(bubble, question) {
     var retry = document.createElement("button");
     retry.type = "button";
-    retry.className = "pc-ia-chip";
+    retry.className = "pc-ia-chip pc-ia-retry";
     retry.textContent = "↻ Reintentar";
     retry.style.display = "block";
     retry.style.marginTop = "8px";
@@ -140,6 +140,9 @@
   function ask(question, isRetry) {
     question = (question || "").trim();
     if (!question || busy) return;
+    /* Un reintento viejo no debe reenviarse tras otra pregunta:
+       duplicaría la pareja pregunta/respuesta en el historial. */
+    panel.querySelectorAll(".pc-ia-retry").forEach(function (b) { b.remove(); });
     busy = true;
     send.disabled = false;
     send.textContent = "Parar";
@@ -199,11 +202,12 @@
         }
         var reader = r.body.getReader();
         var dec = new TextDecoder();
-        var buf = "", text = "";
+        var buf = "", text = "", streamError = "";
         function pump() {
           return reader.read().then(function (res) {
             if (res.done) {
-              finish(text ? cleanAnswer(text) : "El agente no ha podido responder ahora.", !!text);
+              finish(streamError || (text ? cleanAnswer(text) : "El agente no ha podido responder ahora."),
+                !streamError && !!text);
               return;
             }
             armTimer(15000);
@@ -220,6 +224,8 @@
                   var stick = msgs.scrollHeight - msgs.scrollTop - msgs.clientHeight < 80;
                   thinking.textContent = cleanAnswer(text);
                   if (stick) msgs.scrollTop = msgs.scrollHeight;
+                } else if (j.error) {
+                  streamError = String(j.error);
                 }
               } catch (e) { /* línea parcial */ }
             });

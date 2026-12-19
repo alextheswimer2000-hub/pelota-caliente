@@ -505,8 +505,12 @@ async function loadLeagues(){
  });
 }
 async function joinPublicLeague(){
+ /* Mismo freno que crear/unirse a liga privada: sin esto se podía
+    lanzar la Liga Global y una privada a la vez con doble toque. */
+ if(leagueBusy)return;
  if(!session){$("publicLeagueStatus").textContent="Inicia sesión para entrar en la Liga Global.";return}
  if(!team){$("publicLeagueStatus").textContent="Estamos preparando tu equipo. Espera un momento.";return}
+ leagueBusy=true;try{
  const requestToken=competitionLoadToken,teamId=team.id,competitionSlug=competition;
  const button=$("joinPublicLeague");
  button.disabled=true;
@@ -521,6 +525,7 @@ async function joinPublicLeague(){
  await loadLeagues();
  if(requestToken!==competitionLoadToken||team?.id!==teamId||competition!==competitionSlug)return;
  await loadStandings(data.league_id,data.league_name||"Liga Global");
+ }finally{leagueBusy=false;}
 }
 let leagueBusy=false;
 async function createLeague(){
@@ -657,9 +662,13 @@ async function pcRandomTeam(){
   const existingBtn=document.getElementById("pcRandomTeam");if(existingBtn&&existingBtn.disabled)return;
   if(!confirm("¿Crear una plantilla aleatoria de 18 (once 4-4-2 + 7 suplentes) dentro de tu presupuesto?"))return;
   const btn=document.getElementById("pcRandomTeam");if(btn)btn.disabled=true;
+  const teamId=team.id,requestToken=competitionLoadToken,competitionSlug=competition;
   message("Creando tu equipo aleatorio…");
   try{
-    const {data,error}=await db.rpc("fantasy_random_team",{p_team_id:team.id});
+    const {data,error}=await db.rpc("fantasy_random_team",{p_team_id:teamId});
+    /* Si cambiaste de sesión/competición en vuelo, no anunciar ni
+       recargar sobre la pantalla nueva. */
+    if(requestToken!==competitionLoadToken||team?.id!==teamId||competition!==competitionSlug)return;
     if(error){message("No se pudo crear el equipo aleatorio. Inténtalo otra vez en un rato.");return}
     message("¡Equipo creado! Once, banquillo de 7 y capitán listos por "+money(data?.total)+".");
     await loadCompetition();
