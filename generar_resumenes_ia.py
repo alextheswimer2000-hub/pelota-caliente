@@ -29,6 +29,16 @@ Pipeline (cada 15 min desde GitHub Actions):
   deportes (cricket, hípica, NFL...) solo si sobra.
 - Al leer el artículo original aprovecha su og:image para rellenar la
   foto de la noticia si el RSS no traía ninguna (58/100 con imagen).
+- Si el medio responde 401/403/429 (SPORT/AS/El Periódico, 2026-12-19:
+  16 de SPORT sin resumen ni foto) o entrega poco texto, prueba la
+  versión AMP del MISMO artículo en el mismo dominio
+  (?outputType=amp, /amp): es la página ligera del propio editor, no
+  un espejo de terceros, y los validadores no cambian.
+- Pasada de imágenes: directos/vídeos y noticias ya resumidas sin foto
+  nunca se visitaban (37/100 sin imagen); se busca su og:image con
+  tope por ejecución y memoria de fallos propia.
+- La cola editorial se regenera en cada guardado: antes quedaba con
+  los pendientes de antes de generar (47 frente a 45 reales).
 """
 import json
 import os
@@ -74,6 +84,10 @@ ESPERA_HORAS = {
 # el último fallo para no martillear a un medio que bloquea (403) ni
 # gastar IA en un no_publicable, y tope por ejecución.
 MAX_REINTENTOS_EN_ESPERA = 8
+# Pasada de imágenes sin foto: tope por ejecución y espera tras fallo
+# (un 403 de SPORT no debe reintentarse cada 15 min solo por la foto).
+MAX_IMAGENES_POR_EJECUCION = 10
+ESPERA_IMAGEN_HORAS = 6
 SUELO_REINTENTO_HORAS = 0.75
 SUELO_REINTENTO_BLOQUEO_HORAS = 3
 RUIDO_PARRAFO = (
@@ -117,7 +131,13 @@ class ExtractorArticulo(HTMLParser):
             self.amp_url = (attrs.get("href") or "").strip()
         if tag == "script":
             tipo = (attrs.get("type") or "").lower()
-            if "ld+json" in tipo or tipo == "application/json":
+            # ESPN incrusta el artículo en window['__espnfitt__'] = {...}
+            # sin type JSON (salía «sin_texto»); __NEXT_DATA__ lleva id.
+            # Se captura todo script sin src y _textos_estructurados
+            # solo acepta bloques que parsean como JSON/asignación.
+            if not attrs.get("src") and (
+                    "ld+json" in tipo or tipo == "application/json"
+                    or not tipo or "javascript" in tipo):
                 self.en_script = True
                 self.script_actual = []
         if tag in ("p", "h2"):
@@ -169,6 +189,15 @@ def _textos_estructurados(scripts):
     for bloque in scripts:
         if len(bloque) > 1_500_000:
             continue
+        bloque = bloque.strip()
+        # Asignaciones tipo window['__espnfitt__'] = {...}; o
+        # var __NEXT_DATA__ = {...}: se queda el objeto JSON.
+        if not bloque.startswith(("{", "[")):
+            coincidencia = re.search(r"=\s*([\{\[].*)\s*;?\s*$",
+                                     bloque, re.DOTALL)
+            if not coincidencia:
+                continue
+            bloque = coincidencia.group(1).rstrip(";")
         try:
             recoger(json.loads(bloque))
         except (json.JSONDecodeError, TypeError):
@@ -176,7 +205,63 @@ def _textos_estructurados(scripts):
     return textos
 
 
+def variantes_amp(url):
+    """Versiones AMP del mismo artículo en el mismo dominio.
+
+    Prensa Ibérica (SPORT, El Periódico) y PRISA (AS) sirven la AMP
+    con ?outputType=amp; otros editores usan sufijo /amp. Nunca se
+    cambia de dominio ni de artículo.
+    """
+    partes = urlparse(url)
+    if partes.scheme not in ("http", "https") or not partes.netloc:
+        return []
+    if "outputtype=amp" in (partes.query or "").lower() \
+            or partes.path.rstrip("/").endswith("/amp"):
+        return []
+    base = f"{partes.scheme}://{partes.netloc}{partes.path}"
+    variantes = [base + "?outputType=amp",
+                 base.rstrip("/") + "/amp"]
+    return [v for v in variantes if v != url]
+
+
 def obtener_texto_original(url, _es_amp=False):
+    """Texto del artículo; ante bloqueo o poco texto, su AMP.
+
+    Un 403 del medio (SPORT/AS) dejaba la noticia sin resumen y sin
+    foto para siempre. La AMP es la versión ligera del propio editor:
+    si también falla, se relanza el error original y el diagnóstico
+    (http_fuente/sin_texto) queda como estaba.
+    """
+    try:
+        texto, detalle, imagen = _obtener_texto_original(url, _es_amp)
+    except requests.HTTPError as error:
+        codigo = error.response.status_code if error.response is not None else 0
+        if _es_amp or codigo not in (401, 403, 429):
+            raise
+        for variante in variantes_amp(url):
+            try:
+                texto, detalle, imagen = _obtener_texto_original(
+                    variante, _es_amp=True)
+            except requests.RequestException:
+                continue
+            if len(texto) >= MIN_TEXTO_ORIGINAL or imagen:
+                return texto, detalle, imagen
+        raise
+    if not _es_amp and len(texto) < MIN_TEXTO_ORIGINAL:
+        for variante in variantes_amp(url):
+            try:
+                texto_amp, detalle_amp, imagen_amp = \
+                    _obtener_texto_original(variante, _es_amp=True)
+            except requests.RequestException:
+                continue
+            if len(texto_amp) > len(texto):
+                return texto_amp, detalle_amp, imagen_amp or imagen
+            if imagen_amp and not imagen:
+                imagen = imagen_amp
+    return texto, detalle, imagen
+
+
+def _obtener_texto_original(url, _es_amp=False):
     host = (urlparse(url).hostname or "").lower()
     if not host or host.endswith("google.com") or host.endswith("news.google.com"):
         return "", "El enlace no apunta directamente al medio original.", ""
@@ -227,7 +312,7 @@ def obtener_texto_original(url, _es_amp=False):
         amp = urljoin(respuesta.url, parser.amp_url)
         if amp != respuesta.url:
             try:
-                texto_amp, _, imagen_amp = obtener_texto_original(amp, _es_amp=True)
+                texto_amp, _, imagen_amp = _obtener_texto_original(amp, _es_amp=True)
                 if len(texto_amp) > len(texto):
                     return texto_amp[:12000], amp, imagen_amp or parser.imagen
             except requests.RequestException:
@@ -584,6 +669,68 @@ def _guardar_json(ruta, datos):
     os.replace(temporal, ruta)
 
 
+def construir_cola_editorial(noticias):
+    """Cola con la misma forma que escribe actualizar_noticias.py.
+
+    Primero las resumibles por IA; directos/vídeos al final. La usa
+    el generador en cada guardado para que la cola no quede con los
+    pendientes de antes de generar resúmenes.
+    """
+    pendientes = [n for n in noticias if not n.get("resumen_propio")]
+    cola = [
+        {
+            "titulo": noticia.get("titulo", ""),
+            "medio": noticia.get("medio", ""),
+            "enlace": noticia.get("enlace", ""),
+            "fecha": noticia.get("fecha"),
+            "competicion": noticia.get("competicion", ""),
+            "deporte": noticia.get("deporte", ""),
+            "estado": "pendiente_de_redaccion",
+            "resumible_auto": not motivo_no_resumible(noticia),
+            "motivo_no_resumible": motivo_no_resumible(noticia) or None,
+        }
+        for noticia in sorted(
+            pendientes,
+            key=lambda n: 1 if motivo_no_resumible(n) else 0)
+    ][:20]
+    return {
+        "ultima_actualizacion": datetime.now(timezone.utc).isoformat(),
+        "total_pendientes": len(pendientes),
+        "en_cola": len(cola),
+        "instrucciones": "Redactar 2-3 frases originales tras contrastar la publicación enlazada. No copiar el RSS ni inventar datos.",
+        "noticias": cola,
+    }
+
+
+def candidatas_imagen(noticias, fallos_imagen, ahora):
+    """Noticias sin foto a las que buscar og:image, en orden útil.
+
+    Incluye directos/vídeos y ya resumidas (nunca se visitaban);
+    excluye enlaces indirectos (Google/YouTube: su og:image sería la
+    del agregador, no la de la noticia) y las que fallaron hace poco.
+    Primero las que ya tienen resumen propio: su tarjeta se ve coja.
+    """
+    candidatas = []
+    for noticia in noticias:
+        if noticia.get("imagen"):
+            continue
+        enlace = (noticia.get("enlace") or "").lower()
+        if not enlace or "news.google." in enlace \
+                or "youtube." in enlace or "youtu.be" in enlace:
+            continue
+        fallo = fallos_imagen.get(noticia["enlace"]) or {}
+        try:
+            ultimo = datetime.fromisoformat(
+                str(fallo.get("ultimo", "")).replace("Z", "+00:00"))
+            if (ahora - ultimo).total_seconds() < ESPERA_IMAGEN_HORAS * 3600:
+                continue
+        except ValueError:
+            pass
+        candidatas.append(noticia)
+    candidatas.sort(key=lambda n: 0 if n.get("resumen_propio") else 1)
+    return candidatas
+
+
 def main():
     if not CLOUDFLARE_ACCOUNT_ID or not CLOUDFLARE_API_TOKEN:
         print("Faltan CLOUDFLARE_ACCOUNT_ID o CLOUDFLARE_API_TOKEN. Se mantiene la cola editorial.")
@@ -667,6 +814,7 @@ def main():
     segunda_pasada = {"revisados": 0, "generados": 0}
     reintentos_espera = {"revisados": 0, "generados": 0}
     imagenes_nuevas = 0
+    imagenes_revisadas = 0
     cuota_agotada = False
     originales = {}  # url -> texto, para no releer la fuente en la 2ª pasada
 
@@ -682,6 +830,7 @@ def main():
             "aplazados_segunda_pasada": aplazados_segunda_pasada,
             "reintentos_espera": dict(reintentos_espera),
             "imagenes_nuevas": imagenes_nuevas,
+            "imagenes_revisadas": imagenes_revisadas,
         }
         _guardar_json("resumenes_editoriales.json", registro)
         # Diagnóstico recalculado siempre desde el estado actual, para
@@ -710,7 +859,18 @@ def main():
                 round(100 * con_resumen / denominador, 1) if denominador else None),
             "ultima_ejecucion": progreso["ultima_ejecucion"],
         }
+        con_imagen = sum(1 for n in noticias if n.get("imagen"))
+        datos["diagnostico_imagenes"] = {
+            "actualizado": datetime.now(timezone.utc).isoformat(),
+            "total": len(noticias),
+            "con_imagen": con_imagen,
+            "sin_imagen": len(noticias) - con_imagen,
+        }
         _guardar_json("noticias.json", datos)
+        # La cola se regenera con el estado actual: si no, conserva
+        # como pendientes las que acaban de recibir resumen.
+        _guardar_json("cola_editorial.json",
+                      construir_cola_editorial(noticias))
 
     EXTRA_POR_MOTIVO = {
         "longitud": "IMPORTANTE: el resumen debe tener entre 150 y 380 caracteres.",
@@ -898,6 +1058,44 @@ def main():
                 descartes[motivo] += 1
             reintentos_espera["generados"] += generados - generados_antes
 
+    # Pasada de imágenes: directos/vídeos y resumidas sin foto nunca
+    # se visitaban en las fases de resumen (37/100 sin imagen el
+    # 2026-12-19). Solo og:image del propio medio, con tope, espera
+    # tras fallo y dentro del presupuesto de tiempo de la ejecución.
+    fallos_imagen = progreso.setdefault("fallos_imagen", {})
+    if not cuota_agotada:
+        for noticia in candidatas_imagen(
+                noticias, fallos_imagen,
+                datetime.now(timezone.utc))[:MAX_IMAGENES_POR_EJECUCION]:
+            if time.monotonic() - inicio > MAX_SEGUNDOS_EJECUCION:
+                break
+            url = noticia["enlace"]
+            imagenes_revisadas += 1
+            try:
+                _texto, _detalle, imagen = obtener_texto_original(url)
+                imagen = imagen_original_valida(imagen)
+            except requests.RequestException:
+                imagen = ""
+            if imagen:
+                for otra in noticias:
+                    if otra.get("enlace") == url and not otra.get("imagen"):
+                        otra["imagen"] = imagen
+                imagenes_nuevas += 1
+                fallos_imagen.pop(url, None)
+            else:
+                anterior = fallos_imagen.get(url) or {}
+                fallos_imagen[url] = {
+                    "intentos": int(anterior.get("intentos", 0)) + 1,
+                    "ultimo": datetime.now(timezone.utc).isoformat(),
+                }
+    sin_imagen_vigentes = {n["enlace"] for n in noticias
+                           if not n.get("imagen")}
+    progreso["fallos_imagen"] = {
+        url: fallo for url, fallo in list(
+            progreso.get("fallos_imagen", {}).items())[-300:]
+        if url in sin_imagen_vigentes
+    }
+
     vigentes = {n["enlace"] for n in noticias if not n.get("resumen_propio")}
     progreso["fallos"] = {
         url: fallo for url, fallo in list(fallos.items())[-300:] if url in vigentes
@@ -911,7 +1109,8 @@ def main():
           f"segunda pasada: {segunda_pasada}; "
           f"aplazados: {aplazados_segunda_pasada}; "
           f"reintentos en espera: {reintentos_espera}; "
-          f"imágenes nuevas: {imagenes_nuevas}")
+          f"imágenes nuevas: {imagenes_nuevas} "
+          f"(revisadas sin foto: {imagenes_revisadas})")
     if cuota_agotada:
         print("Ejecución detenida por cuota de IA (sin gastar más llamadas).")
 
