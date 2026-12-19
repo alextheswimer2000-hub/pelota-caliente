@@ -292,6 +292,18 @@ function compareLeagueGroups(a,b){
  for(let i=0;i<3;i++){if(ra[i]!==rb[i])return ra[i]-rb[i]}
  return a[0].localeCompare(b[0],"es");
 }
+/* Deduplicación entre fuentes: mismo partido con nombres/horas provisionales distintos */
+const dedupTokens=name=>new Set(normText(name).replace(/[^a-z0-9]+/g," ").split(" ").filter(w=>w&&!["fc","cf","rcd","rc","ca","cd","ud","sd","club","real","de","la","el","los","las","a","balompie","futbol"].includes(w)));
+const sameTeam=(a,b)=>{const ta=dedupTokens(a),tb=dedupTokens(b);if(!ta.size||!tb.size)return false;const sub=(x,y)=>[...x].every(w=>y.has(w));return sub(ta,tb)||sub(tb,ta)};
+const matchQuality=m=>(getHomeLogo(m)?2:0)+(getAwayLogo(m)?2:0)+(/^\d+$/.test(String(m.id||m.fixture_id||""))?2:0)+((getHomeScore(m)??null)!==null?1:0);
+function dedupeMatches(list){
+ const out=[];
+ list.forEach(m=>{
+  const i=out.findIndex(x=>canonicalLeague(getLeague(x))===canonicalLeague(getLeague(m))&&sameTeam(getHome(x),getHome(m))&&sameTeam(getAway(x),getAway(m)));
+  if(i<0)out.push(m);else if(matchQuality(m)>matchQuality(out[i]))out[i]=m;
+ });
+ return out;
+}
 function render(matches,source){
  $("day-title").textContent=fmtDay(selected);$("day-subtitle").textContent=keyOf(selected)===madridDate()?"PARTIDOS DE HOY":"JORNADA · "+keyOf(selected);
  $("match-count").textContent=matches.length+" "+(matches.length===1?"partido":"partidos");
@@ -317,8 +329,8 @@ async function load(){
  if(seq!==request)return;
  const fallback=staticForDay(selected);
  const combined=apiMatches&&apiMatches.length?apiMatches:fallback;
- const dedup=new Map();combined.forEach(m=>{const id=m.id||m.fixture_id||[getHome(m),getAway(m),getDate(m)].join("|");dedup.set(String(id),m)});
- const matches=[...dedup.values()].sort((a,b)=>(Date.parse(getDate(a))||0)-(Date.parse(getDate(b))||0));
+ const byId=new Map();combined.forEach(m=>{const id=m.id||m.fixture_id||[getHome(m),getAway(m),getDate(m)].join("|");byId.set(String(id),m)});
+ const matches=dedupeMatches([...byId.values()]).sort((a,b)=>(Date.parse(getDate(a))||0)-(Date.parse(getDate(b))||0));
  if(!source){const stamp=scheduleUpdatedAt?new Date(scheduleUpdatedAt).toLocaleString("es-ES",{dateStyle:"short",timeStyle:"short",timeZone:"Europe/Madrid"}):"fecha desconocida";source=providerUnavailable?"Marcador en directo no disponible · respaldo actualizado "+stamp+" (puede estar desactualizado)":"Calendario publicado · respaldo actualizado "+stamp;}
  else if(!apiMatches.length&&fallback.length)source="Calendario publicado · SportAPI no ha devuelto encuentros para esta fecha";
  render(matches,source);renderPicker();
