@@ -30,7 +30,10 @@ const fantasy = read("fantasy.html");
 assert.ok(fantasy.includes("function markTeamSettingsPending(v)"), "fantasy pendiente persistido");
 assert.ok(fantasy.includes('localStorage.setItem(teamSettingsPendingKey(),"1")'), "fantasy marca pendiente en disco");
 assert.ok(fantasy.includes("if(pendingLocal){teamSettingsPendingSave=true;teamSettingsNeedsSave=true;"), "fantasy no pisa copia local pendiente");
-assert.ok(fantasy.includes("markTeamSettingsPending(false);const refreshed="), "fantasy limpia pendiente al guardar");
+// Desde la tanda 215 el pendiente lo limpia solo el ultimo guardado
+// de la serie (uno viejo aterrizando tarde no debe borrar el aviso de
+// un cambio mas nuevo aun en vuelo).
+assert.ok(fantasy.includes("teamSettingsSaveSeqByKey.get(pendingKey)===seq"), "fantasy limpia pendiente al guardar el ultimo");
 
 // Basket: campeones y pista no rompen sin localStorage (privado/cuota).
 const basket = read("basket-arena.html");
