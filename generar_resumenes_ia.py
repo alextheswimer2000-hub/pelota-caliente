@@ -48,12 +48,17 @@ MAX_SEGUNDOS_EJECUCION = max(120, int(os.getenv("MAX_SEGUNDOS_IA", "480")))
 TIMEOUT = (6, 12)
 MIN_TEXTO_ORIGINAL = 450
 # Horas de espera antes de reintentar una URL según el motivo de fallo.
+# Cortas a propósito: la portada rota en horas y una espera de 12 h
+# dejaba fuera de cobertura artículos aún vigentes (2026-12-19: 15 de
+# 16 pendientes resumibles estaban en espera, 12 por http_fuente).
+# Los pendientes en espera se escanean al final, así que reintentar
+# antes no desplaza a los artículos nuevos.
 ESPERA_HORAS = {
-    "sin_texto": 12,
-    "http_fuente": 12,
-    "no_publicable": 24,
-    "validacion": 6,
-    "error": 3,
+    "sin_texto": 4,
+    "http_fuente": 2,
+    "no_publicable": 12,
+    "validacion": 2,
+    "error": 1,
 }
 RUIDO_PARRAFO = (
     "cookies", "suscríbete", "suscribete", "sigue leyendo", "publicidad",
@@ -570,13 +575,18 @@ def main():
             espera *= 2
         return (ahora - ultimo).total_seconds() < espera * 3600
 
-    def registrar_fallo(url, motivo):
+    def registrar_fallo(url, motivo, detalle=""):
         anterior = fallos.get(url) or {}
-        fallos[url] = {
+        fallo = {
             "intentos": int(anterior.get("intentos", 0)) + 1,
             "ultimo": datetime.now(timezone.utc).isoformat(),
             "motivo": motivo,
         }
+        # Detalle diagnóstico (p. ej. código HTTP): sin él no se puede
+        # distinguir un 403 de bloqueo a bots de un 404/5xx transitorio.
+        if detalle:
+            fallo["detalle"] = str(detalle)[:120]
+        fallos[url] = fallo
 
     pendientes_por_enlace = {}
     for noticia in noticias:
@@ -675,11 +685,11 @@ def main():
             except requests.HTTPError as error:
                 codigo = error.response.status_code if error.response is not None else "HTTP"
                 print(f"Fuente no disponible ({codigo}): {titulo}")
-                registrar_fallo(url, "http_fuente")
+                registrar_fallo(url, "http_fuente", f"HTTP {codigo}")
                 return "descartado", "http_fuente"
             except requests.RequestException as error:
                 print(f"No se pudo leer la fuente {titulo}: {str(error)[:160]}")
-                registrar_fallo(url, "error")
+                registrar_fallo(url, "error", type(error).__name__)
                 return "descartado", "error_fuente"
             if len(original) < MIN_TEXTO_ORIGINAL:
                 print(f"Sin texto original suficiente: {titulo} ({detalle})")
