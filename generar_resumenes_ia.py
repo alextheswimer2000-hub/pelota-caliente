@@ -79,10 +79,14 @@ MIN_TEXTO_ORIGINAL = 350
 # Los pendientes en espera se escanean al final, así que reintentar
 # antes no desplaza a los artículos nuevos.
 ESPERA_HORAS = {
-    "sin_texto": 2,
-    "http_fuente": 2,
+    # 1 h (antes 2): el 2026-12-19 21:08 UTC había 16 resumibles
+    # en espera y solo 67/100 con resumen; la portada rota en
+    # horas y esperar 2 h dejaba fuera artículos aún vigentes.
+    # Los 403 siguen con suelo de 3 h en puede_reintentar.
+    "sin_texto": 1,
+    "http_fuente": 1,
     "no_publicable": 12,
-    "validacion": 2,
+    "validacion": 1,
     "error": 1,
 }
 # Reintento al final de la ejecución si sobra cuota: suelo mínimo desde
@@ -91,11 +95,15 @@ ESPERA_HORAS = {
 MAX_REINTENTOS_EN_ESPERA = 8
 # Pasada de imágenes sin foto: tope por ejecución y espera tras fallo
 # (un 403 de SPORT no debe reintentarse cada 15 min solo por la foto).
-MAX_IMAGENES_POR_EJECUCION = 10
+# 16 (antes 10): sin foto quedaban 16/100 el 2026-12-19 21:08 UTC
+# y la pasada no alcanzaba a revisarlas todas en una ejecución.
+MAX_IMAGENES_POR_EJECUCION = 16
 ESPERA_IMAGEN_HORAS = 6
 SUELO_REINTENTO_HORAS = 0.75
 SUELO_REINTENTO_BLOQUEO_HORAS = 3
-# Version de la via de lectura del articulo. La 2 es la que ante un
+# Version de la via de lectura del articulo. La 3 añade foto desde
+# link image_src, meta itemprop y JSON-LD (solo og/twitter dejaba
+# 84/100 con imagen el 2026-12-19). La 2 es la que ante un
 # 401/403/429 o poco texto prueba la AMP del propio medio (PR #132).
 # Un fallo de lectura registrado con una via anterior no impone
 # espera: SPORT/AS llevaban horas en espera por el 403 de la pagina
@@ -103,7 +111,7 @@ SUELO_REINTENTO_BLOQUEO_HORAS = 3
 # (2026-12-19 20:00 CET: SPORT 15/15 sin resumen ni foto tras #132).
 # Los fallos de IA (no_publicable/validacion) si conservan su espera:
 # cambiar la via de lectura no cambia lo que el modelo ya rechazo.
-VIA_LECTURA = 2
+VIA_LECTURA = 3
 MOTIVOS_LECTURA = ("http_fuente", "sin_texto", "error")
 RUIDO_PARRAFO = (
     "cookies", "suscríbete", "suscribete", "sigue leyendo", "publicidad",
@@ -139,11 +147,17 @@ class ExtractorArticulo(HTMLParser):
             if nombre in ("og:description", "description", "twitter:description") and contenido:
                 self.meta.append(contenido)
             if nombre in ("og:image", "og:image:secure_url",
-                          "twitter:image", "twitter:image:src") \
+                          "twitter:image", "twitter:image:src",
+                          "image") \
                     and contenido and not self.imagen:
                 self.imagen = contenido
         if tag == "link" and "amphtml" in (attrs.get("rel") or "").lower():
             self.amp_url = (attrs.get("href") or "").strip()
+        # Foto declarada por el propio medio sin og:image:
+        # <link rel="image_src"> (WordPress y otros CMS).
+        if tag == "link" and "image_src" in (attrs.get("rel") or "").lower() \
+                and (attrs.get("href") or "").strip() and not self.imagen:
+            self.imagen = attrs["href"].strip()
         if tag == "script":
             tipo = (attrs.get("type") or "").lower()
             # ESPN incrusta el artículo en window['__espnfitt__'] = {...}
@@ -218,6 +232,63 @@ def _textos_estructurados(scripts):
         except (json.JSONDecodeError, TypeError):
             continue
     return textos
+
+
+def _imagen_estructurada(scripts):
+    """Foto del JSON-LD del propio medio (image/thumbnailUrl).
+
+    Último recurso si no hay og:image ni image_src: muchos CMS
+    solo declaran la foto en el bloque estructurado del artículo.
+    """
+    def buscar(objeto, profundidad=0):
+        if profundidad > 8:
+            return ""
+        if isinstance(objeto, dict):
+            for clave, valor in objeto.items():
+                if clave.lower() in ("image", "thumbnailurl",
+                                     "thumbnail_url"):
+                    if isinstance(valor, str) and valor.startswith(
+                            ("https://", "http://")):
+                        return valor
+                    if isinstance(valor, dict):
+                        url = valor.get("url") or valor.get("contentUrl")
+                        if isinstance(url, str) and url.startswith(
+                                ("https://", "http://")):
+                            return url
+                    if isinstance(valor, list):
+                        for elemento in valor:
+                            encontrada = buscar(
+                                {"image": elemento}, profundidad + 1)
+                            if encontrada:
+                                return encontrada
+                elif isinstance(valor, (dict, list)):
+                    encontrada = buscar(valor, profundidad + 1)
+                    if encontrada:
+                        return encontrada
+        elif isinstance(objeto, list):
+            for elemento in objeto[:50]:
+                encontrada = buscar(elemento, profundidad + 1)
+                if encontrada:
+                    return encontrada
+        return ""
+
+    for bloque in scripts:
+        if len(bloque) > 1_500_000:
+            continue
+        bloque = bloque.strip()
+        if not bloque.startswith(("{", "[")):
+            coincidencia = re.search(r"=\s*([\{\[].*)\s*;?\s*$",
+                                     bloque, re.DOTALL)
+            if not coincidencia:
+                continue
+            bloque = coincidencia.group(1).rstrip(";")
+        try:
+            encontrada = buscar(json.loads(bloque))
+        except (json.JSONDecodeError, TypeError):
+            continue
+        if encontrada:
+            return encontrada
+    return ""
 
 
 def variantes_amp(url):
@@ -332,7 +403,8 @@ def _obtener_texto_original(url, _es_amp=False):
                     return texto_amp[:12000], amp, imagen_amp or parser.imagen
             except requests.RequestException:
                 pass
-    imagen = urljoin(respuesta.url, parser.imagen) if parser.imagen else ""
+    imagen = parser.imagen or _imagen_estructurada(parser.scripts)
+    imagen = urljoin(respuesta.url, imagen) if imagen else ""
     return texto[:12000], respuesta.url, imagen
 
 

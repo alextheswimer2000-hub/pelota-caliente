@@ -65,8 +65,14 @@ def api(path, params=None):
         time.sleep(wait)
     response = SESSION.get(BASE + path, params=params, timeout=40)
     LAST_CALL = time.monotonic()
-    if response.status_code == 429:
-        time.sleep(max(10, int(response.headers.get("Retry-After", "10"))))
+    # Reintento ante 429 y 5xx transitorios: un solo 502 dejaba la
+    # clasificación sin refrescar hasta el siguiente cron (3 h).
+    for intento in range(2):
+        if response.status_code not in (429, 500, 502, 503, 504):
+            break
+        espera = max(10, int(response.headers.get("Retry-After", "10"))) \
+            if response.status_code == 429 else 10 * (intento + 1)
+        time.sleep(espera)
         response = SESSION.get(BASE + path, params=params, timeout=40)
         LAST_CALL = time.monotonic()
     response.raise_for_status()
@@ -130,6 +136,10 @@ def main():
             try:
                 payload = api(f"/competitions/{code}/standings")
                 for group in payload.get("standings", []):
+                    # Solo la tabla total: si la API añade HOME/AWAY,
+                    # mezclarlas duplicaría equipos en el respaldo.
+                    if str(group.get("type") or "TOTAL").upper() != "TOTAL":
+                        continue
                     for row in group.get("table", []):
                         team = row.get("team") or {}
                         tables.append({
