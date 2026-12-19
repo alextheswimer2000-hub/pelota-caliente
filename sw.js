@@ -1,6 +1,6 @@
-/* v48: navegacion.js (aviso de actualizacion PWA), cookie-consent.js
-   (trampa de foco) y accesibilidad.css nuevos en el precache. */
-const CACHE_NAME = "pelota-caliente-v48";
+/* v49: portada/marcadores precacheadas con navegacion.js diferido y
+   hueco del contador de visitas reservado (sin CLS al pintarse). */
+const CACHE_NAME = "pelota-caliente-v49";
 /* Precache minimo: solo la portada y lo imprescindible para abrirla sin red.
    El resto de paginas se guarda en cache al visitarlas (navegacion network-first),
    para no descargar juegos enteros en la primera visita desde el movil. */

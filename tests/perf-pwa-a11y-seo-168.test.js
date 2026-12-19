@@ -48,7 +48,7 @@ assert(nav.includes("requestIdleCallback(load"),
 for (const page of ["calendario.html", "equipo.html", "equipos.html",
   "jugador.html", "estadisticas-jugadores.html"]) {
   const html = read(page);
-  assert(html.includes('<script src="./navegacion.js"></script>'),
+  assert(html.includes('<script defer src="./navegacion.js"></script>'),
     page + " sin navegacion.js");
   assert(html.indexOf("navegacion.js") > html.indexOf("</main>"),
     page + ": navegacion.js debe ir tras el contenido");

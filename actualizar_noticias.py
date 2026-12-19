@@ -1,3 +1,4 @@
+import hashlib
 import json
 import re
 import unicodedata
@@ -83,6 +84,37 @@ FUENTES = [
 # Euroliga/Eurohoops 6/6 por traer enlace directo).
 ENLACES_RESUELTOS_GOOGLE = {}
 INTENTOS_RESOLUCION_GOOGLE = {}
+
+
+def clave_cache_google(enlace):
+    """Clave corta de la caché de enlaces Google: hash del id de artículo.
+
+    La clave histórica era la URL entera de Google News (media de
+    381 caracteres de token opaco e incompresible): con 500 entradas
+    ocupaba 247 KB de los 334 KB de noticias.json (137 KB de los
+    156 KB gzip) que descargan portada y marcadores, sin que el
+    frontend la use nunca. Con hash de 16 hex el archivo baja a
+    ~152 KB (~39 KB gzip) y la caché sigue acertando igual, incluso
+    si cambia el parámetro ?oc= o el host www/news."""
+    coincidencia = re.search(r"/(?:rss/)?articles/([^/?]+)",
+                             urlparse(str(enlace)).path)
+    base = coincidencia.group(1) if coincidencia else str(enlace)
+    return hashlib.sha256(base.encode("utf-8")).hexdigest()[:16]
+
+
+def compactar_cache_google(mapa):
+    """Migra claves históricas (URL entera) a hash; las ya cortas quedan."""
+    if not isinstance(mapa, dict):
+        return {}
+    compacta = {}
+    for clave, valor in mapa.items():
+        clave = str(clave)
+        if not re.fullmatch(r"[0-9a-f]{16}", clave):
+            clave = clave_cache_google(clave)
+        compacta[clave] = valor
+    return compacta
+
+
 RESOLUCIONES_GOOGLE_ESTA_EJECUCION = 0
 RESOLUCIONES_POR_CATEGORIA = {}
 MAX_RESOLUCIONES_GOOGLE_POR_EJECUCION = 12
@@ -531,13 +563,14 @@ def enlace_publicacion(enlace, categoria=""):
     host = (urlparse(enlace).hostname or "").lower()
     if host not in ("news.google.com", "www.google.com"):
         return enlace
-    if enlace in ENLACES_RESUELTOS_GOOGLE:
-        return ENLACES_RESUELTOS_GOOGLE[enlace]
+    clave_cache = clave_cache_google(enlace)
+    if clave_cache in ENLACES_RESUELTOS_GOOGLE:
+        return ENLACES_RESUELTOS_GOOGLE[clave_cache]
     if not puede_resolver_google(categoria):
         return enlace
 
     # Si Google bloqueó temporalmente una URL, esperamos 12 horas antes de reintentarla.
-    ultimo_intento = INTENTOS_RESOLUCION_GOOGLE.get(enlace)
+    ultimo_intento = INTENTOS_RESOLUCION_GOOGLE.get(clave_cache)
     if ultimo_intento:
         try:
             fecha_intento = datetime.fromisoformat(ultimo_intento.replace("Z", "+00:00"))
@@ -627,7 +660,7 @@ def enlace_publicacion(enlace, categoria=""):
         host_final = (urlparse(destino).hostname or "").lower()
 
         if urlparse(destino).scheme in ("http", "https") and host_final and not host_final.endswith("google.com"):
-            ENLACES_RESUELTOS_GOOGLE[enlace] = destino
+            ENLACES_RESUELTOS_GOOGLE[clave_cache] = destino
             print(f"Enlace Google News resuelto: {host_final}")
             time.sleep(1)
             return destino
@@ -635,7 +668,7 @@ def enlace_publicacion(enlace, categoria=""):
         raise ValueError("Google no devolvió una URL de publicación externa.")
     except (requests.RequestException, ValueError, IndexError, KeyError, TypeError) as error:
         print(f"No se pudo resolver Google News: {str(error)[:160]}")
-        INTENTOS_RESOLUCION_GOOGLE[enlace] = datetime.now(timezone.utc).isoformat()
+        INTENTOS_RESOLUCION_GOOGLE[clave_cache] = datetime.now(timezone.utc).isoformat()
         time.sleep(1)
         return enlace
 
@@ -1140,12 +1173,10 @@ try:
 except (OSError, json.JSONDecodeError):
     datos_anteriores = {}
 
-ENLACES_RESUELTOS_GOOGLE = datos_anteriores.get("enlaces_resueltos_google", {})
-if not isinstance(ENLACES_RESUELTOS_GOOGLE, dict):
-    ENLACES_RESUELTOS_GOOGLE = {}
-INTENTOS_RESOLUCION_GOOGLE = datos_anteriores.get("intentos_resolucion_google", {})
-if not isinstance(INTENTOS_RESOLUCION_GOOGLE, dict):
-    INTENTOS_RESOLUCION_GOOGLE = {}
+ENLACES_RESUELTOS_GOOGLE = compactar_cache_google(
+    datos_anteriores.get("enlaces_resueltos_google", {}))
+INTENTOS_RESOLUCION_GOOGLE = compactar_cache_google(
+    datos_anteriores.get("intentos_resolucion_google", {}))
 
 estados_anteriores = {
     item.get("medio"): item.get("estado")
