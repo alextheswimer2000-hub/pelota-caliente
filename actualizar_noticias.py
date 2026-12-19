@@ -403,7 +403,22 @@ def titular_probablemente_ingles(titulo):
         "head", "clash", "deal", "face", "faces", "beat", "ahead",
         "behind", "home", "away", "star", "stars", "game", "match",
         "season", "team", "club", "player", "players", "injury", "injured",
-        "return", "returns", "latest", "updates"
+        "return", "returns", "latest", "updates",
+        # Verbos y giros de crónica inglesa que se colaban en el
+        # top-100 del 2026-12-19 con solo 1-2 aciertos («Gakpo
+        # double sees Liverpool jump to third», «Coventry earn late
+        # point to extend winless run», «Chelsea ease past...»,
+        # «McClaren takes interim charge... after sacking» y el
+        # rugby «treble as seven-try Leinster beat Glasgow»):
+        # sin traducir rompen la portada en español y duplican la
+        # misma noticia que ya traen los medios en español.
+        "double", "sees", "jump", "jumps", "third", "late", "point",
+        "points", "extend", "extends", "winless", "run", "ease",
+        "eases", "past", "reach", "reaches", "quarter", "finals",
+        "make", "makes", "debut", "scores", "twice", "against",
+        "sends", "takes", "interim", "charge", "sacking", "treble",
+        "seven", "try", "problem", "looms", "drags", "seals",
+        "edges", "holds", "stuns", "cruises", "thrashes", "slumps"
     }
     espanol = {
         "el", "la", "los", "las", "del", "de", "en", "con", "para", "por",
@@ -728,7 +743,10 @@ def clasificar_deporte(medio, titulo, enlace, categoria_base):
                     r"premier league", r"champions league", r"serie a",
                     r"bundesliga", r"ligue 1", r"scudetto", r"anfield",
                     r"camp nou", r"santiago bernabeu", r"santiago bernabéu",
-                    r"san siro", r"\bmls\b", r"barça", r"real madrid",
+                    r"san siro", r"\bmls\b", r"barça", r"\bbarca\b",
+                    r"azulgrana", r"golden boy", r"hypermotion",
+                    r"primera rfef", r"segunda rfef", r"copa de la reina",
+                    r"real madrid",
                     r"atletico", r"atlético", r"\bsevilla\b",
                     r"\bvillarreal\b", r"\bespanyol\b", r"\bgirona\b",
                     r"\bbetis\b", r"\bdortmund\b", r"\bleverkusen\b",
@@ -739,7 +757,7 @@ def clasificar_deporte(medio, titulo, enlace, categoria_base):
             return deporte
     if categoria_base in ("nba", "acb", "euroliga", "baloncesto"):
         return "baloncesto"
-    if categoria_base in ("laliga", "champions", "premier", "seriea", "bundesliga", "ligue1", "europa-league", "conference", "argentina", "ligamx", "fichajes", "internacional"):
+    if categoria_base in ("laliga", "laliga2", "rfef", "femenino", "champions", "premier", "seriea", "bundesliga", "ligue1", "europa-league", "conference", "argentina", "ligamx", "fichajes", "internacional"):
         return "futbol"
     return "deportes"
 
@@ -788,6 +806,15 @@ def clasificar(medio, titulo, enlace, categoria_base):
         ("europa-league", [r"europa league", r"uefa europa"]),
         ("conference", [r"conference league"]),
         ("premier", [r"premier league"]),
+        # Segunda/RFEF/femenino antes que LaLiga: «Burgos - Girona,
+        # en directo | LaLiga Hypermotion» y «Primera RFEF hoy» se
+        # pintaban como LaLiga/general (2026-12-19) y la Copa de la
+        # Reina caía en el cajón genérico pese a venir en la URL.
+        ("laliga2", [r"laliga hypermotion", r"segunda division",
+                     r"segunda división", r"liga hypermotion"]),
+        ("rfef", [r"primera rfef", r"segunda rfef", r"\brfef\b"]),
+        ("femenino", [r"copa de la reina", r"copa reina", r"liga f\b",
+                      r"futbol femenino", r"fútbol femenino"]),
         ("laliga", [r"laliga", r"la liga"]),
         ("seriea", [r"serie a", r"scudetto", r"calcio"]),
         ("bundesliga", [r"bundesliga"]),
@@ -812,7 +839,8 @@ def clasificar(medio, titulo, enlace, categoria_base):
                      r"fulham", r"crystal palace", r"brentford",
                      r"nottingham forest", r"leeds united", r"sunderland",
                      r"wolverhampton", r"\bwolves\b"]),
-        ("laliga", [r"real madrid", r"barcelona", r"barça", r"camp nou",
+        ("laliga", [r"real madrid", r"barcelona", r"barça", r"\bbarca\b",
+                    r"azulgrana", r"camp nou",
                     r"santiago bernabeu", r"santiago bernabéu",
                     r"atletico de madrid", r"atlético de madrid",
                     r"atletico madrid", r"\batleti\b", r"sevilla fc",
