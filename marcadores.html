@@ -79,12 +79,12 @@ const fmtDay=d=>new Intl.DateTimeFormat("es-ES",{weekday:"long",day:"numeric",mo
 const fmtShort=d=>new Intl.DateTimeFormat("es-ES",{weekday:"short",day:"2-digit",month:"short",timeZone:"Europe/Madrid"}).format(d);
 const fmtTime=s=>{const d=new Date(s);return Number.isNaN(d.getTime())?"—":d.toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Madrid"})};
 const normStatus=m=>String(m.status||m.status_short||m.estado||"").toUpperCase();
-const isLive=m=>["LIVE","1H","2H","HT","ET","PEN","INPLAY","IN_PLAY","PAUSED"].includes(normStatus(m));
+const isLive=m=>["LIVE","1H","2H","HT","ET","PEN","PENS","INPLAY","IN_PLAY","PAUSED"].includes(normStatus(m));
 /* Un "en juego" con inicio hace >2 h 45 es un snapshot congelado (cadencia 3 h del respaldo), no un directo: ni prórroga+penaltis llega ahí. */
 const isStaleLive=m=>{const t=Date.parse(getDate(m));return isLive(m)&&Number.isFinite(t)&&t<Date.now()-165*60*1000};
 const isDone=m=>["FT","AET","PEN","FINISHED","AWARDED"].includes(normStatus(m));
 const isPastUnresolved=m=>{const time=Date.parse(getDate(m));const s=normStatus(m);return isStaleLive(m)||(Number.isFinite(time)&&time<Date.now()-15*60*1000&&!isLive(m)&&!isDone(m)&&!["POSTPONED","CANCELLED","SUSPENDED"].includes(s))};
-const state=m=>{if(isPastUnresolved(m))return "SIN ACTUALIZAR";const s=normStatus(m);if(isLive(m))return ({HT:"DESCANSO",PAUSED:"DESCANSO",PEN:"PENALTIS",ET:"PRÓRROGA"}[s]||"EN JUEGO")+(m.minute||m.elapsed?" · "+(m.minute||m.elapsed)+"′":"");if(isDone(m))return "FINAL";if(["POSTPONED","CANCELLED","SUSPENDED"].includes(s))return ({POSTPONED:"APLAZADO",CANCELLED:"CANCELADO",SUSPENDED:"SUSPENDIDO"}[s]);return "PROGRAMADO"};
+const state=m=>{if(isPastUnresolved(m))return "SIN ACTUALIZAR";const s=normStatus(m);if(isLive(m))return ({HT:"DESCANSO",PAUSED:"DESCANSO",PEN:"PENALTIS",PENS:"PENALTIS",ET:"PRÓRROGA"}[s]||"EN JUEGO")+(m.minute||m.elapsed?" · "+(m.minute||m.elapsed)+"′":"");if(isDone(m))return "FINAL";if(["POSTPONED","CANCELLED","SUSPENDED"].includes(s))return ({POSTPONED:"APLAZADO",CANCELLED:"CANCELADO",SUSPENDED:"SUSPENDIDO"}[s]);return "PROGRAMADO"};
 const getHome=m=>m.home_team||m.homeTeam||m.home?.name||m.local||"Local";
 const getAway=m=>m.away_team||m.awayTeam||m.away?.name||m.visitante||"Visitante";
 const crestCatalog=new Map();
@@ -100,8 +100,8 @@ function buildCrestCatalog(){schedule.forEach(m=>{[[m.local,m.escudo_local],[m.v
 const getHomeScore=m=>m.home_score??m.goals?.home??m.goles_local;
 const getAwayScore=m=>m.away_score??m.goals?.away??m.goles_visitante;
 const getLeague=m=>m.league_name||m.competition||m.league?.name||m.competicion||"Otras competiciones";
-const getDate=m=>m.date||m.fixture_date||m.fecha||m.kickoff||"";
-let selected=parseDay(madridDate()),schedule=[],scheduleReady=false,scheduleUpdatedAt="",request=0,timer=null;
+const getDate=m=>m.kickoff_utc||m.date||m.fixture_date||m.fecha||m.kickoff||"";
+let selected=parseDay(madridDate()),schedule=[],scheduleReady=false,scheduleUpdatedAt="",request=0,timer=null,lastGoodDay="",lastGoodMatches=null,liveSoon=false;
 function normalizeStatic(m){return {...m,home_team:m.local,away_team:m.visitante,home_score:m.goles_local,away_score:m.goles_visitante,league_name:m.competicion,status:m.estado,date:m.fecha,home_logo:m.escudo_local,away_logo:m.escudo_visitante}}
 function safeImage(url,alt,name){if(!url)return crestFallback(name||alt);const img=document.createElement("img");img.src=resolveLogo(url);img.alt=alt;img.loading="lazy";img.decoding="async";img.onerror=()=>img.replaceWith(crestFallback(name||alt));return img}
 function clubNode(name,logo){const node=document.createElement("div");node.className="club";node.append(safeImage(logo,"",name));const label=document.createElement("span");label.textContent=name;node.append(label);return node}
@@ -347,19 +347,26 @@ async function load(){
  const seq=++request,day=keyOf(selected),root=$("matches");if(!root.children.length)root.innerHTML='<div class="empty">Actualizando partidos de la jornada…</div>';
  let apiMatches=null,source="",providerUnavailable=false;
  try{
-  const response=await fetch(API+"?date="+encodeURIComponent(day),{headers:{apikey:KEY,Accept:"application/json"},cache:"no-store"});
+  const response=await fetch(API+"?date="+encodeURIComponent(day)+"&t="+Date.now(),{headers:{apikey:KEY,Accept:"application/json"},cache:"no-store"});
   const data=await response.json().catch(()=>({}));
-  if(response.ok){apiMatches=Array.isArray(data.fixtures)?data.fixtures:Array.isArray(data.data)?data.data:[];const stamp=data.fetched_at?new Date(data.fetched_at).toLocaleString("es-ES",{dateStyle:"short",timeStyle:"short",timeZone:"Europe/Madrid"}):"hora no facilitada";source=(data.stale?"Caché de respaldo · última actualización ":"Datos en directo · SportAPI · actualizado ")+stamp+(data.stale?" (puede estar desactualizada)":"")}else{providerUnavailable=true}
+  if(response.ok){apiMatches=Array.isArray(data.fixtures)?data.fixtures:Array.isArray(data.data)?data.data:[];const stamp=data.fetched_at?new Date(data.fetched_at).toLocaleString("es-ES",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",timeZone:"Europe/Madrid"}):"hora no facilitada";source=(data.stale?"Caché de respaldo · última actualización ":"Datos en directo · SportAPI · actualizado ")+stamp+(data.stale?" (puede estar desactualizada)":" · refresco cada 10 s con partidos en juego")}else{providerUnavailable=true}
  }catch(_){}
  if(seq!==request)return;
+ liveSoon=(apiMatches||[]).some(m=>isLive(m)||(!isDone(m)&&(()=>{const t=Date.parse(m.kickoff_utc||"");return Number.isFinite(t)&&t<=Date.now()+15*60*1000&&t>=Date.now()-3*3600*1000})()));
+ if(apiMatches&&apiMatches.length){lastGoodDay=day;lastGoodMatches=apiMatches}
+ if(!apiMatches&&lastGoodMatches&&lastGoodDay===day){render(lastGoodMatches,"Sin conexión momentánea con el directo · último marcador conocido · reintentando en 15 s");renderPicker();scheduleNext(15000);return}
  const fallback=staticForDay(selected);
  const combined=apiMatches&&apiMatches.length?apiMatches:fallback;
  const byId=new Map();combined.forEach(m=>{const id=m.id||m.fixture_id||[getHome(m),getAway(m),getDate(m)].join("|");byId.set(String(id),m)});
  const matches=dedupeMatches([...byId.values()]).sort((a,b)=>(Date.parse(getDate(a))||0)-(Date.parse(getDate(b))||0));
  if(!source){const stamp=scheduleUpdatedAt?new Date(scheduleUpdatedAt).toLocaleString("es-ES",{dateStyle:"short",timeStyle:"short",timeZone:"Europe/Madrid"}):"fecha desconocida";source=providerUnavailable?"Marcador en directo no disponible · respaldo actualizado "+stamp+" (puede estar desactualizado)":"Calendario publicado · respaldo actualizado "+stamp;}
  else if(!apiMatches.length&&fallback.length)source="Calendario publicado · SportAPI no ha devuelto encuentros para esta fecha";
- render(matches,source);renderPicker();
+ render(matches,source);renderPicker();scheduleNext();
 }
+/* Refresco adaptativo: 10 s solo si hay partidos en juego o a punto de
+   empezar (la caché compartida de la Edge Function protege la cuota de
+   SportAPI); 60 s el resto del tiempo. */
+function scheduleNext(delay){clearTimeout(timer);timer=setTimeout(()=>{if(!document.hidden&&keyOf(selected)===madridDate())load();else scheduleNext(60000)},delay??(liveSoon?10000:60000))}
 function choose(date){selected=new Date(date);selected.setHours(12,0,0,0);load()}
 function move(delta){const d=new Date(selected);d.setDate(d.getDate()+delta);choose(d)}
 $("prev").addEventListener("click",()=>move(-1));$("next").addEventListener("click",()=>move(1));$("today").addEventListener("click",()=>choose(parseDay(madridDate())));
@@ -367,7 +374,7 @@ let touchX=0;document.addEventListener("touchstart",e=>{touchX=e.changedTouches[
 async function init(){
  const favoritesReady=Promise.race([loadFavorites(),new Promise(r=>setTimeout(r,2500))]);
  try{const slim=await fetch("./datos_marcadores.json");let slimOk=false;if(slim.ok){const js=await slim.json();const upd=Date.parse(js.ultima_actualizacion||"");if(!isNaN(upd)&&Date.now()-upd<4*3600*1000){schedule=js.partidos||[];scheduleUpdatedAt=js.ultima_actualizacion||"";slimOk=true;}}if(!slimOk){const [a,b]=await Promise.all([fetch("./datos_deportivos.json"),fetch("./datos_futbol_espanol.json")]);const ja=a.ok?await a.json():{},jb=b.ok?await b.json():{};schedule=[...(ja.partidos||[]),...(jb.partidos||[])];scheduleUpdatedAt=ja.ultima_actualizacion||jb.ultima_actualizacion||"";}buildCrestCatalog();scheduleReady=true}catch(e){console.warn("No se pudo cargar el calendario local",e)}
- await favoritesReady;await load();timer=window.setInterval(()=>{if(!document.hidden&&keyOf(selected)===madridDate())load()},60000);
+ await favoritesReady;await load();
 }
 window.addEventListener("storage",e=>{if(e.key&&e.key.startsWith("pelota-caliente-favorite")){favoriteTeamKeys=[];favoriteCountries=[];favoriteLeagueKeys=[];loadFavorites().then(()=>load())}});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&keyOf(selected)===madridDate())load()});
