@@ -25,8 +25,13 @@ Pipeline (cada 15 min desde GitHub Actions):
   final los que están en espera (los más antiguos primero, con suelo
   mínimo entre intentos): antes se saltaban siempre y una ejecución
   podía revisar 0 artículos con 17 resumibles en espera (2026-12-19).
-- La cuota se gasta primero en fútbol/baloncesto pendientes; otros
-  deportes (cricket, hípica, NFL...) solo si sobra.
+- La cuota se gasta primero en baloncesto (NBA/ACB/Euroliga),
+  luego en fútbol; otros deportes (cricket, hípica, NFL...) solo
+  si sobra. Igual en la pasada de fotos, en los reintentos en
+  espera y en la cola editorial: NBA/ACB salían 0/6 con resumen y
+  foto el 2026-12-19 porque sus enlaces de Google News nunca se
+  resolvían (presupuesto del recolector) y, una vez resueltos,
+  competían en igualdad con 73 noticias de fútbol.
 - Al leer el artículo original aprovecha su og:image para rellenar la
   foto de la noticia si el RSS no traía ninguna (58/100 con imagen).
 - Si el medio responde 401/403/429 (SPORT/AS/El Periódico, 2026-12-19:
@@ -671,6 +676,57 @@ def motivo_no_resumible(noticia):
     return ""
 
 
+def es_baloncesto(noticia):
+    """NBA, ACB y Euroliga (competición «baloncesto») de la portada."""
+    return (str(noticia.get("competicion", "")).lower()
+            in ("nba", "acb", "baloncesto", "euroliga")
+            or str(noticia.get("deporte", "")).lower()
+            in ("baloncesto", "nba"))
+
+
+def prioridad_resumen(noticia):
+    """Orden de gasto de la cuota IA: baloncesto, fútbol, resto.
+
+    Antes fútbol y baloncesto empataban a 0 y mandaba el orden de
+    la lista (cronológico, dominado por el fútbol): con cuota de
+    10 por ejecución, las NBA/ACB recién resueltas podían esperar
+    varias pasadas detrás de LaLiga. Son como mucho 18 de 100, así
+    que priorizarlas no deja sin resumen al fútbol más de una
+    pasada.
+    """
+    if es_baloncesto(noticia):
+        return 0
+    deporte = (noticia.get("deporte") or "").lower()
+    if deporte == "futbol":
+        return 1
+    if deporte in ("deportes", "general", ""):
+        return 2
+    return 3
+
+
+def baloncesto_por_competicion(noticias):
+    """Diagnóstico honesto NBA/ACB/Euroliga: resumen y foto por liga.
+
+    Espejo de la misma función en actualizar_noticias.py para que
+    el diagnóstico no diverja entre recolector y generador.
+    """
+    resultado = {}
+    for competicion in ("nba", "acb", "euroliga", "baloncesto"):
+        de_la_liga = [
+            n for n in noticias
+            if str(n.get("competicion", "")).lower() == competicion]
+        resultado[competicion] = {
+            "total": len(de_la_liga),
+            "con_resumen_propio": sum(
+                1 for n in de_la_liga if n.get("resumen_propio")),
+            "con_imagen": sum(1 for n in de_la_liga if n.get("imagen")),
+            "enlace_indirecto": sum(
+                1 for n in de_la_liga
+                if "news.google." in (n.get("enlace") or "")),
+        }
+    return resultado
+
+
 def _guardar_json(ruta, datos):
     temporal = ruta + ".tmp"
     with open(temporal, "w", encoding="utf-8") as archivo:
@@ -701,7 +757,8 @@ def construir_cola_editorial(noticias):
         }
         for noticia in sorted(
             pendientes,
-            key=lambda n: 1 if motivo_no_resumible(n) else 0)
+            key=lambda n: (1 if motivo_no_resumible(n) else 0,
+                           0 if es_baloncesto(n) else 1))
     ][:20]
     return {
         "ultima_actualizacion": datetime.now(timezone.utc).isoformat(),
@@ -718,7 +775,9 @@ def candidatas_imagen(noticias, fallos_imagen, ahora):
     Incluye directos/vídeos y ya resumidas (nunca se visitaban);
     excluye enlaces indirectos (Google/YouTube: su og:image sería la
     del agregador, no la de la noticia) y las que fallaron hace poco.
-    Primero las que ya tienen resumen propio: su tarjeta se ve coja.
+    Primero el baloncesto sin foto (NBA/ACB salían 0/6 con imagen)
+    y, dentro de cada grupo, las que ya tienen resumen propio: su
+    tarjeta se ve coja.
     """
     candidatas = []
     for noticia in noticias:
@@ -739,12 +798,15 @@ def candidatas_imagen(noticias, fallos_imagen, ahora):
         except ValueError:
             pass
         candidatas.append(noticia)
-    # Primero las ya resumidas (tarjeta coja) y, dentro de cada grupo,
-    # las mas recientes: con tope de 10 por ejecucion, gastar la pasada
-    # en una noticia de ayer sin foto no aporta a la portada de hoy.
+    # Primero el baloncesto sin foto y, dentro de cada grupo, las ya
+    # resumidas (tarjeta coja) y las mas recientes: con tope de 10
+    # por ejecucion, gastar la pasada en una noticia de ayer sin
+    # foto no aporta a la portada de hoy.
     # Orden estable en dos pasadas: fecha descendente y luego grupo.
     candidatas.sort(key=lambda n: str(n.get("fecha") or ""), reverse=True)
-    candidatas.sort(key=lambda n: 0 if n.get("resumen_propio") else 1)
+    candidatas.sort(key=lambda n: (
+        0 if es_baloncesto(n) else 1,
+        0 if n.get("resumen_propio") else 1))
     return candidatas
 
 
@@ -807,21 +869,14 @@ def main():
             continue
         if noticia["enlace"] not in pendientes_por_enlace:
             pendientes_por_enlace[noticia["enlace"]] = noticia
-    # La cuota IA manda primero a fútbol/baloncesto: antes un resumen
-    # de cricket o hípica (BBC Deportes) podía gastar el hueco de una
-    # noticia de LaLiga pendiente el mismo día.
-    def prioridad_deporte(noticia):
-        deporte = (noticia.get("deporte") or "").lower()
-        if deporte in ("futbol", "baloncesto", "nba"):
-            return 0
-        if deporte in ("deportes", "general", ""):
-            return 1
-        return 2
-
+    # La cuota IA manda primero a baloncesto y luego a fútbol: antes
+    # empataban y un resumen de cricket o hípica (BBC Deportes)
+    # podía gastar el hueco de una noticia de LaLiga pendiente el
+    # mismo día, y las NBA/ACB esperaban detrás de todo el fútbol.
     pendientes = sorted(
         pendientes_por_enlace.values(),
         key=lambda n: (1 if en_espera(n["enlace"]) else 0,
-                       prioridad_deporte(n)),
+                       prioridad_resumen(n)),
     )
 
     generados = 0
@@ -879,6 +934,7 @@ def main():
             "cobertura_sobre_resumibles_pct": (
                 round(100 * con_resumen / denominador, 1) if denominador else None),
             "ultima_ejecucion": progreso["ultima_ejecucion"],
+            "baloncesto_por_competicion": baloncesto_por_competicion(noticias),
         }
         con_imagen = sum(1 for n in noticias if n.get("imagen"))
         datos["diagnostico_imagenes"] = {
@@ -1062,11 +1118,15 @@ def main():
         return (datetime.now(timezone.utc) - ultimo).total_seconds() >= suelo * 3600
 
     if not cuota_agotada and generados < MAX_RESUMENES_POR_EJECUCION:
+        # Baloncesto primero también aquí: con 22 resumibles en
+        # espera y tope de 8 reintentos, el orden por antigüedad
+        # dejaba las NBA/ACB detrás de todo el fútbol en espera.
         en_espera_reintentables = sorted(
             (n for n in pendientes
              if not n.get("resumen_propio") and en_espera(n["enlace"])
              and puede_reintentar(n["enlace"])),
-            key=lambda n: ultimo_fallo(n["enlace"]) or ahora,
+            key=lambda n: (prioridad_resumen(n),
+                           ultimo_fallo(n["enlace"]) or ahora),
         )[:MAX_REINTENTOS_EN_ESPERA]
         for noticia in en_espera_reintentables:
             if cuota_agotada or presupuesto_agotado():

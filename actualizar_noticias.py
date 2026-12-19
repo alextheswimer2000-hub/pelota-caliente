@@ -27,13 +27,6 @@ SESION.mount("https://", ADAPTADOR)
 SESION.mount("http://", ADAPTADOR)
 
 
-# Resolución limitada y cacheada de enlaces de Google News.
-ENLACES_RESUELTOS_GOOGLE = {}
-INTENTOS_RESOLUCION_GOOGLE = {}
-RESOLUCIONES_GOOGLE_ESTA_EJECUCION = 0
-MAX_RESOLUCIONES_GOOGLE_POR_EJECUCION = 12
-
-
 FUENTES = [
     {"medio":"Marca","url":"https://e00-marca.uecdn.es/rss/futbol/primera-division.xml","categoria":"laliga"},
     {"medio":"AS","url":"https://feeds.as.com/mrss-s/pages/as/site/as.com/section/futbol/portada/","categoria":"general"},
@@ -78,6 +71,99 @@ FUENTES = [
     {"medio":"Jijantes / Gerard Romero (YouTube)","url":"https://www.youtube.com/feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg","categoria":"general"}
 ]
 
+
+# Resolución limitada y cacheada de enlaces de Google News.
+# El presupuesto total no sube (12 por ejecución, no se martillea a
+# Google), pero se reparte con prioridad de baloncesto: antes las
+# fuentes se procesaban en orden de lista, las 11 de fútbol con
+# Google News gastaban las 12 resoluciones y NBA/ACB (posiciones
+# 21-29) se quedaban siempre con el enlace indirecto, así que
+# motivo_no_resumible las descartaba y tampoco se les buscaba foto
+# (2026-12-19: NBA 0/6 y ACB 0/6 con resumen y con imagen, frente a
+# Euroliga/Eurohoops 6/6 por traer enlace directo).
+ENLACES_RESUELTOS_GOOGLE = {}
+INTENTOS_RESOLUCION_GOOGLE = {}
+RESOLUCIONES_GOOGLE_ESTA_EJECUCION = 0
+RESOLUCIONES_POR_CATEGORIA = {}
+MAX_RESOLUCIONES_GOOGLE_POR_EJECUCION = 12
+# Tope de baloncesto dentro del total: garantiza hueco al resto.
+MAX_RESOLUCIONES_BALONCESTO = 9
+# Tope por liga: NBA, ACB y Euroliga (fuentes Google News desde
+# #153) no pueden comerse el hueco entre ellas; con el cupo de
+# portada en 6 por liga, 3+3+3 por ejecución limpia el atraso en
+# dos pasadas y luego manda la caché.
+MAX_RESOLUCIONES_POR_CATEGORIA_BALONCESTO = 3
+CATEGORIAS_BALONCESTO = ("nba", "acb", "euroliga", "baloncesto")
+
+
+def es_categoria_baloncesto(categoria):
+    return str(categoria or "").lower() in CATEGORIAS_BALONCESTO
+
+
+def puede_resolver_google(categoria):
+    """Si queda presupuesto de resolución para esta categoría."""
+    if RESOLUCIONES_GOOGLE_ESTA_EJECUCION >= MAX_RESOLUCIONES_GOOGLE_POR_EJECUCION:
+        return False
+    if es_categoria_baloncesto(categoria):
+        de_baloncesto = sum(
+            RESOLUCIONES_POR_CATEGORIA.get(c, 0)
+            for c in CATEGORIAS_BALONCESTO)
+        if de_baloncesto >= MAX_RESOLUCIONES_BALONCESTO:
+            return False
+        if RESOLUCIONES_POR_CATEGORIA.get(categoria, 0) \
+                >= MAX_RESOLUCIONES_POR_CATEGORIA_BALONCESTO:
+            return False
+    return True
+
+
+def ordenar_candidatas(candidatas):
+    """Orden de proceso: baloncesto primero, y dentro de cada grupo
+    la más reciente primero.
+
+    Antes mandaba el orden de FUENTES y, dentro de cada fuente, el
+    orden del feed: el presupuesto de resolución se gastaba en la
+    primera fuente de fútbol y, en baloncesto, en la lista entera de
+    ESPN antes de llegar a MARCA/Mundo Deportivo, que son las que
+    acaban en el cupo NBA/ACB de portada. Por fecha, las que se
+    resuelven son las que la portada va a enseñar. No cambia
+    categorías ni cupos: solo el orden en que se procesan.
+    """
+    ordenadas = sorted(
+        candidatas, key=lambda c: str(c.get("fecha") or ""), reverse=True)
+    ordenadas.sort(
+        key=lambda c: 0 if es_categoria_baloncesto(c.get("categoria")) else 1)
+    return ordenadas
+
+
+def es_noticia_baloncesto(noticia):
+    """NBA, ACB y Euroliga (competición «baloncesto») de la portada."""
+    return (str(noticia.get("competicion", "")).lower()
+            in ("nba", "acb", "baloncesto", "euroliga")
+            or str(noticia.get("deporte", "")).lower()
+            in ("baloncesto", "nba"))
+
+
+def baloncesto_por_competicion(noticias):
+    """Diagnóstico honesto NBA/ACB/Euroliga: resumen y foto por liga.
+
+    Espejo de la misma función en generar_resumenes_ia.py para que
+    el diagnóstico no diverja entre recolector y generador.
+    """
+    resultado = {}
+    for competicion in ("nba", "acb", "euroliga", "baloncesto"):
+        de_la_liga = [
+            n for n in noticias
+            if str(n.get("competicion", "")).lower() == competicion]
+        resultado[competicion] = {
+            "total": len(de_la_liga),
+            "con_resumen_propio": sum(
+                1 for n in de_la_liga if n.get("resumen_propio")),
+            "con_imagen": sum(1 for n in de_la_liga if n.get("imagen")),
+            "enlace_indirecto": sum(
+                1 for n in de_la_liga
+                if "news.google." in (n.get("enlace") or "")),
+        }
+    return resultado
 
 
 def limpiar_resumen(entrada):
@@ -323,8 +409,15 @@ def fuente_publicacion(entrada, medio_predeterminado):
     return medio_predeterminado
 
 
-def enlace_publicacion(enlace):
-    """Resuelve enlaces actuales de Google News y conserva el resultado en caché."""
+def enlace_publicacion(enlace, categoria=""):
+    """Resuelve enlaces actuales de Google News y conserva el resultado en caché.
+
+    La categoría decide el presupuesto: baloncesto tiene hueco
+    garantizado con tope por liga (ver puede_resolver_google) y el
+    resto usa lo que sobre del total. Sin presupuesto se devuelve el
+    enlace indirecto tal cual, sin reintentar ni saltarse bloqueos:
+    esa noticia queda no resumible esta pasada, como hasta ahora.
+    """
     global RESOLUCIONES_GOOGLE_ESTA_EJECUCION
 
     host = (urlparse(enlace).hostname or "").lower()
@@ -332,7 +425,7 @@ def enlace_publicacion(enlace):
         return enlace
     if enlace in ENLACES_RESUELTOS_GOOGLE:
         return ENLACES_RESUELTOS_GOOGLE[enlace]
-    if RESOLUCIONES_GOOGLE_ESTA_EJECUCION >= MAX_RESOLUCIONES_GOOGLE_POR_EJECUCION:
+    if not puede_resolver_google(categoria):
         return enlace
 
     # Si Google bloqueó temporalmente una URL, esperamos 12 horas antes de reintentarla.
@@ -350,6 +443,8 @@ def enlace_publicacion(enlace):
         return enlace
 
     RESOLUCIONES_GOOGLE_ESTA_EJECUCION += 1
+    RESOLUCIONES_POR_CATEGORIA[categoria] = \
+        RESOLUCIONES_POR_CATEGORIA.get(categoria, 0) + 1
     article_id = coincidencia.group(1)
     cabeceras = {
         "User-Agent": "Mozilla/5.0 (compatible; PelotaCalienteBot/1.0; +https://alextheswimer2000-hub.github.io/pelota-caliente/)",
@@ -809,7 +904,18 @@ descartadas_duplicadas = 0
 descartadas_sin_fecha = 0
 estadisticas = []
 
-for fuente in FUENTES:
+# Dos fases: primero se recogen las candidatas de todos los feeds
+# (con los filtros baratos) y después se procesan en orden
+# prioritario (ordenar_candidatas: baloncesto primero, luego la más
+# reciente). Procesar fuente a fuente en orden de lista dejaba a
+# NBA/ACB sin presupuesto de resolución de Google News y, por tanto,
+# sin resumen propio ni foto. Las estadísticas se publican en el
+# orden de FUENTES, como hasta ahora.
+candidatas = []
+estadisticas_por_indice = {}
+contadores_por_indice = {}
+
+for indice_fuente, fuente in enumerate(FUENTES):
     medio = fuente["medio"]
     url = fuente["url"]
 
@@ -821,24 +927,22 @@ for fuente in FUENTES:
         if getattr(feed, "bozo", False) and not feed.entries:
             detalle = str(getattr(feed, "bozo_exception", "RSS inválido"))[:220]
             print(f"RSS mal formado en {medio}: {detalle}")
-            estadisticas.append({
+            estadisticas_por_indice[indice_fuente] = {
                 "medio": medio,
                 "noticias": 0,
                 "estado": "RSS no válido",
                 "detalle": detalle
-            })
+            }
             continue
 
         if not feed.entries:
             print(f"Sin noticias: {medio}")
-            estadisticas.append({
+            estadisticas_por_indice[indice_fuente] = {
                 "medio": medio,
                 "noticias": 0,
                 "estado": "Sin noticias o RSS no disponible"
-            })
+            }
             continue
-
-        contador = 0
 
         for entrada in feed.entries[:30]:
             titulo = entrada.get("title", "").strip()
@@ -865,79 +969,102 @@ for fuente in FUENTES:
                 descartadas_sin_fecha += 1
                 continue
 
-            medio_publicacion = fuente_publicacion(entrada, medio)
-            enlace_original = enlace_publicacion(enlace)
-            # Dedup tras resolver Google News: dos RSS distintos pueden
-            # apuntar al mismo artículo (antes entraba dos veces y una
-            # copia quedaba sin resumen). El sufijo " - MEDIO" tampoco
-            # debe convertir el mismo titular en dos noticias.
-            titulo_sin_medio = re.sub(
-                r"\s*[-|]\s*" + re.escape(medio_publicacion) + r"$", "",
-                titulo, flags=re.IGNORECASE,
-            ).strip() or titulo
-            clave = clave_titulo(titulo_sin_medio)
-            canonico = enlace_canonico(enlace_original)
-            if canonico in vistos or (clave and clave in titulares_vistos):
-                descartadas_duplicadas += 1
-                continue
-
-            vistos.add(canonico)
-            if clave:
-                titulares_vistos.add(clave)
-
-            titular = titular_breve(titulo_sin_medio)
-            resumen_propio = resumenes_aprobados.get(enlace_original) or resumenes_editoriales_anteriores.get(enlace_original)
-
-            competicion_noticia = clasificar(
-                medio, titular, enlace_original, fuente["categoria"])
-            deporte_noticia = clasificar_deporte(
-                medio, titular, enlace_original, fuente["categoria"])
-            if deporte_noticia == "deportes" and competicion_noticia in (
-                    "laliga", "premier", "champions", "seriea", "bundesliga",
-                    "ligue1", "europa-league", "conference", "argentina",
-                    "ligamx", "fichajes"):
-                deporte_noticia = "futbol"
-            noticia = {
-                "titulo": titular,
-                "medio": medio_publicacion,
-                "enlace": enlace_original,
+            candidatas.append({
+                "indice_fuente": indice_fuente,
+                "fuente": fuente,
+                "categoria": fuente["categoria"],
+                "entrada": entrada,
+                "titulo": titulo,
+                "enlace": enlace,
                 "fecha": fecha,
-                "competicion": competicion_noticia,
-                "deporte": deporte_noticia,
-                "tipo_contenido": "mercado_fichajes" if fuente["categoria"] == "fichajes" or clasificar(medio, titular, enlace_original, fuente["categoria"]) == "fichajes" else "noticia"
-            }
-            imagen = extraer_imagen(entrada, url) or url_imagen_valida(
-                imagenes_anteriores.get(enlace_original))
-            if imagen:
-                noticia["imagen"] = imagen
-
-            if resumen_propio:
-                noticia["resumen_propio"] = resumen_propio
-            noticias.append(noticia)
-
-            # El resumen propio se conserva entre sincronizaciones por URL original.
-            #
-
-            contador += 1
-
-        estado = "Correcto" if contador else "Sin titulares válidos"
-        estadisticas.append({
-            "medio": medio,
-            "noticias": contador,
-            "estado": estado
-        })
-
-        print(f"{medio}: {contador} noticias válidas ({estado})")
+                "medio_publicacion": fuente_publicacion(entrada, medio),
+            })
 
     except Exception as error:
         print(f"Error en {medio}: {error}")
 
-        estadisticas.append({
+        estadisticas_por_indice[indice_fuente] = {
             "medio": medio,
             "noticias": 0,
             "estado": "Error",
             "detalle": str(error)[:220]
-        })
+        }
+
+for candidata in ordenar_candidatas(candidatas):
+    fuente = candidata["fuente"]
+    medio = fuente["medio"]
+    url = fuente["url"]
+    entrada = candidata["entrada"]
+    titulo = candidata["titulo"]
+    fecha = candidata["fecha"]
+    medio_publicacion = candidata["medio_publicacion"]
+
+    enlace_original = enlace_publicacion(
+        candidata["enlace"], fuente["categoria"])
+    # Dedup tras resolver Google News: dos RSS distintos pueden
+    # apuntar al mismo artículo (antes entraba dos veces y una
+    # copia quedaba sin resumen). El sufijo " - MEDIO" tampoco
+    # debe convertir el mismo titular en dos noticias.
+    titulo_sin_medio = re.sub(
+        r"\s*[-|]\s*" + re.escape(medio_publicacion) + r"$", "",
+        titulo, flags=re.IGNORECASE,
+    ).strip() or titulo
+    clave = clave_titulo(titulo_sin_medio)
+    canonico = enlace_canonico(enlace_original)
+    if canonico in vistos or (clave and clave in titulares_vistos):
+        descartadas_duplicadas += 1
+        continue
+
+    vistos.add(canonico)
+    if clave:
+        titulares_vistos.add(clave)
+
+    titular = titular_breve(titulo_sin_medio)
+    resumen_propio = resumenes_aprobados.get(enlace_original) or resumenes_editoriales_anteriores.get(enlace_original)
+
+    competicion_noticia = clasificar(
+        medio, titular, enlace_original, fuente["categoria"])
+    deporte_noticia = clasificar_deporte(
+        medio, titular, enlace_original, fuente["categoria"])
+    if deporte_noticia == "deportes" and competicion_noticia in (
+            "laliga", "premier", "champions", "seriea", "bundesliga",
+            "ligue1", "europa-league", "conference", "argentina",
+            "ligamx", "fichajes"):
+        deporte_noticia = "futbol"
+    noticia = {
+        "titulo": titular,
+        "medio": medio_publicacion,
+        "enlace": enlace_original,
+        "fecha": fecha,
+        "competicion": competicion_noticia,
+        "deporte": deporte_noticia,
+        "tipo_contenido": "mercado_fichajes" if fuente["categoria"] == "fichajes" or clasificar(medio, titular, enlace_original, fuente["categoria"]) == "fichajes" else "noticia"
+    }
+    imagen = extraer_imagen(entrada, url) or url_imagen_valida(
+        imagenes_anteriores.get(enlace_original))
+    if imagen:
+        noticia["imagen"] = imagen
+
+    if resumen_propio:
+        noticia["resumen_propio"] = resumen_propio
+    noticias.append(noticia)
+
+    # El resumen propio se conserva entre sincronizaciones por URL original.
+    contadores_por_indice[candidata["indice_fuente"]] = \
+        contadores_por_indice.get(candidata["indice_fuente"], 0) + 1
+
+for indice_fuente, fuente in enumerate(FUENTES):
+    if indice_fuente in estadisticas_por_indice:
+        estadisticas.append(estadisticas_por_indice[indice_fuente])
+        continue
+    contador = contadores_por_indice.get(indice_fuente, 0)
+    estado = "Correcto" if contador else "Sin titulares válidos"
+    estadisticas.append({
+        "medio": fuente["medio"],
+        "noticias": contador,
+        "estado": estado
+    })
+    print(f"{fuente['medio']}: {contador} noticias válidas ({estado})")
 
 
 # Detectamos incidencias nuevas y recuperaciones respecto a la ejecución anterior.
@@ -1017,10 +1144,13 @@ cola_editorial = [
         "motivo_no_resumible": motivo_no_resumible(
             noticia.get("enlace", ""), noticia.get("titulo", "")) or None,
     }
-    # Primero las que la IA puede resumir; directos/vídeos al final.
+    # Primero las resumibles de baloncesto, luego el resto de
+    # resumibles; directos/vídeos al final.
     for noticia in sorted(
         pendientes_todas,
-        key=lambda n: 1 if motivo_no_resumible(n.get("enlace", ""), n.get("titulo", "")) else 0,
+        key=lambda n: (
+            1 if motivo_no_resumible(n.get("enlace", ""), n.get("titulo", "")) else 0,
+            0 if es_noticia_baloncesto(n) else 1),
     )
 ][:20]
 
@@ -1055,6 +1185,7 @@ diagnostico_resumenes = {
     # La última ejecución del generador se conserva tal cual: el
     # recolector no debe inventar ni borrar ese dato.
     "ultima_ejecucion": _diagnostico_anterior.get("ultima_ejecucion"),
+    "baloncesto_por_competicion": baloncesto_por_competicion(noticias),
 }
 
 datos = {

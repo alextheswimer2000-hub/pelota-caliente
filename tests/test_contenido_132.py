@@ -133,8 +133,15 @@ class CandidatasImagenTests(unittest.TestCase):
         noticias = [noticia("Sin foto", "https://sport.es/y")]
         fallos = {"https://sport.es/y": {
             "intentos": 1,
+            "via": gen.VIA_LECTURA,
             "ultimo": (ahora - timedelta(hours=1)).isoformat()}}
         self.assertEqual(gen.candidatas_imagen(noticias, fallos, ahora), [])
+        # Un fallo de la vía de lectura anterior no bloquea: la AMP
+        # del propio medio aún no se ha probado para esa foto.
+        fallos["https://sport.es/y"]["via"] = gen.VIA_LECTURA - 1
+        self.assertEqual(len(gen.candidatas_imagen(
+            noticias, fallos, ahora)), 1)
+        fallos["https://sport.es/y"]["via"] = gen.VIA_LECTURA
         fallos["https://sport.es/y"]["ultimo"] = (
             ahora - timedelta(hours=7)).isoformat()
         self.assertEqual(len(gen.candidatas_imagen(
