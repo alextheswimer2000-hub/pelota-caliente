@@ -22,6 +22,7 @@ assert.ok(fn.includes("datos_marcadores.json") && fn.includes("datos_deportivos.
 assert.ok(fn.includes('m.id.startsWith("bdf-")'), "sin duplicados ni horas falsas BDFutbol");
 assert.ok(fn.includes("hora por confirmar"), "hora BDFutbol no se inventa");
 assert.ok(!fn.includes("loadDocs"), "sin el contexto por palabras para partidos");
-assert.ok(fn.includes("max_completion_tokens: 900"), "sitio para enumerar la agenda");
+assert.ok(fn.includes('agenda.includes("AGENDA COMPLETA") ? 900 : 420')
+  && fn.includes("max_completion_tokens: maxTokens"), "sitio para enumerar la agenda");
 
 console.log("agente-ia-agenda.test.js OK");

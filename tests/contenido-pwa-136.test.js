@@ -52,7 +52,7 @@ assert.strictEqual((index.match(/onerror=\(\)=>image\.remove\(\)/g) || []).lengt
   "foto rota se retira, sin icono roto");
 
 const sw = read("sw.js");
-assert(sw.includes('CACHE_NAME = "pelota-caliente-v33"'), "SW v33");
+assert(Number((sw.match(/CACHE_NAME = "pelota-caliente-v(\d+)"/) || [])[1]) >= 33, "SW v33 o posterior");
 assert(sw.includes('"./marcadores.html"'), "marcadores precacheado");
 /* Frescura del directo intacta tras la tanda. */
 assert(sw.includes("SLOW_DATA_FRESH_MS = 3 * 60 * 1000"), "ventana datos lentos");

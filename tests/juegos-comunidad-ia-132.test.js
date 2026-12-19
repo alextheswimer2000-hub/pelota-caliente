@@ -61,5 +61,6 @@ const mig = read("supabase/migrations/20261219240000_porra_cierre_y_grants.sql")
 assert.ok(mig.includes("'CANCELLED','POSTPONED','ABANDONED','AWARDED'"), "porra cerrada en partidos anulados");
 assert.ok(mig.includes("revoke all on function public.porra_ranking(date) from public"), "ranking sin EXECUTE público");
 
-assert.ok(read("sw.js").includes("pelota-caliente-v32"), "caché renovada");
+assert.ok(Number((read("sw.js").match(/pelota-caliente-v(\d+)/) || [])[1]) >= 32,
+  "caché renovada (v32 o posterior)");
 console.log("juegos-comunidad-ia-132: ok");
