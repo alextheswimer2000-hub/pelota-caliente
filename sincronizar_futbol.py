@@ -28,6 +28,31 @@ COMPETITIONS = [
     ("WC", "Mundial", "Torneo"),
     ("EC", "Eurocopa", "Torneo"),
 ]
+# Torneos de selecciones: solo existen en su año. Consultar WC/EC
+# en temporadas sin torneo devolvía 404 en cada ejecución (3
+# llamadas y ~19 s de espera por la cadencia de la API, errores
+# publicados en los JSON el 2026-12-19).
+ANIOS_TORNEO = {"WC": (2026, 2030, 2034), "EC": (2028, 2032, 2036)}
+
+
+def temporadas_a_consultar(code, seasons):
+    """Temporadas con torneo para WC/EC; todas para el resto."""
+    if code not in ANIOS_TORNEO:
+        return list(seasons)
+    return [s for s in seasons if s in ANIOS_TORNEO[code]]
+
+
+def conservar_tablas_anteriores(tables, previous):
+    """Si una liga falla esta pasada, conserva su tabla anterior.
+
+    Antes una pasada parcial publicaba clasificaciones sin esa
+    liga hasta la siguiente ejecución (3 h después).
+    """
+    presentes = {row.get("codigo_competicion") for row in tables}
+    return tables + [row for row in previous
+                     if row.get("codigo_competicion") not in presentes]
+
+
 SESSION = requests.Session()
 SESSION.headers.update(HEADERS)
 LAST_CALL = 0.0
@@ -64,7 +89,7 @@ def main():
         competition_ok = False
         # Un año natural atraviesa dos temporadas deportivas: p. ej. enero-junio
         # pertenece a la temporada iniciada el año anterior y agosto-diciembre a la actual.
-        for season_year in seasons:
+        for season_year in temporadas_a_consultar(code, seasons):
             try:
                 payload = api(f"/competitions/{code}/matches", {
                     "season": season_year,
@@ -162,6 +187,16 @@ def main():
         "errores": errors,
         "partidos": matches
     }
+    previous_tables_path = Path("datos_clasificaciones.json")
+    if previous_tables_path.exists():
+        try:
+            previous_tables = json.loads(
+                previous_tables_path.read_text(encoding="utf-8")
+            ).get("clasificaciones", [])
+            tables = conservar_tablas_anteriores(tables, previous_tables)
+        except (OSError, json.JSONDecodeError) as exc:
+            errors.append(f"Tablas anteriores no conservadas: {type(exc).__name__}: {exc}")
+            print(f"AVISO: {errors[-1]}")
     tables_doc = {
         "ultima_actualizacion": updated,
         "proveedor": "Football-Data.org",

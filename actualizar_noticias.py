@@ -87,12 +87,14 @@ RESOLUCIONES_GOOGLE_ESTA_EJECUCION = 0
 RESOLUCIONES_POR_CATEGORIA = {}
 MAX_RESOLUCIONES_GOOGLE_POR_EJECUCION = 12
 # Tope de baloncesto dentro del total: garantiza hueco al resto.
-MAX_RESOLUCIONES_BALONCESTO = 9
+MAX_RESOLUCIONES_BALONCESTO = 10
 # Tope por liga: NBA, ACB y Euroliga (fuentes Google News desde
 # #153) no pueden comerse el hueco entre ellas; con el cupo de
-# portada en 6 por liga, 3+3+3 por ejecución limpia el atraso en
-# dos pasadas y luego manda la caché.
-MAX_RESOLUCIONES_POR_CATEGORIA_BALONCESTO = 3
+# portada en 6-7 por liga, 4 por liga y 10 de baloncesto (total
+# 12 igual, fútbol conserva al menos 2) limpia el atraso Euroliga
+# de 6 indirectos en dos pasadas y luego manda la caché
+# (2026-12-19 20:01 UTC: Euroliga 3/6 indirectos tras la 1ª pasada).
+MAX_RESOLUCIONES_POR_CATEGORIA_BALONCESTO = 4
 CATEGORIAS_BALONCESTO = ("nba", "acb", "euroliga", "baloncesto")
 
 
@@ -230,6 +232,22 @@ def motivo_no_resumible(enlace, titulo):
                                  "/watch/", "/multimedia/")):
         return "video_o_galeria"
     if any(x in enlace for x in ("/estadisticas", "/resultados", "/clasificacion", "/calendario", "/home/")):
+        return "pagina_de_datos"
+    # Galerías y páginas de servicio se anuncian en el titular aunque
+    # la URL no lleve /galeria: «las mejores fotos de la goleada» y
+    # «a qué hora es... dónde ver» gastaban cuota IA y salían
+    # sin_texto (2026-12-19, 2 galerías MD + 2 horarios en el top-100).
+    if any(x in titulo for x in ("mejores fotos", "mejores imágenes",
+                                  "mejores imagenes", "fotogalería",
+                                  "fotogaleria", "en imágenes",
+                                  "en imagenes", "galería de fotos",
+                                  "galeria de fotos")):
+        return "video_o_galeria"
+    if any(x in titulo for x in ("a qué hora es", "a que hora es",
+                                  "horario y dónde ver",
+                                  "horario y donde ver", "dónde ver el",
+                                  "donde ver el", "dónde ver hoy",
+                                  "donde ver hoy")):
         return "pagina_de_datos"
     if "en directo" in titulo or "en vivo" in titulo \
             or "minuto a minuto" in titulo \
@@ -845,7 +863,42 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
                 reservadas.add(id(noticia))
                 tomadas += 1
     seleccionadas = set(reservadas)
+    # Hosts que responden 403 a la lectura del artículo (SPORT
+    # 0/13 con resumen y 0/13 con foto, DAZN 0/2, 2026-12-19):
+    # sin tope ocupan huecos del top-100 con tarjetas sin foto ni
+    # resumen y desplazan noticias que sí pueden llevarlos. Se
+    # quedan las 8 más recientes de cada host bloqueado (las que
+    # ya traigan resumen/foto no cuentan) y el resto de huecos va
+    # a las siguientes; si no hay candidatas suficientes, se
+    # rellena con las apartadas en su orden, sin dejar la portada
+    # corta.
+    HOSTS_BLOQUEADOS = ("sport.es", "dazn.com")
+    TOPE_HOST_BLOQUEADO = 8
+    def _host_bloqueado(noticia):
+        # Sin urlparse: la función se extrae suelta en tests.
+        host = (noticia.get("enlace") or "").lower()
+        host = host.split("://", 1)[-1].split("/", 1)[0].split(":", 1)[0]
+        for bloqueado in HOSTS_BLOQUEADOS:
+            if host == bloqueado or host.endswith("." + bloqueado):
+                return bloqueado
+        return ""
+    conteo_bloqueados = {}
+    apartadas = []
     for noticia in noticias:
+        if len(seleccionadas) >= limite:
+            break
+        if id(noticia) in seleccionadas:
+            continue
+        host = _host_bloqueado(noticia)
+        if host and not noticia.get("resumen_propio") \
+                and not noticia.get("imagen") \
+                and conteo_bloqueados.get(host, 0) >= TOPE_HOST_BLOQUEADO:
+            apartadas.append(noticia)
+            continue
+        if host:
+            conteo_bloqueados[host] = conteo_bloqueados.get(host, 0) + 1
+        seleccionadas.add(id(noticia))
+    for noticia in apartadas:
         if len(seleccionadas) >= limite:
             break
         seleccionadas.add(id(noticia))

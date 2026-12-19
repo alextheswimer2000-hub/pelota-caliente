@@ -142,8 +142,10 @@ class CandidatasImagenTests(unittest.TestCase):
         self.assertEqual(len(gen.candidatas_imagen(
             noticias, fallos, ahora)), 1)
         fallos["https://sport.es/y"]["via"] = gen.VIA_LECTURA
+        # SPORT bloquea también la AMP (403): su foto espera 24 h
+        # entre reintentos, no las 6 h del resto de medios.
         fallos["https://sport.es/y"]["ultimo"] = (
-            ahora - timedelta(hours=7)).isoformat()
+            ahora - timedelta(hours=25)).isoformat()
         self.assertEqual(len(gen.candidatas_imagen(
             noticias, fallos, ahora)), 1)
 
