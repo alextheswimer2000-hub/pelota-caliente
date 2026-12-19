@@ -624,7 +624,7 @@ body.career-game-active #workspaceContent .workspace-table td{background:#142126
 #careerLandscapeGate span{font-size:9px;letter-spacing:2px;color:#9ebba7}
 #careerLandscapeGate p{font-size:13px;line-height:1.6;color:#c2d0c7}
 @keyframes turnPhone{from{transform:rotate(0)}to{transform:rotate(90deg)}}
-@media(orientation:portrait){body.career-game-active #careerLandscapeGate{display:flex}}
+@media(orientation:portrait) and (max-width:950px){body.career-game-active:not(.pc-portrait-ok) #careerLandscapeGate{display:flex}}
 @media(orientation:landscape) and (max-height:620px){
  body.career-game-active #careerWorkspace{gap:6px;padding:7px 12px}
  body.career-game-active #careerWorkspace>.panel-head{min-height:34px;padding-bottom:3px}
@@ -895,6 +895,55 @@ body.career-game-active #workspaceContent .squad-toolbar select{min-height:38px;
 .pc-tasks{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 12px;margin:14px 0}
 .pc-tasks button{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:12px 16px;border:1px solid #19e3b166;border-radius:999px;background:#0a1420;color:#fff;font-weight:800;cursor:pointer}
 .pc-tasks button:hover{background:#19e3b1;color:#04120d}
+</style><style id="pc-sm27-shell">
+.sidebar{background:linear-gradient(180deg,#121826d9,#0b0f16e6)!important;backdrop-filter:blur(18px) saturate(1.35);-webkit-backdrop-filter:blur(18px) saturate(1.35);box-shadow:18px 0 44px #00000055}
+.squad-card[class*="pc-tier-"],.market-player-card[class*="pc-tier-"]{color:#f5f7fb}
+.squad-card[class*="pc-tier-"] .squad-player-main b,.squad-card[class*="pc-tier-"] .squad-card-ratings b,.squad-card[class*="pc-tier-"] .squad-meter-row b{color:#fff!important}
+.squad-card[class*="pc-tier-"] .squad-player-main small,.squad-card[class*="pc-tier-"] .squad-player-main span,.squad-card[class*="pc-tier-"] .squad-card-ratings small,.squad-card[class*="pc-tier-"] .squad-meter-row span,.squad-card[class*="pc-tier-"] .squad-overall small{color:#d7dee9!important}
+.squad-card[class*="pc-tier-"] .squad-card-ratings{background:#ffffff10!important;border-color:#ffffff26!important}
+.squad-card[class*="pc-tier-"] .btn.secondary{border-color:#ffffff55!important;color:#fff!important;background:#ffffff14!important}
+.squad-card[data-tier]:not([data-tier=""]) .squad-overall::after{content:attr(data-tier);display:block;margin-top:5px;font-size:7px;font-weight:900;letter-spacing:.8px;color:#ffda8b}
+.market-player-card{position:relative}
+.market-player-card[data-tier]:not([data-tier=""])::after{content:attr(data-tier);position:absolute;top:8px;right:8px;z-index:2;padding:3px 7px;border-radius:999px;background:#000000a6;color:#ffda8b;font-size:8px;font-weight:900;letter-spacing:.8px}
+.tactic-player.pc-tier-bronze .tactic-player-face{border-color:#d99a5b;box-shadow:0 0 0 2px #b0763c88}
+.tactic-player.pc-tier-silver .tactic-player-face{border-color:#e6edf5;box-shadow:0 0 0 2px #c9d4e088}
+.tactic-player.pc-tier-gold .tactic-player-face{border-color:#ffcf4d;box-shadow:0 0 0 2px #ffbf4788,0 0 18px #ffbf4766}
+.tactic-player.pc-tier-elite .tactic-player-face{border-color:#c99aff;box-shadow:0 0 0 2px #b06bff99,0 0 20px #8b3dff77}
+.tactic-player.pc-tier-icon .tactic-player-face{border-color:#ffe98a;box-shadow:0 0 0 2px #ffd94daa,0 0 24px #ffd94d88}
+.pc-tier-legend{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;font-size:9px;font-weight:900;letter-spacing:.7px}
+.pc-tier-legend span{padding:4px 8px;border-radius:999px;border:1px solid #ffffff2a;color:#eef2f8}
+/* Once sobre el campo: donde otros ponen pago/anuncios, aqui va tu equipo. */
+.pc-lineup-pitch-panel{background:radial-gradient(ellipse at 50% 50%,transparent 58px,#ffffff14 59px,#ffffff14 61px,transparent 62px),linear-gradient(#ffffff14,#ffffff14) center/100% 2px no-repeat,repeating-linear-gradient(180deg,#1e4d33 0 64px,#1a4430 64px 128px)!important;border-color:#3f7a55!important}
+.pc-pitch-rows{display:grid;gap:8px}
+.pc-pitch-row{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.pc-pitch-row .pc-lineup-player{flex:1 1 120px;max-width:210px;backdrop-filter:blur(6px)}
+#careerLandscapeGate .btn{min-height:48px;width:100%}
+#careerLandscapeGate .btn.secondary{background:transparent;color:#c2d0c7;border:1px solid #ffffff33}
+/* Shell apaisado completo: ordenador siempre y movil tumbado. Menu lateral
+   difuminado a la izquierda, feed a la derecha. Identidad propia PC. */
+@media (min-width:1100px),(orientation:landscape) and (min-width:700px){
+ body.career-game-active #careerWorkspace{display:grid!important;grid-template-columns:200px minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);grid-template-areas:"rail head" "rail club" "rail content";column-gap:14px}
+ body.career-game-active #careerWorkspace>.panel-head{grid-area:head}
+ body.career-game-active #careerClubHeader{grid-area:club}
+ body.career-game-active #workspaceContent{grid-area:content;min-width:0}
+ body.career-game-active #workspaceTabs{grid-area:rail;flex-direction:column;overflow-x:hidden;overflow-y:auto;white-space:normal;padding:14px 10px;border:1px solid #ffffff22;border-radius:16px;background:linear-gradient(180deg,#141c2bd9,#0b101bd9);backdrop-filter:blur(18px) saturate(1.35);-webkit-backdrop-filter:blur(18px) saturate(1.35);box-shadow:14px 0 40px #00000055}
+ body.career-game-active #workspaceTabs::before{content:"🔥 PELOTA CALIENTE";display:block;padding:4px 8px 12px;font:900 13px 'Barlow Condensed';letter-spacing:1.2px;color:#ffda8b}
+ body.career-game-active #workspaceTabs button{width:100%;text-align:left;border-radius:10px;padding:11px 12px;background:#ffffff08}
+ body.career-game-active #workspaceTabs button.active{background:linear-gradient(90deg,#ff3548,#ff7a3d);border-color:transparent;color:#fff;box-shadow:0 6px 20px #ff354855}
+ #pcBottomNav,#pcDrawerBtn{display:none!important}
+ body.career-game-active #workspaceContent[data-tab="overview"]{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(340px,.88fr);gap:12px;align-content:start}
+ body.career-game-active #workspaceContent[data-tab="overview"]>.pc-hub-strip,body.career-game-active #workspaceContent[data-tab="overview"]>.pc-tasks{grid-column:1/-1}
+ body.career-game-active #workspaceContent[data-tab="overview"]>.pc-lineup-pitch-panel{grid-column:2;grid-row:span 4;position:sticky;top:0;margin:0}
+ body.career-game-active #workspaceContent[data-tab="overview"]>:not(.pc-hub-strip):not(.pc-tasks):not(.pc-lineup-pitch-panel){grid-column:1;min-width:0}
+}
+@media (orientation:landscape) and (max-width:1099px){
+ body.career-game-active #careerWorkspace{grid-template-columns:158px minmax(0,1fr);column-gap:9px;padding:7px}
+ body.career-game-active #workspaceTabs{padding:9px 7px}
+ body.career-game-active #workspaceTabs button{padding:8px 9px;font-size:9px}
+ body.career-game-active #workspaceContent[data-tab="overview"]{grid-template-columns:minmax(0,1fr) minmax(300px,.92fr)}
+ .pc-pitch-row .pc-lineup-player{flex-basis:92px;padding:5px}
+ .pc-lineup-player img,.pc-lineup-fallback{width:34px;height:34px;flex-basis:34px}
+}
 </style><style id="pc-card-tiers">
 .pc-tier-bronze{border-color:#b0763c!important;background:linear-gradient(160deg,#3a2413,#17100a 60%)!important}
 .pc-tier-silver{border-color:#c9d4e0!important;background:linear-gradient(160deg,#39424f,#141a22 60%)!important}
@@ -932,7 +981,7 @@ body.career-game-active #workspaceContent .squad-toolbar select{min-height:38px;
 .pc-streak-empty{margin-top:12px;color:#c5bdad;font-size:13px}
 </style><link rel="stylesheet" href="./navegacion.css"><link rel="stylesheet" href="./accesibilidad.css"></head>
 <body><a class="pc-skip" href="#contenido">Saltar al contenido</a>
-<div id="careerLandscapeGate" aria-live="polite"><div class="landscape-gate-card"><div class="landscape-phone">▯</div><b>GIRA TU MÓVIL</b><span>PELOTA CALIENTE · MODO CARRERA</span><p>Este universo se juega en horizontal. Gira el dispositivo para entrar al terreno de juego.</p></div></div>
+<div id="careerLandscapeGate" aria-live="polite"><div class="landscape-gate-card"><div class="landscape-phone">▯</div><b>GIRA TU MÓVIL</b><span>PELOTA CALIENTE · MODO CARRERA</span><p>Este universo se juega en horizontal, como un simulador de gestión. Gira el dispositivo para entrar al terreno de juego.</p><button class="btn" id="pcLandscapeBtn" type="button">▶ JUGAR EN HORIZONTAL</button><button class="btn secondary" id="pcPortraitBtn" type="button">Seguir en vertical</button><small id="pcLandscapeStatus" role="status"></small></div></div>
 <aside class="sidebar">
  <div class="brand pc-brand"><div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" role="img"><path d="M17 25 24 7l8 13L43 5l5 22-8 9H19Z" fill="#ffbf47"/><circle cx="32" cy="32" r="17" fill="#f5f7fb" stroke="#ff3548" stroke-width="3"/><path d="m32 21 7 5-3 9h-8l-3-9Z" fill="#141821"/><path d="M8 44h48l-7 10H15Z" fill="#ff3548"/><text x="32" y="51" text-anchor="middle" fill="#fff" font-size="14" font-weight="900" font-family="Arial">PC</text></svg></div><div><strong>PELOTA <b>CALIENTE</b></strong><small>MODO CARRERA</small></div></div>
  <div class="nav-label">CENTRO DE CARRERA</div>
@@ -1347,6 +1396,11 @@ async function loadSaves(){
  });
 }
 function escapeHtml(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+// Color de carta segun media (identidad propia): mismos umbrales en hub,
+// plantilla, mercado, once tactico y ficha. Sin media verificada no se
+// pinta tier: no se inventa una valoracion que no existe.
+function pcCardTier(overall){const o=Number(overall);if(!Number.isFinite(o)||o<=0)return "";return o>=90?"pc-tier-icon":o>=85?"pc-tier-elite":o>=75?"pc-tier-gold":o>=65?"pc-tier-silver":"pc-tier-bronze"}
+function pcCardTierLabel(overall){const tier=pcCardTier(overall);return {"pc-tier-icon":"ICONO 90+","pc-tier-elite":"ELITE 85+","pc-tier-gold":"ORO 75+","pc-tier-silver":"PLATA 65+","pc-tier-bronze":"BRONCE"}[tier]||""}
 async function loadCompetitions(){
  const requestToken=++competitionsLoadToken,userId=session?.user?.id;
  if(!userId)return;
@@ -2028,7 +2082,7 @@ function renderCareerSquadPlanner(c,club,players,content){
  draw();
 }
 async function renderWorkspaceTab(tab){
- if(!currentCareer)return;activeWorkspaceTab=tab;
+ if(!currentCareer)return;activeWorkspaceTab=tab;$("workspaceContent").dataset.tab=tab;
  if(tab==="squad"&&!currentCareer.statsLoaded){
   const career=currentCareer;
   $("workspaceContent").innerHTML='<div class="empty">Cargando estadísticas de la plantilla…</div>';
@@ -2112,13 +2166,20 @@ async function renderWorkspaceTab(tab){
    pcHero.before(tasks);
    tasks.addEventListener("click",e=>{const b=e.target.closest("[data-pc-task]");if(b)renderWorkspaceTab(b.dataset.pcTask);});
   }
-  const pcXI=[...players].sort((a,b)=>(b.current_overall??0)-(a.current_overall??0)).slice(0,11);
+  const pcSortedXI=[...players].sort((a,b)=>(b.current_overall??0)-(a.current_overall??0));
+  const pcPickXI=(group,n,used)=>pcSortedXI.filter(p=>!used.has(p.id)&&plannerPositionGroup(p.position)===group).slice(0,n).map(p=>{used.add(p.id);return p});
+  const pcUsedXI=new Set();
+  const pcRowsXI=[["ATT",3],["MID",3],["DEF",4],["POR",1]].map(([g,n])=>pcPickXI(g,n,pcUsedXI));
+  const pcXI=pcRowsXI.flat();
+  if(pcXI.length<11){for(const p of pcSortedXI){if(pcXI.length>=11)break;if(!pcUsedXI.has(p.id)){pcUsedXI.add(p.id);pcXI.push(p);pcRowsXI[1].push(p)}}}
   if(pcXI.length&&pcStars){
-   const panel=document.createElement("section");panel.className="pc-lineup-panel";
-   panel.innerHTML='<div class="pc-lineup-head"><h3>⚽ TU ONCE · PLANTILLA</h3><button class="career-text-link" data-go-tab="planner">EDITAR ALINEACIÓN →</button></div><div class="pc-lineup-grid">'+
-    pcXI.map(p=>'<button class="pc-lineup-player" type="button" data-player-sheet="'+p.id+'">'+(p.photo_url?'<img src="'+escapeHtml(p.photo_url)+'" alt="" loading="lazy" decoding="async" onerror="this.outerHTML=\'<span class=&quot;pc-lineup-fallback&quot;>'+escapeHtml(playerInitials(p))+'</span>\'">':'<span class="pc-lineup-fallback">'+escapeHtml(playerInitials(p))+'</span>')+'<span><b>'+escapeHtml(p.player_name||"Jugador")+'</b><small>'+escapeHtml(p.position||"")+'</small></span><span class="pc-lineup-ovr">'+(p.current_overall??"—")+'</span></button>').join("")+"</div>";
+   const panel=document.createElement("section");panel.className="pc-lineup-panel pc-lineup-pitch-panel";
+   const pcPlayerBtn=p=>'<button class="pc-lineup-player" type="button" data-player-sheet="'+p.id+'">'+(p.photo_url?'<img src="'+escapeHtml(p.photo_url)+'" alt="" loading="lazy" decoding="async">':'<span class="pc-lineup-fallback">'+escapeHtml(playerInitials(p))+'</span>')+'<span><b>'+escapeHtml(p.player_name||"Jugador")+'</b><small>'+escapeHtml(p.position||"")+'</small></span><span class="pc-lineup-ovr">'+(p.current_overall??"—")+'</span></button>';
+   panel.innerHTML='<div class="pc-lineup-head"><h3>⚽ TU ONCE · 4-3-3</h3><button class="career-text-link" data-go-tab="planner">EDITAR ALINEACIÓN →</button></div><div class="pc-pitch-rows">'+
+    pcRowsXI.map(row=>'<div class="pc-pitch-row">'+row.map(pcPlayerBtn).join("")+"</div>").join("")+"</div>"+
+    '<div class="pc-tier-legend" aria-label="Color de carta segun media"><span class="pc-tier-bronze">BRONCE</span><span class="pc-tier-silver">PLATA 65+</span><span class="pc-tier-gold">ORO 75+</span><span class="pc-tier-elite">ELITE 85+</span><span class="pc-tier-icon">ICONO 90+</span></div>';
    pcStars.after(panel);
-   const pcTier=o=>o>=90?"pc-tier-icon":o>=85?"pc-tier-elite":o>=75?"pc-tier-gold":o>=65?"pc-tier-silver":"pc-tier-bronze";
+   const pcTier=o=>pcCardTier(o);
    panel.querySelectorAll(".pc-lineup-player").forEach((el,i)=>el.classList.add(pcTier(Number(pcXI[i]?.current_overall)||0)));
    content.querySelectorAll(".career-hero-player").forEach((el,i)=>el.classList.add(pcTier(Number(clubPlayers[i]?.current_overall)||0)));
    const pcFormPts=form.reduce((s,x)=>s+(x==="W"?3:x==="D"?1:0),0);
@@ -2198,7 +2259,7 @@ async function renderWorkspaceTab(tab){
   const avatar=p=>p.photo_url?'<img src="'+escapeHtml(p.photo_url)+'" alt="" loading="lazy" decoding="async">':(playerAvatar(p)||'<span class="squad-initials">'+escapeHtml(initials(p))+'</span>');
   const statsByPlayer=new Map(c.stats.map(stat=>[stat.player_id,stat]));
   const card=p=>{const careerStat=(p.development?.careerStats||[]).find(row=>row.season===String(c.save.current_season||c.save.season||"Temporada actual")),stat=careerStat||statsByPlayer.get(p.source_player_id),fit=Math.max(0,Math.min(100,Number(p.fitness??100))),mor=Math.max(0,Math.min(100,Number(p.morale??75))),rating=p.current_overall??null,potential=p.potential??null;
-   return '<article class="squad-card" data-name="'+escapeHtml(p.player_name.toLowerCase())+'" data-position="'+escapeHtml(p.position||"")+'" data-rating="'+(Number.isFinite(Number(rating))?Number(rating):-1)+'" data-value="'+(Number(p.market_value)||0)+'" data-age="'+(Number(p.age)||999)+'"><div class="squad-card-top"><div class="squad-avatar">'+avatar(p)+'</div><div class="squad-player-main"><small>'+escapeHtml(p.position||"JUGADOR")+' · '+(p.age??"—")+' AÑOS</small><b>'+escapeHtml(p.player_name)+'</b><span>'+(p.is_user_created?'TU FUTBOLISTA':(p.nationality?escapeHtml(p.nationality):'PRIMER EQUIPO'))+'</span></div><div class="squad-overall"><strong>'+(rating??"—")+'</strong><small>MEDIA</small></div></div>'+
+   return '<article class="squad-card '+pcCardTier(rating)+'" data-tier="'+escapeHtml(pcCardTierLabel(rating))+'" data-name="'+escapeHtml(p.player_name.toLowerCase())+'" data-position="'+escapeHtml(p.position||"")+'" data-rating="'+(Number.isFinite(Number(rating))?Number(rating):-1)+'" data-value="'+(Number(p.market_value)||0)+'" data-age="'+(Number(p.age)||999)+'"><div class="squad-card-top"><div class="squad-avatar">'+avatar(p)+'</div><div class="squad-player-main"><small>'+escapeHtml(p.position||"JUGADOR")+' · '+(p.age??"—")+' AÑOS</small><b>'+escapeHtml(p.player_name)+'</b><span>'+(p.is_user_created?'TU FUTBOLISTA':(p.nationality?escapeHtml(p.nationality):'PRIMER EQUIPO'))+'</span></div><div class="squad-overall"><strong>'+(rating??"—")+'</strong><small>MEDIA</small></div></div>'+
    '<div class="squad-card-ratings"><div><small>POTENCIAL</small><b>'+(potential??"—")+'</b></div><div><small>PARTIDOS</small><b>'+(stat?.appearances??"—")+'</b></div><div><small>GOLES</small><b>'+(stat?.goals??"—")+'</b></div><div><small>ASIST.</small><b>'+(stat?.assists??"—")+'</b></div><div><small>NOTA</small><b>'+(stat?.average_rating??"—")+'</b></div></div>'+
    '<div class="squad-meter-row"><span>FÍSICO</span><b>'+fit+'</b><div class="squad-meter"><i style="width:'+fit+'%"></i></div><span>MORAL</span><b>'+mor+'</b><div class="squad-meter morale"><i style="width:'+mor+'%"></i></div></div>'+'<div class="squad-card-actions"><button class="btn secondary" data-player-sheet="'+p.id+'">VER FICHA COMPLETA</button>'+
    (c.save.settings?.challenge?.active&&c.save.settings.challenge.star_sale_required&&!c.save.settings.challenge.star_sale_completed&&p.source_player_id===c.save.settings.challenge.star_player_source_id?'<button class="btn secondary squad-sell" data-sell-challenge-star>VENDER POR EL RETO</button>':'')+'</div></article>';
@@ -2291,7 +2352,7 @@ async function renderWorkspaceTab(tab){
   const priorities={...(c.save.settings?.scouting_priorities||{})};
   const candidates=c.players.filter(p=>p.club_id!==club.id);
   const positionOptions=[...new Set(candidates.map(p=>p.position).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"es"));
-  const marketRow=p=>{const marketClub=clubById.get(p.club_id),initials=String(p.player_name||"").split(/\s+/).slice(0,2).map(x=>x[0]||"").join("").toUpperCase(),portrait=p.photo_url?'<img src="'+escapeHtml(p.photo_url)+'" alt="" loading="lazy" decoding="async" onerror="this.style.display=\'none\';this.nextElementSibling.hidden=false">':'';return '<article class="market-player-card" data-market-row data-id="'+p.id+'" data-name="'+escapeHtml(p.player_name.toLocaleLowerCase("es"))+'" data-club="'+escapeHtml(marketClub?.club_name||"")+'" data-position="'+escapeHtml(p.position||"")+'" data-age="'+(Number(p.age)||0)+'" data-rating="'+(Number(p.current_overall)||0)+'" data-value="'+estimatedPlayerValue(p)+'"><div class="market-player-portrait">'+portrait+'<span '+(p.photo_url?'hidden':'')+'>'+escapeHtml(initials)+'</span><b class="market-player-rating">'+(p.current_overall??"—")+'<small>MEDIA</small></b></div><div class="market-player-details"><small class="market-player-position">'+escapeHtml(p.position||"JUGADOR")+' · '+(p.age??"—")+' AÑOS</small><strong>'+escapeHtml(p.player_name)+'</strong><span class="market-player-club">'+clubCrestMarkup(marketClub)+escapeHtml(marketClub?.club_name||"Sin club")+'</span><div class="market-player-meta"><span>'+escapeHtml(p.nationality||"Nacionalidad no registrada")+'</span><b>'+formatMoney(estimatedPlayerValue(p))+'</b></div><div class="market-actions"><button class="btn secondary" data-watch="'+p.id+'" aria-pressed="'+watchlist.has(p.id)+'">'+(watchlist.has(p.id)?"★ SIGUIENDO":"☆ SEGUIR")+'</button><button class="btn" data-offer="'+p.id+'">NEGOCIAR</button></div><label class="market-priority-control"><span>PRIORIDAD DE SCOUTING</span><select data-priority="'+p.id+'" '+(!watchlist.has(p.id)?"disabled":"")+'"><option value="">Sin prioridad</option><option value="high" '+(priorities[p.id]==="high"?"selected":"")+'>Alta</option><option value="medium" '+(priorities[p.id]==="medium"?"selected":"")+'>Media</option><option value="low" '+(priorities[p.id]==="low"?"selected":"")+'>Baja</option></select></label></div></article>';};
+  const marketRow=p=>{const marketClub=clubById.get(p.club_id),initials=String(p.player_name||"").split(/\s+/).slice(0,2).map(x=>x[0]||"").join("").toUpperCase(),portrait=p.photo_url?'<img src="'+escapeHtml(p.photo_url)+'" alt="" loading="lazy" decoding="async" onerror="this.style.display=\'none\';this.nextElementSibling.hidden=false">':'';return '<article class="market-player-card '+pcCardTier(p.current_overall)+'" data-tier="'+escapeHtml(pcCardTierLabel(p.current_overall))+'" data-market-row data-id="'+p.id+'" data-name="'+escapeHtml(p.player_name.toLocaleLowerCase("es"))+'" data-club="'+escapeHtml(marketClub?.club_name||"")+'" data-position="'+escapeHtml(p.position||"")+'" data-age="'+(Number(p.age)||0)+'" data-rating="'+(Number(p.current_overall)||0)+'" data-value="'+estimatedPlayerValue(p)+'"><div class="market-player-portrait">'+portrait+'<span '+(p.photo_url?'hidden':'')+'>'+escapeHtml(initials)+'</span><b class="market-player-rating">'+(p.current_overall??"—")+'<small>MEDIA</small></b></div><div class="market-player-details"><small class="market-player-position">'+escapeHtml(p.position||"JUGADOR")+' · '+(p.age??"—")+' AÑOS</small><strong>'+escapeHtml(p.player_name)+'</strong><span class="market-player-club">'+clubCrestMarkup(marketClub)+escapeHtml(marketClub?.club_name||"Sin club")+'</span><div class="market-player-meta"><span>'+escapeHtml(p.nationality||"Nacionalidad no registrada")+'</span><b>'+formatMoney(estimatedPlayerValue(p))+'</b></div><div class="market-actions"><button class="btn secondary" data-watch="'+p.id+'" aria-pressed="'+watchlist.has(p.id)+'">'+(watchlist.has(p.id)?"★ SIGUIENDO":"☆ SEGUIR")+'</button><button class="btn" data-offer="'+p.id+'">NEGOCIAR</button></div><label class="market-priority-control"><span>PRIORIDAD DE SCOUTING</span><select data-priority="'+p.id+'" '+(!watchlist.has(p.id)?"disabled":"")+'"><option value="">Sin prioridad</option><option value="high" '+(priorities[p.id]==="high"?"selected":"")+'>Alta</option><option value="medium" '+(priorities[p.id]==="medium"?"selected":"")+'>Media</option><option value="low" '+(priorities[p.id]==="low"?"selected":"")+'>Baja</option></select></label></div></article>';};
   content.innerHTML='<div class="panel-head"><h2>MERCADO DE JUGADORES</h2><span class="panel-kicker">'+candidates.length+' JUGADORES DISPONIBLES</span></div>'+
    '<div class="workspace-kpis"><div class="workspace-kpi"><small>PRESUPUESTO</small><b>'+formatMoney(club.budget)+'</b></div><div class="workspace-kpi"><small>LÍMITE SALARIAL</small><b>'+formatMoney(club.wage_budget)+'/sem.</b></div><div class="workspace-kpi"><small>PLANTILLA</small><b>'+c.players.filter(p=>p.club_id===club.id).length+'</b></div><div class="workspace-kpi"><small>SEGUIMIENTO</small><b id="marketWatchCount">'+watchlist.size+'</b></div></div>'+
    '<p class="workspace-note">Explora el mercado, filtra perfiles y guarda jugadores en tu lista de seguimiento. Las valoraciones marcadas como simuladas son estimaciones internas, no precios oficiales.</p>'+
@@ -3256,7 +3317,7 @@ function renderTacticalPitch(){
   const initials=player?String(player.player_name||"").split(/\\s+/).slice(0,2).map(part=>part[0]||"").join("").toUpperCase():"?";
   const rating=player?.current_overall!=null?player.current_overall:"—";
   const face=player?.photo_url?'<img src="'+escapeHtml(player.photo_url)+'" alt="" loading="lazy" decoding="async">':'<span>'+escapeHtml(initials)+'</span>';
-  return '<article class="tactic-player '+(player?"is-selected":"is-empty")+'" style="--player-x:'+x+'%;--player-y:'+y+'%"><div class="tactic-player-face">'+face+'<b>'+escapeHtml(String(index+1))+'</b></div><strong>'+escapeHtml(player?.player_name||"Sin asignar")+'</strong><small>'+escapeHtml(position)+' · '+rating+'</small></article>';
+  return '<article class="tactic-player '+(player?"is-selected":"is-empty")+' '+pcCardTier(player?.current_overall)+'" style="--player-x:'+x+'%;--player-y:'+y+'%"><div class="tactic-player-face">'+face+'<b>'+escapeHtml(String(index+1))+'</b></div><strong>'+escapeHtml(player?.player_name||"Sin asignar")+'</strong><small>'+escapeHtml(position)+' · '+rating+'</small></article>';
  }).join("");
  const selectedCount=[...selected.values()].filter(Boolean).length;
  host.innerHTML='<div class="tactic-pitch-lines"><span class="tactic-halfway"></span><span class="tactic-circle"></span><span class="tactic-box tactic-box-top"></span><span class="tactic-box tactic-box-bottom"></span><span class="tactic-goal tactic-goal-top"></span><span class="tactic-goal tactic-goal-bottom"></span><span class="tactic-spot tactic-spot-top"></span><span class="tactic-spot tactic-spot-bottom"></span></div><div class="tactic-pitch-label tactic-home-label">TU EQUIPO · '+escapeHtml(formation)+'</div><div class="tactic-pitch-label tactic-away-label">ATAQUE ↑</div>'+items+'<div class="tactic-pitch-footer">'+selectedCount+'/11 JUGADORES · VISTA DE PARTIDO</div>';
@@ -3561,7 +3622,7 @@ function openPlayerSheet(playerId){
  const overall=Number(p.current_overall??p.base_overall);
  const overallTone=Number.isFinite(overall)&&overall>=80?"elite":Number.isFinite(overall)&&overall>=70?"high":"standard";
  const playerValue=formatMoney(p.market_value||0);
- host.innerHTML='<div class="player-sheet-backdrop" data-sheet-backdrop><section class="player-sheet player-sheet-gamecard" role="dialog" aria-modal="true" aria-label="Ficha de '+escapeHtml(p.player_name)+'"><button class="player-sheet-close" data-sheet-close aria-label="Cerrar ficha">×</button><div class="player-sheet-hero player-sheet-hero-game"><div class="player-sheet-card-art '+overallTone+'"><div class="player-sheet-card-top"><b>'+escapeHtml(p.position||"JUG")+'</b><strong>'+(p.current_overall??"—")+'</strong></div><div class="player-sheet-avatar">'+(p.photo_url?'<img src="'+escapeHtml(p.photo_url)+'" alt="Retrato de '+escapeHtml(p.player_name)+'" loading="eager">':(playerAvatar(p)||'<span class="player-sheet-no-photo">PC</span>'))+'</div><div class="player-sheet-card-bottom">'+(playerClub?clubCrestMarkup(playerClub):"")+'<span>'+escapeHtml(playerClub?.name||"SIN CLUB")+'</span></div></div><div class="player-sheet-identity"><small class="player-sheet-overline">PERFIL DE FUTBOLISTA · '+escapeHtml(origin.toUpperCase())+'</small><h2>'+escapeHtml(p.player_name)+'</h2><p>'+escapeHtml(p.nationality||"Nacionalidad no registrada")+' <span>·</span> '+(p.age??"—")+' años</p><div class="player-sheet-tags"><span>'+escapeHtml(p.position||"Posición no registrada")+'</span><span>'+escapeHtml(p.preferred_foot||"Pierna no registrada")+'</span><span>'+escapeHtml(p.injury_status||"Disponible")+'</span></div><div class="player-sheet-market"><small>VALOR DE MERCADO</small><b>'+playerValue+'</b></div></div></div>'+
+ host.innerHTML='<div class="player-sheet-backdrop" data-sheet-backdrop><section class="player-sheet player-sheet-gamecard" role="dialog" aria-modal="true" aria-label="Ficha de '+escapeHtml(p.player_name)+'"><button class="player-sheet-close" data-sheet-close aria-label="Cerrar ficha">×</button><div class="player-sheet-hero player-sheet-hero-game"><div class="player-sheet-card-art '+overallTone+' '+pcCardTier(p.current_overall??p.base_overall)+'"><div class="player-sheet-card-top"><b>'+escapeHtml(p.position||"JUG")+'</b><strong>'+(p.current_overall??"—")+'</strong></div><div class="player-sheet-avatar">'+(p.photo_url?'<img src="'+escapeHtml(p.photo_url)+'" alt="Retrato de '+escapeHtml(p.player_name)+'" loading="eager">':(playerAvatar(p)||'<span class="player-sheet-no-photo">PC</span>'))+'</div><div class="player-sheet-card-bottom">'+(playerClub?clubCrestMarkup(playerClub):"")+'<span>'+escapeHtml(playerClub?.name||"SIN CLUB")+'</span></div></div><div class="player-sheet-identity"><small class="player-sheet-overline">PERFIL DE FUTBOLISTA · '+escapeHtml(origin.toUpperCase())+'</small><h2>'+escapeHtml(p.player_name)+'</h2><p>'+escapeHtml(p.nationality||"Nacionalidad no registrada")+' <span>·</span> '+(p.age??"—")+' años</p><div class="player-sheet-tags"><span>'+escapeHtml(p.position||"Posición no registrada")+'</span><span>'+escapeHtml(p.preferred_foot||"Pierna no registrada")+'</span><span>'+escapeHtml(p.injury_status||"Disponible")+'</span></div><div class="player-sheet-market"><small>VALOR DE MERCADO</small><b>'+playerValue+'</b></div></div></div>'+
  '<section class="player-sheet-section"><h3>PERFIL</h3><div class="player-sheet-grid">'+[['POTENCIAL',p.potential],['PIERNA',p.preferred_foot],['ALTURA',p.height_cm?p.height_cm+" cm":null],['POS. SECUNDARIAS',(p.secondary_positions||[]).join(", ")],['VALOR',playerValue],['ESTADO',p.injury_status]].map(x=>'<div><small>'+x[0]+'</small><b>'+escapeHtml(x[1]??"—")+'</b></div>').join("")+'</div></section>'+
  '<section class="player-sheet-section"><h3>ATRIBUTOS DEL JUGADOR</h3>'+playerAttributeMarkup(p)+'</section>'+
  '<section class="player-sheet-section"><h3>CONTRATO</h3><div class="player-sheet-grid"><div><small>SALARIO SEMANAL</small><b>'+formatMoney(p.weekly_wage||0)+'</b></div><div><small>FIN DE CONTRATO</small><b>'+date+'</b></div></div><button class="btn secondary" data-sheet-renew="'+p.id+'">RENOVAR CONTRATO</button></section>'+
@@ -3855,4 +3916,19 @@ document.querySelectorAll("[data-pc-start]").forEach(function(b){b.addEventListe
  if(target)target.scrollIntoView({behavior:"smooth",block:"start"});
 });});
 </script>
-<script defer src="./cuenta.js"></script><footer class="pc-legal-footer" style="padding:24px;text-align:center;font-size:14px"><a href="aviso-legal.html">Aviso legal</a> · <a href="politica-privacidad.html">Política de privacidad</a> · <a href="politica-cookies.html">Política de cookies</a></footer></body></html>
+<script defer src="./cuenta.js"></script><footer class="pc-legal-footer" style="padding:24px;text-align:center;font-size:14px"><a href="aviso-legal.html">Aviso legal</a> · <a href="politica-privacidad.html">Política de privacidad</a> · <a href="politica-cookies.html">Política de cookies</a></footer><script>
+(function(){
+ var status=document.getElementById("pcLandscapeStatus");
+ document.getElementById("pcPortraitBtn")?.addEventListener("click",function(){document.body.classList.add("pc-portrait-ok")});
+ document.getElementById("pcLandscapeBtn")?.addEventListener("click",async function(){
+  try{
+   if(document.documentElement.requestFullscreen&&!document.fullscreenElement)await document.documentElement.requestFullscreen();
+   if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock("landscape");
+   if(status)status.textContent="Gira el movil si aun no ha girado solo.";
+  }catch(e){
+   if(status)status.textContent="Tu navegador no deja bloquearlo: gira el movil y entra en horizontal.";
+  }
+ });
+})();
+</script>
+</body></html>
