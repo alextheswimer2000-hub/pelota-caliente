@@ -1,10 +1,10 @@
-const CACHE_NAME="pelota-caliente-v17";
+const CACHE_NAME="pelota-caliente-v18";
 /* Precache minimo: solo la portada y lo imprescindible para abrirla sin red.
    El resto de paginas se guarda en cache al visitarlas (navegacion network-first),
    para no descargar juegos enteros en la primera visita desde el movil. */
 const APP_SHELL=[
  "./",
- "./index.html",
+ "./404.html",
  "./manifest.json",
  "./icon.svg",
  "./cookie-consent.js",
@@ -21,6 +21,18 @@ const DATA_FILES=new Set([
  "resumenes_editoriales.json"
 ]);
 const isDataFile=pathname=>DATA_FILES.has(pathname.split("/").pop());
+/* Datos lentos: se sirve la copia en cache al instante y se refresca en
+   segundo plano (stale-while-revalidate). Marcadores y proximos partidos
+   siguen network-first para no mostrar resultados viejos. */
+const STALE_WHILE_REVALIDATE=new Set([
+ "noticias.json",
+ "resumenes_editoriales.json",
+ "datos_fichajes.json",
+ "datos_clasificaciones.json"
+]);
+const unavailableJson=()=>new Response(
+ JSON.stringify({partidos:[],error:"Datos temporalmente no disponibles"}),
+ {status:503,headers:{"Content-Type":"application/json"}});
 const cacheKeyFor=url=>new Request(url.origin+url.pathname,{method:"GET"});
 async function storeResponse(key,response){
  if(response&&response.ok){const cache=await caches.open(CACHE_NAME);await cache.put(key,response.clone())}
@@ -57,15 +69,24 @@ self.addEventListener("fetch",event=>{
  if(url.origin!==self.location.origin)return;
  if(isDataFile(url.pathname)){
   const key=cacheKeyFor(url);
-  event.respondWith(networkFirst(event,request,key,2500).catch(async()=>{
+  if(STALE_WHILE_REVALIDATE.has(url.pathname.split("/").pop())){
+   event.respondWith((async()=>{
+    const cached=await caches.match(key);
+    const refresh=fetch(request).then(response=>storeResponse(key,response)).catch(()=>null);
+    event.waitUntil(refresh);
+    return cached||await refresh||unavailableJson();
+   })());
+   return;
+  }
+  event.respondWith(networkFirst(event,request,key,1500).catch(async()=>{
    const cached=await caches.match(key);
-   return cached||new Response(JSON.stringify({partidos:[],error:"Datos temporalmente no disponibles"}),{status:503,headers:{"Content-Type":"application/json"}});
+   return cached||unavailableJson();
   }));
   return;
  }
  if(request.mode==="navigate"){
-  event.respondWith(networkFirst(event,request,request,3000).catch(async()=>
-   await caches.match(request)||await caches.match("./index.html")||Response.error()));
+  event.respondWith(networkFirst(event,request,request,2000).catch(async()=>
+   await caches.match(request)||await caches.match("./")||Response.error()));
   return;
  }
  const refresh=fetch(request).then(response=>storeResponse(request,response)).catch(()=>null);
