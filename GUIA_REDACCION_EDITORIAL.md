@@ -36,3 +36,9 @@ Publicar resúmenes propios de 2–3 frases, redactados en español y basados en
 - El registro `resumenes_editoriales.json` es la fuente de verdad para los resúmenes aprobados.
 - Los resúmenes se conservan al actualizar los RSS mientras se mantenga el mismo enlace original.
 - La cola no redacta automáticamente: no hay un modelo de IA externo ni una API de pago conectados.
+
+## Sistema diario (actualizado 2026-12-19)
+- El workflow existente «Actualizar noticias de fútbol» corre cada 15 minutos, regenera `noticias.json`/`cola_editorial.json` y ejecuta `generar_resumenes_ia.py` con Cloudflare AI: lee el artículo original, redacta 2–3 frases propias y solo publica si valida longitud y base suficiente.
+- Suelo por ejecución en el script: hasta 16 artículos revisados y 10 resúmenes nuevos, priorizando las noticias más recientes con enlace directo. Vídeos, directos en vivo y enlaces indirectos de Google News no consumen hueco.
+- Objetivo de cobertura: que cada noticia visible tenga resumen propio; las que el medio bloquea o no aporta texto suficiente quedan pendientes y se reintentan en ejecuciones siguientes, nunca se inventa el resumen.
+- Revisión humana diaria recomendada: mirar `total_con_resumen_propio`/`pendientes_de_resumen` en `noticias.json` y completar a mano desde `cola_editorial.json` las destacadas que la IA no pudo leer.
