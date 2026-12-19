@@ -42,6 +42,9 @@ class TestPaginaPartido(unittest.TestCase):
             "UCAM Murcia vs Recoletas Salud San Pablo Burgos Dec 19, 2026",
             "UCAM Murcia vs Recoletas Salud San Pablo Burgos 19 dic 2026",
             "Real Madrid vs Barça 20/12/2026",
+            # Títulos crudos del RSS de Google News, con sufijo de medio
+            "Unicaja vs Asisa Joventut Dec 19, 2026 - ACB",
+            "UCAM Murcia vs Recoletas Salud San Pablo Burgos 19 dic 2026 - ACB",
         ):
             self.assertTrue(self.f(titulo), titulo)
 
@@ -51,6 +54,8 @@ class TestPaginaPartido(unittest.TestCase):
             "El Unicaja gana al Joventut en la Liga ACB",
             "Unicaja vs Joventut, el duelo de la jornada en la ACB",
             "Doncic, listo para el Lakers vs Wolves de Navidad",
+            "Gregor Glas seguirá en el FIATC Girona hasta final de temporada - ACB",
+            "Novedades y parte médico de la Jornada 13 de la Liga Endesa 2026-27 - ACB",
         ):
             self.assertFalse(self.f(titulo), titulo)
 
