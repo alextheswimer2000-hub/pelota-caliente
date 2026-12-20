@@ -185,4 +185,22 @@ class AliasCuatroListasTests(unittest.TestCase):
         self.assertIn("row.provider_club_id&&club.provider_club_id", fuente)
 
 if __name__ == "__main__":
+    unittest.main()class AliasCuatroListasTests(unittest.TestCase):
+    def test_aliases_compartidos_con_clasificaciones(self):
+        import json as _json
+        esperada = dict(sinc.ALIAS_RFEF)
+        self.assertEqual(len(esperada), 34)
+        self.assertEqual(dict(bdf.RFEF_CLUB_ALIASES), esperada)
+        fuente = _leer("clasificaciones.html")
+        match = re.search(r'const ALIAS_RFEF_RAW=(\{.*?\});', fuente)
+        self.assertIsNotNone(match, "clasificaciones debe publicar el mapa de alias")
+        self.assertEqual(_json.loads(match.group(1)), esperada)
+
+    def test_ficha_equipo_resuelve_por_nombre_corto(self):
+        fuente = _leer("equipo.html")
+        self.assertIn("row.club_short_name", fuente)
+        self.assertIn("row.provider_club_id&&club.provider_club_id", fuente)
+
+
+if __name__ == "__main__":
     unittest.main()
