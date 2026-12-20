@@ -1,55 +1,54 @@
 {
-  "ultima_actualizacion": "2026-12-20T07:34:52.342488+00:00",
+  "ultima_actualizacion": "2026-12-20T08:22:14.405383+00:00",
   "total_noticias": 100,
-  "total_con_resumen_propio": 67,
-  "pendientes_de_resumen": 33,
-  "pendientes_resumibles_auto": 26,
+  "total_con_resumen_propio": 71,
+  "pendientes_de_resumen": 29,
+  "pendientes_resumibles_auto": 23,
   "diagnostico_resumenes": {
-    "actualizado": "2026-12-20T07:35:39.649748+00:00",
+    "actualizado": "2026-12-20T08:22:45.001657+00:00",
     "total": 100,
-    "con_resumen_propio": 67,
-    "pendientes_total": 33,
-    "pendientes_resumibles": 26,
+    "con_resumen_propio": 71,
+    "pendientes_total": 29,
+    "pendientes_resumibles": 23,
     "no_resumibles_auto": {
-      "directo_en_vivo": 2,
-      "video_o_galeria": 2,
       "enlace_indirecto": 2,
+      "directo_en_vivo": 2,
+      "video_o_galeria": 1,
       "pagina_de_datos": 1
     },
-    "no_resumibles_total": 7,
-    "cobertura_sobre_resumibles_pct": 72.0,
+    "no_resumibles_total": 6,
+    "cobertura_sobre_resumibles_pct": 75.5,
     "ultima_ejecucion": {
-      "fecha": "2026-12-20T07:35:39.646168+00:00",
-      "revisados": 19,
+      "fecha": "2026-12-20T08:22:44.996946+00:00",
+      "revisados": 17,
       "generados": 10,
       "descartes": {
-        "http_fuente": 5,
-        "sin_texto": 1
+        "http_fuente": 6
       },
-      "en_espera_omitidos": 0,
+      "en_espera_omitidos": 6,
       "segunda_pasada": {
         "revisados": 0,
         "generados": 0
       },
-      "aplazados_segunda_pasada": 3,
+      "aplazados_segunda_pasada": 1,
       "reintentos_espera": {
         "revisados": 0,
         "generados": 0
       },
-      "imagenes_nuevas": 8,
-      "imagenes_revisadas": 8
+      "imagenes_nuevas": 4,
+      "imagenes_revisadas": 2
     },
     "baloncesto_por_competicion": {
       "nba": {
-        "total": 8,
+        "total": 10,
         "con_resumen_propio": 8,
         "con_imagen": 8,
         "enlace_indirecto": 0
       },
       "acb": {
-        "total": 9,
+        "total": 10,
         "con_resumen_propio": 7,
-        "con_imagen": 8,
+        "con_imagen": 9,
         "enlace_indirecto": 0
       },
       "euroliga": {
@@ -67,14 +66,14 @@
     }
   },
   "diagnostico_imagenes": {
-    "actualizado": "2026-12-20T07:35:39.649822+00:00",
+    "actualizado": "2026-12-20T08:22:45.001741+00:00",
     "total": 100,
-    "con_imagen": 90,
-    "sin_imagen": 10
+    "con_imagen": 89,
+    "sin_imagen": 11
   },
   "duplicados_descartados": 11,
   "directos_duplicados_descartados": 1,
-  "casi_identicas_descartadas": 26,
+  "casi_identicas_descartadas": 28,
   "sin_fecha_descartadas": 0,
   "fuentes": [
     {
@@ -94,7 +93,7 @@
     },
     {
       "medio": "Mundo Deportivo",
-      "noticias": 23,
+      "noticias": 24,
       "estado": "Correcto"
     },
     {
@@ -134,7 +133,7 @@
     },
     {
       "medio": "LaLiga · Actualidad internacional",
-      "noticias": 27,
+      "noticias": 26,
       "estado": "Correcto"
     },
     {
@@ -149,7 +148,7 @@
     },
     {
       "medio": "Ligue 1 · Actualidad internacional",
-      "noticias": 11,
+      "noticias": 13,
       "estado": "Correcto"
     },
     {
@@ -199,7 +198,7 @@
     },
     {
       "medio": "ESPN · NBA",
-      "noticias": 7,
+      "noticias": 9,
       "estado": "Correcto"
     },
     {
@@ -244,7 +243,7 @@
     },
     {
       "medio": "ESPN Deportes",
-      "noticias": 22,
+      "noticias": 23,
       "estado": "Correcto"
     },
     {
@@ -279,19 +278,19 @@
     },
     {
       "medio": "Jijantes / Gerard Romero (YouTube)",
-      "noticias": 0,
-      "estado": "Error",
-      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
+      "noticias": 15,
+      "estado": "Correcto"
     }
   ],
-  "incidencias_activas": [
-    {
-      "medio": "Jijantes / Gerard Romero (YouTube)",
-      "estado": "Error",
-      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
-    }
-  ],
+  "incidencias_activas": [],
   "historial_alertas": [
+    {
+      "fecha": "2026-12-20T08:22:13.547086+00:00",
+      "tipo": "recuperacion",
+      "medio": "Jijantes / Gerard Romero (YouTube)",
+      "estado": "Correcto",
+      "detalle": "La fuente vuelve a responder con noticias válidas."
+    },
     {
       "fecha": "2026-12-20T07:34:51.584528+00:00",
       "tipo": "recuperacion",
@@ -609,18 +608,6 @@
     }
   ],
   "enlaces_resueltos_google": {
-    "2d386bd1e9b9308a": "https://www.espn.com/nba/story/_/id/50814303/nuggets-david-adelman-feels-sting-trading-away-aaron-gordon",
-    "62c005713841bd74": "https://as.com/baloncesto/euroliga/el-real-madrid-rompe-la-disciplina-f202612-n/",
-    "cc8ed8b36f38296b": "https://www.eurohoops.net/es/euroleague-es/2049742/la-euroliga-confirma-el-formato-de-24-equipos-para-la-temporada-2027-28/",
-    "4e2dc5b0099765e9": "https://www.eurohoops.net/es/euroleague-es/2049574/max-shulga-saldra-cedido-del-real-madrid-rumbo-a-tenerife/",
-    "cbcc10bcdc875f33": "https://as.com/baloncesto/euroliga/pedro-martinez-confirma-la-salida-de-shulga-es-lo-mejor-f202612-n/",
-    "b9020b7cfccd642c": "https://www.tufutbolero.com/novedades/bein-sports-y-la-ligue-1-los-clubes-cobraran-menos-de-lo-anu-2a75f1",
-    "114954c42f1209a7": "https://m.dongqiudi.com/es/standings/12",
-    "bc802c26142b57c5": "https://www.beinsports.com/es-us/football/ligue-1/articles/-cu%C3%A1ndo-regresar%C3%A1-la-ligue-1-tras-el-par%C3%B3n-invernal-2026-12-15",
-    "9f7ad0484dffad60": "https://m.dongqiudi.com/es/news/421635",
-    "c6ddb200d7112785": "https://www.espn.com/nba/story/_/id/50812002/sources-nba-proposes-part-expansion-draft-structure",
-    "fa05596f7f79f1b7": "https://www.marca.com/baloncesto/nba/2026/12/15/cooper-flagg-mejor-adolescente-visto-nba-doncic-lebron-james-video.html",
-    "2093a0bdd1d3df65": "https://www.marca.com/baloncesto/nba/2026/12/15/lakers-esquivan-colapso-doncic-gracias-kobe-paleto.html",
     "d78af50d42773222": "https://www.marca.com/baloncesto/nba/2026/12/15/pizarra-ganadora-espanola-nba-jordi-fernandez-dibuja-canaston-sobre-bocina-randle.html",
     "bf53cabc60aaa599": "https://www.eurohoops.net/es/euroleague-es/2049400/dain-dainja-deja-la-g-league-y-apunta-al-barca/",
     "4b6750303be9ba1a": "https://as.com/baloncesto/euroliga/gigantes-con-pies-de-barro-f202612-n/",
@@ -1108,12 +1095,122 @@
     "b7e88ff061f7da02": "https://www.telemundo51.com/deportes/partidos-futbol-bundesliga-liga-premier-serie-a-telemundo/2861011/",
     "e5db5fb0343579dd": "https://m.dongqiudi.com/es/news/423306",
     "f131cb3d22595708": "https://www.sport.es/es/noticias/mercado-fichajes/mercado-fichajes-hoy-directo-ultima-137680810",
-    "4915d847f29e3a53": "https://www.sport.es/es/galerias/comunicacion/20261220/portadas-periodicos-deportivos-hoy-domingo-137680778"
+    "4915d847f29e3a53": "https://www.sport.es/es/galerias/comunicacion/20261220/portadas-periodicos-deportivos-hoy-domingo-137680778",
+    "35a041d6e7b66505": "https://as.com/baloncesto/nba/flagg-es-el-futuro-f202612-n/",
+    "c21161bd70355d82": "https://as.com/baloncesto/acb/bilbao-barcelona-horario-tv-y-donde-ver-la-acb-2026-27-f202612-n/",
+    "5a9609b3bf9f0dda": "https://www.marca.com/baloncesto/nba/2026/12/20/flagg-mete-48-puntazos-despide-adolescencia-altura-lebron.html",
+    "dcf8bccec2dae084": "https://as.com/baloncesto/nba/el-escandalo-de-trent-y-los-bucks-acaba-con-sancion-de-la-nba-f202612-n/",
+    "35858e560ab27aba": "https://www.mundodeportivo.com/baloncesto/nba/20261220/1004265166/nba-impone-severo-castigo-milwaukee-bucks-saltarse-normas.html",
+    "5eb00c727abf1565": "https://www.mundodeportivo.com/baloncesto/acb/20261220/1004265077/situacion-limite-barca.html",
+    "e1656c914551a46f": "https://www.beinsports.com/es-us/football/uefa-europa-league/articles/-doble-golpe-al-olympique-de-marsella-la-uefa-impone-un-duro-castigo-al-club-franc%C3%A9s-2026-12-18",
+    "810f75ea71d3cf2a": "https://www.beinsports.com/es-us/football/ligue-1/articles/ligue-1-olympique-de-marsella-y-lyon-reciben-sanciones-con-consecuencias-muy-diferentes-2026-12-17",
+    "5bbc60b3b534e037": "https://www.beinsports.com/es-us/football/ligue-1/articles/est%C3%A9ban-lepaul-el-goleador-de-la-ligue-1-que-solo-tiene-por-delante-a-erling-haaland-y-kylian-mbapp%C3%A9-en-un-registro-europeo-2026-12-17",
+    "4fa2f0a39fbfe9d9": "https://www.dazn.com/es-ES/news/futbol/cuantas-ligue-1-tiene-psg/zi67qe8yvfb51acqt67i2smh0",
+    "a4fa19a3b28823f0": "https://onefootball.com/es/video/ligue-1-lyon-1-2-marseille-43956179",
+    "0edd3a7388acab59": "https://onefootball.com/es/video/ligue-1-fc-lorient-2-0-lille-43954478"
   },
   "intentos_resolucion_google": {
     "bf67a4bcaaba59f6": "2026-12-20T00:02:17.917900+00:00"
   },
   "noticias": [
+    {
+      "titulo": "Joan Garcia quiere jugar el derbi: los precedentes que invitan al optimismo",
+      "medio": "SPORT",
+      "enlace": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOWV8zMmlINkxCcGhlbXhCWUFvazJzQkFSbFJxZmx2S0NNRUxpcm8tNnhlWi1sOEtwRGZQQ2pNYllTUmFFNmptU0hJcnNmYi1BMWtaMXgtZ1RvbFRGQnVOSzdtUHdsM3VpdTd2S1JOQ1lXcmUzM04tREdmMkJPS3FaSV83ZWRiUdIBhgFBVV95cUxPT1VtSzFJd3pQdnRBTHRmcy0ydzlnVUs3TTNYM3RYNXdfMmMyVmxJT2dQQTdRZmlVOHlTVnZDb0JXTnZlNjFEM0paeU1waGhNODNBWlpLa2FvQjRBT3Jlc2dHb3lNTjh3ektpaktyeHA3RmhhOWRnempycHR6NENxd1ZNQU9Hdw?oc=5",
+      "fecha": "2026-12-20T08:11:13+00:00",
+      "competicion": "general",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia"
+    },
+    {
+      "titulo": "Flagg es el futuro",
+      "medio": "Diario AS",
+      "enlace": "https://as.com/baloncesto/nba/flagg-es-el-futuro-f202612-n/",
+      "fecha": "2026-12-20T08:08:29+00:00",
+      "competicion": "nba",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia"
+    },
+    {
+      "titulo": "Bruno Fernandes: \"Mi mujer Ana me ha acompañado desde que teníamos 16 años. Yo no ganaba dinero como futbolista, y ella tenía un…",
+      "medio": "SPORT",
+      "enlace": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPSnYwdVJhLXlpMXVDRVQwcXp6ZHpFSGlST1B6NFFGUEwzS05uWFhMbWVqYnRFUDVveHpiMzZILXRQOVd4SmVPclVCcndyNm9MZFQ5VmhuWmxRTUl3S2ZuM0VMbXlSTUZnQjBnUkJkbjFETy1lVDNCdVFiczVMVjBEN1NiaFB5YmVFclRLYzZxNNIBjwFBVV95cUxOeVh3Tk01Z2VKLWF2VnVGekZTeHBGdW05S1lMaVlqaFczQVM2Q0pnU0NteGlEeVVGWmhwejlwTGt2b3czOW9aNGxFN2JSZUoweXk4TzFlTWFRWUQ2NTQ2dDNhQzdXZjVpNlBHYVBETmZGbU5CeEhBX0pzaERnbEFIdVlRQmRNUWNPa1g2VzRxQQ?oc=5",
+      "fecha": "2026-12-20T08:00:50+00:00",
+      "competicion": "general",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia"
+    },
+    {
+      "titulo": "Joan García y Livakovic, protagonistas inesperados",
+      "medio": "AS",
+      "enlace": "https://as.com/futbol/primera/joan-garcia-y-livakovic-protagonistas-inesperados-f202612-n/",
+      "fecha": "2026-12-20T07:59:19+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://img.asmedia.epimg.net/resizer/v2/PFRKMNDKLZK6TPWSWQTUMNDUP4.jpg?auth=839ea1fc72eaf56a456249d8e54da1fddd34bd7473551b58d62508f6e7f4df90"
+    },
+    {
+      "titulo": "El Cuti recupera el vuelo",
+      "medio": "AS",
+      "enlace": "https://as.com/futbol/primera/el-cuti-recupera-el-vuelo-f202612-n/",
+      "fecha": "2026-12-20T07:58:35+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://img.asmedia.epimg.net/resizer/v2/X2KWVHUBWNONRFD337KUFEVD6I.jpg?auth=d3f72e7e052cbfb4c46bbdd2318a09e567b38b2bb140d16ba36a25321fcf5f3a"
+    },
+    {
+      "titulo": "Joan García quiere jugar el derbi con una máscara transparente",
+      "medio": "AS",
+      "enlace": "https://as.com/futbol/joan-garcia-quiere-jugar-el-derbi-con-una-mascara-transparente-f202612-n/",
+      "fecha": "2026-12-20T07:54:35+00:00",
+      "competicion": "general",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://img.asmedia.epimg.net/resizer/v2/CFZZSX5XPNFMZJ6B6ROAD63E2A.jpg?auth=01684c5b8bab569c899d4712027e46f7870c82bea4dc6034d0f0a9883a9d1a23"
+    },
+    {
+      "titulo": "Bilbao - Barcelona: horario, TV y dónde ver la ACB 2026-27",
+      "medio": "Diario AS",
+      "enlace": "https://as.com/baloncesto/acb/bilbao-barcelona-horario-tv-y-donde-ver-la-acb-2026-27-f202612-n/",
+      "fecha": "2026-12-20T07:49:16+00:00",
+      "competicion": "acb",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "imagen": "https://img.asmedia.epimg.net/resizer/v2/DJLZ7NJXKNNJBNIB4LY3SMOJ4Y.jpg?auth=45f055c44ea5f2ef3e22e0c9e222e97377ca903ee1b049aaff025152e2ff3f9e&width=1472&height=828&focal=3051%2C623"
+    },
+    {
+      "titulo": "El Europa estudia implantar unas gradas supletorias para recibir al Real Madrid en el Nou Sardenya",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/real-madrid/20261220/1004265168/europa-estudia-implantar-gradas-supletorias-recibir-real-madrid-nou-sardenya.html",
+      "fecha": "2026-12-20T07:48:32+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/20/6b2787f9dbd64.jpeg",
+      "resumen_propio": "El CE Europa estudia instalar gradas supletorias para aumentar su capacidad hasta los 4.500 espectadores y atender la demanda de entradas para el partido contra el Real Madrid, según su presidente, Héctor Ibar."
+    },
+    {
+      "titulo": "Flagg mete 48 puntazos y se despide de la adolescencia a la altura de LeBron",
+      "medio": "MARCA",
+      "enlace": "https://www.marca.com/baloncesto/nba/2026/12/20/flagg-mete-48-puntazos-despide-adolescencia-altura-lebron.html",
+      "fecha": "2026-12-20T07:44:27+00:00",
+      "competicion": "nba",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/20/6b277fc01f8ab.jpeg",
+      "resumen_propio": "Cooper Flagg anotó 48 puntos y repartió 8 asistencias en la victoria de los Mavericks sobre los Bulls, cerrando su adolescencia con un registro que iguala al de un joven LeBron James."
+    },
+    {
+      "titulo": "El escándalo de Trent y los Bucks acaba con sanción de la NBA",
+      "medio": "Diario AS",
+      "enlace": "https://as.com/baloncesto/nba/el-escandalo-de-trent-y-los-bucks-acaba-con-sancion-de-la-nba-f202612-n/",
+      "fecha": "2026-12-20T07:28:50+00:00",
+      "competicion": "nba",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia"
+    },
     {
       "titulo": "Cafú a Endrick: “Si hubiera un club como el Milan...”",
       "medio": "AS",
@@ -1122,7 +1219,7 @@
       "competicion": "laliga",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "imagen": "https://img.asmedia.epimg.net/resizer/v2/QPOLAAEELVDYFDDBWVBMIMEJPQ.jpg?auth=ea2058e176e9b11af3ae44b597b3430948197406d816f1017b8e3e3b4d6ede7d",
+      "imagen": "https://vdmedia.as.com/mcv/diarioas/multimedia/20261219/1251380_094532_still.0000001.jpg",
       "resumen_propio": "El exjugador Cafú respalda a Endrick y sugiere que el delantero podría irse al Milan si encuentra una oferta similar a la que tuvo en su día en la Roma."
     },
     {
@@ -1133,15 +1230,6 @@
       "competicion": "fichajes",
       "deporte": "futbol",
       "tipo_contenido": "mercado_fichajes"
-    },
-    {
-      "titulo": "Las portadas de los periódicos deportivos de hoy, domingo 20 de diciembre: Sport, Marca, As y Mundo Deportivo",
-      "medio": "SPORT",
-      "enlace": "https://www.sport.es/es/galerias/comunicacion/20261220/portadas-periodicos-deportivos-hoy-domingo-137680778",
-      "fecha": "2026-12-20T07:17:52+00:00",
-      "competicion": "general",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia"
     },
     {
       "titulo": "Los Lakers ganan sin Doncic y Cooper Flagg sigue a lo suyo y anota 48 puntos a los Bulls",
@@ -1172,7 +1260,18 @@
       "competicion": "laliga",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "imagen": "https://img.asmedia.epimg.net/resizer/v2/34S7ZFDAKNJ45HCDWWUD2UZCAM.jpg?auth=37c8e75de818c0c52ebaeaeefc7af087238d5c2eb8f4bdf43a977c0942597a4f"
+      "imagen": "https://vdmedia.as.com/mcv/diarioas/multimedia/20261216/1250444_215351_still.0000001.jpg"
+    },
+    {
+      "titulo": "La NBA impone un severo castigo a los Milwaukee Bucks por saltarse las normas",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/baloncesto/nba/20261220/1004265166/nba-impone-severo-castigo-milwaukee-bucks-saltarse-normas.html",
+      "fecha": "2026-12-20T07:05:39+00:00",
+      "competicion": "nba",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/11/12/6af59e992d53d.png",
+      "resumen_propio": "La NBA ha sancionado severamente a los Milwaukee Bucks por saltarse las normas salariales al firmar un contrato ilegal a Gary Trent Jr. La franquicia pierde las elecciones de primera ronda del Draft de 2031 y 2032, además de ser multada con 15 millones de dólares y ver suspendido a su general manager, Jon Horst."
     },
     {
       "titulo": "Ni la baja de Doncic, ni el calendario, ni Jokic detienen a los Lakers",
@@ -1184,15 +1283,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/20/6b27756618504.jpeg",
       "resumen_propio": "Los Lakers vencieron a los Nuggets en Denver sin Luka Doncic, liderados por Austin Reaves con 27 puntos, en un cuarto triunfo consecutivo."
-    },
-    {
-      "titulo": "Algo se ha roto en el Girona",
-      "medio": "SPORT",
-      "enlace": "https://news.google.com/rss/articles/CBMibkFVX3lxTFAyYnVWWDRySEIxVWpITDRNVkNvd2ZKOHFmVmhGV0tVeGZzV2djdzhWRW1fZUoyS2RCYkVZQmszcUgzYXZyM3NqU01XNHhkMnVMOWt3WW50dFR0UmxoUmM0TDlLNmp1UWFJMHBKRzVB0gFuQVVfeXFMTUI0dEY3VFdCZTRtdU96V3d1bjlMZ2FvaHVVU3lTRzZfVHRvSGxFc1ZpazRwTFRvLTIweEJ6b3Ita3NFN2JmOHBtSHdjS0FTb2Zad0M0anpkNS1sY0VwU1VrcXMzaTVOV2p3V2RtZmc?oc=5",
-      "fecha": "2026-12-20T07:01:11+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia"
     },
     {
       "titulo": "El Betis acostumbra a perder ante el Athletic en San Mamés",
@@ -1215,15 +1305,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/08/12/6a7cd62b25005.jpeg",
       "resumen_propio": "El Real Madrid cerrará el año visitando al Deportivo de la Coruña tras nueve años de ausencia en Primera División, mientras que el equipo gallego, dirigido por Antonio Hidalgo, cerrará su regreso a la máxima categoría enfrentándose a los blancos."
-    },
-    {
-      "titulo": "LaLiga EA Sports 2026-2027: calendario, horario y partidos de la jornada 17",
-      "medio": "La Vanguardia",
-      "enlace": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOcjZZajhhRC1HZ1RTOGxBeG9LdHF6NUxxbER6VHhLUWJOUklaWUl0a3dhVUwtSTBGZEtiUURwVjJVX0dNU21SZTBKbDROa0tLeDg4UzhtMlhaVGkxell2M3haTjZvU0ZMUVFZbXByZGpGZW14R2lPQ1RGRlJHV3QtS3U2Sml5bkJIU1F0LXhIODVJLVJ3bXpvU1U0bXdsRk83V2JWN1RxcGxkdTIwTnFVUjFlaUpHWW5DQ0ZHeTM2Z01TbGlQcHhLV0VsTTB4emlFVEo5WHNKRdIB3AFBVV95cUxPN28xcWx3T2ZPSTF1eFhjcjNzTzNxYmk2eXpNTGl2ZXYwd0pTS0RUTTNIZmlJTEpnZVVyNGYwSi14N0pMLWZmdlhXbXlTNVdmTWxGMG5UOU5XY1ZMY0ZBbUJyYlZablVPMnFtVUczVkNETmVwaUhhc3dxTGMtV2pzTGFrcG9ZRFhSVW5qdzZhb0E3MXVXWVdyMnBmMFI3RDB6dFdZU0x2Uk5jeHNaelFkYkFwd1Q2eU1hRl82ZXZHMm9veXpQVE81WUEtWExoelB1VXlESjVOcndBck5Y?oc=5",
-      "fecha": "2026-12-20T06:30:00+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia"
     },
     {
       "titulo": "Amatucci: “Bellingham lo tiene todo, es de los jugadores más completos del mundo”",
@@ -1283,7 +1364,8 @@
       "competicion": "laliga",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2026/12/19/6b2676009d4a0.r_d.1300-823-0.jpeg"
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2026/12/19/6b2676009d4a0.r_d.1300-823-0.jpeg",
+      "resumen_propio": "El Atlético de Madrid necesita ganar al Celta para no alejarse más del Barcelona, que ya le aventaja en 13 puntos, según lamentó Diego Pablo Simeone."
     },
     {
       "titulo": "Las dudas de Madrid con el Mundial 2030",
@@ -1296,6 +1378,17 @@
       "imagen": "https://vdmedia.as.com/mcv/diarioas/multimedia/20261219/1251489_210835_still.0000001.jpg"
     },
     {
+      "titulo": "Situación límite en el Barça: Miribilla exige un cambio de chip",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/baloncesto/acb/20261220/1004265077/situacion-limite-barca.html",
+      "fecha": "2026-12-20T06:00:00+00:00",
+      "competicion": "acb",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2026/12/06/6b15bec4cec1e.r_d.1662-836-4466.jpeg",
+      "resumen_propio": "El Surne Bilbao Basket examina al Barça, que busca una reacción inmediata tras la derrota en el Palau ante la Virtus Bolonia, en un partido clave para evitar una crisis en la Euroliga."
+    },
+    {
       "titulo": "'Enamorados' de Sarabia y enchufados para afrontar el derbi",
       "medio": "Mundo Deportivo",
       "enlace": "https://www.mundodeportivo.com/futbol/rcd-espanyol/20261220/1004265093/enamorados-sarabia-enchufados-afrontar-derbi.html",
@@ -1303,7 +1396,8 @@
       "competicion": "laliga",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/19/6b26f4530827b.png"
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/19/6b26f4530827b.png",
+      "resumen_propio": "El entrenador vizcaíno Eder ha logrado que el vestuario esté enchufado tras el triunfo en Mestalla, según reconoció el goleador Roberto. El equipo suma seis partidos invicto y se prepara para el derbi ante el Barça."
     },
     {
       "titulo": "El Athletic tiene la flecha hacia arriba: cuatro victorias y dos empates en seis partidos",
@@ -1357,7 +1451,8 @@
       "competicion": "laliga",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2025/10/05/68e2dadd23483.r_d.1474-1455-0.jpeg"
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2025/10/05/68e2dadd23483.r_d.1474-1455-0.jpeg",
+      "resumen_propio": "Simeone busca hoy romper una racha histórica en Balaídos, ya que el Atlético de Madrid no pierde en Vigo desde septiembre de 2018."
     },
     {
       "titulo": "El Málaga busca una reacción en Vallecas en el debut de Paco López",
@@ -1367,7 +1462,8 @@
       "competicion": "general",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/19/6b26c6b96a2a8.jpeg"
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/19/6b26c6b96a2a8.jpeg",
+      "resumen_propio": "El Málaga, colista y dirigido por Paco López, busca su primera victoria en LaLiga en Vallecas para recuperar la confianza de una plantilla hundida. Por su parte, el Rayo Vallecano, a cinco puntos del descenso, necesita cerrar el año con victorias tras dos derrotas consecutivas."
     },
     {
       "titulo": "El Andorra busca cerrar el año con una victoria de récord",
@@ -1377,7 +1473,8 @@
       "competicion": "general",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/09/6b19d681dce8d.jpeg"
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/09/6b19d681dce8d.jpeg",
+      "resumen_propio": "El Andorra, de Carles Manso, recibe al Cádiz con la oportunidad de igualar su mejor racha de victorias y alejarse de la zona de descenso."
     },
     {
       "titulo": "Este es el once probable del Real Madrid ante el Deportivo de la Coruña",
@@ -1387,7 +1484,8 @@
       "competicion": "laliga",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/13/6b1f18f112840.jpeg"
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/13/6b1f18f112840.jpeg",
+      "resumen_propio": "José Mourinho podría alinear a Courtois, Rüdiger, Konaté y Valverde en la defensa, mientras que Tchouaméni podría ocupar el doble pivote junto a Bernardo Silva. En el ataque, se espera que Arda Güler y Yan Diomande ocupen las bandas, con Bellingham y Mbappé como titulares."
     },
     {
       "titulo": "El Alavés mira a Europa y el Elche, tras anunciar a Coudet como nuevo técnico, a la permanencia",
@@ -1635,36 +1733,6 @@
       "imagen": "https://img.asmedia.epimg.net/resizer/v2/IDFPQKLL7VO6BH76NFPSHQ4WSM.jpg?auth=9d8311388155870a76d0231b9b4d59180151f47259ab3a0ccc6b61cddf63c477"
     },
     {
-      "titulo": "Coudet pone el morbo en Mendizorroza desde la distancia",
-      "medio": "AS",
-      "enlace": "https://as.com/futbol/coudet-pone-el-morbo-en-mendizorroza-desde-la-distancia-f202612-n/",
-      "fecha": "2026-12-20T00:03:56+00:00",
-      "competicion": "general",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://img.asmedia.epimg.net/resizer/v2/WCLOVWJFK5NQ7GKHJSVRMS4KGA.jpg?auth=f3717c664a83be964fc8b71c5a0f3e8a7588bcc6ed8ea8d26f4210a32b1163af"
-    },
-    {
-      "titulo": "Rayo y Málaga, dos aficiones sacudidas por el desencanto institucional",
-      "medio": "AS",
-      "enlace": "https://as.com/futbol/rayo-y-malaga-dos-aficiones-sacudidas-por-el-desencanto-institucional-f202612-n/",
-      "fecha": "2026-12-20T00:02:28+00:00",
-      "competicion": "general",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://img.asmedia.epimg.net/resizer/v2/RVQ5VGKSZZBZHLBGQRDD4WU3UE.jpg?auth=9872b80e75cbc2013a115697c9f11c9f57824da6f57d0145df71e071ddef4ea3"
-    },
-    {
-      "titulo": "Mestalla: dos Copas, infinidad de grescas y dos felices Nocheviejas",
-      "medio": "AS",
-      "enlace": "https://as.com/futbol/primera/mestalla-dos-copas-infinidad-de-grescas-y-dos-felices-nocheviejas-f202612-n/",
-      "fecha": "2026-12-20T00:01:25+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://img.asmedia.epimg.net/resizer/v2/IB5NQ2FVWNI4PPT35RGQWJU2EA.jpg?auth=79ee423d3ef6b5e88a0b43ada745b78bedb5d0c99ee79ddbdf854608de15c48f"
-    },
-    {
       "titulo": "El gesto de Gerard Martín con Flick tras ser expulsado",
       "medio": "Mundo Deportivo",
       "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261220/1004265155/gesto-gerard-martin-flick-expulsado.html",
@@ -1837,17 +1905,6 @@
       "resumen_propio": "El Milan empató 1-1 con el Como en San Siro gracias a un gol de Nico Paz en el 62', mientras que el defensa español Mario Gila tuvo que abandonar el campo tras sufrir una lesión en la rodilla izquierda."
     },
     {
-      "titulo": "Coudet, nuevo entrenador del Elche",
-      "medio": "AS",
-      "enlace": "https://as.com/futbol/primera/coudet-nuevo-entrenador-del-elche-f202612-n/",
-      "fecha": "2026-12-19T20:36:57+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://img.asmedia.epimg.net/resizer/v2/SZQF5QKEPZLW3OXI4DQCKF2X4I.jpg?auth=1757793ae8074b0c5c9a554964aa96405aabe23383b883bc85726198ef4dbfc5",
-      "resumen_propio": "Eduardo Coudet es el nuevo entrenador del Elche y firma hasta junio de 2028, con opción a una temporada más según objetivos. El argentino, ex de Celta y Alavés, llega para sacar al equipo de la zona de descenso tras la destitución de Martín Anselmi."
-    },
-    {
       "titulo": "La sangría no acaba en los Thunder",
       "medio": "Diario AS",
       "enlace": "https://as.com/baloncesto/nba/la-sangria-no-acaba-en-los-thunder-f202612-n/",
@@ -1868,17 +1925,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/19/6b26ca480bc68.jpeg",
       "resumen_propio": "El base canadiense Dylan Ennis, con 26 puntos y 6 triples, lideró al UCAM Murcia a una victoria por 104-80 sobre el San Pablo Burgos que le acerca a la Copa del Rey."
-    },
-    {
-      "titulo": "Mikautadze se apunta a Europa",
-      "medio": "AS",
-      "enlace": "https://as.com/futbol/mikautadze-se-apunta-a-europa-f202612-n/",
-      "fecha": "2026-12-19T19:44:26+00:00",
-      "competicion": "general",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://img.asmedia.epimg.net/resizer/v2/KE4HX36PMNLHVLBYTFSDUNGWP4.jpg?auth=9a73eb2d6006f3d927976f3dafe16683207ed9aa43755ddb880a36d8f8e1ba46",
-      "resumen_propio": "Georges Mikautadze decidió el triunfo del Villarreal en El Sadar (1-3) con dos goles en cuatro minutos antes del descanso. El Submarino remontó el tanto inicial de Aimar Oroz, suma cuatro victorias seguidas en Liga y se mantiene sexto, en puestos europeos."
     },
     {
       "titulo": "TODOS LOS GOLES: Liverpool vs Tottenham Hotspur | Premier League",
@@ -1930,17 +1976,6 @@
       "competicion": "deportes",
       "deporte": "futbol-americano",
       "tipo_contenido": "noticia"
-    },
-    {
-      "titulo": "Haaland siempre muerde",
-      "medio": "AS",
-      "enlace": "https://as.com/futbol/internacional/haaland-siempre-muerde-f202612-n/",
-      "fecha": "2026-12-19T17:31:52+00:00",
-      "competicion": "internacional",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://vdmedia.as.com/mcv/diarioas/multimedia/20261219/1251450_173545_still.0000001.jpg",
-      "resumen_propio": "El Manchester City venció al Hull City con dos goles de Haaland, que se convirtió en el 26º rival que marca en la Premier League."
     },
     {
       "titulo": "Scariolo, hasta 2030 en el Hapoel",
@@ -2009,17 +2044,6 @@
       "resumen_propio": "El finlandés Mikael Jantunen, que regresó tras una lesión de fascia plantar, asegura que se siente bien y que está recuperando el ritmo para el Real Madrid."
     },
     {
-      "titulo": "Un necesitado Andorra se enfrenta al mejor Baskonia de la temporada",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/baloncesto/acb/20261219/1004264958/necesitado-andorra-enfrenta-mejor-baskonia-temporada.html",
-      "fecha": "2026-12-19T14:51:55+00:00",
-      "competicion": "acb",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2026/12/19/6b2699451e473.r_d.1501-988-4001.jpeg",
-      "resumen_propio": "El Morabanc Andorra, colista con ocho derrotas seguidas, recibirá al Baskonia, líder en tiros libres y triples, en busca de su segunda victoria. Zacharie Perrin estará lesionado y Velimir Perasovic recuperará a Kenneth Faried."
-    },
-    {
       "titulo": "Nikola Jovic, tras renovar por 62 millones con los Miami Heat: \"Después de firmar, fueron los dos o tres meses más duros de mi…",
       "medio": "Mundo Deportivo",
       "enlace": "https://www.mundodeportivo.com/baloncesto/nba/20261219/1004264925/nikola-jovic-renovar-62-millones-miami-heat-firmar-dos-tres-meses-duros-mi-vida-me-sentia-completamente-vacio.html",
@@ -2031,28 +2055,6 @@
       "resumen_propio": "El alero Nikola Jovic renovó con los Miami Heat por 62 millones en cuatro temporadas y confesó que los dos o tres meses posteriores a la firma fueron los más duros de su vida, sintiéndose \"completamente vacío\"."
     },
     {
-      "titulo": "El español Baba Miller muestra sus muelles ante los Miami Heat: el de Palma sigue creciendo",
-      "medio": "MARCA",
-      "enlace": "https://www.marca.com/baloncesto/nba/2026/12/19/espanol-baba-miller-muestra-muelles-miami-heat-palma-sigue-crecien-video.html",
-      "fecha": "2026-12-19T11:09:35+00:00",
-      "competicion": "nba",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/19/1h9cHA9NzwTk.jpeg",
-      "resumen_propio": "El jugador de los Miami Heat Baba Miller, natural de Palma, ha disputado 31 minutos en la NBA y ha anotado siete puntos, cinco rebotes y tres asistencias."
-    },
-    {
-      "titulo": "La locura de Doncic: 84 puntos en apenas 48 horas",
-      "medio": "MARCA",
-      "enlace": "https://www.marca.com/baloncesto/nba/2026/12/19/locura-doncic-84-puntos-apenas-48-horas-video.html",
-      "fecha": "2026-12-19T11:02:45+00:00",
-      "competicion": "nba",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/19/hwhIE1h9cDjzx_Zq4.jpeg",
-      "resumen_propio": "El esloveno de los Lakers, Luka Doncic, ha firmado dos exhibiciones consecutivas ante los Timberwolves con 42 puntos en cada partido."
-    },
-    {
       "titulo": "La Lazio derrotó al Frosinone por 6-2, ampliando su ventaja sobre el Inter en lo más alto de la Serie A.",
       "medio": "Vietnam.vn",
       "enlace": "https://www.vietnam.vn/es/lazio-thang-frosinone-6-2-noi-rong-cach-biet-voi-inter-tren-dinh-serie-a",
@@ -2060,8 +2062,8 @@
       "competicion": "seriea",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "resumen_propio": "La Lazio venció al Frosinone por 6-2 y se mantiene invicta en la Serie A, manteniendo una ventaja de cinco puntos sobre el Inter antes de enfrentarse en la Supercopa de Italia.",
-      "imagen": "https://vstatic.vietnam.vn/vietnam/resource/IMAGE/2026/12/19/1797659629669_frosinone-calcio-v-ss-lazio-seri-4-1024x683-17976586193381540239295-72-0-608-1024-crop-17976586487051823361373.png"
+      "imagen": "https://vstatic.vietnam.vn/vietnam/resource/IMAGE/2026/12/19/1797659629669_frosinone-calcio-v-ss-lazio-seri-4-1024x683-17976586193381540239295-72-0-608-1024-crop-17976586487051823361373.png",
+      "resumen_propio": "La Lazio venció al Frosinone por 6-2 y se mantiene invicta en la Serie A, manteniendo una ventaja de cinco puntos sobre el Inter antes de enfrentarse en la Supercopa de Italia."
     },
     {
       "titulo": "Serie A de Italia: Lautaro asistió para la goleada de Inter a Lecce",
