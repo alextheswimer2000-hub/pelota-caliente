@@ -53,7 +53,7 @@ async function init(){
   if(user){
    const {data:profile,error:profileError}=await db.from("profiles").select("favorite_team_id,favorite_team_ids").eq("id",user.id).maybeSingle();
    if(profileError)throw profileError;
-   favoriteIds=Array.isArray(profile?.favorite_team_ids)?profile.favorite_team_ids:(profile?.favorite_team_id?[profile.favorite_team_id]:[]);
+   favoriteIds=Array.isArray(profile?.favorite_team_ids)&&profile.favorite_team_ids.length?profile.favorite_team_ids:(profile?.favorite_team_id?[profile.favorite_team_id]:[]);
    /* La cuenta autenticada manda: no importar favoritos locales que podrían ser de otra sesión. */
    localStorage.setItem(localKey,JSON.stringify(favoriteIds));
    if(favoriteIds.length)localStorage.setItem(legacyKey,favoriteIds[0]);else localStorage.removeItem(legacyKey);
