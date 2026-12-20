@@ -19,7 +19,7 @@ class BasketArenaBalanceSyncTests(unittest.TestCase):
 
     def test_service_worker_cache_version_is_bumped(self):
         source = (ROOT / "sw.js").read_text(encoding="utf-8")
-        match = re.search(r'const CACHE_NAME = "pelota-caliente-v(\\d+)";', source)
+        match = re.search(r'const CACHE_NAME = "pelota-caliente-v(\d+)";', source)
         self.assertIsNotNone(match, "service worker debe declarar versión de caché")
         self.assertGreaterEqual(int(match.group(1)), 95)
 
