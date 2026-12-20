@@ -1767,7 +1767,7 @@ async function simulateOtherMatchesInRound(userFixture,updateClub){
      const {error:playerError}=await db.from("career_save_players").update({development}).eq("id",player.id).eq("save_id",currentCareer.save.id);
      if(playerError){
       const {data:latest}=await db.from("career_save_players").select("development").eq("id",player.id).eq("save_id",currentCareer.save.id).maybeSingle();
-      if(!latest?.development?.careerMatchIds?.includes(fixture.id))throw new Error("No se pudieron guardar las estadísticas de "+player.player_name+": "+playerError.message);
+      if(!latest?.development?.careerMatchIds?.includes(fixture.id))throw new Error("No se pudieron guardar las estadísticas de "+player.player_name+": "+playerFailure.message);
       player.development=latest.development;
      }else player.development=development;
     }));
@@ -2288,7 +2288,7 @@ async function renewPlayerContract(playerId){
  if(!Number.isInteger(years)||years<1||years>5){alert("El contrato debe durar entre 1 y 5 años.");return;}
  const until=careerDatePlusYears(currentCareer.save.game_date,years);
  const {error:playerError}=await db.from("career_save_players").update({weekly_wage:wage,contract_until:until}).eq("id",player.id).eq("save_id",currentCareer.save.id);
- if(playerError){alert("No se pudo renovar el contrato: "+playerError.message);return;}
+ if(playerError){alert("No se pudo renovar el contrato: "+playerFailure.message);return;}
  const nextBudget=available-wage;
  const {error:clubError}=await db.from("career_save_clubs").update({wage_budget:nextBudget}).eq("id",club.id).eq("save_id",currentCareer.save.id);
  if(clubError){
@@ -2370,14 +2370,14 @@ async function makeTransferOffer(playerId){
  if(buyerError||!buyerUpdated){
   const buyerFailure=buyerError||new Error("No se encontró el club comprador dentro de esta partida.");
   const offerError=await markOfferPending("pending_buyer_budget_update");
-  alert("El club aceptó, pero no se ha completado el fichaje porque no se pudo actualizar el presupuesto comprador: "+buyerError.message+(offerError?" Además, no se pudo actualizar el estado de la oferta.":""));return;
+  alert("El club aceptó, pero no se ha completado el fichaje porque no se pudo actualizar el presupuesto comprador: "+buyerFailure.message+(offerError?" Además, no se pudo actualizar el estado de la oferta.":""));return;
  }
  const {data:sellerUpdated,error:sellerError}=await db.from("career_save_clubs").update(sellerAfter).eq("id",sellingClub.id).eq("save_id",saveId).select("id").maybeSingle();
  if(sellerError||!sellerUpdated){
   const sellerFailure=sellerError||new Error("No se encontró el club vendedor dentro de esta partida.");
   const rollback=await db.from("career_save_clubs").update(buyerBefore).eq("id",buyer.id).eq("save_id",saveId);
   const offerError=await markOfferPending("pending_seller_budget_update");
-  alert("No se ha completado el fichaje porque falló el presupuesto vendedor: "+sellerError.message+(rollback.error?" No se pudo revertir el presupuesto comprador; requiere revisión.":" El presupuesto comprador se ha restaurado.")+(offerError?" No se pudo actualizar el estado de la oferta.":""));return;
+  alert("No se ha completado el fichaje porque falló el presupuesto vendedor: "+sellerFailure.message+(rollback.error?" No se pudo revertir el presupuesto comprador; requiere revisión.":" El presupuesto comprador se ha restaurado.")+(offerError?" No se pudo actualizar el estado de la oferta.":""));return;
  }
  const {data:playerUpdated,error:playerError}=await db.from("career_save_players").update({club_id:buyer.id,weekly_wage:weeklyWage,contract_until:contractUntil.toISOString().slice(0,10)}).eq("id",player.id).eq("save_id",saveId).select("id").maybeSingle();
  if(playerError||!playerUpdated){
@@ -2388,7 +2388,7 @@ async function makeTransferOffer(playerId){
    markOfferPending("pending_player_update")
   ]);
   const rollbackFailed=buyerRollback.error||sellerRollback.error;
-  alert("No se ha completado el fichaje porque no se pudo cambiar al jugador: "+playerError.message+(rollbackFailed?" ATENCIÓN: no se pudo revertir uno de los presupuestos; requiere revisión.":" Los dos presupuestos se han restaurado.")+(offerError?" No se pudo actualizar el estado de la oferta.":""));return;
+  alert("No se ha completado el fichaje porque no se pudo cambiar al jugador: "+playerFailure.message+(rollbackFailed?" ATENCIÓN: no se pudo revertir uno de los presupuestos; requiere revisión.":" Los dos presupuestos se han restaurado.")+(offerError?" No se pudo actualizar el estado de la oferta.":""));return;
  }
  sellingClub.budget=sellerAfter.budget;
  sellingClub.wage_budget=sellerAfter.wage_budget;
