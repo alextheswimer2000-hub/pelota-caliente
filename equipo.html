@@ -39,6 +39,9 @@ main{max-width:1120px;margin:auto;padding:27px 20px 60px}.hero{padding:27px;bord
 @media(max-width:760px){.stadium-history{grid-template-columns:1fr}.upcoming-card{gap:10px;padding:11px}.upcoming-date{min-width:62px}.upcoming-teams{font-size:11px}}
 
 
+/* La ficha de equipo no necesita el chip global de perfil sobre el contenido. */
+body:has(#jugadores) .pc-identity{display:none!important}
+body:has(#jugadores) header .top{justify-content:space-between}
 /* Plantilla móvil: tabla completa sin desplazamiento lateral. */
 #jugadores{scroll-margin-top:82px}
 #jugadores:target{scroll-margin-top:82px}
