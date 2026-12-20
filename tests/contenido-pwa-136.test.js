@@ -45,7 +45,7 @@ for (const page of pages) {
     page + " og/twitter image valida");
 }
 
-const index = read("index.html");
+const index = (read("index.html")+read("portada.css")+read("portada.js"));
 assert((index.match(/referrerPolicy="no-referrer"/g) || []).length >= 2,
   "fotos de portada sin referer (tarjeta, destacada y escudos)");
 assert.strictEqual((index.match(/onerror=\(\)=>image\.remove\(\)/g) || []).length, 2,

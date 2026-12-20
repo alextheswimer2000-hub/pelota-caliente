@@ -30,7 +30,7 @@ assert(marc.includes("AMBIGUOS") && marc.includes('"madrid"'),
 assert(marc.includes("(!isLive(m)&&!isDone(m))"),
   "0-0 provisional de programado no es empate");
 
-const index = read("index.html");
+const index = (read("index.html")+read("portada.css")+read("portada.js"));
 assert(index.includes("if(salida.length>=limite)break"),
   "tomarUnicos para al llegar al limite");
 

@@ -54,7 +54,7 @@ for (const page of pages) {
 }
 assert(preloaded >= 11, "11+ paginas con Supabase precargado");
 
-const index = read("index.html");
+const index = (read("index.html")+read("portada.css")+read("portada.js"));
 assert(index.includes('<link rel="preload" as="fetch" href="./noticias.json" crossorigin'),
   "portada precarga noticias.json");
 assert(index.indexOf('rel="preload" as="fetch" href="./noticias.json"') <

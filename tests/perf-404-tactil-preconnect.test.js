@@ -90,7 +90,7 @@ assert(nav.includes("focusTimer = setTimeout"),
   "prefetch por foco intacto");
 
 /* --- Preconnect en portada: temprano, unico y sin duplicar --- */
-const index = read("index.html");
+const index = (read("index.html")+read("portada.css")+read("portada.js"));
 const head = index.slice(0, index.indexOf("</head>"));
 for (const origin of ["https://dhqyayfjthubyauxfndv.supabase.co",
   "https://cdn.jsdelivr.net"]) {

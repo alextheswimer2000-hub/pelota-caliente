@@ -4,15 +4,14 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const root = path.join(__dirname, "..");
-const html = fs.readFileSync(path.join(root, "fantasy.html"), "utf8");
+const html = (fs.readFileSync(path.join(root, "fantasy.html"), "utf8")+fs.readFileSync(path.join(root, "fantasy.css"), "utf8")+fs.readFileSync(path.join(root, "fantasy.js"), "utf8"));
 const pipeline = fs.readFileSync(path.join(root, "actualizar_fantasy_pitchapi.py"), "utf8");
 const migration = fs.readFileSync(
   path.join(root, "supabase/migrations/20261219180000_fantasy_criticos.sql"), "utf8");
 
 // Equipo aleatorio y cuenta atrás dentro del closure principal (sin ReferenceError
 // por team/db/competition fuera de ámbito): un solo script inline grande los contiene.
-const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
-const main = scripts.reduce((a, b) => (a.length > b.length ? a : b), "");
+const main = fs.readFileSync(path.join(root, "fantasy.js"), "utf8");
 assert.ok(main.includes('document.addEventListener("DOMContentLoaded"'));
 assert.ok(main.includes("async function pcRandomTeam"), "pcRandomTeam dentro del closure");
 assert.ok(main.includes("pcDeadlineTitle"), "cuenta atrás dentro del closure");

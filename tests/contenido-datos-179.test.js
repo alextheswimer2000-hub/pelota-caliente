@@ -11,7 +11,7 @@ const leer = f => fs.readFileSync(path.join(root, f), 'utf8');
 // Portada: tomarUnicos solo marca usadas las que pinta. Antes el filter
 // marcaba toda la lista y el slice recortaba después: el resto no salía
 // ni en su sección ni en «cargar más noticias».
-const index = leer('index.html');
+const index = (leer('index.html')+leer('portada.css')+leer('portada.js'));
 ok(index.includes('if(salida.length>=limite)break'),
    'index: tomarUnicos debe parar al llegar al límite');
 ok(!index.includes('lista.filter(n=>{const key=n.enlace||n.titulo;if(!key||usados.has(key))return false;usados.add(key);return true}).slice(0,limite)'),

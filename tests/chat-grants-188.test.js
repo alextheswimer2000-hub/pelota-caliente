@@ -2,7 +2,7 @@
    Ejecutar: node tests/chat-grants-188.test.js */
 const fs = require("fs");
 const assert = require("assert");
-const index = fs.readFileSync("index.html", "utf8");
+const index = (fs.readFileSync("index.html", "utf8")+fs.readFileSync("portada.css", "utf8")+fs.readFileSync("portada.js", "utf8"));
 
 /* El chat y el debate ya no estan ocultos con display:none !important. */
 assert(!/#debate[^{]*\{display:none!important\}/.test(index), "debate visible");

@@ -13,7 +13,7 @@ const root = path.join(__dirname, "..");
 const read = (name) => fs.readFileSync(path.join(root, name), "utf8");
 
 // --- Basket Arena ---
-const basket = read("basket-arena.html");
+const basket = (read("basket-arena.html")+read("basket-arena.css")+read("basket-arena.js"));
 const drawCourt = basket.slice(
   basket.indexOf("function drawCourt"),
   basket.indexOf("let streakPopTimer")

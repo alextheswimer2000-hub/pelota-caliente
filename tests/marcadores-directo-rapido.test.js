@@ -41,7 +41,7 @@ ok(marcadores.includes('lastGoodMatches'),
 ok(!marcadores.includes('setInterval(()=>{if(!document.hidden&&keyOf(selected)===madridDate())load()},60000)'),
    'marcadores: no debe quedar el polling fijo de 60 s');
 
-const index = read('index.html');
+const index = (read('index.html')+read('portada.css')+read('portada.js'));
 ok(index.includes('liveSoon?10000:60000'),
    'portada: polling de 10 s solo con partidos en juego');
 ok(!index.includes('nextLiveRetryAt=Date.now()+5*60*1000'),

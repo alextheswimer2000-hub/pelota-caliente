@@ -28,13 +28,13 @@ assert.ok(mig2.includes("revoke select on table public.basketball_leaderboard fr
   "vista de records sin SELECT de tabla entera");
 assert.ok(!/grant select \([^)]*user_id/.test(mig2), "user_id fuera del grant de la vista");
 
-const basket = read("basket-arena.html");
+const basket = (read("basket-arena.html")+read("basket-arena.css")+read("basket-arena.js"));
 assert.ok(!/basketball_leaderboard[^;]*eq\('user_id'/.test(basket),
   "records propios sin filtrar por user_id (RLS de la vista)");
 assert.ok(basket.includes("from('basketball_leaderboard').select('mode_seconds,difficulty,score,shots,made,created_at')"),
   "records siguen cargando las columnas visibles");
 
-const fantasy = read("fantasy.html");
+const fantasy = (read("fantasy.html")+read("fantasy.css")+read("fantasy.js"));
 assert.ok(!fantasy.includes("updated_at:new Date().toISOString()"),
   "Fantasy ya no envia updated_at");
 assert.ok(fantasy.includes('db.from("fantasy_teams").update({team_name:name})'),

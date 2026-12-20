@@ -3,7 +3,7 @@ const assert = require("node:assert");
 const fs = require("node:fs");
 const path = require("node:path");
 const root = path.join(__dirname, "..");
-const fantasy = fs.readFileSync(path.join(root, "fantasy.html"), "utf8");
+const fantasy = (fs.readFileSync(path.join(root, "fantasy.html"), "utf8")+fs.readFileSync(path.join(root, "fantasy.css"), "utf8")+fs.readFileSync(path.join(root, "fantasy.js"), "utf8"));
 const porra = fs.readFileSync(path.join(root, "porra.html"), "utf8");
 
 // El mercado no debe decir "plantilla completa" con 11: son 18 (11+7).

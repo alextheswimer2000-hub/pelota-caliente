@@ -27,7 +27,7 @@ ok(gen.includes('def prioridad_resumen(noticia):') &&
    gen.includes('prioridad_resumen(n)'),
    'resúmenes: la cuota IA debe ir primero a fútbol/baloncesto');
 
-const index = leer('index.html');
+const index = (leer('index.html')+leer('portada.css')+leer('portada.js'));
 ok(index.includes('RESUMEN PROPIO · PELOTA CALIENTE') &&
    index.includes('summary-seal'),
    'index: falta sello de resumen propio');

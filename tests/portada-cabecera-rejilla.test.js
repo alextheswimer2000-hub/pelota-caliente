@@ -12,7 +12,7 @@ const fs = require("fs");
 const assert = require("assert");
 const read = (name) => fs.readFileSync(name, "utf8");
 
-const index = read("index.html");
+const index = (read("index.html")+read("portada.css")+read("portada.js"));
 const rejilla = index.match(
   /<div class="home-shortcuts"[\s\S]*?<\/div>/)[0];
 assert(rejilla.includes('href="#baloncesto"') &&

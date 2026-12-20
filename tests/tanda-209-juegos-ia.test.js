@@ -7,13 +7,13 @@ const root = path.join(__dirname, "..");
 const read = (n) => fs.readFileSync(path.join(root, n), "utf8");
 
 // Basket: localStorage bloqueado no mata el script; pista solo de la lista.
-const basket = read("basket-arena.html");
+const basket = (read("basket-arena.html")+read("basket-arena.css")+read("basket-arena.js"));
 assert.ok(basket.includes("['arena','street','sunset'].includes(v)"), "basket pista con lista cerrada");
 assert.ok(!basket.includes("courtStyle=localStorage.getItem"), "basket sin localStorage a pelo al cargar");
 
 // Chat: fallo de carga inicial no pierde mensajes realtime en espera,
 // y el registro de borrados tiene tope.
-const index = read("index.html");
+const index = (read("index.html")+read("portada.css")+read("portada.js"));
 assert.ok(index.includes("const pend=pendingLive.splice(0)"), "chat vacia pendientes al fallar la carga");
 assert.ok(index.includes("while(deletedLive.size>200)"), "chat deletedLive con tope");
 

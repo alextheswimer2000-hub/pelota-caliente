@@ -24,12 +24,12 @@ assert.ok(porra.includes("matchesRetry") && porra.includes("rankingRetry"), "rei
 assert.ok(porra.includes("navigator.share"), "reto a amigos compartible");
 assert.ok(porra.includes('db.rpc("porra_submit"'), "el servidor valida el pronóstico");
 
-const fantasy = read("fantasy.html");
+const fantasy = (read("fantasy.html")+read("fantasy.css")+read("fantasy.js"));
 assert.ok(fantasy.includes("TU EQUIPO"), "tu equipo destacado en la clasificación");
 assert.ok(fantasy.includes("standings-summary"), "resumen de tu puesto y distancia al líder");
 assert.ok(fantasy.includes("Retar amigos"), "invitación a liga privada compartible");
 
-const basket = read("basket-arena.html");
+const basket = (read("basket-arena.html")+read("basket-arena.css")+read("basket-arena.js"));
 assert.ok(basket.includes("medals"), "medallas en la clasificación de Basket");
 assert.ok(basket.includes("basketball_finish_run"), "el servidor sigue validando la partida");
 

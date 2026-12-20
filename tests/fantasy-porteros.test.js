@@ -4,7 +4,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const root = path.join(__dirname, "..");
-const html = fs.readFileSync(path.join(root, "fantasy.html"), "utf8");
+const html = (fs.readFileSync(path.join(root, "fantasy.html"), "utf8")+fs.readFileSync(path.join(root, "fantasy.css"), "utf8")+fs.readFileSync(path.join(root, "fantasy.js"), "utf8"));
 const pipeline = fs.readFileSync(path.join(root, "actualizar_fantasy_pitchapi.py"), "utf8");
 const migration = fs.readFileSync(
   path.join(root, "supabase/migrations/20261219210000_fantasy_porteros_snapshots.sql"), "utf8");

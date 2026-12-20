@@ -1,0 +1,254 @@
+/* Carga no bloqueante de tipografías: la interfaz usa fuentes de sistema mientras llegan. */
+:root{color-scheme:dark;--bg:#080a0f;--panel:#11151e;--panel2:#151b26;--line:#252d3b;--red:#f43d50;--red2:#ff6570;--gold:#e9bd72;--muted:#8993a5;--green:#63d6a5;--white:#f6f7fb}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;min-height:100vh;min-height:100svh;background:radial-gradient(ellipse at 70% -15%,#4c1b2b55 0,transparent 35%),radial-gradient(ellipse at 10% 70%,#1b2a3a22 0,transparent 32%),var(--bg);color:var(--white);font:14px 'DM Sans',sans-serif}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit}
+.sidebar{position:fixed;z-index:20;inset:0 auto 0 0;width:244px;padding:27px 17px 20px;background:linear-gradient(180deg,#10141d 0%,#0b0e14 100%);border-right:1px solid #222a36;display:flex;flex-direction:column}
+.side-brand{display:flex;align-items:center;gap:11px;padding:0 10px 29px;font:700 15px 'Space Grotesk',sans-serif;letter-spacing:-.4px}
+.brand-mark{width:37px;height:37px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#ff5868,#a9142d);font-size:12px;font-weight:900;box-shadow:0 8px 26px #f43d5040}
+.side-brand small{display:block;color:#727d90;font:700 9px 'DM Sans',sans-serif;letter-spacing:2px;margin-top:3px}
+.side-label{padding:10px 12px;color:#687387;font-size:9px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase}
+.side-links{display:grid;gap:5px}
+.side-links a{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid transparent;border-radius:11px;color:#aab3c1;font-size:12px;font-weight:700;transition:.18s}
+.side-links a span{width:20px;text-align:center;font-size:15px}
+.side-links a:hover,.side-links a.active{background:linear-gradient(100deg,#f43d501b,#f43d5005);border-color:#6a303b;color:#fff}
+.side-links a.active{box-shadow:inset 3px 0 #f43d50}
+.side-bottom{margin-top:auto;padding:15px 12px;border:1px solid #30303b;border-radius:13px;background:radial-gradient(circle at 100% 0,#54223255,transparent 65%),#151720}
+.side-bottom b{display:block;font:700 12px 'Space Grotesk';margin-bottom:5px}
+.side-bottom p{font-size:10px;line-height:1.5;color:#929bad;margin:0}
+.side-bottom .side-dot{display:inline-block;width:6px;height:6px;background:#58d69c;border-radius:50%;margin-right:6px;box-shadow:0 0 10px #58d69c}
+.wrap{max-width:1450px;margin:0 auto 0 244px;padding:25px clamp(18px,3vw,48px) 50px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 0 23px;margin-bottom:23px;border-bottom:1px solid #222a36}
+.brand{font:700 13px 'Space Grotesk',sans-serif;letter-spacing:1px;display:flex;align-items:center;gap:9px}
+.brand:before{content:none}
+.brand b{color:var(--red2)}
+.back{display:inline-flex;align-items:center;gap:8px;color:#b9c1cf;font-size:11px;font-weight:700;padding:9px 13px;border:1px solid #2d3543;border-radius:9px;background:#121721}
+.back:hover{border-color:#80505b;color:white}
+.hero{position:relative;isolation:isolate;overflow:hidden;min-height:290px;padding:clamp(26px,4vw,48px);margin-bottom:18px;border:1px solid #5b303c;border-radius:22px;background:radial-gradient(ellipse at 78% 12%,#b42d4a55 0,transparent 34%),radial-gradient(ellipse at 100% 100%,#263a4d66 0,transparent 42%),linear-gradient(112deg,#25131d 0%,#171923 48%,#101722 100%);box-shadow:0 25px 75px #0006}
+.hero:before{content:"";position:absolute;z-index:-1;right:4%;top:12%;width:310px;height:220px;border:1px solid #ffffff15;border-radius:50%;transform:rotate(-25deg);box-shadow:0 0 0 20px #ffffff04,0 0 0 42px #ffffff03,0 0 0 65px #ffffff02}
+.hero:after{content:"";position:absolute;z-index:-1;right:12%;bottom:-95px;width:280px;height:280px;border:1px solid #ffffff12;border-radius:50%;box-shadow:0 0 0 28px #ffffff04,0 0 0 58px #ffffff03}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid #8a3c4c;border-radius:999px;background:#ff43521a;color:#ff8790;font-size:9px;letter-spacing:1.7px;font-weight:900}
+.hero h1{max-width:730px;font:700 clamp(38px,5.2vw,68px)/.98 'Space Grotesk',sans-serif;letter-spacing:-3.3px;margin:20px 0 15px}
+.hero h1 em{font-style:normal;color:#ff6574}
+.hero p{max-width:590px;color:#c0c5d0;font-size:13px;line-height:1.75;margin:0}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}
+.hero-actions a{display:inline-flex;align-items:center;gap:10px;padding:13px 17px;border-radius:10px;font-size:10px;letter-spacing:.7px;font-weight:900;transition:.18s}
+.hero-primary{background:linear-gradient(115deg,#ff5363,#d8203b);box-shadow:0 10px 30px #f43d5035}
+.hero-primary:hover{transform:translateY(-2px);box-shadow:0 14px 35px #f43d5055}
+.hero-secondary{border:1px solid #64505a;background:#ffffff08;color:#f1e8eb}
+.hero-mark{position:absolute;right:5%;bottom:22px;color:#ffffff0b;font:700 clamp(48px,8vw,105px)/1 'Space Grotesk';letter-spacing:-7px;pointer-events:none}
+.dashboard-nav{display:none}
+#authPanel,#accountPanel{background:linear-gradient(135deg,#151b26,#10141c);border:1px solid #2b3544;border-radius:16px;padding:18px;margin-bottom:16px}
+.panel{position:relative;background:linear-gradient(155deg,#151b26 0%,#10141b 100%);border:1px solid #273140;border-radius:17px;padding:20px;margin-bottom:16px;box-shadow:0 12px 35px #0002}
+.panel h2{display:flex;align-items:center;gap:9px;font:700 16px 'Space Grotesk';letter-spacing:-.3px;margin:0 0 12px}
+.panel h2 .section-tag{margin-left:auto;color:#778398;font:800 8px 'DM Sans';letter-spacing:1.6px}
+.sub{color:#8792a4;font-size:11px;line-height:1.65;margin:-4px 0 17px}
+.auth{display:grid;grid-template-columns:1fr 1fr auto;gap:9px;align-items:end}
+.field label{display:block;color:#8893a5;font-size:10px;font-weight:700;margin:0 0 7px}
+.field input{width:100%;padding:12px 13px;background:#0b1018;border:1px solid #303a4b;border-radius:9px;color:white;outline:none;transition:.15s}
+.field input:focus,.market-tools input:focus,.market-tools select:focus{border-color:#d94a5d;box-shadow:0 0 0 3px #f43d501a}
+.btn{background:linear-gradient(115deg,#f34a5b,#d8203b);color:white;border:0;border-radius:9px;padding:12px 15px;font-size:10px;letter-spacing:.4px;font-weight:900;cursor:pointer;transition:.18s}
+.btn:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.btn.secondary{background:#202938;border:1px solid #3a4659;color:#dce2eb}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.tabs{display:flex;gap:8px;overflow:auto;padding:0 0 14px;scrollbar-width:none}
+.tab{position:relative;white-space:nowrap;background:#111720;color:#aab4c3;border:1px solid #2b3543;border-radius:10px;padding:11px 16px;font-size:10px;font-weight:900;cursor:pointer;transition:.18s}
+.tab.active{background:linear-gradient(110deg,#f43d5020,#f43d5008);border-color:#a83c4e;color:#fff;box-shadow:inset 0 0 20px #f43d500a}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px;margin-bottom:16px}
+.stat{position:relative;overflow:hidden;min-height:104px;background:linear-gradient(145deg,#171e29,#10151e);border:1px solid #2b3544;border-radius:15px;padding:16px}
+.stat:after{content:"";position:absolute;right:-20px;bottom:-38px;width:100px;height:100px;border-radius:50%;background:#f43d5009}
+.stat:before{position:absolute;right:14px;top:13px;color:#68768a;font-size:15px}
+.stat:nth-child(1):before{content:"◈"}.stat:nth-child(2):before{content:"↗"}.stat:nth-child(3):before{content:"♙"}.stat:nth-child(4):before{content:"✦"}.stat:nth-child(5):before{content:"▦"}
+.stat small{display:block;max-width:90%;color:#8792a4;font-size:8px;font-weight:800;text-transform:uppercase;letter-spacing:1.1px}
+.stat strong{display:block;font:700 clamp(19px,2.1vw,27px) 'Space Grotesk';letter-spacing:-.7px;margin-top:12px}
+.layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(340px,.92fr);gap:15px;align-items:start}
+.market,.squad{display:grid;gap:8px}
+.market-tools{display:grid;grid-template-columns:minmax(0,1fr) 145px 145px;gap:8px;margin-bottom:13px}
+.market-tools input,.market-tools select{min-width:0;width:100%;padding:11px 12px;background:#0b1018;border:1px solid #303a4b;border-radius:9px;color:#dce2eb;font-size:10px;outline:none}
+.player{display:flex;align-items:center;gap:11px;border:1px solid #293443;border-radius:12px;padding:11px;background:linear-gradient(100deg,#151d28,#10151e);transition:.18s}
+.player:hover{transform:translateY(-2px);border-color:#77404b;background:#1a202b;box-shadow:0 9px 20px #0003}
+.photo{width:51px;height:51px;object-fit:cover;object-position:top center;border-radius:11px;background:linear-gradient(135deg,#293546,#151b25);border:1px solid #354052;flex:none}
+.player-info{min-width:0;flex:1}
+.player-name{font:700 12px 'Space Grotesk';color:#f5f6fa;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player-meta{font-size:9px;color:#8792a4;margin-top:5px;line-height:1.45}
+.position-chip{display:inline-flex;align-items:center;padding:4px 7px;border-radius:6px;background:#263142;color:#dce4f1;font-size:8px;font-weight:900;letter-spacing:.6px}
+.price{color:var(--gold);font:700 12px 'Space Grotesk';white-space:nowrap}
+.player-actions{display:flex;align-items:center;gap:6px}
+.details-btn{border:1px solid #394658;background:#1c2634;color:#cbd4e2;border-radius:8px;padding:8px 9px;font-size:9px;font-weight:800;cursor:pointer}
+.buy{background:linear-gradient(110deg,#f34a5b,#d8203b);color:white;border:0;border-radius:8px;padding:9px 12px;font-size:9px;font-weight:900;cursor:pointer;box-shadow:0 5px 16px #f43d501b}
+.buy:disabled{background:#343b49;color:#8992a2;cursor:not-allowed;box-shadow:none}
+.slot{display:flex;align-items:center;gap:10px;padding:10px;border:1px dashed #354153;border-radius:11px;color:#9da8b9;font-size:11px;min-height:64px;background:#0e141d}
+.slot.filled{border-style:solid;border-color:#334052;background:linear-gradient(100deg,#17202c,#111720);color:white}
+.slot .photo{width:43px;height:43px}
+.remove{background:#1b2532;border:1px solid #3a4658;color:#cbd2df;border-radius:7px;padding:7px 9px;font-size:9px;font-weight:800;cursor:pointer}
+.empty{color:#9aa5b5;font-size:11px;line-height:1.6;padding:20px 15px;border:1px dashed #354052;border-radius:12px;background:linear-gradient(135deg,#151c27,#10151e);text-align:center}
+.small{font-size:10px;color:#8994a6;line-height:1.6}
+.toast{min-height:20px;color:var(--green);font-size:11px;margin-top:10px}
+.notice{display:flex;align-items:center;gap:10px;margin:12px 0 15px;padding:12px 15px;border:1px solid #6b522f;background:linear-gradient(100deg,#ffbf4714,#ffbf4705);border-radius:11px;color:#d8c8a9;font-size:10px;line-height:1.5}
+.notice:before{content:"i";width:20px;height:20px;display:grid;place-items:center;flex:none;border:1px solid #9c7a46;border-radius:50%;font-weight:900;color:#e9bd72}
+.right{margin-left:auto}
+.global-league-card{display:flex;align-items:center;justify-content:space-between;gap:22px;padding:23px;border:1px solid #a87b3c;border-radius:16px;background:radial-gradient(circle at 85% 20%,#e0ad4a2b,transparent 34%),linear-gradient(115deg,#241d16,#151923 70%);box-shadow:0 12px 32px #0005;margin-bottom:24px}.global-league-copy{min-width:0}.global-league-kicker{font-size:9px;letter-spacing:1.6px;font-weight:1000;color:#f5d28e}.global-league-card h2{margin:8px 0;font-size:clamp(19px,2.7vw,27px)}.global-league-card p{max-width:680px;color:#c9c4ba;font-size:12px;line-height:1.65;margin:0 0 8px}.global-league-card small{color:#e7c98f;font-size:10px}.global-join{white-space:nowrap;min-width:210px;background:linear-gradient(110deg,#f6d18b,#b97b35)!important;color:#20150d!important;border-color:#f5d28e!important;font-weight:1000}.private-leagues-heading{padding-top:2px}.private-leagues-heading h2{margin-bottom:5px}@media(max-width:650px){.global-league-card{align-items:stretch;flex-direction:column;padding:18px}.global-join{width:100%;min-width:0}} 
+.league-row{display:flex;align-items:center;gap:10px;justify-content:space-between;border:1px solid #303a49;border-radius:11px;padding:13px;background:#111822}
+.league-row strong{font:700 12px 'Space Grotesk'}
+.league-code{color:var(--gold);font-size:9px;letter-spacing:1px;margin-top:5px}
+.league-actions{display:flex;gap:7px;flex-wrap:wrap}
+.rank-row{display:flex;justify-content:space-between;gap:10px;padding:11px 12px;border-bottom:1px solid #273140;font-size:11px}
+.rank-row:first-child{color:var(--gold);font-weight:900}.rank-row.is-you{background:#2a2113;border-radius:8px;font-weight:900}.rank-you-chip{color:#25190a;background:var(--gold);border-radius:999px;padding:2px 7px;font-size:9px;font-weight:1000;margin-left:7px}.standings-summary{color:#c0c6d2;font-size:12px;margin:4px 0 10px}
+.hide{display:none!important}
+.footer{color:#687589;text-align:center;padding:25px 0;font-size:9px;letter-spacing:1.4px;border-top:1px solid #222a36;margin-top:22px}
+.rules-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.rule-card{padding:15px;border:1px solid #2c3747;border-radius:12px;background:linear-gradient(145deg,#151d28,#10151e)}
+.rule-card b{display:block;font:700 11px 'Space Grotesk';margin-bottom:7px}
+.rule-card span{font-size:9px;color:#8994a6;line-height:1.6}
+.progress-track{height:6px;background:#293243;border-radius:99px;overflow:hidden;margin:10px 0 13px}
+.progress-track i{display:block;height:100%;background:linear-gradient(90deg,#f43d50,#e9bd72);border-radius:99px;transition:width .3s}
+.account-tools{display:flex;align-items:end;gap:8px;flex-wrap:wrap;margin-top:14px}
+.account-tools .field{min-width:190px;flex:1}
+.section-intro{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#leaguePanel,#marketPanel,#squadPanel,#howToPlay{scroll-margin-top:16px}
+#playerDialog{width:min(480px,calc(100% - 24px));border:1px solid #3a4659;border-radius:18px;background:#151b26;color:#f5f7fb;padding:20px;box-shadow:0 25px 100px #000b}
+#playerDialog::backdrop{background:#03050bd9;backdrop-filter:blur(5px)}
+.dialog-head{display:flex;align-items:center;gap:14px}.dialog-head .photo{width:76px;height:76px}
+.dialog-close{margin-left:auto;background:#242d3b;border:1px solid #3b4658;border-radius:8px;color:white;padding:7px 10px}
+.dialog-meta{color:#a1adbd;font-size:11px;line-height:1.8;margin-top:12px}
+@media(max-width:1120px){.sidebar{width:205px}.wrap{margin-left:205px;padding:22px}.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){.sidebar{position:sticky;top:0;inset:auto;width:auto;height:auto;padding:10px 13px;border-right:0;border-bottom:1px solid #273140;display:block;background:#0e121aee;backdrop-filter:blur(16px)}.side-brand{padding:0;display:inline-flex}.brand-mark{width:32px;height:32px;border-radius:9px}.side-brand small{display:none}.side-label,.side-bottom{display:none}.side-links{display:flex;gap:5px;overflow:auto;margin-top:9px;scrollbar-width:none}.side-links a{flex:none;padding:8px 10px;font-size:9px;gap:6px}.side-links a span{font-size:12px;width:auto}.wrap{margin:0;padding:14px 13px 36px}.top{padding:5px 0 15px;margin-bottom:15px}.hero{min-height:275px;padding:23px;border-radius:17px}.hero h1{font-size:clamp(37px,9vw,54px);letter-spacing:-2px;max-width:520px}.hero p{font-size:11px;max-width:440px}.hero-mark{right:4%;bottom:13px;font-size:54px}.hero:before{right:-70px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stat{min-height:87px;padding:13px}.stat strong{font-size:21px;margin-top:9px}.panel{padding:15px;border-radius:14px}.market-tools{grid-template-columns:1fr 1fr}.market-tools input{grid-column:1/-1}.auth{grid-template-columns:1fr}.auth>div:last-child{display:flex}.auth>div:last-child button{flex:1}.rules-grid{grid-template-columns:1fr 1fr}.layout{grid-template-columns:1fr}.player{gap:8px;padding:9px}.photo{width:44px;height:44px}.player-name{font-size:11px}.price{font-size:10px}.player-actions{gap:4px}.buy,.details-btn{padding:8px 7px;font-size:8px}}
+@media(max-width:420px){.brand{font-size:11px}.back{font-size:9px;padding:8px}.side-links a{font-size:8px;padding:8px}.rules-grid{grid-template-columns:1fr}.stats{gap:7px}.stat small{font-size:7px}.hero h1{letter-spacing:-1.6px}.player-meta{font-size:8px}.player-actions{flex-direction:column}.buy,.details-btn{width:100%}}
+
+/* Mercado de cromos: tarjetas coleccionables con retrato protagonista */
+#market{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;align-items:stretch}
+.player-card{position:relative;min-width:0;overflow:hidden;border:1px solid #364052;border-radius:15px;background:linear-gradient(160deg,#1b2431 0%,#111720 62%,#0e131b 100%);box-shadow:0 12px 26px #0004;transition:transform .2s,border-color .2s,box-shadow .2s}
+.player-card:hover{transform:translateY(-5px);border-color:#b24b5b;box-shadow:0 18px 34px #0007,0 0 24px #f43d5012}
+.player-card-visual{position:relative;height:205px;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 35%,#52647a 0,#263344 38%,#151d29 78%);border-bottom:1px solid #394658}
+.player-card-visual:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(135deg,#f8f2e91b 0 1px,transparent 1px 35px),radial-gradient(ellipse at 50% 0,#ffffff16,transparent 60%);opacity:.65}
+.player-card-visual:after{content:"";position:absolute;z-index:1;inset:42% 0 0;background:linear-gradient(180deg,transparent 0%,#10172226 35%,#101722d9 100%);pointer-events:none}
+.player-card-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%;border:0;border-radius:0;background:transparent;filter:saturate(.9);transition:transform .35s}
+.player-card:hover .player-card-photo{transform:scale(1.045)}
+.portrait-fallback{position:absolute;inset:0;display:grid;place-items:center;color:#ffffff20;font:700 86px 'Space Grotesk';letter-spacing:-7px;background:radial-gradient(circle at 50% 30%,#65768a55,transparent 35%),linear-gradient(145deg,#29394d,#121923)}
+.card-topline{position:absolute;z-index:3;top:11px;left:11px;right:11px;display:flex;justify-content:space-between;align-items:center}
+.card-position,.card-edition{padding:6px 8px;border:1px solid #ffffff2b;border-radius:6px;background:#0b1019bd;color:#f5f6fa;font-size:8px;font-weight:900;letter-spacing:1px;backdrop-filter:blur(8px)}
+.card-edition{color:#e7c68c}
+.injury-ribbon{position:absolute;z-index:4;right:-29px;top:49px;transform:rotate(38deg);width:125px;text-align:center;padding:5px;background:#bd2438;color:#fff;font-size:8px;font-weight:900;letter-spacing:1px;box-shadow:0 3px 9px #0007}
+.player-card-info{position:relative;padding:13px 13px 9px}
+.player-card-club{color:#d8b77c;font-size:8px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player-card-name{font:700 17px/1.1 'Space Grotesk';letter-spacing:-.6px;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player-card-meta{color:#8f9bad;font-size:9px;margin-top:6px;min-height:12px}
+.player-card-footer{display:flex;align-items:center;gap:6px;padding:10px 12px 13px;border-top:1px solid #2a3442;background:#0e141d}
+.card-price-block{display:flex;flex-direction:column;gap:3px;margin-right:auto;min-width:0}
+.card-price-label{color:#7e899b;font-size:7px;font-weight:900;letter-spacing:1px}
+.card-price{color:#f0ca85;font:700 15px 'Space Grotesk';white-space:nowrap}
+.player-card-footer .details-btn{white-space:nowrap;padding:9px 8px;font-size:8px}
+.player-card-footer .buy{white-space:nowrap;padding:10px 9px;font-size:8px}
+@media(max-width:1120px){#market{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){#market{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.player-card-visual{height:185px}.player-card-info{padding:10px}.player-card-name{font-size:14px}.player-card-footer{padding:9px;flex-wrap:wrap}.card-price-block{width:100%;flex-direction:row;align-items:center;justify-content:space-between}.player-card-footer .details-btn,.player-card-footer .buy{flex:1}}
+@media(max-width:390px){#market{grid-template-columns:1fr}.player-card-visual{height:230px}.player-card-footer{flex-wrap:nowrap}.card-price-block{width:auto;flex-direction:column;align-items:flex-start}}
+
+/* Colección premium PC: cromos de mercado */
+#market{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.player-card{border:1px solid #49566b;border-radius:17px;background:linear-gradient(155deg,#202c3b 0%,#101722 55%,#0b111a 100%);box-shadow:0 16px 38px #0007;isolation:isolate}
+.player-card:before{content:"";position:absolute;z-index:5;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,#ffffff12,transparent 23%,transparent 72%,#ffffff08);opacity:.65}
+.player-card:hover{transform:translateY(-6px) scale(1.012);border-color:#d5b16e;box-shadow:0 22px 48px #0009,0 0 0 1px #d5b16e44}
+.player-card-visual{height:248px;background:radial-gradient(ellipse at 50% 24%,#71849a 0,#34475d 35%,#172333 78%);border-bottom:1px solid #657187}
+.player-card-visual:before{background:repeating-linear-gradient(135deg,#ffffff0a 0 1px,transparent 1px 19px),radial-gradient(ellipse at 50% 0,#ffffff25,transparent 65%);opacity:.7}
+.player-card-visual:after{inset:30% 0 0;background:linear-gradient(180deg,transparent 0%,#0d1420a6 64%,#0b111bef 100%)}
+.player-card-photo{object-position:50% 13%;filter:saturate(1.03) contrast(1.04);mix-blend-mode:normal}
+.player-card:hover .player-card-photo{transform:scale(1.055)}
+.portrait-fallback{font-size:100px;color:#ffffff29;background:radial-gradient(circle at 50% 30%,#93a6bc66,transparent 37%),linear-gradient(145deg,#40546a,#111b29)}
+.card-topline{top:12px;left:12px;right:12px}
+.card-position,.card-edition{padding:7px 9px;border:1px solid #ffffff3d;border-radius:7px;background:#09111bd9;box-shadow:0 4px 12px #0004}
+.card-position{color:#f7d99c;background:#251f18dc;border-color:#c49d5a77}
+.card-edition{color:#f4dfb6;letter-spacing:1.3px}
+.player-card-info{padding:14px 15px 12px;background:linear-gradient(180deg,#121b28,#101721)}
+.player-card-club{color:#d8b779;font-size:8px;letter-spacing:1.8px}
+.player-card-name{font-size:19px;letter-spacing:-.8px;text-transform:uppercase}
+.player-card-meta{font-size:9px;color:#aeb9c8;letter-spacing:.3px}
+.player-card-footer{padding:12px 13px 14px;border-top:1px solid #344154;background:linear-gradient(100deg,#111a27,#0c131d)}
+.card-price{font-size:16px;color:#f4d18e;text-shadow:0 0 16px #e9bd7233}
+.player-card-footer .details-btn{border-color:#526178;background:#1a2636;color:#e3eaf3;padding:10px}
+.player-card-footer .buy{background:linear-gradient(115deg,#ff5869,#c51e39);box-shadow:0 7px 18px #f43d5035;padding:11px 12px}
+.player-card-footer .buy:hover{filter:brightness(1.15)}
+.player-card .card-crest{position:absolute;z-index:3;right:14px;bottom:13px;width:42px;height:42px;border:1px solid #ffffff55;border-radius:50%;display:grid;place-items:center;background:#0a1322c9;color:#f4d18e;font:800 11px 'Space Grotesk';box-shadow:0 5px 15px #0007;backdrop-filter:blur(8px)}
+.player-card .card-series{position:absolute;z-index:3;left:13px;bottom:14px;color:#ffffffb8;font-size:7px;font-weight:900;letter-spacing:1.8px;text-transform:uppercase;text-shadow:0 2px 6px #000}
+@media(max-width:1120px){#market{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){#market{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.player-card-visual{height:205px}.player-card-info{padding:11px}.player-card-name{font-size:15px}.player-card-footer{padding:9px;gap:6px}.card-price-block{width:100%;flex-direction:row;align-items:center;justify-content:space-between}.player-card-footer .details-btn,.player-card-footer .buy{flex:1;padding:9px 6px}}
+@media(max-width:390px){#market{grid-template-columns:1fr}.player-card-visual{height:255px}.player-card-footer{flex-wrap:nowrap}.card-price-block{width:auto;flex-direction:column;align-items:flex-start}}
+
+
+/* Mercado Fantasy: cromos compactos y cómodos en móvil */
+@media(max-width:760px){
+ #market{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .player-card{border-radius:12px}
+ .player-card-visual{height:166px}
+ .card-topline{top:8px;left:8px;right:8px}
+ .card-position,.card-edition{padding:5px 6px;font-size:7px;letter-spacing:.5px}
+ .player-card-info{padding:9px 9px 7px}
+ .player-card-club{font-size:7px;letter-spacing:1px}
+ .player-card-name{font-size:13px;line-height:1.15}
+ .player-card-meta{font-size:8px;margin-top:4px}
+ .player-card-footer{padding:8px;gap:5px}
+ .card-price-block{width:100%;flex-direction:row;align-items:center;justify-content:space-between}
+ .card-price-label{font-size:6px}
+ .card-price{font-size:13px}
+ .player-card-footer .details-btn,.player-card-footer .buy{flex:1;min-width:0;padding:8px 4px;font-size:7px}
+ .player-card .card-crest{right:9px;bottom:9px;width:32px;height:32px;font-size:9px}
+ .player-card .card-series{left:9px;bottom:11px;font-size:6px;letter-spacing:1px}
+}
+@media(max-width:420px){
+ #market{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .player-card-visual{height:132px}
+ .player-card-info{padding:8px 8px 6px}
+ .player-card-name{font-size:11px;letter-spacing:-.3px}
+ .player-card-meta{font-size:7px}
+ .player-card-footer{padding:7px;gap:4px}
+ .card-price{font-size:12px}
+ .player-card-footer .details-btn,.player-card-footer .buy{padding:7px 3px;font-size:6.5px;letter-spacing:0}
+ .card-position,.card-edition{padding:4px 5px;font-size:6px}
+ .injury-ribbon{top:37px;right:-34px;font-size:6px}
+}
+
+/* Mercado Fantasy: filtros rápidos y contador de resultados */
+.market-filter-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:-2px 0 12px}.market-quick-filters{display:flex;gap:6px;flex-wrap:wrap}.market-chip{border:1px solid #354154;border-radius:999px;background:#111a26;color:#aeb9c8;padding:7px 12px;font-size:9px;font-weight:900;letter-spacing:.5px;cursor:pointer;transition:.15s}.market-chip.active{background:#f0c77c;color:#17120b;border-color:#f0c77c;box-shadow:0 3px 12px #e9bd7222}.market-results-line{display:flex;align-items:center;gap:10px;color:#8995a8;font-size:9px}.market-clear{border:0;background:transparent;color:#e5bd7a;font-size:9px;font-weight:800;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px 8px;min-height:26px}.market-clear:hover{color:#fff}
+@media(max-width:760px){.market-tools{grid-template-columns:minmax(0,1fr) 1fr;gap:7px}.market-tools input{grid-column:1/-1}.market-tools input,.market-tools select{font-size:12px;padding:12px 10px;min-height:42px}.market-filter-bar{align-items:flex-start;flex-direction:column;gap:7px;margin:0 0 11px}.market-quick-filters{width:100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.market-chip{padding:9px 3px;font-size:9px}.market-results-line{width:100%;justify-content:space-between;font-size:9px}}
+
+/* Fantasy XI: vista de campo */
+.fantasy-pitch-wrap{margin:14px 0 17px;padding:12px;border:1px solid #344537;border-radius:14px;background:linear-gradient(145deg,#17251f,#101a17)}.pitch-heading,.squad-list-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.pitch-heading strong,.squad-list-heading strong{font:700 12px "Space Grotesk";color:#f2f4f3}.pitch-heading span,.squad-list-heading span{font-size:8px;font-weight:900;letter-spacing:1px;color:#b9c9b9}.fantasy-pitch{position:relative;display:flex;flex-direction:column;justify-content:space-around;gap:8px;min-height:410px;overflow:hidden;padding:18px 7px;border:1px solid #a6c2a34a;border-radius:9px;background:repeating-linear-gradient(0deg,#24623b 0,#24623b 48px,#205735 48px,#205735 96px);isolation:isolate}.fantasy-pitch:before{content:"";position:absolute;inset:8px;border:1px solid #d5e8d044;border-radius:5px;pointer-events:none}.pitch-line{position:absolute;left:8px;right:8px;top:50%;border-top:1px solid #d5e8d044}.pitch-circle{position:absolute;left:50%;top:50%;width:82px;height:82px;transform:translate(-50%,-50%);border:1px solid #d5e8d044;border-radius:50%}.pitch-box{position:absolute;left:50%;width:42%;height:13%;transform:translateX(-50%);border:1px solid #d5e8d044}.pitch-box-top{top:8px;border-top:0}.pitch-box-bottom{bottom:8px;border-bottom:0}.pitch-row{position:relative;z-index:1;display:grid;justify-items:center;align-items:center;gap:4px}.pitch-forwards{grid-template-columns:repeat(2,minmax(0,1fr));padding:0 12%}.pitch-mids{grid-template-columns:repeat(4,minmax(0,1fr))}.pitch-defenders{grid-template-columns:repeat(4,minmax(0,1fr))}.pitch-keeper{grid-template-columns:1fr}.pitch-player{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;width:100%;max-width:90px;min-height:70px;padding:5px 2px;border:1px solid #ffffff25;border-radius:9px;background:#0b1714b8;text-align:center;backdrop-filter:blur(4px)}.pitch-player.occupied{background:linear-gradient(160deg,#f1d18d,#b98743);border-color:#ffe2a7;color:#24190e;box-shadow:0 4px 12px #07130b66}.pitch-shirt{display:grid;place-items:center;width:25px;height:25px;border:1px solid #f9e3b2;border-radius:7px;background:#9c2538;color:white;font-size:7px;font-weight:1000}.pitch-player.occupied .pitch-shirt{background:#263a2d;border-color:#263a2d}.empty-shirt{background:#23372b;color:#b8cdbb;border-color:#77947c}.pitch-player-name{display:block;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:8px;font-weight:900;color:inherit}.pitch-player-club{display:block;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:7px;color:inherit;opacity:.78}.pitch-legend{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:9px;color:#a8b7aa;font-size:7px;font-weight:800}.squad-list-heading{margin:0 0 9px;padding-top:3px}.squad-list-heading span{color:#8792a4;letter-spacing:0;font-weight:600}
+@media(max-width:420px){.fantasy-pitch-wrap{padding:9px}.fantasy-pitch{min-height:370px;padding:14px 4px;gap:6px}.pitch-player{min-height:65px;padding:4px 1px}.pitch-player-name{font-size:7px}.pitch-player-club{font-size:6px}.pitch-legend{gap:6px;font-size:6px}.pitch-circle{width:66px;height:66px}}
+
+/* Alineación editable y guardado local por equipo/competición */
+.formation-control{display:flex;align-items:center;gap:7px;color:#b9c9b9;font-size:8px;font-weight:900;letter-spacing:.8px}.formation-control select{background:#18271f;color:#f5d99e;border:1px solid #718b6e;border-radius:7px;padding:7px 9px;font-size:10px;font-weight:900}.pitch-instruction{margin:0 0 9px;color:#b4c5b7;font-size:9px;line-height:1.5}.pitch-instruction span{display:inline-block;margin-left:5px;color:#f1d18d;font-weight:900}.pitch-player-select{width:100%;max-width:100%;min-width:0;background:#17251d;color:#fff;border:1px solid #9ab09a66;border-radius:5px;padding:5px 2px;font-size:8px;text-overflow:ellipsis}.pitch-player.occupied .pitch-player-select{background:#263a2d;color:#ffe7b7;border-color:#263a2d}.bench-heading{grid-column:1/-1;color:#e5c88e;font-size:10px;font-weight:900;padding:8px 2px 2px}
+@media(max-width:420px){.pitch-heading{align-items:flex-start;flex-direction:column}.formation-control{width:100%;justify-content:space-between}.pitch-player-select{font-size:7px;padding:5px 0}.pitch-player{min-width:0}}
+
+/* Banquillo arrastrable y panel táctico */
+.fantasy-bench{margin:12px 0;padding:11px;border:1px solid #3a4651;border-radius:10px;background:#111a17}.fantasy-bench>strong{display:block;color:#f0d39a;font-size:10px}.fantasy-bench>span{display:block;margin:4px 0 9px;color:#aab8ad;font-size:8px}.bench-player-list{display:flex;gap:7px;overflow-x:auto;padding:3px 1px 7px;scrollbar-width:thin}.bench-player{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;flex:0 0 82px;min-height:90px;padding:7px 5px;border:1px solid #3b4b40;border-radius:9px;background:linear-gradient(145deg,#202c25,#111a16);cursor:grab;touch-action:pan-x}.bench-player.dragging{opacity:.45}.bench-photo{width:37px;height:37px;border-radius:50%;object-fit:cover;background:#28382e}.bench-player-name{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#f2f4ef;font-size:8px;font-weight:800}.bench-player-position{color:#d5b879;font-size:7px;font-weight:900}.bench-empty{align-self:center;color:#8e9c91;font-size:8px;padding:8px}.pitch-player.drop-target{outline:2px solid #f1d18d;outline-offset:2px;transform:scale(1.04)}.tactics-panel{margin-top:13px;padding:12px;border:1px solid #3a4651;border-radius:11px;background:linear-gradient(145deg,#19221f,#111820)}.tactics-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.tactics-title strong{color:#f2f4ef;font:700 11px "Space Grotesk"}.tactics-title span{color:#bda36d;font-size:7px;font-weight:900;letter-spacing:.6px}.tactics-controls{display:grid;grid-template-columns:1fr 1fr;gap:9px}.tactics-controls label{display:grid;gap:5px;color:#aab8ad;font-size:8px;font-weight:800}.tactics-controls select{width:100%;min-width:0;padding:9px;background:#0d1512;color:#f4f1e8;border:1px solid #405344;border-radius:7px;font-size:10px}.tactics-summary{margin:9px 0 0;color:#d4c49e;font-size:9px;line-height:1.5}
+@media(max-width:420px){.bench-player{flex-basis:73px;min-height:82px}.tactics-controls{grid-template-columns:1fr}.tactics-title{align-items:flex-start;flex-direction:column}}
+
+/* Capitán y sustituciones desde el banquillo */
+.captain-control{display:grid;gap:6px;margin-top:12px;padding-top:10px;border-top:1px solid #ffffff18}.captain-control label{color:#f0d39a;font-size:9px;font-weight:900}.captain-control select{width:100%;padding:9px;background:#0d1512;color:#fff;border:1px solid #776744;border-radius:7px;font-size:10px}.captain-control small{color:#9eaaa1;font-size:8px;line-height:1.45}.captain-player{outline:2px solid #f4d28c;outline-offset:2px}.captain-ribbon{display:inline-block;padding:3px 5px;border-radius:4px;background:#3c2d12;color:#ffe0a0;font-size:6px;font-weight:1000;letter-spacing:.3px}.bench-sub-select{width:100%;min-width:0;margin-top:3px;padding:5px 2px;background:#101a15;color:#e8e9df;border:1px solid #50624f;border-radius:5px;font-size:7px}.bench-sub-button{width:100%;padding:6px 3px;border:0;border-radius:5px;background:#c59b55;color:#1c1b15;font-size:7px;font-weight:1000;cursor:pointer}.bench-player{flex-basis:100px;min-height:125px}
+@media(max-width:420px){.bench-player{flex-basis:94px;min-height:120px}.captain-ribbon{font-size:5px}}
+
+/* Panel de jornadas y puntos Fantasy */
+.fantasy-round-panel{margin-top:16px}.round-score-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0;padding:12px;border:1px solid #ffffff16;border-radius:10px;background:#0d1712}.round-score-toolbar label{font-size:10px;color:#aab8ad;font-weight:800}.round-score-toolbar select{flex:1;min-width:130px;padding:9px;background:#111d16;color:#fff;border:1px solid #455b49;border-radius:7px}.round-score-toolbar strong{color:#f2d394;font-size:15px}.round-score-list{display:grid;gap:8px}.round-score-player{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px;border:1px solid #ffffff12;border-radius:9px;background:#101a15}.round-score-identity{display:flex;align-items:center;gap:9px;min-width:0}.round-score-photo{width:36px;height:36px;object-fit:cover;border-radius:50%;background:#26352b}.round-score-names{display:grid;gap:3px;min-width:0}.round-score-names strong{font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.round-score-names small,.round-score-detail,.round-score-value small{font-size:8px;color:#a0ada3}.round-score-value{text-align:right;display:grid;gap:2px}.round-score-value strong{font-size:15px;color:#f2d394}.round-score-detail{grid-column:1/-1;line-height:1.45;text-transform:capitalize}.round-score-footer{padding:10px;text-align:right;font-size:10px;font-weight:800;color:#d7e3d9;border-top:1px solid #ffffff20}.round-score-note{margin-top:10px;color:#9eaaa1;font-size:9px;line-height:1.5}
+@media(max-width:480px){.round-score-toolbar{gap:7px}.round-score-toolbar strong{width:100%;text-align:right}.round-score-player{padding:8px}.round-score-photo{width:32px;height:32px}}
+/* Estadísticas de temporada en el mercado */
+.player-season-stats{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.player-season-stat{display:flex;align-items:center;gap:4px;padding:4px 6px;border:1px solid #ffffff18;border-radius:6px;background:#0d1712}.player-season-stat b{font-size:8px;color:#93a69a}.player-season-stat small{font-size:9px;color:#f1d49a;font-weight:800}
+/* Historial de movimientos Fantasy */
+.transfer-history-list{display:grid;gap:8px}.transfer-history-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid var(--line,#26352d);border-radius:12px;background:rgba(255,255,255,.025)}.transfer-history-player{display:grid;gap:4px;min-width:0}.transfer-history-player strong{font-size:13px}.transfer-history-player small,.transfer-history-details small{font-size:10px;color:var(--muted,#94a39a)}.transfer-history-details{display:grid;justify-items:end;gap:3px;flex-shrink:0}.transfer-history-action{font-size:9px;font-weight:900;letter-spacing:.08em}.transfer-history-action.is-buy{color:#8fceaa}.transfer-history-action.is-sell{color:#f0bb78}.transfer-history-details strong{font-size:13px}.transfer-history-panel{margin-top:16px}
+/* Recomendaciones inteligentes del mercado */
+.market-priority{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:0 0 14px;padding:12px 14px;border:1px solid #6fae8140;border-radius:12px;background:linear-gradient(110deg,#193526,#101b16);color:#eaf4ed}.market-priority>strong{font-size:12px}.market-priority>span{font-size:10px;color:#b8c9bd}.market-priority-pick{display:flex;flex-wrap:wrap;align-items:center;gap:7px;width:100%;padding-top:7px;border-top:1px solid #ffffff18}.market-priority-pick b{font-size:9px;color:#9be0ad;text-transform:uppercase;letter-spacing:.08em}.market-priority-pick span{font-size:11px;font-weight:800}.market-recommendation-ribbon{position:absolute;z-index:2;top:36px;left:8px;padding:5px 7px;border-radius:5px;background:#a5e8b5;color:#102017;font-size:8px;font-weight:950;letter-spacing:.04em}
+/* Comparador de fichajes */
+.player-compare{margin:0 0 16px;padding:13px;border:1px solid #6fae8140;border-radius:13px;background:#101b16}.compare-heading{display:flex;justify-content:space-between;align-items:center;gap:8px}.compare-heading>div{display:grid;gap:4px}.compare-heading strong{font-size:13px}.compare-heading small,.compare-empty{font-size:10px;color:#a8b8ad}.compare-selected{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.compare-chip{display:inline-flex;align-items:center;gap:7px;padding:6px 8px;border:1px solid #ffffff20;border-radius:8px;background:#1a2a20}.compare-chip b{font-size:10px}.compare-chip small{font-size:9px;color:#9eb0a3}.compare-chip button{border:0;background:transparent;color:#e5b7a9;font-size:16px;cursor:pointer}.compare-table-wrap{overflow-x:auto;margin-top:10px}.compare-table{width:100%;border-collapse:collapse;font-size:10px;min-width:320px}.compare-table th,.compare-table td{padding:8px 7px;border-bottom:1px solid #ffffff14;text-align:left;white-space:nowrap}.compare-table thead th{color:#a7dfb4}.compare-table tbody th{color:#9eafa3;font-weight:700}.compare-add{padding:8px 9px;border:1px solid #71977c;border-radius:8px;background:#17281e;color:#c5e7ce;font-size:9px;font-weight:850;cursor:pointer}.player-card-footer{flex-wrap:wrap}.player-card-footer .compare-add{flex:1}
+.market-value-change{display:block;margin-top:3px;font-size:9px;font-weight:850}.market-value-change.is-up{color:#66d69a}.market-value-change.is-down{color:#f08b82}.market-value-change.is-flat{color:#a7b3aa}.squad-market-value{display:block;color:#aab8ad;font-size:10px;margin-top:3px}.squad-market-value:has(+.remove){line-height:1.4}
+/* Accesibilidad y respuesta táctil en móviles. */
+button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
+button{touch-action:manipulation}
+@media(prefers-reduced-motion:reduce){
+ html:focus-within{scroll-behavior:auto}
+ *,*::before,*::after{
+  scroll-behavior:auto!important;
+  animation-duration:.01ms!important;
+  animation-iteration-count:1!important;
+  transition-duration:.01ms!important;
+ }
+}
+@media(max-width:900px){.wrap .panel{content-visibility:auto;contain-intrinsic-size:auto 420px}}

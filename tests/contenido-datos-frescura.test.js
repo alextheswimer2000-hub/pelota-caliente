@@ -21,7 +21,7 @@ ok(marc.includes('scheduleUpdatedAt=ja.ultima_actualizacion'),
 ok(marc.includes('último marcador conocido'),
    'marcadores: la ficha debe avisar de marcador sin actualizar');
 
-const index = leer('index.html');
+const index = (leer('index.html')+leer('portada.css')+leer('portada.js'));
 ok(index.includes('"INPLAY","IN_PLAY","PAUSED"'),
    'index: liveStates debe reconocer IN_PLAY/PAUSED');
 ok(index.includes('IN_PLAY:"EN JUEGO"') && index.includes('FINISHED:"FINAL"'),

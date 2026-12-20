@@ -27,7 +27,7 @@ assert.ok(mig.includes("fantasy_round_snapshots_select_own"), "politica snapshot
 assert.ok(mig.includes("t.user_id = auth.uid()"), "politica atada al dueno");
 
 // --- Basket cliente: ultimo tiro, deadline, movil, segundo plano ---
-const basket = read("basket-arena.html");
+const basket = (read("basket-arena.html")+read("basket-arena.css")+read("basket-arena.js"));
 assert.ok(basket.includes("awaitingLastShot"), "gracia ultimo tiro");
 assert.ok(basket.includes("gameTimeNow()>=mode"), "no lanzar tras el deadline");
 assert.ok(basket.includes("finishGame(true)"), "cierre forzado al resolver/ocultar");
@@ -36,7 +36,7 @@ assert.ok(basket.includes("Partida terminada sin lanzamientos"), "mensaje cero t
 assert.ok(basket.includes("recalcular el reloj"), "reloj recalculado al volver de segundo plano");
 
 // --- Fantasy cliente: desglose desde snapshot ---
-const fantasy = read("fantasy.html");
+const fantasy = (read("fantasy.html")+read("fantasy.css")+read("fantasy.js"));
 assert.ok(fantasy.includes('from("fantasy_round_snapshots")'), "carga snapshots");
 assert.ok(fantasy.includes("Alineación congelada al comenzar la jornada"), "nota snapshot");
 assert.ok(fantasy.includes("ENTRA POR SUSTITUCIÓN"), "sustituciones automaticas en desglose");

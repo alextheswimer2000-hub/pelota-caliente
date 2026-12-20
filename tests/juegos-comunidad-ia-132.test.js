@@ -32,10 +32,10 @@ assert.ok(juegos.includes("communityToken"), "ranking comunidad con token");
 assert.ok(juegos.includes("communityRefreshTimer"), "refresco tras ruleta no se pierde");
 
 // Fantasy/Basket: frenos compartidos y usuario nulo seguro
-const fantasy = read("fantasy.html");
+const fantasy = (read("fantasy.html")+read("fantasy.css")+read("fantasy.js"));
 assert.ok(fantasy.includes("leagueBusy=true;try{"), "Liga Global comparte freno con ligas privadas");
 assert.ok(fantasy.includes("competitionSlug=competition"), "equipo aleatorio con guarda de sesión/competición");
-const basket = read("basket-arena.html");
+const basket = (read("basket-arena.html")+read("basket-arena.css")+read("basket-arena.js"));
 assert.ok(basket.includes("user?.user_metadata?.username"), "fin de partida sin sesión no rompe");
 assert.ok(basket.includes("duelData.winner_is_me"), "duelo sin UUID del rival (winner_is_me)");
 assert.ok(!basket.includes("winner_id"), "cliente sin winner_id");
