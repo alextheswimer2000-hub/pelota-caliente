@@ -797,6 +797,10 @@ function renderCareerSquadPlanner(c,club,players,content){
  let formation=savedPlanner.formation||"4-3-3";
  let selected=(savedPlanner.slots||[]).map(slot=>slot.player_id||"");
  let bench=(savedPlanner.bench||[]);
+ // El autocompletado solo se ejecuta al entrar por primera vez o al pulsar
+ // "Rellenar mejor once". "Vaciar once" conserva los huecos vacíos.
+ let autoFillMissing=!savedPlanner.lineup_cleared&&selected.filter(Boolean).length===0;
+ let lineupCleared=!!savedPlanner.lineup_cleared;
  const sorted=[...players].sort((a,b)=>(Number(b.current_overall)||0)-(Number(a.current_overall)||0)||a.player_name.localeCompare(b.player_name,"es"));
  const getSlots=()=>FORMATION_SLOTS[formation]||FORMATION_SLOTS["4-3-3"];
  const bestFor=(position,used)=>{
@@ -810,8 +814,10 @@ function renderCareerSquadPlanner(c,club,players,content){
   selected=slots.map((pos,index)=>{
    const current=players.find(p=>p.id===selected[index]);
    if(current&&!used.has(current.id)){used.add(current.id);return current.id}
+   if(!autoFillMissing)return "";
    const candidate=bestFor(pos,used);if(candidate)used.add(candidate.id);return candidate?.id||"";
   });
+  autoFillMissing=false;
   bench=bench.filter(id=>players.some(p=>p.id===id)&&!used.has(id)).slice(0,7);
  };
  const draw=()=>{
@@ -844,13 +850,13 @@ function renderCareerSquadPlanner(c,club,players,content){
    '<div class="panel"><h3>PROFUNDIDAD DE PLANTILLA</h3><p class="workspace-note">Cobertura orientativa por líneas, calculada con los jugadores disponibles.</p>'+
    '<div class="planner-depth-grid">'+[{label:"PORTEROS",group:"POR",target:2},{label:"DEFENSAS",group:"DEF",target:6},{label:"CENTROCAMPISTAS",group:"MID",target:6},{label:"DELANTEROS",group:"ATT",target:4}].map(g=>{const list=players.filter(p=>plannerPositionGroup(p.position)===g.group);return '<div class="planner-depth-card"><b>'+g.label+'</b><strong>'+list.length+' / '+g.target+'</strong><small>'+(list.length<g.target?"Necesita refuerzos":"Cobertura suficiente")+'</small></div>'}).join("")+'</div></div>';
   pcHydrateFaces(content);
-  content.querySelector("#plannerFormation").addEventListener("change",event=>{formation=event.target.value;selected=[];draw()});
-  content.querySelector("#plannerAutoFill").addEventListener("click",()=>{selected=[];bench=[];draw()});
-  content.querySelector("#plannerClear").addEventListener("click",()=>{selected=getSlots().map(()=>"");bench=[];draw()});
+  content.querySelector("#plannerFormation").addEventListener("change",event=>{formation=event.target.value;selected=[];bench=[];lineupCleared=false;autoFillMissing=true;draw()});
+  content.querySelector("#plannerAutoFill").addEventListener("click",()=>{selected=[];bench=[];lineupCleared=false;autoFillMissing=true;draw()});
+  content.querySelector("#plannerClear").addEventListener("click",()=>{selected=getSlots().map(()=>"");bench=[];lineupCleared=true;autoFillMissing=false;draw()});
   content.querySelectorAll("[data-planner-slot]").forEach(select=>select.addEventListener("change",()=>{
    const index=Number(select.dataset.plannerSlot),id=select.value;
    if(id&&selected.some((value,i)=>i!==index&&value===id)){alert("Ese jugador ya está seleccionado en otra posición.");draw();return}
-   selected[index]=id;draw();
+   selected[index]=id;lineupCleared=false;draw();
   }));
   content.querySelectorAll("[data-planner-bench]").forEach(select=>select.addEventListener("change",()=>{
    const index=Number(select.dataset.plannerBench),id=select.value;
@@ -861,7 +867,7 @@ function renderCareerSquadPlanner(c,club,players,content){
    const button=content.querySelector("#plannerSave"),state=content.querySelector("#plannerSaveState");
    button.disabled=true;button.textContent="GUARDANDO…";state.textContent="GUARDANDO";
    try{
-    const plannerState={formation,slots:selected.map((player_id,slot)=>({slot,position:getSlots()[slot],player_id:player_id||null})).filter(slot=>slot.player_id),bench:bench.filter(Boolean),updated_at:new Date().toISOString()};
+    const plannerState={formation,slots:selected.map((player_id,slot)=>({slot,position:getSlots()[slot],player_id:player_id||null})).filter(slot=>slot.player_id),bench:bench.filter(Boolean),lineup_cleared:lineupCleared,updated_at:new Date().toISOString()};
     const nextSettings={...(c.save.settings||{}),squad_planner:plannerState};
     const {error}=await db.from("career_saves").update({settings:nextSettings}).eq("id",c.save.id).eq("user_id",session.user.id);
     if(error)throw error;
