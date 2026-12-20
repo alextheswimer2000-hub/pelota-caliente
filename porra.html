@@ -392,7 +392,12 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState===
 window.addEventListener("online",refreshRankingSoon);
 function loadWithRetry(){load().catch(()=>{const s=document.getElementById("status");s.innerHTML='No se pudieron cargar los partidos. <button type="button" class="save" id="matchesRetry" style="width:auto;padding:8px 14px">REINTENTAR</button>';document.getElementById("matchesRetry").addEventListener("click",loadWithRetry);});}
 /* Entrar o salir sin recargar: botones y pronósticos se refrescan. */
-db.auth.onAuthStateChange(event=>{if(event==="SIGNED_IN"||event==="SIGNED_OUT")loadWithRetry();});
+db.auth.onAuthStateChange(event=>{/* Al cerrar sesión el borrador local se borra: en un dispositivo
+   compartido, quien entre después no debe ver ni poder guardar los
+   pronósticos sin guardar de la cuenta anterior. El borrador anónimo
+   se conserva al iniciar sesión (es de quien lo escribió). */
+ if(event==="SIGNED_OUT"){try{localStorage.removeItem(PORRA_DRAFT_KEY)}catch(e){}}
+ if(event==="SIGNED_IN"||event==="SIGNED_OUT")loadWithRetry();});
 loadWithRetry();
 });
 </script><script defer src="./cuenta.js"></script><nav id="pcSiteNav" aria-label="Navegación principal"><a href="./index.html" data-pc="index.html"><b>⌂</b>INICIO</a><a href="./marcadores.html" data-pc="marcadores.html"><b>⚽</b>MARCADORES</a><a href="./clasificaciones.html" data-pc="clasificaciones.html"><b>▤</b>LIGAS</a><a href="./juegos.html" data-pc="juegos.html"><b>🎮</b>JUEGOS</a><a href="./modo-carrera.html" data-pc="modo-carrera.html"><b>🏆</b>CARRERA</a></nav>

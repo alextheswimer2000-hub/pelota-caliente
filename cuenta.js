@@ -7,6 +7,19 @@
   const URL = "https://dhqyayfjthubyauxfndv.supabase.co";
   const KEY = "sb_publishable_s1ArZIg0iegOt8P9fMtosQ_6mXC48ls";
   const USERNAME_RE = /^[A-Za-z0-9_.-]{3,24}$/;
+  /* Nombres que suplantan a la marca o a la administración en chat,
+     rankings y amigos: el servidor los rechaza (claim_username y
+     constraint en profiles); aquí se avisa antes de guardar. La
+     comparación quita punto/guion/guion bajo: pelota.caliente y
+     pelotacaliente son el mismo nombre a ojos de cualquiera. */
+  const RESERVED_USERNAMES = new Set([
+    "admin", "administrador", "administracion", "soporte",
+    "pelotacaliente", "pelotacalientees", "cuentaoficial",
+    "pelotacalienteoficial", "oficial", "moderador", "moderacion",
+    "staff", "sistema", "root", "aficionado", "manager", "jugador",
+  ]);
+  const isReservedUsername = (name) =>
+    RESERVED_USERNAMES.has(String(name || "").toLowerCase().replace(/[._-]/g, ""));
   const AVATARS = ["⚽", "🏀", "🦁", "🐺", "🦅", "🐉", "👑", "🔥"];
   const hashParams = new URLSearchParams(location.hash.replace(/^#/, ""));
   const queryParams = new URLSearchParams(location.search);
@@ -407,7 +420,7 @@ header .brand,header.top .brand,.topbar .topbrand,main>.top .brand{flex:0 1 auto
   window.PcCuenta = {
     ready,
     get identity() { return identity; },
-    validateUsername: (name) => USERNAME_RE.test(String(name || "").trim()),
+    validateUsername: (name) => USERNAME_RE.test(String(name || "").trim()) && !isReservedUsername(name),
     usernameHint: "3 a 24 caracteres: letras, números, punto, guion o guion bajo. Sin espacios.",
     async refresh() {
       if (!client) return identity;
@@ -420,6 +433,8 @@ header .brand,header.top .brand,.topbar .topbrand,main>.top .brand{flex:0 1 auto
       const name = String(username || "").trim();
       if (!USERNAME_RE.test(name))
         throw new Error("Nombre de usuario no válido: " + window.PcCuenta.usernameHint);
+      if (isReservedUsername(name))
+        throw new Error("Ese nombre de usuario está reservado para Pelota Caliente. Elige otro.");
       const chosenAvatar = AVATARS.includes(avatar) ? avatar : "⚽";
       if (profileBusy) throw new Error("Ya se está guardando tu perfil. Espera un momento.");
       profileBusy = true;
