@@ -92,12 +92,13 @@ class TestEuroliga(unittest.TestCase):
                 sum(1 for n in sel if n["competicion"] == comp), 6, comp)
 
     def test_apartado_en_portada(self):
-        for marca in ('id="euroliga"', 'id="noticias-euroliga"',
-                      'href="#euroliga"', "Euroliga", "basket-subnav",
-                      '"euroliga":"EUROLIGA"', "esEuroliga",
-                      "zona-euroliga", "comp-euroliga"):
+        for marca in ('id="baloncesto"', 'class="basket-tabs"',
+                      'data-basket-tab="panel-basket-euroliga"',
+                      'id="noticias-euroliga"', 'role="tablist"'):
             self.assertIn(marca, self.index)
-        # El genérico ya no se vende como Euroliga.
+        for marca in ('"euroliga":"EUROLIGA"', "esEuroliga",
+                      'a.className="card comp-"+comp'):
+            self.assertIn(marca, self.portada)
         self.assertNotIn("Euroliga y más", self.index)
 
 

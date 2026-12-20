@@ -75,11 +75,19 @@ class TestAcbNba(unittest.TestCase):
         self.assertIn("as-reciente", [n["titulo"] for n in sel])
         self.assertEqual(len(sel), 6)
 
-    def test_apartados_en_portada(self):
-        for marca in ('id="acb"', 'id="noticias-acb"', 'id="nba"',
-                      'href="#acb"', "Liga ACB", "basket-subnav",
-                      '"acb":"LIGA ACB"', "esACB", "zona-acb"):
+    def test_pestanas_en_portada(self):
+        for marca in (
+            'id="baloncesto"', 'class="basket-tabs"',
+            'role="tablist"', 'data-basket-tab="panel-basket-nba"',
+            'data-basket-tab="panel-basket-acb"',
+            'data-basket-tab="panel-basket-euroliga"',
+            'id="noticias-nba"', 'id="noticias-acb"',
+            'id="noticias-euroliga"', 'id="noticias-basket"',
+            'aria-selected="true"', 'role="tabpanel"',
+        ):
             self.assertIn(marca, self.index)
+        for obsolete in ('class="basket-subnav"',):
+            self.assertNotIn(obsolete, self.index)
 
 
 if __name__ == "__main__":

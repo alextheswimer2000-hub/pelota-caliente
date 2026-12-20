@@ -128,10 +128,19 @@ body.vista-baloncesto .zona-baloncesto{scroll-margin-top:18px}
 <div class="pc-ad-slot" data-pc-publicidad="portada-ultima-hora"></div>
 <section class="section" id="mercado"><div class="sectionhead"><h2>🚨 Mercado de fichajes · Fabrizio Romano</h2><span>RUMORES Y MOVIMIENTOS</span></div><p class="muted">Publicaciones recientes de Fabrizio Romano. Los rumores se identifican como información pendiente de confirmación y enlazan a la fuente original.</p><div id="noticias-mercado" class="grid"></div></section>
 <section class="section" id="futbol"><div class="sectionhead"><h2>⚽ Fútbol</h2><span>ESPAÑA Y EUROPA</span></div><div id="noticias-futbol" class="grid"></div></section>
-<section class="section zona-baloncesto" id="baloncesto"><div class="sectionhead"><h2>🏀 Baloncesto</h2><span>MÁS BALONCESTO</span></div><nav class="basket-subnav" aria-label="Apartados de baloncesto"><a href="#nba">🏀 NBA</a><a href="#acb">🏀 Liga ACB</a><a href="#euroliga">🌍 Euroliga</a><a href="#baloncesto" aria-current="true">🏀 Más baloncesto</a></nav><div id="noticias-basket" class="grid"></div></section>
-<section class="section zona-baloncesto zona-euroliga" id="euroliga"><div class="sectionhead"><h2>🌍 Euroliga</h2><span>BALONCESTO EUROPEO</span></div><nav class="basket-subnav" aria-label="Apartados de baloncesto"><a href="#nba">🏀 NBA</a><a href="#acb">🏀 Liga ACB</a><a href="#euroliga" aria-current="true">🌍 Euroliga</a><a href="#baloncesto">🏀 Más baloncesto</a></nav><div id="noticias-euroliga" class="grid"></div></section>
-<section class="section zona-baloncesto zona-acb" id="acb"><div class="sectionhead"><h2>🏀 Liga ACB</h2><span>LIGA ENDESA · BALONCESTO ESPAÑOL</span></div><nav class="basket-subnav" aria-label="Apartados de baloncesto"><a href="#nba">🏀 NBA</a><a href="#acb" aria-current="true">🏀 Liga ACB</a><a href="#euroliga">🌍 Euroliga</a><a href="#baloncesto">🏀 Más baloncesto</a></nav><div id="noticias-acb" class="grid"></div></section>
-<section class="section zona-baloncesto zona-nba" id="nba"><div class="sectionhead"><h2>🏀 NBA</h2><span>LA MEJOR LIGA DEL MUNDO</span></div><nav class="basket-subnav" aria-label="Apartados de baloncesto"><a href="#nba" aria-current="true">🏀 NBA</a><a href="#acb">🏀 Liga ACB</a><a href="#euroliga">🌍 Euroliga</a><a href="#baloncesto">🏀 Más baloncesto</a></nav><div id="noticias-nba" class="grid"></div></section>
+<section class="section zona-baloncesto" id="baloncesto">
+ <div class="sectionhead"><h2>🏀 Baloncesto</h2><span>NBA · ACB · EUROLIGA</span></div>
+ <div class="basket-tabs" role="tablist" aria-label="Competiciones de baloncesto">
+  <button type="button" class="basket-tab active" role="tab" aria-selected="true" aria-controls="panel-basket-general" data-basket-tab="panel-basket-general">🏀 Todo</button>
+  <button type="button" class="basket-tab" role="tab" aria-selected="false" aria-controls="panel-basket-nba" data-basket-tab="panel-basket-nba">NBA</button>
+  <button type="button" class="basket-tab" role="tab" aria-selected="false" aria-controls="panel-basket-acb" data-basket-tab="panel-basket-acb">Liga ACB</button>
+  <button type="button" class="basket-tab" role="tab" aria-selected="false" aria-controls="panel-basket-euroliga" data-basket-tab="panel-basket-euroliga">Euroliga</button>
+ </div>
+ <div id="panel-basket-general" class="basket-tab-panel" data-basket-panel role="tabpanel" aria-label="Todo el baloncesto"><div id="noticias-basket" class="grid"></div></div>
+ <div id="panel-basket-nba" class="basket-tab-panel" data-basket-panel role="tabpanel" aria-label="NBA" hidden><span id="nba" class="basket-hash-anchor" aria-hidden="true"></span><div id="noticias-nba" class="grid"></div></div>
+ <div id="panel-basket-acb" class="basket-tab-panel" data-basket-panel role="tabpanel" aria-label="Liga ACB" hidden><span id="acb" class="basket-hash-anchor" aria-hidden="true"></span><div id="noticias-acb" class="grid"></div></div>
+ <div id="panel-basket-euroliga" class="basket-tab-panel" data-basket-panel role="tabpanel" aria-label="Euroliga" hidden><span id="euroliga" class="basket-hash-anchor" aria-hidden="true"></span><div id="noticias-euroliga" class="grid"></div></div>
+</section>
 <section class="section" id="competiciones"><div class="sectionhead"><h2>🏆 Las grandes ligas europeas</h2><span>ACTUALIDAD POR COMPETICIÓN</span></div>
 <div class="competition-grid">
  <article class="competition-panel comp-champions"><div class="competition-title">⭐ UEFA CHAMPIONS LEAGUE</div><div id="noticias-champions" class="grid"></div></article>
@@ -272,6 +281,28 @@ if("IntersectionObserver" in window){var dentro=new Set();var obs=new Intersecti
  window.addEventListener('hashchange',syncBasketballView);
  document.addEventListener('DOMContentLoaded',syncBasketballView);
  syncBasketballView();
+})();
+</script>
+<script id="basketball-tabs-script">
+(function(){
+ const tabs=Array.from(document.querySelectorAll("[data-basket-tab]"));
+ const panels=Array.from(document.querySelectorAll("[data-basket-panel]"));
+ if(!tabs.length||!panels.length)return;
+ const hashToPanel={"#nba":"panel-basket-nba","#acb":"panel-basket-acb","#euroliga":"panel-basket-euroliga","#baloncesto":"panel-basket-general"};
+ function activate(panelId,focus){
+  tabs.forEach(function(tab){const selected=tab.dataset.basketTab===panelId;tab.classList.toggle("active",selected);tab.setAttribute("aria-selected",String(selected));tab.tabIndex=selected?0:-1;if(selected&&focus)tab.focus();});
+  panels.forEach(function(panel){panel.hidden=panel.id!==panelId;});
+ }
+ tabs.forEach(function(tab){tab.addEventListener("click",function(){activate(tab.dataset.basketTab,false);});});
+ const tablist=document.querySelector(".basket-tabs");
+ tablist.addEventListener("keydown",function(event){
+  if(!["ArrowLeft","ArrowRight","Home","End"].includes(event.key))return;
+  event.preventDefault();const current=tabs.indexOf(document.activeElement);
+  const next=event.key==="Home"?0:event.key==="End"?tabs.length-1:(current+(event.key==="ArrowRight"?1:-1)+tabs.length)%tabs.length;
+  activate(tabs[next].dataset.basketTab,true);
+ });
+ function syncHash(){activate(hashToPanel[(location.hash||"").toLowerCase()]||"panel-basket-general",false);}
+ window.addEventListener("hashchange",syncHash);syncHash();
 })();
 </script>
 </body></html>
