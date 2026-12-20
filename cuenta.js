@@ -408,6 +408,15 @@ header .brand,header.top .brand,.topbar .topbrand,main>.top .brand{flex:0 1 auto
     if (client && identity) setTimeout(() => client.auth.getUser().then(({ data }) => loadIdentity(data.user, { force: true })), 1600);
   });
 
+  let identityRefreshTimer = null;
+  window.addEventListener("pelota:refresh-points", () => {
+    if (!client || !identity) return;
+    clearTimeout(identityRefreshTimer);
+    identityRefreshTimer = setTimeout(() => {
+      client.auth.getUser().then(({ data }) => loadIdentity(data.user, { force: true })).catch(() => {});
+    }, 500);
+  });
+
   window.__pcCuenta = true;
   window.PcCuenta = {
     ready,
