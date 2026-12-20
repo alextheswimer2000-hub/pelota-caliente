@@ -120,9 +120,12 @@ class OrdenCandidatasPanelesTests(unittest.TestCase):
         ]
         orden = [c["titulo"]
                  for c in self.r["ordenar_candidatas"](candidatas)]
+        # Champions en el grupo 2 desde 2026-12-20 (0/100 dos
+        # ciclos seguidos): por fecha dentro del grupo.
         self.assertEqual(
             orden,
-            ["ligue1-vieja", "seriea", "champions-reciente", "premier"])
+            ["ligue1-vieja", "champions-reciente", "seriea",
+             "premier"])
         # Baloncesto agota su tope (8) y al fútbol le quedan >=4
         # del total de 12, sin subir el presupuesto contra Google.
         r = self.r

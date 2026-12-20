@@ -89,6 +89,9 @@ class MismoHechoTests(unittest.TestCase):
             noticia("Fermín y Lamine, juntos de vacaciones con "
                     "sus parejas a Dubai", "general",
                     imagen=None, resumen_propio=None),
+            # La misma sanción sin nombrarla: «sin público».
+            noticia("Marsella jugará sus partidos en casa sin "
+                    "público en la Europa League", "europa-league"),
         ]
         titulos = self._titulos(noticias)
         self.assertEqual(len(titulos), 4)
