@@ -1,5 +1,6 @@
 """Regresión de navegación móvil en Fantasy y estadísticas de jugadores."""
 import pathlib
+import re
 import unittest
 
 RAIZ = pathlib.Path(__file__).resolve().parents[1]
@@ -20,7 +21,9 @@ class MobileNavigationTests(unittest.TestCase):
 
     def test_cache_pwa_renovada(self):
         sw = (RAIZ / "sw.js").read_text(encoding="utf-8")
-        self.assertIn('const CACHE_NAME = "pelota-caliente-v95"', sw)
+        match = re.search(r'const CACHE_NAME = "pelota-caliente-v(\\d+)"', sw)
+        self.assertIsNotNone(match)
+        self.assertGreaterEqual(int(match.group(1)), 96)
 
 
 if __name__ == "__main__":
