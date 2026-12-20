@@ -116,9 +116,12 @@ footer{text-align:center;color:#7f899a;font-size:10px;padding:24px}
 <button type="button" id="sharePorra" class="save" style="margin-top:14px">📣 RETAR A TUS AMIGOS</button><p class="status" id="shareStatus" aria-live="polite"></p>
 </main>
 <footer>PELOTA CALIENTE · La pasión se juega también.</footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4"></script>
-<script src="./supabase-guard.js"></script>
+<script>/* Identidad temprana: la cuenta (defer) puede emitir pelota:identidad antes de que el script principal arranque en DOMContentLoaded; se guarda el username para no perderlo. */window.__pcIdentidadUsername="";window.addEventListener("pelota:identidad",function(e){window.__pcIdentidadUsername=String((e.detail&&e.detail.username)||"");});</script>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4"></script>
+<script defer src="./supabase-guard.js"></script>
 <script>
+/* Con defer, Supabase llega antes de DOMContentLoaded (patron Basket/Fantasy): el parser ya no se para a bajar/ejecutar la libreria y la navegacion inferior aparece sin esperarla. */
+document.addEventListener("DOMContentLoaded",()=>{
 const SUPABASE_URL="https://dhqyayfjthubyauxfndv.supabase.co";
 const SUPABASE_KEY="sb_publishable_s1ArZIg0iegOt8P9fMtosQ_6mXC48ls";
 const db=window.__pcSupabaseClient||(window.__pcSupabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY));
@@ -334,7 +337,7 @@ document.getElementById("fillRandom").addEventListener("click",()=>{
  });
  document.getElementById("saveAllStatus").textContent=filled?("🎲 Rellenados "+filled+" pronóstico"+(filled===1?"":"s")+" vacío"+(filled===1?"":"s")+". Revísalos y pulsa «Guardar todos»."):"No quedan tarjetas vacías por rellenar.";
 });
-let myUsername="",lastRankingRows=null,rankingWeekLabel="esta semana";
+let myUsername=window.__pcIdentidadUsername||"",lastRankingRows=null,rankingWeekLabel="esta semana";
 window.addEventListener("pelota:identidad",e=>{myUsername=String(e.detail?.username||"");if(lastRankingRows)paintRanking(lastRankingRows);});
 function paintRanking(data){
  const medals=["🥇","🥈","🥉"];
@@ -391,6 +394,7 @@ function loadWithRetry(){load().catch(()=>{const s=document.getElementById("stat
 /* Entrar o salir sin recargar: botones y pronósticos se refrescan. */
 db.auth.onAuthStateChange(event=>{if(event==="SIGNED_IN"||event==="SIGNED_OUT")loadWithRetry();});
 loadWithRetry();
+});
 </script><script defer src="./cuenta.js"></script><nav id="pcSiteNav" aria-label="Navegación principal"><a href="./index.html" data-pc="index.html"><b>⌂</b>INICIO</a><a href="./marcadores.html" data-pc="marcadores.html"><b>⚽</b>MARCADORES</a><a href="./clasificaciones.html" data-pc="clasificaciones.html"><b>▤</b>LIGAS</a><a href="./juegos.html" data-pc="juegos.html"><b>🎮</b>JUEGOS</a><a href="./modo-carrera.html" data-pc="modo-carrera.html"><b>🏆</b>CARRERA</a></nav>
 <button id="pcDrawerBtn" aria-expanded="false" aria-controls="pcDrawer" type="button" aria-label="Abrir menú">☰</button>
 <div id="pcDrawerBackdrop"></div>
