@@ -865,6 +865,15 @@ def motivo_no_resumible(noticia):
     # ocupaba hueco Premier en móvil. No es una noticia.
     if "live stream" in titulo:
         return "pagina_de_datos"
+    # Corazón/política de grada, no deporte: «Bebé y boda
+    # para dos estrellas del baloncesto mundial» (MARCA, cupo
+    # NBA) y «El Spotify Camp Nou recibe a Márquez con
+    # silbidos y a Puigdemont, con aplausos» (AS, LaLiga)
+    # ocupaban hueco del top-100 el 2026-12-20 01:28 UTC.
+    if "bebé y boda" in titulo or "bebe y boda" in titulo \
+            or ("con silbidos" in titulo
+                and "con aplausos" in titulo):
+        return "pagina_de_datos"
     if "biwenger" in titulo or "biwenger" in enlace \
             or "superpica" in titulo:
         return "pagina_de_datos"

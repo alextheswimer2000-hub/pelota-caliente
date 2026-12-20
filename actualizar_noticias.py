@@ -344,6 +344,15 @@ def motivo_no_resumible(enlace, titulo):
     # ocupaba hueco Premier en móvil. No es una noticia.
     if "live stream" in titulo:
         return "pagina_de_datos"
+    # Corazón/política de grada, no deporte: «Bebé y boda
+    # para dos estrellas del baloncesto mundial» (MARCA, cupo
+    # NBA) y «El Spotify Camp Nou recibe a Márquez con
+    # silbidos y a Puigdemont, con aplausos» (AS, LaLiga)
+    # ocupaban hueco del top-100 el 2026-12-20 01:28 UTC.
+    if "bebé y boda" in titulo or "bebe y boda" in titulo \
+            or ("con silbidos" in titulo
+                and "con aplausos" in titulo):
+        return "pagina_de_datos"
     if "biwenger" in titulo or "biwenger" in enlace \
             or "superpica" in titulo:
         return "pagina_de_datos"
@@ -688,9 +697,21 @@ def deduplicar_casi_identicas(noticias, umbral=0.75, horas=48):
     _EVENTO = {"salida", "sancio", "record", "triple", "vacaci",
                "fichaj", "renova", "lesion", "fractu", "expuls",
                "dimite", "destit", "acuerd", "traspas", "cesion",
-               "campeo", "clasif", "elimin", "renunc", "retira"}
+               "campeo", "clasif", "elimin", "renunc", "retira",
+               # MVP de jornada x2 (Chris Jones, Euroliga
+               # 2026-12-20 01:28 UTC) y hat-trick x2 (Arnu)
+               # son el mismo hecho con ángulo distinto.
+               "mvp", "hattri"}
     _SINONIMOS = {"desvin": "salida", "deja": "salida",
                   "abando": "salida", "sale": "salida",
+                  # Continuidad = renovación a efectos de
+                  # mismo hecho («Gregor Glas seguirá…» +
+                  # «…continuará en el FIATC Girona hasta
+                  # final de temporada», ACB x2 el
+                  # 2026-12-20). «trick» es la raíz que deja
+                  # «hat-trick» al tokenizar.
+                  "seguir": "renova", "contin": "renova",
+                  "renuev": "renova", "trick": "hattri",
                   # «Marsella jugará sus partidos en casa sin
                   # público en la Europa League» es la misma
                   # sanción UEFA que «La UEFA sanciona al
@@ -706,6 +727,43 @@ def deduplicar_casi_identicas(noticias, umbral=0.75, horas=48):
                 for w in re.findall(r"[a-z0-9]+", texto)
                 if len(w) > 2 and w not in _TOKENS_RUIDO_TITULO}
     raices = [_raices(n.get("titulo")) for n in noticias]
+    # Título + resumen propio ya guardado: la crónica con
+    # marcador en el titular y la pieza de ángulo sin marcador
+    # («1-3: Un hat-trick de Arnu funde al Almería» + «Arnu
+    # ‘Schwarzenegger’ hace añicos al Almería», «115-98: El
+    # festival de triples de Unicaja…» + «El Unicaja iguala el
+    # récord histórico de triples…» y Lleida-Breogán 95-91 x2,
+    # 2026-12-20 01:28 UTC) solo se reconocen como el mismo
+    # partido cruzando el resumen, donde sí constan marcador,
+    # equipos y evento en ambas. Sin resumen en las dos no se
+    # usa esta vía: el titular solo ya tenía su regla.
+    raices_completas = [
+        _raices((n.get("titulo") or "") + " "
+                + (n.get("resumen_propio") or ""))
+        if n.get("resumen_propio") else set()
+        for n in noticias]
+    def _propios(texto):
+        # Nombres propios (mayúscula inicial, no al abrir el
+        # titular): «Mario Gila» en las dos piezas de su lesión
+        # identifica el hecho aunque cada titular añada su
+        # ángulo y la contención no llegue a 0,5.
+        palabras = re.findall(r"[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+", texto or "")
+        propios = set()
+        for pos, palabra in enumerate(palabras):
+            if pos and len(palabra) > 2 and palabra[0].isupper() \
+                    and not palabra.isupper():
+                limpio = unicodedata.normalize("NFKD", palabra.lower())
+                limpio = "".join(c for c in limpio
+                                 if not unicodedata.combining(c))
+                if limpio not in _TOKENS_RUIDO_TITULO:
+                    propios.add(limpio[:6])
+        return propios
+    propios = [_propios(n.get("titulo")) for n in noticias]
+    propios_completos = [
+        _propios((n.get("titulo") or "") + ". "
+                 + (n.get("resumen_propio") or ""))
+        if n.get("resumen_propio") else set()
+        for n in noticias]
     def _mismo_hecho(i, j):
         a, b = raices[i], raices[j]
         if not a or not b:
@@ -728,7 +786,48 @@ def deduplicar_casi_identicas(noticias, umbral=0.75, horas=48):
                                        titulo_j0)))
         mismo_marcador = bool(marcadores) and \
             len(compartidas - _GENERICAS) >= 1
-        if not mismo_marcador:
+        # Vía título+resumen (ver raices_completas): mismo
+        # marcador o mismo evento en el texto completo, con
+        # al menos dos nombres propios y seis raíces con
+        # contenido compartidas. Dos partidos distintos con
+        # el mismo marcador no comparten equipos/jugadores.
+        completas = raices_completas[i] & raices_completas[j]
+        texto_i = (titulo_i0 + " "
+                   + (noticias[i].get("resumen_propio") or "").lower())
+        texto_j = (titulo_j0 + " "
+                   + (noticias[j].get("resumen_propio") or "").lower())
+        marcadores_completos = (
+            set(re.findall(r"\b\d{1,3}\s*[-–]\s*\d{1,3}\b", texto_i))
+            & set(re.findall(r"\b\d{1,3}\s*[-–]\s*\d{1,3}\b", texto_j)))
+        # Solo dos vías, para no fusionar ángulos distintos
+        # del mismo partido de fútbol (audio de la expulsión
+        # de Gerard, gesto con Flick, máscara de Joan García:
+        # mismo 3-0 en el resumen y piezas distintas): crónica
+        # de baloncesto con el mismo marcador (Lleida,
+        # Unicaja, Murcia x2 en ACB) o hazaña estadística
+        # compartida en el texto completo (triples/récord/
+        # hat-trick: Unicaja y Arnu).
+        _comp_i = str(noticias[i].get("competicion", "")).lower()
+        _comp_j = str(noticias[j].get("competicion", "")).lower()
+        mismo_hecho_completo = bool(
+            raices_completas[i] and raices_completas[j]
+            and len(completas - _GENERICAS) >= 6
+            and len(propios_completos[i] & propios_completos[j]) >= 2
+            and ((marcadores_completos
+                  and _comp_i == _comp_j
+                  and _comp_i in ("nba", "acb", "euroliga",
+                                  "baloncesto"))
+                 or (completas & {"triple", "hattri", "record"})))
+        # Evento + nombre propio compartido («lesión de Mario
+        # Gila» en la pieza SPORT sin resumen/foto y en la
+        # crónica AS del Milan-Como): la contención del
+        # titular corto no llega a 0,5 porque cada medio suma
+        # su ángulo, pero evento y protagonista coinciden.
+        evento_con_propio = bool(
+            len(compartidas) >= 3 and (compartidas & _EVENTO)
+            and len(propios[i] & propios[j]) >= 2)
+        if not mismo_marcador and not mismo_hecho_completo \
+                and not evento_con_propio:
             if len(compartidas) < 3 or \
                     len(compartidas) / min(len(a), len(b)) < 0.5:
                 return False
@@ -749,9 +848,17 @@ def deduplicar_casi_identicas(noticias, umbral=0.75, horas=48):
             return bool(re.search(r"\b\d{1,3}\s*[-–]\s*\d{1,3}\b",
                                   titulo)) or "resumen, goles" in titulo \
                 or "resumen y goles" in titulo
-        if _es_cronica(titulo_i) != _es_cronica(titulo_j):
+        # Crónica con marcador contra ángulo sin marcador ya
+        # no bloquea si el texto completo (o evento+propio)
+        # acredita el mismo hecho; sin esa prueba sigue
+        # bloqueando (crónica contra jugada suelta).
+        if _es_cronica(titulo_i) != _es_cronica(titulo_j) \
+                and not mismo_hecho_completo \
+                and not evento_con_propio:
             return False
-        if (a ^ b) & (_JUGADA | _ANGULO):
+        if (a ^ b) & _ANGULO:
+            return False
+        if (a ^ b) & _JUGADA and not mismo_hecho_completo:
             return False
         return True
     fechas = []
@@ -859,6 +966,15 @@ def titulo_es_pagina_datos(titulo, enlace=""):
     # Streaming DAZN (/en-ES/home/ + «Live Stream Online»):
     # ver motivo_no_resumible; aquí cae en la ingesta.
     if "/home/" in enlace or "live stream" in texto:
+        return True
+    # Corazón/política de grada, no deporte: «Bebé y boda
+    # para dos estrellas del baloncesto mundial» (MARCA, cupo
+    # NBA) y «El Spotify Camp Nou recibe a Márquez con
+    # silbidos y a Puigdemont, con aplausos» (AS, LaLiga)
+    # ocupaban hueco del top-100 el 2026-12-20 01:28 UTC.
+    if "bebé y boda" in texto or "bebe y boda" in texto \
+            or ("con silbidos" in texto
+                and "con aplausos" in texto):
         return True
     # Ficha de estadísticas del partido en inglés en la URL
     # («Estadísticas: FC Bayern vs. Bremen», fcbayern.com
