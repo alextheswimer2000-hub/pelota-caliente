@@ -2192,13 +2192,15 @@ function playerMatchStrength(player){
 function positionalStrength(clubId){
  const allSquad=currentCareer.players.filter(p=>p.club_id===clubId);if(!allSquad.length)return 60;
  const fitSquad=allSquad.filter(p=>!isPlayerInjured(p));
- const squad=fitSquad.length>=7?fitSquad:allSquad;
- const rated=squad.map(player=>({player,strength:playerMatchStrength(player)}));
  if(clubId===currentCareer.managerClub.id){
-  const tactic=currentCareer.tactics.find(t=>t.club_id===clubId),ids=new Set((tactic?.lineup?.slots||[]).map(slot=>slot.player_id).filter(Boolean));
-  const selected=rated.filter(item=>ids.has(item.player.id));
-  if(selected.length>=7)return selected.reduce((total,item)=>total+item.strength,0)/selected.length;
+  const tactic=currentCareer.tactics.find(t=>t.club_id===clubId)||{};
+  // La fuerza previa al partido debe usar el mismo once completo que el editor y el simulador.
+  const resolved=resolveTacticalLineup(tactic,fitSquad);
+  const starters=resolved.map(slot=>slot.player).filter(Boolean).slice(0,11);
+  if(starters.length)return starters.reduce((total,player)=>total+playerMatchStrength(player),0)/starters.length;
  }
+ const squad=fitSquad.length?fitSquad:allSquad;
+ const rated=squad.map(player=>({player,strength:playerMatchStrength(player)}));
  rated.sort((a,b)=>b.strength-a.strength);
  const top=rated.slice(0,11);
  return top.reduce((total,item)=>total+item.strength,0)/Math.max(1,top.length);
