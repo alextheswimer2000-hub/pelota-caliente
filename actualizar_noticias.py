@@ -324,6 +324,28 @@ def motivo_no_resumible(enlace, titulo):
     if "al descanso" in titulo and ("1x1" in titulo
                                     or "notas" in titulo):
         return "pagina_de_datos"
+    # 1x1 / uno por uno final: es una lista de notas por jugador,
+    # no una crónica; el resumen automático inventaba hechos
+    # (2026-12-20 01:03 UTC: «el portero Cubarsí... expulsado»
+    # y Ter Stegen/Olmo/Gordon en el Barça-Real Sociedad). La
+    # pieza sigue en el top-100 con su foto y enlace, pero no
+    # se resume ni se reutiliza el resumen ya guardado.
+    # Promo de otro fantasy («La Superpica de Biwenger», AS),
+    # encuesta-votación del medio («Encuesta Olé: ...») y
+    # fútbol regional catalán (Primera Catalana/Lliga Elit de
+    # MD, 3 de las 14 «general» el 2026-12-20) no son noticias
+    # para la portada nacional: fuera en la ingesta.
+    if "1x1" in titulo or "uno por uno" in titulo:
+        return "pagina_de_datos"
+    if "biwenger" in titulo or "biwenger" in enlace \
+            or "superpica" in titulo:
+        return "pagina_de_datos"
+    _enc = titulo.lstrip()
+    if _enc.startswith("encuesta ") and ":" in _enc[:30]:
+        return "pagina_de_datos"
+    if "/futbol-catala/" in enlace or "primera catalana" in titulo \
+            or "lliga elit" in titulo:
+        return "pagina_de_datos"
     # Espejo: ficha de estadísticas /statistics (FC Bayern
     # /matches/.../statistics) y servicio «resultados en vivo y
     # calendario» (365Scores) no son piezas resumibles.
@@ -682,13 +704,31 @@ def deduplicar_casi_identicas(noticias, umbral=0.75, horas=48):
         if not a or not b:
             return False
         compartidas = a & b
-        if len(compartidas) < 3 or \
-                len(compartidas) / min(len(a), len(b)) < 0.5:
-            return False
-        if len(compartidas - _GENERICAS) < 2:
-            return False
-        if not (compartidas & _EVENTO):
-            return False
+        # Misma crónica con el mismo marcador y un equipo en
+        # común (ACB 2026-12-20: Lleida-Breogán 95-91 x2 y
+        # Unicaja-Joventut 115-98 x2 en el top-100, cada medio
+        # con su ángulo): el marcador exacto + equipo en la
+        # misma competición y ventana es el mismo partido,
+        # aunque la contención de raíces no llegue a 0,5 ni
+        # haya raíz de evento. Las guardas de abajo (1x1,
+        # crónica contra jugada, jugada/ángulo nuevo) siguen
+        # aplicando.
+        titulo_i0 = (noticias[i].get("titulo") or "").lower()
+        titulo_j0 = (noticias[j].get("titulo") or "").lower()
+        marcadores = (set(re.findall(r"\b\d{1,3}\s*[-–]\s*\d{1,3}\b",
+                                     titulo_i0))
+                      & set(re.findall(r"\b\d{1,3}\s*[-–]\s*\d{1,3}\b",
+                                       titulo_j0)))
+        mismo_marcador = bool(marcadores) and \
+            len(compartidas - _GENERICAS) >= 1
+        if not mismo_marcador:
+            if len(compartidas) < 3 or \
+                    len(compartidas) / min(len(a), len(b)) < 0.5:
+                return False
+            if len(compartidas - _GENERICAS) < 2:
+                return False
+            if not (compartidas & _EVENTO):
+                return False
         comp_i = str(noticias[i].get("competicion", "")).lower()
         comp_j = str(noticias[j].get("competicion", "")).lower()
         if comp_i != comp_j and "general" not in (comp_i, comp_j) \
@@ -797,6 +837,17 @@ def titulo_es_pagina_datos(titulo, enlace=""):
     # es noticia y no cae.
     if "al descanso" in texto and ("1x1" in texto
                                    or "notas" in texto):
+        return True
+    # Promo Biwenger, encuesta-votación y regional catalán:
+    # ver motivo_no_resumible; aquí caen en la ingesta. El 1x1
+    # final NO cae (es noticia, solo deja de resumirse).
+    if "biwenger" in texto or "biwenger" in enlace \
+            or "superpica" in texto:
+        return True
+    if texto.startswith("encuesta ") and ":" in texto[:30]:
+        return True
+    if "/futbol-catala/" in enlace or "primera catalana" in texto \
+            or "lliga elit" in texto:
         return True
     # Ficha de estadísticas del partido en inglés en la URL
     # («Estadísticas: FC Bayern vs. Bremen», fcbayern.com
@@ -1491,12 +1542,20 @@ def clasificar(medio, titulo, enlace, categoria_base):
         # en directo | LaLiga Hypermotion» y «Primera RFEF hoy» se
         # pintaban como LaLiga/general (2026-12-19) y la Copa de la
         # Reina caía en el cajón genérico pese a venir en la URL.
+        # Sección de AS en la URL (/futbol/segunda/ y
+        # /futbol/primera/): sin esto «El Burgos remonta el
+        # Girona» salía LaLiga por el club y Joan García/
+        # Sarabia/Nervión caían en «general» (2026-12-20:
+        # 5 de las 14 general eran de /primera/ y 3 de
+        # /segunda/). RFEF/Catalana no heredan la sección.
         ("laliga2", [r"laliga hypermotion", r"segunda division",
-                     r"segunda división", r"liga hypermotion"]),
+                     r"segunda división", r"liga hypermotion",
+                     r"as\.com futbol segunda(?! rfef)"]),
         ("rfef", [r"primera rfef", r"segunda rfef", r"\brfef\b"]),
         ("femenino", [r"copa de la reina", r"copa reina", r"liga f\b",
                       r"futbol femenino", r"fútbol femenino"]),
-        ("laliga", [r"laliga", r"la liga"]),
+        ("laliga", [r"laliga", r"la liga",
+                    r"as\.com futbol primera(?! rfef| catalana)"]),
         ("seriea", [r"serie a", r"scudetto", r"calcio"]),
         ("bundesliga", [r"bundesliga"]),
         ("ligue1", [r"ligue 1"]),
@@ -1654,8 +1713,13 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
                                        "/resultados", "/clasificacion",
                                        "/calendario", "/standings/",
                                        "/stats/", "/season/",
-                                       "/round/", "/match/")) or any(
+                                       "/round/", "/match/",
+                                       "/futbol-catala/")) or any(
                 x in titulo for x in ("info del partido",
+                                      "1x1", "uno por uno",
+                                      "biwenger", "superpica",
+                                      "primera catalana",
+                                      "lliga elit",
                                       "mejores fotos", "mejores imágenes",
                                       "mejores imagenes", "a qué hora es",
                                       "a que hora es", "dónde ver",
@@ -1923,8 +1987,10 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
             "/multimedia/", "/estadisticas", "/resultados",
             "/clasificacion", "/calendario", "/home/",
             "/standings/", "/stats/",
-            "/season/", "/round/")) or any(
+            "/season/", "/round/", "/futbol-catala/")) or any(
             x in titulo for x in (
+                "1x1", "uno por uno", "biwenger", "superpica",
+                "primera catalana", "lliga elit",
                 "mejores fotos", "mejores imágenes", "mejores imagenes",
                 "fotogalería", "fotogaleria", "en imágenes",
                 "en imagenes", "galería de fotos", "galeria de fotos",
@@ -2186,6 +2252,11 @@ for candidata in ordenar_candidatas(candidatas):
     if resumen_es_previa_caducada(titular, resumen_propio):
         # Previa caducada reutilizada por URL: fuera, que el
         # generador redacte la crónica con el resultado.
+        resumen_propio = None
+    if resumen_propio and ("1x1" in titular.lower()
+                           or "uno por uno" in titular.lower()):
+        # Resumen de 1x1 ya guardado: inventaba hechos (ver
+        # motivo_no_resumible); la tarjeta va sin resumen.
         resumen_propio = None
 
     competicion_noticia = clasificar(
