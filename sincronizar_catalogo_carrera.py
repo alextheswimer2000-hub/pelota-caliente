@@ -516,7 +516,9 @@ def main() -> None:
                     "age":pick(profile,"age") or player["metadata"].get("age"),
                     "height_cm":pick(profile,"height_cm","height") or player["metadata"].get("height_cm"),
                     "preferred_foot":pick(profile,"preferred_foot","foot") or player["metadata"].get("preferred_foot"),
-                    "profile_checked":True,\n                    "photo_profile_checked":True,\n                    "photo_profile_checked_at":now_iso(),
+                    "profile_checked":True,
+                    "photo_profile_checked":True,
+                    "photo_profile_checked_at":now_iso(),
                 })
         except Exception as exc:
             player["position"]=player.get("lineup_position")
