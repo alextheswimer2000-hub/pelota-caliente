@@ -31,7 +31,7 @@ assert.ok(mig.includes("20 solicitudes pendientes"), "tope de solicitudes de ami
 assert.ok(mig.includes("10 retos pendientes"), "tope de retos pendientes");
 assert.ok(mig.includes("3 torneos en curso"), "tope de torneos en curso");
 assert.ok(mig.includes("between 3 and 40"), "nombre de liga Fantasy acotado en servidor");
-assert.ok(mig.includes("10 ligas en esta competicion"), "tope de ligas Fantasy");
+assert.ok(mig.includes("10 ligas en esta competición"), "tope de ligas Fantasy");
 assert.ok(mig.includes("100 equipos"), "tope de miembros por liga");
 
 // Carrera: entrenamiento atado a la semana de la partida y tope de partidas.

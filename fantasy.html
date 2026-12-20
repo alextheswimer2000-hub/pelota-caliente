@@ -765,7 +765,7 @@ async function joinLeague(){
  $("leagueMsg").textContent="Comprobando invitación…";
  const {data,error}=await db.rpc("join_fantasy_league",{p_invite_code:code,p_team_id:teamId});
  if(requestToken!==competitionLoadToken||team?.id!==teamId||competition!==competitionSlug)return;
- if(error){$("leagueMsg").textContent="No se pudo entrar: revisa el código de invitación e inténtalo otra vez.";return}
+ if(error||data?.success===false){$("leagueMsg").textContent=data?.error||"No se pudo entrar: revisa el código de invitación e inténtalo otra vez.";return}
  $("inviteCode").value="";
  $("leagueMsg").textContent="¡Te has unido a "+(data.league_name||"la liga")+"!";
  await loadLeagues();

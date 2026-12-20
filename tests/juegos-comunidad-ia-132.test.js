@@ -37,7 +37,8 @@ assert.ok(fantasy.includes("leagueBusy=true;try{"), "Liga Global comparte freno 
 assert.ok(fantasy.includes("competitionSlug=competition"), "equipo aleatorio con guarda de sesión/competición");
 const basket = read("basket-arena.html");
 assert.ok(basket.includes("user?.user_metadata?.username"), "fin de partida sin sesión no rompe");
-assert.ok(basket.includes("duelData.winner_id===user?.id"), "duelo sin sesión no rompe");
+assert.ok(basket.includes("duelData.winner_is_me"), "duelo sin UUID del rival (winner_is_me)");
+assert.ok(!basket.includes("winner_id"), "cliente sin winner_id");
 
 // Agente IA cliente: reintento viejo fuera, error de stream visible
 const agente = read("agente-ia.js");
