@@ -42,7 +42,7 @@ test("once del hub por posiciones 4-3-3 sobre el campo, no top-11", () => {
 
 test("shell apaisado en ordenador y movil tumbado, rail lateral difuminado", () => {
   assert.ok(html.includes("@media (min-width:1100px),(orientation:landscape) and (min-width:700px)"), "desktop + landscape");
-  assert.ok(html.includes('grid-template-areas:"rail head" "rail club" "rail content"'), "rail izquierdo");
+  assert.ok(html.includes('grid-template-areas:"rail top" "rail content"'), "rail izquierdo y barra superior unica");
   assert.ok(html.includes("#workspaceTabs{grid-area:rail;flex-direction:column"), "menu vertical");
   assert.ok(html.includes("backdrop-filter:blur(18px)"), "menu difuminado");
   assert.ok(html.includes('#workspaceContent[data-tab="overview"]'), "feed hub en dos columnas");

@@ -1025,6 +1025,10 @@ body.career-game-active #workspaceContent .squad-toolbar select{min-height:38px;
 </style><style id="pc-landscape-audit">
 /* Apaisado movil estrecho (tumbado, notch a un lado): rail mas fino y
    safe-area lateral para que el feed/alineacion no queden bajo el notch. */
+@media (max-width:1250px) and (min-width:1100px){
+ body.career-game-active #careerWorkspace .career-club-metric:nth-of-type(4){display:none}
+ body.career-game-active #careerWorkspace .career-club-next strong{max-width:110px}
+}
 @media (orientation:landscape) and (max-width:880px){
  body.career-game-active #careerWorkspace{grid-template-columns:132px minmax(0,1fr);column-gap:8px;padding-left:calc(7px + env(safe-area-inset-left));padding-right:calc(7px + env(safe-area-inset-right));padding-bottom:calc(7px + env(safe-area-inset-bottom))}
  body.career-game-active #workspaceTabs{padding:8px 6px}
@@ -2313,12 +2317,13 @@ function syncCareerClubHeader(){
  '<div class="career-club-metric"><small>PRESUPUESTO</small><b>'+money(club.budget)+'</b><em>Disponible</em></div>'+
  '<div class="career-club-metric"><small>MASA SALARIAL</small><b>'+money(club.wage_budget)+'</b><em>Margen semanal</em></div>'+
  '<div class="career-club-metric"><small>PUNTOS</small><b>'+Number(club.points||0)+'</b><em>'+Number(club.played||0)+' partidos jugados</em></div>'+
- '<div class="career-club-next"><div><small>PRÓXIMO PARTIDO · '+dateLabel.toUpperCase()+'</small><strong>'+(opponent?escapeHtml(club.club_name+" vs "+opponent.club_name):"Calendario al día")+'</strong></div><button type="button" data-career-tab="'+(fixture?"tactics":"calendar")+'">'+(fixture?"PREPARAR PARTIDO":"VER CALENDARIO")+'</button></div>';
+ '<div class="career-club-next"><div><small>PRÓXIMO PARTIDO · '+dateLabel.toUpperCase()+'</small><strong>'+(opponent?escapeHtml(club.club_name+" vs "+opponent.club_name):"Calendario al día")+'</strong></div><button type="button" class="pc-top-prepare" data-career-tab="'+(fixture?"tactics":"calendar")+'">'+(fixture?"PREPARAR":"CALENDARIO")+'</button><button type="button" class="pc-top-continue" id="pcContinue">CONTINUAR ▶</button></div>';
  /* Solo repintar si cambia: reasignar el innerHTML en cada sync
     robaba el foco del boton PREPARAR PARTIDO y reanunciaba todo. */
  if(host.innerHTML!==headerHtml)host.innerHTML=headerHtml;
 }
 $("careerClubHeader")?.addEventListener("click",event=>{
+ if(event.target.closest("#pcContinue")){const play=$("playNext");if(play)play.scrollIntoView({behavior:"smooth",block:"center"});else renderWorkspaceTab("overview");return}
  const button=event.target.closest("[data-career-tab]");
  if(button)renderWorkspaceTab(button.dataset.careerTab);
 });
@@ -2507,7 +2512,7 @@ async function renderWorkspaceTab(tab){
   const pcChallenge=c.save.settings?.challenge,pcObjective=pcChallenge?.active?challengeRulesFor(pcChallenge).objectivePosition:null;
   const pcObjectiveText=pcObjective?("Terminar entre los "+pcObjective+" primeros"):"Sin objetivo de directiva activo";
   const pcObjectiveState=pcObjective&&clubRank>=0?(clubRank+1<=pcObjective?"EN CAMINO ✓":"FUERA DE OBJETIVO ⚠"):"";
-  const pcHub='<section class="pc-hub-strip"><div class="pc-hub-date"><small>'+escapeHtml((c.save.current_season||"TEMPORADA").toString().toUpperCase())+'</small><b>'+escapeHtml(pcGameDate)+'</b></div><div class="pc-hub-objective"><small>OBJETIVO DE LA DIRECTIVA</small><b>'+escapeHtml(pcObjectiveText)+'</b>'+(pcObjectiveState?'<span>'+pcObjectiveState+'</span>':'')+'</div><button class="btn pc-continue" id="pcContinue" type="button">'+(next?"CONTINUAR ▶":"VER CALENDARIO ▶")+'</button></section>';
+  const pcHub='<section class="pc-hub-strip"><div class="pc-hub-date"><small>'+escapeHtml((c.save.current_season||"TEMPORADA").toString().toUpperCase())+'</small><b>'+escapeHtml(pcGameDate)+'</b></div><div class="pc-hub-objective"><small>OBJETIVO DE LA DIRECTIVA</small><b>'+escapeHtml(pcObjectiveText)+'</b>'+(pcObjectiveState?'<span>'+pcObjectiveState+'</span>':'')+'</div></section>';
   content.innerHTML=pcHub+'<section class="career-game-hero">'+
    '<div class="career-game-hero-copy"><span class="career-eyebrow">CENTRO DE MANDO · '+escapeHtml(c.save.current_season||"TEMPORADA")+'</span><h2>BIENVENIDO A<br><em>'+escapeHtml(club.club_name||c.save.save_name)+'</em></h2><p>Tu club. Tu vestuario. Tu historia. Cada decisión cuenta.</p><div class="career-game-hero-actions"><button class="btn" data-go-tab="squad">ENTRAR EN LA PLANTILLA</button><button class="btn secondary" data-go-tab="tactics">PREPARAR EQUIPO</button></div></div>'+
    '<div class="career-game-hero-stadium"><div class="career-stadium-lights"></div><div class="career-stadium-crowd"></div><div class="career-stadium-pitch"><i></i><b></b></div><div class="career-stadium-caption"><strong>'+escapeHtml(club.club_name||c.save.save_name)+'</strong><span>EL CAMINO EMPIEZA AQUÍ</span></div></div></section>'+
@@ -2518,9 +2523,8 @@ async function renderWorkspaceTab(tab){
    '<section class="career-form-panel"><div class="career-form-heading"><div><span class="career-eyebrow">ESTADO DE FORMA</span><h3>Últimos resultados</h3></div><div class="career-form-dots">'+formMarkup+'</div></div><div class="career-recent-results">'+recentMarkup+'</div><button class="career-text-link" data-go-tab="calendar">CONSULTAR CALENDARIO →</button></section>'+
    '<section class="career-mini-league"><div class="career-feature-head"><span>ASÍ VA LA LIGA</span><button class="career-text-link" data-go-tab="league">CLASIFICACIÓN COMPLETA →</button></div><div class="career-mini-league-list">'+miniTable+'</div></section>'+
    '<section class="career-players-feature"><div class="career-feature-head"><span>LOS PROTAGONISTAS</span><button class="career-text-link" data-go-tab="squad">VER TODA LA PLANTILLA →</button></div><div class="career-hero-player-strip">'+(playerStrip||'<p class="workspace-note">La plantilla aparecerá aquí cuando esté cargada.</p>')+'</div></section>'+
-   '<div class="career-shortcuts"><button data-go-tab="inbox"><b>✉</b><span>DESPACHO</span></button><button data-go-tab="planner"><b>▦</b><span>ONCE Y BANQUILLO</span></button><button data-go-tab="market"><b>⇄</b><span>FICHAJES</span></button><button data-go-tab="calendar"><b>▣</b><span>CALENDARIO</span></button></div>'+'<div class="career-shortcuts"><button data-go-tab="training"><b>🏃</b><span>ENTRENAMIENTO</span></button><button data-go-tab="academy"><b>🌱</b><span>CANTERA</span></button><button data-go-tab="facilities"><b>🏟</b><span>INSTALACIONES</span></button><button data-go-tab="contracts"><b>✍</b><span>CONTRATOS</span></button></div>';
+   '<div class="career-shortcuts career-shortcuts-a"><button data-go-tab="inbox"><b>✉</b><span>DESPACHO</span></button><button data-go-tab="planner"><b>▦</b><span>ONCE Y BANQUILLO</span></button><button data-go-tab="market"><b>⇄</b><span>FICHAJES</span></button><button data-go-tab="calendar"><b>▣</b><span>CALENDARIO</span></button></div>'+'<div class="career-shortcuts career-shortcuts-b"><button data-go-tab="training"><b>🏃</b><span>ENTRENAMIENTO</span></button><button data-go-tab="academy"><b>🌱</b><span>CANTERA</span></button><button data-go-tab="facilities"><b>🏟</b><span>INSTALACIONES</span></button><button data-go-tab="contracts"><b>✍</b><span>CONTRATOS</span></button></div>';
   $("playNext")?.addEventListener("click",simulateNextMatch);
-  $("pcContinue")?.addEventListener("click",()=>{const play=$("playNext");if(play)play.scrollIntoView({behavior:"smooth",block:"center"});else renderWorkspaceTab("calendar");});
   const pcStars=content.querySelector(".career-players-feature"),pcHero=content.querySelector(".career-game-hero");
   if(pcStars&&pcHero)pcHero.after(pcStars);
   if(pcHero){
@@ -4268,6 +4272,159 @@ body.career-game-active #careerWorkspace .career-header-actions .btn{border-colo
  #pcBottomNav button.pc-play b{background:#ff3548;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;margin-top:-16px;box-shadow:0 6px 18px #ff354866}
  body.pc-workspace-open{padding-bottom:76px}
 }
+</style>
+<style id="pc-hub-compacto">
+/* HUB COMPACTO CON COLOR (identidad propia PC, sin assets ajenos):
+   barra superior fina unica escudo/club/presupuesto/Continuar, feed
+   visible desde el primer pantallazo y once fijo a la derecha.
+   Cartas cara/escudo/equipacion intactas. */
+/* --- Feed del hub: orden y compactacion en cualquier orientacion --- */
+body.career-game-active #workspaceContent[data-tab="overview"]{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-content:start}
+body.career-game-active #workspaceContent[data-tab="overview"]>*{margin:0!important;min-width:0}
+body.career-game-active #workspaceContent[data-tab="overview"]>.pc-hub-strip{order:1}
+body.career-game-active #workspaceContent[data-tab="overview"]>.pc-tasks{order:2}
+body.career-game-active #workspaceContent[data-tab="overview"]>.career-game-dashboard{order:3}
+body.career-game-active #workspaceContent[data-tab="overview"]>.career-shortcuts-a{order:4}
+body.career-game-active #workspaceContent[data-tab="overview"]>.career-mini-league{order:5}
+body.career-game-active #workspaceContent[data-tab="overview"]>.career-shortcuts-b{order:6}
+body.career-game-active #workspaceContent[data-tab="overview"]>.pc-foco{order:7}
+body.career-game-active #workspaceContent[data-tab="overview"]>.pc-lineup-pitch-panel{order:8}
+body.career-game-active #workspaceContent[data-tab="overview"]>.career-game-hero{order:9}
+body.career-game-active #workspaceContent[data-tab="overview"]>.career-players-feature{order:10}
+body.career-game-active #workspaceContent[data-tab="overview"]>.career-form-panel{order:11}
+body.career-game-active #workspaceContent[data-tab="overview"]>.pc-squad-status{order:12}
+body.career-game-active #workspaceContent[data-tab="overview"]>.pc-alerts{order:13}
+body.career-game-active #workspaceContent[data-tab="overview"]>.pc-streak{order:14}
+body.career-game-active #workspaceContent[data-tab="overview"]>.pc-board{order:15}
+body.career-game-active #workspaceContent[data-tab="overview"]>.pc-lineup-panel:not(.pc-lineup-pitch-panel){order:16}
+body.career-game-active #workspaceContent[data-tab="overview"] .pc-hub-strip{flex-wrap:nowrap;gap:14px;padding:8px 14px;border-radius:12px;border-color:#ff354866;background:linear-gradient(90deg,#3a0f1c,#171c28 45%,#0f2a1e)}
+body.career-game-active #workspaceContent[data-tab="overview"] .pc-hub-strip b{font-size:13px;white-space:nowrap}
+body.career-game-active #workspaceContent[data-tab="overview"] .pc-hub-objective{margin-left:auto;text-align:right}
+body.career-game-active #workspaceContent[data-tab="overview"] .pc-hub-objective span{display:inline;margin-left:8px}
+body.career-game-active #workspaceContent[data-tab="overview"] .pc-tasks{padding:2px;gap:8px}
+body.career-game-active #workspaceContent[data-tab="overview"] .pc-tasks button{padding:9px 14px;font-size:12px;border-width:1px}
+body.career-game-active #workspaceContent[data-tab="overview"] .pc-tasks button:nth-child(1){border-color:#38bdf8;color:#bae6fd}
+body.career-game-active #workspaceContent[data-tab="overview"] .pc-tasks button:nth-child(2){border-color:#ffbf47;color:#ffe1a1}
+body.career-game-active #workspaceContent[data-tab="overview"] .pc-tasks button:nth-child(3){border-color:#c99aff;color:#e4d2ff}
+body.career-game-active #workspaceContent[data-tab="overview"] .pc-tasks button:nth-child(4){border-color:#ff6574;color:#ffc2c9}
+body.career-game-active #workspaceContent[data-tab="overview"] .pc-tasks button:nth-child(5){border-color:#19e3b1;color:#a7f3dd}
+body.career-game-active #workspaceContent[data-tab="overview"] .career-game-dashboard{margin:0}
+body.career-game-active #workspaceContent[data-tab="overview"] .career-match-feature{padding:11px 14px;border-left:4px solid #19e3b1;background:linear-gradient(120deg,#123527,#101b20 65%)}
+body.career-game-active #workspaceContent[data-tab="overview"] .career-feature-head{margin-bottom:6px}
+body.career-game-active #workspaceContent[data-tab="overview"] .career-match-teams{padding:5px 4px}
+body.career-game-active #workspaceContent[data-tab="overview"] .career-match-team{gap:3px}
+body.career-game-active #workspaceContent[data-tab="overview"] .career-match-team img{width:36px;height:36px}
+body.career-game-active #workspaceContent[data-tab="overview"] .career-match-team .pc-kit-svg{width:30px;height:auto}
+body.career-game-active #workspaceContent[data-tab="overview"] .career-match-play{min-height:38px;margin-top:5px;background:linear-gradient(90deg,#ff3548,#ff7a3d);border:0;color:#fff}
+body.career-game-active #workspaceContent[data-tab="overview"] .career-season-stats>div{padding:8px 11px}
+body.career-game-active #workspaceContent[data-tab="overview"] .career-season-stats b{font-size:21px;margin-top:2px}
+body.career-game-active #workspaceContent[data-tab="overview"] .career-shortcuts{gap:8px}
+body.career-game-active #workspaceContent[data-tab="overview"] .career-shortcuts button{padding:10px 12px;border-left:4px solid #19e3b1}
+body.career-game-active #workspaceContent[data-tab="overview"] .career-shortcuts-a button:nth-child(1){border-left-color:#ffbf47}.career-shortcuts-a button:nth-child(1) b{color:#ffbf47}
+body.career-game-active #workspaceContent[data-tab="overview"] .career-shortcuts-a button:nth-child(2){border-left-color:#19e3b1}.career-shortcuts-a button:nth-child(2) b{color:#19e3b1}
+body.career-game-active #workspaceContent[data-tab="overview"] .career-shortcuts-a button:nth-child(3){border-left-color:#38bdf8}.career-shortcuts-a button:nth-child(3) b{color:#38bdf8}
+body.career-game-active #workspaceContent[data-tab="overview"] .career-shortcuts-a button:nth-child(4){border-left-color:#c99aff}.career-shortcuts-a button:nth-child(4) b{color:#c99aff}
+body.career-game-active #workspaceContent[data-tab="overview"] .career-shortcuts-b button:nth-child(1){border-left-color:#2dd4bf}.career-shortcuts-b button:nth-child(1) b{color:#2dd4bf}
+body.career-game-active #workspaceContent[data-tab="overview"] .career-shortcuts-b button:nth-child(2){border-left-color:#a3e635}.career-shortcuts-b button:nth-child(2) b{color:#a3e635}
+body.career-game-active #workspaceContent[data-tab="overview"] .career-shortcuts-b button:nth-child(3){border-left-color:#fb923c}.career-shortcuts-b button:nth-child(3) b{color:#fb923c}
+body.career-game-active #workspaceContent[data-tab="overview"] .career-shortcuts-b button:nth-child(4){border-left-color:#f472b6}.career-shortcuts-b button:nth-child(4) b{color:#f472b6}
+body.career-game-active #workspaceContent[data-tab="overview"] .career-mini-league{padding:11px 14px;border-left:4px solid #ffbf47}
+body.career-game-active #workspaceContent[data-tab="overview"] .pc-foco{padding:12px 16px}
+body.career-game-active #workspaceContent[data-tab="overview"] .pc-board,body.career-game-active #workspaceContent[data-tab="overview"] .pc-alerts,body.career-game-active #workspaceContent[data-tab="overview"] .pc-streak,body.career-game-active #workspaceContent[data-tab="overview"] .pc-squad-status,body.career-game-active #workspaceContent[data-tab="overview"] .pc-lineup-panel{padding:12px 14px}
+body.career-game-active #workspaceContent[data-tab="overview"] .career-form-panel{padding:12px 14px}
+/* Hero ya no empuja el feed: banda fina con color tras el foco. */
+body.career-game-active #workspaceContent[data-tab="overview"] .career-game-hero{min-height:104px;border-color:#ff7a3d66;background:linear-gradient(100deg,#33101d,#14231c 55%,#0e2438)}
+body.career-game-active #workspaceContent[data-tab="overview"] .career-game-hero-copy{padding:12px 18px}
+body.career-game-active #workspaceContent[data-tab="overview"] .career-game-hero-copy h2{font-size:27px;margin:5px 0 3px}
+body.career-game-active #workspaceContent[data-tab="overview"] .career-game-hero-copy h2 br{display:none}
+body.career-game-active #workspaceContent[data-tab="overview"] .career-game-hero-copy p{font-size:11px;line-height:1.4}
+body.career-game-active #workspaceContent[data-tab="overview"] .career-game-hero-actions{margin-top:7px}
+body.career-game-active #workspaceContent[data-tab="overview"] .career-game-hero-actions .btn{min-height:32px;padding:6px 12px;font-size:10px}
+body.career-game-active #workspaceContent[data-tab="overview"] .career-game-hero-stadium{min-height:104px}
+body.career-game-active #workspaceContent[data-tab="overview"] .career-stadium-caption{left:14px;bottom:10px}
+body.career-game-active #workspaceContent[data-tab="overview"] .career-stadium-caption strong{font-size:17px}
+/* Once: panel compacto, cartas con cara/escudo/equipacion tal cual. */
+body.career-game-active #workspaceContent[data-tab="overview"] .pc-lineup-head{margin-bottom:8px}
+body.career-game-active #workspaceContent[data-tab="overview"] .pc-pitch-rows{gap:6px}
+body.career-game-active #workspaceContent[data-tab="overview"] .pc-tier-legend{margin-top:8px}
+/* --- Shell apaisado: ordenador siempre y movil tumbado --- */
+@media (min-width:1100px),(orientation:landscape) and (min-width:700px){
+ body.career-game-active #careerWorkspace{grid-template-columns:188px minmax(0,1fr);grid-template-rows:54px minmax(0,1fr);grid-template-areas:"rail top" "rail content";column-gap:12px;row-gap:9px;padding:9px 12px}
+ body.career-game-active #careerClubHeader{grid-area:top;height:54px;display:flex;align-items:center;gap:6px;padding:5px 10px;border-radius:12px;border:1px solid #ffbf4755;background:linear-gradient(90deg,#33101d,#17272a 42%,#0f2a1e);box-shadow:0 8px 24px #0006;overflow:hidden}
+ body.career-game-active #careerWorkspace .career-club-identity{gap:8px;padding:0;flex:0 1 auto}
+ body.career-game-active #careerWorkspace .career-club-crest-big{flex:0 0 38px;width:38px}
+ body.career-game-active #careerWorkspace .career-club-crest-big .table-club-crest,body.career-game-active #careerWorkspace .career-club-crest-big .pc-crest-img{width:36px;height:36px}
+ body.career-game-active #careerWorkspace .career-club-crest-big .table-club-crest-fallback,body.career-game-active #careerWorkspace .career-club-crest-big .pc-crest-fallback{width:34px;height:38px;font-size:14px}
+ body.career-game-active #careerWorkspace .career-club-identity strong{font-size:19px;max-width:180px}
+ body.career-game-active #careerWorkspace .career-club-identity small{font-size:7px;margin-top:1px;white-space:nowrap}
+ body.career-game-active #careerWorkspace .career-club-kits{gap:4px;margin-left:2px;padding-left:2px}
+ body.career-game-active #careerWorkspace .career-club-kits .pc-kit-svg{width:25px}
+ body.career-game-active #careerWorkspace .career-club-kits figcaption{display:none}
+ body.career-game-active #careerWorkspace .career-club-metric{flex-direction:column;justify-content:center;gap:1px;padding:0 9px;white-space:nowrap}
+ body.career-game-active #careerWorkspace .career-club-metric small{font-size:7px}
+ body.career-game-active #careerWorkspace .career-club-metric b{font-size:18px;margin:0}
+ body.career-game-active #careerWorkspace .career-club-metric em{display:none}
+ body.career-game-active #careerWorkspace .career-club-metric:nth-of-type(2) b{color:#38bdf8}
+ body.career-game-active #careerWorkspace .career-club-metric:nth-of-type(3) b{color:#ffbf47}
+ body.career-game-active #careerWorkspace .career-club-metric:nth-of-type(4) b{color:#c99aff}
+ body.career-game-active #careerWorkspace .career-club-metric:nth-of-type(5) b{color:#a3e635}
+ body.career-game-active #careerWorkspace .career-club-next{flex-direction:row;align-items:center;gap:8px;margin-left:auto;padding:0 0 0 10px;flex:0 1 auto}
+ body.career-game-active #careerWorkspace .career-club-next strong{font-size:13px;max-width:190px}
+ body.career-game-active #careerWorkspace .pc-top-prepare{min-height:36px;padding:7px 10px;border:1px solid #19e3b188;border-radius:9px;background:#0a1420;color:#a7f3dd;font-size:9px;font-weight:900;letter-spacing:.6px;cursor:pointer}
+ body.career-game-active #careerWorkspace .pc-top-continue{min-height:38px;padding:8px 16px;border:0;border-radius:9px;background:linear-gradient(90deg,#ff3548,#ff7a3d);color:#fff;font-size:12px;font-weight:900;letter-spacing:.8px;cursor:pointer;box-shadow:0 6px 18px #ff354855;white-space:nowrap}
+ /* Musica/cerrar al pie del rail difuminado: la barra de arriba es una. */
+ body.career-game-active #careerWorkspace>.panel-head{grid-area:rail;align-self:end;z-index:6;min-height:0;margin:8px;padding:8px;border:1px solid #ffffff22;border-radius:12px;background:#0b101bd9;backdrop-filter:blur(18px) saturate(1.35);-webkit-backdrop-filter:blur(18px) saturate(1.35)}
+ body.career-game-active #careerWorkspace>.panel-head>div:first-child{display:none}
+ body.career-game-active #careerWorkspace .career-header-actions{flex-direction:column;align-items:stretch;gap:6px;width:100%}
+ body.career-game-active #careerWorkspace .career-audio-controls{background:#ffffff0d;border-color:#ffffff2a}
+ body.career-game-active #careerWorkspace .career-audio-controls button{flex:1;color:#e8eee8}
+ body.career-game-active #careerWorkspace #careerMusicVolume{width:52px;min-width:0}
+ body.career-game-active #careerWorkspace #closeWorkspace{width:100%;min-height:34px}
+ body.career-game-active #workspaceTabs{padding-bottom:124px}
+ /* Feed izquierda, alineacion fija derecha desde la primera fila. */
+ body.career-game-active #workspaceContent[data-tab="overview"]{grid-template-columns:minmax(0,1.08fr) minmax(330px,.92fr);gap:11px}
+ body.career-game-active #workspaceContent[data-tab="overview"]>*{grid-column:1}
+ body.career-game-active #workspaceContent[data-tab="overview"]>.pc-lineup-pitch-panel{grid-column:2;grid-row:1/span 20;position:sticky;top:0;align-self:start;max-height:calc(100dvh - 82px);overflow-y:auto;scrollbar-width:thin}
+}
+@media (orientation:landscape) and (max-width:1099px){
+ body.career-game-active #careerWorkspace{grid-template-columns:150px minmax(0,1fr);column-gap:9px;padding:7px 9px}
+ body.career-game-active #workspaceContent[data-tab="overview"]{grid-template-columns:minmax(0,1fr) minmax(292px,.95fr);gap:9px}
+ body.career-game-active #careerWorkspace .career-club-metric:nth-of-type(4){display:none}
+ body.career-game-active #careerWorkspace .career-club-next strong{max-width:120px}
+ body.career-game-active #careerWorkspace .career-club-identity strong{font-size:16px}
+}
+@media (orientation:landscape) and (max-width:880px){
+ body.career-game-active #careerWorkspace{grid-template-columns:130px minmax(0,1fr);column-gap:8px;padding-left:calc(7px + env(safe-area-inset-left));padding-right:calc(7px + env(safe-area-inset-right));padding-bottom:calc(7px + env(safe-area-inset-bottom))}
+ body.career-game-active #workspaceContent[data-tab="overview"]{grid-template-columns:minmax(0,1fr) minmax(264px,.95fr);gap:8px}
+ body.career-game-active #careerWorkspace .career-club-kits{display:none}
+ body.career-game-active #careerWorkspace .career-club-metric{padding:0 6px}
+ body.career-game-active #careerWorkspace .career-club-metric:nth-of-type(5){display:none}
+ body.career-game-active #careerWorkspace .career-club-next>div{display:none}
+ body.career-game-active #careerWorkspace .pc-top-continue{padding:8px 12px}
+ body.career-game-active #careerWorkspace .pc-top-prepare{display:none}
+ body.career-game-active #careerWorkspace .career-club-identity small{display:none}
+ body.career-game-active #careerWorkspace .career-club-metric small{display:none}
+ body.career-game-active #careerWorkspace .career-club-metric:nth-of-type(3) small{display:block}
+}
+@media (orientation:landscape) and (max-height:520px){
+ body.career-game-active #careerWorkspace{grid-template-rows:50px minmax(0,1fr);row-gap:7px}
+ body.career-game-active #careerClubHeader{height:50px}
+ body.career-game-active #workspaceContent[data-tab="overview"]>.pc-lineup-pitch-panel{max-height:calc(100dvh - 72px)}
+ body.career-game-active #workspaceContent[data-tab="overview"] .pc-lineup-player .pc-face{flex-basis:42px;width:42px;height:50px}
+ body.career-game-active #workspaceContent[data-tab="overview"] .career-game-hero{min-height:88px}
+ body.career-game-active #workspaceContent[data-tab="overview"] .career-game-hero-stadium{min-height:88px}
+}
+/* Vertical (salida del aviso de girar): barra fina y feed en una columna. */
+@media (orientation:portrait) and (max-width:1099px){
+ body.career-game-active #careerWorkspace>.panel-head{min-height:36px;padding:0 2px 5px}
+ body.career-game-active #workspaceTitle{font-size:19px}
+ body.career-game-active #careerClubHeader{padding:7px 9px}
+ body.career-game-active #careerWorkspace .pc-top-continue{min-height:38px;padding:8px 14px;border:0;border-radius:9px;background:linear-gradient(90deg,#ff3548,#ff7a3d);color:#fff;font-size:12px;font-weight:900;letter-spacing:.8px;cursor:pointer}
+ body.career-game-active #careerWorkspace .pc-top-prepare{min-height:36px;padding:7px 10px;border:1px solid #19e3b188;border-radius:9px;background:#0a1420;color:#a7f3dd;font-size:9px;font-weight:900;cursor:pointer}
+ body.career-game-active #workspaceContent[data-tab="overview"] .pc-hub-strip{flex-wrap:wrap}
+ body.career-game-active #workspaceContent[data-tab="overview"] .career-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){body.career-game-active #careerWorkspace .pc-top-continue{transition:none}}
 </style>
 <nav id="pcBottomNav" aria-label="Navegación del Modo Carrera">
  <button type="button" data-pc-tab="overview"><b>⌂</b>INICIO</button>
