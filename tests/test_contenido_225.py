@@ -197,7 +197,7 @@ class FabrizioResumenTests(unittest.TestCase):
         self.assertTrue(all(not n.get("imagen") for n in noticias))
 
     def test_portada_rumor_solo_en_rumores_y_mas_baloncesto(self):
-        index = (RAIZ / "index.html").read_text(encoding="utf-8")
+        index = (RAIZ / "portada.js").read_text(encoding="utf-8")
         self.assertIn('n.tipo_contenido==="mercado_fichajes"){'
                       'const rumor', index)
         self.assertIn("esBaloncesto(n)||esNBA(n)||esACB(n)||"
