@@ -35,7 +35,10 @@ class TestEuroliga(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.r = cargar_recolector()
-        cls.index = (RAIZ / "index.html").read_text(encoding="utf-8")
+        # Portada partida en HTML+CSS+JS (PR #254): leer las tres piezas.
+        cls.index = ((RAIZ / "index.html").read_text(encoding="utf-8")
+                       + (RAIZ / "portada.css").read_text(encoding="utf-8")
+                       + (RAIZ / "portada.js").read_text(encoding="utf-8"))
 
     def test_fuentes_euroliga_en_espanol(self):
         eu = [f for f in self.r["FUENTES"] if f["categoria"] == "euroliga"]

@@ -533,9 +533,14 @@ def tokens_partido(titulo):
     # tres veces (crónica + vídeo de goles + galería). El marcador
     # inicial («3-0: Exhibición...») no tiene equipo delante y no
     # casa: exige palabra antes del marcador.
+    # «Tenerife-Oviedo, en directo» (AS) contra «Tenerife - Real
+    # Oviedo, en directo» (MD) en el mismo top-100 del
+    # 2026-12-20: el guion sin espacios no casaba y el directo
+    # entraba dos veces. Se admite X-Y pegado entre letras; los
+    # tokens resultantes son los mismos nombres de equipo.
     coincidencia = re.search(
-        r"(.+?)\s+(?:\d{1,3}\s*[-–]\s*\d{1,3}|-|vs\.?|v|"
-        r"\d+\s*x\s*\d+)\s+(.+?)"
+        r"(.+?)(?:\s+(?:\d{1,3}\s*[-–]\s*\d{1,3}|-|vs\.?|v|"
+        r"\d+\s*x\s*\d+)\s+|(?<=[a-z])[-–](?=[a-z]))(.+?)"
         r"(?:,|:|\|| en directo| en vivo| hoy\b| live\b| minuto"
         r"| por el\b| por la\b|\(|$)",
         texto)
@@ -882,9 +887,31 @@ def deduplicar_casi_identicas(noticias, umbral=0.75, horas=48):
             any(r.isdigit() and len(r) >= 2 for r in compartidas)
             and "puntos" in compartidas
             and (propios[i] & propios[j]))
+        # Crónica de baloncesto del mismo partido sin marcador
+        # en los dos titulares ni resumen previo en el ciclo
+        # («100-81: Baskonia despierta... y hunde más al
+        # Andorra» MD + «El acelerón final del Kosner Baskonia
+        # hunde aún más al colista MoraBanc Andorra» MARCA,
+        # ACB 2026-12-20, x2 y una tercera crónica AS): dos
+        # nombres propios (los dos equipos) y el mismo verbo
+        # de desenlace en la misma competición y ventana es
+        # el mismo partido. No se mete el verbo en _EVENTO:
+        # «Baskonia gana al Andorra» y «Baskonia gana al
+        # Valencia» compartirían equipo+verbo y son partidos
+        # distintos; aquí hacen falta los dos equipos.
+        _DESENLACE = {"hunde", "hundio", "arroll", "golea",
+                      "remont", "aplast", "vapule", "barre",
+                      "derrot", "vence", "gana", "gano"}
+        cronica_baloncesto = bool(
+            _comp_i == _comp_j
+            and _comp_i in ("nba", "acb", "euroliga", "baloncesto")
+            and len(propios[i] & propios[j]) >= 2
+            and len(compartidas - _GENERICAS) >= 3
+            and (compartidas & _DESENLACE))
         if not mismo_marcador and not mismo_hecho_completo \
                 and not evento_con_propio \
-                and not estadistica_compartida:
+                and not estadistica_compartida \
+                and not cronica_baloncesto:
             if len(compartidas) < 3 or \
                     len(compartidas) / min(len(a), len(b)) < 0.5:
                 return False
@@ -912,7 +939,8 @@ def deduplicar_casi_identicas(noticias, umbral=0.75, horas=48):
         if _es_cronica(titulo_i) != _es_cronica(titulo_j) \
                 and not mismo_hecho_completo \
                 and not evento_con_propio \
-                and not estadistica_compartida:
+                and not estadistica_compartida \
+                and not cronica_baloncesto:
             return False
         if (a ^ b) & _ANGULO:
             return False
