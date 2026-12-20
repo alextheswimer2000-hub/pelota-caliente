@@ -2,7 +2,9 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 
-const html = fs.readFileSync("modo-carrera.html", "utf8");
+// Modo Carrera partido (v87): conjunto HTML+CSS+JS.
+const html = ["modo-carrera.html", "modo-carrera.css", "modo-carrera-hub.css",
+  "carrera-musica-entrenamiento.js", "modo-carrera.js"].map((f) => fs.readFileSync(f, "utf8")).join("\n");
 const crear = fs.readFileSync("crear-partida.html", "utf8");
 const sw = fs.readFileSync("sw.js", "utf8");
 const identidad = require("../carrera-identidad.js");

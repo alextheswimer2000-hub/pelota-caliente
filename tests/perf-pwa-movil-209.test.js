@@ -13,7 +13,11 @@
    Ejecutar: node tests/perf-pwa-movil-209.test.js */
 const fs = require("fs");
 const assert = require("assert");
-const read = (name) => fs.readFileSync(name, "utf8");
+// Modo Carrera partido (v87): leer el conjunto HTML+CSS+JS.
+const read = (name) => name === "modo-carrera.html"
+  ? ["modo-carrera.html", "modo-carrera.css", "modo-carrera-hub.css",
+  "carrera-musica-entrenamiento.js", "modo-carrera.js"].map((f) => fs.readFileSync(f, "utf8")).join("\n")
+  : fs.readFileSync(name, "utf8");
 
 const sw = read("sw.js");
 assert(Number((sw.match(/CACHE_NAME = "pelota-caliente-v(\d+)"/) || [])[1]) >= 67,

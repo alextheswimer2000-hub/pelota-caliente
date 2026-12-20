@@ -2,9 +2,12 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 
-const html = fs.readFileSync("modo-carrera.html", "utf8");
+// Modo Carrera partido (v87): conjunto HTML+CSS+JS.
+const html = ["modo-carrera.html", "modo-carrera.css", "modo-carrera-hub.css",
+  "carrera-musica-entrenamiento.js", "modo-carrera.js"].map((f) => fs.readFileSync(f, "utf8")).join("\n");
 const sw = fs.readFileSync("sw.js", "utf8");
-const css = html.slice(html.indexOf('id="pc-hub-compacto"'));
+const hubCss = fs.readFileSync("modo-carrera-hub.css", "utf8");
+const css = hubCss.slice(hubCss.indexOf('id="pc-hub-compacto"'));
 
 test("barra superior fina unica: escudo, club, presupuesto y Continuar", () => {
   assert.ok(css.includes('grid-template-rows:54px minmax(0,1fr)'), "fila superior de 54px");
@@ -37,7 +40,7 @@ test("feed desde el primer pantallazo: tareas, proximo, bandeja, competiciones, 
 
 test("alineacion fija a la derecha desde la primera fila, sin pago", () => {
   assert.ok(css.includes(">.pc-lineup-pitch-panel{grid-column:2;grid-row:1/span 20;position:sticky"), "once fijo derecha");
-  assert.ok(!/premium|pago|anuncio/i.test(css.slice(0, css.indexOf("</style>"))), "sin pago ni anuncios");
+  assert.ok(!/premium|pago|anuncio/i.test(css), "sin pago ni anuncios");
 });
 
 test("apaisado movil tumbado y ordenador, rail difuminado, cartas intactas", () => {
