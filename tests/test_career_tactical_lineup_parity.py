@@ -20,6 +20,12 @@ class CareerTacticalLineupParityTests(unittest.TestCase):
         self.assertIn("used.add(String(player.id))", block)
         self.assertIn("String(candidate.id)===String(stored)", block)
 
+    def test_fuerza_inicial_usa_el_mismo_once_resuelto_que_el_motor(self):
+        source = (ROOT / "modo-carrera.js").read_text(encoding="utf-8")
+        block = source.split("function positionalStrength", 1)[1].split("async function saveCareerTactics", 1)[0]
+        self.assertIn("resolveTacticalLineup(tactic,fitSquad)", block)
+        self.assertIn("resolved.map(slot=>slot.player).filter(Boolean).slice(0,11)", block)
+        self.assertNotIn("selected.length>=7", block)
     def test_el_motor_no_sustituye_un_once_parcial_por_otro_ordenado_por_media(self):
         source = (ROOT / "modo-carrera.js").read_text(encoding="utf-8")
         block = source.split("async function simulateNextMatch", 1)[1].split("// Restaura un partido", 1)[0]
