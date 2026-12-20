@@ -39,7 +39,7 @@ ok(show.indexOf('if(accountSignedIn)') > -1 &&
    show.indexOf('if(accountSignedIn)') < show.indexOf('accountSetMode("signup")'),
    'index: accountShow debe respetar la sesión antes de pintar el registro');
 
-const clasif = fs.readFileSync(path.join(root, 'clasificaciones.html'), 'utf8');
+const clasif = ['clasificaciones.html','clasificaciones.css','clasificaciones.js'].map(f=>fs.readFileSync(path.join(root,f),'utf8')).join('\n'); /* v93 */
 // Causa raíz: el enlace a la ficha solo recibía el escudo, no el nombre.
 ok(clasif.includes('link.append(...wrap.childNodes,name)'),
    'clasificaciones: el enlace a la ficha debe incluir escudo y nombre');

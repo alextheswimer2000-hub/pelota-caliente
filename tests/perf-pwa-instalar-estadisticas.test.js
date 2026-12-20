@@ -9,7 +9,7 @@
    Ejecutar: node tests/perf-pwa-instalar-estadisticas.test.js */
 const fs = require("fs");
 const assert = require("assert");
-const read = (name) => fs.readFileSync(name, "utf8");
+const read = (name) => { const base = fs.readFileSync(name, "utf8"); const extra = ({"estadisticas.html":["estadisticas.css","estadisticas.js"]})[name]; return extra ? base + "\n" + extra.map((f) => fs.readFileSync(f, "utf8")).join("\n") : base; }; /* v93: HTML+CSS+JS */
 
 const sw = read("sw.js");
 assert(Number((sw.match(/CACHE_NAME = "pelota-caliente-v(\d+)"/) || [])[1]) >= 56,

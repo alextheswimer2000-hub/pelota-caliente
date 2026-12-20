@@ -68,6 +68,6 @@ assert.ok(fn.includes("16384") && fn.includes("413"), "cuerpo IA maximo 16 KB co
 assert.ok(fn.includes("await req.text()"), "se mide el cuerpo real, no solo la cabecera");
 
 // SW nuevo para que el movil reciba el cliente corregido.
-assert.ok(read("sw.js").includes("pelota-caliente-v92"), "SW v92");
+assert.ok(read("sw.js").includes("pelota-caliente-v93"), "SW v93");
 
 console.log("juegos-integridad-247 OK");
