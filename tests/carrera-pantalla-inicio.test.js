@@ -46,8 +46,8 @@ test("Continuar entra directo a la ultima partida sin tocar guardados", () => {
     "mismo flujo de apertura de siempre",
   );
   assert.ok(
-    carrera.includes('continueSub.textContent=data[0].save_name'),
-    "continuar muestra el nombre de tu partida",
+    carrera.includes('continueSub.textContent=(latestClubName?latestClubName+" · ":"")+data[0].save_name'),
+    "continuar muestra club y nombre de tu partida",
   );
   assert.ok(
     carrera.includes('"Sin partida guardada: crea la primera"'),

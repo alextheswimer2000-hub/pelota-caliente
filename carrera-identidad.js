@@ -244,6 +244,8 @@
   var pcFaceQueue = [];
   var pcFaceTimer = null;
   var pcFaceObserver = null;
+  var pcFaceObserved = new Set();
+  var pcFaceInFlight = new Map();
   var PC_FACE_NEGATIVE_MS = 30 * 24 * 60 * 60 * 1000;
 
   function pcFaceCached(name) {
@@ -318,12 +320,18 @@
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
             pcFaceObserver.unobserve(entry.target);
+            pcFaceObserved.delete(entry.target);
             pcQueueFace(entry.target);
           }
         });
       }, { rootMargin: "240px" });
     }
-    els.forEach(function (el) { pcFaceObserver.observe(el); });
+    /* El partido en vivo repinta cada minuto: soltar los nodos ya
+       desconectados para que el observador no acumule caras viejas. */
+    pcFaceObserved.forEach(function (el) {
+      if (!el.isConnected) { pcFaceObserver.unobserve(el); pcFaceObserved.delete(el); }
+    });
+    els.forEach(function (el) { pcFaceObserved.add(el); pcFaceObserver.observe(el); });
   }
   function pcFlushFaces() {
     var batch = pcFaceQueue.splice(0, 16);
@@ -337,13 +345,27 @@
     var need = [];
     byName.forEach(function (els, name) {
       var cached = pcFaceCached(name);
-      if (cached !== undefined) els.forEach(function (el) { pcApplyFace(el, cached); });
-      else need.push(name);
+      if (cached !== undefined) {
+        els.forEach(function (el) { pcApplyFace(el, cached); });
+      } else if (pcFaceInFlight.has(name)) {
+        /* Repintado en vivo con la resolucion aun en curso: esperar a
+           la misma promesa, sin repetir la consulta a Wikidata. */
+        pcFaceInFlight.get(name).then(function (info) {
+          els.forEach(function (el) { pcApplyFace(el, info); });
+        });
+      } else need.push(name);
     });
     if (!need.length) return;
-    pcResolveFreeFaces(need).catch(function () { return new Map(); }).then(function (resolved) {
+    var shared = pcResolveFreeFaces(need).catch(function () { return new Map(); });
+    need.forEach(function (name) {
+      pcFaceInFlight.set(name, shared.then(function (resolved) {
+        return resolved.get(name) || null;
+      }));
+    });
+    shared.then(function (resolved) {
       need.forEach(function (name) {
         var info = resolved.get(name) || null;
+        pcFaceInFlight.delete(name);
         pcFaceStore(name, info);
         byName.get(name).forEach(function (el) { pcApplyFace(el, info); });
       });
