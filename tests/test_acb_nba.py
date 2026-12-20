@@ -1,4 +1,4 @@
-"""Apartados distintos NBA y Liga ACB en Baloncesto (2026-12-19)."""
+"""Fuentes y navegación de NBA/ACB en las pestañas unificadas de Baloncesto."""
 import pathlib
 import sys
 import types
@@ -75,11 +75,24 @@ class TestAcbNba(unittest.TestCase):
         self.assertIn("as-reciente", [n["titulo"] for n in sel])
         self.assertEqual(len(sel), 6)
 
-    def test_apartados_en_portada(self):
-        for marca in ('id="acb"', 'id="noticias-acb"', 'id="nba"',
-                      'href="#acb"', "Liga ACB", "basket-subnav",
-                      '"acb":"LIGA ACB"', "esACB", "zona-acb"):
+    def test_pestanas_en_portada(self):
+        for marca in (
+            'id="baloncesto"', 'class="basket-tabs"',
+            'role="tablist"', 'data-basket-tab="panel-basket-nba"',
+            'data-basket-tab="panel-basket-acb"',
+            'data-basket-tab="panel-basket-euroliga"',
+            'id="noticias-nba"', 'id="noticias-acb"',
+            'id="noticias-euroliga"', 'id="noticias-basket"',
+            'aria-selected="true"', 'role="tabpanel"',
+        ):
             self.assertIn(marca, self.index)
+
+        # Ya no hay anclas a secciones separadas: las competiciones
+        # se muestran dentro de paneles de la misma sección.
+        for obsolete in ('id="acb"', 'id="nba"', 'id="euroliga"',
+                         'class="basket-subnav"'):
+            self.assertNotIn(obsolete, self.index)
+
 
 
 if __name__ == "__main__":
