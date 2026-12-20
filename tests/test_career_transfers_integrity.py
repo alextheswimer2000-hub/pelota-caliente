@@ -12,6 +12,10 @@ class CareerTransferIntegrityTests(unittest.TestCase):
         self.assertLess(block.index('update(buyerAfter)'), block.index('update(sellerAfter)'))
         self.assertLess(block.index('update(sellerAfter)'), block.index('update({club_id:buyer.id,weekly_wage:weeklyWage'))
         self.assertIn('.eq("save_id",saveId)', block)
+        self.assertIn('.select("id").maybeSingle()', block)
+        self.assertIn("||!buyerUpdated", block)
+        self.assertIn("||!sellerUpdated", block)
+        self.assertIn("||!playerUpdated", block)
 
     def test_fallo_del_club_vendedor_restaura_comprador(self):
         source = (ROOT / "modo-carrera.js").read_text(encoding="utf-8")
