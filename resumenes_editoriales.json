@@ -2035,25 +2035,42 @@
     {
       "enlace": "https://as.com/baloncesto/nba/la-madre-de-todas-las-desgracias-f202612-n/",
       "resumen_propio": "El equipo de Oklahoma City sufre una nueva lesión grave de Ajay Mitchell en la rodilla izquierda, un golpe devastador para un proyecto que acumula problemas físicos."
+    },
+    {
+      "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261220/1004264952/barca-sumar-segundo-clasificado.html",
+      "resumen_propio": "El Barça debe ganar al colista Wanapix Zaragoza para asegurar la segunda plaza y el pase a los playoff, según declaró su entrenador, Javi Rodríguez."
+    },
+    {
+      "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261220/1004265010/accidente-sintoma.html",
+      "resumen_propio": "El programa 'Tot Costa' de Catalunya Ràdio preguntó si la derrota del Barça en Múnich era un accidente o un síntoma, con un 60% apostando por esta segunda opción. El medio subraya que las bajas de Alexia, Batlle y Mapi y la situación económica de la Liga F complican la situación."
     }
   ],
   "progreso_revision": {
     "ultima_url_revisada": "https://www.sport.es/es/noticias/futbol-internacional/roma-pierde-fuelle-137678076",
     "fallos": {
       "https://www.sport.es/es/noticias/futbol-internacional/roma-pierde-fuelle-137678076": {
-        "intentos": 2,
-        "ultimo": "2026-12-20T04:06:15.263579+00:00",
+        "intentos": 3,
+        "ultimo": "2026-12-20T05:25:18.389181+00:00",
+        "motivo": "http_fuente",
+        "via": 4,
+        "detalle": "HTTP 403"
+      },
+      "https://www.sport.es/es/noticias/futbol-catalan/derbi-catalan-llega-madrid-horizonte-137666679": {
+        "intentos": 1,
+        "ultimo": "2026-12-20T05:25:15.959299+00:00",
         "motivo": "http_fuente",
         "via": 4,
         "detalle": "HTTP 403"
       }
     },
     "ultima_ejecucion": {
-      "fecha": "2026-12-20T04:47:00.642653+00:00",
-      "revisados": 0,
-      "generados": 0,
-      "descartes": {},
-      "en_espera_omitidos": 1,
+      "fecha": "2026-12-20T05:25:19.461774+00:00",
+      "revisados": 4,
+      "generados": 2,
+      "descartes": {
+        "http_fuente": 2
+      },
+      "en_espera_omitidos": 0,
       "segunda_pasada": {
         "revisados": 0,
         "generados": 0
@@ -2063,8 +2080,8 @@
         "revisados": 0,
         "generados": 0
       },
-      "imagenes_nuevas": 0,
-      "imagenes_revisadas": 1
+      "imagenes_nuevas": 2,
+      "imagenes_revisadas": 2
     },
     "fallos_imagen": {
       "https://espndeportes.espn.com/futbol-americano/ncaaf/nota/_/id/17659187/ncaa-college-football-cfp-iowa-derrota-tennessee-avanza": {
@@ -2077,11 +2094,6 @@
         "ultimo": "2026-12-20T00:25:18.687379+00:00",
         "via": 4
       },
-      "https://www.sport.es/es/videos/barca/20261220/madrid-dice-liga-imposible/137679406.shtml": {
-        "intentos": 1,
-        "ultimo": "2026-12-20T02:00:45.655165+00:00",
-        "via": 4
-      },
       "https://www.sport.es/es/noticias/futbol-internacional/roma-pierde-fuelle-137678076": {
         "intentos": 1,
         "ultimo": "2026-12-20T02:36:59.430045+00:00",
@@ -2090,6 +2102,11 @@
       "https://www.sport.es/es/noticias/futbol-internacional/dortmund-pierde-papeles-liderato-137676011": {
         "intentos": 1,
         "ultimo": "2026-12-20T04:47:00.642609+00:00",
+        "via": 4
+      },
+      "https://www.sport.es/es/noticias/futbol-catalan/derbi-catalan-llega-madrid-horizonte-137666679": {
+        "intentos": 1,
+        "ultimo": "2026-12-20T05:25:18.510669+00:00",
         "via": 4
       }
     }
