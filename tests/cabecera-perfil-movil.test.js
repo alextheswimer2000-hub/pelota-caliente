@@ -66,6 +66,14 @@ assert(fantasyHtml.includes("grid-template-columns:repeat(3,minmax(0,1fr))!impor
 assert(fantasyHtml.includes("@media(max-width:360px){.dashboard-nav{grid-template-columns:repeat(2,minmax(0,1fr))!important}}"),
   "navegación Fantasy adaptable a pantallas estrechas");
 
+const basketCss = read("basket-arena.css");
+assert(basketCss.includes(".topright{min-width:0;max-width:68%;gap:6px;justify-content:flex-end;flex-wrap:wrap}"),
+  "Basket Arena adapta el bloque de cuenta y saldo a móvil");
+assert(basketCss.includes(".arena-tools{min-width:0;max-width:100%;gap:5px;flex-wrap:wrap;justify-content:flex-end}"),
+  "controles de juego no desbordan la cabecera en móvil");
+assert(basketCss.includes("@media(max-width:360px){.top{align-items:center}"),
+  "cabecera Basket Arena adaptada a móviles estrechos");
+
 /* El selector de métricas de jugadores debe mostrar todas las opciones
    sin carrusel horizontal en móvil. */
 const playerStatsCss = read("estadisticas-jugadores.css");
