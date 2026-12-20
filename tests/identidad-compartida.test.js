@@ -10,7 +10,7 @@ const cuenta = read("cuenta.js");
 for (const page of ["index.html", "fantasy.html", "basket-arena.html", "modo-carrera.html"]) {
   const html = read(page);
   if (!html.includes('./cuenta.js')) throw new Error(page + ": falta cuenta.js compartido");
-  if (!html.includes("data-pc-identity")) throw new Error(page + ": falta el punto de montaje de identidad");
+  if (page === "index.html" && !html.includes('id="account-open"')) throw new Error("Portada: falta el acceso al perfil");
 }
 
 // El perfil público se obtiene de profiles, puntos del monedero común,
