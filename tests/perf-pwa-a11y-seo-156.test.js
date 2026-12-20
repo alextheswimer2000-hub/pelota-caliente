@@ -33,7 +33,7 @@ assert(notFound.includes('navigator.serviceWorker.register(base+"sw.js",{updateV
   "la 404 registra el SW con la base resuelta");
 assert(read("accesibilidad.css").includes(":root{color-scheme:dark}"),
   "color-scheme oscuro compartido");
-assert(read("index.html").includes('im.loading="lazy";im.decoding="async"'),
+assert((read("index.html")+read("portada.css")+read("portada.js")).includes('im.loading="lazy";im.decoding="async"'),
   "escudos de proximos partidos en lazy/async");
 
 for (const page of ["fantasy.html", "basket-arena.html", "modo-carrera.html",

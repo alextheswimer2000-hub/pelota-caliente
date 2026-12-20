@@ -35,7 +35,7 @@ ok(act.includes('imagenes_anteriores') &&
    'noticias: la imagen conseguida no debe perderse entre pasadas');
 
 // Portada: frescura honesta (noticias >45 min y Fabrizio >12 h sin revisar).
-const index = leer('index.html');
+const index = (leer('index.html')+leer('portada.css')+leer('portada.js'));
 ok(index.includes('edadNoticiasMin>45') &&
    index.includes('puede no estar al día'),
    'index: debe avisar si las noticias llevan >45 min sin actualizar');

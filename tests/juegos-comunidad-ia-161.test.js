@@ -27,7 +27,7 @@ assert.ok(news.test(padded("noticias de la NBA hoy")), "noticias hoy no es agend
 assert.ok(!strong.test(padded("noticias de la NBA hoy")), "noticias hoy sin dato fuerte");
 
 // Fantasy: copia honesta, bonus capitan ya activo en servidor (1.5x)
-const fantasy = read("fantasy.html");
+const fantasy = (read("fantasy.html")+read("fantasy.css")+read("fantasy.js"));
 assert.ok(fantasy.includes("suma un 50% adicional sobre sus puntos del once titular"), "capitan +50%");
 assert.ok(!fantasy.includes("El bonus de puntos se activará"), "sin bonus futuro caducado");
 assert.ok(!fantasy.includes("aparecerán cuando conectemos una fuente"), "sin aviso caducado inicial");

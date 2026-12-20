@@ -42,7 +42,7 @@ assert.ok(mig.includes("career_saves_cap_before_insert"), "tope de partidas guar
 assert.ok(mig.includes("set search_path to ''"), "search_path vacio en funciones de Carrera");
 
 // Cliente Basket: usa winner_is_me y ofrece cerrar el duelo colgado.
-const basket = read("basket-arena.html");
+const basket = (read("basket-arena.html")+read("basket-arena.css")+read("basket-arena.js"));
 assert.ok(basket.includes("duelData.winner_is_me"), "cliente usa winner_is_me");
 assert.ok(!basket.includes("winner_id===user"), "cliente sin comparar winner_id");
 assert.ok(basket.includes("basketball_duel_claim_timeout"), "cliente llama al cierre por timeout");

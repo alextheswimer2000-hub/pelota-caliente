@@ -37,7 +37,7 @@ for (const page of ["juegos.html", "cuenta.js"]) {
 assert.ok(!/textContent\s*=\s*[^;]*\.email/.test(read("cuenta.js")),
   "cuenta no pinta el correo como identidad");
 
-const fantasy = read("fantasy.html");
+const fantasy = (read("fantasy.html")+read("fantasy.css")+read("fantasy.js"));
 assert.ok(fantasy.includes("update({team_name:name})"), "fantasy solo renombra el equipo");
 assert.ok(!/update\(\{[^}]*\b(budget|total_points)\b/.test(fantasy),
   "fantasy no escribe presupuesto ni puntos");

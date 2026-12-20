@@ -36,14 +36,14 @@ assert.ok(!porra.includes('"⚠ "+error.message'), "sin errores crudos del servi
 assert.ok(porra.includes("porra_submit"), "guardado sigue validándolo el servidor");
 
 for (const page of ["fantasy.html", "modo-carrera.html"]) {
-  const html = read(page);
+  const html = read(page)+(page==="fantasy.html"?read("fantasy.js"):read("modo-carrera.js"));
   assert.ok(html.includes("authBusy"), `${page}: auth sin doble envío`);
   assert.ok(html.includes("Correo o contraseña no válidos"), `${page}: error de acceso en español`);
 }
-const fantasy = read("fantasy.html");
+const fantasy = (read("fantasy.html")+read("fantasy.css")+read("fantasy.js"));
 assert.ok(fantasy.includes("[A-Za-z0-9_.-]{3,24}"), "fantasy no muestra el correo como nombre (username validado, sin @)");
 
-const basket = read("basket-arena.html");
+const basket = (read("basket-arena.html")+read("basket-arena.css")+read("basket-arena.js"));
 assert.ok(basket.includes("$('login').disabled=true"), "basket: login sin doble envío");
 assert.ok(basket.includes("includes('@')"), "basket no muestra el correo como nombre");
 assert.ok(basket.includes('aria-label="Correo electrónico"'), "basket: campos etiquetados");

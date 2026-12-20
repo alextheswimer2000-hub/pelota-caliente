@@ -28,7 +28,7 @@ for (const needle of ["interval '2 minutes'", "interval '10 minutes'",
   assert.ok(mig.includes(needle), "anti-spam chat: " + needle);
 }
 // El cliente sigue necesitando insertar, leer ids propios y borrar.
-const index = read("index.html");
+const index = (read("index.html")+read("portada.css")+read("portada.js"));
 assert.ok(index.includes('from("live_chat_public")'), "chat publico del espejo");
 assert.ok(index.includes('from("live_chat_messages").select("id").eq("user_id"'),
   "ids propios del original");

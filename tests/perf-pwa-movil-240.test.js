@@ -56,7 +56,7 @@ ok(css.includes(".pc-pwa-instalar,.pc-suscripcion,.pc-compartir,.pc-ad-slot"),
   "impresion sin instalar/suscripcion/compartir/publicidad");
 
 // Lo que esta tanda no debe romper: contador privado y directo 10 s.
-const index = read("index.html");
+const index = (read("index.html")+read("portada.css")+read("portada.js"));
 ok(!/visitas hoy/i.test(index), "contador de visitas no visible en portada");
 const marcadores = read("marcadores.html");
 ok(marcadores.includes("liveSoon?10000:60000"), "directo sigue refrescando cada 10 s");

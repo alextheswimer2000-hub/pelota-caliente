@@ -9,7 +9,7 @@ const path = require("node:path");
 const root = path.join(__dirname, "..");
 const read = (n) => fs.readFileSync(path.join(root, n), "utf8");
 
-const fantasy = read("fantasy.html");
+const fantasy = (read("fantasy.html")+read("fantasy.css")+read("fantasy.js"));
 // El correo de confirmacion vuelve a Fantasy, no al Site URL generico.
 assert.ok(fantasy.includes('emailRedirectTo:FANTASY_AUTH_REDIRECT'),
   "signUp Fantasy con emailRedirectTo");
@@ -28,7 +28,7 @@ assert.ok(fantasy.includes("isReservedUsername(username)"),
 assert.ok(fantasy.includes('kind==="signup"?8:6'),
   "contrasena de registro minimo 8, acceso sigue aceptando 6");
 
-const basket = read("basket-arena.html");
+const basket = (read("basket-arena.html")+read("basket-arena.css")+read("basket-arena.js"));
 assert.ok(basket.includes('id="resendConfirmation"'), "reenvio de confirmacion en Basket");
 assert.ok(basket.includes('id="resetPassword"'), "recuperacion de contrasena en Basket");
 assert.ok(basket.includes("pelota-caliente/basket-arena.html"),

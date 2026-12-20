@@ -42,7 +42,7 @@ ok(!crear.includes("password.length<6"),
 ok(crear.includes("Introduce tu correo y tu contraseña para entrar."),
   "crear-partida: mensaje de acceso sin cifra contradictoria");
 
-const index = read("index.html");
+const index = (read("index.html")+read("portada.css")+read("portada.js"));
 ok(index.includes("RESERVED_USERNAMES"), "portada: lista de reservados");
 ok(index.includes('accountMode==="signup"&&isReservedUsername(name)'),
   "portada: registro rechaza reservados");

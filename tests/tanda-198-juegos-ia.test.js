@@ -21,7 +21,7 @@ assert.ok(fn.includes("maximo anotador"), "basket estadisticas sin inventar");
 assert.ok(fn.includes("gameIntent"), "juegos desde apartado basket");
 assert.ok(fn.includes("seleccion espanola"), "alias Espana/la Roja");
 
-const index = read("index.html");
+const index = (read("index.html")+read("portada.css")+read("portada.js"));
 assert.ok(index.includes("live-chat-del"), "chat borrar propio");
 assert.ok(index.includes('event:"DELETE"'), "chat realtime delete");
 assert.ok(index.includes('e.key==="Escape"&&p.classList.contains("open")'), "chat Escape");
@@ -44,10 +44,10 @@ assert.ok(!rewards.includes("claimDay=today;usedToday=false"), "ruleta reintenta
 const juegos = read("juegos.html");
 assert.ok(juegos.includes("Array.from(String(r.avatar"), "avatar sin romper emoji");
 
-const basket = read("basket-arena.html");
+const basket = (read("basket-arena.html")+read("basket-arena.css")+read("basket-arena.js"));
 assert.ok(basket.includes("if(e.repeat)return"), "basket espacio sin repeat");
 
-const fantasy = read("fantasy.html");
+const fantasy = (read("fantasy.html")+read("fantasy.css")+read("fantasy.js"));
 assert.ok(fantasy.includes("left:calc(10px + env(safe-area-inset-left))"), "fantasy safe-area lateral");
 
 const carrera = read("modo-carrera.html");

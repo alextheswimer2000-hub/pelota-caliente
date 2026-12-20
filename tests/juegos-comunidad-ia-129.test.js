@@ -43,10 +43,10 @@ assert.ok(points.includes("pendingRefresh"), "refresh de puntos no se pierde");
 assert.ok(points.includes("heartbeat(true)"), "refresh tras ruleta es inmediato");
 
 // Fantasy y Basket: anti doble toque
-const fantasy = read("fantasy.html");
+const fantasy = (read("fantasy.html")+read("fantasy.css")+read("fantasy.js"));
 assert.ok(fantasy.includes("let leagueBusy=false;"), "crear/unirse a liga no se duplica");
 assert.ok(fantasy.includes('autocapitalize="characters"'), "código de invitación en mayúsculas en móvil");
-const basket = read("basket-arena.html");
+const basket = (read("basket-arena.html")+read("basket-arena.css")+read("basket-arena.js"));
 assert.ok(basket.includes("pcOnce('duel-create:'"), "retos no se duplican");
 assert.ok(basket.includes("pcOnce('friend-reply:'"), "amistades no se duplican");
 assert.ok(basket.includes("pcOnce('duel-start:'"), "inicio de duelo no se duplica");

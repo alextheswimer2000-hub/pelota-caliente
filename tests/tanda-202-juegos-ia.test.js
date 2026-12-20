@@ -12,14 +12,14 @@ const read = (n) => n === "modo-carrera.html"
 
 // Basket: el reintento de resultado reenvia la misma partida/duelo,
 // no arranca una nueva perdiendo la marca.
-const basket = read("basket-arena.html");
+const basket = (read("basket-arena.html")+read("basket-arena.css")+read("basket-arena.js"));
 assert.ok(basket.includes("let pendingFinish=false"), "basket pendingFinish");
 assert.ok(basket.includes("if(pendingFinish){finishGame();return;}"), "basket boton reintenta envio");
 assert.ok(basket.includes("pendingFinish=true;finishBusy=false;$('start').disabled=false;$('start').textContent='REINTENTAR RESULTADO';renderTournament()"), "basket partida normal conserva reintento");
 assert.ok(basket.includes("if(pendingFinish&&user)"), "basket reenvio al recuperar conexion");
 
 // Fantasy: guardado de alineacion/tacticas fallido se reintenta solo.
-const fantasy = read("fantasy.html");
+const fantasy = (read("fantasy.html")+read("fantasy.css")+read("fantasy.js"));
 assert.ok(fantasy.includes("teamSettingsPendingSave=true"), "fantasy marca guardado pendiente");
 assert.ok(fantasy.includes("function retryTeamSettings()"), "fantasy reintento con freno");
 assert.ok(fantasy.includes('window.addEventListener("online",retryTeamSettings)'), "fantasy reintento al volver la red");
@@ -37,7 +37,7 @@ assert.ok(carrera.includes('window.addEventListener("pagehide"'), "carrera pageh
 assert.ok(carrera.includes("persistLiveMatchSnapshot();\n  if(m?.clockTimer)"), "carrera foto antes de pausar reloj");
 
 // Chat: reconexion sola al recuperar red o volver a la pestana.
-const index = read("index.html");
+const index = (read("index.html")+read("portada.css")+read("portada.js"));
 assert.ok(index.includes("function chatRetry()"), "chat reintento automatico");
 assert.ok(index.includes('window.addEventListener("online",chatRetry)'), "chat reintento online");
 assert.ok(!index.includes("cierra y vuelve a abrir para reintentar"), "chat ya no exige cerrar/abrir");

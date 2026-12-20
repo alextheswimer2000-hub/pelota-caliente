@@ -23,7 +23,7 @@ const widget = read("agente-ia.js");
 assert.ok(widget.includes("question.length < 2"), "widget pregunta minima sin reintento inutil");
 assert.ok(widget.includes('enterkeyhint="send"'), "widget tecla enviar movil");
 
-const index = read("index.html");
+const index = (read("index.html")+read("portada.css")+read("portada.js"));
 assert.ok(index.includes("¿Borrar?"), "chat borrar con confirmacion en dos toques");
 assert.ok(index.includes("deletedLive"), "chat borrado durante la carga no resucita");
 assert.ok(index.includes("pendingLive"), "chat mensajes en directo durante la carga no se pierden");
@@ -43,10 +43,10 @@ const rewards = read("community-rewards.js");
 assert.ok(rewards.includes("lastClaimAt"), "ruleta check-in fallido reintenta con freno");
 assert.ok(rewards.includes('window.addEventListener("online",dayRollover)'), "ruleta reintenta al recuperar conexion");
 
-const fantasy = read("fantasy.html");
+const fantasy = (read("fantasy.html")+read("fantasy.css")+read("fantasy.js"));
 assert.ok(fantasy.includes('event==="TOKEN_REFRESHED"'), "fantasy token renovado no recarga");
 
-const basket = read("basket-arena.html");
+const basket = (read("basket-arena.html")+read("basket-arena.css")+read("basket-arena.js"));
 assert.ok(basket.includes("musicWasOn"), "basket musica vuelve al regresar a la pestana");
 
 const carrera = read("modo-carrera.html");

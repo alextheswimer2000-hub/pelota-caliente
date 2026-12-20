@@ -4,8 +4,8 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const vm = require("node:vm");
 
-const basket = fs.readFileSync("basket-arena.html", "utf8");
-const fantasy = fs.readFileSync("fantasy.html", "utf8");
+const basket = (fs.readFileSync("basket-arena.html", "utf8")+fs.readFileSync("basket-arena.css", "utf8")+fs.readFileSync("basket-arena.js", "utf8"));
+const fantasy = (fs.readFileSync("fantasy.html", "utf8")+fs.readFileSync("fantasy.css", "utf8")+fs.readFileSync("fantasy.js", "utf8"));
 // Modo Carrera partido (v87): conjunto HTML+CSS+JS.
 const carrera = ["modo-carrera.html", "modo-carrera.css", "modo-carrera-hub.css",
   "carrera-musica-entrenamiento.js", "modo-carrera.js"].map((f) => fs.readFileSync(f, "utf8")).join("\n");

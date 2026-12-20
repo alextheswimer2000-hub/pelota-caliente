@@ -38,7 +38,7 @@ for (const page of pages) {
 assert(withNav >= 13, "13+ paginas con navegacion.js diferido (estadisticas se sumo despues)");
 
 /* Contador privado: oculto y sin hueco para quien no es admin. */
-const index = read("index.html");
+const index = (read("index.html")+read("portada.css")+read("portada.js"));
 assert.strictEqual(index.split("data-pc-visitas-hoy hidden").length - 1, 2,
   "contador privado: las dos pastillas nacen hidden");
 assert(!/data-pc-visitas-hoy[^>]*min-width/.test(index),

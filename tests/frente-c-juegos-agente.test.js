@@ -44,8 +44,8 @@ assert.ok(!rewards.includes("error.message||\"No se pudo cargar"), "ruleta sin e
 assert.ok(rewards.includes("prefers-reduced-motion"), "ruleta respeta reduced-motion");
 
 assert.ok(read("juegos.html").includes("!data||!data.length"), "clasificación sin datos no peta");
-assert.ok(read("basket-arena.html").includes("ballBusy"), "balón sin doble envío");
-assert.ok(read("fantasy.html").includes("existingBtn.disabled"), "equipo aleatorio sin doble envío");
+assert.ok((read("basket-arena.html")+read("basket-arena.css")+read("basket-arena.js")).includes("ballBusy"), "balón sin doble envío");
+assert.ok((read("fantasy.html")+read("fantasy.css")+read("fantasy.js")).includes("existingBtn.disabled"), "equipo aleatorio sin doble envío");
 
 const carrera = read("modo-carrera.html");
 assert.ok(carrera.includes("cambió de pestaña cargando"), "ruleta Carrera: render tardío seguro");

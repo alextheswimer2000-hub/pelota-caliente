@@ -29,7 +29,7 @@ assert.ok(mig.includes("referencing new table as new_rows"), "tope por sentencia
 assert.ok(mig.includes("profile_favorite_teams_rows_cap"), "tope de favoritos");
 
 // Cliente Fantasy entiende success=false.
-const fantasy = read("fantasy.html");
+const fantasy = (read("fantasy.html")+read("fantasy.css")+read("fantasy.js"));
 assert.ok(fantasy.includes("data?.success===false"), "cliente muestra el freno de codigos");
 
 // Carrera: registro 8+ con reservados y snapshot saneado de verdad.
@@ -68,6 +68,6 @@ assert.ok(fn.includes("16384") && fn.includes("413"), "cuerpo IA maximo 16 KB co
 assert.ok(fn.includes("await req.text()"), "se mide el cuerpo real, no solo la cabecera");
 
 // SW nuevo para que el movil reciba el cliente corregido.
-assert.ok(read("sw.js").includes("pelota-caliente-v88"), "SW v88");
+assert.ok(read("sw.js").includes("pelota-caliente-v90"), "SW v90");
 
 console.log("juegos-integridad-247 OK");

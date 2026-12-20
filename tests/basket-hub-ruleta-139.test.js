@@ -16,7 +16,7 @@ const path = require("node:path");
 const root = path.join(__dirname, "..");
 const read = (n) => fs.readFileSync(path.join(root, n), "utf8");
 
-const basket = read("basket-arena.html");
+const basket = (read("basket-arena.html")+read("basket-arena.css")+read("basket-arena.js"));
 assert.ok(basket.includes("Math.hypot(p.x-drag.startX,p.y-drag.startY)<26"),
   "tap corto cancela el tiro, no lo registra");
 assert.ok(!basket.includes("if(p.y>startY-170)"), "arrastre desde cualquier punto de la pista");

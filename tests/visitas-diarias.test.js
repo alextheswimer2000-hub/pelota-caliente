@@ -10,7 +10,7 @@ const vm = require("vm");
 const read = (name) => fs.readFileSync(name, "utf8");
 
 /* Portada: pastilla arriba y en el pie, oculta de nacimiento. */
-const index = read("index.html");
+const index = (read("index.html")+read("portada.css")+read("portada.js"));
 assert.strictEqual(index.split("data-pc-visitas-hoy").length - 1, 2,
   "contador en cabecera de portada y en el pie");
 assert.strictEqual(index.split("data-pc-visitas-hoy hidden").length - 1, 2,

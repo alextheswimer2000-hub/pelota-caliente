@@ -29,7 +29,7 @@ for (const page of pages) {
 
 /* Portada: formulario completo, compartir y dos huecos de publicidad
    en flujo; fuera el hueco oculto antiguo de newsletter. */
-const index = read("index.html");
+const index = (read("index.html")+read("portada.css")+read("portada.js"));
 assert(index.includes("Recibe lo mejor del día"));
 assert(index.includes("data-pc-suscripcion"));
 assert(index.includes('type="email"') && index.includes('autocomplete="email"'));

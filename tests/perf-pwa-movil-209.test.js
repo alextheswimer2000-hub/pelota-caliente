@@ -26,7 +26,7 @@ assert(sw.includes('"./equipos.html"'), "equipos precacheada");
 assert(sw.includes('"./equipo.html", "./jugador.html"'),
   "fichas protegidas de la poda");
 
-const index = read("index.html");
+const index = (read("index.html")+read("portada.css")+read("portada.js"));
 assert(index.includes('var pages=["equipo.html","jugador.html"];'),
   "idle precarga fichas, no paginas ya precacheadas");
 assert(!index.includes('var pages=["marcadores.html"'),
@@ -49,7 +49,7 @@ assert(nf.includes("Esta página se ha ido fuera de banda"),
   "404 con red conserva su texto");
 
 for (const page of ["contacto.html", "fantasy.html"]) {
-  assert(read(page).includes("min-height:100vh;min-height:100svh"),
+  assert((read(page)+(page==="fantasy.html"?read("fantasy.css"):"")).includes("min-height:100vh;min-height:100svh"),
     page + " con svh tras vh");
 }
 

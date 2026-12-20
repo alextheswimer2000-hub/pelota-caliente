@@ -16,7 +16,7 @@ assert(!cuenta.includes(".filter((t) => t && t.logo_url)"),
 
 /* Portada: escudos de cabecera pulsables sin anidar enlaces en el botón
    de perfil + fila de escudos grandes enlazados en «Tu equipo». */
-const index = read("index.html");
+const index = (read("index.html")+read("portada.css")+read("portada.js"));
 assert(index.includes('img.dataset.ficha=team.id'), "escudo portada marcado con su equipo");
 assert(index.includes('event.target.closest?.("img[data-ficha]")'),
   "clic en escudo de portada interceptado antes de abrir perfil");

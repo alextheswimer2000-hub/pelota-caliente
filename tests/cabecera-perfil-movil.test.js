@@ -47,7 +47,7 @@ assert(!cuenta.includes('document.querySelector("[data-pc-identity]")) loadLibra
 
 /* Respaldos de juegos/portada tampoco pintan correo como nombre. */
 for (const page of ["index.html", "fantasy.html", "modo-carrera.html", "basket-arena.html"])
-  assert(read(page).includes("[A-Za-z0-9_.-]{3,24}"), page + " valida el nombre público");
+  assert((read(page)+(page==="index.html"?read("portada.js"):page==="fantasy.html"?read("fantasy.js"):page==="basket-arena.html"?read("basket-arena.js"):read("modo-carrera.js"))).includes("[A-Za-z0-9_.-]{3,24}"), page + " valida el nombre público");
 
 assert(Number((read("sw.js").match(/pelota-caliente-v(\d+)/) || [])[1]) >= 55, "caché PWA renovada");
 console.log("cabecera-perfil-movil: OK");

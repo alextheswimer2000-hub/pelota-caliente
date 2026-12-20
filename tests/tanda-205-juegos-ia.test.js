@@ -20,13 +20,13 @@ assert.ok(fn.includes("cuotas de apuestas, prevision del tiempo"), "agente respu
 
 // Chat: tu mensaje se pinta al insertar, sin esperar al realtime
 // (con el canal caido no se veia aunque estuviera guardado).
-const index = read("index.html");
+const index = (read("index.html")+read("portada.css")+read("portada.js"));
 assert.ok(index.includes('.select("id,display_name,message,created_at").single()'), "chat insert devuelve la fila entera");
 assert.ok(index.includes("ownIds.add(String(inserted.id));add(inserted);"), "chat pinta el mensaje propio al enviar");
 
 // Fantasy: guardado pendiente persistido; al recargar no se pisa la
 // copia local con la del servidor y se reintenta el guardado.
-const fantasy = read("fantasy.html");
+const fantasy = (read("fantasy.html")+read("fantasy.css")+read("fantasy.js"));
 assert.ok(fantasy.includes("function markTeamSettingsPending(v)"), "fantasy pendiente persistido");
 assert.ok(fantasy.includes('localStorage.setItem(teamSettingsPendingKey(),"1")'), "fantasy marca pendiente en disco");
 assert.ok(fantasy.includes("if(pendingLocal){teamSettingsPendingSave=true;teamSettingsNeedsSave=true;"), "fantasy no pisa copia local pendiente");
@@ -36,7 +36,7 @@ assert.ok(fantasy.includes("if(pendingLocal){teamSettingsPendingSave=true;teamSe
 assert.ok(fantasy.includes("teamSettingsSaveSeqByKey.get(pendingKey)===seq"), "fantasy limpia pendiente al guardar el ultimo");
 
 // Basket: campeones y pista no rompen sin localStorage (privado/cuota).
-const basket = read("basket-arena.html");
+const basket = (read("basket-arena.html")+read("basket-arena.css")+read("basket-arena.js"));
 assert.ok(basket.includes('try{localStorage.setItem("basketArenaChampions"'), "basket campeones con red");
 assert.ok(basket.includes("try{localStorage.setItem('basketArenaCourt',courtStyle)}catch(e){}"), "basket pista con red");
 

@@ -6,7 +6,7 @@ const root = path.join(__dirname, '..');
 let fallos = 0;
 const ok = (cond, msg) => { if (!cond) { fallos++; console.error('FALLO:', msg); } };
 
-const index = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const index = fs.readFileSync(path.join(root, 'index.html'), 'utf8')+fs.readFileSync(path.join(root, 'portada.css'), 'utf8')+fs.readFileSync(path.join(root, 'portada.js'), 'utf8');
 // El CSS de labels (display:grid) y del switch (display:flex) pisaba [hidden].
 ok(index.includes('.account-dialog [hidden]{display:none!important}'),
    'index: falta la regla [hidden] que gana a display:grid/flex');

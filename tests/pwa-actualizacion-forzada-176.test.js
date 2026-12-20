@@ -52,7 +52,7 @@ assert(nav.includes('id = "pc-update-toast"') ||
   nav.includes('"pc-update-toast"'),
   "aviso de version nueva intacto (nunca recarga solo)");
 
-const index = read("index.html");
+const index = (read("index.html")+read("portada.css")+read("portada.js"));
 const rejilla = index.match(
   /<div class="home-shortcuts"[\s\S]*?<\/div>/)[0];
 assert(rejilla.includes('href="#baloncesto"') &&

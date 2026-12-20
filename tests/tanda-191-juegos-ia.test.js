@@ -10,7 +10,7 @@ const read = (n) => n === "modo-carrera.html"
   "carrera-musica-entrenamiento.js", "modo-carrera.js"].map((f) => fs.readFileSync(path.join(root, f), "utf8")).join("\n")
   : fs.readFileSync(path.join(root, n), "utf8");
 
-const basket = read("basket-arena.html");
+const basket = (read("basket-arena.html")+read("basket-arena.css")+read("basket-arena.js"));
 assert.ok(basket.includes("function pcShotRpcRetryable"), "helper reintentos");
 assert.ok(basket.includes("pcShotRpcRetryable(error)"), "cola usa el helper");
 assert.ok(basket.includes('tabindex="0"'), "canvas enfocable");
@@ -19,7 +19,7 @@ assert.ok(basket.includes("launchBall(p.x,p.y)"), "puntero usa el compartido");
 assert.ok(basket.includes("launchBall(aim.x,aim.y)"), "teclado usa el compartido");
 assert.ok(basket.includes("e.key==='ArrowLeft'"), "flechas apuntan");
 
-const fantasy = read("fantasy.html");
+const fantasy = (read("fantasy.html")+read("fantasy.css")+read("fantasy.js"));
 assert.ok(fantasy.includes("bottom:calc(10px + env(safe-area-inset-bottom))"), "fantasy safe-area barra");
 assert.ok(fantasy.includes("padding-bottom:calc(92px + env(safe-area-inset-bottom))"), "fantasy safe-area cuerpo");
 
@@ -32,7 +32,7 @@ assert.ok(carrera.includes('e.key==="Escape"'), "Escape sigue en vertical");
 assert.ok(carrera.includes("body.career-game-active #pcBottomNav"), "nav global no se oculta fuera de partida");
 assert.ok(!/^\s#pcBottomNav,#pcDrawerBtn/m.test(carrera), "sin ocultado global de nav");
 
-const index = read("index.html");
+const index = (read("index.html")+read("portada.css")+read("portada.js"));
 assert.ok(index.includes("chatBusy"), "chat sin doble envio");
 assert.ok(!index.includes('"No se pudo enviar: "+error.message'), "chat sin error crudo");
 assert.ok(index.includes("[A-Za-z0-9_.-]{3,24}"), "chat nombre validado sin correo");

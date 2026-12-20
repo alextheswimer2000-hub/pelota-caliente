@@ -37,7 +37,7 @@ assert.ok(porra.includes("if(!porraMatches.length){box.hidden=true;return;}"), "
 assert.ok(porra.includes(".sort((a,b)=>new Date(a.kickoff)-new Date(b.kickoff))[0]"), "proximo cierre por hora");
 
 // Fantasy: deadline sin inundar lector de pantalla ni carreras
-const fantasy = read("fantasy.html");
+const fantasy = (read("fantasy.html")+read("fantasy.css")+read("fantasy.js"));
 assert.ok(fantasy.includes('banner.setAttribute("role","timer")'), "deadline role timer");
 assert.ok(!fantasy.includes('banner.setAttribute("aria-live","polite")'), "sin aria-live cada segundo");
 assert.ok(fantasy.includes("var token=++loadToken,comp=competition"), "deadline con token");
@@ -56,7 +56,7 @@ assert.ok(carrera.includes('classList.remove("career-game-active","pc-portrait-o
 assert.ok(carrera.includes("function focusGate()"), "foco a la puerta al aparecer");
 
 // Basket: salir de fullscreen con Esc desbloquea y repinta
-assert.ok(read("basket-arena.html").includes("screen.orientation.unlock();requestAnimationFrame(()=>drawCourt())"), "fullscreenchange sincroniza");
+assert.ok((read("basket-arena.html")+read("basket-arena.css")+read("basket-arena.js")).includes("screen.orientation.unlock();requestAnimationFrame(()=>drawCourt())"), "fullscreenchange sincroniza");
 
 // SW: agente/comunidad precacheados, version nueva
 assert.ok(/pelota-caliente-v\d+/.test(read("sw.js")), "SW versionado");
