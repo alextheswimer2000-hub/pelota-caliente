@@ -21,7 +21,7 @@ class MobileNavigationTests(unittest.TestCase):
 
     def test_cache_pwa_renovada(self):
         sw = (RAIZ / "sw.js").read_text(encoding="utf-8")
-        match = re.search(r'const CACHE_NAME = "pelota-caliente-v(\\d+)"', sw)
+        match = re.search(r'const CACHE_NAME = "pelota-caliente-v(\d+)"', sw)
         self.assertIsNotNone(match)
         self.assertGreaterEqual(int(match.group(1)), 96)
 
