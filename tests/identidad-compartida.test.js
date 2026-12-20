@@ -32,4 +32,15 @@ for (const needle of [
 if (cuenta.includes("user.email")) throw new Error("El correo no puede ser identidad pública");
 if (!cuenta.includes('identity?.id === user.id ? identity.points : 0'))
   throw new Error("Los puntos no deben heredarse de otra sesión");
+
+// Los favoritos pertenecen a la cuenta autenticada: no se importan
+// automáticamente valores de localStorage al iniciar otra sesión.
+const equipos = read("equipos.html");
+if (!equipos.includes('favoriteIds=Array.isArray(profile?.favorite_team_ids)?profile.favorite_team_ids:(profile?.favorite_team_id?[profile.favorite_team_id]:[])'))
+  throw new Error("equipos.html: la cuenta debe ser la fuente principal de favoritos");
+if (!equipos.includes("Nunca importar automáticamente favoritos locales a otra sesión"))
+  throw new Error("equipos.html: falta protección contra mezcla de cuentas");
+if (!equipos.includes('db.from("profiles").update({favorite_team_ids:next,favorite_team_id:next[0]||null}).eq("id",user.id)'))
+  throw new Error("equipos.html: falta guardar cambios de favoritos en la cuenta");
+
 console.log("identidad-compartida: OK");
