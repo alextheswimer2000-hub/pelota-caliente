@@ -4,6 +4,8 @@ on:
   push:
     paths:
       - "fantasy.html"
+      - "fantasy.css"
+      - "fantasy.js"
       - "actualizar_fantasy_pitchapi.py"
       - ".github/workflows/validar-fantasy.yml"
   workflow_dispatch:
@@ -42,7 +44,7 @@ jobs:
           if checker.duplicates:
               raise SystemExit("IDs HTML duplicados: " + ", ".join(checker.duplicates))
 
-          scripts = re.findall(r"<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>", source, re.I | re.S)
+          scripts = re.findall(r"<script(?![^>]*\\bsrc=)(?![^>]*\\btype=['"]application/ld\\+json['"])[^>]*>(.*?)</script>", source, re.I | re.S)
           if not scripts:
               raise SystemExit("No se encontró el JavaScript de la aplicación")
           Path("/tmp/fantasy-inline.js").write_text("\n".join(scripts), encoding="utf-8")
