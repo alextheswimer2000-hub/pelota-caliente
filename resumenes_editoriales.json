@@ -1791,10 +1791,26 @@
     {
       "enlace": "https://www.vssports.com.py/versus/2026/12/18/marsella-jugara-sus-partidos-en-casa-sin-publico-en-la-europa-league",
       "resumen_propio": "El Marsella jugará sus partidos restantes como local en la Europa League sin público debido a una sanción de la UEFA por los disturbios en el partido contra el Levski Sofía. El club francés ha anunciado que presentará un recurso al TAS."
+    },
+    {
+      "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261220/1004265155/gesto-gerard-martin-flick-expulsado.html",
+      "resumen_propio": "Gerard Martín se disculpó con Flick tras ver la roja directa por una falta sobre Gorrotxategi. El defensa confesó al técnico: \"Sorry, míster\"."
+    },
+    {
+      "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261220/1004265129/barca-no-rinde-tres-goles-exhibicion-fortaleza-diez.html",
+      "resumen_propio": "El Barça cerró el año con una victoria de enorme mérito ante la Real Sociedad (3-0) tras jugar casi una hora con diez jugadores, gracias a los goles de Raphinha y Cancelo."
+    },
+    {
+      "enlace": "https://www.mundodeportivo.com/futbol/futbol-catala/20261220/1004265151/cronica-8-compromisos-jornada-13-grupo-3-primera-catalana.html",
+      "resumen_propio": "Ciudad Cooperativa venció 2-1 al Santfeliuenc con goles de Joel Faura y Bryan, mientras que el Júpiter remontó al Bon Pastor en el último minuto. El Vilafranca igualó con el Sitges y el APA Poble Sec goleó a la Rapitenca."
+    },
+    {
+      "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261220/1004265150/pellegrino-contento-ese-inicio.html",
+      "resumen_propio": "Pellegrino, técnico de la Real Sociedad, lamentó la pasividad inicial de su equipo en el Camp Nou, calificándola de \"nada contenta\" y culpable de que el partido se hiciera \"más difícil\"."
     }
   ],
   "progreso_revision": {
-    "ultima_url_revisada": "https://espndeportes.espn.com/futbol-americano/ncaaf/nota/_/id/17659187/ncaa-college-football-cfp-iowa-derrota-tennessee-avanza",
+    "ultima_url_revisada": "https://fcbayern.com/es/matches/profis/bundesliga/2026-2027/fc-bayern-muenchen-sv-werder-bremen-19-12-2026/statistics",
     "fallos": {
       "https://as.com/futbol/internacional/la-juve-compromete-la-roma-f202612-n/": {
         "intentos": 3,
@@ -1821,30 +1837,41 @@
         "motivo": "error",
         "via": 3,
         "detalle": "ReadTimeout"
+      },
+      "https://www.mundodeportivo.com/futbol/real-sociedad/20261220/1004265149/portada-md-gipuzkoa-20-diciembre.html": {
+        "intentos": 1,
+        "ultimo": "2026-12-20T00:02:33.441758+00:00",
+        "motivo": "sin_texto",
+        "via": 3
+      },
+      "https://fcbayern.com/es/matches/profis/bundesliga/2026-2027/fc-bayern-muenchen-sv-werder-bremen-19-12-2026/statistics": {
+        "intentos": 1,
+        "ultimo": "2026-12-20T00:02:45.519234+00:00",
+        "motivo": "error",
+        "via": 3,
+        "detalle": "ReadTimeout"
       }
     },
     "ultima_ejecucion": {
-      "fecha": "2026-12-20T00:00:50.270273+00:00",
-      "revisados": 11,
-      "generados": 6,
+      "fecha": "2026-12-20T00:02:57.535104+00:00",
+      "revisados": 6,
+      "generados": 4,
       "descartes": {
-        "http_fuente": 1,
-        "error_fuente": 1,
-        "copia_literal": 1,
-        "sin_texto": 1
+        "sin_texto": 1,
+        "error_fuente": 1
       },
-      "en_espera_omitidos": 1,
+      "en_espera_omitidos": 4,
       "segunda_pasada": {
-        "revisados": 1,
+        "revisados": 0,
         "generados": 0
       },
       "aplazados_segunda_pasada": 0,
       "reintentos_espera": {
-        "revisados": 1,
+        "revisados": 0,
         "generados": 0
       },
-      "imagenes_nuevas": 4,
-      "imagenes_revisadas": 4
+      "imagenes_nuevas": 0,
+      "imagenes_revisadas": 1
     },
     "fallos_imagen": {
       "https://espndeportes.espn.com/futbol-americano/ncaaf/nota/_/id/17659187/ncaa-college-football-cfp-iowa-derrota-tennessee-avanza": {
@@ -1867,9 +1894,9 @@
         "ultimo": "2026-12-20T00:00:49.581346+00:00",
         "via": 3
       },
-      "https://espndeportes.espn.com/futbol/alemania/nota/_/id/17654166/en-vivo-bayern-munich-vs-werder-bremen-bundesliga": {
+      "https://fcbayern.com/es/matches/profis/bundesliga/2026-2027/fc-bayern-muenchen-sv-werder-bremen-19-12-2026/statistics": {
         "intentos": 1,
-        "ultimo": "2026-12-20T00:00:50.270238+00:00",
+        "ultimo": "2026-12-20T00:02:57.535038+00:00",
         "via": 3
       }
     }
