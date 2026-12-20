@@ -1859,10 +1859,18 @@
     {
       "enlace": "https://as.com/baloncesto/euroliga/el-torbellino-baskonista-arrasa-al-paris-en-el-buesa-f202612-n/",
       "resumen_propio": "El Baskonia de Perasovic venció al Paris Basket por 94-78 y firmó su octava victoria consecutiva en la Euroliga, con un gran rendimiento de Kenneth Faried."
+    },
+    {
+      "enlace": "https://www.goal.com/es-mx/originales/el-auge-de-la-serie-a-femminile-de-considerar-el-futbol-femenino-un-pasatiempo-a-tener-tres-equipos-en-la-champions-league/bltf2a35453c745494d",
+      "resumen_propio": "La Serie A italiana ha logrado que tres clubes, Inter, Juventus y Roma, accedan a la fase de grupos de la Champions League, un hito histórico que refleja la profesionalización del fútbol femenino en el país."
+    },
+    {
+      "enlace": "https://m.dongqiudi.com/es/news/416354",
+      "resumen_propio": "El Bochum venció 4-2 al Heidenheim en la jornada 15 de la 2. Bundesliga. Jean-Manuel Mbom marcó el cuarto gol y dio la asistencia del tercero tras entrar en el segundo tiempo."
     }
   ],
   "progreso_revision": {
-    "ultima_url_revisada": "https://as.com/baloncesto/euroliga/el-torbellino-baskonista-arrasa-al-paris-en-el-buesa-f202612-n/",
+    "ultima_url_revisada": "https://m.dongqiudi.com/es/news/418292",
     "fallos": {
       "https://as.com/futbol/internacional/la-juve-compromete-la-roma-f202612-n/": {
         "intentos": 3,
@@ -1883,22 +1891,31 @@
         "via": 4,
         "detalle": "HTTP 403"
       },
-      "https://fcbayern.com/es/noticias/2026/12/reacciones-fc-bayern-werder-bremen-bundesliga-2026-27": {
+      "https://www.sport.es/es/noticias/barca/1x1-barca-real-sociedad-descanso-137676105": {
         "intentos": 1,
-        "ultimo": "2026-12-20T00:24:57.966081+00:00",
-        "motivo": "error",
+        "ultimo": "2026-12-20T00:29:50.477808+00:00",
+        "motivo": "http_fuente",
         "via": 4,
-        "detalle": "ReadTimeout"
+        "detalle": "HTTP 403"
+      },
+      "https://m.dongqiudi.com/es/news/418292": {
+        "intentos": 1,
+        "ultimo": "2026-12-20T00:30:26.121745+00:00",
+        "motivo": "validacion",
+        "via": 4
       }
     },
     "ultima_ejecucion": {
-      "fecha": "2026-12-20T00:26:20.185387+00:00",
-      "revisados": 1,
-      "generados": 1,
-      "descartes": {},
-      "en_espera_omitidos": 4,
+      "fecha": "2026-12-20T00:30:27.694885+00:00",
+      "revisados": 5,
+      "generados": 2,
+      "descartes": {
+        "http_fuente": 1,
+        "copia_literal": 1
+      },
+      "en_espera_omitidos": 3,
       "segunda_pasada": {
-        "revisados": 0,
+        "revisados": 1,
         "generados": 0
       },
       "aplazados_segunda_pasada": 0,
@@ -1906,8 +1923,8 @@
         "revisados": 0,
         "generados": 0
       },
-      "imagenes_nuevas": 2,
-      "imagenes_revisadas": 1
+      "imagenes_nuevas": 7,
+      "imagenes_revisadas": 5
     },
     "fallos_imagen": {
       "https://espndeportes.espn.com/futbol-americano/ncaaf/nota/_/id/17659187/ncaa-college-football-cfp-iowa-derrota-tennessee-avanza": {
@@ -1925,9 +1942,9 @@
         "ultimo": "2026-12-20T00:25:18.940529+00:00",
         "via": 4
       },
-      "https://fcbayern.com/es/noticias/2026/12/reacciones-fc-bayern-werder-bremen-bundesliga-2026-27": {
+      "https://www.sport.es/es/noticias/barca/1x1-barca-real-sociedad-descanso-137676105": {
         "intentos": 1,
-        "ultimo": "2026-12-20T00:25:31.235816+00:00",
+        "ultimo": "2026-12-20T00:30:27.694803+00:00",
         "via": 4
       }
     }
