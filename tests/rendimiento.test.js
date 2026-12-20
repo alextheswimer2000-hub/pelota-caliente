@@ -31,8 +31,12 @@ for (const name of fs.readdirSync(root).filter((n) => n.endsWith(".html"))) {
   );
 }
 
-// Juegos con DOMContentLoaded: CDN y guarda con defer, en ese orden.
-for (const page of ["basket-arena.html", "fantasy.html", "juegos.html", "porra.html"]) {
+// Paginas con DOMContentLoaded: CDN y guarda con defer, en ese orden.
+// Desde la tanda 235 tambien calendario/clasificaciones/equipo/equipos/
+// estadisticas-jugadores/crear-partida (antes paraban el parser).
+for (const page of ["basket-arena.html", "fantasy.html", "juegos.html", "porra.html",
+  "calendario.html", "clasificaciones.html", "equipo.html", "equipos.html",
+  "estadisticas-jugadores.html", "crear-partida.html"]) {
   const html = read(page);
   const cdn = html.indexOf(`<script defer src="${CDN}"></script>`);
   const guard = html.indexOf('<script defer src="./supabase-guard.js"></script>');
@@ -42,11 +46,6 @@ for (const page of ["basket-arena.html", "fantasy.html", "juegos.html", "porra.h
 // Páginas con cliente creado al parsear: CDN (ya no en el <head>) + guarda
 // justo antes del script principal.
 for (const page of [
-  "calendario.html",
-  "clasificaciones.html",
-  "equipo.html",
-  "equipos.html",
-  "estadisticas-jugadores.html",
   "modo-carrera.html",
 ]) {
   const html = read(page);

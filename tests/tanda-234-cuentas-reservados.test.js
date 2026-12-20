@@ -66,6 +66,6 @@ assert.ok(mig.includes("revoke all on function public.handle_new_fantasy_user()"
   "trigger de alta sin ejecucion publica");
 
 const sw = read("sw.js");
-assert.ok(sw.includes("pelota-caliente-v82"), "SW v82 para recoger el frontend nuevo");
+assert.ok(Number((sw.match(/CACHE_NAME = "pelota-caliente-v(\d+)"/) || [])[1]) >= 82, "SW v82 o posterior para recoger el frontend nuevo");
 
 console.log("tanda-234-cuentas-reservados: ok");
