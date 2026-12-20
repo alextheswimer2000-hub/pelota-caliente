@@ -222,16 +222,8 @@ header .brand,header.top .brand,.topbar .topbrand,main>.top .brand{flex:0 1 auto
     const coins = basket ? Number(basket.coins) || 0
       : identity?.id === user.id ? identity.coins : null;
     let favoriteCrests = identity?.id === user.id ? identity.favoriteCrests || [] : [];
-    if (!favoriteIds.length) {
-      try {
-        const local = JSON.parse(localStorage.getItem("pelota-caliente-favorite-teams") || "[]");
-        if (Array.isArray(local)) favoriteIds = local;
-        if (!favoriteIds.length) {
-          const legacy = localStorage.getItem("pelota-caliente-favorite-team");
-          if (legacy) favoriteIds = [legacy];
-        }
-      } catch (e) { /* sin respaldo local */ }
-    }
+    /* En una sesión autenticada, profiles es la única fuente de favoritos.
+       No recuperar localStorage aquí: puede pertenecer a otra cuenta del dispositivo. */
     favoriteIds = [...new Set(favoriteIds.filter((x) => typeof x === "string"))].slice(0, 5);
     /* Pintar ya username/avatar/puntos sin esperar a los escudos. */
     identity = { id: user.id, username, avatar, points, coins, favoriteCrests };
