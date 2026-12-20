@@ -39,6 +39,9 @@
     const host=document.querySelector("footer")||document.body.appendChild(node("footer"));
     const nav=node("nav",{class:"pc-legal-links","aria-label":"Información legal"});
     [["Aviso legal","./aviso-legal.html"],["Privacidad","./politica-privacidad.html"],["Cookies","./politica-cookies.html"]].forEach(([label,url])=>{const a=node("a",{href:url},label);nav.append(a);});
+    const preferences=node("a",{href:"#pc-cookie-settings"},"Preferencias de cookies");
+    preferences.addEventListener("click",event=>{event.preventDefault();openSettings();});
+    nav.append(preferences);
     host.append(nav);
   }
   function settingsButton(){
@@ -99,8 +102,9 @@
     saveBtn.focus();
   }
   function render(){
-    closePanel();legalLinks();settingsButton();
-    if(consent)return;
+    closePanel();legalLinks();
+    if(consent){document.getElementById("pc-cookie-settings-trigger")?.remove();return;}
+    settingsButton();
     const banner=node("section",{id:"pc-cookie-banner","aria-label":"Aviso de cookies","role":"region"});
     banner.append(node("h2",{},"Tu privacidad importa"));
     banner.append(node("p",{},"Usamos almacenamiento técnico necesario para que funcionen la web y tus preferencias. Las tecnologías opcionales de analítica y publicidad permanecen desactivadas salvo que las aceptes. Puedes consultar la "));
