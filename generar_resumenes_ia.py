@@ -828,7 +828,8 @@ def motivo_no_resumible(noticia):
     if "news.google." in enlace or "youtube." in enlace or "youtu.be" in enlace:
         return "enlace_indirecto"
     if any(p in enlace for p in ("/videos/", "/video/", "/galeria", "/fotos/",
-                                 "/watch/", "/multimedia/", "/fotorrelato",
+                                 "/watch/", "/multimedia/", "/articles-video/",
+                                 "/fotorrelato",
                                  "/fotogaleria", "/galerias/")):
         return "video_o_galeria"
     if titulo.lstrip().startswith(("las imágenes del", "las imágenes de",
@@ -857,6 +858,12 @@ def motivo_no_resumible(noticia):
     # MD, 3 de las 14 «general» el 2026-12-20) no son noticias
     # para la portada nacional: fuera en la ingesta.
     if "1x1" in titulo or "uno por uno" in titulo:
+        return "pagina_de_datos"
+    # «Watch Chelsea - Aston Villa Live Stream Online | DAZN
+    # ES» (dazn.com/en-ES/home/..., 2026-12-20 01:19 UTC):
+    # página de streaming en inglés, sin foto ni resumen,
+    # ocupaba hueco Premier en móvil. No es una noticia.
+    if "live stream" in titulo:
         return "pagina_de_datos"
     if "biwenger" in titulo or "biwenger" in enlace \
             or "superpica" in titulo:

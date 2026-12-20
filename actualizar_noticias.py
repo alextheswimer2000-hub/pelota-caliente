@@ -304,7 +304,8 @@ def motivo_no_resumible(enlace, titulo):
     if "news.google." in enlace or "youtube." in enlace or "youtu.be" in enlace:
         return "enlace_indirecto"
     if any(x in enlace for x in ("/videos/", "/video/", "/galeria", "/fotos/",
-                                 "/watch/", "/multimedia/", "/fotorrelato",
+                                 "/watch/", "/multimedia/", "/articles-video/",
+                                 "/fotorrelato",
                                  "/fotogaleria", "/galerias/")):
         return "video_o_galeria"
     # «Las imágenes del Osasuna-Villarreal» (MD) y el fotorrelato de AS
@@ -336,6 +337,12 @@ def motivo_no_resumible(enlace, titulo):
     # MD, 3 de las 14 «general» el 2026-12-20) no son noticias
     # para la portada nacional: fuera en la ingesta.
     if "1x1" in titulo or "uno por uno" in titulo:
+        return "pagina_de_datos"
+    # «Watch Chelsea - Aston Villa Live Stream Online | DAZN
+    # ES» (dazn.com/en-ES/home/..., 2026-12-20 01:19 UTC):
+    # página de streaming en inglés, sin foto ni resumen,
+    # ocupaba hueco Premier en móvil. No es una noticia.
+    if "live stream" in titulo:
         return "pagina_de_datos"
     if "biwenger" in titulo or "biwenger" in enlace \
             or "superpica" in titulo:
@@ -849,6 +856,10 @@ def titulo_es_pagina_datos(titulo, enlace=""):
     if "/futbol-catala/" in enlace or "primera catalana" in texto \
             or "lliga elit" in texto:
         return True
+    # Streaming DAZN (/en-ES/home/ + «Live Stream Online»):
+    # ver motivo_no_resumible; aquí cae en la ingesta.
+    if "/home/" in enlace or "live stream" in texto:
+        return True
     # Ficha de estadísticas del partido en inglés en la URL
     # («Estadísticas: FC Bayern vs. Bremen», fcbayern.com
     # /matches/.../statistics, 2026-12-20 00:58 UTC: sin foto ni
@@ -1030,7 +1041,7 @@ def titular_probablemente_ingles(titulo, enlace=""):
         # español pero titular en inglés: line-ups se tokeniza
         # como line+ups y solo sumaba «a». «official/line/ups»
         # no son palabras españolas de titular deportivo.
-        "official", "line", "ups"
+        "official", "line", "ups", "watch", "stream", "online"
     }
     espanol = {
         "el", "la", "los", "las", "del", "de", "en", "con", "para", "por",
@@ -1050,6 +1061,9 @@ def titular_probablemente_ingles(titulo, enlace=""):
     # (beIN vía Google, 2026-12-19 23:57 CET) entró sin foto ni
     # resumen: live/blog no estaban en el vocabulario inglés.
     if {"live", "blog"} <= palabras:
+        return True
+    if {"watch", "stream"} <= palabras or \
+            {"live", "stream"} <= palabras:
         return True
     # Portugués inequívoco (OneFootball mezcla ediciones).
     if palabras & {"melhores", "confira", "escalacao", "escalação",
@@ -1714,12 +1728,13 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
                                        "/calendario", "/standings/",
                                        "/stats/", "/season/",
                                        "/round/", "/match/",
-                                       "/futbol-catala/")) or any(
+                                       "/futbol-catala/", "/home/",
+                                       "/articles-video/")) or any(
                 x in titulo for x in ("info del partido",
                                       "1x1", "uno por uno",
                                       "biwenger", "superpica",
                                       "primera catalana",
-                                      "lliga elit",
+                                      "lliga elit", "live stream",
                                       "mejores fotos", "mejores imágenes",
                                       "mejores imagenes", "a qué hora es",
                                       "a que hora es", "dónde ver",
@@ -1987,10 +2002,11 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
             "/multimedia/", "/estadisticas", "/resultados",
             "/clasificacion", "/calendario", "/home/",
             "/standings/", "/stats/",
-            "/season/", "/round/", "/futbol-catala/")) or any(
+            "/season/", "/round/", "/futbol-catala/",
+            "/home/", "/articles-video/")) or any(
             x in titulo for x in (
                 "1x1", "uno por uno", "biwenger", "superpica",
-                "primera catalana", "lliga elit",
+                "primera catalana", "lliga elit", "live stream",
                 "mejores fotos", "mejores imágenes", "mejores imagenes",
                 "fotogalería", "fotogaleria", "en imágenes",
                 "en imagenes", "galería de fotos", "galeria de fotos",
