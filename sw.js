@@ -1,4 +1,4 @@
-/* v84: hub Modo Carrera compacto y con color (barra superior fina unica escudo/club/presupuesto/Continuar, feed tareas/proximo partido/bandeja/competiciones/traspasos/instalaciones/foco desde el primer pantallazo, once fijo a la derecha, hero en banda fina, rail difuminado con musica/cerrar al pie; cartas cara/escudo/equipacion intactas). v83: rendimiento/PWA/movil (calendario, clasificaciones, equipo, equipos, estadisticas-jugadores y crear-partida al patron defer+DOMContentLoaded de Basket/Fantasy/Juegos/Porra: Supabase+guarda ya no paran el parser ni retrasan la barra inferior; paginas legales del pie precacheadas, sin red abrian la 404; registro de portada avisa de username reservado y el acceso acepta claves antiguas de 6-7 caracteres, el minimo de 8 solo al crear cuenta). v82: cuentas/juegos/comunidad (registro Fantasy con emailRedirectTo a fantasy.html, reenvio de confirmacion y recuperacion de contrasena en Fantasy y Basket con errores en espanol, Enter para entrar, usernames reservados anti-suplantacion en cliente y servidor, borrador de la porra borrado al cerrar sesion). v81: Modo Carrera identidad completa: escudo y equipacion local/visitante en Continuar, Cargar y partidas guardadas (club de settings.starting_club_id), caras con escudo/equipacion en partido en vivo (broadcast, destacados, cambios, momentos, cronica e informe), cantera, claves del rival, entrenamiento, contratos, estadisticas, despacho y scouting; equipacion en calendario, clasificacion y hub; resolucion de caras deduplicada para el repintado en vivo. v80: contenido/datos (foto del cuerpo del articulo sin og:image, portada/clasificacion/stats fuera de la ingesta, minuto a minuto no reserva cupo, Fabrizio al dia con el record del Barca). v79: rendimiento/juegos (juegos.html y porra.html al patron Basket/Fantasy: Supabase+guarda con defer y arranque en DOMContentLoaded, sin parar el parser ni retrasar la navegacion inferior; identidad temprana guardada para no perder pelota:identidad y ruleta tras la guarda para conectar sin esperar a community-points). v78: Modo Carrera cartas con cara libre verificada de Wikimedia Commons (o iniciales), escudo del club elegido y equipacion propia SVG local/visitante en cabecera, hub, once, Foco, plantilla, planificador, tacticas, mercado, ficha y crear partida (carrera-identidad.js precacheado). v77: contenido/datos (duplicados mismo hecho, ficha Forza y portada SPORT fuera, titular Yahoo en ingles fuera, Romano con resumen propio y estado, Mas baloncesto se rellena). v76: rendimiento/PWA/movil (Chart.js de jugador.html perezoso: sin preload ni descarga hasta acercarse al grafico, y la tabla del historial pinta aunque la libreria tarde o falle; precache de crear-partida.html y estadisticas-jugadores.html, destinos offline de Modo Carrera y de la pestana Estadisticas que sin red abrian la 404; objetivos tactiles de 44px donde la clase de pagina ganaba a la regla generica). v75: juegos/seguridad (Fantasy grants por columna: presupuesto/puntos solo servidor; records Basket sin user_id). v74: frente A (identidad en paralelo, mensajes de cuenta en espanol, buscador sin acentos, portada sin repintar si no cambia). v73: Modo Carrera pantalla de inicio. v72: contador de visitas privado (solo administracion, control en servidor; sin hueco para el resto). v71: marcadores Directo de madrugada (hoy+ayer) y vacio claro. v69: contenido/datos (Mas deportes incluye hockey y boxeo en portada). v67: rendimiento/PWA/movil (equipos.html precacheada: hub de
+/* v85: rendimiento/PWA/movil (contacto, criterios editoriales, salud de fuentes y estadisticas editoriales precacheadas: enlazadas desde pie/portada, sin red y sin visita previa abrian la 404; network-first sirve la copia guardada si la red responde 404/5xx en vez de la pagina de error o el JSON de error, y los datos lentos tampoco devuelven el cuerpo de error habiendo copia). v84: hub Modo Carrera compacto y con color (barra superior fina unica escudo/club/presupuesto/Continuar, feed tareas/proximo partido/bandeja/competiciones/traspasos/instalaciones/foco desde el primer pantallazo, once fijo a la derecha, hero en banda fina, rail difuminado con musica/cerrar al pie; cartas cara/escudo/equipacion intactas). v83: rendimiento/PWA/movil (calendario, clasificaciones, equipo, equipos, estadisticas-jugadores y crear-partida al patron defer+DOMContentLoaded de Basket/Fantasy/Juegos/Porra: Supabase+guarda ya no paran el parser ni retrasan la barra inferior; paginas legales del pie precacheadas, sin red abrian la 404; registro de portada avisa de username reservado y el acceso acepta claves antiguas de 6-7 caracteres, el minimo de 8 solo al crear cuenta). v82: cuentas/juegos/comunidad (registro Fantasy con emailRedirectTo a fantasy.html, reenvio de confirmacion y recuperacion de contrasena en Fantasy y Basket con errores en espanol, Enter para entrar, usernames reservados anti-suplantacion en cliente y servidor, borrador de la porra borrado al cerrar sesion). v81: Modo Carrera identidad completa: escudo y equipacion local/visitante en Continuar, Cargar y partidas guardadas (club de settings.starting_club_id), caras con escudo/equipacion en partido en vivo (broadcast, destacados, cambios, momentos, cronica e informe), cantera, claves del rival, entrenamiento, contratos, estadisticas, despacho y scouting; equipacion en calendario, clasificacion y hub; resolucion de caras deduplicada para el repintado en vivo. v80: contenido/datos (foto del cuerpo del articulo sin og:image, portada/clasificacion/stats fuera de la ingesta, minuto a minuto no reserva cupo, Fabrizio al dia con el record del Barca). v79: rendimiento/juegos (juegos.html y porra.html al patron Basket/Fantasy: Supabase+guarda con defer y arranque en DOMContentLoaded, sin parar el parser ni retrasar la navegacion inferior; identidad temprana guardada para no perder pelota:identidad y ruleta tras la guarda para conectar sin esperar a community-points). v78: Modo Carrera cartas con cara libre verificada de Wikimedia Commons (o iniciales), escudo del club elegido y equipacion propia SVG local/visitante en cabecera, hub, once, Foco, plantilla, planificador, tacticas, mercado, ficha y crear partida (carrera-identidad.js precacheado). v77: contenido/datos (duplicados mismo hecho, ficha Forza y portada SPORT fuera, titular Yahoo en ingles fuera, Romano con resumen propio y estado, Mas baloncesto se rellena). v76: rendimiento/PWA/movil (Chart.js de jugador.html perezoso: sin preload ni descarga hasta acercarse al grafico, y la tabla del historial pinta aunque la libreria tarde o falle; precache de crear-partida.html y estadisticas-jugadores.html, destinos offline de Modo Carrera y de la pestana Estadisticas que sin red abrian la 404; objetivos tactiles de 44px donde la clase de pagina ganaba a la regla generica). v75: juegos/seguridad (Fantasy grants por columna: presupuesto/puntos solo servidor; records Basket sin user_id). v74: frente A (identidad en paralelo, mensajes de cuenta en espanol, buscador sin acentos, portada sin repintar si no cambia). v73: Modo Carrera pantalla de inicio. v72: contador de visitas privado (solo administracion, control en servidor; sin hueco para el resto). v71: marcadores Directo de madrugada (hoy+ayer) y vacio claro. v69: contenido/datos (Mas deportes incluye hockey y boxeo en portada). v67: rendimiento/PWA/movil (equipos.html precacheada: hub de
    busqueda enlazado desde estadisticas, sin red abria la 404;
    equipo/jugador protegidos de la poda porque la portada los
    precarga en idle y son el destino de cada escudo/nombre;
@@ -43,7 +43,7 @@
    comprobacion de sw.js nunca sale de la cache HTTP, asi la app
    instalada deja de quedarse dias en una version vieja (rejilla
    de portada y cabecera incluidas). */
-const CACHE_NAME = "pelota-caliente-v84";
+const CACHE_NAME = "pelota-caliente-v85";
 /* Precache minimo: solo la portada y lo imprescindible para abrirla sin red.
    El resto de paginas se guarda en cache al visitarlas (navegacion network-first),
    para no descargar juegos enteros en la primera visita desde el movil. */
@@ -87,6 +87,14 @@ const APP_SHELL = [
   "./aviso-legal.html",
   "./politica-privacidad.html",
   "./politica-cookies.html",
+  /* Informacion enlazada desde pie y portada (8+8+11+12 KB):
+     contacto, criterios, salud de fuentes y estadisticas
+     editoriales sin red y sin visita previa abrian la 404,
+     igual que las legales antes de la v83. */
+  "./contacto.html",
+  "./criterios-editoriales.html",
+  "./salud-fuentes.html",
+  "./estadisticas-editoriales.html",
   "./manifest.json",
   "./icon.svg",
   "./icon-maskable.svg",
@@ -392,6 +400,11 @@ async function networkFirst(event, request, key, timeoutMs) {
   });
   try {
     const winner = await Promise.race([network, slow]);
+    /* Red que responde error (404/5xx de un despliegue a medias o
+       de GitHub Pages) no debe tapar la copia buena: navegacion y
+       datos sirven la guardada. Sin copia, el error se devuelve
+       tal cual para que la pagina pinte su estado vacio/404. */
+    if (winner && !winner.ok && cached) return cached;
     if (winner) return winner;
     throw new Error("network-timeout");
   } catch (error) {
@@ -501,7 +514,9 @@ self.addEventListener("fetch", (event) => {
           .then((response) => storeResponse(key, response))
           .catch(() => null);
         event.waitUntil(refresh);
-        return cached || (await refresh) || unavailableJson(url.pathname);
+        if (cached) return cached;
+        const fresh = await refresh;
+        return (fresh && fresh.ok) ? fresh : unavailableJson(url.pathname);
       })());
       return;
     }

@@ -46,5 +46,5 @@ test("apaisado movil tumbado y ordenador, rail difuminado, cartas intactas", () 
   assert.ok(html.includes("backdrop-filter:blur(18px)"), "rail difuminado");
   assert.ok(html.includes("pcPlayerFace(p,club)"), "cartas con cara en el once");
   assert.ok(html.includes('pcKitSvg(club,"home")') && html.includes('pcKitSvg(club,"away")'), "equipaciones en la barra");
-  assert.ok(sw.includes("pelota-caliente-v84"), "SW v84");
+  assert.ok(Number((sw.match(/CACHE_NAME = "pelota-caliente-v(\d+)"/) || [])[1]) >= 84, "SW v84 o posterior");
 });
