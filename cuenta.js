@@ -404,8 +404,13 @@ header .brand,header.top .brand,.topbar .topbrand,main>.top .brand{flex:0 1 auto
     }, 500);
     window.addEventListener("pelota:supabase-ready", () => { clearInterval(timer); boot(); }, { once: true });
   }
+  let identityRefreshTimer = null;
   window.addEventListener("pelota:refresh-points", () => {
-    if (client && identity) setTimeout(() => client.auth.getUser().then(({ data }) => loadIdentity(data.user, { force: true })), 1600);
+    if (!client || !identity) return;
+    clearTimeout(identityRefreshTimer);
+    identityRefreshTimer = setTimeout(() => {
+      client.auth.getUser().then(({ data }) => loadIdentity(data.user, { force: true })).catch(() => {});
+    }, 500);
   });
 
   window.__pcCuenta = true;
