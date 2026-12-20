@@ -95,13 +95,14 @@ assert sum(1 for n in salida if n["deporte"] == "nba") == 3
 
 # --- Portada: filtra por competición además de deporte ---
 index = (root / "index.html").read_text(encoding="utf-8")
+portada = (root / "portada.js").read_text(encoding="utf-8")
 assert 'const esNBA=n=>(n.deporte||"").toLowerCase()==="nba"' \
-       '||(n.competicion||"").toLowerCase()==="nba"' in index
+       '||(n.competicion||"").toLowerCase()==="nba"' in portada
 # «Más baloncesto» se rellena con el resto de las tres ligas
 # tras pintar sus apartados (excluyéndolas quedaba oculta).
-assert "esBaloncesto(n)||esNBA(n)||esACB(n)||esEuroliga(n)" in index
-assert "all.filter(esNBA)" in index
+assert "esBaloncesto(n)||esNBA(n)||esACB(n)||esEuroliga(n)" in portada
+assert "all.filter(esNBA)" in portada
 # El filtro imposible anterior no debe volver.
-assert 'filter(n=>(n.deporte||"").toLowerCase()==="nba")' not in index
+assert 'filter(n=>(n.deporte||"").toLowerCase()==="nba")' not in portada
 
 print("test_basket_portada: OK")
