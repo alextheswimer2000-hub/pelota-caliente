@@ -19,12 +19,12 @@ class CareerTransferIntegrityTests(unittest.TestCase):
 
     def test_fallo_del_club_vendedor_restaura_comprador(self):
         source = (ROOT / "modo-carrera.js").read_text(encoding="utf-8")
-        self.assertIn('if(sellerError){', source)
+        self.assertIn('if(sellerError||!sellerUpdated){', source)
         self.assertIn('update(buyerBefore).eq("id",buyer.id).eq("save_id",saveId)', source)
 
     def test_fallo_al_mover_jugador_restaura_ambos_presupuestos(self):
         source = (ROOT / "modo-carrera.js").read_text(encoding="utf-8")
-        block = source.split('if(playerError){', 1)[1].split('sellingClub.budget=sellerAfter.budget;', 1)[0]
+        block = source.split('if(playerError||!playerUpdated){', 1)[1].split('sellingClub.budget=sellerAfter.budget;', 1)[0]
         self.assertIn('update(buyerBefore)', block)
         self.assertIn('update(sellerBefore)', block)
         self.assertIn('markOfferPending("pending_player_update")', block)
