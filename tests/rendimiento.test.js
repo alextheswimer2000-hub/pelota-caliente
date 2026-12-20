@@ -32,7 +32,7 @@ for (const name of fs.readdirSync(root).filter((n) => n.endsWith(".html"))) {
 }
 
 // Juegos con DOMContentLoaded: CDN y guarda con defer, en ese orden.
-for (const page of ["basket-arena.html", "fantasy.html"]) {
+for (const page of ["basket-arena.html", "fantasy.html", "juegos.html", "porra.html"]) {
   const html = read(page);
   const cdn = html.indexOf(`<script defer src="${CDN}"></script>`);
   const guard = html.indexOf('<script defer src="./supabase-guard.js"></script>');
@@ -47,9 +47,7 @@ for (const page of [
   "equipo.html",
   "equipos.html",
   "estadisticas-jugadores.html",
-  "juegos.html",
   "modo-carrera.html",
-  "porra.html",
 ]) {
   const html = read(page);
   const head = html.slice(0, html.indexOf("</head>"));
