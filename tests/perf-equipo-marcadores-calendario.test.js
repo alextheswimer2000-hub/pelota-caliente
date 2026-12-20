@@ -1,0 +1,23 @@
+const fs=require("fs"),assert=require("assert");
+const read=f=>fs.readFileSync(f,"utf8");
+for(const [html,css,js,max] of [["equipo.html","equipo.css","equipo.js",14000],["marcadores.html","marcadores.css","marcadores.js",10000],["calendario.html","calendario.css","calendario.js",11000]]){
+ const h=read(html);
+ assert.ok(Buffer.byteLength(h)<max,html+" ligero: "+Buffer.byteLength(h));
+ assert.ok(h.includes(`<link rel="stylesheet" href="./${css}">`),html+" enlaza css");
+ assert.ok(h.includes(`<script src="./${js}"></script>`),html+" enlaza js en su punto");
+ assert.ok(h.includes(`<link rel="preload" as="script" href="./${js}" fetchpriority="low">`),html+" preload js");
+ assert.ok(read(css).length>10000&&read(js).length>20000,html+" piezas con contenido");
+ assert.ok(read("sw.js").includes(`"./${css}"`)&&read("sw.js").includes(`"./${js}"`),html+" piezas en SW");
+ /* El CSS de pagina sigue antes de accesibilidad.css (misma cascada). */
+ assert.ok(h.indexOf(css)<h.indexOf("accesibilidad.css"),html+" cascada intacta");
+}
+/* Marcadores/calendario/portada precacheados con sus piezas: sin red
+   no abren sin estilos ni script tras la primera visita. */
+const shell=read("sw.js").split("APP_SHELL = [")[1].split("];")[0];
+for(const p of ["portada.css","portada.js","marcadores.css","marcadores.js","calendario.css","calendario.js"])
+ assert.ok(shell.includes(`"./${p}"`),"precache "+p);
+/* Equipo fuera del precache: idle desde portada con sus piezas. */
+assert.ok(!shell.includes('"./equipo.css"'),"equipo no crece precache");
+assert.ok(read("index.html").includes('["equipo.css","style"]')&&read("index.html").includes('["equipo.js","script"]'),"idle equipo piezas");
+assert.ok(read("sw.js").includes("pelota-caliente-v91"),"SW v91");
+console.log("perf-equipo-marcadores-calendario OK");

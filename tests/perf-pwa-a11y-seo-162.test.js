@@ -15,7 +15,7 @@
 const fs = require("fs");
 const assert = require("assert");
 const vm = require("vm");
-const read = (name) => fs.readFileSync(name, "utf8");
+const read = (name) => { const base = fs.readFileSync(name, "utf8"); const extra = ({"equipo.html":["equipo.css","equipo.js"],"marcadores.html":["marcadores.css","marcadores.js"],"calendario.html":["calendario.css","calendario.js"]})[name]; return extra ? base + "\n" + extra.map((f) => fs.readFileSync(f, "utf8")).join("\n") : base; }; /* v91: HTML+CSS+JS */
 
 const sw = read("sw.js");
 assert(Number((sw.match(/CACHE_NAME = "pelota-caliente-v(\d+)"/) || [])[1]) >= 45,

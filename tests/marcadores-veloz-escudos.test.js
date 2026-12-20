@@ -2,7 +2,7 @@
 // europeas, luego el resto; Celta y CD Extremadura destacados.
 const fs=require('fs'),path=require('path'),root=path.join(__dirname,'..');
 let f=0;const ok=(c,m)=>{if(!c){f++;console.error('FALLO:',m)}};
-const s=fs.readFileSync(path.join(root,'marcadores.html'),'utf8');
+const s=['marcadores.html','marcadores.css','marcadores.js'].map(f=>fs.readFileSync(path.join(root,f),'utf8')).join('\n'); /* v91 */
 ok(s.includes('EUROPEAN_LEAGUES')&&s.includes('if(famous===0)return [0,'),'orden: LaLiga primera');
 ok(s.includes('isFavMatch')&&s.includes('fav-star'),'favoritos destacados con estrella');
 ok(s.includes('"celtavigo","celta","extremadura"'),'favoritos por defecto Celta y Extremadura');

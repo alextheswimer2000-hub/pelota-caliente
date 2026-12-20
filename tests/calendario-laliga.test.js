@@ -6,7 +6,7 @@ const root = path.join(__dirname, '..');
 let fallos = 0;
 const ok = (cond, msg) => { if (!cond) { fallos++; console.error('FALLO:', msg); } };
 
-const cal = fs.readFileSync(path.join(root, 'calendario.html'), 'utf8');
+const cal = ['calendario.html','calendario.css','calendario.js'].map(f=>fs.readFileSync(path.join(root,f),'utf8')).join('\n'); /* v91 */
 // PD y BDF_spain-1 se normalizan a la misma competición canónica: LaLiga.
 ok(cal.includes('const competitionAliases={"BDF_spain-1":"PD"}'),
    'calendario: falta el alias BDF_spain-1 -> PD');

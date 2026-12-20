@@ -5,7 +5,7 @@ const path = require('path');
 const root = path.join(__dirname, '..');
 let fallos = 0;
 const ok = (cond, msg) => { if (!cond) { fallos++; console.error('FALLO:', msg); } };
-const leer = f => fs.readFileSync(path.join(root, f), 'utf8');
+const leer = (f) => { const base = fs.readFileSync(path.join(root, f), 'utf8'); const extra = ({"equipo.html":["equipo.css","equipo.js"],"marcadores.html":["marcadores.css","marcadores.js"],"calendario.html":["calendario.css","calendario.js"]})[f]; return extra ? base + "\n" + extra.map((f2) => fs.readFileSync(path.join(root, f2), 'utf8')).join("\n") : base; }; /* v91: HTML+CSS+JS */
 
 // Football-Data usa IN_PLAY/PAUSED; SportAPI, INPLAY/HT. Ambos deben contar
 // como en juego en marcadores y en el centro de partidos de la portada.
