@@ -16,6 +16,13 @@ class CareerSquadPlannerTests(unittest.TestCase):
         self.assertIn('lineupCleared=false;autoFillMissing=true;draw()', source)
         self.assertIn('if(!autoFillMissing)return "";', source)
 
+    def test_mejor_once_clasifica_laterales_y_extremos_en_su_linea(self):
+        source = (ROOT / "modo-carrera.js").read_text(encoding="utf-8")
+        self.assertIn("const group=plannerPositionGroup(position);", source)
+        groups = source.split("function plannerPositionGroup(position)", 1)[1].split("\\n}", 1)[0]
+        self.assertIn("LD|LI|RB|LB|LATERAL", groups)
+        self.assertIn("EI|ED|EXT|WING", groups)
+
     def test_estado_vacio_se_guarda_en_la_partida(self):
         source = (ROOT / "modo-carrera.js").read_text(encoding="utf-8")
         self.assertIn('lineup_cleared:lineupCleared', source)
