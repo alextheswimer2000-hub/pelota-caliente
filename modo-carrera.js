@@ -2287,13 +2287,14 @@ async function renewPlayerContract(playerId){
  const years=Number(yearsRaw);
  if(!Number.isInteger(years)||years<1||years>5){alert("El contrato debe durar entre 1 y 5 años.");return;}
  const until=careerDatePlusYears(currentCareer.save.game_date,years);
- const {error:playerError}=await db.from("career_save_players").update({weekly_wage:wage,contract_until:until}).eq("id",player.id).eq("save_id",currentCareer.save.id);
- if(playerError){alert("No se pudo renovar el contrato: "+playerFailure.message);return;}
+ const saveId=currentCareer.save.id;
+ const {data:playerUpdated,error:playerError}=await db.from("career_save_players").update({weekly_wage:wage,contract_until:until}).eq("id",player.id).eq("save_id",saveId).select("id").maybeSingle();
+ if(playerError||!playerUpdated){alert("No se pudo renovar el contrato: "+(playerError?.message||"No se encontró el jugador en esta partida."));return;}
  const nextBudget=available-wage;
- const {error:clubError}=await db.from("career_save_clubs").update({wage_budget:nextBudget}).eq("id",club.id).eq("save_id",currentCareer.save.id);
- if(clubError){
-  await db.from("career_save_players").update({weekly_wage:storedWage,contract_until:player.contract_until}).eq("id",player.id);
-  alert("No se pudo actualizar el presupuesto salarial; se ha revertido el cambio de contrato.");return;
+ const {data:clubUpdated,error:clubError}=await db.from("career_save_clubs").update({wage_budget:nextBudget}).eq("id",club.id).eq("save_id",saveId).select("id").maybeSingle();
+ if(clubError||!clubUpdated){
+  const rollback=await db.from("career_save_players").update({weekly_wage:storedWage,contract_until:player.contract_until}).eq("id",player.id).eq("save_id",saveId);
+  alert("No se pudo actualizar el presupuesto salarial; se ha revertido el cambio de contrato."+(rollback.error?" ATENCIÓN: no se pudo restaurar el contrato; requiere revisión.":""));return;
  }
  player.weekly_wage=wage;player.contract_until=until;club.wage_budget=nextBudget;
  renderWorkspaceTab("contracts");
