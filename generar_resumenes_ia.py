@@ -845,6 +845,14 @@ def motivo_no_resumible(noticia):
     if "al descanso" in titulo and ("1x1" in titulo
                                     or "notas" in titulo):
         return "pagina_de_datos"
+    # Espejo: ficha de estadísticas /statistics (FC Bayern
+    # /matches/.../statistics) y servicio «resultados en vivo y
+    # calendario» (365Scores) no son piezas resumibles.
+    if "/statistics" in enlace:
+        return "pagina_de_datos"
+    if "resultados en vivo" in titulo and (
+            "calendario" in titulo or "tablas" in titulo):
+        return "pagina_de_datos"
     # «Clasificación: El Madrid se mantiene a ocho puntos...»
     # (Eurosport, 2026-12-19 21:22 UTC, sin foto ni resumen) y
     # «Portada MD Gipuzkoa 20 de diciembre» (MD, con foto de la

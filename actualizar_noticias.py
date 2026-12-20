@@ -324,6 +324,14 @@ def motivo_no_resumible(enlace, titulo):
     if "al descanso" in titulo and ("1x1" in titulo
                                     or "notas" in titulo):
         return "pagina_de_datos"
+    # Espejo: ficha de estadísticas /statistics (FC Bayern
+    # /matches/.../statistics) y servicio «resultados en vivo y
+    # calendario» (365Scores) no son piezas resumibles.
+    if "/statistics" in enlace:
+        return "pagina_de_datos"
+    if "resultados en vivo" in titulo and (
+            "calendario" in titulo or "tablas" in titulo):
+        return "pagina_de_datos"
     # «Clasificación: El Madrid se mantiene a ocho puntos...»
     # (Eurosport, 2026-12-19 21:22 UTC, sin foto ni resumen) y
     # «Portada MD Gipuzkoa 20 de diciembre» (MD, con foto de la
@@ -789,6 +797,18 @@ def titulo_es_pagina_datos(titulo, enlace=""):
     # es noticia y no cae.
     if "al descanso" in texto and ("1x1" in texto
                                    or "notas" in texto):
+        return True
+    # Ficha de estadísticas del partido en inglés en la URL
+    # («Estadísticas: FC Bayern vs. Bremen», fcbayern.com
+    # /matches/.../statistics, 2026-12-20 00:58 UTC: sin foto ni
+    # resumen ocupaba el cupo Bundesliga tras salir dongqiudi) y
+    # servicio de 365Scores («UEFA Europa League: Resultados en
+    # Vivo y Calendario de Fútbol», mismo ciclo, cupo Europa
+    # League sin foto ni resumen).
+    if "/statistics" in enlace:
+        return True
+    if "resultados en vivo" in texto and (
+            "calendario" in texto or "tablas" in texto):
         return True
     if "/standings/" in enlace:
         return True
@@ -1670,15 +1690,22 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
         elif motivo in ("video_o_galeria", "pagina_de_datos"):
             puntos -= 1
         if not noticia.get("imagen") and (
+                host.endswith("fcbayern.com")
+                or host.endswith("forzafootball.com")):
+            # -3 solo para estos dos: con -2 una pieza resumible
+            # de fcbayern.com (403 al bot, sin og:image) sin foto
+            # sumaba 0 y pasaba el suelo del cupo; el 2026-12-20
+            # 00:58 UTC el panel Bundesliga se reservó con 3 del
+            # Bayern sin foto y 2 sin resumen. Con -3 queda en
+            # -1 y no se reserva (puede entrar por relleno con
+            # su tope de 1); si ya trae resumen propio suma 3 y
+            # sí entra. El resto de hosts bloqueados conserva
+            # -2: espndeportes es la fuente NBA en español y su
+            # cupo no debe caer por no traer foto.
+            puntos -= 3
+        elif not noticia.get("imagen") and (
                 host.endswith("sport.es") or host.endswith("dazn.com")
                 or host.endswith("beinsports.com")
-                # fcbayern.com responde 403 al bot y no declara
-                # og:image (panel Bundesliga 0/3 en foto el
-                # 2026-12-20: 2 del Bayern + minuto a minuto de
-                # ESPN); forzafootball.com tampoco entrega foto
-                # y su ficha ocupaba el cupo Serie A sin nada.
-                or host.endswith("fcbayern.com")
-                or host.endswith("forzafootball.com")
                 or host in ("www.espn.com", "espn.com",
                             "espndeportes.espn.com")):
             puntos -= 2
