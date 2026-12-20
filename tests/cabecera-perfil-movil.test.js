@@ -50,4 +50,14 @@ for (const page of ["index.html", "fantasy.html", "modo-carrera.html", "basket-a
   assert((read(page)+(page==="index.html"?read("portada.js"):page==="fantasy.html"?read("fantasy.js"):page==="basket-arena.html"?read("basket-arena.js"):read("modo-carrera.js"))).includes("[A-Za-z0-9_.-]{3,24}"), page + " valida el nombre público");
 
 assert(Number((read("sw.js").match(/pelota-caliente-v(\d+)/) || [])[1]) >= 55, "caché PWA renovada");
+
+/* Fantasy mantiene el mismo recorrido principal en móvil que en escritorio,
+   con cinco destinos visibles y sin ocultar Inicio ni Más. */
+const fantasyHtml = read("fantasy.html");
+const mobileNav = fantasyHtml.match(/<nav class="pc-fantasy-bottom"[\\s\\S]*?<\\/nav>/)?.[0] || "";
+for (const [href, label] of [["#pcStartPanel","Inicio"],["#marketPanel","Mercado"],["#squadPanel","Equipo"],["#leaguePanel","Tabla"],["#transferHistoryPanel","Más"]]) {
+  assert(mobileNav.includes(`href="${href}"`) && mobileNav.includes(`<span>${label}</span>`),
+    `Fantasy móvil incluye ${label}`);
+}
+assert((mobileNav.match(/<a\\s/g) || []).length === 5, "Fantasy móvil muestra exactamente cinco secciones");
 console.log("cabecera-perfil-movil: OK");
