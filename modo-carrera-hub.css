@@ -437,3 +437,97 @@ body.career-game-active #workspaceContent[data-tab="overview"]>.pc-lineup-panel:
  body.career-game-active #workspaceContent[data-tab="overview"] *::before,
  body.career-game-active #workspaceContent[data-tab="overview"] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+
+
+/* --- Rediseño horizontal en cuadrículas: despacho estilo videojuego --- */
+@media(min-width:700px){
+ body.career-game-active #careerWorkspace{min-height:0}
+ body.career-game-active #workspaceContent[data-tab="overview"]{
+  display:grid!important;
+  grid-template-columns:minmax(0,1.02fr) minmax(0,.92fr) minmax(330px,1.18fr);
+  grid-template-rows:40px minmax(0,1fr) minmax(76px,.42fr);
+  grid-template-areas:
+   "top top top"
+   "match form lineup"
+   "league shortcuts lineup";
+  gap:8px;
+  height:clamp(390px,calc(100dvh - 245px),650px);
+  max-height:calc(100dvh - 245px);
+  min-height:360px;
+  overflow:hidden!important;
+  align-content:stretch;
+  padding:0 2px 2px!important;
+ }
+ body.career-game-active #workspaceContent[data-tab="overview"]>.pc-hub-strip{
+  grid-area:top;min-height:0;padding:5px 10px;display:flex;align-items:center;justify-content:space-between;gap:12px
+ }
+ body.career-game-active #workspaceContent[data-tab="overview"]>.career-game-dashboard{
+  grid-area:match;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:6px;min-height:0;align-content:stretch
+ }
+ body.career-game-active #workspaceContent[data-tab="overview"] .career-match-feature{
+  min-height:0;padding:9px 10px;display:flex;flex-direction:column;justify-content:center;gap:4px
+ }
+ body.career-game-active #workspaceContent[data-tab="overview"] .career-match-teams{padding:5px 0;gap:5px}
+ body.career-game-active #workspaceContent[data-tab="overview"] .career-match-team img{width:30px;height:30px}
+ body.career-game-active #workspaceContent[data-tab="overview"] .career-match-team b{font-size:11px}
+ body.career-game-active #workspaceContent[data-tab="overview"] .career-match-play{min-height:30px;margin-top:3px;padding:5px 9px;font-size:10px}
+ body.career-game-active #workspaceContent[data-tab="overview"] .career-season-stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+ body.career-game-active #workspaceContent[data-tab="overview"] .career-season-stats>div{min-width:0;padding:6px 3px;text-align:center}
+ body.career-game-active #workspaceContent[data-tab="overview"] .career-season-stats small{font-size:7px}
+ body.career-game-active #workspaceContent[data-tab="overview"] .career-season-stats b{font-size:16px;overflow:hidden;text-overflow:ellipsis}
+ body.career-game-active #workspaceContent[data-tab="overview"]>.career-form-panel{grid-area:form;min-width:0;min-height:0;padding:9px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+ body.career-game-active #workspaceContent[data-tab="overview"] .career-form-heading{gap:5px;margin:0}
+ body.career-game-active #workspaceContent[data-tab="overview"] .career-form-heading h3{font-size:13px}
+ body.career-game-active #workspaceContent[data-tab="overview"] .career-recent-results{min-height:0;overflow:hidden}
+ body.career-game-active #workspaceContent[data-tab="overview"] .career-recent-result{padding:5px 4px;gap:5px}
+ body.career-game-active #workspaceContent[data-tab="overview"]>.career-mini-league{grid-area:league;min-width:0;min-height:0;padding:8px;overflow:hidden}
+ body.career-game-active #workspaceContent[data-tab="overview"] .career-mini-league-row{min-height:20px;padding:2px 3px;gap:4px}
+ body.career-game-active #workspaceContent[data-tab="overview"] .career-mini-league-row b{font-size:8px}
+ body.career-game-active #workspaceContent[data-tab="overview"]>.career-shortcuts-a{grid-area:shortcuts;align-self:start}
+ body.career-game-active #workspaceContent[data-tab="overview"]>.career-shortcuts-b{grid-area:shortcuts;align-self:end}
+ body.career-game-active #workspaceContent[data-tab="overview"] .career-shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:0}
+ body.career-game-active #workspaceContent[data-tab="overview"] .career-shortcuts button{min-width:0;min-height:34px;padding:4px 2px;display:flex;flex-direction:column;justify-content:center;gap:2px;border-radius:7px;text-align:center}
+ body.career-game-active #workspaceContent[data-tab="overview"] .career-shortcuts button b{font-size:13px;line-height:1}
+ body.career-game-active #workspaceContent[data-tab="overview"] .career-shortcuts button span{font-size:7px;line-height:1.05;letter-spacing:0;overflow-wrap:anywhere}
+ body.career-game-active #workspaceContent[data-tab="overview"]>.pc-lineup-pitch-panel{
+  grid-area:lineup;position:relative;inset:auto;min-width:0;min-height:0;max-height:none;height:100%;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:center;padding:9px;border-radius:11px
+ }
+ body.career-game-active #workspaceContent[data-tab="overview"] .pc-lineup-head{flex:0 0 auto;margin:0 0 7px;gap:5px}
+ body.career-game-active #workspaceContent[data-tab="overview"] .pc-lineup-head h3{font-size:12px}
+ body.career-game-active #workspaceContent[data-tab="overview"] .pc-pitch-rows{display:grid;gap:clamp(4px,1.1vh,9px);align-content:center;min-height:0}
+ body.career-game-active #workspaceContent[data-tab="overview"] .pc-pitch-row{display:flex;flex-wrap:nowrap;justify-content:center;gap:clamp(3px,.45vw,7px)}
+ body.career-game-active #workspaceContent[data-tab="overview"] .pc-pitch-row .pc-lineup-player{
+  flex:1 1 0;min-width:0;max-width:112px;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:4px 2px;border-radius:7px;text-align:center;backdrop-filter:none
+ }
+ body.career-game-active #workspaceContent[data-tab="overview"] .pc-lineup-player .pc-face{flex:0 0 34px;width:34px;height:34px;border-radius:6px;overflow:hidden}
+ body.career-game-active #workspaceContent[data-tab="overview"] .pc-lineup-player .pc-face>img.pc-face-img{width:100%;height:100%;object-fit:cover}
+ body.career-game-active #workspaceContent[data-tab="overview"] .pc-lineup-player>span:not(.pc-face){display:block;width:100%;min-width:0}
+ body.career-game-active #workspaceContent[data-tab="overview"] .pc-lineup-player b{display:block;width:100%;font-size:8px;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ body.career-game-active #workspaceContent[data-tab="overview"] .pc-lineup-player small{display:block;font-size:7px;line-height:1}
+ body.career-game-active #workspaceContent[data-tab="overview"] .pc-lineup-ovr{flex:0 0 auto;min-width:22px;padding:2px 4px;border-radius:5px;font-size:11px;font-weight:1000;text-align:center}
+ body.career-game-active #workspaceContent[data-tab="overview"] .pc-tier-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;margin-top:7px;font-size:6px}
+ body.career-game-active #workspaceContent[data-tab="overview"] .pc-tier-legend span{padding:2px 4px}
+ body.career-game-active #workspaceContent[data-tab="overview"]>.career-game-hero,
+ body.career-game-active #workspaceContent[data-tab="overview"]>.pc-tasks,
+ body.career-game-active #workspaceContent[data-tab="overview"]>.career-players-feature,
+ body.career-game-active #workspaceContent[data-tab="overview"]>.pc-board,
+ body.career-game-active #workspaceContent[data-tab="overview"]>.pc-lineup-panel:not(.pc-lineup-pitch-panel),
+ body.career-game-active #workspaceContent[data-tab="overview"]>.pc-foco,
+ body.career-game-active #workspaceContent[data-tab="overview"]>.pc-alerts,
+ body.career-game-active #workspaceContent[data-tab="overview"]>.pc-streak,
+ body.career-game-active #workspaceContent[data-tab="overview"]>.pc-squad-status,
+ body.career-game-active #workspaceContent[data-tab="overview"]>.pc-tasks{display:none!important}
+}
+@media(min-width:700px) and (max-height:700px){
+ body.career-game-active #workspaceContent[data-tab="overview"]{height:calc(100dvh - 205px);max-height:calc(100dvh - 205px);min-height:330px;grid-template-rows:34px minmax(0,1fr) minmax(64px,.38fr);gap:6px}
+ body.career-game-active #workspaceContent[data-tab="overview"] .pc-lineup-player .pc-face{flex-basis:27px;width:27px;height:27px}
+ body.career-game-active #workspaceContent[data-tab="overview"] .pc-lineup-player b{font-size:7px}
+ body.career-game-active #workspaceContent[data-tab="overview"] .pc-lineup-player small{display:none}
+ body.career-game-active #workspaceContent[data-tab="overview"] .career-shortcuts button{min-height:28px}
+}
+@media(prefers-reduced-motion:reduce){
+ body.career-game-active #workspaceContent[data-tab="overview"] *,
+ body.career-game-active #workspaceContent[data-tab="overview"] *::before,
+ body.career-game-active #workspaceContent[data-tab="overview"] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
