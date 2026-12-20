@@ -94,7 +94,7 @@ class TestEuroliga(unittest.TestCase):
                       'data-basket-tab="panel-basket-euroliga"',
                       'id="noticias-euroliga"', 'role="tablist"'):
             self.assertIn(marca, self.index)
-        for marca in ('"euroliga":"EUROLIGA"', "esEuroliga", "comp-euroliga"):
+        for marca in ('"euroliga":"EUROLIGA"', "esEuroliga", 'a.className="card comp-"+comp'):
             self.assertIn(marca, self.portada)
         self.assertNotIn("Euroliga y más", self.index)
 
