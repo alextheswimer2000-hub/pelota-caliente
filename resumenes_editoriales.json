@@ -1823,10 +1823,14 @@
     {
       "enlace": "https://m.dongqiudi.com/es/news/431531",
       "resumen_propio": "El Ajax duplicó sus ingresos en la última década, pero su exdirector financiero, Jeroen Slop, asegura que hoy aspirar a ganar la Champions League es \"prácticamente imposible\" debido a la dependencia de la venta de jugadores y la brecha económica con clubes como el Bayern."
+    },
+    {
+      "enlace": "https://www.ole.com.ar/futbol-ascenso/mauro-peinipil-colon-santa-fe-final-deportivo-madryn-sabalero-negro_0_tAcJTFjPWC.html",
+      "resumen_propio": "El lateral Mauro Peinipil fue expulsado tras agarrar a Solís y, tras ser señalado por la gente, decidió cerrar sus redes y no subir al micro para viajar a Santa Fe."
     }
   ],
   "progreso_revision": {
-    "ultima_url_revisada": "https://m.dongqiudi.com/es/news/431531",
+    "ultima_url_revisada": "https://m.dongqiudi.com/es/round/24783-19",
     "fallos": {
       "https://as.com/futbol/internacional/la-juve-compromete-la-roma-f202612-n/": {
         "intentos": 3,
@@ -1847,26 +1851,35 @@
         "via": 3,
         "detalle": "HTTP 403"
       },
-      "https://fcbayern.com/es/noticias/2026/12/reacciones-fc-bayern-werder-bremen-bundesliga-2026-27": {
-        "intentos": 1,
-        "ultimo": "2026-12-20T00:00:42.427744+00:00",
-        "motivo": "error",
-        "via": 3,
-        "detalle": "ReadTimeout"
-      },
       "https://www.mundodeportivo.com/futbol/real-sociedad/20261220/1004265149/portada-md-gipuzkoa-20-diciembre.html": {
         "intentos": 1,
         "ultimo": "2026-12-20T00:02:33.441758+00:00",
         "motivo": "sin_texto",
         "via": 3
+      },
+      "https://m.dongqiudi.com/es/season/27456": {
+        "intentos": 1,
+        "ultimo": "2026-12-20T00:20:48.281420+00:00",
+        "motivo": "http_fuente",
+        "via": 3,
+        "detalle": "HTTP 403"
+      },
+      "https://m.dongqiudi.com/es/round/24783-19": {
+        "intentos": 1,
+        "ultimo": "2026-12-20T00:20:49.224867+00:00",
+        "motivo": "http_fuente",
+        "via": 3,
+        "detalle": "HTTP 403"
       }
     },
     "ultima_ejecucion": {
-      "fecha": "2026-12-20T00:05:13.847820+00:00",
-      "revisados": 1,
+      "fecha": "2026-12-20T00:20:57.082403+00:00",
+      "revisados": 3,
       "generados": 1,
-      "descartes": {},
-      "en_espera_omitidos": 5,
+      "descartes": {
+        "http_fuente": 2
+      },
+      "en_espera_omitidos": 4,
       "segunda_pasada": {
         "revisados": 0,
         "generados": 0
@@ -1876,8 +1889,8 @@
         "revisados": 0,
         "generados": 0
       },
-      "imagenes_nuevas": 2,
-      "imagenes_revisadas": 1
+      "imagenes_nuevas": 1,
+      "imagenes_revisadas": 3
     },
     "fallos_imagen": {
       "https://espndeportes.espn.com/futbol-americano/ncaaf/nota/_/id/17659187/ncaa-college-football-cfp-iowa-derrota-tennessee-avanza": {
@@ -1888,11 +1901,6 @@
       "https://fcbayern.com/es/noticias/2026/12/analisis-fc-bayern-werder-bremen-bundesliga-2026-27": {
         "intentos": 1,
         "ultimo": "2026-12-19T23:49:56.580114+00:00",
-        "via": 3
-      },
-      "https://fcbayern.com/es/noticias/2026/12/reacciones-fc-bayern-werder-bremen-bundesliga-2026-27": {
-        "intentos": 1,
-        "ultimo": "2026-12-19T23:50:08.607865+00:00",
         "via": 3
       },
       "https://www.sport.es/es/noticias/futbol-internacional/terribles-noticias-milan-escalofriante-lesion-137677849": {
@@ -1908,6 +1916,16 @@
       "https://espndeportes.espn.com/futbol/alemania/nota/_/id/17654166/en-vivo-bayern-munich-vs-werder-bremen-bundesliga": {
         "intentos": 1,
         "ultimo": "2026-12-20T00:04:20.613801+00:00",
+        "via": 3
+      },
+      "https://m.dongqiudi.com/es/season/27456": {
+        "intentos": 1,
+        "ultimo": "2026-12-20T00:20:50.586618+00:00",
+        "via": 3
+      },
+      "https://m.dongqiudi.com/es/round/24783-19": {
+        "intentos": 1,
+        "ultimo": "2026-12-20T00:20:57.082337+00:00",
         "via": 3
       }
     }
