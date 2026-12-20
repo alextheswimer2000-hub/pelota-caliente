@@ -174,10 +174,14 @@ class AliasCuatroListasTests(unittest.TestCase):
         esperada = dict(sinc.ALIAS_RFEF)
         self.assertEqual(len(esperada), 34)
         self.assertEqual(dict(bdf.RFEF_CLUB_ALIASES), esperada)
-        for nombre in ("clasificaciones.html", "equipo.html"):
-            fuente = _leer(nombre)
-            bloque = re.search(r'\{"Barça Atlètic".*?\}', fuente).group(0)
-            self.assertEqual(_json.loads(bloque), esperada, nombre)
+        # La tabla de clasificaciones conserva el objeto JSON directamente;
+        # la ficha de equipo lo transforma a claves normalizadas en equipo.js.
+        fuente_clasificaciones = _leer("clasificaciones.html")
+        bloque = re.search(r'const ALIAS_RFEF_RAW=(\{.*?\});', fuente_clasificaciones).group(1)
+        self.assertEqual(_json.loads(bloque), esperada, "clasificaciones.html")
+        fuente_equipo = _leer("equipo.js")
+        bloque_equipo = re.search(r'Object.entries\((\{.*?\})\)\).forEach', fuente_equipo).group(1)
+        self.assertEqual(_json.loads(bloque_equipo), esperada, "equipo.js")
 
     def test_equipo_casa_por_short_name_sin_proveedor_vacio(self):
         fuente = _leer("equipo.html")
