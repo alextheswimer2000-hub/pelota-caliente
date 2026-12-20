@@ -1,4 +1,5 @@
 from pathlib import Path
+import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -18,7 +19,9 @@ class BasketArenaBalanceSyncTests(unittest.TestCase):
 
     def test_service_worker_cache_version_is_bumped(self):
         source = (ROOT / "sw.js").read_text(encoding="utf-8")
-        self.assertIn('const CACHE_NAME = "pelota-caliente-v94";', source)
+        match = re.search(r'const CACHE_NAME = "pelota-caliente-v(\d+)";', source)
+        self.assertIsNotNone(match, "service worker debe declarar versión de caché")
+        self.assertGreaterEqual(int(match.group(1)), 95)
 
 
 if __name__ == "__main__":
