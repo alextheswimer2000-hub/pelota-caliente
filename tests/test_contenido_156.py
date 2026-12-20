@@ -155,7 +155,7 @@ class DatosFichajesTests(unittest.TestCase):
         self.assertIn("https://www.instagram.com/p/DhJBk7HEVSJ/", enlaces)
 
     def test_porra_escudos_desde_proximos(self):
-        porra = (RAIZ / "porra.html").read_text(encoding="utf-8")
+        porra = (RAIZ / "porra.js").read_text(encoding="utf-8")
         self.assertIn('fetch("./datos_proximos.json"', porra)
         self.assertIn('fetch("./datos_marcadores.json"', porra)
 
