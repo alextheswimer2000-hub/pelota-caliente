@@ -64,5 +64,10 @@ if (!basketArena.includes("window.dispatchEvent(new CustomEvent('pelota:refresh-
   throw new Error("Basket Arena: al actualizar el saldo debe refrescar el perfil compartido");
 if (!cuenta.includes("clearTimeout(identityRefreshTimer)") || !cuenta.includes("identityRefreshTimer = setTimeout"))
   throw new Error("cuenta.js: los refrescos del perfil deben agruparse para evitar consultas repetidas");
+if (!basketArena.includes("let profileLoadToken=0") || !basketArena.includes("if(token!==profileLoadToken||(user?.id||null)!==requestedUser)return"))
+  throw new Error("Basket Arena: una carga antigua no debe sobrescribir el progreso de otra cuenta");
+if (!basketArena.includes("profile=null;selectedBall='classic';renderWallet()"))
+  throw new Error("Basket Arena: al cerrar sesión debe limpiar el saldo y balón de la cuenta anterior");
+
 
 console.log("identidad-compartida: OK");
