@@ -845,6 +845,28 @@ def motivo_no_resumible(noticia):
     if "al descanso" in titulo and ("1x1" in titulo
                                     or "notas" in titulo):
         return "pagina_de_datos"
+    # 1x1 / uno por uno final: es una lista de notas por jugador,
+    # no una crónica; el resumen automático inventaba hechos
+    # (2026-12-20 01:03 UTC: «el portero Cubarsí... expulsado»
+    # y Ter Stegen/Olmo/Gordon en el Barça-Real Sociedad). La
+    # pieza sigue en el top-100 con su foto y enlace, pero no
+    # se resume ni se reutiliza el resumen ya guardado.
+    # Promo de otro fantasy («La Superpica de Biwenger», AS),
+    # encuesta-votación del medio («Encuesta Olé: ...») y
+    # fútbol regional catalán (Primera Catalana/Lliga Elit de
+    # MD, 3 de las 14 «general» el 2026-12-20) no son noticias
+    # para la portada nacional: fuera en la ingesta.
+    if "1x1" in titulo or "uno por uno" in titulo:
+        return "pagina_de_datos"
+    if "biwenger" in titulo or "biwenger" in enlace \
+            or "superpica" in titulo:
+        return "pagina_de_datos"
+    _enc = titulo.lstrip()
+    if _enc.startswith("encuesta ") and ":" in _enc[:30]:
+        return "pagina_de_datos"
+    if "/futbol-catala/" in enlace or "primera catalana" in titulo \
+            or "lliga elit" in titulo:
+        return "pagina_de_datos"
     # Espejo: ficha de estadísticas /statistics (FC Bayern
     # /matches/.../statistics) y servicio «resultados en vivo y
     # calendario» (365Scores) no son piezas resumibles.
@@ -1140,11 +1162,18 @@ def main():
     # de antes del partido se reutilizaba por URL para siempre
     # bajo el titular con el resultado. Al caer, la noticia vuelve
     # a pendiente y se regenera en esta misma pasada.
+    # También caen los resúmenes de 1x1/uno por uno ya
+    # guardados: inventaban hechos (ver motivo_no_resumible)
+    # y se reutilizaban por URL en cada pasada.
     enlaces_caducados = {
         n.get("enlace") for n in noticias
         if resumen_es_previa_caducada(
             n.get("titulo"), n.get("resumen_propio")
-            or aprobados.get(n.get("enlace")))}
+            or aprobados.get(n.get("enlace")))
+        or (("1x1" in (n.get("titulo") or "").lower()
+             or "uno por uno" in (n.get("titulo") or "").lower())
+            and (n.get("resumen_propio")
+                 or aprobados.get(n.get("enlace"))))}
     if enlaces_caducados:
         registro["resumenes"] = [
             item for item in registro.get("resumenes", [])
