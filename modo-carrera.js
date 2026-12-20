@@ -795,7 +795,12 @@ function plannerPositionGroup(position){
 function renderCareerSquadPlanner(c,club,players,content){
  const savedPlanner=c.save.settings?.squad_planner||{};
  let formation=savedPlanner.formation||"4-3-3";
- let selected=(savedPlanner.slots||[]).map(slot=>slot.player_id||"");
+ const formationSlots=FORMATION_SLOTS[formation]||FORMATION_SLOTS["4-3-3"];
+ let selected=Array.from({length:formationSlots.length},()=>"");
+ (savedPlanner.slots||[]).forEach((slot,index)=>{
+  const slotIndex=slot.slot===undefined||slot.slot===null?index:Number(slot.slot);
+  if(Number.isInteger(slotIndex)&&slotIndex>=0&&slotIndex<selected.length)selected[slotIndex]=slot.player_id||"";
+ });
  let bench=(savedPlanner.bench||[]);
  // El autocompletado solo se ejecuta al entrar por primera vez o al pulsar
  // "Rellenar mejor once". "Vaciar once" conserva los huecos vacíos.
