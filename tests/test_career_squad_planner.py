@@ -23,6 +23,12 @@ class CareerSquadPlannerTests(unittest.TestCase):
         self.assertIn("LD|LI|RB|LB|LATERAL", groups)
         self.assertIn("EI|ED|EXT|WING", groups)
 
+    def test_carga_usa_el_indice_original_de_cada_posicion(self):
+        source = (ROOT / "modo-carrera.js").read_text(encoding="utf-8")
+        self.assertIn('slot.slot===undefined||slot.slot===null?index:Number(slot.slot)', source)
+        self.assertIn('selected[slotIndex]=slot.player_id||""', source)
+        self.assertIn('Array.from({length:formationSlots.length},()=>"")', source)
+
     def test_estado_vacio_se_guarda_en_la_partida(self):
         source = (ROOT / "modo-carrera.js").read_text(encoding="utf-8")
         self.assertIn('lineup_cleared:lineupCleared', source)
