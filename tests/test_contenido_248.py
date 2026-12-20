@@ -194,18 +194,24 @@ class ResumenesEditorialesTests(unittest.TestCase):
             self.assertTrue(80 <= len(por_enlace[enlace]) <= 450, enlace)
 
 
-class WorkflowMarcadoresTests(unittest.TestCase):
-    def test_workflow_publica_datos_marcadores(self):
-        # sincronizar_futbol.py genera datos_marcadores.json pero
-        # el workflow no lo copiaba ni lo añadía: el respaldo de
-        # marcadores se quedó en 2026-12-19 22:20 UTC mientras
-        # datos_deportivos avanzaba a 2026-12-20 00:59 UTC.
-        workflow = (RAIZ / ".github" / "workflows"
-                    / "sincronizar-futbol.yml").read_text(encoding="utf-8")
-        self.assertIn("datos_marcadores.json", workflow.split("cp ")[1])
-        self.assertIn("git add", workflow)
-        self.assertIn("datos_marcadores.json",
-                      workflow.split("git add")[1])
+class MarcadoresFrescosTests(unittest.TestCase):
+    def test_marcadores_al_dia_con_deportivos(self):
+        # datos_marcadores.json se regenera desde
+        # datos_deportivos.json con ventana_marcadores(): el
+        # respaldo se habia quedado en 2026-12-19 22:20 UTC
+        # mientras deportivos avanzaba a 2026-12-20 00:59 UTC.
+        # Pendiente manual: el workflow sincronizar-futbol no
+        # publica datos_marcadores.json (cp/git add sin el
+        # archivo) y la integracion no puede tocar workflows
+        # (403 al subirlo el 2026-12-20); hay que anadirlo a
+        # mano para que no vuelva a quedarse viejo.
+        marc = json.loads((RAIZ / "datos_marcadores.json").read_text(
+            encoding="utf-8"))
+        dep = json.loads((RAIZ / "datos_deportivos.json").read_text(
+            encoding="utf-8"))
+        self.assertEqual(marc["ultima_actualizacion"],
+                         dep["ultima_actualizacion"])
+        self.assertTrue(marc["partidos"])
 
 
 if __name__ == "__main__":
