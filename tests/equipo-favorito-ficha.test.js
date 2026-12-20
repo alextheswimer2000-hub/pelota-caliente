@@ -58,4 +58,22 @@ assert(equipo.includes("Jugadores y estadísticas"), "plantilla con estadística
 assert(equipo.includes("Partido a partido"), "historial partido a partido");
 
 assert(Number((read("sw.js").match(/pelota-caliente-v(\d+)/) || [])[1]) >= 55, "caché PWA renovada");
+
+/* Plantilla móvil: todas las métricas se leen sin deslizar la tabla de lado. */
+assert(pageIncludesPlayerTable(), "tabla de jugadores identificable");
+function pageIncludesPlayerTable() {
+  const page = read("equipo.html");
+  return page.includes('id="playersTable"') &&
+    page.includes('id="playersPanel"') &&
+    page.includes("cell.dataset.label=label") &&
+    page.includes("Plantilla móvil: tabla completa sin desplazamiento lateral") &&
+    page.includes("#playersTable tbody tr") &&
+    page.includes("body:has(#jugadores) .pc-identity{display:none!important}");
+}
+const rosterPage = read("equipo.html");
+assert(rosterPage.includes('p.photo_rights_status==="approved"'),
+  "solo se muestran fotos con derechos aprobados");
+assert(rosterPage.includes('photo_rights_status,provider_player_id'),
+  "la consulta conserva el estado de derechos de las fotos");
+
 console.log("equipo-favorito-ficha: OK");
