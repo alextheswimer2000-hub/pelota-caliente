@@ -531,3 +531,70 @@ body.career-game-active #workspaceContent[data-tab="overview"]>.pc-lineup-panel:
  body.career-game-active #workspaceContent[data-tab="overview"] *::before,
  body.career-game-active #workspaceContent[data-tab="overview"] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+
+
+/* --- FIX urgente: resumen de carrera equilibrado, sin alineacion lateral --- */
+body.career-game-active #workspaceContent[data-tab="overview"]{
+ display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ grid-template-rows:40px minmax(150px,1.15fr) minmax(110px,.9fr) auto!important;
+ grid-template-areas:
+  "top top"
+  "match form"
+  "league league"
+  "shortcuts-a shortcuts-b";
+ gap:9px!important;
+ width:100%;
+ height:auto!important;
+ min-height:0!important;
+ max-height:none!important;
+ overflow:visible!important;
+ align-content:start;
+ box-sizing:border-box;
+}
+body.career-game-active #workspaceContent[data-tab="overview"]>*{
+ min-width:0!important;
+ max-width:100%;
+ margin:0!important;
+ position:relative;
+ z-index:1;
+ pointer-events:auto;
+}
+body.career-game-active #workspaceContent[data-tab="overview"]>.pc-hub-strip{grid-area:top;min-height:40px}
+body.career-game-active #workspaceContent[data-tab="overview"]>.career-game-dashboard{
+ grid-area:match;min-width:0;min-height:150px;display:grid;
+ grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:7px
+}
+body.career-game-active #workspaceContent[data-tab="overview"]>.career-form-panel{
+ grid-area:form;min-width:0;min-height:150px;display:flex;flex-direction:column;justify-content:center
+}
+body.career-game-active #workspaceContent[data-tab="overview"]>.career-mini-league{
+ grid-area:league;min-width:0;min-height:110px;overflow:visible
+}
+body.career-game-active #workspaceContent[data-tab="overview"]>.career-shortcuts-a{grid-area:shortcuts-a;align-self:stretch}
+body.career-game-active #workspaceContent[data-tab="overview"]>.career-shortcuts-b{grid-area:shortcuts-b;align-self:stretch}
+body.career-game-active #workspaceContent[data-tab="overview"] .career-shortcuts{
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0
+}
+body.career-game-active #workspaceContent[data-tab="overview"] .career-shortcuts button{
+ position:relative;z-index:2;min-width:0;min-height:38px;pointer-events:auto;touch-action:manipulation
+}
+body.career-game-active #workspaceContent[data-tab="overview"]>.pc-lineup-pitch-panel,
+body.career-game-active #workspaceContent[data-tab="overview"]>.pc-lineup-panel{
+ display:none!important
+}
+@media(max-width:699px){
+ body.career-game-active #workspaceContent[data-tab="overview"]{
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:auto auto auto auto auto!important;
+  grid-template-areas:"top" "match" "form" "league" "shortcuts-a" "shortcuts-b";
+  gap:7px!important;
+ }
+ body.career-game-active #workspaceContent[data-tab="overview"]>.career-game-dashboard,
+ body.career-game-active #workspaceContent[data-tab="overview"]>.career-form-panel,
+ body.career-game-active #workspaceContent[data-tab="overview"]>.career-mini-league{min-height:0}
+ body.career-game-active #workspaceContent[data-tab="overview"] .career-shortcuts{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){
+ body.career-game-active #workspaceContent[data-tab="overview"] *{scroll-behavior:auto!important}
+}
