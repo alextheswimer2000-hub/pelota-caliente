@@ -4,7 +4,11 @@ const assert = require("node:assert");
 const fs = require("node:fs");
 const path = require("node:path");
 const root = path.join(__dirname, "..");
-const read = (n) => fs.readFileSync(path.join(root, n), "utf8");
+// Modo Carrera partido (v87): leer el conjunto HTML+CSS+JS.
+const read = (n) => n === "modo-carrera.html"
+  ? ["modo-carrera.html", "modo-carrera.css", "modo-carrera-hub.css",
+  "carrera-musica-entrenamiento.js", "modo-carrera.js"].map((f) => fs.readFileSync(path.join(root, f), "utf8")).join("\n")
+  : fs.readFileSync(path.join(root, n), "utf8");
 
 const basket = read("basket-arena.html");
 assert.ok(basket.includes("function pcShotRpcRetryable"), "helper reintentos");

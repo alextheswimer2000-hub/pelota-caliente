@@ -3,7 +3,9 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 
 const crear = fs.readFileSync("crear-partida.html", "utf8");
-const carrera = fs.readFileSync("modo-carrera.html", "utf8");
+// Modo Carrera partido (v87): conjunto HTML+CSS+JS.
+const carrera = ["modo-carrera.html", "modo-carrera.css", "modo-carrera-hub.css",
+  "carrera-musica-entrenamiento.js", "modo-carrera.js"].map((f) => fs.readFileSync(f, "utf8")).join("\n");
 const sw = fs.readFileSync("sw.js", "utf8");
 
 test("Crear partida en el menu de inicio abre la pagina propia", () => {

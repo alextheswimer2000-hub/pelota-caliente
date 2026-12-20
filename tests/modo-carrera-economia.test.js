@@ -3,7 +3,9 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const vm = require("node:vm");
 
-const html = fs.readFileSync("modo-carrera.html", "utf8");
+// Modo Carrera partido (v87): conjunto HTML+CSS+JS.
+const html = ["modo-carrera.html", "modo-carrera.css", "modo-carrera-hub.css",
+  "carrera-musica-entrenamiento.js", "modo-carrera.js"].map((f) => fs.readFileSync(f, "utf8")).join("\n");
 const start = html.indexOf("// === MODO CARRERA: ECONOMÍA");
 const end = html.indexOf("// === FIN MODO CARRERA ECONOMÍA");
 assert.notEqual(start, -1); assert.notEqual(end, -1);

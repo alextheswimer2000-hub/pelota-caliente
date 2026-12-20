@@ -9,7 +9,11 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const root = path.join(__dirname, "..");
-const read = (name) => fs.readFileSync(path.join(root, name), "utf8");
+// Modo Carrera partido (v87): leer el conjunto HTML+CSS+JS.
+const read = (name) => name === "modo-carrera.html"
+  ? ["modo-carrera.html", "modo-carrera.css", "modo-carrera-hub.css",
+  "carrera-musica-entrenamiento.js", "modo-carrera.js"].map((f) => fs.readFileSync(path.join(root, f), "utf8")).join("\n")
+  : fs.readFileSync(path.join(root, name), "utf8");
 
 const rewards = read("community-rewards.js");
 const styleAt = rewards.indexOf('el("pc-roulette-pointer-style")');
