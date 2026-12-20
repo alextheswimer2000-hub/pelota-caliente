@@ -36,7 +36,7 @@ class PortadaResilienciaTests(unittest.TestCase):
         self.assertIn('Nunca mezclar los favoritos locales que podrían ser de otra sesión', self.js)
 
     def test_fabrizio_no_se_presenta_como_resumen_propio(self):
-        self.assertIn('const esFabrizio=/fabrizio\\\\s+romano/i', self.js)
+        self.assertIn(r'const esFabrizio=/fabrizio\s+romano/i', self.js)
         self.assertIn('Publicación original de Fabrizio Romano.', self.js)
         self.assertIn('if(n.resumen_propio&&!esFabrizio)', self.js)
 
