@@ -102,7 +102,7 @@ class AliasRfefTests(unittest.TestCase):
                             sinc._canonico_rfef("UD Logroñés"))
 
     def test_alias_en_paginas(self):
-        for nombre in ("clasificaciones.html", "equipo.html"):
+        for nombre in ("clasificaciones.html", "equipo.js"):
             fuente = _leer(nombre)
             self.assertIn("ALIAS_RFEF", fuente, nombre)
             self.assertIn("Barcelona Atlètic", fuente, nombre)
@@ -180,11 +180,11 @@ class AliasCuatroListasTests(unittest.TestCase):
         bloque = re.search(r'const ALIAS_RFEF_RAW=(\{.*?\});', fuente_clasificaciones).group(1)
         self.assertEqual(_json.loads(bloque), esperada, "clasificaciones.html")
         fuente_equipo = _leer("equipo.js")
-        bloque_equipo = re.search(r'Object.entries\((\{.*?\})\)\).forEach', fuente_equipo).group(1)
+        bloque_equipo = re.search(r'Object.entries\((\{.*?\})\)\.forEach', fuente_equipo).group(1)
         self.assertEqual(_json.loads(bloque_equipo), esperada, "equipo.js")
 
     def test_equipo_casa_por_short_name_sin_proveedor_vacio(self):
-        fuente = _leer("equipo.html")
+        fuente = _leer("equipo.js")
         self.assertIn("row.club_short_name", fuente)
         self.assertIn("row.provider_club_id&&club.provider_club_id", fuente)
 
