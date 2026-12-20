@@ -161,7 +161,7 @@ class EtiquetasTests(unittest.TestCase):
         for clave in ('seriea:"Serie A"', 'ligue1:"Ligue 1"',
                       '"europa-league":"Europa League"'):
             self.assertIn(clave, stats)
-        index = (RAIZ / "index.html").read_text(encoding="utf-8")
+        index = (RAIZ / "portada.js").read_text(encoding="utf-8")
         self.assertIn('"hockey":"HOCKEY HIELO"', index)
         self.assertIn('"boxeo":"BOXEO"', index)
 
