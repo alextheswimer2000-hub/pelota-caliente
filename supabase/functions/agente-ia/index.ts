@@ -799,8 +799,20 @@ Deno.serve(async (req: Request) => {
     }, 503, origin);
   }
 
+  // Cuerpo acotado: pregunta 600 + historial 4x400 caben de sobra en
+  // 16 KB; sin tope, un JSON enorme se parseaba entero en memoria.
+  const declaredLength = Number(req.headers.get("content-length") || 0);
+  if (declaredLength > 16384) {
+    return reply({ error: "Petición demasiado grande." }, 413, origin);
+  }
   let body: any;
-  try { body = await req.json(); } catch { return reply({ error: "Petición no válida." }, 400, origin); }
+  try {
+    const raw = await req.text();
+    if (raw.length > 16384) {
+      return reply({ error: "Petición demasiado grande." }, 413, origin);
+    }
+    body = JSON.parse(raw);
+  } catch { return reply({ error: "Petición no válida." }, 400, origin); }
   // Precalentamiento del widget al abrir el chat: despierta el isolate
   // y deja los datos del sitio en caché antes de la primera pregunta.
   if (body?.ping === true) {

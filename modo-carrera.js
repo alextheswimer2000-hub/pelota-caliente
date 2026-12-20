@@ -18,13 +18,14 @@ async function authAction(kind){
  if(authBusy)return;
  const email=$("email").value.trim(),password=$("password").value;
  if(!email){authMessage("Introduce tu correo electrónico.");return}
- if(kind!=="reset"&&password.length<6){authMessage("Introduce una contraseña de al menos 6 caracteres.");return}
+ if(kind!=="reset"&&password.length<(kind==="signup"?8:6)){authMessage(kind==="signup"?"Al crear la cuenta, la contraseña debe tener al menos 8 caracteres.":"Introduce tu contraseña (al menos 6 caracteres).");return}
  authBusy=true;["login","signup","resetPassword"].forEach(id=>{const b=$(id);if(b)b.disabled=true;});
  authMessage("Conectando…");
  try{
   if(kind==="signup"){
    const username=$("username").value.trim();
    if(!/^[A-Za-z0-9_.-]{3,24}$/.test(username)){authMessage("Elige un nombre de usuario válido: 3 a 24 caracteres, letras, números, punto, guion o guion bajo, sin espacios.");return}
+   if(window.PcCuenta?.validateUsername&&!window.PcCuenta.validateUsername(username)){authMessage("Ese nombre de usuario está reservado para Pelota Caliente. Elige otro.");return}
    const {data,error}=await db.auth.signUp({email,password,options:{data:{username,display_name:username,avatar_choice:"⚽"},emailRedirectTo:"https://alextheswimer2000-hub.github.io/pelota-caliente/modo-carrera.html"}});
    if(error)throw error;
    if(!data.session){pendingAuthEmail=email;$("resendConfirmation").hidden=false;authMessage("Registro iniciado. Hemos solicitado el correo de confirmación. Revisa Recibidos, Spam y Promociones; después vuelve aquí e inicia sesión.");return}
@@ -1279,9 +1280,18 @@ function validateLiveSnapshot(snapshot,saveId,fixture,now=Date.now()){
  if(!saveId||snapshot.saveId!==saveId)return null;
  if(!fixture||snapshot.fixtureId!==fixture.id||fixture.status!=="scheduled")return null;
  if(!Number.isFinite(snapshot.minute)||snapshot.minute<1||snapshot.minute>89)return null;
- if(!Array.isArray(snapshot.events)||!snapshot.rosterIds)return null;
- if(now-Number(snapshot.savedAt||0)>7*86400000)return null;
- return snapshot;
+ if(!Array.isArray(snapshot.events)||!snapshot.rosterIds||typeof snapshot.rosterIds!=="object")return null;
+ const savedAt=Number(snapshot.savedAt||0);
+ if(!Number.isFinite(savedAt)||savedAt>now+5*60000||now-savedAt>7*86400000)return null;
+ // Foto corrupta o manipulada no debe tumbar la restauracion en bucle:
+ // se quedan solo eventos/cambios con la forma esperada y goles sanos.
+ const goals=v=>Number.isInteger(v)&&v>=0&&v<=30?v:0;
+ return {...snapshot,homeGoals:goals(snapshot.homeGoals),awayGoals:goals(snapshot.awayGoals),
+  events:snapshot.events.filter(e=>e&&typeof e==="object"&&typeof e.text==="string"&&Number.isFinite(e.minute)).slice(-200),
+  substitutions:(Array.isArray(snapshot.substitutions)?snapshot.substitutions:[]).filter(x=>x&&typeof x==="object").slice(0,5),
+  decisions:(Array.isArray(snapshot.decisions)?snapshot.decisions:[]).filter(x=>x&&typeof x==="object").slice(-20),
+  stamina:(Array.isArray(snapshot.stamina)?snapshot.stamina:[]).filter(x=>Array.isArray(x)&&x.length===2),
+  playerMinutes:(Array.isArray(snapshot.playerMinutes)?snapshot.playerMinutes:[]).filter(x=>Array.isArray(x)&&x.length===2)};
 }
 // === FIN MODO CARRERA ECONOMÍA/LESIONES/TÁCTICAS/RESTAURACIÓN ===
 

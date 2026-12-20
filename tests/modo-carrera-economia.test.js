@@ -90,7 +90,9 @@ test("snapshot en vivo: payload completo y validación estricta", () => {
   assert.equal(snap.version, 2);
   assert.equal(JSON.stringify(snap.rosterIds), JSON.stringify({ h: ["p1"], a: ["p2"] }));
   const fixture = { id: "f1", status: "scheduled" };
-  assert.equal(ctx.validateLiveSnapshot(snap, "save1", fixture), snap);
+  const restored = ctx.validateLiveSnapshot(snap, "save1", fixture);
+  assert.ok(restored && restored.minute === snap.minute && restored.homeGoals === snap.homeGoals,
+    "snapshot valido se restaura saneado");
   assert.equal(ctx.validateLiveSnapshot(snap, "otra", fixture), null);
   assert.equal(ctx.validateLiveSnapshot(snap, "save1", { id: "f1", status: "finished" }), null);
   assert.equal(ctx.validateLiveSnapshot({ ...snap, minute: 90 }, "save1", fixture), null);
