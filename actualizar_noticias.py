@@ -315,7 +315,7 @@ def motivo_no_resumible(enlace, titulo):
                                    "las fotos del", "las fotos de",
                                    "el fotorrelato", "fotorrelato")):
         return "video_o_galeria"
-    if any(x in enlace for x in ("/estadisticas", "/resultados", "/clasificacion", "/calendario", "/home/", "/standings/", "/stats/")):
+    if any(x in enlace for x in ("/estadisticas", "/resultados", "/clasificacion", "/calendario", "/home/", "/standings/", "/stats/", "/season/", "/round/")):
         return "pagina_de_datos"
     # «Clasificación: El Madrid se mantiene a ocho puntos...»
     # (Eurosport, 2026-12-19 21:22 UTC, sin foto ni resumen) y
@@ -795,6 +795,14 @@ def titulo_es_pagina_datos(titulo, enlace=""):
     if any(x in enlace for x in ("/stats/", "/clasificacion",
                                  "/estadisticas/", "/standings/")):
         return True
+    # Fichas de temporada/jornada de dongqiudi («Resultados y
+    # calendario de la Champions League 2026/27» /season/ y
+    # «2. Bundesliga 2025/26 jornada 19: resultados» /round/,
+    # 2026-12-20 00:24 UTC): con foto y resumen de datos
+    # ocupaban los paneles Champions y Bundesliga.
+    if any(x in enlace for x in ("/season/", "/round/")) or \
+            "resultados y calendario" in texto:
+        return True
     # Listado paginado de sección («Euroleague» de Eurohoops,
     # /page/1437/), servicio de jornada («horarios, resultados
     # de los partidos») e índice genérico («Noticias X - Y: ...»):
@@ -950,6 +958,17 @@ def titular_probablemente_ingles(titulo, enlace=""):
     # Portugués inequívoco (OneFootball mezcla ediciones).
     if palabras & {"melhores", "confira", "escalacao", "escalação",
                    "gols", "veja"} or "ao vivo" in (titulo or "").lower():
+        return True
+    # Alemán inequívoco: «Wir öffnen 1000 Champions League
+    # Packs - Bis ich alle goldenen Karten habe!» (OneFootball
+    # /video/, 2026-12-20 00:24 UTC) ocupaba el panel Champions
+    # sin resumen posible. Dos marcas alemanas sin ninguna
+    # española; ninguna de estas palabras es española.
+    aleman = {"wir", "ich", "und", "die", "das", "der", "ist",
+              "nicht", "mit", "alle", "habe", "bis", "goldenen",
+              "karten", "sieg", "spiel", "gegen", "nach", "vor",
+              "beim", "vom", "zum", "zur", "auch", "noch", "schon"}
+    if len(palabras & aleman) >= 2 and spanish_hits == 0:
         return True
     # Edición en inglés de la fuente + ningún marcador español:
     # el titular no está en español aunque sea corto.
@@ -1589,7 +1608,8 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
                                        "/multimedia/", "/estadisticas",
                                        "/resultados", "/clasificacion",
                                        "/calendario", "/standings/",
-                                       "/stats/", "/match/")) or any(
+                                       "/stats/", "/season/",
+                                       "/round/", "/match/")) or any(
                 x in titulo for x in ("info del partido",
                                       "mejores fotos", "mejores imágenes",
                                       "mejores imagenes", "a qué hora es",
@@ -1803,17 +1823,23 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
             host = _host_bloqueado(noticia)
             if host:
                 conteo_bloqueados[host] = conteo_bloqueados.get(host, 0) + 1
-    # Enlaces indirectos de Google News sin foto ni resumen: su
-    # og:image sería la del agregador y no se pueden resumir, así
-    # que tampoco deben ocupar más de 3 huecos (beIN metía 4 sin
-    # foto el 2026-12-19 21:16 UTC).
-    TOPE_INDIRECTOS_SIN_FOTO = 2
+    # Enlaces indirectos sin resumen posible (Google News y
+    # YouTube): no se pueden resumir y, aunque traigan foto
+    # (miniatura del vídeo), no deben ocupar más de 2 huecos
+    # del relleno. Antes el tope solo contaba los sin foto y
+    # el 2026-12-20 00:24 UTC entraron 3 shorts de Jijantes
+    # seguidos sin resumen (beIN ya metía 4 sin foto el
+    # 2026-12-19 21:16 UTC).
+    def _es_indirecto_sin_resumen(noticia):
+        enlace = (noticia.get("enlace") or "").lower()
+        return not noticia.get("resumen_propio") and (
+            "news.google." in enlace or "youtube." in enlace
+            or "youtu.be" in enlace)
+    TOPE_INDIRECTOS_SIN_RESUMEN = 2
     conteo_indirectos = sum(
         1 for noticia in noticias
         if id(noticia) in seleccionadas
-        and "news.google." in (noticia.get("enlace") or "")
-        and not noticia.get("imagen")
-        and not noticia.get("resumen_propio"))
+        and _es_indirecto_sin_resumen(noticia))
     # Vídeos/galerías y páginas de datos/servicio sin resumen
     # posible: 6/100 el 2026-12-19 21:53 UTC (4 vídeo/galería +
     # 2 datos) desplazaban noticias resumibles del relleno. Los
@@ -1835,7 +1861,8 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
             "/videos/", "/video/", "/galeria", "/fotos/", "/watch/",
             "/multimedia/", "/estadisticas", "/resultados",
             "/clasificacion", "/calendario", "/home/",
-            "/standings/", "/stats/")) or any(
+            "/standings/", "/stats/",
+            "/season/", "/round/")) or any(
             x in titulo for x in (
                 "mejores fotos", "mejores imágenes", "mejores imagenes",
                 "fotogalería", "fotogaleria", "en imágenes",
@@ -1881,10 +1908,8 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
                 and conteo_bloqueados.get(host, 0) >= TOPES_HOST_BLOQUEADO[host]:
             apartadas.append(noticia)
             continue
-        if "news.google." in (noticia.get("enlace") or "") \
-                and not noticia.get("imagen") \
-                and not noticia.get("resumen_propio") \
-                and conteo_indirectos >= TOPE_INDIRECTOS_SIN_FOTO:
+        if _es_indirecto_sin_resumen(noticia) \
+                and conteo_indirectos >= TOPE_INDIRECTOS_SIN_RESUMEN:
             apartadas.append(noticia)
             continue
         if _es_no_resumible_sin_directo(noticia) \
@@ -1897,9 +1922,7 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
             continue
         if host and _cuenta_para_tope(noticia):
             conteo_bloqueados[host] = conteo_bloqueados.get(host, 0) + 1
-        if "news.google." in (noticia.get("enlace") or "") \
-                and not noticia.get("imagen") \
-                and not noticia.get("resumen_propio"):
+        if _es_indirecto_sin_resumen(noticia):
             conteo_indirectos += 1
         if _es_no_resumible_sin_directo(noticia):
             conteo_no_resumibles += 1
