@@ -43,4 +43,18 @@ if (!equipos.includes("Nunca importar automáticamente favoritos locales a otra 
 if (!equipos.includes('db.from("profiles").update({favorite_team_ids:next,favorite_team_id:next[0]||null}).eq("id",user.id)'))
   throw new Error("equipos.html: falta guardar cambios de favoritos en la cuenta");
 
+
+// Una cuenta autenticada nunca rescata favoritos del dispositivo: el perfil
+// vacío debe limpiar la selección, no heredar datos de una sesión anterior.
+const portada = read("portada.js");
+const identityLoader = cuenta.slice(cuenta.indexOf("async function loadIdentity"), cuenta.indexOf("function paintIdentity"));
+if (identityLoader.includes("pelota-caliente-favorite-teams") || identityLoader.includes("pelota-caliente-favorite-team"))
+  throw new Error("cuenta.js: no debe usar favoritos locales para una cuenta autenticada");
+if (!portada.includes("authenticated=true") || !portada.includes("if(!authenticated)"))
+  throw new Error("portada.js: debe distinguir sesión autenticada de visitante");
+if (!portada.includes("localStorage.removeItem(FAVORITE_TEAM_KEY)"))
+  throw new Error("portada.js: debe limpiar el favorito antiguo cuando el perfil está vacío");
+if (!portada.includes("if(profileError)throw profileError"))
+  throw new Error("portada.js: no debe ocultar errores de lectura del perfil");
+
 console.log("identidad-compartida: OK");
