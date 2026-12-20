@@ -11,7 +11,7 @@
    Ejecutar: node tests/frente-c-juegos-defer-229.test.js */
 const fs = require("fs");
 const assert = require("assert");
-const read = (name) => fs.readFileSync(name, "utf8");
+const read = (n) => { const base = fs.readFileSync(n, "utf8"); const extra = ({"porra.html":["porra.css","porra.js"],"juegos.html":["juegos.css","juegos.js"],"estadisticas-jugadores.html":["estadisticas-jugadores.css","estadisticas-jugadores.js"],"modo-carrera.html":["modo-carrera.css","modo-carrera-hub.css","carrera-musica-entrenamiento.js","modo-carrera.js"]})[n]; return extra ? base + "\n" + extra.map((f) => fs.readFileSync(f, "utf8")).join("\n") : base; }; /* v92: HTML+CSS+JS */
 
 const CDN = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4";
 
@@ -32,9 +32,12 @@ for (const page of ["juegos.html", "porra.html"]) {
     `${page}: listener de identidad antes de los defer`);
   assert(html.includes("myUsername=window.__pcIdentidadUsername||"),
     `${page}: el principal recoge la identidad temprana`);
-  /* El cierre del DOMContentLoaded va justo antes de cerrar el script. */
-  assert(html.includes("\n});\n</script>"),
-    `${page}: cierre del arranque antes de </script>`);
+  /* v92: el principal va en JS cacheable enlazado en su punto y su
+     cierre del DOMContentLoaded cierra el archivo. */
+  assert(html.includes(`<script src="./${page.replace(".html", ".js")}"></script>`),
+    `${page}: script principal externo en su punto`);
+  assert(html.trimEnd().endsWith("});"),
+    `${page}: cierre del arranque al final del JS`);
 }
 
 /* Ruleta: rewards despues de la guarda, una sola vez. */

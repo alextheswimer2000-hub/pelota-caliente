@@ -4,7 +4,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const root = path.join(__dirname, "..");
 const fantasy = (fs.readFileSync(path.join(root, "fantasy.html"), "utf8")+fs.readFileSync(path.join(root, "fantasy.css"), "utf8")+fs.readFileSync(path.join(root, "fantasy.js"), "utf8"));
-const porra = fs.readFileSync(path.join(root, "porra.html"), "utf8");
+const porra = ["porra.html","porra.css","porra.js"].map((f)=>fs.readFileSync(path.join(root,f),"utf8")).join("\n"); /* v92 */
 
 // El mercado no debe decir "plantilla completa" con 11: son 18 (11+7).
 assert.ok(!fantasy.includes("Ya tienes 11 futbolistas"), "sin mensaje obsoleto de 11");
