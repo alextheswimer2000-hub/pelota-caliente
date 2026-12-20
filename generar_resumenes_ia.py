@@ -838,6 +838,13 @@ def motivo_no_resumible(noticia):
         return "video_o_galeria"
     if any(p in enlace for p in ("/estadisticas", "/resultados", "/clasificacion", "/calendario", "/home/", "/standings/", "/stats/", "/season/", "/round/")):
         return "pagina_de_datos"
+    # Espejo del recolector: dongqiudi (All Football) fuera entero
+    # y 1x1/notas «al descanso» caducados no consumen cuota IA.
+    if "dongqiudi.com" in enlace:
+        return "pagina_de_datos"
+    if "al descanso" in titulo and ("1x1" in titulo
+                                    or "notas" in titulo):
+        return "pagina_de_datos"
     # «Clasificación: El Madrid se mantiene a ocho puntos...»
     # (Eurosport, 2026-12-19 21:22 UTC, sin foto ni resumen) y
     # «Portada MD Gipuzkoa 20 de diciembre» (MD, con foto de la

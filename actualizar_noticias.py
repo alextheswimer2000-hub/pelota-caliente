@@ -317,6 +317,13 @@ def motivo_no_resumible(enlace, titulo):
         return "video_o_galeria"
     if any(x in enlace for x in ("/estadisticas", "/resultados", "/clasificacion", "/calendario", "/home/", "/standings/", "/stats/", "/season/", "/round/")):
         return "pagina_de_datos"
+    # Espejo del recolector: dongqiudi (All Football) fuera entero
+    # y 1x1/notas «al descanso» caducados no consumen cuota IA.
+    if "dongqiudi.com" in enlace:
+        return "pagina_de_datos"
+    if "al descanso" in titulo and ("1x1" in titulo
+                                    or "notas" in titulo):
+        return "pagina_de_datos"
     # «Clasificación: El Madrid se mantiene a ocho puntos...»
     # (Eurosport, 2026-12-19 21:22 UTC, sin foto ni resumen) y
     # «Portada MD Gipuzkoa 20 de diciembre» (MD, con foto de la
@@ -765,6 +772,24 @@ def titulo_es_pagina_datos(titulo, enlace=""):
     fórmula de página de servicio, no la palabra suelta."""
     texto = re.sub(r"\s+", " ", (titulo or "")).strip().lower()
     enlace = (enlace or "").lower()
+    # Dongqiudi (All Football) fuera entero, no solo sus fichas:
+    # el 2026-12-20 00:31 UTC metía 5 piezas de hace 3-6 días en
+    # el top-100 («Bayern cae ante el Hoffenheim» del 14, sin
+    # resumen; «Resultados de Sheriff 2018/19» SEO) rellenando
+    # los cupos Bundesliga/Ligue 1/Champions/Europa League. Es un
+    # agregador con traducción automática, no un medio original:
+    # cada tanda tapaba una ruta (/standings/, /stats/, /season/,
+    # /round/) y entraba por /es/news/.
+    if "dongqiudi.com" in enlace:
+        return True
+    # 1x1/notas «al descanso»: pieza efímera de mitad de partido
+    # («El 1x1 del Barça contra la Real Sociedad al descanso»,
+    # SPORT 2026-12-19 20:55 UTC, sin foto ni resumen con el
+    # partido ya acabado). El 1x1 final, sin «al descanso», sí
+    # es noticia y no cae.
+    if "al descanso" in texto and ("1x1" in texto
+                                   or "notas" in texto):
+        return True
     if "/standings/" in enlace:
         return True
     # Ficha de partido de Forza Football y portada del diario
@@ -1707,6 +1732,15 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
     # panel (2 Conference, sin panel propio grande) solo si son de
     # los últimos 7 días respecto a la noticia más reciente: un
     # panel con una noticia de hace un mes es peor que uno vacío.
+    # Frescura de paneles de competición: 4 días, no 7. Con 7 el
+    # 2026-12-20 los paneles Bundesliga/Ligue 1/Champions se
+    # rellenaban con piezas del 14-15 («Bochum 4-2 Heidenheim»,
+    # «Gouiri doblete en el Olympico», Serie A Femminile en
+    # Champions) mientras había fútbol de hoy fuera del top-100.
+    # Baloncesto y Más deportes conservan 7 días (publican más
+    # despacio); un panel con menos de 3 tarjetas frescas es
+    # preferible a uno con crónicas de la semana pasada.
+    _corte_panel = max(_fechas) - _td(days=4) if _fechas else None
     for competicion, cupo in (("champions", 3), ("europa-league", 3),
                               ("conference", 2), ("seriea", 3),
                               ("ligue1", 3), ("premier", 3),
@@ -1720,7 +1754,7 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
             if str(noticia.get("competicion", "")).lower() != competicion:
                 continue
             fecha = _fecha(noticia)
-            if _corte and fecha and fecha < _corte:
+            if _corte_panel and fecha and fecha < _corte_panel:
                 continue
             if _calidad_cupo(noticia) < 0:
                 continue
