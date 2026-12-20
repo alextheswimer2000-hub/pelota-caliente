@@ -19,7 +19,7 @@ class CareerSquadPlannerTests(unittest.TestCase):
     def test_mejor_once_clasifica_laterales_y_extremos_en_su_linea(self):
         source = (ROOT / "modo-carrera.js").read_text(encoding="utf-8")
         self.assertIn("const group=plannerPositionGroup(position);", source)
-        groups = source.split("function plannerPositionGroup(position)", 1)[1].split("\\n}", 1)[0]
+        groups = source.split("function plannerPositionGroup(position)", 1)[1].split("\n}", 1)[0]
         self.assertIn("LD|LI|RB|LB|LATERAL", groups)
         self.assertIn("EI|ED|EXT|WING", groups)
 
