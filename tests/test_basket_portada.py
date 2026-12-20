@@ -94,7 +94,7 @@ salida = seleccionar(viejas)
 assert sum(1 for n in salida if n["deporte"] == "nba") == 3
 
 # --- Portada: filtra por competición además de deporte ---
-index = (root / "index.html").read_text(encoding="utf-8")
+index = (root / "portada.js").read_text(encoding="utf-8")
 assert 'const esNBA=n=>(n.deporte||"").toLowerCase()==="nba"' \
        '||(n.competicion||"").toLowerCase()==="nba"' in index
 # «Más baloncesto» se rellena con el resto de las tres ligas
