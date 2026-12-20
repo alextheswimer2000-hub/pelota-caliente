@@ -46,7 +46,7 @@
 .pc-identity .pc-id-crests{display:flex;align-items:center;gap:2px;flex:none}
 .pc-identity .pc-id-crests:empty{display:none}
 .pc-identity .pc-id-crests img{display:block;width:17px;height:17px;flex:0 0 17px;object-fit:contain}
-.pc-identity .pc-id-crest-link{display:grid;place-items:center;min-width:23px;min-height:23px;margin:-3px -1px;border-radius:7px;color:#ffcf75;font-size:8px;font-weight:1000;letter-spacing:.3px}
+.pc-identity .pc-id-crest-link{display:grid;place-items:center;min-width:24px;min-height:24px;margin:-3px -1px;border-radius:7px;color:#ffcf75;font-size:8px;font-weight:1000;letter-spacing:.3px}
 .pc-identity .pc-id-crest-link:hover,.pc-identity .pc-id-crest-link:focus-visible{background:#ffffff1c;outline:2px solid #ffbf47;outline-offset:1px}
 .pc-identity .pc-id-balance{color:#ffcf75;font-size:9px;font-weight:900;letter-spacing:.5px}
 .pc-identity a{color:#ffcf75;text-decoration:none}
@@ -62,7 +62,7 @@ header .brand,header.top .brand,.topbar .topbrand,main>.top .brand{flex:0 1 auto
  .pc-identity .pc-id-name{max-width:74px;font-size:11px}
  .pc-identity .pc-id-crests img{width:15px;height:15px;flex-basis:15px}
  .pc-identity .pc-id-crests .pc-id-crest-link:nth-child(n+4){display:none}
- .pc-identity .pc-id-crest-link{min-width:21px;min-height:21px}
+ .pc-identity .pc-id-crest-link{min-width:24px;min-height:24px}
  .pc-identity .pc-id-balance{font-size:8px}
 }
 #pc-recovery-backdrop{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;padding:16px;background:rgba(3,8,14,.86)}

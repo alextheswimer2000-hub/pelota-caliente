@@ -491,3 +491,25 @@ body>header{top:env(safe-area-inset-top,0px)}
   #pcDrawer a,#pcDrawer button{padding-top:10px;padding-bottom:10px}
   #pcDrawer h3{margin-bottom:8px}
 }
+
+/* --- Tanda rendimiento/PWA/movil tras PR #239 (SW v85) --- */
+
+/* Puntos del chip de identidad (cuenta.js): 8-9px quedaba por
+   debajo del suelo de 11px que ya tenian username/puntos de la
+   portada; el chip sigue compacto (username+escudos arriba,
+   puntos debajo) pero legible en movil. */
+.pc-id-balance{font-size:11px!important}
+
+/* Consentimiento de suscripcion: la fila entera es la etiqueta,
+   objetivo tactil de 44px en puntero grueso. */
+@media (pointer:coarse){
+  .pc-consentimiento{min-height:44px}
+}
+
+/* Impresion: tampoco salen en papel la tarjeta de instalar la
+   PWA, la suscripcion, compartir, el hueco de publicidad ni la
+   pildora sin conexion. */
+@media print{
+  .pc-pwa-instalar,.pc-suscripcion,.pc-compartir,.pc-ad-slot,
+  #pc-offline-pill{display:none!important}
+}
