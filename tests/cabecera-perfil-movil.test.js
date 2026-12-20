@@ -60,4 +60,15 @@ for (const [href, label] of [["#pcStartPanel","Inicio"],["#marketPanel","Mercado
     `Fantasy móvil incluye ${label}`);
 }
 assert((mobileNav.match(/<a\s/g) || []).length === 5, "Fantasy móvil muestra exactamente cinco secciones");
+
+/* El selector de métricas de jugadores debe mostrar todas las opciones
+   sin carrusel horizontal en móvil. */
+const playerStatsCss = read("estadisticas-jugadores.css");
+assert(playerStatsCss.includes(".tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))"),
+  "métricas de jugadores en cuadrícula móvil");
+assert(playerStatsCss.includes("overflow:visible;max-width:100%"),
+  "selector completo sin recorte horizontal");
+assert(playerStatsCss.includes("@media(max-width:360px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr))"),
+  "selector adaptable a móviles estrechos");
+
 console.log("cabecera-perfil-movil: OK");
