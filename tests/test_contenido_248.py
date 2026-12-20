@@ -196,15 +196,8 @@ class ResumenesEditorialesTests(unittest.TestCase):
 
 class MarcadoresFrescosTests(unittest.TestCase):
     def test_marcadores_al_dia_con_deportivos(self):
-        # datos_marcadores.json se regenera desde
-        # datos_deportivos.json con ventana_marcadores(): el
-        # respaldo se habia quedado en 2026-12-19 22:20 UTC
-        # mientras deportivos avanzaba a 2026-12-20 00:59 UTC.
-        # Pendiente manual: el workflow sincronizar-futbol no
-        # publica datos_marcadores.json (cp/git add sin el
-        # archivo) y la integracion no puede tocar workflows
-        # (403 al subirlo el 2026-12-20); hay que anadirlo a
-        # mano para que no vuelva a quedarse viejo.
+        # El respaldo ligero se regenera junto con los datos deportivos
+        # y el workflow publica ambos archivos en el mismo commit.
         marc = json.loads((RAIZ / "datos_marcadores.json").read_text(
             encoding="utf-8"))
         dep = json.loads((RAIZ / "datos_deportivos.json").read_text(
