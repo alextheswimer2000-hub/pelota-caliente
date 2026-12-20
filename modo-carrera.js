@@ -804,7 +804,7 @@ function renderCareerSquadPlanner(c,club,players,content){
  const sorted=[...players].sort((a,b)=>(Number(b.current_overall)||0)-(Number(a.current_overall)||0)||a.player_name.localeCompare(b.player_name,"es"));
  const getSlots=()=>FORMATION_SLOTS[formation]||FORMATION_SLOTS["4-3-3"];
  const bestFor=(position,used)=>{
-  const group=position==="POR"?"POR":position==="DFC"?"DEF":position==="DC"?"ATT":"MID";
+  const group=plannerPositionGroup(position);
   return sorted.find(p=>!used.has(p.id)&&(p.position===position||p.secondary_positions?.includes(position)))||
    sorted.find(p=>!used.has(p.id)&&plannerPositionGroup(p.position)===group)||
    sorted.find(p=>!used.has(p.id))||null;
