@@ -1,38 +1,41 @@
 {
-  "ultima_actualizacion": "2026-12-20T00:31:39.978564+00:00",
+  "ultima_actualizacion": "2026-12-20T00:57:49.007096+00:00",
   "total_noticias": 100,
-  "total_con_resumen_propio": 92,
-  "pendientes_de_resumen": 8,
-  "pendientes_resumibles_auto": 5,
+  "total_con_resumen_propio": 89,
+  "pendientes_de_resumen": 11,
+  "pendientes_resumibles_auto": 7,
   "diagnostico_resumenes": {
-    "actualizado": "2026-12-20T00:31:40.103694+00:00",
+    "actualizado": "2026-12-20T00:58:58.242464+00:00",
     "total": 100,
-    "con_resumen_propio": 92,
-    "pendientes_total": 8,
-    "pendientes_resumibles": 5,
+    "con_resumen_propio": 89,
+    "pendientes_total": 11,
+    "pendientes_resumibles": 7,
     "no_resumibles_auto": {
       "enlace_indirecto": 2,
-      "directo_en_vivo": 1
+      "directo_en_vivo": 2
     },
-    "no_resumibles_total": 3,
-    "cobertura_sobre_resumibles_pct": 94.8,
+    "no_resumibles_total": 4,
+    "cobertura_sobre_resumibles_pct": 92.7,
     "ultima_ejecucion": {
-      "fecha": "2026-12-20T00:31:40.101531+00:00",
-      "revisados": 0,
-      "generados": 0,
-      "descartes": {},
-      "en_espera_omitidos": 5,
+      "fecha": "2026-12-20T00:58:58.239638+00:00",
+      "revisados": 14,
+      "generados": 10,
+      "descartes": {
+        "http_fuente": 1,
+        "error_fuente": 2
+      },
+      "en_espera_omitidos": 3,
       "segunda_pasada": {
         "revisados": 0,
         "generados": 0
       },
-      "aplazados_segunda_pasada": 0,
+      "aplazados_segunda_pasada": 1,
       "reintentos_espera": {
         "revisados": 0,
         "generados": 0
       },
-      "imagenes_nuevas": 0,
-      "imagenes_revisadas": 0
+      "imagenes_nuevas": 5,
+      "imagenes_revisadas": 7
     },
     "baloncesto_por_competicion": {
       "nba": {
@@ -42,9 +45,9 @@
         "enlace_indirecto": 0
       },
       "acb": {
-        "total": 11,
-        "con_resumen_propio": 11,
-        "con_imagen": 11,
+        "total": 14,
+        "con_resumen_propio": 13,
+        "con_imagen": 14,
         "enlace_indirecto": 0
       },
       "euroliga": {
@@ -62,14 +65,14 @@
     }
   },
   "diagnostico_imagenes": {
-    "actualizado": "2026-12-20T00:31:40.103757+00:00",
+    "actualizado": "2026-12-20T00:58:58.242531+00:00",
     "total": 100,
-    "con_imagen": 95,
-    "sin_imagen": 5
+    "con_imagen": 93,
+    "sin_imagen": 7
   },
-  "duplicados_descartados": 12,
+  "duplicados_descartados": 11,
   "directos_duplicados_descartados": 3,
-  "casi_identicas_descartadas": 19,
+  "casi_identicas_descartadas": 17,
   "sin_fecha_descartadas": 0,
   "fuentes": [
     {
@@ -84,7 +87,7 @@
     },
     {
       "medio": "SPORT · Actualidad",
-      "noticias": 29,
+      "noticias": 28,
       "estado": "Correcto"
     },
     {
@@ -114,12 +117,12 @@
     },
     {
       "medio": "Champions League · Actualidad internacional",
-      "noticias": 23,
+      "noticias": 10,
       "estado": "Correcto"
     },
     {
       "medio": "Europa League · Actualidad internacional",
-      "noticias": 24,
+      "noticias": 7,
       "estado": "Correcto"
     },
     {
@@ -134,17 +137,17 @@
     },
     {
       "medio": "Serie A · Actualidad internacional",
-      "noticias": 7,
+      "noticias": 6,
       "estado": "Correcto"
     },
     {
       "medio": "Bundesliga · Actualidad internacional",
-      "noticias": 29,
+      "noticias": 21,
       "estado": "Correcto"
     },
     {
       "medio": "Ligue 1 · Actualidad internacional",
-      "noticias": 27,
+      "noticias": 9,
       "estado": "Correcto"
     },
     {
@@ -239,7 +242,7 @@
     },
     {
       "medio": "ESPN Deportes",
-      "noticias": 21,
+      "noticias": 20,
       "estado": "Correcto"
     },
     {
@@ -576,18 +579,6 @@
     }
   ],
   "enlaces_resueltos_google": {
-    "165dcc2d3b019228": "https://www.mundodeportivo.com/baloncesto/euroliga/20261218/1004264476/dos-equipos-forma-euroliga-ven-caras.html",
-    "b49c9936a77d5302": "https://www.marca.com/baloncesto/euroliga/2026/12/18/pedro-martinez-sobre-fichaje-real-madrid-espalda-nadie.html",
-    "59b72c883bced862": "https://www.mundodeportivo.com/baloncesto/nba/20261217/1004264378/nba-europa-avanza-acuerdos-equipos-psg-vez-cerca-realidad.html",
-    "67a0ebc93da41107": "https://www.marca.com/baloncesto/acb/2026/12/17/23-llull-pide-sitio-cielo-palacio.html",
-    "83119927eead4e5a": "https://www.mundodeportivo.com/baloncesto/nba/20261216/1004263657/dain-dainja-asi-nuevo-fichaje-barca-pivot-dinamico-le-desafios.html",
-    "4a18cd73c2d89a70": "https://www.mundodeportivo.com/baloncesto/acb/20261217/1004264236/baja-ultima-hora-real-madrid-timothe-luwawu-cabarrot-no-jugara-valencia-basket.html",
-    "3595baa5ea6cd468": "https://www.mundodeportivo.com/baloncesto/acb/20261217/1004264301/pena-madrid-solicita-retirada-dorsal-23-llull.html",
-    "0f303fea62f8067b": "https://www.mundodeportivo.com/futbol/liga-segunda-division/20261219/1004263205/almeria-real-valladolid-directo-laliga-hypermotion-futbol-segunda-division.html",
-    "c8630195b13c300a": "https://www.sport.es/es/noticias/barca/raphinha-firma-doblete-lujo-gol-137676518",
-    "acffa711acebbd02": "https://www.mundodeportivo.com/baloncesto/acb/20261219/1004265056/unicaja-deja-tocado-penya.html",
-    "53ee6e52430d4aa8": "https://www.mundodeportivo.com/baloncesto/acb/20261219/1004265071/104-80-ucam-arrolla-san-pablo-suena-copa.html",
-    "c5030d6ff417ca85": "https://as.com/baloncesto/euroliga/pedro-martinez-y-la-ausencia-de-nick-smith-soy-el-maximo-responsable-f202612-n/",
     "ee0467ca352814f0": "https://as.com/baloncesto/euroliga/albert-el-arbitraje-no-es-la-razon-de-perder-este-partido-f202612-n/",
     "e7fbbaf4570cffde": "https://as.com/baloncesto/euroliga/feliz-lidera-un-pulso-salvaje-f202612-n/",
     "0db29c2f5e2d48cf": "https://www.marca.com/baloncesto/euroliga/2026/12/17/real-madrid-lleva-oda-baloncesto.html",
@@ -1075,44 +1066,131 @@
     "4f1985df4104f66c": "https://fcbayern.com/es/noticias/2026/12/analisis-bundesliga-tsg-hoffenheim-fc-bayern",
     "6c80d5c24fb0bb86": "https://m.dongqiudi.com/es/squad/50000873-27456",
     "d9f77a95a22af6ed": "https://m.dongqiudi.com/es/live/bremen-vs-leverkusen/50000803-50000806",
-    "5815e82acf1cb02c": "https://m.dongqiudi.com/es/news/420157"
+    "5815e82acf1cb02c": "https://m.dongqiudi.com/es/news/420157",
+    "995d2ea607da84c4": "https://www.marca.com/baloncesto/nba/nuggets-lakers/2026/12/20/02_0202_20261220_7421_7425-directo.html",
+    "d8faed7a0ab5b634": "https://as.com/baloncesto/nba/la-sangria-no-acaba-en-los-thunder-f202612-n/",
+    "ff92240c0d7eab61": "https://as.com/baloncesto/euroliga/el-torbellino-baskonista-arrasa-al-paris-en-el-buesa-f202612-n/",
+    "137117f91951427f": "https://www.eurohoops.net/es/euroleague-es/2051976/resumen-de-la-euroliga-el-milano-se-impone-al-efes-y-suma-su-septima-victoria-consecutiva/",
+    "b896bbf9fb78c4d7": "https://www.mundodeportivo.com/baloncesto/euroliga/20261218/1004264377/barca-busca-cambio-chip-acabar-bache.html",
+    "c8e3664823321a88": "https://www.mundodeportivo.com/baloncesto/euroliga/20261218/1004264516/claves-virtus-alex-mumbru-pivots-codiciados-descaro-exterior.html",
+    "a6a618a5b80a1568": "https://sports.yahoo.com/soccer/articles/football-italia-show-mctominay-tensions-164700169.html",
+    "a679ab09e054a4ac": "https://m.dongqiudi.com/es/live/bayern-vs-hoffenheim/50000804-50000842",
+    "0418e6b148f0ae28": "https://m.dongqiudi.com/es/news/414485",
+    "d166aa0dd4a186cc": "https://m.dongqiudi.com/es/news/414794",
+    "d233629003042dea": "https://m.dongqiudi.com/es/news/414931",
+    "94d2a18298d849b4": "https://m.dongqiudi.com/es/article/100088902"
   },
   "intentos_resolucion_google": {
     "bf67a4bcaaba59f6": "2026-12-20T00:02:17.917900+00:00"
   },
   "noticias": [
     {
-      "titulo": "Montiel: de jugar desgarrado la final contra Central a la asistencia y gol frente a Belgrano en el Trofeo de Campeones",
-      "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/futbol-primera/montiel-desgarro-central-gol-asistencia-belgrano_0_tG5T7J2YkR.html",
-      "fecha": "2026-12-20T00:16:09+00:00",
-      "competicion": "argentina",
+      "titulo": "¡ESTE BARÇA ILUSIONA! Exhibición con diez para cerrar el 2026 por todo lo alto",
+      "medio": "Jijantes / Gerard Romero (YouTube)",
+      "enlace": "https://www.youtube.com/watch?v=M0H0Ad-YqJA",
+      "fecha": "2026-12-20T00:53:45+00:00",
+      "competicion": "laliga",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/12/19/rkefFiQyd_1200x630__1.jpg",
-      "resumen_propio": "Gonzalo Montiel, que sufrió una lesión en la final ante Rosario Central, fue clave en el Trofeo de Campeones al asistir y marcar el gol del 3-0 en el Kempes."
+      "imagen": "https://www.youtube.com/v/M0H0Ad-YqJA?version=3"
     },
     {
-      "titulo": "Video: el fuerte cruce entre los jugadores de Belgrano y River",
+      "titulo": "El Ángel de River: Correa brilló en otra noche de gloria",
       "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/futbol-primera/trofeodecampeones-river-belgrano-cruce-jugadores-montiel-huevoacuna-ricardozielinski-juancarlosolave_0_lT4V2zXxur.html",
-      "fecha": "2026-12-20T00:14:27+00:00",
+      "enlace": "https://www.ole.com.ar/river-plate/river-plate-angel-correa_0_M8SeXrOZZC.html",
+      "fecha": "2026-12-20T00:47:29+00:00",
       "competicion": "argentina",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/12/20/9dKpMUDYg_1200x630__1.jpg",
-      "resumen_propio": "Tras el 3-0 de River, se produjo una fuerte trifulca tras un cruce entre Acuña y Zielinski, que escaló tras insultos del lateral al entrenador y empujones entre jugadores y cuerpo técnico."
+      "imagen": "https://www.ole.com.ar/images/2026/12/20/ERTL-Z0N6_1200x630__1.jpg",
+      "resumen_propio": "Correa cerró el año con un gol y una asistencia en la victoria de River sobre Belgrano, actuación que calificó de \"diez\" y destacó la exigencia de la camiseta. El jugador reconoció que su llegada al club le ha servido para disfrutar y agradeció a sus compañeros por los títulos conseguidos."
     },
     {
-      "titulo": "Lo bajaron del micro y borró las redes: el caso Mauro Peinipil en Colón tras la derrota ante Madryn",
+      "titulo": "\"Este es el famoso River\": la camiseta con la que el Millonario festejó el Trofeo de Campeones",
       "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/futbol-ascenso/mauro-peinipil-colon-santa-fe-final-deportivo-madryn-sabalero-negro_0_tAcJTFjPWC.html",
-      "fecha": "2026-12-20T00:06:48+00:00",
+      "enlace": "https://www.ole.com.ar/futbol-primera/famoso-river-camiseta-titulo-trofeo-campeones_0_dGOWNs5ToW.html",
+      "fecha": "2026-12-20T00:43:06+00:00",
       "competicion": "argentina",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/12/19/EErdWetE5_1200x630__1.jpg",
-      "resumen_propio": "El lateral Mauro Peinipil fue expulsado tras agarrar a Solís y, tras ser señalado por la gente, decidió cerrar sus redes y no subir al micro para viajar a Santa Fe."
+      "imagen": "https://www.ole.com.ar/images/2026/12/20/ye7IwXqyc_1200x630__1.jpg",
+      "resumen_propio": "River celebró el Trofeo de Campeones con una camiseta especial que incluía el estribillo \"Este es el famoso River\", una frase que también había aparecido en la vuelta olímpica tras el Clausura."
+    },
+    {
+      "titulo": "El uno por uno de River campeón ante Belgrano",
+      "medio": "Olé",
+      "enlace": "https://www.ole.com.ar/river-plate/river-belgrano-trofeo-campeones-cordoba-figura_0_eSg5VCEHxA.html",
+      "fecha": "2026-12-20T00:41:58+00:00",
+      "competicion": "argentina",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.ole.com.ar/images/2026/12/19/ySPzrO99w_1200x630__1.jpg",
+      "resumen_propio": "River venció a Belgrano en Córdoba y se adjudicó el Trofeo de Campeones con un contundente 4-0, según los análisis de Olé."
+    },
+    {
+      "titulo": "Deportivo Madryn, la revancha con poder político, viento a favor y fútbol",
+      "medio": "Olé",
+      "enlace": "https://www.ole.com.ar/futbol-ascenso/ascenso-madryn-nacional-reducido-colon-fina_0_SytG1dqSO8.html",
+      "fecha": "2026-12-20T00:40:53+00:00",
+      "competicion": "argentina",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.ole.com.ar/images/2025/10/27/XrH_vnzRD_1200x630__1.jpg",
+      "resumen_propio": "Los hermanos Sastre, dueños del Deportivo Madryn, han logrado el ascenso a Primera tras vencer en la final a Colón, cerrando un ciclo de aspiraciones que comenzó tras la muerte de su padre Abel."
+    },
+    {
+      "titulo": "Luis García, el responsable del ascenso de Deportivo Madryn: \"Es un sueño ser técnico de Primera División\"",
+      "medio": "Olé",
+      "enlace": "https://www.ole.com.ar/futbol-ascenso/b-nacional/luisgarcia-deportivomadryn-primeradivision-ascenso-nuevachicago-aurinegro_0_yKSE6w72He.html",
+      "fecha": "2026-12-20T00:34:26+00:00",
+      "competicion": "argentina",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.ole.com.ar/images/2026/12/20/FOkMxEvv__1200x630__1.jpg",
+      "resumen_propio": "Luis García, técnico de Deportivo Madryn, asegura que \"quedamos en la historia\" tras lograr el ascenso a Primera División y reconoce que el grupo se lo merecía. El entrenador, que llegó al club en junio, subraya que ahora hay que trabajar duro porque \"no hay descanso\"."
+    },
+    {
+      "titulo": "Nuggets - Lakers en directo | Última hora de NBA en vivo hoy",
+      "medio": "MARCA",
+      "enlace": "https://www.marca.com/baloncesto/nba/nuggets-lakers/2026/12/20/02_0202_20261220_7421_7425-directo.html",
+      "fecha": "2026-12-20T00:30:00+00:00",
+      "competicion": "nba",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "imagen": "https://objetos.estaticos-marca.com/assets/amp/AMP-DIRECTO-baloncesto-es.png"
+    },
+    {
+      "titulo": "River, máximo ganador del Trofeo de Campeones: todos los ganadores en la historia de este trofeo",
+      "medio": "Olé",
+      "enlace": "https://www.ole.com.ar/futbol-primera/trofeo-campeones-2026-ganadores-titulos-ano-ano_0_HsXDgCZdQX.html",
+      "fecha": "2026-12-20T00:30:00+00:00",
+      "competicion": "argentina",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.ole.com.ar/images/2026/12/20/PuzLOmnyB_1200x630__1.jpg",
+      "resumen_propio": "River Plate ha ganado el Trofeo de Campeones por tercera vez tras golear 4-0 a Belgrano en Córdoba, convirtiéndose en el máximo ganador histórico de la competición."
+    },
+    {
+      "titulo": "Encuesta Olé: tras las consagraciones de Boca y River, ¿qué pack de títulos es más valioso?",
+      "medio": "Olé",
+      "enlace": "https://www.ole.com.ar/futbol-primera/river-boca-torneos-ganados-2026-anual-sudamericana-clausura-copa-argentina-trofeo-campeones_0_XE8ZeyWRBn.html",
+      "fecha": "2026-12-20T00:23:56+00:00",
+      "competicion": "argentina",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.ole.com.ar/images/2026/12/20/RDxKQDGwP_1200x630__1.jpg",
+      "resumen_propio": "River y Boca cerraron el 2026 con sendas victorias en el Trofeo de Campeones y el Clausura, respectivamente, lo que desata el debate en Olé sobre cuál de los dos packs de títulos es más valioso."
+    },
+    {
+      "titulo": "Tras la nueva consagración de River, así quedó la tabla histórica de títulos del fútbol argentino",
+      "medio": "Olé",
+      "enlace": "https://www.ole.com.ar/futbol-primera/river-campeon-trofeo-campeones-tabla-historica-futbol-argentino-ranking-campeones_0_cXMw9T1ATw.html",
+      "fecha": "2026-12-20T00:23:18+00:00",
+      "competicion": "argentina",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.ole.com.ar/images/2026/12/03/i899NCRpV_1200x630__1.jpg",
+      "resumen_propio": "River Plate se adjudicó el Trofeo de Campeones tras golear 4-0 a Belgrano, situándose a tres títulos de Boca en la tabla histórica. El equipo de Núñez sumó su número 74, dejando al xeneize a dos unidades de distancia."
     },
     {
       "titulo": "HANSI FLICK ENAMORADO DE ESTE EQUIPO. POST BARÇA 3-0 REAL SOCIEDAD",
@@ -1123,26 +1201,6 @@
       "deporte": "futbol",
       "tipo_contenido": "noticia",
       "imagen": "https://www.youtube.com/v/WN8X_htHME8?version=3"
-    },
-    {
-      "titulo": "\"El Madrid no lo dice, pero sabe que la liga está imposible”",
-      "medio": "SPORT",
-      "enlace": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOMng4eWd5ckNmdFBxTTZwdlY5amFSS3lsLVZFQjhzYTBDd0ZUdXdrcXZ6SjJWYVVTZG9tbWVvYVh4ZkdLNUpaUlpQNWdhMFhrcnZqTXlPb2lwUHdFWXJIZ3Z3U3JiZWhNbnZGajVQckl6Nld6S0ZtRVBvUUpJUGIwRWNiRGlNUjQ3OG1MSEFyb2FoZ9IBkgFBVV95cUxOVDJKZEpuWmQ1b1dqWUdMZFEzVmNXMFJDLUF2RmlYOWI0WmZTQ2VnN1Q2bVRZY0Jhc1cyaWg1R2w4ekR0dmlENzcyWGNtODhfeFRIZGR6Z2tJeUtxMXFhR0Ffc2R6WjdxeVZpRWZJS0o4R1lFUkYwX1dIdjZ0WDYwRmlHdC01Q0dLdllPakxONWN6dw?oc=5",
-      "fecha": "2026-12-19T23:58:45+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia"
-    },
-    {
-      "titulo": "Golazo de River: pase de Correa, definición top de Almada y besito a la cámara",
-      "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/river-plate/river-plate-trofeo-campeones_0_VXE7FrFjyp.html",
-      "fecha": "2026-12-19T23:52:07+00:00",
-      "competicion": "argentina",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/12/19/TLWcRqbwr_1200x630__1.jpg",
-      "resumen_propio": "Correa filtró el balón entre líneas para dejar a Almada mano a mano, quien definió con categoría y le dio un beso a la cámara tras marcar el golazo."
     },
     {
       "titulo": "El gesto de Gerard Martín con Flick tras ser expulsado",
@@ -1187,38 +1245,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/20/6b271951d5d69.jpeg",
       "resumen_propio": "Pellegrino, técnico de la Real Sociedad, lamentó la pasividad inicial de su equipo en el Camp Nou, calificándola de \"nada contenta\" y culpable de que el partido se hiciera \"más difícil\"."
-    },
-    {
-      "titulo": "De lo mejor del año: la atajada top de Cardozo ante Driussi en Belgrano vs River",
-      "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/futbol-primera/atajada-top-cardozo-driussi-river-belgrano_0_K2inbO5R7K.html",
-      "fecha": "2026-12-19T23:32:22+00:00",
-      "competicion": "argentina",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/12/19/WxQbY-bLG_1200x630__1.jpg",
-      "resumen_propio": "El arquero uruguayo de Belgrano, Thiago Cardozo, salvó un remate de Sebastián Driussi en el cierre del primer tiempo del Trofeo de Campeones, evitando así el segundo tanto de los dirigidos por Leonardo Ponzio."
-    },
-    {
-      "titulo": "Mavericks - Bulls en directo | Última hora de NBA en vivo hoy",
-      "medio": "MARCA",
-      "enlace": "https://www.marca.com/baloncesto/nba/mavericks-bulls/2026/12/20/02_0202_20261220_7420_7408-directo.html",
-      "fecha": "2026-12-19T23:30:00+00:00",
-      "competicion": "nba",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://objetos.estaticos-marca.com/assets/amp/AMP-DIRECTO-baloncesto-es.png"
-    },
-    {
-      "titulo": "Racing venció a Boca en una definición infartante en los penales, ganó el Trofeo de Campeones y jugará la Libertadores de 2027",
-      "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/racing/racing-boca-femenino_0_kWkg76yXyj.html",
-      "fecha": "2026-12-19T23:24:47+00:00",
-      "competicion": "argentina",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/12/19/mXqxwGW08_1200x630__1.jpg",
-      "resumen_propio": "Racing venció a Boca en la tanda de penaltis tras el empate a cero y se adjudicó el Trofeo de Campeones, logrando su segundo título del año y su primera participación en la Copa Libertadores de 2027."
     },
     {
       "titulo": "Aguirre, de entrar a última hora en la convocatoria a estrenarse este curso con la Real",
@@ -1274,17 +1300,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/20/6b270f0f2f200.jpeg",
       "resumen_propio": "El Castelldefels superó al líder Martorell 2-1, mientras que el Can Vidalet goleó 4-0 al Atlètic Sant Just en el inicio de la jornada 13 de la Lliga Elit."
-    },
-    {
-      "titulo": "La sutileza de Driussi para el primer gol de River ante Belgrano",
-      "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/river-plate/river-plate-sebastian-driussi_0_SzKCc9dyIb.html",
-      "fecha": "2026-12-19T23:14:58+00:00",
-      "competicion": "argentina",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/12/19/-gRgADnu7_1200x630__1.jpg",
-      "resumen_propio": "Sebastián Driussi marcó el 1-0 del River Plate en el Trofeo de Campeones tras un pase atrás de Montiel, aprovechando la combinación colectiva iniciada por Correa y el desmarque de Cachete."
     },
     {
       "titulo": "Matarazzo: \"Estamos encajando demasiados goles, punto, es nuestro mayor problema\"",
@@ -1373,17 +1388,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/19/6b2706ebd3c02.jpeg",
       "resumen_propio": "El técnico alemán Hansi Flick celebró el triunfo del Barça ante la Real Sociedad y afirmó sentirse \"enamorado\" del equipo, destacando su gran dinámica y calidad."
-    },
-    {
-      "titulo": "Bonnín y una tarde para el olvido: responsable en los dos goles de Colón",
-      "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/futbol-ascenso/bonnin-deportivo-madryn-arquero-colon-final-reducido-primera-nacional_0_8FUBvPnh7X.html",
-      "fecha": "2026-12-19T22:55:27+00:00",
-      "competicion": "argentina",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/12/19/zbVoubxLO_1200x630__1.jpg",
-      "resumen_propio": "El arquero de Deportivo Madryn, Yair Bonnín, fue el responsable de los dos goles que permitieron el empate a Colón en la vuelta del reducido, impidiendo que su equipo mantenga la ventaja en la final."
     },
     {
       "titulo": "Flick ya tiene su gran racha de victorias seguidas",
@@ -1518,28 +1522,6 @@
       "resumen_propio": "Raphinha es el jugador del año tras dos goles decisivos ante la Real, liderando al Barça en LaLiga."
     },
     {
-      "titulo": "El patadón de Gerard Martín en la victoria de Barcelona ante Real Sociedad",
-      "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/futbol-internacional/espana/barcelona-real-sociedad-patada-gerard-martin-cubarsi-joan-garcia_0_wkyD9ensAG.html",
-      "fecha": "2026-12-19T22:15:53+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/12/19/JwUTLanwl_1200x630__1.jpg",
-      "resumen_propio": "Gerard Martín recibió la roja directa tras impactar con la cabeza de Jon Gorrotxategi en el Camp Nou, mientras que Pau Cubarsí provocó la lesión de Joan García con una rodillada en la cara."
-    },
-    {
-      "titulo": "Video: gran jugada de Solís para poner el 2-1 ante Colón",
-      "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/futbol-ascenso/b-nacional/deportivomadryn-nazarenosolis-colon-primeradivision_0_sjFe0qINDD.html",
-      "fecha": "2026-12-19T22:12:32+00:00",
-      "competicion": "argentina",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/12/19/z2qYpaxTB_1200x630__1.jpg",
-      "resumen_propio": "El ex Boca Nazareno Solís marcó el 2-1 para el Deportivo Madryn tras controlar la pelota y disparar al arco de Giménez, que desvió el balón."
-    },
-    {
       "titulo": "El Unicaja iguala el récord histórico de triples en la Liga Endesa",
       "medio": "Mundo Deportivo",
       "enlace": "https://www.mundodeportivo.com/baloncesto/acb/20261219/1004265120/unicaja-iguala-record-historico-triples-liga-endesa.html",
@@ -1654,15 +1636,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2026/10/25/6ade1fe567cc6.r_d.1739-961-4007.jpeg",
       "resumen_propio": "El entrenador del Joventut, Dani Miret, lamentó tras la derrota ante el Unicaja que su equipo no ha tenido el nivel para clasificarse para la Copa del Rey y calificó la situación como una decepción."
-    },
-    {
-      "titulo": "El 1x1 del Barça contra la Real Sociedad al descanso",
-      "medio": "SPORT",
-      "enlace": "https://www.sport.es/es/noticias/barca/1x1-barca-real-sociedad-descanso-137676105",
-      "fecha": "2026-12-19T20:55:59+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia"
     },
     {
       "titulo": "Nico Paz silencia San Siro y lesión gravísima de Mario Gila",
@@ -1929,6 +1902,15 @@
       "resumen_propio": "El Paris Basketball ha comunicado la desvinculación de T.J. Warren por motivos personales, tras no ser convocado el pasado martes ante el Baskonia. David Kahn, presidente del club, ha agradecido al jugador su paso por la entidad."
     },
     {
+      "titulo": "Barça - Patri Guijarro: principio de acuerdo para la renovación de la capitana",
+      "medio": "SPORT",
+      "enlace": "https://www.sport.es/es/noticias/barca/futbol-femenino/barca-patri-principio-acuerdo-renovacion-137667525",
+      "fecha": "2026-12-19T16:58:00+00:00",
+      "competicion": "femenino",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia"
+    },
+    {
       "titulo": "Peñarroya, expulsado tras un monumental enfado en la pista de Olympiacos",
       "medio": "Mundo Deportivo",
       "enlace": "https://www.mundodeportivo.com/baloncesto/euroliga/20261219/1004264994/penarroya-expulsado-monumental-enfado-pista-olympiacos.html",
@@ -1993,6 +1975,49 @@
       "tipo_contenido": "noticia",
       "imagen": "https://img.asmedia.epimg.net/resizer/v2/LAD57XVO7JK57PZ3EEDQVX6F3A.jpg?auth=853661dbd3a6cf8ea4251409d7a30d7f1804b7e6cfb4d30f1837e20d336dbafc&width=1472&height=828&smart=true",
       "resumen_propio": "El Sevilla goleó al Racing (4-0) y se sitúa en quinta posición, a dos puntos de la zona de Champions, tras una victoria rotunda en el Sánchez Pizjuán."
+    },
+    {
+      "titulo": "Un necesitado Andorra se enfrenta al mejor Baskonia de la temporada",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/baloncesto/acb/20261219/1004264958/necesitado-andorra-enfrenta-mejor-baskonia-temporada.html",
+      "fecha": "2026-12-19T14:51:55+00:00",
+      "competicion": "acb",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "resumen_propio": "El Morabanc Andorra, colista con ocho derrotas seguidas, recibirá al Baskonia, líder en tiros libres y triples, en busca de su segunda victoria. Zacharie Perrin estará lesionado y Velimir Perasovic recuperará a Kenneth Faried.",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2026/12/19/6b2699451e473.r_d.1501-988-4001.jpeg"
+    },
+    {
+      "titulo": "Un derbi con aroma copero",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/baloncesto/acb/20261219/1004264953/derbi-aroma-copero.html",
+      "fecha": "2026-12-19T14:36:49+00:00",
+      "competicion": "acb",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2026/12/13/6b1ef28749a4f.r_d.1568-808-4000.jpeg"
+    },
+    {
+      "titulo": "Obradoiro y Coruña se encuentran por primera vez en la ACB",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/baloncesto/acb/20261219/1004264945/obradoiro-coruna-encuentran-primera-vez-acb.html",
+      "fecha": "2026-12-19T14:23:10+00:00",
+      "competicion": "acb",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "resumen_propio": "Obradoiro y Básquet Coruña se enfrentan por primera vez en la ACB tras ganar el Obradoiro la promoción de ascenso frente al conjunto coruñés. Diego Epifanio, entrenador del Obradoiro, y el base estadounidense Alonzo Verge, líder de Coruña con 22 puntos de media, son los protagonistas de este derbi gallego.",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2026/12/13/6b1e9f3e983fc.r_d.1514-839-4001.jpeg"
+    },
+    {
+      "titulo": "“Borja Iglesias lo está pasando mal”",
+      "medio": "AS",
+      "enlace": "https://as.com/futbol/primera/borja-iglesias-lo-esta-pasando-mal-f202612-n/",
+      "fecha": "2026-12-19T14:16:12+00:00",
+      "competicion": "general",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://img.asmedia.epimg.net/resizer/v2/QMN656IKRFMVJI6DEL2D7OU4UU.jpg?auth=d1da507900887b4909a477fc06bfe6984bddfe331a46c94a34772f70290da9c2",
+      "resumen_propio": "El entrenador del Celta, Claudio Giráldez, ha convocado al juvenil Aldrine Kibet para el partido ante el Atlético tras la lesión de Borja Iglesias, quien lamenta su situación."
     },
     {
       "titulo": "Nikola Jovic, tras renovar por 62 millones con los Miami Heat: \"Después de firmar, fueron los dos o tres meses más duros de mi…",
@@ -2060,6 +2085,44 @@
       "resumen_propio": "El técnico del Barça, Aleksander Sekulic, confía en que el equipo saldrá adelante de su peor racha de la historia y recuerda que no han olvidado cómo jugar, aunque lamenta que no hayan defendido bien el rebote y las transiciones."
     },
     {
+      "titulo": "Reacciones al partido contra el Bremen - Dayot Upamecano: «Tenemos que mantener este nivel en el nuevo año»",
+      "medio": "FC Bayern",
+      "enlace": "https://fcbayern.com/es/noticias/2026/12/reacciones-fc-bayern-werder-bremen-bundesliga-2026-27",
+      "fecha": "2026-12-18T22:41:07+00:00",
+      "competicion": "bundesliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia"
+    },
+    {
+      "titulo": "Estadísticas: FC Bayern vs. Bremen - Bundesliga 26/27",
+      "medio": "FC Bayern",
+      "enlace": "https://fcbayern.com/es/matches/profis/bundesliga/2026-2027/fc-bayern-muenchen-sv-werder-bremen-19-12-2026/statistics",
+      "fecha": "2026-12-18T22:02:59+00:00",
+      "competicion": "bundesliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia"
+    },
+    {
+      "titulo": "UEFA Europa League: Resultados en Vivo y Calendario de Fútbol",
+      "medio": "365Scores",
+      "enlace": "https://www.365scores.com/es-mx/football/league/uefa-europa-league-573",
+      "fecha": "2026-12-18T05:28:14+00:00",
+      "competicion": "europa-league",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia"
+    },
+    {
+      "titulo": "Cinco futbolistas que están sorprendiendo a todos en la Ligue 1",
+      "medio": "beIN SPORTS",
+      "enlace": "https://www.beinsports.com/es-us/football/ligue-1/articles/las-cinco-grandes-revelaciones-de-la-ligue-1-antes-del-par%C3%B3n-invernal-2026-12-18",
+      "fecha": "2026-12-18T03:27:00+00:00",
+      "competicion": "ligue1",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://prod-media.beinsports.com/image/1797564912744_5ee1527a-f5e1-4a2f-a115-84967b8b1248.1080.jpeg",
+      "resumen_propio": "Lassine Sinayoko, Mika Godts, Gessime Yassine, Cameron Archer y Zachary Athekame son los futbolistas que han sorprendido en la Ligue 1, mientras que Senny Mayulu destaca como segundo máximo goleador de PSG pese a pocos minutos."
+    },
+    {
       "titulo": "Ligue 1: Olympique de Marsella y Lyon reciben sanciones de la DNCG con consecuencias muy diferentes",
       "medio": "beIN SPORTS",
       "enlace": "https://www.beinsports.com/es-us/football/ligue-1/articles/ligue-1-olympique-de-marsella-y-lyon-reciben-sanciones-con-consecuencias-muy-diferentes-2026-12-17",
@@ -2102,71 +2165,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://prod-media.beinsports.com/image/1797258225765_a9761a62-8fc1-42f6-96a0-2310b618e6a6.1080.png",
       "resumen_propio": "El Manchester City podría disputar competiciones europeas la próxima temporada incluso si desciende, ya que la normativa actual no impide su participación tras ganar la Copa de la Liga o la FA Cup, según fuentes consultadas por la BBC."
-    },
-    {
-      "titulo": "Resultados de Sheriff 2018/19: todos los partidos y marcadores | All Football",
-      "medio": "懂球帝",
-      "enlace": "https://m.dongqiudi.com/es/team/50001279/2018-19",
-      "fecha": "2026-12-17T02:01:00+00:00",
-      "competicion": "europa-league",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://m.dongqiudi.com/_zb/og/team-50001279.png",
-      "resumen_propio": "Sheriff disputó ocho partidos en la temporada 2018/19, con un balance de tres victorias, un empate y cuatro derrotas. Su último encuentro fue una derrota por 0-3 ante el Qarabag FK el 30 de agosto de 2018."
-    },
-    {
-      "titulo": "Ajax duplicó sus ingresos pero se aleja de la Champions League, según su exdirector financiero",
-      "medio": "懂球帝",
-      "enlace": "https://m.dongqiudi.com/es/news/431531",
-      "fecha": "2026-12-15T21:54:08+00:00",
-      "competicion": "champions",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://m.dongqiudi.com/_zb/img/vcg/VCG111689403910.jpg",
-      "resumen_propio": "El Ajax duplicó sus ingresos en la última década, pero su exdirector financiero, Jeroen Slop, asegura que hoy aspirar a ganar la Champions League es \"prácticamente imposible\" debido a la dependencia de la venta de jugadores y la brecha económica con clubes como el Bayern."
-    },
-    {
-      "titulo": "El auge de la Serie A Femminile: de considerar el fútbol femenino un «pasatiempo» a tener tres equipos en la Champions League",
-      "medio": "Goal.com",
-      "enlace": "https://www.goal.com/es-mx/originales/el-auge-de-la-serie-a-femminile-de-considerar-el-futbol-femenino-un-pasatiempo-a-tener-tres-equipos-en-la-champions-league/bltf2a35453c745494d",
-      "fecha": "2026-12-15T09:53:41+00:00",
-      "competicion": "champions",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://assets.goal.com/images/v3/bltd7de635117902b64/Rise%20of%20Italian%20women's%20football%20GFX.png",
-      "resumen_propio": "La Serie A italiana ha logrado que tres clubes, Inter, Juventus y Roma, accedan a la fase de grupos de la Champions League, un hito histórico que refleja la profesionalización del fútbol femenino en el país."
-    },
-    {
-      "titulo": "Gouiri marca doblete en el Olympico y el OM vence 2-1 al Lyon en la Ligue 1",
-      "medio": "懂球帝",
-      "enlace": "https://m.dongqiudi.com/es/news/421635",
-      "fecha": "2026-12-14T14:04:19+00:00",
-      "competicion": "ligue1",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://img1.qunliao.info/fastdfs8/M00/3F/24/rBXRn2smrxWAHQ5KAAHqpTYyJx0805.png?imageMogr2/thumbnail/1200x/quality/90",
-      "resumen_propio": "Amine Gouiri marcó un doblete en el Olympique de Marsella que venció 2-1 al Lyon y se convirtió en figura del equipo de Bruno Genesio, quien destacó su eficacia y regularidad. El delantero, que ya suma 11 goles en la Ligue 1, descartó un posible traspaso al Bayern Múnich y su entrenador aseguró que seguirá en el club hasta final de temporada."
-    },
-    {
-      "titulo": "Bochum vence 4-2 a Heidenheim con gol y asistencia de Mbom en la jornada 15 de la 2. Bundesliga",
-      "medio": "懂球帝",
-      "enlace": "https://m.dongqiudi.com/es/news/416354",
-      "fecha": "2026-12-14T03:43:12+00:00",
-      "competicion": "bundesliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://media.news.de/resources/thumbs/ba/17/857110768_1200x675/mit-schals-luft-unterstuetzen-fans-vfl-bochum-symbolbild-1586169993.jpg",
-      "resumen_propio": "El Bochum venció 4-2 al Heidenheim en la jornada 15 de la 2. Bundesliga. Jean-Manuel Mbom marcó el cuarto gol y dio la asistencia del tercero tras entrar en el segundo tiempo."
-    },
-    {
-      "titulo": "Bayern Múnich cae ante el Hoffenheim y crece la preocupación por su visita al Manchester United",
-      "medio": "懂球帝",
-      "enlace": "https://m.dongqiudi.com/es/news/418292",
-      "fecha": "2026-12-14T03:42:16+00:00",
-      "competicion": "bundesliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://m.dongqiudi.com/_zb/img/vcg/VCG111687951445.jpg"
     }
   ]
 }
