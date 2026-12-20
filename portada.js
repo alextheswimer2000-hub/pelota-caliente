@@ -230,17 +230,26 @@ function personalizeNews(items){
  return items.map((n,index)=>({n,index,score:favoriteNewsScore(n),date:Date.parse(n.fecha)||0})).sort((a,b)=>b.score-a.score||b.date-a.date||a.index-b.index).map(item=>item.n);
 }
 async function loadFavoriteTeamOnHome(){
- let ids=[];try{ids=JSON.parse(localStorage.getItem(FAVORITE_TEAMS_KEY)||"[]")}catch{}
- if(!Array.isArray(ids)||!ids.length){const legacy=localStorage.getItem(FAVORITE_TEAM_KEY);if(legacy)ids=[legacy]}
+ let ids=[],authenticated=false;
  try{
   if(accountClient){
    const {data:{session}}=await accountClient.auth.getSession();
    if(session?.user){
-    const {data:profile}=await accountClient.from("profiles").select("favorite_team_ids,favorite_team_id").eq("id",session.user.id).maybeSingle();
-    if(profile?.favorite_team_ids?.length)ids=profile.favorite_team_ids;
-    else if(profile?.favorite_team_id)ids=[profile.favorite_team_id];
-    if(ids.length){localStorage.setItem(FAVORITE_TEAMS_KEY,JSON.stringify(ids));localStorage.setItem(FAVORITE_TEAM_KEY,ids[0]);}
+    authenticated=true;
+    const {data:profile,error:profileError}=await accountClient.from("profiles").select("favorite_team_ids,favorite_team_id").eq("id",session.user.id).maybeSingle();
+    if(profileError)throw profileError;
+    ids=Array.isArray(profile?.favorite_team_ids)?profile.favorite_team_ids:[];
+    if(!ids.length&&profile?.favorite_team_id)ids=[profile.favorite_team_id];
+    /* La cuenta autenticada manda: un perfil vacío significa cero favoritos.
+       Nunca mezclar los favoritos locales que podrían ser de otra sesión. */
+    localStorage.setItem(FAVORITE_TEAMS_KEY,JSON.stringify(ids));
+    if(ids.length)localStorage.setItem(FAVORITE_TEAM_KEY,ids[0]);
+    else localStorage.removeItem(FAVORITE_TEAM_KEY);
    }
+  }
+  if(!authenticated){
+   try{ids=JSON.parse(localStorage.getItem(FAVORITE_TEAMS_KEY)||"[]")}catch{ids=[]}
+   if(!Array.isArray(ids)||!ids.length){const legacy=localStorage.getItem(FAVORITE_TEAM_KEY);if(legacy)ids=[legacy]}
   }
   ids=[...new Set(ids.filter(x=>typeof x==="string"))];
   if(!ids.length){favoriteTeamsOnHome=[];renderFavoriteTeamOnHome();return}
