@@ -156,12 +156,18 @@ class CupoPanelesTests(unittest.TestCase):
 
 class EtiquetasTests(unittest.TestCase):
     def test_etiquetas_competicion_y_badges(self):
-        stats = (RAIZ / "estadisticas-editoriales.html").read_text(
-            encoding="utf-8")
+        # Estadísticas editoriales partida en HTML+CSS+JS (PR #261).
+        stats = "".join((RAIZ / n).read_text(encoding="utf-8")
+                        for n in ("estadisticas-editoriales.html",
+                                  "estadisticas-editoriales.css",
+                                  "estadisticas-editoriales.js"))
         for clave in ('seriea:"Serie A"', 'ligue1:"Ligue 1"',
                       '"europa-league":"Europa League"'):
             self.assertIn(clave, stats)
-        index = (RAIZ / "index.html").read_text(encoding="utf-8")
+        # Portada partida en HTML+CSS+JS (PR #254).
+        index = ((RAIZ / "index.html").read_text(encoding="utf-8")
+                       + (RAIZ / "portada.css").read_text(encoding="utf-8")
+                       + (RAIZ / "portada.js").read_text(encoding="utf-8"))
         self.assertIn('"hockey":"HOCKEY HIELO"', index)
         self.assertIn('"boxeo":"BOXEO"', index)
 
