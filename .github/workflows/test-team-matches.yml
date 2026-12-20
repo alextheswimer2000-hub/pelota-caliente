@@ -4,6 +4,14 @@ on:
   pull_request:
     paths:
       - "actualizar_fantasy_pitchapi.py"
+      - "sincronizar_futbol.py"
+      - "datos_deportivos.json"
+      - "datos_marcadores.json"
+      - "portada.js"
+      - "marcadores.js"
+      - "calendario.js"
+      - "equipo.js"
+      - "index.html"
       - "tests/**"
       - ".github/workflows/test-team-matches.yml"
   push:
