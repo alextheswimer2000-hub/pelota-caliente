@@ -1445,12 +1445,11 @@ async function simulateNextMatch(restoreSnapshot=null){
   const squad=(matchSquads.get(club.id)||[]).slice().sort((a,b)=>(Number(b.current_overall)||0)-(Number(a.current_overall)||0));
   squadsByClub.set(club.id,squad);
   const fitSquad=squad.filter(player=>!isPlayerInjured(player));
-  const available=fitSquad.length>=7?fitSquad:squad;
   if(club.id===userClub.id){
-   const selectedIds=new Set((tactics.lineup?.slots||[]).map(slot=>slot.player_id).filter(Boolean));
-   const selected=available.filter(player=>selectedIds.has(player.id));
-   rostersByClub.set(club.id,selected.length>=7?selected.slice(0,11):available.slice(0,11));
-  }else rostersByClub.set(club.id,available.slice(0,11));
+   // El motor resuelve exactamente el mismo once que presenta el editor táctico.
+   const resolved=resolveTacticalLineup(tactics,fitSquad);
+   rostersByClub.set(club.id,resolved.map(slot=>slot.player).filter(Boolean).slice(0,11));
+  }else rostersByClub.set(club.id,fitSquad.slice(0,11));
  }
  liveMatch={fixture,home,away,userClub,minute:0,homeGoals:0,awayGoals:0,
   homeStrength:matchStrength(home.id,true),awayStrength:matchStrength(away.id,false),
@@ -2134,10 +2133,25 @@ function renderMatchdayBriefing(club,players){
  const jump=$("matchdayScrollLineup");jump?.addEventListener("click",()=>{$("lineupSlots")?.scrollIntoView({behavior:"smooth",block:"center"});});
 }
 
+function resolveTacticalLineup(tactic,players,formationOverride=null){
+ const formation=formationOverride||tactic.formation||tactic.lineup?.formation||"4-3-3";
+ const slots=FORMATION_SLOTS[formation]||FORMATION_SLOTS["4-3-3"];
+ const saved=tactic.lineup?.slots||[],used=new Set(),available=players.filter(player=>!isPlayerInjured(player));
+ const resolved=[];
+ slots.forEach((position,index)=>{
+  const eligible=available.filter(player=>player.position===position||player.secondary_positions?.includes(position)).sort((a,b)=>(Number(b.current_overall)||0)-(Number(a.current_overall)||0)||String(a.player_name||"").localeCompare(String(b.player_name||""),"es"));
+  const stored=saved.find((item,itemIndex)=>Number(item.slot??itemIndex)===index)?.player_id;
+  let player=stored?eligible.find(candidate=>String(candidate.id)===String(stored)&&!used.has(String(candidate.id))):null;
+  if(!player)player=eligible.find(candidate=>!used.has(String(candidate.id)))||null;
+  if(player)used.add(String(player.id));
+  resolved.push({slot:index,position,player_id:player?.id||null,player});
+ });
+ return resolved;
+}
 function renderLineupBuilder(tactic,players){
- const formation=$("tFormation")?.value||tactic.formation||"4-3-3",slots=FORMATION_SLOTS[formation]||FORMATION_SLOTS["4-3-3"],saved=tactic.lineup?.slots||[];
- const used=new Set(),container=$("lineupSlots");if(!container)return;
- container.innerHTML=slots.map((pos,i)=>{const eligible=players.filter(p=>p.position===pos||p.secondary_positions?.includes(pos)).sort((a,b)=>(isPlayerInjured(a)-isPlayerInjured(b))||(b.current_overall??0)-(a.current_overall??0)||a.player_name.localeCompare(b.player_name,"es"));let chosen=saved.find(s=>s.slot===i)?.player_id;if(!chosen||!eligible.some(p=>p.id===chosen&&!isPlayerInjured(p))||used.has(chosen))chosen=eligible.find(p=>!used.has(p.id)&&!isPlayerInjured(p))?.id||"";if(chosen)used.add(chosen);return '<label class="lineup-slot"><b>'+(i+1)+'. '+pos+'</b><select data-lineup-slot="'+i+'"><option value="">— Sin asignar —</option>'+eligible.map(p=>'<option value="'+p.id+'" '+(p.id===chosen?"selected":"")+(isPlayerInjured(p)?" disabled":"")+'>'+escapeHtml(p.player_name)+' · '+(p.current_overall??"—")+(isPlayerInjured(p)?" · 🚑 "+injuryWeeksRemaining(p)+" sem.":"")+'</option>').join("")+'</select></label>';}).join("");
+ const formation=$("tFormation")?.value||tactic.formation||tactic.lineup?.formation||"4-3-3",slots=FORMATION_SLOTS[formation]||FORMATION_SLOTS["4-3-3"];
+ const resolved=resolveTacticalLineup(tactic,players,formation),container=$("lineupSlots");if(!container)return;
+ container.innerHTML=slots.map((pos,i)=>{const eligible=players.filter(p=>p.position===pos||p.secondary_positions?.includes(pos)).sort((a,b)=>(isPlayerInjured(a)-isPlayerInjured(b))||(Number(b.current_overall)||0)-(Number(a.current_overall)||0)||String(a.player_name||"").localeCompare(String(b.player_name||""),"es"));const chosen=resolved[i]?.player_id||"";return '<label class="lineup-slot"><b>'+(i+1)+'. '+pos+'</b><select data-lineup-slot="'+i+'"><option value="">— Sin asignar —</option>'+eligible.map(p=>'<option value="'+p.id+'" '+(String(p.id)===String(chosen)?"selected":"")+(isPlayerInjured(p)?" disabled":"")+' >'+escapeHtml(p.player_name)+' · '+(p.current_overall??"—")+(isPlayerInjured(p)?" · 🚑 "+injuryWeeksRemaining(p)+" sem.":"")+'</option>').join("")+'</select></label>';}).join("");
  container.querySelectorAll("select").forEach(select=>select.addEventListener("change",()=>{const selected=[...container.querySelectorAll("select")].map(x=>x.value).filter(Boolean);if(new Set(selected).size!==selected.length){alert("No puedes alinear al mismo jugador dos veces.");select.value="";}updateLineupRating();}));
  updateLineupRating();
 }
