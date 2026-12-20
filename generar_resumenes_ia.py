@@ -836,7 +836,7 @@ def motivo_no_resumible(noticia):
                                    "las fotos del", "las fotos de",
                                    "el fotorrelato", "fotorrelato")):
         return "video_o_galeria"
-    if any(p in enlace for p in ("/estadisticas", "/resultados", "/clasificacion", "/calendario", "/home/", "/standings/", "/stats/")):
+    if any(p in enlace for p in ("/estadisticas", "/resultados", "/clasificacion", "/calendario", "/home/", "/standings/", "/stats/", "/season/", "/round/")):
         return "pagina_de_datos"
     # «Clasificación: El Madrid se mantiene a ocho puntos...»
     # (Eurosport, 2026-12-19 21:22 UTC, sin foto ni resumen) y
