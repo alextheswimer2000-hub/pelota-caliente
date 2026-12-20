@@ -57,4 +57,12 @@ if (!portada.includes("localStorage.removeItem(FAVORITE_TEAM_KEY)"))
 if (!portada.includes("if(profileError)throw profileError"))
   throw new Error("portada.js: no debe ocultar errores de lectura del perfil");
 
+
+// Las monedas del juego notifican al chip compartido y el refresco se agrupa.
+const basketArena = read("basket-arena.js");
+if (!basketArena.includes("window.dispatchEvent(new CustomEvent('pelota:refresh-points'))"))
+  throw new Error("Basket Arena: al actualizar el saldo debe refrescar el perfil compartido");
+if (!cuenta.includes("clearTimeout(identityRefreshTimer)") || !cuenta.includes("identityRefreshTimer = setTimeout"))
+  throw new Error("cuenta.js: los refrescos del perfil deben agruparse para evitar consultas repetidas");
+
 console.log("identidad-compartida: OK");
