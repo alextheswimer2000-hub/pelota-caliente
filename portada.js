@@ -408,9 +408,10 @@ window.addEventListener("pelota:supabase-ready",connectLiveChat);if(accountClien
   }
   box.innerHTML=orderedGroups.map(([name,items])=>'<section class="live-competition-group"><div class="live-competition-heading"><strong>'+esc(name)+'</strong><small>'+items.length+' '+(items.length===1?'PARTIDO':'PARTIDOS')+'</small></div>'+items.map(m=>fixtureCard(m,allowEvents)).join("")+'</section>').join("")+sourceNote;
  }
- async function showScheduleFallback(message,token,signal){
+ async function showScheduleFallback(message,token){
+  const fallbackController=new AbortController(),fallbackTimer=setTimeout(()=>fallbackController.abort(),10000);
   try{
-   const response=await fetch("./datos_proximos.json",{cache:"no-store",signal});
+   const response=await fetch("./datos_proximos.json",{cache:"no-store",signal:fallbackController.signal});
    if(!response.ok)throw new Error("No se pudo cargar la programación.");
    const data=await response.json(),matches=Array.isArray(data.partidos)?data.partidos:[];
    if(token!==requestToken)return;
@@ -419,7 +420,7 @@ window.addEventListener("pelota:supabase-ready",connectLiveChat);if(accountClien
   }catch(error){
    if(token!==requestToken)return;
    box.innerHTML='<div class="live-score-empty">Los marcadores no están disponibles temporalmente para este día.</div>'+retryControl;
-  }
+  }finally{clearTimeout(fallbackTimer)}
  }
  async function loadScores(force=false){
   if(!box||liveProviderUnavailable||(!force&&Date.now()<nextLiveRetryAt))return;
@@ -427,6 +428,7 @@ window.addEventListener("pelota:supabase-ready",connectLiveChat);if(accountClien
   if(liveRequestController)liveRequestController.abort();
   liveRequestController=new AbortController();
   const signal=liveRequestController.signal;
+  const requestTimer=setTimeout(()=>{if(token===requestToken)liveRequestController?.abort()},12000);
   updateDayNav();
   if(force||!hasRenderedScores)box.innerHTML='<div class="live-score-empty">Cargando partidos del día…</div>';
   try{
@@ -436,7 +438,7 @@ window.addEventListener("pelota:supabase-ready",connectLiveChat);if(accountClien
    if(!response.ok){
     if(data.configured===false)liveProviderUnavailable=true;
     nextLiveRetryAt=Date.now()+15*1000;
-    if(!hasRenderedScores)await showScheduleFallback(data.error||"",token,signal);scheduleScores(15000);return;
+    if(!hasRenderedScores)await showScheduleFallback(data.error||"",token);scheduleScores(15000);return;
    }
    nextLiveRetryAt=0;
    const matches=Array.isArray(data.fixtures)?data.fixtures:Array.isArray(data.data)?data.data:[];
@@ -451,8 +453,8 @@ window.addEventListener("pelota:supabase-ready",connectLiveChat);if(accountClien
    if(token!==requestToken)return;
    console.warn("Marcadores en directo:",e);
    nextLiveRetryAt=Date.now()+15*1000;
-   if(!hasRenderedScores)await showScheduleFallback("No se pudo conectar con SportAPI.",token,signal);scheduleScores(15000);
-  }
+   if(!hasRenderedScores)await showScheduleFallback("No se pudo conectar con SportAPI.",token);scheduleScores(15000);
+  }finally{clearTimeout(requestTimer)}
  }
  dayNav?.addEventListener("click",e=>{
   const shift=e.target.closest("[data-day-shift]");
@@ -479,7 +481,5 @@ window.addEventListener("pelota:supabase-ready",connectLiveChat);if(accountClien
  let scoresStarted=false;
  function scheduleScores(delay){clearTimeout(scoresTimer);scoresTimer=setTimeout(()=>{if(document.hidden){scheduleScores(60000);return}loadScores()},delay??(liveSoon?10000:60000))}
  const startScores=()=>{if(scoresStarted)return;scoresStarted=true;loadScores(true);document.addEventListener("visibilitychange",()=>{if(!document.hidden)loadScores()})};
- const scoresSection=document.getElementById("marcadores-directo");
- if(!scoresSection||!("IntersectionObserver" in window))startScores();
- else{const so=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){so.disconnect();startScores()}},{rootMargin:"500px 0px"});so.observe(scoresSection)}
+ startScores();
 })();
