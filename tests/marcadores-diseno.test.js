@@ -10,7 +10,7 @@ ok(s.includes('pill live')&&s.includes('||"LIVE")'),'LIVE con minuto');
 ok(s.includes('tvOf')&&s.includes('tv-chip'),'TV solo si hay dato');
 ok(!s.includes('Tus favoritos'),'sin seccion de favoritos abajo');ok(s.includes('openTeamStats'),'pulsar equipo abre estadisticas completas');
 ok(!/besoccer/i.test(s),'sin assets ni marca BeSoccer');
-const est=fs.readFileSync(path.join(root,'estadisticas.html'),'utf8');
+const est=['estadisticas.html','estadisticas.css','estadisticas.js'].map(f=>fs.readFileSync(path.join(root,f),'utf8')).join('\n'); /* v93 */
 ['DIRECTO','ESTADÍSTICAS','FICHAJES','datos_fichajes.json','datos_clasificaciones.json','live-scores','equipo.html?id='].forEach(x=>ok(est.includes(x),'estadisticas: '+x));
 ['classifyEvent','Gol de penalti','Penalti fallado','Penalti parado','Expulsión','Sustitución','🧤🎯','❌🎯'].forEach(x=>ok(s.includes(x),'eventos: '+x));
 ok(!s.includes('EVENT_LABELS'),'eventos: sin VAR/descanso/final en la lista');

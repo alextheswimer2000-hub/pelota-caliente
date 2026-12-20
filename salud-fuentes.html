@@ -29,10 +29,7 @@
 <link rel="apple-touch-icon" href="./icon.svg">
 <link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#101116"><link rel="icon" href="./icon.svg" type="image/svg+xml">
-<style>
-:root{color-scheme:dark;--bg:#0b0d12;--panel:#141821;--line:#293142;--red:#ff3548;--gold:#ffbf47;--txt:#f5f7fb;--muted:#a2aaba;--green:#50d6a0;--yellow:#ffd166}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}a{color:var(--gold);text-decoration:none}.wrap{max-width:1000px;margin:auto;padding:24px 18px 60px}header{border-bottom:1px solid var(--line);background:#10131b;padding:16px 18px}.top{max-width:1000px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:14px}.brand{font-weight:1000;font-size:22px}.brand b{color:var(--red)}.back{font-size:12px;font-weight:800}.hero{padding:26px;margin:22px 0;background:linear-gradient(120deg,#24151d,#151923);border:1px solid #45232b;border-radius:16px}.eyebrow{font-size:10px;letter-spacing:1.6px;color:var(--red);font-weight:900}.hero h1{font-size:clamp(28px,5vw,42px);margin:10px 0}.hero p,.muted{color:var(--muted);line-height:1.6}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.stat,.source{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}.stat strong{display:block;font-size:25px;margin-top:8px}.stat span,.source small{color:var(--muted);font-size:11px}.section-title{margin:30px 0 12px;font-size:19px}.source-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.source-head{display:flex;justify-content:space-between;gap:10px;align-items:center}.source h3{font-size:14px;margin:0}.pill{font-size:9px;font-weight:900;border-radius:30px;padding:5px 8px;background:#ffffff12}.ok{color:var(--green)}.warn{color:var(--yellow)}.bad{color:#ff8290}.footer{margin-top:24px;font-size:11px;color:var(--muted)}button{background:#242d3c;color:var(--txt);border:1px solid #394459;padding:9px 13px;border-radius:9px;font-weight:800} @media(max-width:650px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.source-list{grid-template-columns:1fr}.wrap{padding-inline:14px}}
-</style><script type="application/ld+json">
+<link rel="preload" as="script" href="./salud-fuentes.js" fetchpriority="low"><link rel="stylesheet" href="./salud-fuentes.css"><script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -72,48 +69,5 @@
 <main class="wrap" id="contenido" tabindex="-1"><section class="hero"><div class="eyebrow">TRANSPARENCIA EDITORIAL</div><h1>Salud de las fuentes</h1><p>Comprueba cuándo se actualizaron las noticias, cuántas fuentes responden y si hay incidencias en los canales RSS.</p><div id="updated" class="muted">Consultando estado…</div></section>
 <section class="stats" aria-label="Resumen"><article class="stat"><span>NOTICIAS PUBLICADAS</span><strong id="total">—</strong></article><article class="stat"><span>FUENTES CORRECTAS</span><strong id="working">—</strong></article><article class="stat"><span>FUENTES CON INCIDENCIAS</span><strong id="issues">—</strong></article><article class="stat"><span>SIN FECHA DESCARTADAS</span><strong id="undated">—</strong></article></section>
 <h2 class="section-title">Incidencias activas</h2><div id="active-alerts" class="source-list"><p class="muted">Cargando alertas…</p></div><h2 class="section-title">Cambios recientes</h2><div id="alert-history" class="source-list"><p class="muted">Cargando historial…</p></div><h2 class="section-title">Estado por fuente</h2><div id="sources" class="source-list"><p class="muted">Cargando fuentes…</p></div><p class="footer">Este panel muestra el último informe generado por el sistema automático. Una fuente marcada como correcta ha respondido en la última ejecución; no implica que publique noticias nuevas en cada revisión. <button id="refresh" type="button">ACTUALIZAR ESTADO</button></p></main>
-<script>
-const $=id=>document.getElementById(id);
-function dateText(value){const d=new Date(value);return Number.isNaN(d.getTime())?"Fecha no disponible":d.toLocaleString("es-ES",{dateStyle:"medium",timeStyle:"short"})}
-function render(data){
- const sources=Array.isArray(data.fuentes)?data.fuentes:[];
- const good=sources.filter(x=>x.estado==="Correcto");
- const bad=sources.filter(x=>x.estado!=="Correcto");
- $("total").textContent=Number(data.total_noticias??(data.noticias||[]).length);
- $("working").textContent=good.length+"/"+sources.length;
- $("issues").textContent=bad.length;
- $("undated").textContent=Number(data.sin_fecha_descartadas||0);
- const updated=new Date(data.ultima_actualizacion),age=Date.now()-updated.getTime();
- $("updated").textContent="Última ejecución: "+dateText(data.ultima_actualizacion)+" · "+(age>45*60*1000?"La actualización lleva más de 45 minutos sin renovarse.": "Actualización reciente.");
- $("updated").className=age>45*60*1000?"muted warn":"muted ok";
- const active=$("active-alerts");active.replaceChildren();
- const current=Array.isArray(data.incidencias_activas)?data.incidencias_activas:[];
- if(!current.length){const ok=document.createElement("article");ok.className="source";ok.textContent="No hay incidencias activas detectadas en la última ejecución.";active.append(ok)}
- current.forEach(item=>{const card=document.createElement("article");card.className="source";const head=document.createElement("div");head.className="source-head";const name=document.createElement("h3");name.textContent=item.medio||"Fuente";const status=document.createElement("span");status.className="pill warn";status.textContent=item.estado||"Incidencia";head.append(name,status);card.append(head);if(item.detalle){const detail=document.createElement("p");detail.className="muted";detail.textContent=item.detalle;card.append(detail)}active.append(card)});
- const history=$("alert-history");history.replaceChildren();
- const events=Array.isArray(data.historial_alertas)?data.historial_alertas:[];
- if(!events.length){history.textContent="Todavía no hay cambios de estado registrados desde que se activó el sistema de alertas."}
- events.slice(0,20).forEach(item=>{const card=document.createElement("article");card.className="source";const head=document.createElement("div");head.className="source-head";const name=document.createElement("h3");name.textContent=item.medio||"Fuente";const status=document.createElement("span");status.className="pill "+(item.tipo==="recuperacion"?"ok":"warn");status.textContent=item.tipo==="recuperacion"?"RECUPERADA":"INCIDENCIA";head.append(name,status);card.append(head);const detail=document.createElement("small");detail.textContent=dateText(item.fecha)+" · "+(item.estado||"");card.append(detail);history.append(card)});
- const root=$("sources");root.replaceChildren();
- sources.forEach(item=>{
-  const card=document.createElement("article");card.className="source";
-  const head=document.createElement("div");head.className="source-head";
-  const name=document.createElement("h3");name.textContent=item.medio||"Fuente sin nombre";
-  const status=document.createElement("span");status.className="pill "+(item.estado==="Correcto"?"ok":"warn");status.textContent=item.estado||"Sin estado";
-  head.append(name,status);card.append(head);
-  const detail=document.createElement("small");detail.textContent=Number(item.noticias||0)+" noticias válidas";
-  card.append(detail);
-  if(item.detalle){const error=document.createElement("p");error.className="muted";error.textContent=item.detalle;card.append(error)}
-  root.append(card);
- });
- if(!sources.length)root.textContent="El informe todavía no contiene datos de fuentes.";
-}
-async function load(){
- $("refresh").disabled=true;
- try{const response=await fetch("./noticias.json?estado="+Date.now(),{cache:"no-store"});if(!response.ok)throw Error("No se pudo leer el informe ("+response.status+").");render(await response.json())}
- catch(error){$("updated").textContent=error.message;$("updated").className="muted bad";$("sources").textContent="No se ha podido cargar el estado. Inténtalo de nuevo en unos segundos."}
- finally{$("refresh").disabled=false}
-}
-$("refresh").addEventListener("click",load);load();
-</script><script defer src="./cookie-consent.js"></script><script defer src="./integraciones-futuras.js"></script><script defer src="./community-points.js"></script><footer class="pc-legal-footer" style="padding:24px;text-align:center;font-size:14px"><a href="aviso-legal.html">Aviso legal</a> · <a href="politica-privacidad.html">Política de privacidad</a> · <a href="politica-cookies.html">Política de cookies</a></footer><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}))}</script>
+<script src="./salud-fuentes.js"></script><script defer src="./cookie-consent.js"></script><script defer src="./integraciones-futuras.js"></script><script defer src="./community-points.js"></script><footer class="pc-legal-footer" style="padding:24px;text-align:center;font-size:14px"><a href="aviso-legal.html">Aviso legal</a> · <a href="politica-privacidad.html">Política de privacidad</a> · <a href="politica-cookies.html">Política de cookies</a></footer><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}))}</script>
 <script defer src="./suscripcion-compartir.js"></script><script defer src="./cuenta.js"></script></body></html>

@@ -19,5 +19,5 @@ for(const p of ["portada.css","portada.js","marcadores.css","marcadores.js","cal
 /* Equipo fuera del precache: idle desde portada con sus piezas. */
 assert.ok(!shell.includes('"./equipo.css"'),"equipo no crece precache");
 assert.ok(read("index.html").includes('["equipo.css","style"]')&&read("index.html").includes('["equipo.js","script"]'),"idle equipo piezas");
-assert.ok(read("sw.js").includes("pelota-caliente-v92"),"SW v92");
+assert.ok(read("sw.js").includes("pelota-caliente-v93"),"SW v93");
 console.log("perf-equipo-marcadores-calendario OK");
