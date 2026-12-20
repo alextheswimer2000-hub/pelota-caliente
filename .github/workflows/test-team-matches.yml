@@ -1,5 +1,7 @@
 name: Pruebas de integración PitchAPI
 
+# También valida los módulos frontend y los respaldos de datos de la portada.
+
 on:
   pull_request:
     paths:
