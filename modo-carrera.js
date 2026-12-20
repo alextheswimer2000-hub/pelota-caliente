@@ -771,11 +771,11 @@ async function sellChallengeStar(){
  const oldBuyer={budget:Number(buyer.budget||0),wage_budget:Number(buyer.wage_budget||0)};
  const wage=Number(player.weekly_wage)||0,newSeller={budget:oldSeller.budget+fee,wage_budget:oldSeller.wage_budget+wage},newBuyer={budget:oldBuyer.budget-fee,wage_budget:Math.max(0,oldBuyer.wage_budget-wage)};
  const {error:playerError}=await db.from("career_save_players").update({club_id:buyer.id}).eq("id",player.id).eq("save_id",c.save.id);
- if(playerError){alert("No se pudo completar la venta: "+playerError.message);return;}
+ if(playerError){alert("No se pudo completar la venta: "+playerFailure.message);return;}
  const {error:sellerError}=await db.from("career_save_clubs").update(newSeller).eq("id",seller.id).eq("save_id",c.save.id);
- if(sellerError){await db.from("career_save_players").update({club_id:seller.id}).eq("id",player.id).eq("save_id",c.save.id);alert("No se pudo actualizar tu presupuesto: "+sellerError.message);return;}
+ if(sellerError){await db.from("career_save_players").update({club_id:seller.id}).eq("id",player.id).eq("save_id",c.save.id);alert("No se pudo actualizar tu presupuesto: "+sellerFailure.message);return;}
  const {error:buyerError}=await db.from("career_save_clubs").update(newBuyer).eq("id",buyer.id).eq("save_id",c.save.id);
- if(buyerError){await db.from("career_save_players").update({club_id:seller.id}).eq("id",player.id).eq("save_id",c.save.id);await db.from("career_save_clubs").update(oldSeller).eq("id",seller.id).eq("save_id",c.save.id);alert("No se pudo actualizar el club comprador: "+buyerError.message);return;}
+ if(buyerError){await db.from("career_save_players").update({club_id:seller.id}).eq("id",player.id).eq("save_id",c.save.id);await db.from("career_save_clubs").update(oldSeller).eq("id",seller.id).eq("save_id",c.save.id);alert("No se pudo actualizar el club comprador: "+buyerFailure.message);return;}
  const nextChallenge={...ch,star_sale_completed:true,star_sale_fee:fee,star_sale_buyer:buyer.club_name,star_sale_season:c.save.current_season},nextSettings={...c.save.settings,challenge:nextChallenge};
  const {error:settingsError}=await db.from("career_saves").update({settings:nextSettings}).eq("id",c.save.id);
  if(settingsError){await db.from("career_save_players").update({club_id:seller.id}).eq("id",player.id).eq("save_id",c.save.id);await db.from("career_save_clubs").update(oldSeller).eq("id",seller.id).eq("save_id",c.save.id);await db.from("career_save_clubs").update(oldBuyer).eq("id",buyer.id).eq("save_id",c.save.id);alert("No se pudo guardar el objetivo. La operación se ha revertido: "+settingsError.message);return;}
@@ -1767,7 +1767,7 @@ async function simulateOtherMatchesInRound(userFixture,updateClub){
      const {error:playerError}=await db.from("career_save_players").update({development}).eq("id",player.id).eq("save_id",currentCareer.save.id);
      if(playerError){
       const {data:latest}=await db.from("career_save_players").select("development").eq("id",player.id).eq("save_id",currentCareer.save.id).maybeSingle();
-      if(!latest?.development?.careerMatchIds?.includes(fixture.id))throw new Error("No se pudieron guardar las estadísticas de "+player.player_name+": "+playerError.message);
+      if(!latest?.development?.careerMatchIds?.includes(fixture.id))throw new Error("No se pudieron guardar las estadísticas de "+player.player_name+": "+playerFailure.message);
       player.development=latest.development;
      }else player.development=development;
     }));
@@ -2288,7 +2288,7 @@ async function renewPlayerContract(playerId){
  if(!Number.isInteger(years)||years<1||years>5){alert("El contrato debe durar entre 1 y 5 años.");return;}
  const until=careerDatePlusYears(currentCareer.save.game_date,years);
  const {error:playerError}=await db.from("career_save_players").update({weekly_wage:wage,contract_until:until}).eq("id",player.id).eq("save_id",currentCareer.save.id);
- if(playerError){alert("No se pudo renovar el contrato: "+playerError.message);return;}
+ if(playerError){alert("No se pudo renovar el contrato: "+playerFailure.message);return;}
  const nextBudget=available-wage;
  const {error:clubError}=await db.from("career_save_clubs").update({wage_budget:nextBudget}).eq("id",club.id).eq("save_id",currentCareer.save.id);
  if(clubError){
@@ -2354,19 +2354,45 @@ async function makeTransferOffer(playerId){
   return;
  }
  const contractUntil=new Date();contractUntil.setFullYear(contractUntil.getFullYear()+years);
- const {error:playerError}=await db.from("career_save_players").update({club_id:buyer.id,weekly_wage:weeklyWage,contract_until:contractUntil.toISOString().slice(0,10)}).eq("id",player.id).eq("save_id",currentCareer.save.id);
- if(playerError){
-  await db.from("career_save_transfer_offers").update({status:"pending",terms:{source:"career_market_simulation",estimated_value:value,decision_reason:"pending_player_update"}}).eq("id",offer.id);
-  alert("El club aceptó, pero no se pudo completar el cambio de plantilla: "+playerError.message);return;
+ const saveId=currentCareer.save.id,sellerOldWage=Number(player.weekly_wage)||0;
+ const buyerBefore={budget:Number(buyer.budget||0),wage_budget:Number(buyer.wage_budget||0)};
+ const sellerBefore={budget:Number(sellingClub.budget||0),wage_budget:Number(sellingClub.wage_budget||0)};
+ const buyerAfter={budget:buyerBefore.budget-fee,wage_budget:Math.max(0,buyerBefore.wage_budget-weeklyWage)};
+ const sellerAfter={budget:sellerBefore.budget+fee,wage_budget:sellerBefore.wage_budget+sellerOldWage};
+ const markOfferPending=async reason=>{
+  const {error}=await db.from("career_save_transfer_offers").update({status:"pending",terms:{source:"career_market_simulation",estimated_value:value,decision_reason:reason}}).eq("id",offer.id).eq("save_id",saveId);
+  return error;
+ };
+ // Primero se guardan las dos cuentas; el jugador solo cambia de club cuando
+ // ambas operaciones han terminado correctamente. Todas las escrituras quedan
+ // acotadas a esta partida para evitar tocar otra plantilla.
+ const {data:buyerUpdated,error:buyerError}=await db.from("career_save_clubs").update(buyerAfter).eq("id",buyer.id).eq("save_id",saveId).select("id").maybeSingle();
+ if(buyerError||!buyerUpdated){
+  const buyerFailure=buyerError||new Error("No se encontró el club comprador dentro de esta partida.");
+  const offerError=await markOfferPending("pending_buyer_budget_update");
+  alert("El club aceptó, pero no se ha completado el fichaje porque no se pudo actualizar el presupuesto comprador: "+buyerFailure.message+(offerError?" Además, no se pudo actualizar el estado de la oferta.":""));return;
  }
- const {error:buyerError}=await db.from("career_save_clubs").update({budget:Number(buyer.budget)-fee,wage_budget:Math.max(0,Number(buyer.wage_budget)-weeklyWage)}).eq("id",buyer.id);
- if(buyerError){alert("Traspaso realizado, pero no se pudo actualizar el presupuesto: "+buyerError.message);}
- const sellerOldWage=Number(player.weekly_wage)||0;
- const {error:sellerError}=await db.from("career_save_clubs").update({budget:Number(sellingClub.budget||0)+fee,wage_budget:Number(sellingClub.wage_budget||0)+sellerOldWage}).eq("id",sellingClub.id);
- if(sellerError){alert("El fichaje se ha completado, pero no se pudo actualizar el presupuesto del club vendedor: "+sellerError.message);}
- sellingClub.budget=Number(sellingClub.budget||0)+fee;
- sellingClub.wage_budget=Number(sellingClub.wage_budget||0)+sellerOldWage;
- buyer.budget=Number(buyer.budget)-fee;buyer.wage_budget=Math.max(0,Number(buyer.wage_budget)-weeklyWage);
+ const {data:sellerUpdated,error:sellerError}=await db.from("career_save_clubs").update(sellerAfter).eq("id",sellingClub.id).eq("save_id",saveId).select("id").maybeSingle();
+ if(sellerError||!sellerUpdated){
+  const sellerFailure=sellerError||new Error("No se encontró el club vendedor dentro de esta partida.");
+  const rollback=await db.from("career_save_clubs").update(buyerBefore).eq("id",buyer.id).eq("save_id",saveId);
+  const offerError=await markOfferPending("pending_seller_budget_update");
+  alert("No se ha completado el fichaje porque falló el presupuesto vendedor: "+sellerFailure.message+(rollback.error?" No se pudo revertir el presupuesto comprador; requiere revisión.":" El presupuesto comprador se ha restaurado.")+(offerError?" No se pudo actualizar el estado de la oferta.":""));return;
+ }
+ const {data:playerUpdated,error:playerError}=await db.from("career_save_players").update({club_id:buyer.id,weekly_wage:weeklyWage,contract_until:contractUntil.toISOString().slice(0,10)}).eq("id",player.id).eq("save_id",saveId).select("id").maybeSingle();
+ if(playerError||!playerUpdated){
+  const playerFailure=playerError||new Error("No se encontró el jugador dentro de esta partida.");
+  const [buyerRollback,sellerRollback,offerError]=await Promise.all([
+   db.from("career_save_clubs").update(buyerBefore).eq("id",buyer.id).eq("save_id",saveId),
+   db.from("career_save_clubs").update(sellerBefore).eq("id",sellingClub.id).eq("save_id",saveId),
+   markOfferPending("pending_player_update")
+  ]);
+  const rollbackFailed=buyerRollback.error||sellerRollback.error;
+  alert("No se ha completado el fichaje porque no se pudo cambiar al jugador: "+playerFailure.message+(rollbackFailed?" ATENCIÓN: no se pudo revertir uno de los presupuestos; requiere revisión.":" Los dos presupuestos se han restaurado.")+(offerError?" No se pudo actualizar el estado de la oferta.":""));return;
+ }
+ sellingClub.budget=sellerAfter.budget;
+ sellingClub.wage_budget=sellerAfter.wage_budget;
+ buyer.budget=buyerAfter.budget;buyer.wage_budget=buyerAfter.wage_budget;
  if(ch&&ch.active){const nextChallenge={...ch,transfers_this_season:Number(ch.transfers_this_season||0)+1};const nextSettings={...currentCareer.save.settings,challenge:nextChallenge};const {error:challengeError}=await db.from("career_saves").update({settings:nextSettings}).eq("id",currentCareer.save.id);if(challengeError){alert("El fichaje se ha completado, pero no se pudo guardar el contador del desafío: "+challengeError.message);}else currentCareer.save.settings=nextSettings;}
  player.club_id=buyer.id;player.weekly_wage=weeklyWage;player.contract_until=contractUntil.toISOString().slice(0,10);
  await openCareer(currentCareer.save.id);renderWorkspaceTab("market");
