@@ -381,3 +381,11 @@ nav{overflow:visible}
 .live-score-empty{padding:22px;border:1px dashed #465064;border-radius:12px;text-align:center;color:var(--muted);font-size:12px;line-height:1.6}
 @media(max-width:560px){.live-day-nav{gap:7px;padding:9px}.live-day-arrow{min-width:38px;min-height:40px}.live-day-today{min-width:47px}.live-day-current strong{font-size:10px}.live-day-current small{font-size:8px}.live-match-card .live-team{font-size:10px;gap:4px}.live-match-card .live-team img{width:19px;height:19px}.live-match-card .live-score-value{font-size:17px}}
 #baloncesto,#nba,#acb,#euroliga{scroll-margin-top:110px}
+
+/* Portada: baloncesto unificado en pestañas accesibles */
+.basket-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px;padding:5px;border:1px solid #303b4e;border-radius:12px;background:#111722}
+.basket-tab{flex:1 1 105px;min-height:42px;padding:9px 14px;border:1px solid #3a465b;border-radius:8px;background:#1a2331;color:#dce3ed;font:800 11px/1.2 inherit;cursor:pointer}
+.basket-tab:hover,.basket-tab:focus-visible{border-color:var(--gold);outline:2px solid transparent;color:#fff}
+.basket-tab.active{border-color:#d6a64c;background:linear-gradient(110deg,#5b421e,#2b241b);color:#ffe0a0}
+.basket-tab-panel[hidden]{display:none!important}
+.basket-tab-panel{min-width:0}
