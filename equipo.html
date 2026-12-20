@@ -111,9 +111,11 @@ main{max-width:1120px;margin:auto;padding:27px 20px 60px}.hero{padding:27px;bord
 <p class="source" id="sourceNote">Las cifras se muestran únicamente cuando el proveedor las facilita. Los datos no disponibles aparecen como «—»; no se estiman ni se inventan.</p>
 <div class="status" id="status" role="status">Conectando con la base de datos deportiva…</div>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4"></script>
-<script src="./supabase-guard.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4"></script>
+<script defer src="./supabase-guard.js"></script>
 <script>
+/* Con defer, Supabase llega antes de DOMContentLoaded (patron Basket/Fantasy/Juegos/Porra): el parser ya no se para a bajar/ejecutar la libreria y la navegacion inferior aparece sin esperarla. */
+document.addEventListener("DOMContentLoaded",()=>{
 const SUPABASE_URL="https://dhqyayfjthubyauxfndv.supabase.co",SUPABASE_KEY="sb_publishable_s1ArZIg0iegOt8P9fMtosQ_6mXC48ls";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY),$=id=>document.getElementById(id);
 const labels={laliga:"LaLiga",laliga2:"LaLiga 2",premier:"Premier League",championship:"Championship",champions:"Champions League",seriea:"Serie A",bundesliga:"Bundesliga",ligue1:"Ligue 1",primeiraliga:"Primeira Liga",eredivisie:"Eredivisie",leagueone:"League One","primera-rfef":"Primera RFEF","segunda-rfef":"Segunda RFEF"};
@@ -615,6 +617,8 @@ async function init(){
  await loadCompetition(links[0]);
 }
 init().catch(showError);
+
+});
 </script>
 <script defer src="./cookie-consent.js"></script><script defer src="./integraciones-futuras.js"></script><script defer src="./community-points.js"></script>
 <footer class="pc-legal-footer" style="padding:24px;text-align:center;font-size:14px"><a href="aviso-legal.html">Aviso legal</a> · <a href="politica-privacidad.html">Política de privacidad</a> · <a href="politica-cookies.html">Política de cookies</a></footer><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}))}</script>

@@ -148,10 +148,12 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
   <div class="cp-grid" id="clubGrid"><div class="cp-empty">Selecciona primero una liga para ver sus clubes.</div></div>
  </section>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4"></script>
-<script src="./supabase-guard.js"></script>
-<script src="./carrera-identidad.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4"></script>
+<script defer src="./supabase-guard.js"></script>
+<script defer src="./carrera-identidad.js"></script>
 <script>
+/* Con defer, Supabase llega antes de DOMContentLoaded (patron Basket/Fantasy/Juegos/Porra): el parser ya no se para a bajar/ejecutar la libreria y la navegacion inferior aparece sin esperarla. */
+document.addEventListener("DOMContentLoaded",()=>{
 const SUPABASE_URL="https://dhqyayfjthubyauxfndv.supabase.co";
 const SUPABASE_KEY="sb_publishable_s1ArZIg0iegOt8P9fMtosQ_6mXC48ls";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
@@ -332,7 +334,7 @@ $("createGame").addEventListener("click",()=>{
 
 $("authLogin").addEventListener("click",async()=>{
  const email=$("authEmail").value.trim(),password=$("authPassword").value;
- if(!email||password.length<6){setStatus("Introduce tu correo y una contraseña de al menos 6 caracteres.");return}
+ if(!email||!password){setStatus("Introduce tu correo y tu contraseña para entrar.");return}
  $("authLogin").disabled=true;setStatus("Conectando…");
  const {error}=await db.auth.signInWithPassword({email,password});
  $("authLogin").disabled=false;
@@ -374,6 +376,8 @@ $("cpLandscapeBtn").addEventListener("click",async()=>{
  }catch(_){
   status.textContent="Tu navegador no deja bloquearlo: gira el móvil y entra en horizontal.";
  }
+});
+
 });
 </script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}))}</script>
