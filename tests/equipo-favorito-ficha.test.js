@@ -2,7 +2,7 @@
    Ejecutar: node tests/equipo-favorito-ficha.test.js */
 const fs = require("fs");
 const assert = require("assert");
-const read = (name) => fs.readFileSync(name, "utf8");
+const read = (name) => { const base = fs.readFileSync(name, "utf8"); const extra = ({"equipo.html":["equipo.css","equipo.js"],"marcadores.html":["marcadores.css","marcadores.js"],"calendario.html":["calendario.css","calendario.js"]})[name]; return extra ? base + "\n" + extra.map((f) => fs.readFileSync(f, "utf8")).join("\n") : base; }; /* v91: HTML+CSS+JS */
 
 /* Cabecera (cuenta.js): cada escudo favorito enlaza a su ficha, también
    sin logo (iniciales), y ya no se filtran los clubes sin escudo. */

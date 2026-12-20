@@ -12,7 +12,7 @@ const path = require('path');
 const root = path.join(__dirname, '..');
 let fallos = 0;
 const ok = (cond, msg) => { if (!cond) { fallos++; console.error('FALLO:', msg); } };
-const read = (f) => fs.readFileSync(path.join(root, f), 'utf8');
+const read = (f) => { const base = fs.readFileSync(path.join(root, f), 'utf8'); const extra = ({"equipo.html":["equipo.css","equipo.js"],"marcadores.html":["marcadores.css","marcadores.js"],"calendario.html":["calendario.css","calendario.js"]})[f]; return extra ? base + "\n" + extra.map((f2) => fs.readFileSync(path.join(root, f2), 'utf8')).join("\n") : base; }; /* v91: HTML+CSS+JS */
 const marcadores = read('marcadores.html');
 
 // Directo pide hoy + ayer y fusiona; el resto de pestañas, solo su día.

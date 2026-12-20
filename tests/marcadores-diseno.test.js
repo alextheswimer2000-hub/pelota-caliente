@@ -1,7 +1,7 @@
 // Diseño marcadores tipo BeSoccer con identidad propia (2026-12-19).
 const fs=require('fs'),path=require('path'),root=path.join(__dirname,'..');
 let f=0;const ok=(c,m)=>{if(!c){f++;console.error('FALLO:',m)}};
-const s=fs.readFileSync(path.join(root,'marcadores.html'),'utf8');
+const s=['marcadores.html','marcadores.css','marcadores.js'].map(f=>fs.readFileSync(path.join(root,f),'utf8')).join('\n'); /* v91 */
 ['"AYER"','"HOY"','DIRECTO','"MAÑANA"','liveOnly'].forEach(x=>ok(s.includes(x),'pestaña '+x));
 ok(s.includes('leagueFlag')&&s.includes('🇪🇸')&&s.includes('lg-flag'),'liga con bandera y país');
 ok(s.includes('.club img{width:34px'),'escudos grandes');

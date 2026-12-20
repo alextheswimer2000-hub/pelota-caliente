@@ -3,7 +3,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const vm = require("node:vm");
 
-const html = fs.readFileSync("equipo.html", "utf8");
+const html = fs.readFileSync("equipo.js", "utf8") /* v91: parser en JS cacheable */;
 const start = html.indexOf("const metricLabels={");
 const end = html.indexOf("async function loadTeamMatchHistory", start);
 assert.notEqual(start, -1, "No se encuentra el parser de métricas");
