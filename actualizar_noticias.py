@@ -68,7 +68,7 @@ FUENTES = [
     {"medio":"BBC Sport · Deportes","idioma":"en","url":"https://feeds.bbci.co.uk/sport/rss.xml","categoria":"deportes"},
     {"medio":"BBC Sport · Baloncesto","idioma":"en","url":"https://feeds.bbci.co.uk/sport/basketball/rss.xml","categoria":"baloncesto"},
     {"medio":"Eurohoops","idioma":"en","url":"https://www.eurohoops.net/en/feed/","categoria":"baloncesto"},
-    {"medio":"Fabrizio Romano (YouTube)","url":"https://www.youtube.com/feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng","categoria":"fichajes"},
+    {"medio":"Fabrizio Romano (YouTube)","idioma":"en","url":"https://www.youtube.com/feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng","categoria":"fichajes"},
     {"medio":"Jijantes / Gerard Romero (YouTube)","url":"https://www.youtube.com/feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg","categoria":"general"}
 ]
 
@@ -514,7 +514,8 @@ _TOKENS_RUIDO_PARTIDO = {
     "fc", "cf", "cd", "ud", "rcd", "sd", "rb", "de", "del", "la", "el",
     "los", "las", "the", "highlights", "melhores", "momentos",
     "resumen", "goles", "resultado", "resultados", "partido",
-    "ante", "contra", "imagenes", "fotos",
+    "ante", "contra", "imagenes", "fotos", "horario", "donde",
+    "ver", "tv", "liga", "endesa",
 }
 
 
@@ -580,6 +581,13 @@ def deduplicar_directos(noticias):
             or "mejores imagenes" in titulo
             or "en imágenes" in titulo or "en imagenes" in titulo
             or "resumen, goles" in titulo or "resumen y goles" in titulo
+            # «X - Y: horario y dónde ver» x2 del mismo partido
+            # (Zaragoza-Real Madrid y Bilbao-Barcelona, ACB
+            # 2026-12-20): pieza de servicio repetida, un hueco.
+            or "horario y dónde ver" in titulo
+            or "horario y donde ver" in titulo
+            or "horario, tv y dónde ver" in titulo
+            or "horario, tv y donde ver" in titulo
             or "highlights" in titulo or "melhores momentos" in titulo
             or any(x in enlace for x in ("/videos/", "/video/", "/galeria",
                                          "/fotos/", "/watch/", "/live/",
@@ -687,7 +695,7 @@ def deduplicar_casi_identicas(noticias, umbral=0.75, horas=48):
     # nasal: cambio y entra Livakovic», test_contenido_209):
     # el segundo aporta sustituto/duda/hospital y no cae.
     _ANGULO = {"apunta", "entra", "cambio", "hospit", "peligr",
-               "duda", "pendie"}
+               "duda", "pendie", "mascar"}
     # Sin raíz de evento compartida no hay mismo hecho: aplicado
     # a todo el pool (~900 candidatas), la contención a secas
     # fusionaba noticias distintas del mismo club y el fútbol
@@ -701,7 +709,7 @@ def deduplicar_casi_identicas(noticias, umbral=0.75, horas=48):
                # MVP de jornada x2 (Chris Jones, Euroliga
                # 2026-12-20 01:28 UTC) y hat-trick x2 (Arnu)
                # son el mismo hecho con ángulo distinto.
-               "mvp", "hattri"}
+               "mvp", "hattri", "puntos"}
     _SINONIMOS = {"desvin": "salida", "deja": "salida",
                   "abando": "salida", "sale": "salida",
                   # Continuidad = renovación a efectos de
@@ -718,7 +726,18 @@ def deduplicar_casi_identicas(noticias, umbral=0.75, horas=48):
                   # Marsella: jugará sin público...» (2026-12-20
                   # 00:00 UTC, x2 en el top-100): sin público =
                   # sanción a puerta cerrada.
-                  "public": "sancio"}
+                  "public": "sancio",
+                  # Fichaje contado como anuncio/oficial/regreso/
+                  # llegada/firma (Scariolo-Hapoel x4 el
+                  # 2026-12-20) y sanción como escándalo/castigo
+                  # (Bucks x3): mismo evento, verbos distintos.
+                  "anunci": "fichaj", "oficia": "fichaj",
+                  "regres": "fichaj", "llegad": "fichaj",
+                  "ficha": "fichaj", "fichad": "fichaj",
+                  "contrat": "fichaj", "firma": "fichaj",
+                  "firmar": "fichaj", "escand": "sancio",
+                  "castig": "sancio", "puntaz": "puntos",
+                  "anota": "puntos", "anoto": "puntos"}
     def _raices(titulo):
         texto = unicodedata.normalize("NFKD", (titulo or "").lower())
         texto = "".join(c for c in texto
@@ -750,7 +769,12 @@ def deduplicar_casi_identicas(noticias, umbral=0.75, horas=48):
         palabras = re.findall(r"[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+", texto or "")
         propios = set()
         for pos, palabra in enumerate(palabras):
-            if pos and len(palabra) > 2 and palabra[0].isupper() \
+            # También la primera palabra: «Flagg mete 48...» y
+            # «Scariolo regresa...» abren con el protagonista y
+            # sin él no había nombre propio compartido. Una
+            # palabra común al abrir solo cuenta si la otra
+            # pieza la repite como propio y hay evento/cifra.
+            if len(palabra) > 2 and palabra[0].isupper() \
                     and not palabra.isupper():
                 limpio = unicodedata.normalize("NFKD", palabra.lower())
                 limpio = "".join(c for c in limpio
@@ -826,8 +850,41 @@ def deduplicar_casi_identicas(noticias, umbral=0.75, horas=48):
         evento_con_propio = bool(
             len(compartidas) >= 3 and (compartidas & _EVENTO)
             and len(propios[i] & propios[j]) >= 2)
+        # Protagonista + evento compartidos aunque el titular
+        # corto solo comparta esas dos raíces («Oficial:
+        # Scariolo ficha por el Hapoel» / «Scariolo regresa a
+        # los banquillos» comparten scariolo+fichaj tras
+        # sinonimizar; «escándalo... Bucks» / «castigo a los
+        # Milwaukee Bucks» comparten bucks+sancio). La guarda
+        # de competición y las de jugada/ángulo siguen abajo.
+        if not evento_con_propio:
+            evento_con_propio = bool(
+                len(compartidas) >= 2
+                and (compartidas & (_EVENTO - {"expuls"}))
+                and (propios[i] & propios[j])
+                and any(r in (propios[i] & propios[j])
+                        for r in compartidas))
+            # «Scariolo, hasta 2030 en el Hapoel» no nombra el
+            # evento: protagonista + club compartidos y el
+            # evento en la otra pieza es el mismo fichaje.
+            if not evento_con_propio:
+                evento_con_propio = bool(
+                    len(propios[i] & propios[j]) >= 2
+                    and len(compartidas) >= 2
+                    and ((a | b) & {"fichaj", "renova", "sancio",
+                                    "salida"}))
+        # Hazaña estadística idéntica: mismo jugador, misma
+        # cifra y puntos en el titular («Flagg mete 48
+        # puntazos» / «...Flagg... anota 48 puntos a los
+        # Bulls», 2026-12-20 x2 en el top-100). Sin cifra
+        # compartida no entra («Flagg es el futuro» se queda).
+        estadistica_compartida = bool(
+            any(r.isdigit() and len(r) >= 2 for r in compartidas)
+            and "puntos" in compartidas
+            and (propios[i] & propios[j]))
         if not mismo_marcador and not mismo_hecho_completo \
-                and not evento_con_propio:
+                and not evento_con_propio \
+                and not estadistica_compartida:
             if len(compartidas) < 3 or \
                     len(compartidas) / min(len(a), len(b)) < 0.5:
                 return False
@@ -854,7 +911,8 @@ def deduplicar_casi_identicas(noticias, umbral=0.75, horas=48):
         # bloqueando (crónica contra jugada suelta).
         if _es_cronica(titulo_i) != _es_cronica(titulo_j) \
                 and not mismo_hecho_completo \
-                and not evento_con_propio:
+                and not evento_con_propio \
+                and not estadistica_compartida:
             return False
         if (a ^ b) & _ANGULO:
             return False
@@ -1094,7 +1152,12 @@ def titular_probablemente_ingles(titulo, enlace=""):
     top-100 no estaban en español. ESPN Deportes y Eurohoops /es/
     no entran en la regla de fuente.
     """
-    palabras = set(re.findall(r"\b[a-z]+\b", (titulo or "").lower()))
+    # NFKD: los titulares de YouTube en negrita Unicode
+    # («𝐂𝐑𝐀𝐙𝐘 𝐒𝐂𝐄𝐍𝐄𝐒») no tokenizaban como [a-z] y escapaban.
+    import unicodedata as _ud
+    _norm = "".join(c for c in _ud.normalize("NFKD", titulo or "")
+                    if not _ud.combining(c))
+    palabras = set(re.findall(r"\b[a-z]+\b", _norm.lower()))
     ingles = {
         "the", "and", "for", "with", "from", "after", "before", "beats",
         "winner", "seeking", "exit", "saturday", "gossip", "favourite",
@@ -1157,7 +1220,20 @@ def titular_probablemente_ingles(titulo, enlace=""):
         # español pero titular en inglés: line-ups se tokeniza
         # como line+ups y solo sumaba «a». «official/line/ups»
         # no son palabras españolas de titular deportivo.
-        "official", "line", "ups", "watch", "stream", "online"
+        "official", "line", "ups", "watch", "stream", "online",
+        # Titulares de vídeo de Fabrizio Romano (YouTube,
+        # 2026-12-20: «RIO BOMBA TRUTH! RICHARLISON & RAUM
+        # BIDS! THAT UNITED DREAM?! LEAVING IN 2027!» solo
+        # sumaba leaving+in y entraba en el pool): vocabulario
+        # de mercado en inglés que no es español deportivo.
+        "truth", "bids", "dream", "boom", "swap", "exclusive",
+        "here", "we", "go", "decision", "money", "extra",
+        "move", "clubs", "that", "this", "want", "wants",
+        "crazy", "scenes", "let", "meet", "wearing", "climbed",
+        "furious", "unhappy", "takeover", "feelings", "policy",
+        "cost", "cut", "sure", "hijack", "more", "than",
+        "transfer", "rumors", "rumours", "eye", "news",
+        "crash", "disaster", "boom", "all", "top", "plan"
     }
     espanol = {
         "el", "la", "los", "las", "del", "de", "en", "con", "para", "por",
@@ -1213,6 +1289,14 @@ def titular_probablemente_ingles(titulo, enlace=""):
     # trae más marcadores (el/la/los/con/para...).
     marcadores_espanol = spanish_hits - (1 if "de" in palabras else 0)
     if fuente_inglesa and marcadores_espanol == 0:
+        return True
+    # Vídeo de YouTube sin ningún marcador español y con 2+
+    # palabras inglesas: es un canal en inglés (Romano),
+    # aunque el titular sea corto y a gritos. Jijantes en
+    # español trae marcadores (de/este/el/un/pero) o acentos.
+    if ("youtube." in enlace or "youtu.be" in enlace) \
+            and english_hits >= 2 and spanish_hits == 0 \
+            and not re.search(r"[áéíóúñ¡¿]", (titulo or "").lower()):
         return True
     return english_hits >= 3 and english_hits >= spanish_hits + 2
 
@@ -1409,6 +1493,15 @@ def url_imagen_valida(url):
     ruta = url.lower().split("?")[0]
     if ruta.endswith((".mp4", ".webm", ".mov", ".m3u8")):
         return None
+    # El media_content de YouTube es el reproductor
+    # (youtube.com/v/<id>?version=3, ancho 640) y ganaba a la
+    # miniatura real (i.ytimg.com, 480) al ordenar por ancho:
+    # la tarjeta salía con «imagen» inválida. La miniatura
+    # vive en ytimg, nunca en youtube.com/youtu.be.
+    host = url.lower().split("://", 1)[-1].split("/", 1)[0]
+    if host in ("youtube.com", "www.youtube.com", "m.youtube.com",
+                "youtu.be") or "/v/" in ruta and "youtube" in host:
+        return None
     if ruta.endswith(("/default.jpg", "/default.jpeg", "/default.png",
                       "/placeholder.jpg", "/placeholder.png")):
         return None
@@ -1416,7 +1509,7 @@ def url_imagen_valida(url):
     return url
 
 
-def extraer_imagen(entrada, base_url):
+def extraer_imagen(entrada, base_url, enlace=""):
     candidatos = []
 
     for campo in ("media_content", "media_thumbnail"):
@@ -1427,6 +1520,14 @@ def extraer_imagen(entrada, base_url):
 
         for elemento in elementos:
             if isinstance(elemento, dict):
+                # media_content de vídeo/audio no es foto aunque
+                # declare más ancho que la miniatura (YouTube).
+                tipo = str(elemento.get("type") or "")
+                medio = str(elemento.get("medium") or "")
+                if tipo and not tipo.startswith("image/"):
+                    continue
+                if medio and medio != "image":
+                    continue
                 try:
                     ancho = int(elemento.get("width") or 0)
                 except (TypeError, ValueError):
@@ -1498,6 +1599,15 @@ def extraer_imagen(entrada, base_url):
         if imagen:
             return urljoin(base_url, imagen)
 
+    # Vídeo de YouTube sin miniatura en el RSS: la real es
+    # i.ytimg.com/vi/<id>/hqdefault.jpg, derivada del enlace
+    # (watch/shorts/youtu.be), no una imagen inventada.
+    coincidencia = re.search(
+        r"(?:youtube\.com/(?:watch\?[^#]*v=|shorts/|embed/|v/)"
+        r"|youtu\.be/)([A-Za-z0-9_-]{6,})", enlace or "")
+    if coincidencia:
+        return ("https://i.ytimg.com/vi/" + coincidencia.group(1)
+                + "/hqdefault.jpg")
     return None
 
 
@@ -1923,7 +2033,7 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
             return None
         return fecha if fecha.tzinfo else fecha.replace(tzinfo=_tz.utc)
     _fechas = [f for f in (_fecha(n) for n in noticias) if f]
-    _corte = max(_fechas) - _td(days=7) if _fechas else None
+    _corte = max(_fechas) - _td(hours=48) if _fechas else None
     def _fresca(noticia):
         fecha = _fecha(noticia)
         return not (_corte and fecha and fecha < _corte)
@@ -1962,7 +2072,7 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
     # Baloncesto y Más deportes conservan 7 días (publican más
     # despacio); un panel con menos de 3 tarjetas frescas es
     # preferible a uno con crónicas de la semana pasada.
-    _corte_panel = max(_fechas) - _td(days=4) if _fechas else None
+    _corte_panel = max(_fechas) - _td(hours=48) if _fechas else None
     for competicion, cupo in (("champions", 3), ("europa-league", 3),
                               ("conference", 2), ("seriea", 3),
                               ("ligue1", 3), ("premier", 3),
@@ -2156,40 +2266,62 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
             return False
         fecha = _fecha(noticia)
         return bool(fecha and _ahora_pool - fecha > _td(hours=3))
-    apartadas = []
-    for noticia in noticias:
-        if len(seleccionadas) >= limite:
-            break
-        if id(noticia) in seleccionadas:
-            continue
-        host = _host_bloqueado(noticia)
-        if host and _cuenta_para_tope(noticia) \
-                and conteo_bloqueados.get(host, 0) >= TOPES_HOST_BLOQUEADO[host]:
-            apartadas.append(noticia)
-            continue
-        if _es_indirecto_sin_resumen(noticia) \
-                and conteo_indirectos >= TOPE_INDIRECTOS_SIN_RESUMEN:
-            apartadas.append(noticia)
-            continue
-        if _es_no_resumible_sin_directo(noticia) \
-                and conteo_no_resumibles \
-                >= TOPE_NO_RESUMIBLES_SIN_DIRECTO:
-            apartadas.append(noticia)
-            continue
-        if _es_directo_caducado(noticia):
-            apartadas.append(noticia)
-            continue
-        if host and _cuenta_para_tope(noticia):
-            conteo_bloqueados[host] = conteo_bloqueados.get(host, 0) + 1
-        if _es_indirecto_sin_resumen(noticia):
-            conteo_indirectos += 1
-        if _es_no_resumible_sin_directo(noticia):
-            conteo_no_resumibles += 1
-        seleccionadas.add(id(noticia))
-    for noticia in apartadas:
-        if len(seleccionadas) >= limite:
-            break
-        seleccionadas.add(id(noticia))
+    def _pasada(candidatas, forzar=False):
+        nonlocal conteo_indirectos, conteo_no_resumibles
+        apartadas = []
+        for noticia in candidatas:
+            if len(seleccionadas) >= limite:
+                break
+            if id(noticia) in seleccionadas:
+                continue
+            host = _host_bloqueado(noticia)
+            if not forzar and host and _cuenta_para_tope(noticia) \
+                    and conteo_bloqueados.get(host, 0) \
+                    >= TOPES_HOST_BLOQUEADO[host]:
+                apartadas.append(noticia)
+                continue
+            if not forzar and _es_indirecto_sin_resumen(noticia) \
+                    and conteo_indirectos \
+                    >= TOPE_INDIRECTOS_SIN_RESUMEN:
+                apartadas.append(noticia)
+                continue
+            if not forzar \
+                    and _es_no_resumible_sin_directo(noticia) \
+                    and conteo_no_resumibles \
+                    >= TOPE_NO_RESUMIBLES_SIN_DIRECTO:
+                apartadas.append(noticia)
+                continue
+            if not forzar and _es_directo_caducado(noticia):
+                apartadas.append(noticia)
+                continue
+            if host and _cuenta_para_tope(noticia):
+                conteo_bloqueados[host] = \
+                    conteo_bloqueados.get(host, 0) + 1
+            if _es_indirecto_sin_resumen(noticia):
+                conteo_indirectos += 1
+            if _es_no_resumible_sin_directo(noticia):
+                conteo_no_resumibles += 1
+            seleccionadas.add(id(noticia))
+        return apartadas
+    # Relleno por frescura: con la caducidad de 48 h el pool
+    # fresco es de ~196 candidatas y 78 indirectas; el relleno
+    # único apartaba el fútbol de hoy (SPORT/DAZN/Google sin
+    # foto) y bajaba hasta directas de baloncesto de hace
+    # 36-48 h (ACB 25/NBA 20/Euroliga 19 y LaLiga 5 en local el
+    # 2026-12-20). Primero lo de las últimas 24 h con sus
+    # topes, luego sus apartadas frescas, y solo después lo
+    # de 24-48 h: la calidad manda entre frescas, la
+    # actualidad manda sobre la calidad vieja.
+    _corte_relleno = _ahora_pool - _td(hours=24) \
+        if _ahora_pool else None
+    def _es_fresca_relleno(noticia):
+        fecha = _fecha(noticia)
+        return bool(fecha and _corte_relleno
+                    and fecha >= _corte_relleno)
+    frescas = [n for n in noticias if _es_fresca_relleno(n)]
+    resto = [n for n in noticias if not _es_fresca_relleno(n)]
+    _pasada(_pasada(frescas), forzar=True)
+    _pasada(_pasada(resto), forzar=True)
     return [noticia for noticia in noticias
             if id(noticia) in seleccionadas][:limite]
 
@@ -2409,7 +2541,7 @@ for candidata in ordenar_candidatas(candidatas):
         "deporte": deporte_noticia,
         "tipo_contenido": "mercado_fichajes" if fuente["categoria"] == "fichajes" or clasificar(medio, titular, enlace_original, fuente["categoria"]) == "fichajes" else "noticia"
     }
-    imagen = extraer_imagen(entrada, url) or url_imagen_valida(
+    imagen = extraer_imagen(entrada, url, enlace_original) or url_imagen_valida(
         imagenes_anteriores.get(enlace_original))
     if imagen:
         noticia["imagen"] = imagen
@@ -2484,10 +2616,15 @@ incidencias_activas = [
     if item.get("estado") in ESTADOS_CON_INCIDENCIA
 ]
 
-# Conservamos únicamente noticias de los últimos 30 días.
-# Así el archivo público no acumula entradas antiguas indefinidamente.
+# Caducidad 48 h (pedido 2026-12-20): piezas de hace 3-4 días
+# (beIN Ligue 1/Champions/Bundesliga del 16-18) rellenaban los
+# cupos de panel con resumen y foto mientras fútbol de hoy
+# quedaba fuera. Un panel con menos tarjetas frescas es
+# preferible a uno con noticias caducadas; el top-100 puede
+# quedar por debajo de 100 si no hay 100 frescas, y se mide
+# tal cual, sin rellenar con viejas.
 ahora = datetime.now(timezone.utc)
-limite_antiguedad = ahora - timedelta(days=30)
+limite_antiguedad = ahora - timedelta(hours=48)
 
 def dentro_del_periodo(noticia):
     try:
@@ -2498,7 +2635,12 @@ def dentro_del_periodo(noticia):
     except (KeyError, TypeError, ValueError):
         return False
 
+_antes_caducidad = len(noticias)
 noticias = [noticia for noticia in noticias if dentro_del_periodo(noticia)]
+caducadas_descartadas = _antes_caducidad - len(noticias)
+if caducadas_descartadas:
+    print(f"Noticias caducadas (>48 h) descartadas: "
+          f"{caducadas_descartadas}")
 noticias.sort(key=lambda noticia: noticia["fecha"], reverse=True)
 noticias, directos_duplicados_descartados = deduplicar_directos(noticias)
 noticias, casi_identicas_descartadas = deduplicar_casi_identicas(noticias)
@@ -2590,6 +2732,7 @@ datos = {
     "directos_duplicados_descartados": directos_duplicados_descartados,
     "casi_identicas_descartadas": casi_identicas_descartadas,
     "sin_fecha_descartadas": descartadas_sin_fecha,
+    "caducadas_48h_descartadas": caducadas_descartadas,
     "fuentes": estadisticas,
     "incidencias_activas": incidencias_activas,
     "historial_alertas": historial_alertas,
