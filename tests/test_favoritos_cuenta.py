@@ -13,7 +13,7 @@ class FavoritosCuentaTests(unittest.TestCase):
 
     def test_selector_usa_perfil_y_no_mezcla_sesiones(self):
         equipos = (RAIZ / "equipos.js").read_text(encoding="utf-8")
-        self.assertIn('favoriteIds=Array.isArray(profile?.favorite_team_ids)?profile.favorite_team_ids:(profile?.favorite_team_id?[profile.favorite_team_id]:[])', equipos)
+        self.assertIn('favoriteIds=Array.isArray(profile?.favorite_team_ids)&&profile.favorite_team_ids.length?profile.favorite_team_ids:(profile?.favorite_team_id?[profile.favorite_team_id]:[])', equipos)
         self.assertIn("no importar favoritos locales que podrían ser de otra sesión", equipos)
         self.assertIn("const previous=[...favoriteIds]", equipos)
         self.assertIn("favoriteIds=previous", equipos)
