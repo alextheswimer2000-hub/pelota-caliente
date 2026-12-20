@@ -194,9 +194,15 @@ def ordenar_candidatas(candidatas):
     # a secas, los huecos de resolución se los llevaban siempre
     # Champions/Premier recientes y Ligue 1 quedaba 0/3 en resumen
     # y foto (2026-12-19 22:00 UTC).
+    # Champions sube al grupo 2 (2026-12-20 00:00 UTC: seguía
+    # 0/100 tras bajar el tope de baloncesto, porque Ligue 1/
+    # Europa/Serie A/Bundesliga consumían las >=6 resoluciones
+    # del fútbol antes de llegar a su grupo; Premier se queda
+    # en el 3 porque su panel ya entra 3/3 con foto y resumen
+    # vía beIN directo).
     paneles = {"ligue1": 1, "europa-league": 1, "conference": 1,
-               "seriea": 2, "bundesliga": 2,
-               "premier": 3, "champions": 3}
+               "seriea": 2, "bundesliga": 2, "champions": 2,
+               "premier": 3}
     def _grupo(candidata):
         if es_categoria_baloncesto(candidata.get("categoria")):
             return 0
@@ -624,7 +630,13 @@ def deduplicar_casi_identicas(noticias, umbral=0.75, horas=48):
                "campeo", "clasif", "elimin", "renunc", "retira"}
     _SINONIMOS = {"desvin": "salida", "deja": "salida",
                   "abando": "salida", "sale": "salida",
-                  "sancio": "sancio", "sancion": "sancio"}
+                  # «Marsella jugará sus partidos en casa sin
+                  # público en la Europa League» es la misma
+                  # sanción UEFA que «La UEFA sanciona al
+                  # Marsella: jugará sin público...» (2026-12-20
+                  # 00:00 UTC, x2 en el top-100): sin público =
+                  # sanción a puerta cerrada.
+                  "public": "sancio"}
     def _raices(titulo):
         texto = unicodedata.normalize("NFKD", (titulo or "").lower())
         texto = "".join(c for c in texto
