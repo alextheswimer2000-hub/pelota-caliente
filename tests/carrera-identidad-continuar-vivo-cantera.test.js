@@ -51,6 +51,6 @@ test("repintado en vivo sin repetir consultas de caras", () => {
   assert.ok(identidadSrc.includes("pcFaceObserved"), "observador sin nodos desconectados");
 });
 
-test("SW renovado a v80", () => {
-  assert.ok(Number((sw.match(/CACHE_NAME = "pelota-caliente-v(\d+)"/) || [])[1]) >= 80);
+test("SW renovado a v81", () => {
+  assert.ok(Number((sw.match(/CACHE_NAME = "pelota-caliente-v(\d+)"/) || [])[1]) >= 81);
 });
