@@ -174,7 +174,7 @@ class MasDeportesTests(unittest.TestCase):
             [n for n in sel if n["deporte"] != "futbol"], [])
 
     def test_portada_incluye_hockey_y_boxeo(self):
-        index = (RAIZ / "index.html").read_text(encoding="utf-8")
+        index = (RAIZ / "portada.js").read_text(encoding="utf-8")
         self.assertIn('"hockey","boxeo"', index)
         sw = (RAIZ / "sw.js").read_text(encoding="utf-8")
         version = int(re.search(r'pelota-caliente-v(\d+)', sw).group(1))
