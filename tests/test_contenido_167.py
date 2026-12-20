@@ -124,7 +124,7 @@ class ClasificacionTests(unittest.TestCase):
             "laliga")
 
     def test_insignias_portada_nuevas_categorias(self):
-        portada = (RAIZ / "index.html").read_text(encoding="utf-8")
+        portada = (RAIZ / "portada.js").read_text(encoding="utf-8")
         self.assertIn('"laliga2":"LALIGA HYPERMOTION"', portada)
         self.assertIn('"rfef":"PRIMERA / SEGUNDA RFEF"', portada)
         self.assertIn('"femenino":"FÚTBOL FEMENINO"', portada)
