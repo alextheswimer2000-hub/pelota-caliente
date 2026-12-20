@@ -315,7 +315,24 @@ def motivo_no_resumible(enlace, titulo):
                                    "las fotos del", "las fotos de",
                                    "el fotorrelato", "fotorrelato")):
         return "video_o_galeria"
-    if any(x in enlace for x in ("/estadisticas", "/resultados", "/clasificacion", "/calendario", "/home/", "/standings/")):
+    if any(x in enlace for x in ("/estadisticas", "/resultados", "/clasificacion", "/calendario", "/home/", "/standings/", "/stats/")):
+        return "pagina_de_datos"
+    # «Clasificación: El Madrid se mantiene a ocho puntos...»
+    # (Eurosport, 2026-12-19 21:22 UTC, sin foto ni resumen) y
+    # «Portada MD Gipuzkoa 20 de diciembre» (MD, con foto de la
+    # portada impresa y sin resumen) son páginas de servicio del
+    # medio, no piezas: ocupaban hueco del top-100 y de LaLiga.
+    _tp = titulo.lstrip()
+    if _tp.startswith(("clasificación:", "clasificacion:",
+                       "clasificación de ", "clasificacion de ")):
+        return "pagina_de_datos"
+    if _tp.startswith(("portada ", "la portada ")) and (
+            " de hoy" in _tp or any(
+                str(_dia) + " de " + _mes in _tp
+                for _dia in range(1, 32) for _mes in (
+                    "enero", "febrero", "marzo", "abril", "mayo",
+                    "junio", "julio", "agosto", "septiembre",
+                    "octubre", "noviembre", "diciembre"))):
         return "pagina_de_datos"
     # Ficha de partido («AC Milan - Como, Resultado, Info del
     # Partido», Forza Football /match/, 2026-12-19 15:44 UTC):
@@ -758,6 +775,25 @@ def titulo_es_pagina_datos(titulo, enlace=""):
         return True
     if texto.startswith(("la portada de ", "portada de ")) and \
             " de hoy" in texto:
+        return True
+    # «Portada MD Gipuzkoa 20 de diciembre» (MD 2026-12-19
+    # 23:25 UTC): la portada impresa del diario como «noticia»,
+    # sin resumen posible y con la foto de la propia portada.
+    # «Clasificación: El Madrid se mantiene...» (Eurosport, URL
+    # /clasificacion-actualizada-hoy-...) y «Estadísticas de
+    # tiros de esquina... Apollon 2015/16» (dongqiudi /stats/,
+    # Europa League) igual: servicio/datos, no piezas. Sin
+    # descartarlas en la ingesta ocupaban top-100 y cupo de
+    # panel (LaLiga/Europa League) sin foto o sin resumen.
+    if re.match(r"(la )?portada\b.*\b\d{1,2} de (enero|febrero|"
+                r"marzo|abril|mayo|junio|julio|agosto|septiembre|"
+                r"octubre|noviembre|diciembre)\b", texto):
+        return True
+    if texto.startswith(("clasificación:", "clasificacion:",
+                         "clasificación de ", "clasificacion de ")):
+        return True
+    if any(x in enlace for x in ("/stats/", "/clasificacion",
+                                 "/estadisticas/", "/standings/")):
         return True
     # Listado paginado de sección («Euroleague» de Eurohoops,
     # /page/1437/), servicio de jornada («horarios, resultados
@@ -1553,7 +1589,7 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
                                        "/multimedia/", "/estadisticas",
                                        "/resultados", "/clasificacion",
                                        "/calendario", "/standings/",
-                                       "/match/")) or any(
+                                       "/stats/", "/match/")) or any(
                 x in titulo for x in ("info del partido",
                                       "mejores fotos", "mejores imágenes",
                                       "mejores imagenes", "a qué hora es",
@@ -1563,9 +1599,22 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
                                       "así está la clasificación",
                                       "asi esta la clasificacion",
                                       "así queda la clasificación",
-                                      "clasificación y puntos")):
+                                      "clasificación y puntos")) or \
+                titulo.lstrip().startswith(
+                    ("clasificación:", "clasificacion:",
+                     "portada ", "la portada ")) and (
+                    " de hoy" in titulo or "clasificación" in titulo
+                    or "clasificacion" in titulo or any(
+                        str(_dia) + " de " + _mes in titulo
+                        for _dia in range(1, 32) for _mes in (
+                            "enero", "febrero", "marzo", "abril",
+                            "mayo", "junio", "julio", "agosto",
+                            "septiembre", "octubre", "noviembre",
+                            "diciembre"))):
             motivo = "video_o_galeria"
-        elif "en directo" in titulo or "en vivo" in titulo:
+        elif "en directo" in titulo or "en vivo" in titulo \
+                or "minuto a minuto" in titulo \
+                or "live blog" in titulo:
             motivo = "directo_en_vivo"
         else:
             motivo = ""
@@ -1578,11 +1627,11 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
         if not noticia.get("imagen") and (
                 host.endswith("sport.es") or host.endswith("dazn.com")
                 or host.endswith("beinsports.com")
-                # fcbayern.com (web del club) y forzafootball.com
-                # no entregan foto extraíble: el panel Bundesliga
-                # se reservó 0/3 en foto el 2026-12-19 23:49 UTC
-                # (SPORT + 2 del Bayern) y la ficha de Forza
-                # ocupaba el cupo Serie A sin nada.
+                # fcbayern.com responde 403 al bot y no declara
+                # og:image (panel Bundesliga 0/3 en foto el
+                # 2026-12-20: 2 del Bayern + minuto a minuto de
+                # ESPN); forzafootball.com tampoco entrega foto
+                # y su ficha ocupaba el cupo Serie A sin nada.
                 or host.endswith("fcbayern.com")
                 or host.endswith("forzafootball.com")
                 or host in ("www.espn.com", "espn.com",
@@ -1779,13 +1828,14 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
             return False
         enlace = (noticia.get("enlace") or "").lower()
         titulo = (noticia.get("titulo") or "").lower()
-        if "en directo" in titulo or "en vivo" in titulo:
+        if "en directo" in titulo or "en vivo" in titulo \
+                or "minuto a minuto" in titulo:
             return False
         return any(x in enlace for x in (
             "/videos/", "/video/", "/galeria", "/fotos/", "/watch/",
             "/multimedia/", "/estadisticas", "/resultados",
             "/clasificacion", "/calendario", "/home/",
-            "/standings/")) or any(
+            "/standings/", "/stats/")) or any(
             x in titulo for x in (
                 "mejores fotos", "mejores imágenes", "mejores imagenes",
                 "fotogalería", "fotogaleria", "en imágenes",
@@ -1796,7 +1846,8 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
                 "tabla de posiciones", "partidos y tablas",
                 "así está la clasificación", "asi esta la clasificacion",
                 "así queda la clasificación",
-                "clasificación y puntos", "clasificacion y puntos"))
+                "clasificación y puntos", "clasificacion y puntos",
+                "clasificación:", "clasificacion:"))
     conteo_no_resumibles = sum(
         1 for noticia in noticias
         if id(noticia) in seleccionadas
@@ -1813,6 +1864,7 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
             return False
         titulo = (noticia.get("titulo") or "").lower()
         if "en directo" not in titulo and "en vivo" not in titulo \
+                and "minuto a minuto" not in titulo \
                 and "live blog" not in titulo \
                 and not titulo.lstrip().startswith("live"):
             return False

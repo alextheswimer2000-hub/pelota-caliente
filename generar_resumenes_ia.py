@@ -101,7 +101,12 @@ MAX_IMAGENES_POR_EJECUCION = 16
 ESPERA_IMAGEN_HORAS = 6
 SUELO_REINTENTO_HORAS = 0.75
 SUELO_REINTENTO_BLOQUEO_HORAS = 3
-# Version de la via de lectura del articulo. La 3 añade foto desde
+# Version de la via de lectura del articulo. La 4 añade la foto
+# del cuerpo del artículo (primer <img> editorial grande en
+# article/main/figure) cuando no hay og:image ni JSON-LD:
+# fcbayern.com no declara og:image y el panel Bundesliga salía
+# 0/3 en foto el 2026-12-20 00:05 UTC pese a llevar fotos en el
+# texto. La 3 añade foto desde
 # link image_src, meta itemprop y JSON-LD (solo og/twitter dejaba
 # 84/100 con imagen el 2026-12-19). La 2 es la que ante un
 # 401/403/429 o poco texto prueba la AMP del propio medio (PR #132).
@@ -111,7 +116,7 @@ SUELO_REINTENTO_BLOQUEO_HORAS = 3
 # (2026-12-19 20:00 CET: SPORT 15/15 sin resumen ni foto tras #132).
 # Los fallos de IA (no_publicable/validacion) si conservan su espera:
 # cambiar la via de lectura no cambia lo que el modelo ya rechazo.
-VIA_LECTURA = 3
+VIA_LECTURA = 4
 MOTIVOS_LECTURA = ("http_fuente", "sin_texto", "error")
 RUIDO_PARRAFO = (
     "cookies", "suscríbete", "suscribete", "sigue leyendo", "publicidad",
@@ -138,6 +143,8 @@ class ExtractorArticulo(HTMLParser):
         self.scripts = []
         self.amp_url = ""
         self.imagen = ""
+        self.pila = []
+        self.imagenes_cuerpo = []
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -158,6 +165,12 @@ class ExtractorArticulo(HTMLParser):
         if tag == "link" and "image_src" in (attrs.get("rel") or "").lower() \
                 and (attrs.get("href") or "").strip() and not self.imagen:
             self.imagen = attrs["href"].strip()
+        if tag in ("img", "source"):
+            self._candidata_cuerpo(tag, attrs)
+        if tag not in ("meta", "link", "img", "source", "br", "hr",
+                       "input", "area", "base", "col", "embed",
+                       "track", "wbr"):
+            self.pila.append(tag)
         if tag == "script":
             tipo = (attrs.get("type") or "").lower()
             # ESPN incrusta el artículo en window['__espnfitt__'] = {...}
@@ -173,6 +186,79 @@ class ExtractorArticulo(HTMLParser):
             self.en_parrafo = True
             self.actual = []
 
+    def _candidata_cuerpo(self, tag, attrs):
+        """Foto editorial del cuerpo si el medio no declara og:image.
+
+        Solo <img>/<source> grandes dentro del artículo: fuera
+        logos, iconos, avatares, escudos, sprites y miniaturas.
+        La foto es la del propio medio enlazado, igual que la
+        og:image; no se busca en terceros ni se copia el archivo.
+        """
+        url = ""
+        for campo in ("src", "data-src", "data-original",
+                      "data-lazy-src"):
+            valor = (attrs.get(campo) or "").strip()
+            if valor and not valor.startswith("data:"):
+                url = valor
+                break
+        ancho = 0
+        for campo in ("srcset", "data-srcset"):
+            for parte in (attrs.get(campo) or "").split(","):
+                trozos = parte.strip().split()
+                if len(trozos) >= 2 and trozos[1].endswith("w"):
+                    try:
+                        candidato = int(float(trozos[1][:-1]))
+                    except ValueError:
+                        continue
+                    if candidato > ancho:
+                        ancho, url = candidato, trozos[0]
+        if not url or url.startswith("data:"):
+            return
+        baja = url.lower()
+        if baja.split("?")[0].endswith((".svg", ".gif")):
+            return
+        ruido = ("logo", "icon", "avatar", "sprite", "placeholder",
+                 "default.", "pixel", "tracking", "badge", "escudo",
+                 "crest", "/autor", "author")
+        marca = " ".join(str(attrs.get(c) or "") for c in
+                         ("class", "id", "alt")).lower()
+        if any(r in baja for r in ruido) or any(
+                r in marca for r in ("logo", "icon", "avatar",
+                                     "autor", "author", "escudo")):
+            return
+        try:
+            ancho_attr = int(float(attrs.get("width") or 0))
+        except (TypeError, ValueError):
+            ancho_attr = 0
+        ancho = max(ancho, ancho_attr)
+        if 0 < ancho < 300:
+            return
+        try:
+            alto = int(float(attrs.get("height") or 0))
+        except (TypeError, ValueError):
+            alto = 0
+        if 0 < alto < 150:
+            return
+        puntos = 0
+        if any(t in self.pila for t in ("article", "main")):
+            puntos += 50
+        if any(t in self.pila for t in ("figure", "picture")):
+            puntos += 20
+        if ancho >= 800:
+            puntos += 20
+        elif ancho >= 400:
+            puntos += 10
+        if any(r in marca for r in ("hero", "lead", "principal",
+                                    "article", "noticia")):
+            puntos += 10
+        self.imagenes_cuerpo.append(
+            (puntos, -len(self.imagenes_cuerpo), url))
+
+    def imagen_cuerpo(self):
+        if not self.imagenes_cuerpo:
+            return ""
+        return max(self.imagenes_cuerpo)[2]
+
     def handle_data(self, data):
         if self.en_script:
             self.script_actual.append(data)
@@ -182,6 +268,11 @@ class ExtractorArticulo(HTMLParser):
             self.actual.append(limpio)
 
     def handle_endtag(self, tag):
+        if tag in self.pila:
+            while self.pila and self.pila[-1] != tag:
+                self.pila.pop()
+            if self.pila:
+                self.pila.pop()
         if tag == "script" and self.en_script:
             self.scripts.append("".join(self.script_actual))
             self.script_actual = []
@@ -400,10 +491,14 @@ def _obtener_texto_original(url, _es_amp=False):
             try:
                 texto_amp, _, imagen_amp = _obtener_texto_original(amp, _es_amp=True)
                 if len(texto_amp) > len(texto):
-                    return texto_amp[:12000], amp, imagen_amp or parser.imagen
+                    return (texto_amp[:12000], amp,
+                        imagen_amp or parser.imagen
+                        or parser.imagen_cuerpo())
             except requests.RequestException:
                 pass
-    imagen = parser.imagen or _imagen_estructurada(parser.scripts)
+    imagen = (parser.imagen
+              or _imagen_estructurada(parser.scripts)
+              or parser.imagen_cuerpo())
     imagen = urljoin(respuesta.url, imagen) if imagen else ""
     return texto[:12000], respuesta.url, imagen
 
@@ -741,7 +836,24 @@ def motivo_no_resumible(noticia):
                                    "las fotos del", "las fotos de",
                                    "el fotorrelato", "fotorrelato")):
         return "video_o_galeria"
-    if any(p in enlace for p in ("/estadisticas", "/resultados", "/clasificacion", "/calendario", "/home/", "/standings/")):
+    if any(p in enlace for p in ("/estadisticas", "/resultados", "/clasificacion", "/calendario", "/home/", "/standings/", "/stats/")):
+        return "pagina_de_datos"
+    # «Clasificación: El Madrid se mantiene a ocho puntos...»
+    # (Eurosport, 2026-12-19 21:22 UTC, sin foto ni resumen) y
+    # «Portada MD Gipuzkoa 20 de diciembre» (MD, con foto de la
+    # portada impresa y sin resumen) son páginas de servicio del
+    # medio, no piezas: ocupaban hueco del top-100 y de LaLiga.
+    _tp = titulo.lstrip()
+    if _tp.startswith(("clasificación:", "clasificacion:",
+                       "clasificación de ", "clasificacion de ")):
+        return "pagina_de_datos"
+    if _tp.startswith(("portada ", "la portada ")) and (
+            " de hoy" in _tp or any(
+                str(_dia) + " de " + _mes in _tp
+                for _dia in range(1, 32) for _mes in (
+                    "enero", "febrero", "marzo", "abril", "mayo",
+                    "junio", "julio", "agosto", "septiembre",
+                    "octubre", "noviembre", "diciembre"))):
         return "pagina_de_datos"
     # Espejo del recolector: ficha de partido /match/ (Forza
     # Football) no es una crónica resumible.

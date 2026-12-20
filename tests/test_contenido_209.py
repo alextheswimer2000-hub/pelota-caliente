@@ -188,7 +188,9 @@ class FabrizioTests(unittest.TestCase):
         self.assertEqual(fechas, sorted(fechas, reverse=True))
         self.assertEqual(
             noticias[0]["enlace"],
-            "https://www.instagram.com/p/DhJW-sdEXtD/")
+            # Post del récord del Barça (2026-12-19 15:24),
+            # recogido en la tanda tras #228.
+            "https://www.instagram.com/p/DhJgFYeAHXg/")
         self.assertGreaterEqual(datos["ultima_actualizacion"],
                                 noticias[0]["fecha"])
         enlaces = [n["enlace"] for n in noticias]
