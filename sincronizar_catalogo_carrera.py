@@ -485,7 +485,14 @@ def main() -> None:
         player["photo_url"]=player.get("photo_url") or old.get("photo_url")
         player["nationality"]=old.get("nationality")
         player["birth_date"]=old.get("birth_date")
-    profile_ids={pid for pid in all_players if not (existing_map.get(pid,{}).get("metadata") or {}).get("profile_checked")}
+    profile_ids={
+        pid for pid,player in all_players.items()
+        if not (existing_map.get(pid,{}).get("metadata") or {}).get("profile_checked")
+        or (
+            not player.get("photo_url")
+            and not (existing_map.get(pid,{}).get("metadata") or {}).get("photo_profile_checked")
+        )
+    }
     print(f"Jugadores únicos detectados: {len(all_players)}; fichas que se enriquecerán ahora: {len(profile_ids)}.")
     for index,pid in enumerate(profile_ids,1):
         player=all_players[pid]
@@ -509,7 +516,7 @@ def main() -> None:
                     "age":pick(profile,"age") or player["metadata"].get("age"),
                     "height_cm":pick(profile,"height_cm","height") or player["metadata"].get("height_cm"),
                     "preferred_foot":pick(profile,"preferred_foot","foot") or player["metadata"].get("preferred_foot"),
-                    "profile_checked":True,
+                    "profile_checked":True,\n                    "photo_profile_checked":True,\n                    "photo_profile_checked_at":now_iso(),
                 })
         except Exception as exc:
             player["position"]=player.get("lineup_position")
