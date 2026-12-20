@@ -98,7 +98,7 @@ class TestEuroliga(unittest.TestCase):
             self.assertIn(marca, self.index)
         for marca in ('"euroliga":"EUROLIGA"', "esEuroliga",
                       'a.className="card comp-"+comp'):
-            self.assertIn(marca, self.portada)
+            self.assertIn(marca, self.index)
         self.assertNotIn("Euroliga y más", self.index)
 
 
