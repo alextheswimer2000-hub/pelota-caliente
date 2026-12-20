@@ -171,7 +171,7 @@ class VentanaMarcadoresTests(unittest.TestCase):
 class FrontendHoraTests(unittest.TestCase):
     def test_marcadores_y_calendario_no_inventan_hora(self):
         marcadores = (RAIZ / "marcadores.js").read_text(encoding="utf-8")
-        calendario = (RAIZ / "calendario.html").read_text(encoding="utf-8")
+        calendario = (RAIZ / "calendario.js").read_text(encoding="utf-8")
         self.assertIn("HORA POR CONFIRMAR", marcadores)
         self.assertIn("hora_confirmada===false", marcadores)
         self.assertIn("hora por confirmar", calendario)
