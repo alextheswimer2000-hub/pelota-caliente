@@ -61,6 +61,11 @@ for (const [href, label] of [["#pcStartPanel","Inicio"],["#marketPanel","Mercado
 }
 assert((mobileNav.match(/<a\s/g) || []).length === 5, "Fantasy móvil muestra exactamente cinco secciones");
 
+assert(fantasyHtml.includes("grid-template-columns:repeat(3,minmax(0,1fr))!important;overflow:visible!important"),
+  "Fantasy móvil presenta navegación completa en cuadrícula sin scroll horizontal");
+assert(fantasyHtml.includes("@media(max-width:360px){.dashboard-nav{grid-template-columns:repeat(2,minmax(0,1fr))!important}}"),
+  "navegación Fantasy adaptable a pantallas estrechas");
+
 /* El selector de métricas de jugadores debe mostrar todas las opciones
    sin carrusel horizontal en móvil. */
 const playerStatsCss = read("estadisticas-jugadores.css");
