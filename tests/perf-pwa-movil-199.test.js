@@ -60,7 +60,7 @@ assert(index.includes('<link rel="preload" as="fetch" href="./noticias.json" cro
 assert(index.indexOf('rel="preload" as="fetch" href="./noticias.json"') <
   index.indexOf("</head>"), "precarga de noticias en la cabecera");
 
-const jugador = read("jugador.html");
+const jugador = read("jugador.html") + read("jugador.js");
 assert(!jugador.includes('rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/chart.js'),
   "jugador ya no precarga Chart.js (perezoso desde v76)");
 assert(jugador.includes("ensureChart"), "jugador carga Chart.js bajo demanda");

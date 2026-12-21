@@ -267,3 +267,58 @@ button{touch-action:manipulation}
  body{padding-bottom:20px!important}
 }
 @media(max-width:420px){.dashboard-nav a{padding:8px 10px!important;font-size:8px!important}}
+
+/* CSS que iba inline en fantasy.html (v103): mismo orden relativo
+   tras fantasy.css y antes de navegacion.css/accesibilidad.css; el
+   bloque de la barra inferior, que cerraba el body, queda al final
+   como la ruleta de juegos en juegos.css. Los !important de arriba
+   y accesibilidad.css siguen ganando donde ya ganaban. */
+/* inline id="pc-a11y" */
+:focus-visible{outline:3px solid #19e3b1;outline-offset:2px}@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* inline id="pc-skip-link" */
+.pc-skip{position:absolute;left:-9999px;top:0;z-index:2000;background:#19e3b1;color:#04120d;padding:12px 18px;font-weight:900;border-radius:0 0 12px 0}.pc-skip:focus{left:0}
+/* inline id="pc-deadline-style" */
+.pc-deadline{margin:14px 0;padding:14px 16px;border:1px solid #ffbf4766;border-radius:14px;background:linear-gradient(120deg,#2a1f08,#141a26);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.pc-deadline b{font-size:18px;color:#ffda8b}
+.pc-deadline small{color:#c5bdad}
+.pc-deadline.urgent{border-color:#ff5252;animation:pcPulse 1.2s infinite}
+@keyframes pcPulse{50%{box-shadow:0 0 0 4px #ff525233}}
+/* inline id="pc-fantasy-sm27" */
+/* Fantasy hub estilo SM27: tarjetas grandes, protagonista, cristal */
+.hero{border-radius:22px!important;padding:34px 26px!important;background:radial-gradient(120% 160% at 85% 0%,#7a1d12 0%,transparent 55%),linear-gradient(135deg,#1b2436,#0d1420 60%,#123524)!important;box-shadow:0 24px 60px #0009}
+.hero h1{font-size:clamp(34px,7vw,58px)!important;line-height:1.02!important}
+.dashboard-nav{display:flex!important;grid-template-columns:none!important;gap:8px;overflow-x:auto;scrollbar-width:none}
+.dashboard-nav a{flex:0 0 auto;min-height:42px;padding:9px 14px!important;border-radius:10px!important;background:linear-gradient(160deg,#1e2a3d,#121a28)!important;border:1px solid #ffffff22!important;font-size:10px!important;text-align:center;box-shadow:none!important;white-space:nowrap}
+.stats{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px!important}
+.stat{border-radius:18px!important;padding:18px!important;background:linear-gradient(160deg,#1c2a3e,#101826)!important;border:1px solid #ffffff20!important;box-shadow:0 14px 30px #0008}
+.stat strong{font-size:26px!important;color:#ffd98a!important}
+#pcFantasyChecklist{display:grid!important;grid-template-columns:repeat(3,1fr);gap:10px;background:none!important;border:0!important;padding:0!important}
+.pc-task{display:flex;gap:10px;align-items:center;padding:14px;border-radius:16px;background:linear-gradient(160deg,#2a2110,#171208);border:1px solid #ffbf4755}
+.pc-task.done{background:linear-gradient(160deg,#123524,#0c1f16);border-color:#2ecc7155}
+.pc-task b{flex:0 0 34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#ffbf47;color:#1c1503;font-size:16px}
+.pc-task.done b{background:#2ecc71;color:#04150a}
+.pc-task span{display:grid}.pc-task strong{font-size:14px;color:#fff}.pc-task small{color:#c9d4c5;font-size:11px}
+.pc-deadline{border-radius:18px!important;padding:18px 20px!important}
+.pc-deadline b{font-size:24px!important}
+.panel{border-radius:20px!important}
+.fantasy-pitch{background:repeating-linear-gradient(0deg,#17603a 0 56px,#145434 56px 112px)!important;border:2px solid #ffffff55!important;border-radius:20px!important;min-height:560px!important;box-shadow:inset 0 0 80px #0008,0 20px 44px #0009}
+.pitch-player{border-radius:16px!important;background:linear-gradient(165deg,#26334add,#101826e6)!important;border:1px solid #ffffff33!important;padding:8px 4px!important;min-height:118px!important;backdrop-filter:blur(3px);box-shadow:0 12px 24px #0009}
+.pitch-photo{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid #ffd98a;background:#28382e}
+.pitch-player-name{font-size:11px!important;font-weight:900;color:#fff;line-height:1.15}
+.pitch-value{font-size:10px;font-weight:900;color:#ffd98a}
+.pitch-player.tier-icon{border-color:#ffd700!important;background:linear-gradient(165deg,#5a4300e6,#171208f2)!important}
+.pitch-player.tier-elite{border-color:#b388ff!important;background:linear-gradient(165deg,#3a2566e6,#140f2af2)!important}
+.pitch-player.tier-gold{border-color:#f1c40f!important}
+.pitch-player.tier-silver{border-color:#cfd8dc!important}
+.pitch-player.tier-bronze{border-color:#cd7f32!important}
+.pitch-shirt{font-size:9px!important;letter-spacing:1px}
+.bench-player{border-radius:16px!important;flex-basis:118px!important;min-height:150px!important;background:linear-gradient(165deg,#22304a,#101826)!important;border:1px solid #ffffff2b!important;box-shadow:0 12px 24px #0008}
+.bench-photo{width:56px!important;height:56px!important;border:2px solid #ffd98a}
+.bench-player-name{font-size:11px!important}
+.btn{min-height:48px;border-radius:14px!important;font-size:14px!important}
+.tab{min-height:48px;border-radius:14px!important;font-size:14px!important}
+@media(max-width:640px){.dashboard-nav{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;overflow:visible!important;gap:6px}.dashboard-nav a{min-width:0;white-space:normal;overflow-wrap:anywhere;justify-content:center;padding:9px 5px!important;font-size:9px!important;line-height:1.2}.dashboard-nav a:nth-child(4),.dashboard-nav a:nth-child(5){grid-column:span 1}#pcFantasyChecklist{grid-template-columns:1fr}.fantasy-pitch{min-height:520px!important}.pitch-player{min-height:104px!important}.pitch-photo{width:42px;height:42px}.pitch-player-name{font-size:9px!important}}@media(max-width:360px){.dashboard-nav{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+/* inline sin id (tarjetas de inicio) */
+.pc-start-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pc-start-card{padding:18px;border-radius:18px;background:linear-gradient(160deg,#1e2a3d,#101826);border:1px solid #ffffff22}.pc-start-card strong{font-size:17px;color:#ffd98a}.pc-start-card p{color:#c9d4c5;line-height:1.5}@media(max-width:640px){.pc-start-grid{grid-template-columns:1fr}}
+/* inline sin id (barra inferior) */
+.pc-fantasy-bottom{display:none}@media(max-width:760px){.pc-fantasy-bottom{position:fixed;left:calc(10px + env(safe-area-inset-left));right:calc(10px + env(safe-area-inset-right));bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px;border-radius:20px;background:#101826e8;backdrop-filter:blur(14px);border:1px solid #ffffff2b;box-shadow:0 18px 40px #000c}.pc-fantasy-bottom a{display:grid;place-items:center;gap:2px;padding:8px 2px;border-radius:14px;color:#fff;text-decoration:none;font-size:18px}.pc-fantasy-bottom span{font-size:10px;font-weight:900}body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}}

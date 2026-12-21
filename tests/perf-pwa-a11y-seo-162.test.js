@@ -68,7 +68,7 @@ for (const page of ["equipo.html", "jugador.html", "contacto.html",
 
 assert(read("equipo.html").includes('document.title=club.name+" | Pelota Caliente"'),
   "ficha de equipo con titulo dinamico");
-assert(read("jugador.html").includes("document.title=p.name+"),
+assert(read("jugador.js").includes("document.title=p.name+"),
   "ficha de jugador con titulo dinamico");
 
 /* Comportamiento del SW con mocks (mismo arnes que la tanda 156). */

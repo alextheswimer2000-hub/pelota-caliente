@@ -8,7 +8,8 @@ RAIZ = pathlib.Path(__file__).resolve().parents[1]
 
 class MobileNavigationTests(unittest.TestCase):
     def test_fantasy_no_usa_carrusel_horizontal(self):
-        html = (RAIZ / "fantasy.html").read_text(encoding="utf-8")
+        # CSS inline de Fantasy partido a fantasy.css (v103).
+        html = (RAIZ / "fantasy.html").read_text(encoding="utf-8") + (RAIZ / "fantasy.css").read_text(encoding="utf-8")
         self.assertIn("grid-template-columns:repeat(3,minmax(0,1fr))!important;overflow:visible!important", html)
         self.assertIn("grid-template-columns:repeat(2,minmax(0,1fr))!important", html)
         self.assertIn("overflow-wrap:anywhere", html)
