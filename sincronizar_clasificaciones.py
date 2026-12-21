@@ -25,6 +25,7 @@ SB_KEY=os.environ["SUPABASE_SERVICE_ROLE_KEY"].strip()
 SESSION=requests.Session()
 SESSION.headers.update({"X-API-KEY":KEY,"User-Agent":"PelotaCalienteStandings/1.0"})
 TIMEOUT=35
+PITCH_QUOTA={}
 
 TARGETS=[
  {"slug":"laliga","equipos":20,"name":"LaLiga","country":"ESP","countries":["ESP"],"tier":1,"terms":["laliga","la liga"]},
@@ -55,6 +56,11 @@ def pitch(path:str,params:dict[str,str]|None=None)->Any:
    if r.status_code==429 else 5*(intento+1)
   time.sleep(espera)
  r.raise_for_status()
+ # PitchAPI publica la cuota restante en cabeceras; se registra para
+ # comprobar el consumo real de cada sincronización en los logs de Actions.
+ for header,key in (("X-Quota-Limit","limit"),("X-Quota-Remaining","remaining"),("X-Quota-Reset","reset")):
+  value=r.headers.get(header)
+  if value is not None: PITCH_QUOTA[key]=value
  return unwrap(r.json())
 
 def rows(x:Any,keys:tuple[str,...])->list[dict[str,Any]]:
@@ -473,6 +479,8 @@ def main()->None:
   clubs=list(club_catalog.values())
   for start in range(0,len(clubs),100):
    sb("career_clubs","POST",{"on_conflict":"provider,provider_club_id"},clubs[start:start+100],"resolution=merge-duplicates,return=minimal")
+ if PITCH_QUOTA:
+  print("PITCHAPI CUOTA:",PITCH_QUOTA.get("remaining","?"),"/",PITCH_QUOTA.get("limit","?"),"restantes · reset:",PITCH_QUOTA.get("reset","no indicado"))
  print("CLASIFICACIONES PUBLICADAS:",len(all_rows),"equipos; clubes del buscador sincronizados:",len(club_catalog))
  if porra_error is not None:
   raise RuntimeError(f"Clasificaciones publicadas, pero la porra no se sincronizo: {porra_error}")
