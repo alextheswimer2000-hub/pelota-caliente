@@ -205,7 +205,6 @@ async function refreshLiveCalendar(){
  clearTimeout(liveCalTimer);
  liveCalTimer=setTimeout(()=>{if(document.hidden){liveCalTimer=setTimeout(refreshLiveCalendar,60000);return}refreshLiveCalendar()},delay??(liveSoonCal?10000:60000));
 }
-refreshLiveCalendar();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshLiveCalendar()});
 loadFavoriteTeams();
 });
