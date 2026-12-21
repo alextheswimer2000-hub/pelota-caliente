@@ -110,6 +110,41 @@ class TopesSeleccionTests(unittest.TestCase):
         self.assertLessEqual(as_sin, 6)
 
 
+class OrdenRellenoTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.r = cargar_recolector()
+
+    def test_apartadas_frescas_no_saltan_sobre_resto_con_foto(self):
+        # Frescas: 30 MD (tope) + 10 SPORT indirecto sin foto.
+        # Resto 24-48 h: 70 resumibles con foto de otros medios.
+        # La forzada de apartadas no debe meter SPORT sin foto
+        # por encima de su tope habiendo resto con foto.
+        frescas = [noticia("Mundo Deportivo", i) for i in range(35)]
+        sport = []
+        for i in range(10):
+            n = noticia("SPORT", i, resumen=False)
+            n["enlace"] = ("https://news.google.com/rss/articles/"
+                           f"CBMi{i}")
+            del n["imagen"]
+            sport.append(n)
+        resto = []
+        for medio in ("Olé", "MARCA", "ACB"):
+            for i in range(30):
+                n = noticia(medio, i)
+                n["fecha"] = "2026-12-20T00:00:00+00:00"
+                resto.append(n)
+        salida = self.r["seleccionar_top_noticias"](
+            frescas + sport + resto)
+        self.assertEqual(len(salida), 100)
+        sport_sin_foto = sum(
+            1 for n in salida
+            if n["medio"] == "SPORT" and not n.get("imagen"))
+        self.assertLessEqual(sport_sin_foto, 3)
+        self.assertGreaterEqual(
+            sum(1 for n in salida if n.get("imagen")), 97)
+
+
 class DescripcionRssTests(unittest.TestCase):
     def test_descripcion_con_hechos_vale(self):
         descripcion = (

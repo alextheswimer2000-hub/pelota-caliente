@@ -2465,6 +2465,15 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
     # topes, luego sus apartadas frescas, y solo después lo
     # de 24-48 h: la calidad manda entre frescas, la
     # actualidad manda sobre la calidad vieja.
+    # Matiz tanda 290: con los topes nuevos (30 por medio, AS
+    # sin resumen) las frescas con topes ya no llenan 100 y la
+    # pasada forzada de apartadas frescas reintroducía SPORT
+    # indirecto sin foto por encima de su tope (7 SPORT sin
+    # foto ni resumen e imágenes 94->87 el 2026-12-21) antes
+    # de mirar el resto de 24-48 h, que sí trae resumibles
+    # con foto. Orden nuevo: frescas con topes, resto con
+    # topes y solo al final las apartadas sin calidad posible;
+    # si aun así falta, la portada no queda corta.
     _corte_relleno = _ahora_pool - _td(hours=24) \
         if _ahora_pool else None
     def _es_fresca_relleno(noticia):
@@ -2473,8 +2482,31 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
                     and fecha >= _corte_relleno)
     frescas = [n for n in noticias if _es_fresca_relleno(n)]
     resto = [n for n in noticias if not _es_fresca_relleno(n)]
-    _pasada(_pasada(frescas), forzar=True)
-    _pasada(_pasada(resto), forzar=True)
+    # Las apartadas frescas resumibles (directa que puede
+    # llevar resumen/foto, apartada solo por un tope) conservan
+    # la prioridad de frescura sobre lo de 24-48 h; las
+    # apartadas sin calidad posible (indirecto Google/YouTube
+    # sin resumen, vídeo/galería/datos, directo caducado)
+    # esperan tras el resto reciente: son las que hundían la
+    # cobertura de imagen. Lo de más de 48 h (en producción ya
+    # caducó antes de seleccionar) solo rellena al final.
+    def _sin_calidad_posible(noticia):
+        return (_es_indirecto_sin_resumen(noticia)
+                or _es_no_resumible_sin_directo(noticia)
+                or _es_directo_caducado(noticia))
+    apartadas_frescas = _pasada(frescas)
+    _pasada([n for n in apartadas_frescas
+             if not _sin_calidad_posible(n)], forzar=True)
+    _corte_resto = _ahora_pool - _td(hours=48) if _ahora_pool else None
+    resto_reciente = [
+        n for n in resto
+        if not _corte_resto or not _fecha(n)
+        or _fecha(n) >= _corte_resto]
+    resto_viejo = [n for n in resto if n not in resto_reciente]
+    apartadas_resto = _pasada(resto_reciente)
+    _pasada([n for n in apartadas_frescas
+             if _sin_calidad_posible(n)]
+            + apartadas_resto + resto_viejo, forzar=True)
     return [noticia for noticia in noticias
             if id(noticia) in seleccionadas][:limite]
 
