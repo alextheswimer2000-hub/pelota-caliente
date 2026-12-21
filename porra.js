@@ -230,7 +230,7 @@ function paintRanking(data){
  document.getElementById("ranking").innerHTML=data.map((r,i)=>{
   const name=publicName(r.username),you=myUsername&&name===myUsername;
   const pts=Number(r.points)||0;if(prevPts===null||pts!==prevPts){pos=i+1;prevPts=pts;}
-  return `<div class="rank${you?" is-you":""}"><b class="pos">${medals[pos-1]||pos}</b><div><b>${esc(name)}${you?'<span class="you-chip">TÚ</span>':""}</b><small>${Number(r.exact)||0} exactos · ${Number(r.played)||0} partidos</small></div><span class="pts">${Number(r.points)||0} pts</span></div>`;
+  return `<div class="rank${you?" is-you":""}"><b class="pos">${medals[pos-1]||pos}</b><div class="rank-identity"><span class="rank-avatar" aria-hidden="true">${esc(r.avatar||"⚽")}</span><span class="rank-identity-meta"><b>${esc(name)}${you?'<span class="you-chip">TÚ</span>':""}</b><small>${Number(r.exact)||0} exactos · ${Number(r.played)||0} partidos</small></span></div><span class="pts">${Number(r.points)||0} pts</span></div>`;
  }).join("");
 }
 async function loadRanking(){
