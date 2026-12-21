@@ -6,7 +6,7 @@ on:
       - "sincronizar_clasificaciones.py"
       - ".github/workflows/actualizar-clasificaciones.yml"
   schedule:
-    - cron: "15 */4 * * *"
+    - cron: "20,50 * * * *"
   workflow_dispatch:
 permissions:
   contents: read
