@@ -150,7 +150,7 @@ class FabrizioTests(unittest.TestCase):
         fechas = [n["fecha"] for n in noticias]
         self.assertEqual(fechas, sorted(fechas, reverse=True))
         self.assertEqual(noticias[0]["enlace"],
-                         "https://www.instagram.com/p/DhLRWhrkZ7e/")
+                         "https://www.instagram.com/p/DhMBehAkVEm/")
         self.assertTrue(all(n.get("resumen_propio")
                             for n in noticias))
         self.assertTrue(all(not n.get("imagen")
