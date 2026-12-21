@@ -23,6 +23,7 @@ on:
     branches: [main]
     paths:
       - "actualizar_fantasy_pitchapi.py"
+      - "calendario.js"
       - "tests/**"
       - ".github/workflows/test-team-matches.yml"
 
@@ -68,4 +69,5 @@ jobs:
           node tests/shared-lazy-media-observer.test.js
           node tests/subscription-idle-init.test.js
           node tests/calendar-deferred-media-scan.test.js
+          node tests/calendar-laliga-index.test.js
           node tests/fantasy-idle-media-scan.test.js
