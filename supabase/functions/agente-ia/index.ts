@@ -950,6 +950,12 @@ Deno.serve(async (req: Request) => {
      // "¿dónde juega ahora Cancelo?" respondía Manchester City de
      // memoria (ya no está ahí) y el contexto no trae plantilla ni
      // palmarés. Noticias de eso sí van al modelo (basketNewsIntent).
+     // Forma sustantiva sin "cuantos": probado en vivo tras #289,
+     // "Goles de Mbappe esta temporada" respondio una cifra inventada
+     // atribuida a Fabrizio Romano. "Goles de la jornada/el partido"
+     // y "donde juega el Celta" (agenda/estadio) no entran.
+     || /\b(goles|asistencias|tarjetas|minutos) de (?!(la|el|los|las|un|una|hoy|ayer|silencio|cabeza)\b)/.test(padded(question))
+     || /\bdonde juega (?!(el|la|los|las|hoy|manana|esta|este)\b)/.test(padded(question))
      || /\b(quien gano|quien fue el campeon|quien salio campeon)\b.{0,40}\b(19|20)\d\d\b/.test(padded(question))
      // Sin ano tambien inventa: "quien dirige al Real Madrid"
      // respondio Jose Mourinho y "quien es el tecnico del
