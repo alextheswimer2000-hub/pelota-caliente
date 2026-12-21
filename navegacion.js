@@ -309,7 +309,10 @@
      con loading=lazy. Evitamos recorrer todo su DOM en el arranque:
      el observer inferior cubre inmediatamente los nodos dinámicos y
      la pasada general se hace en idle para no competir con el directo. */
-  if (document.body.hasAttribute("data-pc-defer-initial-media-scan")) {
+  if (document.body.hasAttribute("data-pc-skip-initial-media-scan")) {
+    /* Esta página no tiene medios estáticos: sus escudos dinámicos ya
+       nacen con loading=lazy y el observador inferior cubre inserciones. */
+  } else if (document.body.hasAttribute("data-pc-defer-initial-media-scan")) {
     var initialScan = function () { scan(document); };
     if ("requestIdleCallback" in window) {
       requestIdleCallback(initialScan, { timeout: 1500 });
