@@ -200,7 +200,23 @@ def ventana_marcadores(matches, extra, ahora):
             if kickoff is not None and \
                     kickoff < ahora - timedelta(hours=3):
                 fila["estado"] = "SIN_RESULTADO"
-    return sorted(slim.values(), key=lambda x: x.get("fecha") or "")
+    # Caducidad del SIN_RESULTADO envejecido: la fuente española
+    # (BDFutbol, cuota RapidAPI agotada y datos congelados desde
+    # el 2026-12-18) dejaba fantasmas de hace más de una semana
+    # en marcadores (Zamora-Barakaldo del 2026-12-13 seguía «SIN
+    # ACT.» el 21, dentro de la ventana de 14 días). Pasados
+    # 7 días sin resultado confirmado el partido sale de la
+    # ventana ligera en vez de pintarse como pendiente eterno;
+    # no se inventa el marcador y el histórico completo sigue
+    # en datos_futbol_espanol.json. Los recientes (la jornada
+    # del 2026-12-20, 76 partidos) se quedan como POR CONFIRMAR
+    # hasta que la fuente vuelva.
+    corte_sin_resultado = ahora - timedelta(days=7)
+    filas = [fila for fila in slim.values()
+             if not (fila.get("estado") == "SIN_RESULTADO"
+                     and (_fecha_partido(fila) or ahora)
+                     < corte_sin_resultado)]
+    return sorted(filas, key=lambda x: x.get("fecha") or "")
 
 
 SESSION = requests.Session()
@@ -238,7 +254,7 @@ def main():
     date_to = f"{calendar_year + 1}-12-31"
     seasons = (calendar_year - 1, calendar_year)
     print(f"RANGO DE CALENDARIO: {date_from} a {date_to} · temporadas {seasons[0]}/{seasons[1]}")
-    matches, tables, available = [], [], []
+    matches, tables, available, available_tablas = [], [], [], []
     errors = []
 
     for code, label, kind in COMPETITIONS:
@@ -282,7 +298,13 @@ def main():
             available.append(code)
 
         # Las tablas son actuales; solo existen para competiciones con formato de liga.
+        # CL (Copa) y WC (Torneo) se consultan para partidos, no
+        # para clasificación: declararlas en
+        # competiciones_consultadas de datos_clasificaciones.json
+        # prometía tablas que nunca se publican (2026-12-21:
+        # 11 consultadas, 9 con tabla, errores []).
         if kind == "Liga":
+            available_tablas.append(code)
             try:
                 payload = api(f"/competitions/{code}/standings")
                 for group in payload.get("standings", []):
@@ -361,7 +383,7 @@ def main():
         "ultima_actualizacion": updated,
         "proveedor": "Football-Data.org",
         "retraso": "Datos sujetos al retraso del plan gratuito.",
-        "competiciones_consultadas": available,
+        "competiciones_consultadas": available_tablas,
         "errores": errors,
         "clasificaciones": tables
     }

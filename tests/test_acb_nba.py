@@ -60,7 +60,11 @@ class TestAcbNba(unittest.TestCase):
                  for i in range(8)])
         sel = self.r["seleccionar_top_noticias"](ns, 100)
         self.assertEqual(len(sel), 100)
-        self.assertEqual(sum(1 for n in sel if n["competicion"] == "acb"), 6)
+        # Cupo garantizado de 6; con el tope por medio (30,
+        # tanda 290) el relleno trae diversidad antes que la
+        # 31ª pieza del mismo medio, así que puede pasar de 6.
+        self.assertGreaterEqual(
+            sum(1 for n in sel if n["competicion"] == "acb"), 6)
 
     def test_cupo_as_cuenta_como_espanol(self):
         # El medio publicado es el editor original («AS»), no la fuente

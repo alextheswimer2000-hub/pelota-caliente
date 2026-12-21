@@ -80,7 +80,8 @@ async function loadNews(){
  try{
   const r=await fetch("./datos_fichajes.json");const d=r.ok?await r.json():{};
   const root=$("newsList");root.replaceChildren();
-  const items=(d.noticias||[]).slice(0,25);
+  /* Misma caducidad de 48 h que en portada para Fabrizio Romano: el histórico queda en datos_fichajes.json, no se pinta caducado. */
+  const items=(d.noticias||[]).filter(n=>{const f=Date.parse(n.fecha||"");return Number.isFinite(f)&&Date.now()-f<=48*60*60*1000}).slice(0,25);
   if(!items.length){root.append(el("div","empty","Sin noticias de fichajes ahora mismo."));return}
   items.forEach(n=>{
    const a=el("a");a.href=n.enlace||"#";a.target="_blank";a.rel="noopener noreferrer";

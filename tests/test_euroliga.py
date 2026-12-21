@@ -87,8 +87,13 @@ class TestEuroliga(unittest.TestCase):
               + bloque("acb", 8, "ACB · Liga Endesa"))
         sel = self.r["seleccionar_top_noticias"](ns, 100)
         self.assertEqual(len(sel), 100)
+        # Cupo garantizado de 6 por apartado; desde el tope por
+        # medio (30, tanda 290) el relleno puede traer alguna
+        # pieza más de baloncesto antes que la 31ª del mismo
+        # medio de fútbol, y eso es diversidad buscada, no un
+        # cupo roto: nunca menos de 6.
         for comp in ("baloncesto", "euroliga", "nba", "acb"):
-            self.assertEqual(
+            self.assertGreaterEqual(
                 sum(1 for n in sel if n["competicion"] == comp), 6, comp)
 
     def test_apartado_en_portada(self):

@@ -30,7 +30,8 @@ async function load(){
   const signature=[d.ultima_actualizacion||"",Array.isArray(d)?d.length:(d.noticias||[]).length,fichajesMeta?.ultima_actualizacion||"",fichajes.length].join("|");
   if(signature===lastNewsSignature&&window.__pelotaNoticias?.length)return;
   const origen=[...fichajes,...(Array.isArray(d)?d:(d.noticias||[]))];
-  const all=origen.filter(n=>{const fecha=Date.parse(n.fecha||"");return Number.isFinite(fecha)&&fecha<=ahora&&ahora-fecha<=antiguedadMaxima});
+  /* Fabrizio Romano caduca a las 48 h como el resto de noticias (2026-12-21: 11 de 24 posts de datos_fichajes.json pasaban de 48 h y seguían en portada por el margen de 30 días); el histórico se conserva en el JSON, solo deja de pintarse. */
+  const all=origen.filter(n=>{const fecha=Date.parse(n.fecha||"");const esFabrizio=n.tipo_contenido==="actualidad_romano"||/fabrizio\s+romano/i.test(String(n.medio||""));const limite=esFabrizio?48*60*60*1000:antiguedadMaxima;return Number.isFinite(fecha)&&fecha<=ahora&&ahora-fecha<=limite});
   if(!all.length)throw Error("Sin noticias");
   all.sort((a,b)=>(Date.parse(b.fecha)||0)-(Date.parse(a.fecha)||0));
   const edadNoticiasMin=d.ultima_actualizacion?Math.max(0,Math.round((ahora-Date.parse(d.ultima_actualizacion))/60000)):null;

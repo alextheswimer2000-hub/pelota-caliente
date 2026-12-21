@@ -1,8 +1,15 @@
 """Resúmenes editoriales propios a partir del artículo original enlazado.
 
 Pipeline (cada 15 min desde GitHub Actions):
-- Lee la publicación original (nunca la descripción del RSS) y pide a
-  Cloudflare AI 2-3 frases originales en español.
+- Lee la publicación original y pide a Cloudflare AI 2-3 frases
+  originales en español. Solo si el artículo y su AMP responden
+  401/403/429 o entregan poco texto (AS/SPORT, 2026-12-21: 15 de
+  32 pendientes por http_fuente 403) se usa como material la
+  descripción del RSS ya leída por el recolector
+  (descripciones_rss.json, no versionado), con los mismos
+  validadores de copia literal y cifras; el resumen queda
+  marcado fuente_texto=rss en el registro. Sin descripción
+  suficiente no se inventa nada: queda pendiente.
 - Solo publica si valida longitud, cierre de frase, que no haya copia
   literal (8 palabras seguidas del original) y que toda cifra del
   resumen aparezca en el titular o en el texto original, también
@@ -116,7 +123,10 @@ SUELO_REINTENTO_BLOQUEO_HORAS = 3
 # (2026-12-19 20:00 CET: SPORT 15/15 sin resumen ni foto tras #132).
 # Los fallos de IA (no_publicable/validacion) si conservan su espera:
 # cambiar la via de lectura no cambia lo que el modelo ya rechazo.
-VIA_LECTURA = 4
+# La 5 añade el respaldo de descripción RSS ante 403/sin texto:
+# los fallos http_fuente registrados con la vía 4 no imponen
+# espera, para que AS/SPORT se reintenten ya con el respaldo.
+VIA_LECTURA = 5
 MOTIVOS_LECTURA = ("http_fuente", "sin_texto", "error")
 RUIDO_PARRAFO = (
     "cookies", "suscríbete", "suscribete", "sigue leyendo", "publicidad",
@@ -501,6 +511,38 @@ def _obtener_texto_original(url, _es_amp=False):
               or parser.imagen_cuerpo())
     imagen = urljoin(respuesta.url, imagen) if imagen else ""
     return texto[:12000], respuesta.url, imagen
+
+
+MIN_DESCRIPCION_RSS = 180
+
+
+def descripcion_rss_valida(descripcion, titulo):
+    """Descripción RSS aprovechable como material de resumen.
+
+    Debe traer hechos más allá del titular: si solo lo repite
+    (Google News suele traer «titular - medio») no vale, porque
+    resumirla sería inventar. Se exige longitud y que la
+    mayoría de sus palabras no sean las del titular.
+    """
+    texto = re.sub(r"\s+", " ", str(descripcion or "")).strip()
+    if len(texto) < MIN_DESCRIPCION_RSS:
+        return ""
+    palabras = _palabras(texto)
+    del_titular = set(_palabras(titulo))
+    nuevas = [w for w in palabras if w not in del_titular]
+    if len(nuevas) < 18:
+        return ""
+    return texto[:2000]
+
+
+def cargar_descripciones_rss(ruta="descripciones_rss.json"):
+    """Material interno del recolector; sin archivo, sin respaldo."""
+    try:
+        with open(ruta, "r", encoding="utf-8") as archivo:
+            datos = json.load(archivo)
+    except (OSError, json.JSONDecodeError):
+        return {}
+    return datos if isinstance(datos, dict) else {}
 
 
 def imagen_original_valida(url):
@@ -1205,6 +1247,7 @@ def main():
         if not noticia.get("resumen_propio") and noticia.get("enlace") in aprobados:
             noticia["resumen_propio"] = aprobados[noticia["enlace"]]
 
+    descripciones_rss = cargar_descripciones_rss()
     progreso = registro.setdefault("progreso_revision", {})
     fallos = progreso.setdefault("fallos", {})
     ahora = datetime.now(timezone.utc)
@@ -1353,8 +1396,9 @@ def main():
         if es_segunda:
             segunda_pasada["revisados"] += 1
         progreso["ultima_url_revisada"] = url
+        fuente_texto = "articulo"
         if url in originales:
-            original = originales[url]
+            original, fuente_texto = originales[url]
         else:
             try:
                 original, detalle, imagen = obtener_texto_original(url)
@@ -1368,18 +1412,31 @@ def main():
                     imagenes_nuevas += 1
             except requests.HTTPError as error:
                 codigo = error.response.status_code if error.response is not None else "HTTP"
-                print(f"Fuente no disponible ({codigo}): {titulo}")
-                registrar_fallo(url, "http_fuente", f"HTTP {codigo}")
-                return "descartado", "http_fuente"
+                respaldo = descripcion_rss_valida(
+                    descripciones_rss.get(url), titulo) \
+                    if codigo in (401, 403, 429) else ""
+                if not respaldo:
+                    print(f"Fuente no disponible ({codigo}): {titulo}")
+                    registrar_fallo(url, "http_fuente", f"HTTP {codigo}")
+                    return "descartado", "http_fuente"
+                print(f"Artículo bloqueado ({codigo}); resumen "
+                      f"desde la descripción RSS leída: {titulo}")
+                original, fuente_texto = respaldo, "rss"
             except requests.RequestException as error:
                 print(f"No se pudo leer la fuente {titulo}: {str(error)[:160]}")
                 registrar_fallo(url, "error", type(error).__name__)
                 return "descartado", "error_fuente"
             if len(original) < MIN_TEXTO_ORIGINAL:
-                print(f"Sin texto original suficiente: {titulo} ({detalle})")
-                registrar_fallo(url, "sin_texto")
-                return "descartado", "sin_texto"
-            originales[url] = original
+                respaldo = descripcion_rss_valida(
+                    descripciones_rss.get(url), titulo)
+                if not respaldo:
+                    print(f"Sin texto original suficiente: {titulo} ({detalle})")
+                    registrar_fallo(url, "sin_texto")
+                    return "descartado", "sin_texto"
+                print(f"Poco texto en el artículo; resumen desde "
+                      f"la descripción RSS leída: {titulo}")
+                original, fuente_texto = respaldo, "rss"
+            originales[url] = (original, fuente_texto)
         resumen, motivo = "", ""
         try:
             for intento in range(2):
@@ -1412,7 +1469,8 @@ def main():
                             and motivo != "sin_respuesta" else "error")
             return "descartado", motivo or "validacion"
         registro.setdefault("resumenes", []).append(
-            {"enlace": url, "resumen_propio": resumen})
+            {"enlace": url, "resumen_propio": resumen,
+             "fuente_texto": fuente_texto})
         aprobados[url] = resumen
         fallos.pop(url, None)
         for otra in noticias:

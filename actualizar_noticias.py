@@ -269,6 +269,29 @@ def limpiar_resumen(entrada):
     return ""
 
 
+def tipo_contenido_noticia(enlace, titulo, es_fichajes=False):
+    """Tipo honesto de la tarjeta: un vídeo o un enlace indirecto
+    de Google News sin resolver no es «noticia» (2026-12-21: 2
+    /videos/ de AS/SPORT y 2 news.google.com entraban como
+    noticia, sin resumen posible, y el diagnóstico los mezclaba
+    con las piezas resumibles). El mercado manda si es fichajes.
+    """
+    enlace = (enlace or "").lower()
+    if es_fichajes:
+        return "mercado_fichajes"
+    if "news.google." in enlace:
+        return "enlace_indirecto"
+    if "youtube." in enlace or "youtu.be" in enlace or any(
+            x in enlace for x in ("/videos/", "/video/", "/watch/",
+                                  "/articles-video/")):
+        return "video"
+    if any(x in enlace for x in ("/galeria", "/fotos/", "/multimedia/",
+                                 "/fotorrelato", "/fotogaleria",
+                                 "/galerias/")):
+        return "galeria"
+    return "noticia"
+
+
 def clave_titulo(titulo):
     """Normaliza titulares para detectar duplicados entre medios."""
     import unicodedata
@@ -1325,7 +1348,14 @@ def titular_probablemente_ingles(titulo, enlace=""):
         "furious", "unhappy", "takeover", "feelings", "policy",
         "cost", "cut", "sure", "hijack", "more", "than",
         "transfer", "rumors", "rumours", "eye", "news",
-        "crash", "disaster", "boom", "all", "top", "plan"
+        "crash", "disaster", "boom", "all", "top", "plan",
+        # «Mourinho defends Vini Jr. benching...» (ESPN vía
+        # Google News sin resolver, 2026-12-21): defends/
+        # benching no sumaban y el titular en inglés entraba
+        # como noticia sin resumen ni imagen.
+        "defends", "defend", "defended", "benching", "benched",
+        "drops", "dropped", "starting", "lineup", "ruled",
+        "sidelined", "doubt", "boost", "blow", "setback"
     }
     espanol = {
         "el", "la", "los", "las", "del", "de", "en", "con", "para", "por",
@@ -2231,7 +2261,14 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
     # medios de la portada; beIN y ESPN Deportes entran en el
     # tope solo por sus tarjetas sin foto (las de NBA con foto de
     # ESPN Deportes no cuentan, como hasta ahora).
-    TOPES_HOST_BLOQUEADO = {"sport.es": 3, "dazn.com": 2,
+    # AS responde 403 al artículo y a la AMP (2026-12-21: 15 de
+    # los 32 pendientes eran AS, todos http_fuente 403): con foto
+    # del RSS no contaba para el tope de host bloqueado y ocupaba
+    # 25/100 huecos, la mayoría sin resumen posible. Tope de 6
+    # tarjetas AS sin resumen (las que ya lo traen no cuentan);
+    # si no hay candidatas suficientes, la pasada forzada las
+    # devuelve y la portada no queda corta.
+    TOPES_HOST_BLOQUEADO = {"as.com": 6, "sport.es": 3, "dazn.com": 2,
                             "www.espn.com": 3, "espn.com": 3,
                             "beinsports.com": 1,
                             "espndeportes.espn.com": 1,
@@ -2260,7 +2297,7 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
             # espn.com solo exacto: espndeportes.espn.com es la
             # fuente NBA en español y no debe heredar el tope.
             if host == bloqueado or (
-                    bloqueado in ("sport.es", "dazn.com",
+                    bloqueado in ("as.com", "sport.es", "dazn.com",
                                   "beinsports.com", "fcbayern.com",
                                   "forzafootball.com")
                     and host.endswith("." + bloqueado)):
@@ -2273,7 +2310,14 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
     # fotos se quedaba en 85/100 pese a la pasada de imágenes,
     # porque SPORT/DAZN responden 403 también a la AMP.
     def _cuenta_para_tope(noticia):
-        return not noticia.get("imagen")
+        # Sin foto cuenta como hasta ahora; AS/SPORT sin resumen
+        # también, aunque traigan foto del RSS: es su bloqueo
+        # 403 el que deja la tarjeta incompleta.
+        if not noticia.get("imagen"):
+            return True
+        if noticia.get("resumen_propio"):
+            return False
+        return _host_bloqueado(noticia) in ("as.com", "sport.es")
     # Las reservadas por cupo también cuentan para el tope: si no,
     # el cupo Premier metía 3 de espn.com y el relleno otras 3.
     for noticia in noticias:
@@ -2340,6 +2384,17 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
         1 for noticia in noticias
         if id(noticia) in seleccionadas
         and _es_no_resumible_sin_directo(noticia))
+    # Equilibrio editorial: un solo medio no debe pasar de 30
+    # del top-100 (Mundo Deportivo 38/100 el 2026-12-21, con
+    # AS otros 25: dos medios eran 63/100). Las reservadas por
+    # cupo cuentan; si no hay candidatas suficientes, la
+    # pasada forzada rellena con las apartadas en su orden.
+    TOPE_POR_MEDIO = 30
+    conteo_por_medio = {}
+    for noticia in noticias:
+        if id(noticia) in seleccionadas:
+            medio = str(noticia.get("medio", "")).strip().lower()
+            conteo_por_medio[medio] = conteo_por_medio.get(medio, 0) + 1
     # Directos caducados: un «en directo» de hace >3 h respecto a la
     # noticia más reciente ya no es directo (2026-12-19 22:34 UTC:
     # Ceuta-Eibar y Real Sociedad B-Córdoba, de las 17:24 y 19:31
@@ -2386,6 +2441,11 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
             if not forzar and _es_directo_caducado(noticia):
                 apartadas.append(noticia)
                 continue
+            medio = str(noticia.get("medio", "")).strip().lower()
+            if not forzar and conteo_por_medio.get(medio, 0) \
+                    >= TOPE_POR_MEDIO:
+                apartadas.append(noticia)
+                continue
             if host and _cuenta_para_tope(noticia):
                 conteo_bloqueados[host] = \
                     conteo_bloqueados.get(host, 0) + 1
@@ -2393,6 +2453,7 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
                 conteo_indirectos += 1
             if _es_no_resumible_sin_directo(noticia):
                 conteo_no_resumibles += 1
+            conteo_por_medio[medio] = conteo_por_medio.get(medio, 0) + 1
             seleccionadas.add(id(noticia))
         return apartadas
     # Relleno por frescura: con la caducidad de 48 h el pool
@@ -2631,8 +2692,20 @@ for candidata in ordenar_candidatas(candidatas):
         "fecha": fecha,
         "competicion": competicion_noticia,
         "deporte": deporte_noticia,
-        "tipo_contenido": "mercado_fichajes" if fuente["categoria"] == "fichajes" or clasificar(medio, titular, enlace_original, fuente["categoria"]) == "fichajes" else "noticia"
+        "tipo_contenido": tipo_contenido_noticia(
+            enlace_original, titular,
+            fuente["categoria"] == "fichajes"
+            or competicion_noticia == "fichajes")
     }
+    # Descripción del RSS ya leída, solo como material interno
+    # de respaldo para el generador cuando el artículo responde
+    # 403 (AS/SPORT): no se publica en noticias.json (se retira
+    # tras seleccionar el top y va a descripciones_rss.json,
+    # archivo de trabajo no versionado).
+    if not resumen_propio:
+        descripcion_rss = limpiar_resumen(entrada)
+        if len(descripcion_rss) >= 180:
+            noticia["_descripcion_rss"] = descripcion_rss
     imagen = extraer_imagen(entrada, url, enlace_original) or url_imagen_valida(
         imagenes_anteriores.get(enlace_original))
     if imagen:
@@ -2744,6 +2817,15 @@ if directos_duplicados_descartados:
           f"{directos_duplicados_descartados}")
 
 noticias = seleccionar_top_noticias(noticias)
+
+descripciones_rss = {}
+for noticia in noticias:
+    descripcion_rss = noticia.pop("_descripcion_rss", "")
+    if descripcion_rss and not noticia.get("resumen_propio") \
+            and noticia.get("enlace"):
+        descripciones_rss[noticia["enlace"]] = descripcion_rss
+with open("descripciones_rss.json", "w", encoding="utf-8") as archivo:
+    json.dump(descripciones_rss, archivo, ensure_ascii=False)
 
 # Cola editorial: prioriza actualidad y deja fuera lo que ya tiene resumen aprobado.
 pendientes_todas = [n for n in noticias if not n.get("resumen_propio")]
