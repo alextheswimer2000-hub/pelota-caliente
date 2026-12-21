@@ -124,7 +124,7 @@ class FabrizioTests(unittest.TestCase):
             noticias[0]["enlace"],
             # Post de Lamine/Raphinha (2026-12-20 07:53),
             # recogido en la tanda tras #261.
-            "https://www.instagram.com/p/DhLRWhrkZ7e/")
+            "https://www.instagram.com/p/DhMBehAkVEm/")
         self.assertGreaterEqual(datos["ultima_actualizacion"],
                                 noticias[0]["fecha"])
         enlaces = [n["enlace"] for n in noticias]

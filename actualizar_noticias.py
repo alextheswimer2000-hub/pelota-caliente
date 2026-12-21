@@ -747,9 +747,12 @@ def deduplicar_casi_identicas(noticias, umbral=0.75, horas=48):
         texto = unicodedata.normalize("NFKD", (titulo or "").lower())
         texto = "".join(c for c in texto
                         if not unicodedata.combining(c))
+        # Las cifras de 2+ dígitos se conservan: sin ellas la
+        # hazaña compartida («48 puntos») no se reconocía.
         return {_SINONIMOS.get(w[:6], w[:6])
                 for w in re.findall(r"[a-z0-9]+", texto)
-                if len(w) > 2 and w not in _TOKENS_RUIDO_TITULO}
+                if (len(w) > 2 or w.isdigit())
+                and w not in _TOKENS_RUIDO_TITULO}
     raices = [_raices(n.get("titulo")) for n in noticias]
     # Título + resumen propio ya guardado: la crónica con
     # marcador en el titular y la pieza de ángulo sin marcador
@@ -793,6 +796,20 @@ def deduplicar_casi_identicas(noticias, umbral=0.75, horas=48):
                  + (n.get("resumen_propio") or ""))
         if n.get("resumen_propio") else set()
         for n in noticias]
+
+    def _citas(titulo):
+        texto = unicodedata.normalize("NFKD", (titulo or "").lower())
+        texto = "".join(c for c in texto
+                        if not unicodedata.combining(c))
+        citas = set()
+        for trozo in re.findall(r'["“«]([^"”»]{4,})["”»]', texto):
+            palabras = tuple(
+                w for w in re.findall(r"[a-z0-9]+", trozo)
+                if len(w) > 2 and w not in _TOKENS_RUIDO_TITULO)
+            for k in range(len(palabras) - 1):
+                citas.add(palabras[k:k + 2])
+        return citas
+    citas = [_citas(n.get("titulo")) for n in noticias]
     def _mismo_hecho(i, j):
         a, b = raices[i], raices[j]
         if not a or not b:
@@ -813,8 +830,9 @@ def deduplicar_casi_identicas(noticias, umbral=0.75, horas=48):
                                      titulo_i0))
                       & set(re.findall(r"\b\d{1,3}\s*[-–]\s*\d{1,3}\b",
                                        titulo_j0)))
-        mismo_marcador = bool(marcadores) and \
-            len(compartidas - _GENERICAS) >= 1
+        mismo_marcador = bool(marcadores) and len(
+            {r for r in compartidas if not r.isdigit()}
+            - _GENERICAS) >= 1
         # Vía título+resumen (ver raices_completas): mismo
         # marcador o mismo evento en el texto completo, con
         # al menos dos nombres propios y seis raíces con
@@ -852,8 +870,15 @@ def deduplicar_casi_identicas(noticias, umbral=0.75, horas=48):
         # crónica AS del Milan-Como): la contención del
         # titular corto no llega a 0,5 porque cada medio suma
         # su ángulo, pero evento y protagonista coinciden.
+        # Las cifras del marcador no cuentan como raíces de
+        # contenido aquí: «Lleida gana 95-91 pero pierde a su
+        # base por lesión» es ángulo distinto de la crónica
+        # 95-91 y caía por 95+91+lesión.
+        _compartidas_texto = {r for r in compartidas
+                              if not r.isdigit()}
         evento_con_propio = bool(
-            len(compartidas) >= 3 and (compartidas & _EVENTO)
+            len(_compartidas_texto) >= 3
+            and (compartidas & _EVENTO)
             and len(propios[i] & propios[j]) >= 2)
         # Protagonista + evento compartidos aunque el titular
         # corto solo comparta esas dos raíces («Oficial:
@@ -887,6 +912,41 @@ def deduplicar_casi_identicas(noticias, umbral=0.75, horas=48):
             any(r.isdigit() and len(r) >= 2 for r in compartidas)
             and "puntos" in compartidas
             and (propios[i] & propios[j]))
+        # La misma hazaña/lesión con la cifra o el protagonista
+        # solo en el resumen ya guardado («Flagg mete 48
+        # puntazos» + «Flagg es el futuro», cuyo resumen trae
+        # los 48 ante Chicago; «Los Thunder de Aday Mara,
+        # gafados» + «La plaga de lesiones de los Thunder»,
+        # ambos por la rotura de cruzado de Ajay Mitchell,
+        # 2026-12-20 x2 en el top-100): texto completo con
+        # >=2 propios y >=6 raíces compartidas y la misma
+        # cifra de puntos o el mismo parte médico. Sin cifra
+        # ni parte compartidos no entra: dos ángulos distintos
+        # del mismo jugador se quedan.
+        estadistica_completa = bool(
+            raices_completas[i] and raices_completas[j]
+            and len(completas - _GENERICAS) >= 5
+            and len(propios_completos[i] & propios_completos[j]) >= 2
+            and ((any(r.isdigit() and len(r) >= 2
+                      for r in completas)
+                  and "puntos" in completas)
+                 or ({"ligame", "cruzad"} <= completas)
+                 or ({"lesion", "tempor"} <= completas
+                     and len(propios_completos[i]
+                             & propios_completos[j]) >= 3)))
+        # Misma declaración entrecomillada del mismo
+        # protagonista («Mourinho: Perdimos puntos por la
+        # mano negra» SPORT sin foto ni resumen + «Mourinho
+        # denuncia una mano negra» MD; «Sekulic: Atravesamos
+        # una situación complicada» MARCA + «Sekulic: Es una
+        # situación complicada» MD, 2026-12-20 x2 en el
+        # top-100): la cita literal compartida (2+ palabras)
+        # y el apellido en ambos titulares es la misma rueda
+        # de prensa. Citas distintas del mismo entrenador no
+        # comparten entrecomillado y se quedan.
+        cita_compartida = bool(
+            citas[i] & citas[j]
+            and (propios[i] & propios[j]))
         # Crónica de baloncesto del mismo partido sin marcador
         # en los dos titulares ni resumen previo en el ciclo
         # («100-81: Baskonia despierta... y hunde más al
@@ -911,6 +971,8 @@ def deduplicar_casi_identicas(noticias, umbral=0.75, horas=48):
         if not mismo_marcador and not mismo_hecho_completo \
                 and not evento_con_propio \
                 and not estadistica_compartida \
+                and not estadistica_completa \
+                and not cita_compartida \
                 and not cronica_baloncesto:
             if len(compartidas) < 3 or \
                     len(compartidas) / min(len(a), len(b)) < 0.5:
@@ -940,6 +1002,8 @@ def deduplicar_casi_identicas(noticias, umbral=0.75, horas=48):
                 and not mismo_hecho_completo \
                 and not evento_con_propio \
                 and not estadistica_compartida \
+                and not estadistica_completa \
+                and not cita_compartida \
                 and not cronica_baloncesto:
             return False
         if (a ^ b) & _ANGULO:

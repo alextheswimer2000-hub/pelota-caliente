@@ -184,6 +184,22 @@ def ventana_marcadores(matches, extra, ahora):
             fila["goles_local"] = m["goles_local"]
             fila["goles_visitante"] = m.get("goles_visitante")
             fila["estado"] = m.get("estado")
+    # Estado-fecha coherente: un partido programado cuya hora
+    # ya pasó hace más de 3 h y sin goles no es «PRÓXIMO» en
+    # marcadores (2026-12-20: 77 de Segunda/RFEF con la fuente
+    # española congelada al 18 y 4 de Premier TIMED de las
+    # 14:00 UTC seguían como por jugar de madrugada; la clase
+    # del defecto Eredivisie de 119 partidos). No se inventa
+    # el resultado: pasa a SIN_RESULTADO y la portada lo pinta
+    # «POR CONFIRMAR» hasta que la fuente traiga el marcador.
+    for fila in slim.values():
+        if str(fila.get("estado", "")).upper() in (
+                "SCHEDULED", "TIMED") \
+                and fila.get("goles_local") is None:
+            kickoff = _fecha_partido(fila)
+            if kickoff is not None and \
+                    kickoff < ahora - timedelta(hours=3):
+                fila["estado"] = "SIN_RESULTADO"
     return sorted(slim.values(), key=lambda x: x.get("fecha") or "")
 
 
@@ -367,6 +383,17 @@ def main():
         if kickoff >= now - timedelta(hours=36) and str(match.get("estado", "")).upper() not in excluded_statuses:
             upcoming.append(match)
     upcoming.sort(key=lambda item: item.get("fecha") or "")
+    # Misma coherencia estado-fecha que ventana_marcadores,
+    # sin mutar `matches` (datos_deportivos conserva el estado
+    # del proveedor): copia solo la fila afectada.
+    upcoming = [
+        {**m, "estado": "SIN_RESULTADO"}
+        if str(m.get("estado", "")).upper() in ("SCHEDULED", "TIMED")
+        and m.get("goles_local") is None
+        and datetime.fromisoformat(
+            str(m.get("fecha", "")).replace("Z", "+00:00"))
+        < now - timedelta(hours=3) else m
+        for m in upcoming]
     recent = [m for m in upcoming if str(m.get("fecha", "")) < now.isoformat()][-200:]
     future = [m for m in upcoming if str(m.get("fecha", "")) >= now.isoformat()][:500]
     upcoming_doc = {
