@@ -216,3 +216,66 @@ html{scroll-padding-top:136px}
 @media(prefers-reduced-motion:reduce){
  #portada-editorial .editorial-main img{transition:none}
 }
+
+/* BUSCADORES Y FILTROS MOVIL V119: controles tactiles claros y sin zoom involuntario. */
+@media(max-width:620px){
+ #ultimas .searchbar{
+  display:flex;gap:8px;min-height:54px;margin:12px 0 14px;
+  padding:6px 8px 6px 12px;border-radius:12px;
+  border-color:#3a4659;background:#0d131d
+ }
+ #ultimas .searchbar>span{flex:0 0 auto;font-size:23px}
+ #ultimas .searchbar input{
+  min-width:0;width:100%;min-height:42px;font-size:16px;
+  line-height:1.35;padding:7px 0
+ }
+ #ultimas .searchbar button{
+  flex:0 0 auto;min-width:66px;min-height:42px;
+  padding:8px 10px;border-radius:9px;font-size:10px
+ }
+ #busqueda-global{padding:15px;margin-bottom:22px}
+ #busqueda-global .global-search-heading{align-items:center;gap:8px;margin-bottom:13px}
+ #busqueda-global .global-search-heading h2{font-size:20px;line-height:1.2}
+ #busqueda-global .global-search-heading p{max-width:250px;line-height:1.45}
+ #busqueda-global .global-search-icon{width:40px;height:40px;flex:0 0 40px;font-size:27px}
+ #busqueda-global .global-search-input{
+  min-height:56px;gap:8px;padding:6px 8px 6px 11px;border-radius:11px
+ }
+ #busqueda-global .global-search-input input{
+  min-width:0;width:100%;min-height:42px;padding:7px 0;
+  font-size:16px;line-height:1.35
+ }
+ #busqueda-global .global-search-input button{
+  flex:0 0 auto;min-width:66px;min-height:42px;
+  padding:8px 9px;border-radius:9px;font-size:10px
+ }
+ #busqueda-global .global-search-filters{
+  display:flex;flex-wrap:nowrap;gap:7px;margin:12px -1px 5px;
+  padding:2px 1px 7px;overflow-x:auto;overflow-y:hidden;
+  overscroll-behavior-x:contain;scrollbar-width:thin;
+  -webkit-overflow-scrolling:touch
+ }
+ #busqueda-global .global-search-filter{
+  flex:0 0 auto;min-height:40px;padding:9px 13px;
+  white-space:nowrap;font-size:10px
+ }
+ #busqueda-global .global-search-status{
+  min-height:28px;margin:8px 2px 10px;font-size:11px;line-height:1.5
+ }
+ #busqueda-global .global-result-list{grid-template-columns:minmax(0,1fr)}
+ #busqueda-global .global-result{min-height:64px;padding:12px}
+ #busqueda-global .global-result-copy strong{font-size:12px;line-height:1.4}
+ #busqueda-global .global-result-link{padding:8px 0 8px 6px}
+ #ultimas .searchbar:focus-within,
+ #busqueda-global .global-search-input:focus-within{
+  border-color:#e8b65b;box-shadow:0 0 0 3px #e8b65b20
+ }
+}
+@media(max-width:360px){
+ #ultimas .searchbar,#busqueda-global .global-search-input{gap:6px;padding-left:9px}
+ #ultimas .searchbar button,#busqueda-global .global-search-input button{min-width:58px;padding-left:7px;padding-right:7px}
+ #busqueda-global .global-search-filter{padding-left:11px;padding-right:11px}
+}
+@media(prefers-reduced-motion:reduce){
+ #busqueda-global .global-search-filter{transition:none}
+}
