@@ -1,48 +1,51 @@
 {
-  "ultima_actualizacion": "2026-12-21T23:05:29.462192+00:00",
+  "ultima_actualizacion": "2026-12-21T23:42:16.951255+00:00",
   "total_noticias": 100,
-  "total_con_resumen_propio": 67,
-  "pendientes_de_resumen": 33,
-  "pendientes_resumibles_auto": 26,
+  "total_con_resumen_propio": 73,
+  "pendientes_de_resumen": 27,
+  "pendientes_resumibles_auto": 18,
   "diagnostico_resumenes": {
-    "actualizado": "2026-12-21T23:05:57.930143+00:00",
+    "actualizado": "2026-12-21T23:43:15.585830+00:00",
     "total": 100,
-    "con_resumen_propio": 67,
-    "pendientes_total": 33,
-    "pendientes_resumibles": 26,
+    "con_resumen_propio": 73,
+    "pendientes_total": 27,
+    "pendientes_resumibles": 18,
     "no_resumibles_auto": {
-      "directo_en_vivo": 3,
+      "directo_en_vivo": 4,
+      "video_o_galeria": 2,
       "enlace_indirecto": 2,
-      "video_o_galeria": 2
+      "pagina_de_datos": 1
     },
-    "no_resumibles_total": 7,
-    "cobertura_sobre_resumibles_pct": 72.0,
+    "no_resumibles_total": 9,
+    "cobertura_sobre_resumibles_pct": 80.2,
     "ultima_ejecucion": {
-      "fecha": "2026-12-21T23:05:57.923509+00:00",
-      "revisados": 16,
+      "fecha": "2026-12-21T23:43:15.579046+00:00",
+      "revisados": 29,
       "generados": 10,
       "descartes": {
-        "sin_texto": 2,
-        "http_fuente": 3
+        "http_fuente": 5,
+        "sin_texto": 1,
+        "copia_literal": 4,
+        "cifras_sin_respaldo": 1
       },
       "en_espera_omitidos": 5,
       "segunda_pasada": {
-        "revisados": 0,
-        "generados": 0
+        "revisados": 6,
+        "generados": 1
       },
-      "aplazados_segunda_pasada": 1,
+      "aplazados_segunda_pasada": 2,
       "reintentos_espera": {
         "revisados": 0,
         "generados": 0
       },
-      "imagenes_nuevas": 3,
+      "imagenes_nuevas": 2,
       "imagenes_revisadas": 4
     },
     "baloncesto_por_competicion": {
       "nba": {
         "total": 12,
         "con_resumen_propio": 10,
-        "con_imagen": 11,
+        "con_imagen": 12,
         "enlace_indirecto": 0
       },
       "acb": {
@@ -58,7 +61,7 @@
         "enlace_indirecto": 0
       },
       "baloncesto": {
-        "total": 1,
+        "total": 0,
         "con_resumen_propio": 0,
         "con_imagen": 0,
         "enlace_indirecto": 0
@@ -66,14 +69,14 @@
     }
   },
   "diagnostico_imagenes": {
-    "actualizado": "2026-12-21T23:05:57.930237+00:00",
+    "actualizado": "2026-12-21T23:43:15.585904+00:00",
     "total": 100,
-    "con_imagen": 92,
-    "sin_imagen": 8
+    "con_imagen": 93,
+    "sin_imagen": 7
   },
-  "duplicados_descartados": 20,
-  "directos_duplicados_descartados": 5,
-  "casi_identicas_descartadas": 33,
+  "duplicados_descartados": 21,
+  "directos_duplicados_descartados": 4,
+  "casi_identicas_descartadas": 35,
   "sin_fecha_descartadas": 0,
   "caducadas_48h_descartadas": 436,
   "fuentes": [
@@ -119,12 +122,12 @@
     },
     {
       "medio": "Champions League · Actualidad internacional",
-      "noticias": 12,
+      "noticias": 11,
       "estado": "Correcto"
     },
     {
       "medio": "Europa League · Actualidad internacional",
-      "noticias": 17,
+      "noticias": 18,
       "estado": "Correcto"
     },
     {
@@ -144,12 +147,12 @@
     },
     {
       "medio": "Bundesliga · Actualidad internacional",
-      "noticias": 20,
+      "noticias": 21,
       "estado": "Correcto"
     },
     {
       "medio": "Ligue 1 · Actualidad internacional",
-      "noticias": 20,
+      "noticias": 21,
       "estado": "Correcto"
     },
     {
@@ -159,7 +162,7 @@
     },
     {
       "medio": "MLS · Actualidad internacional",
-      "noticias": 19,
+      "noticias": 20,
       "estado": "Correcto"
     },
     {
@@ -174,7 +177,7 @@
     },
     {
       "medio": "ESPN · Fútbol",
-      "noticias": 7,
+      "noticias": 6,
       "estado": "Correcto"
     },
     {
@@ -204,7 +207,7 @@
     },
     {
       "medio": "ACB · Liga Endesa",
-      "noticias": 10,
+      "noticias": 9,
       "estado": "Correcto"
     },
     {
@@ -244,7 +247,7 @@
     },
     {
       "medio": "ESPN Deportes",
-      "noticias": 21,
+      "noticias": 20,
       "estado": "Correcto"
     },
     {
@@ -623,18 +626,6 @@
     }
   ],
   "enlaces_resueltos_google": {
-    "95c8274c0f4ad054": "https://espndeportes.espn.com/basquetbol/nba/juego/_/juegoId/401910117/wizards-celtics",
-    "2dbc31d480c9ce91": "https://www.mundodeportivo.com/baloncesto/euroliga/20261214/1004263116/euroliga-aprueba-ampliacion-24-equipos-regresar-israel-partir-enero.html",
-    "f474b57aa05e0995": "https://www.vietnam.vn/es/lazio-thang-frosinone-6-2-noi-rong-cach-biet-voi-inter-tren-dinh-serie-a",
-    "3ee7dbceec7f9bc8": "https://www.flashscore.es/noticias/futbol-bundesliga-kompany-se-defiende-no-soy-perfecto/tjOyRBYO/",
-    "575eab931df1e0a1": "https://www.sport.es/es/noticias/futbol/rutina-antoine-griezmann-35-anos-137679347",
-    "97dcdb8dfa00c806": "https://www.sport.es/es/videos/deportes/20261220/cinco-titulares-tarde-20-diciembre/137691251.shtml",
-    "dd945fadf5aa22e0": "https://www.sport.es/es/videos/premier-league/20261220/maresca-feliz-escolta-navidad-habria/137690575.shtml",
-    "c2b166cc8e1e3c84": "https://www.sport.es/es/noticias/barca/poyet-alucina-transformacion-araujo-lejos-137684289",
-    "f5289924dde23ccc": "https://www.mundodeportivo.com/baloncesto/acb/20261216/1004263939/escolta-serbio-nemanja-nedovic-vuelve-unicaja-ocho-anos-medio.html",
-    "426394d1c1334ba4": "https://www.marca.com/baloncesto/acb/2026/12/16/unicaja-recupera-leyenda-nedovic.html",
-    "ba793c0c21734046": "https://espndeportes.espn.com/basquetbol/nba/juego/_/juegoId/401910123/spurs-raptors",
-    "05adf34e53d9cc88": "https://www.mundodeportivo.com/baloncesto/euroliga/20261216/1004263897/arrebato-bartzokas-sobre-vezenkov-inaceptable-selecciones-nacionales-jueguen-dia-siguiente-partido-euroliga.html",
     "e2a600c3f54031b6": "https://www.marca.com/baloncesto/euroliga/2026/12/16/baskonia-barcelona-horario-ver-hoy-tv-canal-partido-euroliga.html",
     "76851c02b67c776d": "https://espndeportes.espn.com/basquetbol/nba/juego/_/juegoId/401910118/clippers-hornets",
     "920bf8adf8e55562": "https://www.pagina12.com.ar/2026/12/18/serie-a-de-italia-lautaro-asistio-para-la-goleada-de-inter-a-lecce/",
@@ -1122,12 +1113,77 @@
     "17d27c615247263c": "https://www.sport.es/es/noticias/espanyol/edu-exposito-operado-exito-137731708",
     "ea2aa840e173093f": "https://www.sport.es/es/noticias/portada-sport/portada-sport-hoy-martes-22-137731636",
     "c6d7860fc77ae3a9": "https://www.sport.es/es/noticias/laliga/suerte-sonrie-nico-williams-epica-137729451",
-    "7b7a2158ec012139": "https://www.sport.es/es/videos/la-posesion/20261221/gran-generacion-blaugrana-hansi-flick/137729430.shtml"
+    "7b7a2158ec012139": "https://www.sport.es/es/videos/la-posesion/20261221/gran-generacion-blaugrana-hansi-flick/137729430.shtml",
+    "13c795a33e78f744": "https://www.marca.com/baloncesto/nba/timberwolves-suns/2026/12/22/02_0202_20261222_7426_7427-directo.html",
+    "346e08b4f015821d": "https://www.espn.com/nba/story/_/id/50849289/lakers-mount-legal-challenge-amid-rsn-possible-closure",
+    "35c50de394d5b18b": "https://www.mundodeportivo.com/baloncesto/acb/20261220/1004265256/jassel-perez-da-victoria-fiatc-girona-triple-tapon-final-claves.html",
+    "349f2ede17d1e9b7": "https://as.com/baloncesto/acb/el-monbus-obradoiro-se-lleva-un-derbi-electrico-f202612-n/",
+    "15c25fe63ba66e08": "https://www.marca.com/baloncesto/acb/2026/12/20/monbus-obradoiro-pletorico-lleva-primer-derbi-corunes-historia-acb.html",
+    "35858e560ab27aba": "https://www.mundodeportivo.com/baloncesto/nba/20261220/1004265166/nba-impone-severo-castigo-milwaukee-bucks-saltarse-normas.html",
+    "fce2ac83d50ea327": "https://onefootball.com/es/video/ligue-1-le-premier-bilan-de-la-saison-44005332",
+    "ecf5bab0b458097d": "https://www.tufutbolero.com/novedades/ethan-mbappe-vuelve-a-la-convocatoria-del-lille-tras-su-sanc-8e881b",
+    "6145a21b916789ff": "https://www.flashscore.es/noticias/el-leipzig-aprieta-la-bundesliga-ante-un-dortmund-que-acaba-con-nueve-2-0/QXAIHNpL/",
+    "e6f2732bc5607725": "https://www.sport.es/es/videos/futbol/20261221/predictor-opta-premier-league-destronar/137729325.shtml",
+    "84ce3f2ed2ec1063": "https://www.sport.es/es/noticias/real-madrid/verdades-incomodas-batalla-diomande-vinicius-137709177",
+    "3379800a70a650ae": "https://www.dazn.com/es-ES/news/futbol/barcelona-vs-real-sociedad-horario-donde-ver-hoy-tv-online-partido-laliga-2026-2027/1uuhgd3km536x1kbq2sqtc1w0v"
   },
   "intentos_resolucion_google": {
     "bf67a4bcaaba59f6": "2026-12-20T00:02:17.917900+00:00"
   },
   "noticias": [
+    {
+      "titulo": "Timberwolves - Suns en directo | Última hora de NBA en vivo hoy",
+      "medio": "MARCA",
+      "enlace": "https://www.marca.com/baloncesto/nba/timberwolves-suns/2026/12/22/02_0202_20261222_7426_7427-directo.html",
+      "fecha": "2026-12-21T23:30:00+00:00",
+      "competicion": "nba",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "imagen": "https://objetos.estaticos-marca.com/assets/amp/AMP-DIRECTO-baloncesto-es.png"
+    },
+    {
+      "titulo": "2-1: El Betis firma en San Mamés una derrota inédita en su historia",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/betis/20261222/1004265838/betis-firma-san-mames-derrota-inedita-historia.html",
+      "fecha": "2026-12-21T23:12:32+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/22/6b29b23da0ee2.jpeg",
+      "resumen_propio": "El Betis sufrió una derrota histórica en San Mamés al perder un partido que ganaba al descanso y tenía ventaja numérica, remontando el Athletic Club."
+    },
+    {
+      "titulo": "Ligue 1 - Le premier bilan de la saison",
+      "medio": "OneFootball",
+      "enlace": "https://onefootball.com/es/video/ligue-1-le-premier-bilan-de-la-saison-44005332",
+      "fecha": "2026-12-21T23:10:34+00:00",
+      "competicion": "ligue1",
+      "deporte": "futbol",
+      "tipo_contenido": "video",
+      "imagen": "https://photobooth-api.onefootball.com/api/screenshot/%2Fv2%2Fphotobooth%2Fcms%2Fes%2F44005332%3Fdate=2026-12-21"
+    },
+    {
+      "titulo": "Quiénes son los posibles rivales de los cinco grandes en el debut en la Copa Argentina",
+      "medio": "Olé",
+      "enlace": "https://www.ole.com.ar/futbol-primera/copaargentina-boca-river-independiente-racing-sanlorenzo-huracan-posibles-rivales-grandes-sorteo-federala-ascenso_0_L2cIsMkDgF.html",
+      "fecha": "2026-12-21T23:03:12+00:00",
+      "competicion": "argentina",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.ole.com.ar/images/2024/12/11/QrjpH9-yu_1200x630__1.jpg",
+      "resumen_propio": "El sorteo de la Copa Argentina emparejará a los cinco grandes con clubes del Interior, entre ellos San Martín de Formosa, Gimnasia de Chivilcoy y Alvarado."
+    },
+    {
+      "titulo": "El video de la intimidad de la despedida de Tevez, con Riquelme y Messi como protagonistas",
+      "medio": "Olé",
+      "enlace": "https://www.ole.com.ar/boca-juniors/video-boca-intimidad-despedida-carlos-tevez-bombonera-juan-roman-riquelme_0_ysPMZg1CUV.html",
+      "fecha": "2026-12-21T23:01:27+00:00",
+      "competicion": "argentina",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.ole.com.ar/images/2026/12/21/I4sgP0-su_1200x630__1.jpg",
+      "resumen_propio": "Boca publicó un video con imágenes inéditas del vestuario en la despedida de Tevez, donde Riquelme recibió el reconocimiento de figuras como Messi, Buffon y Ferdinand."
+    },
     {
       "titulo": "Bartra: \"No nos podemos permitir esta segunda parte\"",
       "medio": "Mundo Deportivo",
@@ -1138,6 +1194,17 @@
       "tipo_contenido": "noticia",
       "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/10/31/6ae63e13c8938.jpeg",
       "resumen_propio": "Marc Bartra lamentó la derrota en San Mamés y criticó la falta de personalidad del Betis tras perder la ventaja y la superioridad numérica. El central advirtió que \"no nos podemos permitir esta segunda parte\"."
+    },
+    {
+      "titulo": "Universidad Católica de Chile contrató a otro entrenador argentino",
+      "medio": "Olé",
+      "enlace": "https://www.ole.com.ar/futbol-internacional/america/universidad-catolica-chile-nuevo-entrenador-argentino-cristian-pellerano-desafios-sucesor-daniel-garnero_0_1eQY15J8iL.html",
+      "fecha": "2026-12-21T22:55:15+00:00",
+      "competicion": "internacional",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.ole.com.ar/images/2026/12/21/3xIvx9Okd_1200x630__1.jpg",
+      "resumen_propio": "Universidad Católica de Chile ha contratado al argentino Cristian Pellerano como nuevo entrenador hasta el 2026, tras la salida de Daniel Garnero. El técnico, que dirigía a Atlanta en Argentina, llegará acompañado de su cuerpo técnico y asume el reto de rearmar el equipo y luchar por el título."
     },
     {
       "titulo": "Terzic: \"Hemos sido imparables\"",
@@ -1241,7 +1308,7 @@
       "competicion": "internacional",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "imagen": "https://img.asmedia.epimg.net/resizer/v2/AHLGKSOIQ5PX3EK2OEYYAGIT3A.jpg?auth=a7fc8ade786d49c9d22a552bab27839e59ac93aecd7e8325394933d199d2dc79",
+      "imagen": "https://vdmedia.as.com/mcv/diarioas/multimedia/20261221/1252060_215834_still.0000001.jpg",
       "resumen_propio": "El Aston Villa venció 0-2 al Chelsea en Stamford Bridge con un doblete de Alysson, lo que deja al equipo de Xabi Alonso en décima posición."
     },
     {
@@ -1283,7 +1350,7 @@
       "competicion": "argentina",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/12/13/QgmxGnYpd_1200x630__1.jpg",
+      "imagen": "https://www.ole.com.ar/images/2026/12/21/zvP094iwO_1200x630__1.jpg",
       "resumen_propio": "Thiago Almada calificó como \"buena\" la foto de niño con el escudo de River que publicó el club, asegurando que se trata de una imagen antigua de un acto en el jardín."
     },
     {
@@ -1294,20 +1361,22 @@
       "competicion": "argentina",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2022/10/18/751rggy5y_1200x630__1.jpg"
+      "imagen": "https://www.ole.com.ar/images/2022/10/18/751rggy5y_1200x630__1.jpg",
+      "resumen_propio": "FIFA sanciona a San Lorenzo con una nueva inhibición por la deuda de 200.000 dólares con Cristian Zapata, incumpliendo un plan de pagos."
     },
     {
-      "titulo": "El Athletic remonta con diez y resiste con nueve",
+      "titulo": "El Athletic remonta con diez y resiste con nueve ante un Betis venido a menos",
       "medio": "Mundo Deportivo",
       "enlace": "https://www.mundodeportivo.com/futbol/athletic-bilbao/20261221/1004265802/cronica-athletic-betis.html",
       "fecha": "2026-12-21T22:16:21+00:00",
       "competicion": "laliga",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/21/6b2999b21c3cd.jpeg"
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/21/6b2999b21c3cd.jpeg",
+      "resumen_propio": "El Athletic remontó con diez jugadores tras los goles de Robert Navarro y Nico Williams, pero tuvo que sostener el resultado con nueve tras la lesión de Beñat Prados."
     },
     {
-      "titulo": "Un Athletic es indestructible",
+      "titulo": "Un Athletic indestructible",
       "medio": "AS",
       "enlace": "https://as.com/futbol/el-athletic-es-indestructible-f202612-n/",
       "fecha": "2026-12-21T22:08:51+00:00",
@@ -1325,7 +1394,8 @@
       "competicion": "premier",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/21/6b29a1a39c41d.jpeg"
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/21/6b29a1a39c41d.jpeg",
+      "resumen_propio": "El Aston Villa venció al Chelsea en Stamford Bridge gracias a un doblete de Alysson, pese a jugar con un hombre menos tras la expulsión de Joao Gomes."
     },
     {
       "titulo": "A Xabi Alonso le sale todo mal",
@@ -1333,15 +1403,6 @@
       "enlace": "https://www.sport.es/es/noticias/premier-league/xabi-alonso-le-sale-mal-137730761",
       "fecha": "2026-12-21T22:06:46+00:00",
       "competicion": "premier",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia"
-    },
-    {
-      "titulo": "La suerte sonríe a Nico Williams en la épica de San Mamés",
-      "medio": "SPORT",
-      "enlace": "https://www.sport.es/es/noticias/laliga/suerte-sonrie-nico-williams-epica-137729451",
-      "fecha": "2026-12-21T22:02:55+00:00",
-      "competicion": "laliga",
       "deporte": "futbol",
       "tipo_contenido": "noticia"
     },
@@ -1389,15 +1450,13 @@
       "resumen_propio": "El delantero Roberto López marcó dos goles y una asistencia para liderar la remontada del Eldense ante el Celta Fortuna, cerrando el 2026 con una victoria que deja al equipo de Leo Messi a siete puntos de la zona de descenso."
     },
     {
-      "titulo": "Los ex River que festejaron los títulos ganados",
-      "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/river-plate/river-ex-saludos-comentarios-campeon-titulos-juanfer-enzo-fernandez_0_zLqz9qC5bQ.html",
-      "fecha": "2026-12-21T21:52:47+00:00",
-      "competicion": "argentina",
+      "titulo": "Javi Casquero se moja en La Posesión: \"Rodri es más completo que Busquets\"",
+      "medio": "SPORT",
+      "enlace": "https://www.sport.es/es/noticias/barca/javi-casquero-moja-posesion-rodri-137726014",
+      "fecha": "2026-12-21T21:52:03+00:00",
+      "competicion": "laliga",
       "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/12/21/D1GkYbFLU_1200x630__1.jpg",
-      "resumen_propio": "Enzo Fernández y su novia, Valentina Cervantes, mostraron su felicidad por los títulos de River en redes sociales, al igual que Juan Fernando Quintero, Miguel Borja, Teo Gutiérrez y Ramiro Funes Mori."
+      "tipo_contenido": "noticia"
     },
     {
       "titulo": "Celta Fortuna - Eldense, en directo | LaLiga Hypermotion de fútbol: Segunda división",
@@ -1408,28 +1467,6 @@
       "deporte": "futbol",
       "tipo_contenido": "noticia",
       "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/19/6b25c1623a73b.jpeg"
-    },
-    {
-      "titulo": "Unión busca vender a Junior Marabel: el goleador vuelve tras brillar en Sarmiento y sueña con la Paraguay de Alfaro",
-      "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/futbol-primera/juniormarabel-union-sarmientodejunin-gustavoalfaro-diegodabove-tatengue_0_w2zUOzfYNN.html",
-      "fecha": "2026-12-21T21:47:57+00:00",
-      "competicion": "argentina",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/02/08/wX9dnHCcF_1200x630__1.jpg",
-      "resumen_propio": "El Tatengue acelera la venta de Junior Marabel, que regresa el 2 de enero tras no ejecutar la opción de compra de Sarmiento, para aliviar las finanzas."
-    },
-    {
-      "titulo": "Una gran noticia para Insua en San Lorenzo: Gastón Hernández tiene el alta y será uno más en el comienzo de la pretemporada",
-      "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/san-lorenzo/san-lorenzo-gaston-hernandez-lesion-recuperacion-refuerzo-insua_0_yEWi2YsAM8.html",
-      "fecha": "2026-12-21T21:40:35+00:00",
-      "competicion": "argentina",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/12/21/HKxRVoZ5v_1200x630__1.jpg",
-      "resumen_propio": "El defensor Gastón Hernández, dado de alta tras una lesión en marzo, será un refuerzo clave para San Lorenzo debido a la escasez de opciones en la defensa y las dificultades económicas del club."
     },
     {
       "titulo": "Un dato demoledor de Tavares: +1.786",
@@ -1461,15 +1498,6 @@
       "deporte": "futbol",
       "tipo_contenido": "noticia",
       "imagen": "https://www.eluniverso.com/resizer/v2/F2HLVSMIV5FFLHMFLHPYQLXXLU.jpg?auth=a2f21deb5f5346c9317944e0164e52e8c9a6ba72ba832d47e4acb6425c4dc145&width=544&height=408&quality=75&smart=true"
-    },
-    {
-      "titulo": "Sekulic, antes de la 'final' que afronta con el Barça ante el Asvel: \"Toca centrarnos en lo que podemos controlar\"",
-      "medio": "SPORT",
-      "enlace": "https://www.sport.es/es/noticias/barca/baloncesto/sekulic-final-afronta-barca-asvel-137730236",
-      "fecha": "2026-12-21T21:04:07+00:00",
-      "competicion": "baloncesto",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia"
     },
     {
       "titulo": "Programación DAZN España: Guía de TV y qué ver hoy",
@@ -1569,10 +1597,19 @@
     {
       "titulo": "Barcelona vs Real Sociedad: horario y dónde ver hoy por TV y online el partido de LaLiga 2026/27",
       "medio": "DAZN",
-      "enlace": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOY2ZMSFBSSjQzREVRX1lxdlR0MndQd0pQTU9EQzZzS3J4T0VteE93YTd0TUpmTlRISmhEYVdIa3JFbWV1aHhhSFV0bGgtU0RNNVlpdGxWOTJKSDhGRWhpcnh0VktHekYzdmU0QW9jWWVidi1SSG5VUjdUeGhkWk9oQ0cwSkdBbGxEQWlLdWZYZGhyOFVDR3dqa0VDMlAxV3hiSnhNdmhfMFZrOUVyb2xjNmdTd3FvalJrR1VUWTJSQkEyVWhDNjlOQmwxZFRsZVdYUC12a0hQVHhPT0lPLU1FY0tHYw?oc=5",
+      "enlace": "https://www.dazn.com/es-ES/news/futbol/barcelona-vs-real-sociedad-horario-donde-ver-hoy-tv-online-partido-laliga-2026-2027/1uuhgd3km536x1kbq2sqtc1w0v",
       "fecha": "2026-12-21T19:38:37+00:00",
       "competicion": "laliga",
       "deporte": "futbol",
+      "tipo_contenido": "noticia"
+    },
+    {
+      "titulo": "Box Score Western Michigan vs. Texas State (21 de Dic., 2026)",
+      "medio": "ESPN Deportes",
+      "enlace": "https://news.google.com/rss/articles/CBMihwFBVV95cUxObVFOeUN6LS1HeVBDc1NNRHM3ekJVNy0tVmdMMkJYX2FHQy1tRXNXVndKRXRva09JYjFRT3M4YzhVanYyenNjYVY0YUpfVjBFa0xZY0ZLd2o4alpZUENxOEotS2s2MjNsMlBlOEZpX1ZIV0pQRTNPaEhXeDdDXzFuSVRaZUs4TTA?oc=5",
+      "fecha": "2026-12-21T19:35:18+00:00",
+      "competicion": "deportes",
+      "deporte": "deportes",
       "tipo_contenido": "enlace_indirecto"
     },
     {
@@ -1627,7 +1664,8 @@
       "competicion": "general",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/18/6b25463333240.jpeg"
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/18/6b25463333240.jpeg",
+      "resumen_propio": "La Real Federación Española de Fútbol ha publicado los horarios de los octavos de la Copa del Rey, que se disputarán del martes 5 al jueves 7 de enero. El partido entre el Rayo Majadahonda y el Atlético de Madrid será el único del martes 5 a las 21.00 horas."
     },
     {
       "titulo": "Athletic Club - Real Betis, en directo: LaLiga EA Sports de fútbol | Primera división",
@@ -1689,7 +1727,8 @@
       "competicion": "general",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "imagen": "https://img.asmedia.epimg.net/resizer/v2/AANWH3V42BHGDOD7CK4V4UZUTI.webp?auth=3a55fca9ebf82ccb9459e8d696dc3fae25b63d5d67c994e30ad2ea2d30495655"
+      "imagen": "https://img.asmedia.epimg.net/resizer/v2/AANWH3V42BHGDOD7CK4V4UZUTI.webp?auth=3a55fca9ebf82ccb9459e8d696dc3fae25b63d5d67c994e30ad2ea2d30495655",
+      "resumen_propio": "El Rayo Majadahonda-Atlético se jugará el martes 5 de enero, mientras que el Europa-Real Madrid y el Sporting-Barça se disputarán el miércoles y el jueves, respectivamente."
     },
     {
       "titulo": "Las cuatro horas por carretera que forjaron una portería a cero",
@@ -1733,17 +1772,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/21/6b296f76e8c6e.jpeg",
       "resumen_propio": "Adrià Pedrosa marcó el 2-1 en la remontada del Rayo ante el Málaga y cierra el parón con 12 titularidades y dos goles en la Liga."
-    },
-    {
-      "titulo": "No pasaba hace 90 años y lo que sucedió entonces hace temblar al Manchester United",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/premier-league/20261221/1004265758/no-pasaba-90-anos-sucedio-temblar-manchester-united.html",
-      "fecha": "2026-12-21T18:09:26+00:00",
-      "competicion": "premier",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2026/12/14/6b1fcca5efc3d.r_d.1399-892-0.jpeg",
-      "resumen_propio": "El Manchester United llega al Boxing Day como colista de la Premier League por primera vez desde 1936, una situación que no ocurría hace 90 años y que, tras la derrota ante el Arsenal, preocupa a Mauricio Pochettino."
     },
     {
       "titulo": "Indies Rojiblancos o como convertir la Sala Sol “en un pequeño Calderón”",
@@ -1819,6 +1847,17 @@
       "tipo_contenido": "noticia",
       "imagen": "https://img.asmedia.epimg.net/resizer/v2/C7OXBMUIQRNIFLHL3VM4BHLIHE.jpg?auth=5168fd6f796addb6c2c5744ef0ee8480daa3f1df20bbfae4ff0591a1f1184b3d",
       "resumen_propio": "El Consejo de Ministros no ha aprobado la entrada de Pithwise en el Valencia CF, por lo que Braulio Vázquez no contará con los 100 millones prometidos y operará con el margen de Fair Play que tenía al llegar."
+    },
+    {
+      "titulo": "El Barça y Bartomeu, imputados por delito fiscal",
+      "medio": "AS",
+      "enlace": "https://as.com/futbol/el-barca-y-bartomeu-imputados-por-delito-fiscal-f202612-n/",
+      "fecha": "2026-12-21T15:27:49+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://img.asmedia.epimg.net/resizer/v2/EJ5SHTFX6NLQDGXFMQK7B2CD7M.jpg?auth=37d41f58a4bc2cc857f3c137401d70500e0c8c91348451a01cc9f1af2c760fa1",
+      "resumen_propio": "El Ministerio Público imputa a la anterior directiva del Barça y a varios representantes por no haber tributado comisiones de 2,7 millones de euros entre 2020 y 2021, según recoge El Mundo."
     },
     {
       "titulo": "Hezonja revive sus fantasmas en la NBA",
@@ -1907,16 +1946,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://acbcom-assets-prod.s3.amazonaws.com/mediacenter/958262-148947.jpeg",
       "resumen_propio": "El pívot del Río Breogán, Danko Branković, sufre una fractura en la mano derecha tras un choque en el partido ante Hiopos Lleida, lo que le obligará a estar baja unas seis semanas."
-    },
-    {
-      "titulo": "El United es último de la Premier League",
-      "medio": "OneFootball",
-      "enlace": "https://onefootball.com/es/video/el-united-es-ultimo-de-la-premier-league-44001820",
-      "fecha": "2026-12-21T12:01:18+00:00",
-      "competicion": "premier",
-      "deporte": "futbol",
-      "tipo_contenido": "video",
-      "imagen": "https://photobooth-api.onefootball.com/api/screenshot/%2Fv2%2Fphotobooth%2Fcms%2Fes%2F44001820%3Fdate=2026-12-21"
     },
     {
       "titulo": "Tavares bate a Sabonis y a Carroll con su gran noche en Zaragoza",
@@ -2082,15 +2111,6 @@
       "imagen": "http://s.espncdn.com/stitcher/sports/basketball/nba/events/401910157.png?templateId=espn.com.share.1"
     },
     {
-      "titulo": "Relato Suns 105-96 Grizzlies (20 de Dic., 2026)",
-      "medio": "ESPN Deportes",
-      "enlace": "https://espndeportes.espn.com/basquetbol/nba/jugadas/_/juegoId/401910151",
-      "fecha": "2026-12-21T01:30:47+00:00",
-      "competicion": "nba",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia"
-    },
-    {
       "titulo": "NK Celje - NEC Convocatoria & Alineación: Europa League Fútbol",
       "medio": "Eurosport",
       "enlace": "https://www.eurosport.es/futbol/europa-league/2026-2027/nk-celje-nec_mtc21878890/live-lineup.shtml",
@@ -2110,16 +2130,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://livesport-ott-images.ssl.cdn.cra.cz/r1200xfq60/fe56016c-95c9-4d0e-b095-a2c15a251cfe.jpeg",
       "resumen_propio": "El RB Leipzig venció por 2-0 al Borussia Dortmund, que jugó con nueve hombres, y se situó a seis puntos del líder tras la derrota del conjunto de Mönchengladbach."
-    },
-    {
-      "titulo": "Mayweather apuesta un millón de dólares contra Jake Paul",
-      "medio": "ESPN Deportes",
-      "enlace": "https://espndeportes.espn.com/boxeo/nota/_/id/17661824/mayweather-apuesta-millon-contra-jake-paul",
-      "fecha": "2026-12-20T16:25:00+00:00",
-      "competicion": "deportes",
-      "deporte": "boxeo",
-      "tipo_contenido": "noticia",
-      "imagen": "https://a.espncdn.com/combiner/i?img=%2Fphoto%2F2026%2F1220%2Fr1762365_1296x729_16%2D9.jpg"
     },
     {
       "titulo": "El Friburgo escala al segundo puesto con un gol japonés en el añadido",
@@ -2173,8 +2183,8 @@
       "competicion": "europa-league",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "resumen_propio": "El delantero del Benfica, Vangelis Pavlidis, suma 27 goles en 26 partidos y se convierte en el único jugador capaz de seguir el ritmo goleador de Raphinha, según Flashscore.",
-      "imagen": "https://livesport-ott-images.ssl.cdn.cra.cz/r1200xfq60/80010f5d-b861-48df-be1a-d40472c10181.jpeg"
+      "imagen": "https://livesport-ott-images.ssl.cdn.cra.cz/r1200xfq60/80010f5d-b861-48df-be1a-d40472c10181.jpeg",
+      "resumen_propio": "El delantero del Benfica, Vangelis Pavlidis, suma 27 goles en 26 partidos y se convierte en el único jugador capaz de seguir el ritmo goleador de Raphinha, según Flashscore."
     },
     {
       "titulo": "Quentin Ndjantou, la nueva joya del PSG que iguala un registro de Kylian Mbappé y Désiré Doué a sus 19 años",
