@@ -305,7 +305,20 @@
     if (root.tagName === "IMG" || root.tagName === "IFRAME") tuneMedia(root);
     if (root.tagName === "A") tuneLink(root);
   }
-  scan(document);
+  /* El calendario no contiene imágenes estáticas y crea sus escudos
+     con loading=lazy. Evitamos recorrer todo su DOM en el arranque:
+     el observer inferior cubre inmediatamente los nodos dinámicos y
+     la pasada general se hace en idle para no competir con el directo. */
+  if (document.body.hasAttribute("data-pc-defer-initial-media-scan")) {
+    var initialScan = function () { scan(document); };
+    if ("requestIdleCallback" in window) {
+      requestIdleCallback(initialScan, { timeout: 1500 });
+    } else {
+      setTimeout(initialScan, 300);
+    }
+  } else {
+    scan(document);
+  }
   if ("MutationObserver" in window) {
     var pending = [];
     var queued = false;
