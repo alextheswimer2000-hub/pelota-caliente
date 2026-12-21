@@ -12,8 +12,9 @@ assert.doesNotMatch(html, /<img\b|<iframe\b/i, "El calendario no tiene imágenes
 assert.match(html, /href="https:\/\/www\.football-data\.org\/"[^>]*aria-label=/, "Football-Data conserva una etiqueta accesible");
 assert.match(html, /href="https:\/\/www\.bdfutbol\.com\/"[^>]*aria-label=/, "BDFutbol conserva una etiqueta accesible");
 assert.match(nav, /hasAttribute\("data-pc-skip-initial-media-scan"\)[\s\S]*?else if \(document\.body\.hasAttribute\("data-pc-defer-initial-media-scan"\)\)/, "La página omite la pasada y otras páginas conservan el modo diferido");
-assert.match(nav, /if \("MutationObserver" in window\) \{/, "El observador dinámico sigue activo");
+assert.match(nav, /hasAttribute\("data-pc-skip-initial-media-scan"\) \{\s*window\.__pcNavigationMediaObserver = true;\s*\} else if \("MutationObserver" in window\)/, "El calendario evita el observador redundante y el resto de páginas conserva el suyo");
 assert.match(js, /img\.loading="lazy"/, "Los escudos dinámicos siguen cargando en diferido");
+assert.match(nav, /No necesita observador[\s\S]*?observador redundante/, "La excepción está documentada");
 const cacheVersion = Number((sw.match(/CACHE_NAME = "pelota-caliente-v(\d+)"/) || [])[1]);
 assert.ok(cacheVersion >= 134, "La PWA renueva caché");
 console.log("calendar-deferred-media-scan.test.js OK");
