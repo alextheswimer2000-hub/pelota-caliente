@@ -32,3 +32,6 @@ h2{font-size:19px;margin:28px 0 12px}
 footer{text-align:center;color:#7f899a;font-size:10px;padding:24px}
 :focus-visible{outline:3px solid var(--green);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Avatar del perfil junto al nombre en la clasificación semanal. */
+.rank-identity{display:flex;align-items:center;gap:8px;min-width:0}.rank-avatar{width:30px;height:30px;flex:0 0 30px;display:inline-grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#293b50,#111a27);border:1px solid #566a80;font-size:17px;line-height:1}.rank-identity-meta{min-width:0}.rank-identity-meta b{display:block;overflow-wrap:anywhere}.rank-identity-meta small{display:block}
