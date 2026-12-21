@@ -964,11 +964,17 @@ Deno.serve(async (req: Request) => {
      // partido" no entra: eso si puede constar en la agenda.
      || /\bquien gano (la|el) (champions|liga|laliga|copa|mundial|supercopa|premier|serie a|bundesliga|ligue 1|europa league|conference|acb|nba|euroliga)\b/.test(padded(question))
      || /\b(quien gano|quien fue el campeon)\b.{0,40}\b(el ano pasado|la temporada pasada|la pasada temporada)\b/.test(padded(question)) ||
+     // Aforo/socios/records historicos: probado en vivo tras #298,
+     // "estadio mas grande de Espana" y "cuanta gente cabe en el
+     // Camp Nou" respondieron capacidades de memoria (el contexto
+     // no trae aforos, socios ni records). "Aforo del estadio" ya
+     // entraba; faltaban el nombre propio y la forma "cabe".
+     /\b(estadio mas grande|aforo|cuanta gente cabe|cuantos espectadores caben|capacidad (de|del)|cuantos socios|numero de socios|equipo con mas socios|record de|records de|jugador con mas partidos|mas partidos en la historia|cuantos partidos ha jugado|cuantos partidos lleva|partidos jugados en su carrera|en que ano nacio|cuanto costo|cuanto ha costado|cuanto pagaron por)\b/.test(padded(question)) ||
      // En Fantasy/Carrera, "que alineacion pongo" es consejo de
      // juego, no pedir el once real de un equipo.
      (lineupIntent && page !== "fantasy.html" && page !== "modo-carrera.html"));
   if (footballStatsIntent && !basketNewsIntent) {
-    const answer = "Ese dato no lo tengo en Pelota Caliente ahora mismo: no traigo tabla de goleadores o asistencias, alineaciones y convocatorias ni estadisticas del partido (posesion, tiros, xG, autores de los goles o asistencia al estadio) ni datos de historia o plantilla (equipo actual de un jugador, campeones de temporadas pasadas, entrenador, capitan, dorsal, fundacion, precio de un fichaje o historial entre equipos), asi que no te invento nombres ni cifras. Mira la pagina de Estadisticas de jugadores o preguntame por noticias, partidos, clasificaciones, tu Fantasy o la porra.";
+    const answer = "Ese dato no lo tengo en Pelota Caliente ahora mismo: no traigo tabla de goleadores o asistencias, alineaciones y convocatorias ni estadisticas del partido (posesion, tiros, xG, autores de los goles o asistencia al estadio) ni datos de historia o plantilla (equipo actual de un jugador, campeones de temporadas pasadas, entrenador, capitan, dorsal, fundacion, aforo o capacidad de estadios, socios, records historicos, precio de un fichaje o historial entre equipos), asi que no te invento nombres ni cifras. Mira la pagina de Estadisticas de jugadores o preguntame por noticias, partidos, clasificaciones, tu Fantasy o la porra.";
     if (cacheKey) cachePut(cacheKey, answer, cacheTtl);
     if (!wantStream) return reply({ answer, configured: true, model: MODEL }, 200, origin);
     const enc = new TextEncoder();
