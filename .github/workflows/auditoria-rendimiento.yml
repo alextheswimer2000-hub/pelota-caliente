@@ -30,7 +30,19 @@ jobs:
     steps:
       - name: Esperar a que GitHub Pages publique
         if: github.event_name == 'push'
-        run: sleep 75
+        env:
+          SITE_URL: https://alextheswimer2000-hub.github.io/pelota-caliente/
+        run: |
+          for attempt in $(seq 1 18); do
+            if curl --fail --silent --show-error --max-time 10 "$SITE_URL" -o /dev/null; then
+              echo "GitHub Pages responde correctamente."
+              exit 0
+            fi
+            echo "La web aún no responde; intento $attempt de 18."
+            sleep 10
+          done
+          echo "GitHub Pages no estuvo disponible tras 3 minutos."
+          exit 1
       - name: Preparar Node y Chrome
         uses: actions/setup-node@v4
         with:
