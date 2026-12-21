@@ -41,3 +41,15 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}button:not
 .duel-rank-avatar{width:26px;height:26px;flex:0 0 26px;display:inline-grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.09);font-size:16px;line-height:1}
 .duel-season-identity{display:inline-flex;align-items:center;gap:6px;vertical-align:middle}
 .duel-season-identity .duel-rank-avatar{width:22px;height:22px;flex-basis:22px;font-size:14px}
+
+
+/* BASKET MOBILE TOOLBAR V114: cabecera del juego en dos filas estables,
+   botones táctiles y sin comprimir etiquetas en pantallas estrechas. */
+@media(max-width:560px){
+ .arena-top{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:8px;padding:10px 11px}
+ .arena-top>strong{display:block;min-width:0;line-height:1.25}
+ .arena-tools{display:flex;width:100%;max-width:none;min-width:0;align-items:center;justify-content:flex-start;gap:6px;flex-wrap:wrap}
+ .arena-tools .sound-toggle{min-height:40px;padding:8px 9px;white-space:nowrap;flex:0 0 auto}
+ .arena-tools .focus-hud{display:none}
+ .arena-tools .live{margin-left:auto;white-space:nowrap}
+}
