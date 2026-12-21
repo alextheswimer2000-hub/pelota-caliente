@@ -103,11 +103,39 @@ Promise.all([readJson("./datos_deportivos.json"),readJson("./datos_futbol_espano
     los días con BDF y el calendario movía los partidos de sábado y
     lunes al domingo con hora inventada. Ahora manda PD y del duplicado
     BDF solo se heredan estadio y goles si PD aún no trae resultado. */
- const pdLaLiga=base.filter(m=>m.codigo_competicion==="PD");
- const sameCalTeam=(a,b)=>{const ta=new Set(normalizeTeamName(a).split(" ").filter(w=>w&&!["fc","cf","rcd","rc","ca","cd","ud","sd","club","real","de","la","el","los","las"].includes(w))),tb=new Set(normalizeTeamName(b).split(" ").filter(w=>w&&!["fc","cf","rcd","rc","ca","cd","ud","sd","club","real","de","la","el","los","las"].includes(w)));if(!ta.size||!tb.size)return false;const sub=(x,y)=>[...x].every(w=>y.has(w));return sub(ta,tb)||sub(tb,ta)};
+ /* Índice temporal de LaLiga: buscar cada duplicado español solo entre
+    partidos cercanos por fecha, en vez de recorrer todo el calendario
+    internacional. Se conserva exactamente la ventana de ±4 días y la
+    comparación flexible de nombres del algoritmo anterior. */
+ const pdLaLiga=base.filter(m=>m.codigo_competicion==="PD"&&Number.isFinite(dateOf(m).getTime()))
+  .map(match=>({match,time:dateOf(match).getTime()}))
+  .sort((a,b)=>a.time-b.time);
+ const calTokensCache=new Map();
+ const calTokens=name=>{
+  const key=String(name||"");
+  if(calTokensCache.has(key))return calTokensCache.get(key);
+  const tokens=new Set(normalizeTeamName(key).split(" ").filter(w=>w&&!["fc","cf","rcd","rc","ca","cd","ud","sd","club","real","de","la","el","los","las"].includes(w)));
+  calTokensCache.set(key,tokens);return tokens;
+ };
+ const sameCalTeam=(a,b)=>{
+  const ta=calTokens(a),tb=calTokens(b);
+  if(!ta.size||!tb.size)return false;
+  const sub=(x,y)=>[...x].every(w=>y.has(w));
+  return sub(ta,tb)||sub(tb,ta);
+ };
+ const lowerBoundCalDate=(items,time)=>{
+  let lo=0,hi=items.length;
+  while(lo<hi){const mid=(lo+hi)>>1;if(items[mid].time<time)lo=mid+1;else hi=mid;}
+  return lo;
+ };
  const spanishSinDuplicados=spanish.filter(m=>{
   if(m.codigo_competicion!=="BDF_spain-1")return true;
-  const pd=pdLaLiga.find(x=>Math.abs(dateOf(x)-dateOf(m))<=4*24*3600*1000&&sameCalTeam(x.local,m.local)&&sameCalTeam(x.visitante,m.visitante));
+  const time=dateOf(m).getTime(),limit=4*24*3600*1000;
+  let index=lowerBoundCalDate(pdLaLiga,time-limit),pd=null;
+  while(index<pdLaLiga.length&&pdLaLiga[index].time<=time+limit){
+   const candidate=pdLaLiga[index++].match;
+   if(sameCalTeam(candidate.local,m.local)&&sameCalTeam(candidate.visitante,m.visitante)){pd=candidate;break;}
+  }
   if(!pd)return true;
   if(!pd.estadio&&m.estadio)pd.estadio=m.estadio;
   if((pd.goles_local===null||pd.goles_local===undefined)&&m.goles_local!==null&&m.goles_local!==undefined&&m.estado==="FINISHED"){pd.goles_local=m.goles_local;pd.goles_visitante=m.goles_visitante;pd.estado="FINISHED"}
