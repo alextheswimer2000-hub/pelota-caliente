@@ -7,7 +7,10 @@ const db=window.__pcSupabaseClient||(window.__pcSupabaseClient=window.supabase.c
    BDFutbol de LaLiga ni Segunda con hora de jornada): ver sincronizar_porra.py. */
 const PRIORITY=["Primera Division","Premier League","UEFA Champions League","Champions League","Serie A","Bundesliga","Ligue 1","Eredivisie","Primeira Liga"];
 const COMP_NAME={"Primera Division":"LaLiga"};
-const CLOSED=["FINISHED","CANCELLED","POSTPONED","ABANDONED","AWARDED"];
+/* Lista blanca, como el servidor: solo se pronostica un partido
+   programado. Un estado en juego/suspendido/sin resultado con la
+   hora aun futura (aplazado o dato incoherente) no se ofrece. */
+const OPEN=["SCHEDULED","TIMED"];
 /* Nombre público: siempre el username; un correo jamás se muestra. */
 const publicName=n=>{const s=String(n||"").trim();return(!s||s.includes("@"))?"Aficionado":s;};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -53,7 +56,7 @@ async function load(){
  const {data:rows,error}=await db.from("porra_matches")
   .select("match_id,competition,home_team,away_team,kickoff,status")
   .gt("kickoff",now.toISOString()).lt("kickoff",limit.toISOString())
-  .not("status","in","("+CLOSED.join(",")+")")
+  .in("status",OPEN)
   .order("kickoff",{ascending:true}).limit(200);
  if(error)throw error;
  const upcoming=(rows||[]).filter(p=>PRIORITY.includes(p.competition))

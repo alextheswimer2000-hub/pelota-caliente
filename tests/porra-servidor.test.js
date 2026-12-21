@@ -63,10 +63,9 @@ assert.ok(migration.includes("budget = any (array[100.00, 130.00])"),
 
 assert.ok(/CACHE_NAME\s*=\s*"pelota-caliente-v\d+"/.test(read("sw.js")), "caché versionada");
 
-// Pendiente fuera del conector (la GitHub App no tiene permiso de
-// workflows): añadir a sincronizar-futbol.yml el paso
-// "python sincronizar_porra.py" con los secretos de Supabase y guardar
-// datos_marcadores.json en el commit. Ver cuerpo de la PR.
+// La GitHub App no tiene permiso de workflows, asi que la porra se
+// sincroniza desde sincronizar_clasificaciones.py (workflow cada 4 h
+// con secretos de Supabase): ver tests/juegos-ia-seguridad-tras295.
 assert.ok(!sync.includes('"Spanish First Division",') && !sync.includes('"Spanish Second Division",'),
   "sync sin duplicados BDFutbol con hora falsa");
 assert.ok(!porra.includes("Spanish First Division") && !porra.includes("Spanish Second Division"),

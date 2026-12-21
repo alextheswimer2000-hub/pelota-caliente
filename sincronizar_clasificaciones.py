@@ -353,7 +353,33 @@ def _publicar_grupo_rfef(slug,nombre_comp,filas,temporada,ahora):
          f"({jugados_wiki} partidos acumulados).")
 
 
+def sincronizar_porra()->None:
+ # La porra vive en public.porra_matches y sincronizar_porra.py no
+ # tenia workflow propio (la integracion de GitHub no puede tocar
+ # workflows): en produccion quedo congelada el 2026-12-19 y el
+ # ranking no cerraba los partidos jugados desde entonces. Este
+ # workflow ya corre cada 4 h con los secretos de Supabase y el
+ # checkout trae datos_marcadores.json publicado, asi que la porra
+ # se sincroniza aqui, antes que las clasificaciones.
+ import json
+ from pathlib import Path
+ import sincronizar_porra as porra
+ payload=json.loads(Path("datos_marcadores.json").read_text(encoding="utf-8"))
+ rows=porra.build_rows(payload.get("partidos") or [])
+ if not rows: raise RuntimeError("Porra: ningun partido valido en datos_marcadores.json; no se toca porra_matches.")
+ sent=porra.upsert_rows(rows,SB,SB_KEY)
+ finished=sum(1 for r in rows if r["status"]=="FINISHED" and r["home_goals"] is not None)
+ print(f"PORRA SINCRONIZADA: {sent} partidos ({finished} finalizados con resultado).")
+
 def main()->None:
+ porra_error=None
+ try:
+  sincronizar_porra()
+ except Exception as exc:
+  # No tumba las clasificaciones, pero el workflow debe quedar en
+  # rojo al final: una porra congelada en silencio fue el defecto.
+  porra_error=exc
+  print("PORRA NO SINCRONIZADA:",str(exc)[:300])
  try:
   sincronizar_rfef_wikipedia()
  except Exception as exc:
@@ -448,5 +474,7 @@ def main()->None:
   for start in range(0,len(clubs),100):
    sb("career_clubs","POST",{"on_conflict":"provider,provider_club_id"},clubs[start:start+100],"resolution=merge-duplicates,return=minimal")
  print("CLASIFICACIONES PUBLICADAS:",len(all_rows),"equipos; clubes del buscador sincronizados:",len(club_catalog))
+ if porra_error is not None:
+  raise RuntimeError(f"Clasificaciones publicadas, pero la porra no se sincronizo: {porra_error}")
 
 if __name__=="__main__": main()
