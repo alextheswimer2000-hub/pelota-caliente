@@ -1,0 +1,26 @@
+// Regresión de rendimiento visual de Basket Arena y Fantasy en móvil.
+const assert = require("node:assert");
+const fs = require("node:fs");
+const path = require("node:path");
+const root = path.join(__dirname, "..");
+const basket = fs.readFileSync(path.join(root, "basket-arena.css"), "utf8");
+const fantasy = fs.readFileSync(path.join(root, "fantasy.css"), "utf8");
+const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
+const basketMarker = basket.lastIndexOf("BASKET ARENA MOVIL V121");
+const fantasyMarker = fantasy.lastIndexOf("FANTASY MOVIL V121");
+assert.ok(basketMarker >= 0, "Existe la optimización móvil de Basket Arena");
+assert.ok(fantasyMarker >= 0, "Existe la optimización móvil de Fantasy");
+const b = basket.slice(basketMarker);
+const f = fantasy.slice(fantasyMarker);
+assert.ok(b.includes("@media(max-width:760px)"), "Basket Arena limita los cambios a móvil");
+assert.ok(b.includes("backdrop-filter:none"), "Basket Arena evita blur costoso en móvil");
+assert.ok(b.includes(".arena{box-shadow:0 8px 24px"), "Basket Arena usa sombras más ligeras");
+assert.ok(b.includes("@media(hover:none) and (pointer:coarse)"), "Basket Arena detecta pantallas táctiles");
+assert.ok(f.includes("@media(max-width:760px)"), "Fantasy limita los cambios a móvil");
+assert.ok(f.includes(".sidebar,.dashboard-nav"), "Fantasy optimiza las capas fijas");
+assert.ok(f.includes(".card-position,.card-edition"), "Fantasy evita blur en etiquetas de cromos");
+assert.ok(f.includes(".player-card:hover{transform:none"), "Fantasy evita efectos hover pegajosos en móvil");
+assert.ok(f.includes("@media(hover:none) and (pointer:coarse)"), "Fantasy detecta pantallas táctiles");
+const cacheVersion = Number((sw.match(/CACHE_NAME = "pelota-caliente-v(\d+)"/) || [])[1]);
+assert.ok(cacheVersion >= 121, "La PWA renueva caché");
+console.log("basket-fantasy-mobile-performance.test.js OK");
