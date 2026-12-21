@@ -346,9 +346,10 @@
         queued = false;
         var nodes = Array.from(pending);
         pending.clear();
+        var nodeSet = new Set(nodes);
         var roots = nodes.filter(function (node) {
           for (var parent = node.parentElement; parent; parent = parent.parentElement) {
-            if (pending.has(parent) || nodes.indexOf(parent) !== -1) return false;
+            if (nodeSet.has(parent)) return false;
           }
           return true;
         });
