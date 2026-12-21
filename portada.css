@@ -391,3 +391,6 @@ nav{overflow:visible}
 .basket-tab-panel{min-width:0}
 .basket-hash-anchor{display:block;height:0;scroll-margin-top:110px}
 @media(max-width:420px){.basket-tabs{gap:5px;padding:4px}.basket-tab{padding:8px 3px;font-size:10px;overflow-wrap:anywhere}}
+
+/* Avatar del perfil en cada mensaje del chat público. */
+.live-chat-avatar{display:inline-grid;place-items:center;vertical-align:middle;width:25px;height:25px;margin-right:7px;border-radius:50%;background:linear-gradient(145deg,#293b50,#111a27);border:1px solid #53677f;font-size:15px;line-height:1}
