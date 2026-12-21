@@ -38,6 +38,6 @@ assert.ok(mig.includes("v_match.kickoff <= now()"), "cierre por hora intacto");
 assert.ok(mig.includes("Rollback:"), "rollback documentado");
 
 const sw = read("sw.js");
-assert.ok(sw.includes('const CACHE_NAME = "pelota-caliente-v107";'));
+assert.ok(Number((sw.match(/CACHE_NAME = "pelota-caliente-v(\d+)"/) || [])[1]) >= 107, "SW v107 o posterior");
 
 console.log("juegos-ia-seguridad-tras295.test.js OK");

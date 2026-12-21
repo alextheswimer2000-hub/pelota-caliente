@@ -39,5 +39,5 @@ assert.ok(porra.includes("new Date(p.kickoff)>new Date()"), "proximo cierre futu
 assert.ok(porra.includes("saveAllBtn.hidden=!(user&&openCards)"), "guardar todos se oculta al cierre");
 assert.ok(porra.includes("setInterval(paintCountdowns,10000)"), "cuenta atras cada 10 s");
 
-assert.ok(/pelota-caliente-v(4[5-9]|[5-9]\d)/.test(read("sw.js")), "SW v45 o posterior");
+assert.ok(Number((read("sw.js").match(/CACHE_NAME = "pelota-caliente-v(\d+)"/) || [])[1]) >= 45, "SW v45 o posterior");
 console.log("juegos-comunidad-ia-161 OK");

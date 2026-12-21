@@ -30,3 +30,16 @@ html{scroll-padding-top:136px}
  .section,#baloncesto,#nba,#acb,#euroliga{scroll-margin-top:16px}
  #pcDrawerBtn{top:auto;bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 }
+/* Proximos partidos (portada): las tarjetas .match-card no tenian CSS
+   propio y los escudos heredaban .card img (ancho completo 16/9,
+   pensado para la foto de noticia): dos escudos gigantes por tarjeta
+   y salto de layout al cargar. Escudo compacto como en el directo,
+   foto 16/9 con hueco reservado y meta legible en movil. */
+.match-card .match-photo{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;margin:0 0 10px;border-radius:8px;background:#202632}
+.match-card .photo-credit{display:block;margin:-4px 0 8px;font-size:8px;color:var(--muted,#8b95a7);line-height:1.4}
+.match-card .match-teams{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;text-align:center}
+.match-card .match-team{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;font-size:11px;font-weight:900}
+.match-card .match-team img{width:28px;height:28px;object-fit:contain;margin:0;border-radius:0;background:transparent;aspect-ratio:auto}
+.match-card .match-team span{overflow-wrap:anywhere}
+.match-card .match-vs{font-size:10px;font-weight:1000;color:var(--gold,#ffc542)}
+.match-card .match-meta{margin-top:9px;font-size:9px;color:var(--muted,#8b95a7);line-height:1.5;text-align:center}

@@ -39,5 +39,5 @@ assert.ok(fn.includes("const basketDataIntent = basket &&"), "baloncesto datos s
 assert.ok(fn.includes("no te invento ningún resultado"), "respuesta determinista honesta");
 
 // SW versionado tras tocar precacheados
-assert.ok(/pelota-caliente-v(4[3-9]|[5-9]\d)/.test(read("sw.js")), "SW v43 o posterior");
+assert.ok(Number((read("sw.js").match(/CACHE_NAME = "pelota-caliente-v(\d+)"/) || [])[1]) >= 43, "SW v43 o posterior");
 console.log("tanda-155-juegos-ia OK");

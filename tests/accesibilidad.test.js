@@ -20,8 +20,14 @@ const paginas = fs.readdirSync(root).filter(f => f.endsWith('.html'));
 ok(paginas.length >= 20, 'se esperaban al menos 20 páginas HTML');
 for (const f of paginas) {
   const s = fs.readFileSync(path.join(root, f), 'utf8');
-  ok(s.includes('<link rel="stylesheet" href="./accesibilidad.css"></head>'),
-     `${f}: accesibilidad.css no es la última hoja del head`);
+  // Portada: portada-extra.css va tras accesibilidad.css a proposito
+  // (v105: eran los bloques inline tardios y deben seguir ganando la
+  // cascada); en el resto accesibilidad.css cierra el head.
+  const cierre = f === 'index.html'
+    ? /accesibilidad\.css"><link rel="stylesheet" href="\.\/portada-extra\.css">\s*<\/head>/
+    : '<link rel="stylesheet" href="./accesibilidad.css"></head>';
+  ok(cierre.test ? cierre.test(s) : s.includes(cierre),
+     `${f}: accesibilidad.css no cierra el head (portada: con portada-extra.css detras)`);
   ok((s.match(/<main[\s>]/g) || []).length === 1, `${f}: debe haber exactamente un <main>`);
   ok((s.match(/id="contenido"/g) || []).length === 1, `${f}: debe haber exactamente un id="contenido"`);
   ok(/<main[^>]*id="contenido"[^>]*tabindex="-1"/.test(s) ||

@@ -25,9 +25,13 @@ const read = (name) => fs.readFileSync(name, "utf8");
 const pages = fs.readdirSync(".").filter((f) => f.endsWith(".html"));
 assert(pages.length >= 21, "se esperaban al menos 21 paginas");
 for (const page of pages) {
-  assert(read(page).includes(
-    '<link rel="stylesheet" href="./accesibilidad.css"></head>'),
-    page + ": accesibilidad.css debe ser la ultima hoja del head");
+  // Portada: portada-extra.css tras accesibilidad.css (v105, bloques
+  // tardios que deben ganar); resto: accesibilidad.css ultima.
+  const cierre = page === "index.html"
+    ? /accesibilidad\.css"><link rel="stylesheet" href="\.\/portada-extra\.css">\s*<\/head>/
+    : '<link rel="stylesheet" href="./accesibilidad.css"></head>';
+  assert(cierre.test ? cierre.test(read(page)) : read(page).includes(cierre),
+    page + ": accesibilidad.css debe cerrar el head (portada con portada-extra.css detras)");
 }
 for (const page of ["equipo.html", "jugador.html", "contacto.html",
   "criterios-editoriales.html", "aviso-legal.html",

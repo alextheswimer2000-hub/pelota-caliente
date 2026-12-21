@@ -43,6 +43,6 @@ for (const p of ["quien dirige", "tecnico (de|del)",
 // "en que posicion va el Celta" siguen yendo al contexto.
 assert.ok(!agente.includes("quien gano el partido"));
 
-assert.ok(sw.includes('const CACHE_NAME = "pelota-caliente-v107";'));
+assert.ok(Number((sw.match(/CACHE_NAME = "pelota-caliente-v(\d+)"/) || [])[1]) >= 107, "SW v107 o posterior");
 
 console.log("juegos-ia-seguridad-289 ok");
