@@ -19,5 +19,5 @@ for(const [html,css,js,max] of [["porra.html","porra.css","porra.js",10000],["ju
 const shell=read("sw.js").split("APP_SHELL = [")[1].split("];")[0];
 for(const p of ["porra.html","porra.css","porra.js","juegos.html","juegos.css","juegos.js","estadisticas-jugadores.html","estadisticas-jugadores.css","estadisticas-jugadores.js"])
  assert.ok(shell.includes(`"./${p}"`),"precache "+p);
-assert.ok(read("sw.js").includes("pelota-caliente-v93"),"SW v93");
+assert.ok(Number((read("sw.js").match(/CACHE_NAME = "pelota-caliente-v(\d+)"/)||[])[1])>=93,"SW v93 o posterior");
 console.log("perf-porra-juegos-estadisticas-jugadores OK");

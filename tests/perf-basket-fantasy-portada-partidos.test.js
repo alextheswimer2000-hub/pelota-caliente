@@ -9,5 +9,5 @@ for(const [html,css,js,max] of [["index.html","portada.css","portada.js",45000],
  assert.ok(read(css).length>30000&&read(js).length>60000,html+" piezas con contenido");
  assert.ok(read("sw.js").includes(`"./${css}"`)&&read("sw.js").includes(`"./${js}"`),html+" piezas protegidas poda");
 }
-assert.ok(read("sw.js").includes("pelota-caliente-v93"),"SW v93");
+assert.ok(Number((read("sw.js").match(/CACHE_NAME = "pelota-caliente-v(\d+)"/)||[])[1])>=93,"SW v93 o posterior");
 console.log("perf-basket-fantasy-portada-partidos OK");

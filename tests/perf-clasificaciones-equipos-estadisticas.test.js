@@ -24,7 +24,7 @@ const shell=read("sw.js").split("APP_SHELL = [")[1].split("];")[0];
 for(const base of ["clasificaciones","equipos","estadisticas","estadisticas-editoriales","salud-fuentes"])
  for(const ext of ["html","css","js"])
   assert.ok(shell.includes(`"./${base}.${ext}"`),"precache "+base+"."+ext);
-assert.ok(read("sw.js").includes("pelota-caliente-v93"),"SW v93");
+assert.ok(Number((read("sw.js").match(/CACHE_NAME = "pelota-caliente-v(\d+)"/)||[])[1])>=93,"SW v93 o posterior");
 /* Directo 10s y contador privado intactos: este frente no los toca. */
 assert.ok(read("marcadores.js").includes("liveSoon?10000:60000"),"directo 10s intacto");
 assert.ok(read("visitas.js").includes("PRIVADO"),"contador privado intacto");

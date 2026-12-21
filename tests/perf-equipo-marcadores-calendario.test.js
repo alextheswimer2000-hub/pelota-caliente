@@ -18,6 +18,7 @@ for(const p of ["portada.css","portada.js","marcadores.css","marcadores.js","cal
  assert.ok(shell.includes(`"./${p}"`),"precache "+p);
 /* Equipo fuera del precache: idle desde portada con sus piezas. */
 assert.ok(!shell.includes('"./equipo.css"'),"equipo no crece precache");
-assert.ok(read("index.html").includes('["equipo.css","style"]')&&read("index.html").includes('["equipo.js","script"]'),"idle equipo piezas");
-assert.ok(read("sw.js").includes("pelota-caliente-v93"),"SW v93");
+assert.ok(read("index.html").includes('<script src="./portada-arranque.js"></script>'),"portada carga arranque");
+assert.ok(read("portada-arranque.js").includes('["equipo.css","style"]')&&read("portada-arranque.js").includes('["equipo.js","script"]'),"idle equipo piezas");
+assert.ok(Number((read("sw.js").match(/CACHE_NAME = "pelota-caliente-v(\d+)"/)||[])[1])>=93,"SW v93 o posterior");
 console.log("perf-equipo-marcadores-calendario OK");
