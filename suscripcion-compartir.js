@@ -319,9 +319,21 @@
     if (!window.__pcNavigationMediaObserver) vigilarImagenes();
   }
 
+  /* El bloque de suscripción y compartir no forma parte del primer
+     contenido visible. Se prepara en tiempo idle para no competir con
+     el mercado, la plantilla ni el primer pintado en móviles. El timeout
+     garantiza que también se inicialice si la página permanece ocupada. */
+  function programarInicio() {
+    if (typeof window.requestIdleCallback === "function") {
+      window.requestIdleCallback(iniciar, { timeout: 1800 });
+    } else {
+      window.setTimeout(iniciar, 900);
+    }
+  }
+
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", iniciar, { once: true });
+    document.addEventListener("DOMContentLoaded", programarInicio, { once: true });
   } else {
-    iniciar();
+    programarInicio();
   }
 })();
