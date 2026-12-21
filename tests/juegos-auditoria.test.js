@@ -8,7 +8,7 @@ const basket = (fs.readFileSync("basket-arena.html", "utf8")+fs.readFileSync("ba
 const fantasy = (fs.readFileSync("fantasy.html", "utf8")+fs.readFileSync("fantasy.css", "utf8")+fs.readFileSync("fantasy.js", "utf8"));
 // Modo Carrera partido (v87): conjunto HTML+CSS+JS.
 const carrera = ["modo-carrera.html", "modo-carrera.css", "modo-carrera-hub.css",
-  "carrera-musica-entrenamiento.js", "modo-carrera.js"].map((f) => fs.readFileSync(f, "utf8")).join("\n");
+  "carrera-musica-entrenamiento.js", "modo-carrera.js", "modo-carrera-arranque.js"].map((f) => fs.readFileSync(f, "utf8")).join("\n");
 const migration = fs.readFileSync(
   "supabase/migrations/20261219260000_juegos_auditoria.sql", "utf8");
 

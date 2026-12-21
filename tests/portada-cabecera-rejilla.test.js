@@ -12,7 +12,7 @@ const fs = require("fs");
 const assert = require("assert");
 const read = (name) => fs.readFileSync(name, "utf8");
 
-const index = (read("index.html")+read("portada.css")+read("portada.js"));
+const index = (read("index.html")+read("portada.css")+read("portada.js")+read("portada-inicio.css")+read("portada-extra.css")+read("portada-arranque.js")+read("portada-extra.css")+read("portada-arranque.js"));
 const rejilla = index.match(
   /<div class="home-shortcuts"[\s\S]*?<\/div>/)[0];
 assert(rejilla.includes('href="#baloncesto"') &&
@@ -30,7 +30,7 @@ for (const id of ['id="baloncesto"', 'id="nba"', 'id="acb"',
   assert(index.includes(id), "seccion conservada: " + id);
 }
 /* Cabecera sin solapes. */
-assert(index.includes('id="pc-portada-cabecera"'), "bloque CSS de cabecera");
+assert(index.includes("portada-extra.css"), "CSS de cabecera cacheable (v105)");
 assert(index.includes("html{scroll-padding-top:136px}"),
   "margen de ancla de ordenador segun cabecera sticky");
 assert(index.includes("@media(max-width:1280px){.top{padding-left:78px}}"),
@@ -41,7 +41,7 @@ assert(index.includes(
   "#pcDrawerBtn{top:auto;bottom:calc(92px + env(safe-area-inset-bottom,0px))}"),
   "boton del drawer abajo en movil, lejos del logo y del hero");
 /* El bloque va tras el CSS compartido para ganar a accesibilidad.css. */
-assert(index.indexOf('id="pc-portada-cabecera"') >
+assert(index.indexOf('href="./portada-extra.css"') >
   index.indexOf('href="./accesibilidad.css"'),
   "el arreglo gana al scroll-padding de 84px compartido");
 

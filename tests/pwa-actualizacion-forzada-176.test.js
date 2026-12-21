@@ -52,7 +52,7 @@ assert(nav.includes('id = "pc-update-toast"') ||
   nav.includes('"pc-update-toast"'),
   "aviso de version nueva intacto (nunca recarga solo)");
 
-const index = (read("index.html")+read("portada.css")+read("portada.js"));
+const index = (read("index.html")+read("portada.css")+read("portada.js")+read("portada-inicio.css")+read("portada-extra.css")+read("portada-arranque.js")+read("portada-extra.css")+read("portada-arranque.js"));
 const rejilla = index.match(
   /<div class="home-shortcuts"[\s\S]*?<\/div>/)[0];
 assert(rejilla.includes('href="#baloncesto"') &&
@@ -63,7 +63,7 @@ for (const fuera of ['href="#nba"', 'href="#acb"', 'href="#euroliga"',
   "<b>NBA</b>", "<b>Liga ACB</b>", "<b>Euroliga</b>"]) {
   assert(!rejilla.includes(fuera), "fuera de la rejilla: " + fuera);
 }
-assert(index.includes('id="pc-portada-cabecera"'), "bloque CSS de cabecera");
+assert(index.includes("portada-extra.css"), "CSS de cabecera cacheable (v105)");
 assert(index.includes("@media(max-width:1280px){.top{padding-left:78px}}"),
   "hueco para el boton de menu junto al logo en ordenador");
 assert(index.includes(

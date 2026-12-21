@@ -5,7 +5,7 @@ const vm = require("node:vm");
 
 // Modo Carrera partido (v87): conjunto HTML+CSS+JS.
 const html = ["modo-carrera.html", "modo-carrera.css", "modo-carrera-hub.css",
-  "carrera-musica-entrenamiento.js", "modo-carrera.js"].map((f) => fs.readFileSync(f, "utf8")).join("\n");
+  "carrera-musica-entrenamiento.js", "modo-carrera.js", "modo-carrera-arranque.js"].map((f) => fs.readFileSync(f, "utf8")).join("\n");
 
 // Extrae y ejecuta el helper de tiers tal cual esta en la pagina.
 const start = html.indexOf("function pcCardTier(overall)");
