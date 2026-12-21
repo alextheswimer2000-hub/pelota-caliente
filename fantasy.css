@@ -322,3 +322,32 @@ button{touch-action:manipulation}
 .pc-start-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pc-start-card{padding:18px;border-radius:18px;background:linear-gradient(160deg,#1e2a3d,#101826);border:1px solid #ffffff22}.pc-start-card strong{font-size:17px;color:#ffd98a}.pc-start-card p{color:#c9d4c5;line-height:1.5}@media(max-width:640px){.pc-start-grid{grid-template-columns:1fr}}
 /* inline sin id (barra inferior) */
 .pc-fantasy-bottom{display:none}@media(max-width:760px){.pc-fantasy-bottom{position:fixed;left:calc(10px + env(safe-area-inset-left));right:calc(10px + env(safe-area-inset-right));bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px;border-radius:20px;background:#101826e8;backdrop-filter:blur(14px);border:1px solid #ffffff2b;box-shadow:0 18px 40px #000c}.pc-fantasy-bottom a{display:grid;place-items:center;gap:2px;padding:8px 2px;border-radius:14px;color:#fff;text-decoration:none;font-size:18px}.pc-fantasy-bottom span{font-size:10px;font-weight:900}body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}}
+
+/* Fantasy móvil V115: recuperar la navegación inferior que quedaba anulada
+   por una regla anterior con !important y reservar espacio para que no tape
+   el último contenido ni los botones del pie. */
+@media(max-width:760px){
+ .pc-fantasy-bottom{
+  display:grid!important;
+  position:fixed;
+  left:calc(10px + env(safe-area-inset-left));
+  right:calc(10px + env(safe-area-inset-right));
+  bottom:calc(10px + env(safe-area-inset-bottom));
+  z-index:60;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:6px;
+  padding:8px;
+  border-radius:20px;
+  background:#101826e8;
+  backdrop-filter:blur(14px);
+  border:1px solid #ffffff2b;
+  box-shadow:0 18px 40px #000c;
+ }
+ .pc-fantasy-bottom a{min-width:0;display:grid;place-items:center;gap:2px;padding:8px 2px;border-radius:14px;color:#fff;text-decoration:none;font-size:18px}
+ .pc-fantasy-bottom span{font-size:10px;font-weight:900;white-space:nowrap}
+ body{padding-bottom:calc(92px + env(safe-area-inset-bottom))!important}
+}
+@media(max-width:360px){
+ .pc-fantasy-bottom{left:6px;right:6px;gap:3px;padding:6px}
+ .pc-fantasy-bottom span{font-size:9px}
+}
