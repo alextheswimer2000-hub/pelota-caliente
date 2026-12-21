@@ -58,7 +58,7 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="./accesibilidad.css"></head><body data-pc-defer-initial-media-scan><a class="pc-skip" href="#contenido">Saltar al contenido</a>
+<link rel="stylesheet" href="./accesibilidad.css"></head><body data-pc-skip-initial-media-scan><a class="pc-skip" href="#contenido">Saltar al contenido</a>
 <header><div class="top"><div class="brand">PELOTA <b>CALIENTE</b> / CALENDARIO</div><a class="back" href="./index.html">← PORTADA</a></div></header>
 <main id="contenido" tabindex="-1"><section class="hero"><div class="eyebrow">MATCH CENTER · TEMPORADA 2026/27</div><h1>El fútbol, a tu manera.</h1><p>Consulta los partidos de España y las grandes ligas europeas. Elige competición, filtra por país y consulta día a día todos los partidos o cambia a la vista mensual con todos los encuentros del día.</p></section>
 <section id="calendarPanel" class="panel">
@@ -75,7 +75,7 @@
 <div class="view-switch" role="group" aria-label="Modo de visualización del calendario"><button type="button" class="view-btn active" id="viewDay">VISTA DIARIA · TODOS LOS PARTIDOS</button><button type="button" class="view-btn" id="viewMonth">VISTA MENSUAL</button></div>
 <div class="day-toolbar" id="dayToolbar"><button type="button" id="dayPrev" aria-label="Día anterior">‹</button><label for="selectedDate">PARTIDOS DEL DÍA</label><input id="selectedDate" type="date"><button type="button" id="dayNext" aria-label="Día siguiente">›</button><button type="button" id="dayToday">HOY</button><button type="button" id="dayBack">← MES</button><strong id="dayCount">0 partidos</strong></div><div class="day-shortcuts" id="dayShortcuts" role="group" aria-label="Próximos siete días"></div>
 <div class="coverage" id="calendarCoverage">Calendario anual 2026 · Preparando competiciones y partidos…</div><div class="legend" hidden><span><i class="dot"></i>Próximo partido</span><span><i class="dot done"></i>Finalizado</span><span><i class="dot fav"></i>Tu equipo</span></div><div class="month" id="monthGrid" hidden></div><div class="list" id="matchList"></div></section>
-<div class="foot" id="updated">Cargando calendario…</div><div class="foot">Datos internacionales: <a href="https://www.football-data.org/" target="_blank" rel="noopener noreferrer">Football-Data.org</a>. Fútbol español: <a href="https://www.bdfutbol.com/" target="_blank" rel="noopener noreferrer">BDFutbol</a> vía RapidAPI. La vista diaria muestra todos los partidos disponibles de las competiciones seleccionadas. La cobertura futura depende de los calendarios publicados por cada proveedor; no es un marcador en directo.</div>
+<div class="foot" id="updated">Cargando calendario…</div><div class="foot">Datos internacionales: <a href="https://www.football-data.org/" target="_blank" rel="noopener noreferrer" aria-label="Football-Data.org (se abre en una pestaña nueva)">Football-Data.org</a>. Fútbol español: <a href="https://www.bdfutbol.com/" target="_blank" rel="noopener noreferrer" aria-label="BDFutbol (se abre en una pestaña nueva)">BDFutbol</a> vía RapidAPI. La vista diaria muestra todos los partidos disponibles de las competiciones seleccionadas. La cobertura futura depende de los calendarios publicados por cada proveedor; no es un marcador en directo.</div>
 </main>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4"></script>
 <script defer src="./supabase-guard.js"></script>
