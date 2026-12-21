@@ -292,7 +292,10 @@ async function loadLeagues(){
  box.replaceChildren(node("div","empty","Cargando tus ligas…"));
  let data,error;
  try{
-  ({data,error}=await db.from("league_members").select("league_id,league:fantasy_leagues(id,name,invite_code,competition_slug,is_public)").eq("team_id",teamId));
+  /* RPC: invite_code solo de las ligas donde ya eres miembro; la
+     columna ya no es legible en fantasy_leagues (la Liga Global
+     exponia owner_id e invite_code a cualquier cuenta). */
+  ({data,error}=await db.rpc("fantasy_my_leagues",{p_team_id:teamId}));
  }catch(loadError){
   if(requestToken===competitionLoadToken&&team?.id===teamId&&competition===competitionSlug)box.replaceChildren(node("div","empty","No se pudieron cargar tus ligas. Comprueba tu conexión e inténtalo de nuevo."));
   return;
@@ -300,7 +303,7 @@ async function loadLeagues(){
  if(requestToken!==competitionLoadToken||team?.id!==teamId||competition!==competitionSlug)return;
  if(error){box.replaceChildren(node("div","empty","No se pudieron cargar las ligas: "+error.message));return}
  box.replaceChildren();
- const leagues=(data||[]).map(x=>x.league).filter(Boolean);
+ const leagues=(data||[]).filter(Boolean);
  if(!leagues.length){box.append(node("div","empty","Todavía no perteneces a ninguna liga privada de "+competitions[competition]+". ¡Crea la primera e invita a tus amigos!"));return}
  leagues.forEach(l=>{
   const row=node("div","league-row"),left=node("div","");
