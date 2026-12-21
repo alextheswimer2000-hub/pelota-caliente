@@ -53,3 +53,14 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}button:not
  .arena-tools .focus-hud{display:none}
  .arena-tools .live{margin-left:auto;white-space:nowrap}
 }
+
+/* BASKET ARENA MOVIL V121: evita blur y sombras grandes en pantallas tactiles. */
+@media(max-width:760px){
+ header{-webkit-backdrop-filter:none;backdrop-filter:none;background:#0b1220}
+ .start-hint{-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 5px 16px #0005}
+ .arena{box-shadow:0 8px 24px #0005}
+ .card{box-shadow:0 6px 18px #0003,inset 0 1px #ffffff08}
+}
+@media(hover:none) and (pointer:coarse){
+ .mode:hover,.difficulty:hover:not(:disabled),.sound-toggle:hover{filter:none}
+}
