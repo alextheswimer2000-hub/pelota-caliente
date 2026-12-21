@@ -64,30 +64,24 @@ $$;
 revoke all on function public.basketball_leaderboard_progress_with_avatar(text,integer) from public;
 grant execute on function public.basketball_leaderboard_progress_with_avatar(text,integer) to anon,authenticated;
 
-create or replace function public.porra_ranking(p_results jsonb, p_week_start date)
+create or replace function public.porra_ranking(p_week_start date)
 returns jsonb
 language sql
 security definer
 set search_path to ''
 as $$
-  with results as (
-    select r->>'match_id' as match_id,
-      (r->>'home_goals')::integer as hg,
-      (r->>'away_goals')::integer as ag
-    from jsonb_array_elements(coalesce(p_results,'[]'::jsonb)) r
-    where (r->>'home_goals') ~ '^[0-9]{1,2}$'
-      and (r->>'away_goals') ~ '^[0-9]{1,2}$'
-  ), scored as (
+  with scored as (
     select p.user_id,
-      case when p.home_goals = r.hg and p.away_goals = r.ag then 5
-        when sign(p.home_goals-p.away_goals) = sign(r.hg-r.ag) then 3
+      case when p.home_goals = m.home_goals and p.away_goals = m.away_goals then 5
+        when sign(p.home_goals-p.away_goals) = sign(m.home_goals-m.away_goals) then 3
         else 0 end as points,
-      (p.home_goals = r.hg and p.away_goals = r.ag) as exact
+      (p.home_goals = m.home_goals and p.away_goals = m.away_goals) as exact
     from public.porra_predictions p
     join public.porra_matches m on m.match_id = p.match_id
-    join results r on r.match_id = p.match_id
-    where (m.kickoff at time zone 'Europe/Madrid')::date
-      between p_week_start and p_week_start + 6
+    where m.status = 'FINISHED'
+      and m.home_goals is not null and m.away_goals is not null
+      and (m.kickoff at time zone 'Europe/Madrid')::date
+        between p_week_start and p_week_start + 6
   )
   select coalesce(jsonb_agg(row order by (row->>'points')::integer desc,(row->>'exact')::integer desc),'[]'::jsonb)
   from (
@@ -106,5 +100,15 @@ as $$
   ) t;
 $$;
 
+-- Firma antigua: conserva compatibilidad, pero los resultados del cliente se ignoran.
+create or replace function public.porra_ranking(p_results jsonb,p_week_start date)
+returns jsonb
+language sql security definer set search_path to ''
+as $$
+  select public.porra_ranking(p_week_start);
+$$;
+
+revoke all on function public.porra_ranking(date) from public;
 revoke all on function public.porra_ranking(jsonb,date) from public;
+grant execute on function public.porra_ranking(date) to anon,authenticated;
 grant execute on function public.porra_ranking(jsonb,date) to anon,authenticated;
