@@ -36,3 +36,8 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}button:not
 
 /* Identidad pública junto a cada marca del ranking. */
 .rank-player{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.rank-player-name{min-width:0;overflow-wrap:anywhere}.rank-avatar{width:26px;height:26px;flex:0 0 26px;display:inline-grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#24364c,#101b2a);border:1px solid #53677f;font-size:15px;line-height:1}.rank-player>small{width:100%;margin-left:32px}
+
+.duel-rank-identity{display:flex;align-items:center;gap:8px;min-width:0}
+.duel-rank-avatar{width:26px;height:26px;flex:0 0 26px;display:inline-grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.09);font-size:16px;line-height:1}
+.duel-season-identity{display:inline-flex;align-items:center;gap:6px;vertical-align:middle}
+.duel-season-identity .duel-rank-avatar{width:22px;height:22px;flex-basis:22px;font-size:14px}
