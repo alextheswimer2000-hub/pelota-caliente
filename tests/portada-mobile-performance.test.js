@@ -1,0 +1,20 @@
+// Regresión de optimizaciones de animación para la portada móvil.
+const assert = require("node:assert");
+const fs = require("node:fs");
+const path = require("node:path");
+const root = path.join(__dirname, "..");
+const css = fs.readFileSync(path.join(root, "portada-inicio.css"), "utf8");
+const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
+const marker = css.lastIndexOf("RENDIMIENTO MOVIL V120");
+assert.ok(marker >= 0, "Existe el bloque de rendimiento móvil");
+const fix = css.slice(marker);
+assert.ok(fix.includes(".pc-bola{animation-play-state:paused}"), "Las pelotas decorativas no animan cuando están ocultas");
+assert.ok(fix.includes("body.en-baloncesto .pc-bola{animation-play-state:running}"), "Las pelotas se animan al entrar en baloncesto en escritorio");
+assert.ok(fix.includes("@media(max-width:699px)"), "Hay reglas específicas para móvil");
+assert.ok(fix.includes(".pc-bolas-laterales{display:none!important}"), "Se retiran seis elementos decorativos animados de la vista móvil");
+assert.ok(fix.includes(".nav a.fantasy-nav,.nav a.basket-nav{animation:none}"), "Los botones de navegación conservan su aspecto sin pulsos continuos en móvil");
+assert.ok(html.includes('class="pc-bolas-laterales izq"') && html.includes('class="pc-bolas-laterales der"'), "Se conservan los elementos decorativos para escritorio");
+const cacheVersion = Number((sw.match(/CACHE_NAME = "pelota-caliente-v(\d+)"/) || [])[1]);
+assert.ok(cacheVersion >= 120, "La PWA renueva caché");
+console.log("portada-mobile-performance.test.js OK");
