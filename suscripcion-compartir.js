@@ -315,7 +315,8 @@
     } else {
       objetivos.forEach(pintar);
     }
-    vigilarImagenes();
+    /* navegacion.js ya optimiza imágenes estáticas y dinámicas; solo usamos el respaldo si no está presente. */
+    if (!window.__pcNavigationMediaObserver) vigilarImagenes();
   }
 
   if (document.readyState === "loading") {
