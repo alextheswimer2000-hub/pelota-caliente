@@ -150,3 +150,69 @@ html{scroll-padding-top:136px}
  .card .summary{-webkit-line-clamp:3;font-size:11px}
  .card .competition-badge{font-size:7px}
 }
+
+/* PORTADA EDITORIAL MOVIL V118: jerarquia clara para la noticia principal y sus apoyos. */
+@media(max-width:720px){
+ #portada-editorial .editorial-layout{
+  grid-template-columns:minmax(0,1fr);gap:13px
+ }
+ #portada-editorial .editorial-main{
+  min-width:0;overflow:hidden;border:1px solid #39465b;
+  border-radius:12px;background:linear-gradient(155deg,#192333,#111722)
+ }
+ #portada-editorial .editorial-main img{
+  display:block;width:100%;height:auto;aspect-ratio:16/9;
+  object-fit:cover;filter:saturate(.95)
+ }
+ #portada-editorial .editorial-main-copy{padding:16px}
+ #portada-editorial .editorial-main-copy .tag{
+  display:inline-flex;max-width:100%;padding:5px 8px;
+  border:1px solid #735b32;border-radius:4px;
+  color:#f0c875;font-size:8px;line-height:1.4;
+  letter-spacing:1px;overflow-wrap:anywhere
+ }
+ #portada-editorial .editorial-main h2{
+  margin:11px 0 8px;font-size:clamp(22px,6vw,29px);
+  line-height:1.12;letter-spacing:-.55px;text-wrap:balance
+ }
+ #portada-editorial .editorial-main p{
+  display:-webkit-box;-webkit-box-orient:vertical;
+  -webkit-line-clamp:4;overflow:hidden;
+  margin:9px 0 13px;font-size:12px;line-height:1.6;
+  color:#c2ccda
+ }
+ #portada-editorial .editorial-main .read-more{
+  display:inline-flex;align-items:center;min-height:38px;
+  padding:8px 10px;border:1px solid #6f5934;
+  border-radius:6px;background:#e8b65b12;
+  font-size:9px;line-height:1.35
+ }
+ #portada-editorial .editorial-side{
+  display:grid;grid-template-columns:minmax(0,1fr);gap:9px;
+  border:0;border-top:1px solid #303b4e;padding-top:10px
+ }
+ #portada-editorial .editorial-item{
+  min-width:0;padding:13px 14px;border:1px solid #303b4e;
+  border-radius:9px;background:linear-gradient(120deg,#151e2b,#111722)
+ }
+ #portada-editorial .editorial-item .tag{
+  font-size:8px;line-height:1.4;letter-spacing:.8px
+ }
+ #portada-editorial .editorial-item h3{
+  margin:7px 0 6px;font-size:14px;line-height:1.35;
+  letter-spacing:-.15px;overflow-wrap:anywhere
+ }
+ #portada-editorial .editorial-item p{
+  margin:0;color:#8492a7;font-size:9px;line-height:1.4
+ }
+}
+@media(max-width:420px){
+ #portada-editorial .editorial-zone{padding:12px!important}
+ #portada-editorial .editorial-main-copy{padding:14px}
+ #portada-editorial .editorial-main h2{font-size:22px}
+ #portada-editorial .editorial-item{padding:12px}
+ #portada-editorial .editorial-item h3{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+ #portada-editorial .editorial-main img{transition:none}
+}
