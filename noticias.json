@@ -1,55 +1,55 @@
 {
-  "ultima_actualizacion": "2026-12-21T04:40:48.586545+00:00",
+  "ultima_actualizacion": "2026-12-21T05:39:55.872755+00:00",
   "total_noticias": 100,
-  "total_con_resumen_propio": 84,
-  "pendientes_de_resumen": 16,
-  "pendientes_resumibles_auto": 11,
+  "total_con_resumen_propio": 85,
+  "pendientes_de_resumen": 15,
+  "pendientes_resumibles_auto": 10,
   "diagnostico_resumenes": {
-    "actualizado": "2026-12-21T04:41:44.526477+00:00",
+    "actualizado": "2026-12-21T05:40:52.653306+00:00",
     "total": 100,
-    "con_resumen_propio": 84,
-    "pendientes_total": 16,
-    "pendientes_resumibles": 11,
+    "con_resumen_propio": 85,
+    "pendientes_total": 15,
+    "pendientes_resumibles": 10,
     "no_resumibles_auto": {
       "enlace_indirecto": 2,
-      "video_o_galeria": 2,
-      "pagina_de_datos": 1
+      "video_o_galeria": 1,
+      "pagina_de_datos": 2
     },
     "no_resumibles_total": 5,
-    "cobertura_sobre_resumibles_pct": 88.4,
+    "cobertura_sobre_resumibles_pct": 89.5,
     "ultima_ejecucion": {
-      "fecha": "2026-12-21T04:41:44.522060+00:00",
-      "revisados": 12,
-      "generados": 1,
+      "fecha": "2026-12-21T05:40:52.649616+00:00",
+      "revisados": 14,
+      "generados": 2,
       "descartes": {
-        "sin_texto": 4,
-        "http_fuente": 1,
+        "http_fuente": 2,
+        "sin_texto": 5,
         "copia_literal": 2,
         "error_fuente": 1
       },
-      "en_espera_omitidos": 10,
+      "en_espera_omitidos": 7,
       "segunda_pasada": {
-        "revisados": 3,
-        "generados": 1
+        "revisados": 2,
+        "generados": 0
       },
       "aplazados_segunda_pasada": 0,
       "reintentos_espera": {
         "revisados": 7,
-        "generados": 1
+        "generados": 0
       },
-      "imagenes_nuevas": 1,
-      "imagenes_revisadas": 1
+      "imagenes_nuevas": 4,
+      "imagenes_revisadas": 3
     },
     "baloncesto_por_competicion": {
       "nba": {
-        "total": 6,
-        "con_resumen_propio": 6,
-        "con_imagen": 5,
+        "total": 7,
+        "con_resumen_propio": 7,
+        "con_imagen": 6,
         "enlace_indirecto": 0
       },
       "acb": {
         "total": 14,
-        "con_resumen_propio": 11,
+        "con_resumen_propio": 10,
         "con_imagen": 14,
         "enlace_indirecto": 0
       },
@@ -68,16 +68,16 @@
     }
   },
   "diagnostico_imagenes": {
-    "actualizado": "2026-12-21T04:41:44.526550+00:00",
+    "actualizado": "2026-12-21T05:40:52.653377+00:00",
     "total": 100,
-    "con_imagen": 91,
-    "sin_imagen": 9
+    "con_imagen": 94,
+    "sin_imagen": 6
   },
-  "duplicados_descartados": 9,
+  "duplicados_descartados": 7,
   "directos_duplicados_descartados": 3,
-  "casi_identicas_descartadas": 34,
+  "casi_identicas_descartadas": 36,
   "sin_fecha_descartadas": 0,
-  "caducadas_48h_descartadas": 399,
+  "caducadas_48h_descartadas": 411,
   "fuentes": [
     {
       "medio": "Marca",
@@ -86,7 +86,7 @@
     },
     {
       "medio": "AS",
-      "noticias": 28,
+      "noticias": 29,
       "estado": "Correcto"
     },
     {
@@ -126,12 +126,12 @@
     },
     {
       "medio": "Europa League · Actualidad internacional",
-      "noticias": 8,
+      "noticias": 9,
       "estado": "Correcto"
     },
     {
       "medio": "Premier League · Actualidad internacional",
-      "noticias": 19,
+      "noticias": 18,
       "estado": "Correcto"
     },
     {
@@ -146,7 +146,7 @@
     },
     {
       "medio": "Bundesliga · Actualidad internacional",
-      "noticias": 25,
+      "noticias": 23,
       "estado": "Correcto"
     },
     {
@@ -161,7 +161,7 @@
     },
     {
       "medio": "MLS · Actualidad internacional",
-      "noticias": 23,
+      "noticias": 24,
       "estado": "Correcto"
     },
     {
@@ -176,12 +176,12 @@
     },
     {
       "medio": "ESPN · Fútbol",
-      "noticias": 9,
+      "noticias": 10,
       "estado": "Correcto"
     },
     {
       "medio": "ESPN Deportes · NBA",
-      "noticias": 24,
+      "noticias": 25,
       "estado": "Correcto"
     },
     {
@@ -206,7 +206,7 @@
     },
     {
       "medio": "ACB · Liga Endesa",
-      "noticias": 12,
+      "noticias": 13,
       "estado": "Correcto"
     },
     {
@@ -281,19 +281,19 @@
     },
     {
       "medio": "Jijantes / Gerard Romero (YouTube)",
-      "noticias": 0,
-      "estado": "Error",
-      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
+      "noticias": 15,
+      "estado": "Correcto"
     }
   ],
-  "incidencias_activas": [
-    {
-      "medio": "Jijantes / Gerard Romero (YouTube)",
-      "estado": "Error",
-      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
-    }
-  ],
+  "incidencias_activas": [],
   "historial_alertas": [
+    {
+      "fecha": "2026-12-21T05:39:55.467326+00:00",
+      "tipo": "recuperacion",
+      "medio": "Jijantes / Gerard Romero (YouTube)",
+      "estado": "Correcto",
+      "detalle": "La fuente vuelve a responder con noticias válidas."
+    },
     {
       "fecha": "2026-12-21T04:40:48.102128+00:00",
       "tipo": "incidencia",
@@ -625,18 +625,6 @@
     }
   ],
   "enlaces_resueltos_google": {
-    "480f91a1bbd1ccc7": "https://www.marca.com/baloncesto/euroliga/2026/12/17/sergio-scariolo-fichara-hapoel-suplir-itoudis.html",
-    "4a18cd73c2d89a70": "https://www.mundodeportivo.com/baloncesto/acb/20261217/1004264236/baja-ultima-hora-real-madrid-timothe-luwawu-cabarrot-no-jugara-valencia-basket.html",
-    "4b6cfa15d305812d": "https://www.beinsports.com/es-us/football/ligue-1/articles/quentin-ndjantou-la-nueva-joya-del-psg-que-sigue-los-pasos-de-kylian-mbapp%C3%A9-y-d%C3%A9sir%C3%A9-dou%C3%A9-2026-12-20",
-    "f443a420c7c56556": "https://www.beinsports.com/es-us/football/premier-league/articles/el-arsenal-vuelve-a-la-senda-del-triunfo-tras-mini-crisis-2026-12-13",
-    "d0bb7ff352f6a83c": "https://m.dongqiudi.com/es/article/100088950",
-    "109ba3724fbfb6e4": "https://onefootball.com/es/video/the-premier-league-might-be-cooked-43951673",
-    "49ef858e1e29d85f": "https://www.sport.es/es/videos/barca/20261220/madrid-dice-liga-imposible/137679406.shtml",
-    "0c882f5cc9f2ff9d": "https://www.sport.es/es/videos/espanyol/20261220/sarabia-venimos-haciendo-cosas/137679344.shtml",
-    "f45b1c683bebceec": "https://espndeportes.espn.com/basquetbol/nba/video/_/juegoId/401910147",
-    "3595baa5ea6cd468": "https://www.mundodeportivo.com/baloncesto/acb/20261217/1004264301/pena-madrid-solicita-retirada-dorsal-23-llull.html",
-    "29e3282a715a1237": "https://www.mundodeportivo.com/baloncesto/acb/20261217/1004264299/raieste-alero-ucam-operado-taquicardia-supraventricular.html",
-    "2ce0e7befedebabb": "https://as.com/baloncesto/euroliga/pedro-martinez-sancionado-f202612-n/",
     "9db56c42de953eb0": "https://acb.com/es/liga/noticias/sander-raieste-intervenido-con-exito-de-una-taquicardia-ventricular-146714",
     "92480e23cf00e54c": "https://as.com/baloncesto/nba/la-nba-tambien-ira-a-catar-f202612-n/",
     "8240bdc717507fa7": "https://www.beinsports.com/es-us/football/premier-league/articles/todos-los-goles-manchester-city-vs-hull-city-premier-league-2026-12-19",
@@ -1124,20 +1112,52 @@
     "5a30744888ef7308": "https://m.dongqiudi.com/es/highlights/54579543",
     "edcefd9b49f246dc": "https://m.dongqiudi.com/es/news/421464",
     "43fb74ac87e9075d": "https://www.eurosport.es/futbol/bundesliga/2026-2027/leipzig-dortmund_mtc21893419/live-lineup.shtml",
-    "400848a89979ff70": "https://onefootball.com/es/noticias/borussia-dortmund-cae-fuera-y-la-bundesliga-estrena-lider-en-solitario-43993164"
+    "400848a89979ff70": "https://onefootball.com/es/noticias/borussia-dortmund-cae-fuera-y-la-bundesliga-estrena-lider-en-solitario-43993164",
+    "309e5f3a77f6016a": "https://www.mundodeportivo.com/baloncesto/nba/20261221/1004265460/aday-mara-cal-arena-nba-le-empieza-calado.html",
+    "9cb8780dcb027797": "https://espndeportes.espn.com/basquetbol/nba/juego/_/juegoId/401910153/kings-heat",
+    "3dfed74bd50d57ae": "https://live.acb.com/es/partidos/valencia-basket-vs-la-laguna-tenerife-105488/estadisticas",
+    "122f91e1c4b7013d": "https://www.eurohoops.net/es/euroleague-es/2052393/chris-jones-se-lleva-el-mvp-de-la-jornada-18-de-euroliga/",
+    "9c9371faaea392af": "https://www.marca.com/baloncesto/acb/2026/12/18/liga-u-directo-i-euskaltax-bilbao-kids-us-manresa.html",
+    "e179d50112f07aba": "https://www.mundodeportivo.com/baloncesto/acb/20261218/1004264712/tobey-refuerza-pintura-unicaja-apunta-debutar-joventut.html",
+    "a8d28653aee9fe87": "https://www.eurosport.es/futbol/europa-league/2026-2027/nk-celje-nec_mtc21878890/live-lineup.shtml",
+    "e682554ef13eb44b": "https://onefootball.com/es/noticias/patrik-schick-hace-historia-en-la-bundesliga-con-una-hazana-poco-comun-43992018",
+    "2fd6f34eec4e5ff6": "https://www.dazn.com/es-ES/news/futbol/champions-league-femenina-donde-ver-online-uefa-womens-champions-league/z2mzp1ukexvw10rymo7uoyb1a",
+    "7ad8111a9beaf770": "https://m.dongqiudi.com/es/stats/corners/50000828-17052",
+    "83f2e73794505f3c": "https://m.dongqiudi.com/es/odds/ats/27756",
+    "5d7ae026c3d2afdb": "https://m.dongqiudi.com/es/preview/54494506"
   },
   "intentos_resolucion_google": {
     "bf67a4bcaaba59f6": "2026-12-20T00:02:17.917900+00:00"
   },
   "noticias": [
     {
-      "titulo": "Además de Messi, ¿qué leyendas de MLS despidieron a Tévez?",
-      "medio": "MLS Español",
-      "enlace": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNalZFS3RaYzRyWWR1a0RWY1dVSXJ0MXItYWJrN1JKdzVXN0Fqbmt6WWxWU185LXM4Z1ZOOWtfc1drazBITHlmY1BfdWE3a1ZHTGphZnM0bnJfblhDNTRSdThBVzA4Zm5iME0zWUhHTHJBOUJxczNDT044b083U0VhNThRZmtObGo4NXJNUkZES1ktc1l6UkR2by1weXhnYmhuUEpxSg?oc=5",
-      "fecha": "2026-12-21T02:25:23+00:00",
-      "competicion": "internacional",
+      "titulo": "Saltaron chispas entre Casadó y Mbappé en Riazor: \"Tengo los mismos Balones de Oro que tú\"",
+      "medio": "SPORT",
+      "enlace": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOQzdnTWt5RS0zWlpVQVhaSUFTa3d3SWY3UmJOMGdTNUlTcW5oemZVZnNXRmtPWmlHS2UwSUt2cHBZaTJjMnQ0dVlId2VCTlJKV0NlRmliUkZUMWR6QXpuV3ZwRjk1S1NLa3hOZlNkRUk4TURWanJyWXNzTHowQUFrSkxFZ2N1eUhfUElMcmJpa9IBjwFBVV95cUxOczd6X0laSlNOT01ZcVI4RTlnQ0c3clZVNkhMSXRORUZJRXZ2SVhxNkx2YzF2ZmNvWGJZejkyUWdaQWZpYllPZllLSXp1YnZmTmtDZ0ZrQ1h4OWdqbFhnZVU0UkJCRkc4bmhpR2FGS1ViQ0F3SDRTYkVyVUQ2b1l6VVFzc201a21RVU1nZzhnSQ?oc=5",
+      "fecha": "2026-12-21T05:30:51+00:00",
+      "competicion": "general",
       "deporte": "futbol",
       "tipo_contenido": "noticia"
+    },
+    {
+      "titulo": "Lo que no se vio del Deportivo - Real Madrid: la bronca de Chendo a Vinicius, la provocación a Mbappé y el regalo de Diomande",
+      "medio": "SPORT",
+      "enlace": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQZDFaeUwyV2czVU0zSzhwZGxicXVUa19tVFJzVU93a05sYVc1ZGh0M3F2VzRPNS1oM2lJbUZtaHJZQU9OYk1SV2h4UXRQX21nNENHbTdGUkRjTl9XTzZzaVRibHpuRHduSWhMMFo5WXhqc3MybWxNb3R0SVJjbWZSSEI0NW90aHNteER3TVZjN29ZcC1OTW41Y05QNG9pV3E3OVRMRk40SmhhODNPN19YWTcxZmxYVFNsS2J1eEdQODRzVE3SAcMBQVVfeXFMTnlpVXh6YktlRkZzZ1dfOEh4QXRhZ2dVY0E4UE9VUm1rRzMzaW1EWC1RSlNsV21OZ1ZYdHpSMnhmUFJReG93MXZ6dUw5d0UyTjl4V1RsN1ltaDdZR1NZTzVNMXBlaS0zS2JodU55TG1HMGtxZlQyaFItTkJVNXFEeE1yZzlVX2dYZ3lIUEtHOTFyZUhFUHd0R1Rlcnh6eGdqR0NLaEtDWlZNMVZDS2N5NDdad3VndEtEY1B5YWhVNTZzNy1z?oc=5",
+      "fecha": "2026-12-21T05:30:50+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia"
+    },
+    {
+      "titulo": "Aday Mara, una de cal y una de arena: la NBA le empieza a tener calado",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/baloncesto/nba/20261221/1004265460/aday-mara-cal-arena-nba-le-empieza-calado.html",
+      "fecha": "2026-12-21T05:00:58+00:00",
+      "competicion": "nba",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2026/12/21/6b28b10fe0f98.r_d.679-373-8837.jpeg",
+      "resumen_propio": "Aday Mara sumó 12 puntos y 7 rebotes en la victoria del Oklahoma City Thunder sobre los Atlanta Hawks, aunque el pívot aragonés sufrió el acoso físico de sus rivales y la falta de apoyo de los árbitros."
     },
     {
       "titulo": "La despedida de Tevez: emoción y partidazo con Carlitos y Messi como figuras",
@@ -1260,24 +1280,6 @@
       "imagen": "https://vdmedia.as.com/mcv/diarioas/multimedia/20261221/1251696_000542_still.0000001.jpg"
     },
     {
-      "titulo": "Arteta: \"Hincapie hace que el ataque fluya de otra manera\"",
-      "medio": "SPORT",
-      "enlace": "https://www.sport.es/es/videos/premier-league/20261221/arteta-hincapie-ataque-fluya-manera/137697770.shtml",
-      "fecha": "2026-12-20T23:51:15+00:00",
-      "competicion": "premier",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia"
-    },
-    {
-      "titulo": "Messi: \"Mi viejo quería que disfrutase de mi último mundial\"",
-      "medio": "SPORT",
-      "enlace": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQMlBqWkpBU2VhYkFkMFU3M2hXRkE1MDROSEMwc2U1Qm1WQml2NVNiRWc3cFdLVUFWRTRLRWVNanV6b2JZa2xONjFibUhfM0tCVjV4bVhjdEdJQUt2cklEbnFJajM0c1FDaS1VcGhTM25RNC1nNG5tS2UtUTVyZHlwVW01T3luTkZxSkhXb25MR21jemNzNEludVhKZE81NkNh0gGgAUFVX3lxTE5EbkhveXJIdFB4NjRYUUJDV1F6UVl4NjFWbG9ydjd3NnpGZ3U2eldNajh4VEY1MmQyWXZlTzVSdVYtd3puSTdPeWF0dFB0Q0I4M3dOdGk0SWFyeWxBZkREb3lXZkJMUEI0X0RVLXpwYkVrdlRCN2F1aUdvckRscmc3WndXTU43Z1k4dWk4blJDY01DbWppMkpDeHJtODlQRnU?oc=5",
-      "fecha": "2026-12-20T23:49:52+00:00",
-      "competicion": "internacional",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia"
-    },
-    {
       "titulo": "Bruno Fernandes, contundente tras caer el United al último lugar",
       "medio": "Mundo Deportivo",
       "enlace": "https://www.mundodeportivo.com/futbol/premier-league/20261221/1004265457/bruno-fernandes-contundente-caer-united-ultimo-lugar.html",
@@ -1351,7 +1353,8 @@
       "competicion": "laliga",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "imagen": "https://img.asmedia.epimg.net/resizer/v2/IDI7U32POFE6NLXKWKRDWXET6M.jpg?auth=5f1cd5caee52e018cbe501c46a9857c14a56dbe691d7682e15077aee62187ecb"
+      "imagen": "https://img.asmedia.epimg.net/resizer/v2/IDI7U32POFE6NLXKWKRDWXET6M.jpg?auth=5f1cd5caee52e018cbe501c46a9857c14a56dbe691d7682e15077aee62187ecb",
+      "resumen_propio": "Pellegrini alineará a Valles, Natan, Roca, Deossa, Ruibal, Isco, Abde y Cucho para cerrar el año en San Mamés, tras las bajas de Fornals y Ceballos."
     },
     {
       "titulo": "Hidalgo: \"El segundo gol nos ha hecho daño\"",
@@ -1691,6 +1694,16 @@
       "resumen_propio": "El FC Barcelona encajó una derrota en casa del Surne Bilbao Basket (92-91) y desciende a la sexta posición de la Liga Endesa, mientras que el FIATC Girona remontó el derbi catalán ante el Kids&Us Manresa."
     },
     {
+      "titulo": "NK Celje - NEC Convocatoria & Alineación: Europa League Fútbol",
+      "medio": "Eurosport",
+      "enlace": "https://www.eurosport.es/futbol/europa-league/2026-2027/nk-celje-nec_mtc21878890/live-lineup.shtml",
+      "fecha": "2026-12-20T20:47:21+00:00",
+      "competicion": "europa-league",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://assets.eurosport.io/web/img/og/eurosport.jpg"
+    },
+    {
       "titulo": "Gila pasa por el quirófano y no jugará hasta la próxima temporada",
       "medio": "Mundo Deportivo",
       "enlace": "https://www.mundodeportivo.com/futbol/serie-a/20261220/1004265403/gila-pasa-quirofano-no-jugara-proxima-temporada.html",
@@ -1798,6 +1811,16 @@
       "tipo_contenido": "noticia",
       "imagen": "https://acbcom-assets-prod.s3.amazonaws.com/mediacenter/965271-148916.jpeg",
       "resumen_propio": "El Surne Bilbao Basket ha logrado su quinto triunfo consecutivo, situándose en su mejor inicio histórico de la Liga Endesa con un balance de 9-4."
+    },
+    {
+      "titulo": "El 1x1 del Barça ante el Surne Bilbao",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/baloncesto/acb/20261220/1004265341/1x1-barca-surne-bilbao.html",
+      "fecha": "2026-12-20T18:52:24+00:00",
+      "competicion": "acb",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2026/12/20/6b28132f9e670.r_d.709-878-9002.jpeg"
     },
     {
       "titulo": "Caos histórico del United",
@@ -1916,15 +1939,6 @@
       "tipo_contenido": "noticia"
     },
     {
-      "titulo": "Poyet alucina con la transformación de Araujo lejos del Barça: “En el Liverpool es una máquina”",
-      "medio": "SPORT",
-      "enlace": "https://www.sport.es/es/noticias/barca/poyet-alucina-transformacion-araujo-lejos-137684289",
-      "fecha": "2026-12-20T16:00:14+00:00",
-      "competicion": "premier",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia"
-    },
-    {
       "titulo": "100-81: Baskonia despierta en el último cuarto y hunde más al Andorra",
       "medio": "Mundo Deportivo",
       "enlace": "https://www.mundodeportivo.com/baloncesto/acb/20261220/1004265297/100-81-baskonia-despierta-ultimo-cuarto-hunde-andorra.html",
@@ -1978,17 +1992,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://img.asmedia.epimg.net/resizer/v2/QEHZXFJOMJEFVKTNZZCLPJOOLE.jpeg?auth=695115834b4ef003b658d50502d54d33e18bbf6ef6ee84ff4900fb7492a89b18&width=1472&height=828&focal=767%2C533",
       "resumen_propio": "El Mallorca se marchó con un punto tras empatar en el último suspiro gracias a un penalti de Agus Medina, que anuló la ventaja de Cerdá."
-    },
-    {
-      "titulo": "Un Valencia Basket sin TJ Shorts se condena en el último cuarto",
-      "medio": "MARCA",
-      "enlace": "https://www.marca.com/baloncesto/acb/2026/12/20/valencia-basket-tj-shorts-condena-ultimo-cuarto.html",
-      "fecha": "2026-12-20T14:23:09+00:00",
-      "competicion": "acb",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "resumen_propio": "La Laguna Tenerife venció al Valencia Basket en el Roig Arena gracias a un 15-29 en el último cuarto y a los triples de Aaron Doornekamp, aprovechando la baja de TJ Shorts.",
-      "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/20/6b27de74a1e02.jpeg"
     },
     {
       "titulo": "Fiorentina, crisis sin fin",
@@ -2100,16 +2103,6 @@
       "resumen_propio": "Quentin Ndjantou, de 19 años, ha marcado en tres partidos consecutivos con el PSG, igualando un registro histórico de Mbappé y Doué. Luis Enrique, entrenador del conjunto parisino, ha destacado su versatilidad y su capacidad para jugar como delantero centro o por las bandas."
     },
     {
-      "titulo": "Iowa da la sorpresa y derrota de visita a Tennessee para avanzar en el CFP",
-      "medio": "ESPN Deportes",
-      "enlace": "https://espndeportes.espn.com/futbol-americano/ncaaf/nota/_/id/17659187/ncaa-college-football-cfp-iowa-derrota-tennessee-avanza",
-      "fecha": "2026-12-19T21:40:00+00:00",
-      "competicion": "deportes",
-      "deporte": "futbol-americano",
-      "tipo_contenido": "noticia",
-      "resumen_propio": "Iowa dio la sorpresa en Knoxville al vencer 25-24 a Tennessee y avanzar a los cuartos de final del College Football Playoff, en la primera victoria de su historia en el torneo. Hank Brown decidió el partido a 2:35 del final recuperando su propio balón suelto en la zona de anotación, y los Hawkeyes se medirán a Notre Dame el 1 de enero en el Cotton Bowl."
-    },
-    {
       "titulo": "La sangría no acaba en los Thunder",
       "medio": "Diario AS",
       "enlace": "https://as.com/baloncesto/nba/la-sangria-no-acaba-en-los-thunder-f202612-n/",
@@ -2182,6 +2175,17 @@
       "deporte": "futbol",
       "tipo_contenido": "noticia",
       "resumen_propio": "El delantero del Bayer Leverkusen, Patrik Schick, ha marcado su gol número 100 en la Bundesliga en esta década, empatando la marca de Harry Kane."
+    },
+    {
+      "titulo": "Patrik Schick hace historia en la Bundesliga con una hazaña poco común 💯",
+      "medio": "OneFootball",
+      "enlace": "https://onefootball.com/es/noticias/patrik-schick-hace-historia-en-la-bundesliga-con-una-hazana-poco-comun-43992018",
+      "fecha": "2026-12-19T14:30:00+00:00",
+      "competicion": "bundesliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "resumen_propio": "El delantero del Bayer Leverkusen, Patrik Schick, alcanzó los 100 goles en la Bundesliga de la década al marcar el penalti que dio el 2-0 al Eintracht Frankfurt.",
+      "imagen": "https://photobooth-api.onefootball.com/api/screenshot/%2Fv2%2Fphotobooth%2Fcms%2Fes%2F43992018%3Fdate=2026-12-21"
     },
     {
       "titulo": "Y el Palau se llenó de lo peor posible: tristeza e indiferencia",
