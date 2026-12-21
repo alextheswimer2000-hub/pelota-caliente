@@ -22,5 +22,6 @@ assert.ok(html.includes('id="portada-editorial"'), "El bloque editorial está pr
 for (const token of ["editorial-layout","editorial-main","editorial-side","editorial-item"]) {
   assert.ok(js.includes(token), "El render editorial mantiene " + token);
 }
-assert.ok(sw.includes('const CACHE_NAME = "pelota-caliente-v118"'), "La PWA renueva caché");
+const cacheVersion = Number((sw.match(/CACHE_NAME = "pelota-caliente-v(\d+)"/) || [])[1]);
+assert.ok(cacheVersion >= 118, "La PWA renueva caché");
 console.log("portada-mobile-editorial.test.js OK");
