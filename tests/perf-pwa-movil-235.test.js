@@ -24,7 +24,7 @@ const pages = [
   "equipos.html", "estadisticas-jugadores.html", "crear-partida.html",
 ];
 for (const page of pages) {
-  const html = read(page);
+  const html = read(page) + (page === "crear-partida.html" ? read("crear-partida.js") : "");
   ok(html.includes('<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4">'),
     page + ": Supabase con defer");
   ok(html.includes('<script defer src="./supabase-guard.js">'),
@@ -34,7 +34,7 @@ for (const page of pages) {
   ok(html.includes('document.addEventListener("DOMContentLoaded",()=>{'),
     page + ": arranque en DOMContentLoaded");
 }
-const crear = read("crear-partida.html");
+const crear = read("crear-partida.html") + read("crear-partida.js");
 ok(crear.includes('<script defer src="./carrera-identidad.js">'),
   "crear-partida: carrera-identidad con defer");
 ok(!crear.includes("password.length<6"),

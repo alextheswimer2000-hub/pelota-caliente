@@ -5,7 +5,9 @@ const fs = require("node:fs");
 // Modo Carrera partido (v87): conjunto HTML+CSS+JS.
 const html = ["modo-carrera.html", "modo-carrera.css", "modo-carrera-hub.css",
   "carrera-musica-entrenamiento.js", "modo-carrera.js"].map((f) => fs.readFileSync(f, "utf8")).join("\n");
-const crear = fs.readFileSync("crear-partida.html", "utf8");
+// Crear partida partido (v103): conjunto HTML+CSS+JS.
+const crear = ["crear-partida.html", "crear-partida.css", "crear-partida.js"]
+  .map((f) => fs.readFileSync(f, "utf8")).join("\n");
 const sw = fs.readFileSync("sw.js", "utf8");
 const identidad = require("../carrera-identidad.js");
 

@@ -2,7 +2,9 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 
-const crear = fs.readFileSync("crear-partida.html", "utf8");
+// Crear partida partido (v103): conjunto HTML+CSS+JS.
+const crear = ["crear-partida.html", "crear-partida.css", "crear-partida.js"]
+  .map((f) => fs.readFileSync(f, "utf8")).join("\n");
 // Modo Carrera partido (v87): conjunto HTML+CSS+JS.
 const carrera = ["modo-carrera.html", "modo-carrera.css", "modo-carrera-hub.css",
   "carrera-musica-entrenamiento.js", "modo-carrera.js"].map((f) => fs.readFileSync(f, "utf8")).join("\n");
@@ -96,5 +98,5 @@ test("catalogo real de ligas y clubes, sin inventar y con sesion", () => {
 });
 
 test("cache PWA renovada para que la pagina nueva llegue al movil", () => {
-  assert.ok(/pelota-caliente-v(5[3-9]|[6-9]\d)/.test(sw), "SW v53 o posterior");
+  assert.ok(Number((sw.match(/CACHE_NAME = "pelota-caliente-v(\d+)"/) || [])[1]) >= 53, "SW v53 o posterior");
 });

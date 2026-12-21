@@ -63,7 +63,7 @@ for (const m of ["settingsKeyHandler", 'event.key!=="Tab"',
 
 /* SEO fichas: canonical con id y metas sincronizadas. */
 for (const page of ["equipo.html", "jugador.html"]) {
-  const html = read(page);
+  const html = read(page) + read(page.replace(".html", ".js"));
   for (const m of ['link[rel="canonical"]', 'meta[property="og:url"]',
     'meta[property="og:description"]', 'meta[name="twitter:title"]',
     'meta[name="twitter:description"]', '"?id="+encodeURIComponent(id)']) {

@@ -1,0 +1,88 @@
+:root{color-scheme:dark;--bg:#080e12;--panel:#111c22;--panel2:#17262a;--line:#2c4038;--red:#ff3548;--gold:#ffbf47;--mint:#19e3b1;--muted:#9ebba7;--white:#f4f8f4}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(ellipse at 85% 0%,#263d35 0%,#111d22 42%,#080e13 100%);color:var(--white);font:14px 'DM Sans',sans-serif;display:flex;flex-direction:column;overflow:hidden}
+a{color:inherit}
+button,input,select{font:inherit}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+/* Cabecera minima: volver + titulo. Nada mas de la web en esta pagina. */
+.cp-top{flex:0 0 auto;display:flex;align-items:center;gap:14px;padding:10px clamp(12px,2.5vw,28px);border-bottom:1px solid #ffffff14;background:#0b1116cc;backdrop-filter:blur(14px)}
+.cp-back{font-size:11px;font-weight:800;color:var(--muted);text-decoration:none;white-space:nowrap}
+.cp-back:hover{color:#fff}
+.cp-brand{font:900 15px 'Barlow Condensed';letter-spacing:1.4px;white-space:nowrap}
+.cp-brand b{color:#ff6673}
+.cp-title{margin-left:auto;font:900 clamp(17px,2.4vw,26px) 'Barlow Condensed';letter-spacing:1.6px;text-transform:uppercase;white-space:nowrap}
+.cp-title em{font-style:normal;color:var(--gold)}
+/* Apaisado siempre: ordenador y movil tumbado comparten el mismo tablero
+   de dos columnas (formulario a la izquierda, clubes a la derecha). */
+.cp-board{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:minmax(270px,360px) minmax(0,1fr);gap:14px;padding:14px clamp(12px,2.5vw,28px) calc(14px + env(safe-area-inset-bottom))}
+.cp-form{display:flex;flex-direction:column;gap:12px;min-height:0;overflow:auto;padding:16px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(160deg,#16241f,#101a20);box-shadow:0 14px 34px #0006}
+.cp-step{font-size:9px;font-weight:900;letter-spacing:1.8px;color:var(--mint)}
+.cp-form h1{margin:0;font:900 clamp(26px,3.4vw,40px)/.95 'Barlow Condensed';letter-spacing:.6px;text-transform:uppercase}
+.cp-form h1 em{font-style:normal;color:#ff6673}
+.field label{display:block;color:var(--muted);font-size:9px;font-weight:900;letter-spacing:1.2px;margin-bottom:6px}
+.field input,.field select{width:100%;border:1px solid #3a5546;border-radius:9px;background:#0b1418;color:#fff;padding:12px;font-size:15px;outline:none}
+.field input:focus,.field select:focus{border-color:var(--mint);box-shadow:0 0 0 3px #19e3b122}
+.field select:disabled,.field input:disabled{opacity:.5}
+.cp-summary{border:1px dashed #3a5546;border-radius:10px;padding:11px 12px;font-size:12px;line-height:1.65;color:#cfe0d3;background:#0d1712}
+.cp-summary b{color:#fff}
+.cp-create{margin-top:auto;border:0;border-radius:12px;background:linear-gradient(110deg,#f04a5c,#bd263c);color:#fff;padding:16px;font-size:14px;font-weight:900;letter-spacing:1.2px;cursor:pointer;transition:filter .16s,transform .16s}
+.cp-create:hover:not(:disabled){filter:brightness(1.14)}
+.cp-create:active:not(:disabled){transform:scale(.985)}
+.cp-create:disabled{opacity:.45;cursor:not-allowed}
+.cp-status{font-size:11px;line-height:1.55;color:var(--gold);min-height:16px}
+.cp-auth{display:grid;gap:8px;border:1px solid #55452a;border-radius:10px;padding:12px;background:#1c160866}
+.cp-auth p{margin:0;font-size:11px;line-height:1.55;color:#e8d9ae}
+.cp-auth .row{display:grid;grid-template-columns:1fr 1fr auto;gap:7px}
+.cp-auth input{min-width:0;border:1px solid #55452a;border-radius:8px;background:#0b1418;color:#fff;padding:10px;font-size:13px}
+.cp-login{border:0;border-radius:8px;background:var(--gold);color:#241a02;padding:10px 14px;font-size:11px;font-weight:900;letter-spacing:.6px;cursor:pointer}
+.cp-auth small{font-size:10px;color:var(--muted)}
+.cp-auth small a{color:var(--mint)}
+.cp-clubs{display:flex;flex-direction:column;min-height:0;border:1px solid var(--line);border-radius:14px;background:#0e171dcc;box-shadow:0 14px 34px #0006;overflow:hidden}
+.cp-clubs-head{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 16px;border-bottom:1px solid #ffffff12}
+.cp-clubs-head h2{margin:0;font:800 19px 'Barlow Condensed';letter-spacing:1px;text-transform:uppercase}
+.cp-clubs-head span{font-size:9px;font-weight:900;letter-spacing:1.4px;color:var(--muted);white-space:nowrap}
+.cp-grid{flex:1 1 auto;min-height:0;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px;padding:14px;align-content:start;scrollbar-color:#3a5546 transparent}
+.cp-club{display:flex;align-items:center;gap:11px;min-height:64px;padding:11px 12px;border:1px solid #2c4038;border-radius:12px;background:linear-gradient(145deg,#1a2a26,#121e24);color:#fff;text-align:left;cursor:pointer;transition:border-color .15s,transform .15s,background .15s}
+.cp-club:hover{border-color:#57a37c;transform:translateY(-1px)}
+.cp-club[aria-pressed="true"]{border-color:var(--mint);background:linear-gradient(145deg,#173d2e,#122a2c);box-shadow:inset 0 0 0 1px var(--mint),0 10px 24px #0006}
+.cp-crest{flex:0 0 42px;position:relative;overflow:visible}
+.cp-crest .pc-crest-img{width:42px;height:46px;object-fit:contain;filter:drop-shadow(0 3px 6px #0008)}
+.cp-crest .pc-crest-fallback{display:grid;place-items:center;width:42px;height:46px;clip-path:polygon(0 0,100% 0,94% 76%,50% 100%,6% 76%);font:900 15px 'Barlow Condensed'}
+.cp-kit{flex:0 0 38px}.cp-kit .pc-kit-svg{display:block;width:38px;height:auto;filter:drop-shadow(0 3px 6px #0008)}
+.cp-crest{flex:0 0 42px;width:42px;height:46px;display:grid;place-items:center;clip-path:polygon(0 0,100% 0,94% 76%,50% 100%,6% 76%);background:linear-gradient(145deg,#ff6673,#365d40);color:#0e1a12;font:900 15px 'Barlow Condensed'}
+.cp-club b{display:block;font-size:13px;line-height:1.25;overflow-wrap:anywhere}
+.cp-club small{display:block;margin-top:3px;font-size:9px;font-weight:800;letter-spacing:1px;color:var(--muted);text-transform:uppercase}
+.cp-empty{grid-column:1/-1;border:1px dashed #3a5546;border-radius:12px;padding:26px 18px;text-align:center;color:var(--muted);font-size:13px;line-height:1.65}
+/* Movil en vertical: misma puerta de giro que el juego, con salida. */
+#cpLandscapeGate{display:none;position:fixed;inset:0;z-index:9999;background:radial-gradient(ellipse at 50% 25%,#263e35,#080e12 70%);color:#f4f8f4;align-items:center;justify-content:center;text-align:center;padding:24px}
+#cpLandscapeGate .card{max-width:330px;display:flex;flex-direction:column;align-items:center;gap:13px}
+#cpLandscapeGate .phone{font-size:58px;line-height:1;color:#d4efdc;animation:cpTurn 1.8s ease-in-out infinite alternate}
+@keyframes cpTurn{from{transform:rotate(0)}to{transform:rotate(90deg)}}
+#cpLandscapeGate b{font:900 29px 'Barlow Condensed';letter-spacing:2px}
+#cpLandscapeGate span{font-size:9px;letter-spacing:2px;color:#9ebba7}
+#cpLandscapeGate p{font-size:13px;line-height:1.6;color:#c2d0c7;margin:0}
+#cpLandscapeGate button{min-height:48px;width:100%;border:0;border-radius:10px;background:linear-gradient(110deg,#f04a5c,#bd263c);color:#fff;font-size:12px;font-weight:900;letter-spacing:.8px;cursor:pointer}
+#cpLandscapeGate button.secondary{background:transparent;color:#c2d0c7;border:1px solid #ffffff33}
+#cpLandscapeGate small{font-size:11px;color:var(--gold);min-height:15px}
+@media(orientation:portrait) and (max-width:950px){body:not(.cp-portrait-ok) #cpLandscapeGate{display:flex}}
+/* Si aun asi se sigue en vertical (o ventana estrecha de ordenador),
+   el tablero se apila y la pagina hace scroll: nada queda inaccesible. */
+@media(max-width:760px){
+ body{overflow:auto}
+ .cp-board{grid-template-columns:1fr}
+ .cp-form{overflow:visible}
+ .cp-grid{overflow:visible}
+ .cp-create{margin-top:4px}
+ .cp-auth .row{grid-template-columns:1fr}
+}
+@media(orientation:landscape) and (max-height:520px){
+ .cp-top{padding-top:6px;padding-bottom:6px}
+ .cp-board{padding-top:9px;gap:10px}
+ .cp-form{padding:12px;gap:9px}
+ .cp-form h1{font-size:25px}
+ .field input,.field select{padding:9px 11px;font-size:14px}
+ .cp-create{padding:12px}
+ .cp-club{min-height:54px;padding:8px 10px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}

@@ -29,7 +29,7 @@ for (const game of ["modo-carrera.html", "basket-arena.html", "fantasy.html"]) {
   ok(!shell.includes('"./' + game + '"'), game + " fuera del precache");
 }
 
-const jugador = read("jugador.html");
+const jugador = read("jugador.html") + read("jugador.js");
 ok(!jugador.includes('rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/chart.js'),
   "sin preload de Chart.js");
 ok(!jugador.includes('<script defer src="https://cdn.jsdelivr.net/npm/chart.js'),
