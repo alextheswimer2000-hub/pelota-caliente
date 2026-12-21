@@ -108,7 +108,7 @@ Promise.all([readJson("./datos_deportivos.json"),readJson("./datos_futbol_espano
     internacional. Se conserva exactamente la ventana de ±4 días y la
     comparación flexible de nombres del algoritmo anterior. */
  const pdLaLiga=base.filter(m=>m.codigo_competicion==="PD"&&Number.isFinite(dateOf(m).getTime()))
-  .map(match=>({match,time:dateOf(match).getTime()}))
+  .map((match,order)=>({match,order,time:dateOf(match).getTime()}))
   .sort((a,b)=>a.time-b.time);
  const calTokensCache=new Map();
  const calTokens=name=>{
@@ -131,10 +131,10 @@ Promise.all([readJson("./datos_deportivos.json"),readJson("./datos_futbol_espano
  const spanishSinDuplicados=spanish.filter(m=>{
   if(m.codigo_competicion!=="BDF_spain-1")return true;
   const time=dateOf(m).getTime(),limit=4*24*3600*1000;
-  let index=lowerBoundCalDate(pdLaLiga,time-limit),pd=null;
+  let index=lowerBoundCalDate(pdLaLiga,time-limit),pd=null,pdOrder=Infinity;
   while(index<pdLaLiga.length&&pdLaLiga[index].time<=time+limit){
-   const candidate=pdLaLiga[index++].match;
-   if(sameCalTeam(candidate.local,m.local)&&sameCalTeam(candidate.visitante,m.visitante)){pd=candidate;break;}
+   const entry=pdLaLiga[index++],candidate=entry.match;
+   if(entry.order<pdOrder&&sameCalTeam(candidate.local,m.local)&&sameCalTeam(candidate.visitante,m.visitante)){pd=candidate;pdOrder=entry.order;}
   }
   if(!pd)return true;
   if(!pd.estadio&&m.estadio)pd.estadio=m.estadio;
