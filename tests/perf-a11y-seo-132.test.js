@@ -54,8 +54,13 @@ assert(pages.length >= 21, "se esperaban al menos 21 paginas");
 for (const page of pages) {
   const html = read(page);
   assert(html.includes("viewport-fit=cover"), page + " sin viewport-fit=cover");
-  assert(html.includes('<link rel="stylesheet" href="./accesibilidad.css"></head>'),
-    page + ": accesibilidad.css debe seguir siendo la ultima hoja");
+  // Portada: portada-extra.css tras accesibilidad.css (v105, bloques
+  // tardios que deben ganar); resto: accesibilidad.css ultima.
+  const cierre = page === "index.html"
+    ? /accesibilidad\.css"><link rel="stylesheet" href="\.\/portada-extra\.css">\s*<\/head>/
+    : '<link rel="stylesheet" href="./accesibilidad.css"></head>';
+  assert(cierre.test ? cierre.test(html) : html.includes(cierre),
+    page + ": accesibilidad.css debe cerrar el head (portada con portada-extra.css detras)");
 }
 assert(read("porra.html").includes('navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"})'),
   "porra registra el service worker como el resto");

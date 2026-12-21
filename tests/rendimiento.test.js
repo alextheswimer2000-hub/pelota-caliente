@@ -67,7 +67,7 @@ for (const page of [
 
 // Jugador: Chart.js perezoso (sin preload ni defer estatico) y guarda
 // si el CDN falla; la tabla del historial pinta sin la libreria.
-const jugador = read("jugador.html");
+const jugador = read("jugador.html") + read("jugador.js");
 assert.ok(!jugador.includes('<script defer src="https://cdn.jsdelivr.net/npm/chart.js@'));
 assert.ok(jugador.includes("ensureChart"));
 assert.ok(jugador.includes('typeof Chart!=="undefined"'));
@@ -81,7 +81,7 @@ for (const name of fs.readdirSync(root).filter((n) => n.endsWith(".html"))) {
 // los de marcadores/próximos conservan frescura.
 assert.ok(!(read("index.html")+read("portada.css")+read("portada.js")).includes('fetch("./noticias.json",{cache:'));
 assert.ok(!read("marcadores.html").includes('fetch("./noticias.json",{cache:'));
-assert.ok((read("index.html")+read("portada.css")+read("portada.js")).includes('fetch("./datos_proximos.json",{cache:"no-cache"})'));
+assert.ok((read("index.html")+read("portada.css")+read("portada.js")).includes('fetch("./datos_proximos.json",{cache:"no-cache"'));
 
 // Service worker: precache mínimo sin duplicar portada, 404 precacheada,
 // noticias en stale-while-revalidate.

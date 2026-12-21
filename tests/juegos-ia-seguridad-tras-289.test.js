@@ -46,5 +46,5 @@ assert.ok(donde.test("donde juega cancelo"));
 assert.ok(!donde.test("donde juega el celta manana"));
 assert.ok(!donde.test("donde juega manana el celta"));
 
-assert.ok(sw.includes('const CACHE_NAME = "pelota-caliente-v106";'));
+assert.ok(Number((sw.match(/CACHE_NAME = "pelota-caliente-v(\d+)"/) || [])[1]) >= 106, "SW v106 o posterior");
 console.log("juegos-ia-seguridad-tras-289 ok");

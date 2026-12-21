@@ -46,8 +46,9 @@ const prot=sw.split("PROTECTED_PATHS")[1].split("]);")[0];
 for(const f of ["jugador.css","jugador.js","fantasy.css"])
  assert.ok(prot.includes(`"./${f}"`),"poda protege "+f);
 const index=read("index.html");
-assert.ok(index.includes('["jugador.css","style"]')&&index.includes('["jugador.js","script"]'),"portada precarga piezas de jugador");
-assert.ok(sw.includes('CACHE_NAME = "pelota-caliente-v103"'),"SW v103");
+assert.ok(index.includes('<script src="./portada-arranque.js"></script>'),"portada carga arranque");
+assert.ok(read("portada-arranque.js").includes('["jugador.css","style"]')&&read("portada-arranque.js").includes('["jugador.js","script"]'),"portada precarga piezas de jugador");
+assert.ok(Number((sw.match(/CACHE_NAME = "pelota-caliente-v(\d+)"/)||[])[1])>=103,"SW v103 o posterior");
 /* Directo 10s y contador privado intactos: este frente no los toca. */
 assert.ok(read("marcadores.js").includes("liveSoon?10000:60000"),"directo 10s intacto");
 assert.ok(read("visitas.js").includes("PRIVADO"),"contador privado intacto");

@@ -34,5 +34,5 @@ const porra = read("porra.html");
 assert.ok(porra.includes("if(progressEl.textContent!==progressText)"), "progreso solo si cambia");
 assert.ok(porra.includes("setInterval(paintCountdowns,10000)"), "cuenta atras sigue cada 10 s");
 
-assert.ok(/pelota-caliente-v(4[7-9]|[5-9]\d)/.test(read("sw.js")), "SW v47 o posterior");
+assert.ok(Number((read("sw.js").match(/CACHE_NAME = "pelota-caliente-v(\d+)"/) || [])[1]) >= 47, "SW v47 o posterior");
 console.log("juegos-comunidad-ia-165 OK");
