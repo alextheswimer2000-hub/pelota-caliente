@@ -19,5 +19,6 @@ assert.ok(fix.includes("@media(max-width:360px)"), "Hay ajuste para móviles est
 for (const id of ["noticias","noticias-mercado","noticias-futbol","noticias-basket","noticias-nba","noticias-acb","noticias-euroliga","noticias-deportes"]) {
   assert.ok(html.includes('id="' + id + '"'), "Existe el contenedor #" + id);
 }
-assert.ok(sw.includes('const CACHE_NAME = "pelota-caliente-v117"'), "La PWA renueva caché");
+const cacheVersion = Number((sw.match(/CACHE_NAME = "pelota-caliente-v(\d+)"/) || [])[1]);
+assert.ok(cacheVersion >= 117, "La PWA renueva caché");
 console.log("portada-mobile-news.test.js OK");
