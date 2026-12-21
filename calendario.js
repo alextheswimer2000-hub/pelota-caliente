@@ -145,7 +145,8 @@ Promise.all([readJson("./datos_deportivos.json"),readJson("./datos_futbol_espano
     jornada, no horario confirmado. Se marca para no inventarla. */
  spanishSinDuplicados.forEach(m=>{const d=dateOf(m);if(m.estado!=="FINISHED"&&m.codigo_competicion!=="BDF_spain-cup"&&d.getUTCHours()===11&&d.getUTCMinutes()===0)m.hora_confirmada=false});
  all=[...base,...spanishSinDuplicados].sort((a,b)=>dateOf(a)-dateOf(b));
- calendarDates=all.map(dateOf).filter(d=>!Number.isNaN(d.getTime())).sort((a,b)=>a-b);
+ /* all ya está ordenado por fecha: map/filter conservan ese orden y evitan una segunda ordenación de miles de fechas. */
+ calendarDates=all.map(dateOf).filter(d=>!Number.isNaN(d.getTime()));
  if(!all.length)throw Error("Todavía no hay calendarios publicados. La página se completará cuando termine la sincronización de las fuentes.");
  const spanishNames={"BDF_spain-1":"LaLiga","BDF_spain-2":"Segunda División","BDF_spain-rfef-1":"Primera RFEF","BDF_spain-rfef-2":"Segunda RFEF","BDF_spain-cup":"Copa del Rey","BDF_spain-super-cup":"Supercopa de España"};
  spanish.forEach(m=>{if(m.codigo_competicion){codes[m.codigo_competicion]="ESP";m.competicion=spanishNames[m.codigo_competicion]||m.competicion;}if(typeof m.jornada==="string"){m.jornada=m.jornada.replace(/\{#\d+\}/g,"").replace(/^P_Ronda(\d+)$/i,"Ronda $1").replace(/_/g," ");}});
