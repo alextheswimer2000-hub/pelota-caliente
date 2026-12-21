@@ -540,5 +540,5 @@ document.getElementById("pcScratchTeam")?.addEventListener("click",()=>document.
    window.addEventListener("online",retryTeamSettings);
   document.getElementById("tabs")?.addEventListener("click",function(){setTimeout(load,300);});
 })();
-(async()=>{const {data}=await db.auth.getSession();session=data.session;renderAuth();if(session)await loadCompetition();else renderAll()})();
+/* La carga inicial de sesión y equipo la gestiona onAuthStateChange(INITIAL_SESSION). Evitamos una segunda llamada a getSession() que duplicaba consultas y renderizados. */
 });
