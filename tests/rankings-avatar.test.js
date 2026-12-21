@@ -37,4 +37,17 @@ assert.ok(migration.includes("revoke all on function public.porra_ranking(date) 
   "La RPC mantiene permisos explícitos");
 assert.ok(!migration.includes("'user_id'"),
   "Los rankings no exponen identificadores internos");
+const duelMigration = read("supabase/migrations/20261221232000_basket_arena_duel_rankings_avatar.sql");
+assert.ok(basket.includes("duel-rank-avatar") && basket.includes("r.avatar||'⚽'"),
+  "Los rankings de duelos y ELO pintan el avatar del perfil");
+assert.ok(basket.includes("ch.avatar||'⚽'") && basket.includes("x.avatar||'⚽'"),
+  "Las temporadas ELO, podios y movimientos pintan el avatar");
+assert.ok(basketCss.includes(".duel-rank-avatar") && basketCss.includes(".duel-season-identity"),
+  "Los rankings secundarios tienen estilos para los avatares");
+assert.ok(duelMigration.includes("basketball_duel_leaderboard") &&
+  duelMigration.includes("basketball_duel_elo_leaderboard") &&
+  duelMigration.includes("basketball_duel_elo_season_status"),
+  "La migración actualiza las tres RPC de rankings secundarios");
+assert.ok(duelMigration.includes("'avatar'") && !duelMigration.includes("'user_id'"),
+  "La migración añade avatares y no expone user_id");
 console.log("rankings-avatar.test.js OK");
