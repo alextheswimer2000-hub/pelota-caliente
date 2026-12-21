@@ -140,7 +140,7 @@ async function renderTrainingWorkspace(){
      p.fitness=latest.fitness;p.development=latest.development;
     }else{
      p.fitness=fitness;
-     p.development={...(p.development||{}),training_focus:focus,progress_points:Math.max(0,Number(p.development?.progress_points||0)+progressGain),trainingWeeksApplied:[...(p.development?.trainingWeeksApplied||[]),week]};
+     p.development={...(p.development||{}),training_focus:focus,progress_points:Math.max(0,Number(p.development?.progress_points||0)+progressGain),trainingWeeksApplied:[...(p.development?.trainingWeeksApplied||[]).slice(-59),week]};
      const injury=rollInjury(p,{minutes:90,medicalLevel:getClubInfrastructure(currentCareer.managerClub.id).medical,riskMultiplier:trainingRisk(load,oldFitness)/6});
      if(injury){
       const development={...p.development,injury:{...injury,sinceTrainingWeek:week}};
