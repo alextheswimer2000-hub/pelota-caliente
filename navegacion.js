@@ -322,7 +322,14 @@
   } else {
     scan(document);
   }
-  if ("MutationObserver" in window) {
+  /* El calendario ya crea todos sus escudos con loading=lazy y sus enlaces
+     externos estáticos tienen rel/aria-label. No necesita observador: además
+     sus grandes tandas de partidos disparaban un escaneo DOM costoso en móvil.
+     Marcamos el servicio como cubierto para que suscripcion-compartir.js no
+     instale un segundo observador redundante. El resto de páginas sí lo usa. */
+  if (document.body.hasAttribute("data-pc-skip-initial-media-scan")) {
+    window.__pcNavigationMediaObserver = true;
+  } else if ("MutationObserver" in window) {
     var pending = new Set();
     var queued = false;
     var fallbackTimer = null;
