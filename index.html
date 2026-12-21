@@ -40,22 +40,7 @@
 </script>
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="manifest" href="./manifest.json">
-<link rel="preload" as="script" href="./portada.js" fetchpriority="low"><link rel="stylesheet" href="./portada.css"><style>
-/* Rendimiento: aplazar el pintado de bloques fuera de pantalla y reducir efectos costosos en móvil. */
-@media (min-width: 700px){.section,.favorite-team-section,.global-search{content-visibility:auto;contain-intrinsic-size:auto 520px}}
-@media (max-width: 699px){header{backdrop-filter:none;-webkit-backdrop-filter:none}.section,.favorite-team-section,.global-search{content-visibility:auto;contain-intrinsic-size:auto 620px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-.card h3,.editorial-main h2,.editorial-item h3,.global-result-copy strong,.favorite-team-crest span{overflow-wrap:break-word}.global-result-copy,.card{min-width:0}</style><style id="profile-editor-mobile-style">.account-dialog [hidden]{display:none!important}#account-profile-editor{margin-top:16px;padding-top:14px;border-top:1px solid #394458}#account-profile-editor[hidden]{display:none!important}.profile-editor-heading{display:grid;gap:4px;margin-bottom:12px}.profile-editor-heading strong,.profile-username-label{color:#ffbf47;font-size:10px;font-weight:1000;letter-spacing:.7px}.profile-editor-heading small{color:#aeb8c8;font-size:11px}.profile-username-label{display:grid;gap:7px;margin:12px 0}.profile-username-label input,.profile-username-label select{width:100%;padding:12px;border:1px solid #354052;border-radius:8px;background:#0b1018;color:#fff;font:inherit}.account-trigger{display:inline-flex!important;align-items:center;min-width:0;max-width:min(48vw,300px);flex-shrink:1}.account-trigger-icon{display:grid;place-items:center;width:30px;height:30px;flex:none;border-radius:50%;background:#ffffff20;font-size:18px}.account-user-identity{display:flex;align-items:center;gap:6px;min-width:0;max-width:100%}.account-user-meta{display:grid;gap:4px;min-width:0}.account-favorite-crests{display:flex;align-items:center;gap:3px;max-width:118px;min-width:0;overflow:hidden}.account-favorite-crests img{display:block;width:19px;height:19px;flex:0 0 19px;object-fit:contain}.account-favorite-crests:empty{display:none}@media(max-width:620px){.top{gap:6px;min-width:0}.top-actions{min-width:0;max-width:58%;gap:6px}.account-trigger{max-width:100%;min-width:0;padding:7px 8px;gap:6px}.account-trigger-icon{width:27px;height:27px;font-size:16px}.account-user-meta,.account-user-identity{min-width:0;max-width:100%}.account-user-identity{gap:4px}.account-user-name{max-width:clamp(54px,19vw,95px);font-size:9px}.account-favorite-crests{max-width:clamp(36px,14vw,76px);gap:2px}.account-favorite-crests img{width:16px;height:16px;flex-basis:16px}.account-user-points{font-size:7px;letter-spacing:.4px}.account-dialog{max-height:calc(100dvh - 28px)}}@media(hover:none) and (pointer:coarse){.account-trigger{min-height:42px}}.community-progression{margin-top:16px;padding:14px;border:1px solid #3b4658;border-radius:12px;background:linear-gradient(145deg,#171f2d,#101722);display:grid;gap:9px}.community-level-row{display:flex;align-items:center;gap:9px}.community-level-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#ffbf4720;font-size:19px}.community-level-copy{display:grid;gap:3px;min-width:0;flex:1}.community-level-copy strong{font-size:12px;color:#ffe09a}.community-level-copy small,.community-weekly small{font-size:10px;color:#aeb8c8}.community-level-row>b{font-size:11px;color:#fff;white-space:nowrap}.community-progress-track{height:8px;overflow:hidden;border-radius:99px;background:#303b4d}.community-progress-track span{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#ff9f35,#ffe09a);transition:width .3s ease}.community-progress-meta,.community-weekly-head{display:flex;justify-content:space-between;gap:8px;font-size:10px;color:#c5ccda}.community-weekly{display:grid;gap:7px;margin-top:5px;padding-top:11px;border-top:1px solid #344052}.community-weekly-head strong{color:#ffbf47;letter-spacing:.6px}.community-weekly-head b{color:#fff}.community-week-track{height:6px}.community-week-track span{background:linear-gradient(90deg,#55c6a5,#a4f0cf)}.community-daily-note{margin:0;color:#aeb8c8;font-size:10px;line-height:1.45}@media(max-width:620px){.community-progression{padding:12px}.community-level-copy strong{font-size:11px}}.community-rewards-card{display:grid;gap:11px;margin-top:12px;padding:14px;border:1px solid #66502e;border-radius:12px;background:linear-gradient(145deg,#282117,#171b24)}.community-rewards-heading,.community-roulette-title{display:flex;align-items:center;justify-content:space-between;gap:8px}.community-rewards-heading strong,.community-roulette-title span{font-size:11px;color:#ffcf75;letter-spacing:.5px}.community-rewards-heading>span,.community-roulette-title small{font-size:9px;color:#b9ad99}.community-rewards-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.community-rewards-stats>div{display:grid;gap:4px;padding:9px;border-radius:8px;background:#ffffff0a}.community-rewards-stats small{font-size:9px;color:#aeb8c8}.community-rewards-stats b{font-size:14px;color:#fff}.community-reward-status,.community-roulette-result{margin:0;color:#d9e3ef;font-size:10px;line-height:1.45}.community-reward-status.is-error{color:#ff8792}.community-roulette{display:grid;gap:8px;padding:11px;border:1px solid #59462a;border-radius:10px;background:#0d121b}.community-wheel-wrap{display:grid;place-items:center;padding:5px}.community-wheel{position:relative;width:112px;height:112px;border:5px solid #f4d18a;border-radius:50%;background:conic-gradient(#ffb43f 0 60deg,#f5e1ad 60deg 120deg,#ffcf75 120deg 180deg,#d98c35 180deg 240deg,#ffe6ad 240deg 300deg,#e9a23c 300deg 360deg);box-shadow:0 0 0 4px #6c5029,0 8px 18px #0008}.community-wheel:after{content:"";position:absolute;inset:38px;border:3px solid #fff0c8;border-radius:50%;background:#342414;box-shadow:0 2px 8px #0008}.community-wheel span{position:absolute;z-index:1;font-size:10px;font-weight:1000;color:#30200d}.community-wheel span:nth-child(1){top:7px;left:48px}.community-wheel span:nth-child(2){top:25px;right:14px}.community-wheel span:nth-child(3){bottom:24px;right:14px}.community-wheel span:nth-child(4){bottom:7px;left:47px}.community-wheel span:nth-child(5){bottom:24px;left:14px}.community-wheel span:nth-child(6){top:25px;left:14px}.community-wheel.is-spinning{animation:community-wheel-spin 1.4s cubic-bezier(.12,.72,.16,1) both}@keyframes community-wheel-spin{to{transform:rotate(1440deg)}}.community-roulette-prizes{text-align:center;color:#e5d6b7;font-size:11px;font-weight:900;letter-spacing:1px}.community-roulette-button{min-height:42px;border:0;border-radius:9px;background:linear-gradient(100deg,#ffb43f,#ffdc85);color:#25190a;font-size:11px;font-weight:1000;letter-spacing:.5px}.community-roulette-button:disabled{opacity:.65;cursor:default}.community-roulette-result{text-align:center;color:#ffe09a;font-weight:800;min-height:14px}.community-weekly-bonus-note{font-size:9px;color:#b9c3d1}@media(max-width:620px){.community-rewards-card{padding:12px}.community-rewards-heading>span{font-size:8px}}</style><style id="pc-a11y">:focus-visible{outline:3px solid #19e3b1;outline-offset:2px}@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}</style><link rel="stylesheet" href="./navegacion.css"><link rel="stylesheet" href="./barra-inferior.css"><link rel="stylesheet" href="./accesibilidad.css">
-<style id="basketball-category-view-style">
-/* Vista de categoría: al entrar en Baloncesto, mostrar juntas solo sus noticias y subsecciones. */
-body.vista-baloncesto main>.section:not(.zona-baloncesto),
-body.vista-baloncesto main>.pc-ad-slot{display:none!important}
-body.vista-baloncesto #portada-editorial{display:block!important}
-body.vista-baloncesto .home-welcome{display:block!important}
-body.vista-baloncesto .zona-baloncesto{display:block!important}
-body.vista-baloncesto .zona-baloncesto .grid{display:grid!important}
-body.vista-baloncesto .zona-baloncesto{scroll-margin-top:18px}
-</style>
+<link rel="preload" as="script" href="./portada.js" fetchpriority="low"><link rel="stylesheet" href="./portada.css"><link rel="stylesheet" href="./portada-inicio.css"><link rel="stylesheet" href="./navegacion.css"><link rel="stylesheet" href="./barra-inferior.css"><link rel="stylesheet" href="./accesibilidad.css"><link rel="stylesheet" href="./portada-extra.css">
 </head>
 <body>
 <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -202,35 +187,7 @@ body.vista-baloncesto .zona-baloncesto{scroll-margin-top:18px}
 if("serviceWorker" in navigator){
  window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(error=>console.warn("No se pudo activar el modo sin conexión:",error)));
 }
-</script><script defer src="./visitas.js"></script><script defer src="./cookie-consent.js"></script><script defer src="./integraciones-futuras.js"></script><script>(()=>{let started=false;const load=()=>{if(started)return;started=true;const seq=["./community-points.js","./community-rewards.js"];const next=()=>{const src=seq.shift();if(!src){window.dispatchEvent(new Event("pelota:need-supabase"));return}const t=document.createElement("script");t.src=src;t.onload=next;t.onerror=next;document.head.appendChild(t)};next()};window.addEventListener("pelota:need-supabase",()=>{if(!started)load()});document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#account-open,#live-chat-launcher"))load()},{capture:true});let hasSession=false;try{hasSession=Object.keys(localStorage).some(k=>/^sb-.*-auth-token$/.test(k))}catch(e){}if(hasSession||/access_token=|type=(signup|recovery|magiclink|invite)/.test(location.hash))load()})();</script><script>
-(()=>{const mark=img=>{if(!(img instanceof HTMLImageElement)||img.closest(".featured")||img.loading==="eager"||img.fetchPriority==="high"||img.hasAttribute("data-pc-eager"))return;img.loading="lazy";img.decoding="async"};document.querySelectorAll("img").forEach(mark);if("MutationObserver" in window){const observer=new MutationObserver(records=>records.forEach(record=>record.addedNodes.forEach(node=>{if(node.nodeType!==1)return;if(node.matches?.("img"))mark(node);node.querySelectorAll?.("img").forEach(mark)})));observer.observe(document.body,{childList:true,subtree:true});}})();
-</script>
-<style id="pc-portada-movil">@media(max-width:620px){.home-welcome{margin-bottom:16px}.home-welcome-top{padding:10px 14px}.home-edition{display:none}.home-welcome-main{min-height:0;padding:20px 18px 16px}.home-brand-art{display:none}.home-welcome h1{font-size:36px;letter-spacing:-1.6px}.home-intro{font-size:13px}.home-shortcuts{grid-template-columns:repeat(4,minmax(0,1fr))}.home-shortcuts a{grid-template-columns:1fr;grid-template-rows:auto auto;justify-items:center;text-align:center;min-height:58px;padding:9px 4px;row-gap:5px}.home-shortcuts a>span{grid-row:auto;width:30px;height:30px;font-size:15px}.home-shortcuts small{display:none}.home-shortcuts b{font-size:10px}.editorial-zone,.favorite-team-section,.global-search{margin-bottom:20px}.section{margin-bottom:26px}}</style>
-<style id="pc-portada-cabecera">
-/* Portada: la cabecera no tapa logo ni hero (captura de Alejandro).
-   - El boton de menu (#pcDrawerBtn, fijo arriba a la izquierda en
-     navegacion.css) caia sobre el logo PELOTA CALIENTE: en ordenador
-     se reserva su hueco en la fila del logo y queda alineado con ella.
-   - El margen de ancla era 84px (accesibilidad.css) con una cabecera
-     sticky de ~121px en ordenador y mucho mas en movil (menu en varias
-     filas): al saltar a una seccion, el menu la tapaba. En ordenador
-     el margen pasa a la altura real de la cabecera; en movil/tablet la
-     cabecera deja de ser fija (la navegacion sigue en la barra
-     inferior y en el drawer, cuyo boton baja a la esquina inferior
-     izquierda, sobre esa barra y frente al boton del agente IA), asi
-     el menu superior nunca se solapa con el hero ni con las secciones. */
-html{scroll-padding-top:136px}
-.section,#baloncesto,#nba,#acb,#euroliga{scroll-margin-top:136px}
-@media(max-width:1280px){.top{padding-left:78px}}
-@media(max-width:1100px) and (min-width:821px){html{scroll-padding-top:176px}.section,#baloncesto,#nba,#acb,#euroliga{scroll-margin-top:176px}}
-@media(max-width:820px){
- header{position:static}
- .top{padding-left:14px}
- html{scroll-padding-top:16px}
- .section,#baloncesto,#nba,#acb,#euroliga{scroll-margin-top:16px}
- #pcDrawerBtn{top:auto;bottom:calc(92px + env(safe-area-inset-bottom,0px))}
-}
-</style>
+</script><script defer src="./visitas.js"></script><script defer src="./cookie-consent.js"></script><script defer src="./integraciones-futuras.js"></script><script src="./portada-arranque.js"></script>
 <nav id="pcSiteNav" aria-label="Navegación principal"><a href="./index.html" data-pc="index.html"><b>⌂</b>INICIO</a><a href="./marcadores.html" data-pc="marcadores.html"><b>⚽</b>MARCADORES</a><a href="./clasificaciones.html" data-pc="clasificaciones.html"><b>▤</b>LIGAS</a><a href="./juegos.html" data-pc="juegos.html"><b>🎮</b>JUEGOS</a><a href="./modo-carrera.html" data-pc="modo-carrera.html"><b>🏆</b>CARRERA</a></nav>
 
 
@@ -248,61 +205,10 @@ html{scroll-padding-top:136px}
 <a href="./clasificaciones.html">Clasificaciones <span>🏆</span></a>
 </nav>
 <script defer src="./navegacion.js"></script>
-<script>
-(function(){/* Marcadores/clasificaciones ya estan en el precache del SW:
-   precargarlas en idle no aportaba nada. En su lugar, las fichas
-   de equipo y jugador (destino de cada escudo/nombre, fuera del
-   precache por peso): quedan en cache para el primer toque y
-   para abrirlas sin red. Equipo (v91) y jugador (v103) ya van en CSS/JS cacheables:
-   se precargan tambien o sin red abririan sin estilos ni script. Mismo peso aprox. que antes en gzip. */
-var pages=["equipo.html","jugador.html"];var assets=[["equipo.css","style"],["equipo.js","script"],["jugador.css","style"],["jugador.js","script"]];
-function prefetch(){var c=navigator.connection;if(c&&(c.saveData||/2g|3g/.test(c.effectiveType||"")))return;pages.forEach(function(p){var l=document.createElement("link");l.rel="prefetch";l.as="document";try{l.fetchPriority="low";}catch(e){}l.href="./"+p;document.head.appendChild(l);});assets.forEach(function(a){var l=document.createElement("link");l.rel="prefetch";l.as=a[1];try{l.fetchPriority="low";}catch(e){}l.href="./"+a[0];document.head.appendChild(l);});}
-if("requestIdleCallback" in window)requestIdleCallback(prefetch,{timeout:4000});else setTimeout(prefetch,2500);})();
-</script>
+
 <script defer src="./cuenta.js"></script><footer class="pc-legal-footer" style="padding:24px;text-align:center;font-size:14px"><a href="aviso-legal.html">Aviso legal</a> · <a href="politica-privacidad.html">Política de privacidad</a> · <a href="politica-cookies.html">Política de cookies</a></footer>
-<script>
-(function(){var zonas=document.querySelectorAll(".zona-baloncesto");if(!zonas.length)return;
-function aplicar(){var h=location.hash;document.body.classList.toggle("en-baloncesto",h==="#baloncesto"||h==="#nba"||h==="#acb"||h==="#euroliga");}
-window.addEventListener("hashchange",aplicar);aplicar();
-if("IntersectionObserver" in window){var dentro=new Set();var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)dentro.add(e.target);else dentro.delete(e.target);});document.body.classList.toggle("en-baloncesto",dentro.size>0);},{rootMargin:"-35% 0px -45% 0px"});zonas.forEach(function(z){obs.observe(z);});}})();
-</script>
+
 <script defer src="./suscripcion-compartir.js"></script><script defer src="./pwa-instalar.js"></script>
-<script id="basketball-category-view-script">
-(function(){
- const basketballHashes=new Set(['#baloncesto','#nba','#acb','#euroliga']);
- function syncBasketballView(){
-  const active=basketballHashes.has((location.hash||'').toLowerCase());
-  document.body.classList.toggle('vista-baloncesto',active);
-  document.querySelectorAll('header nav a[href="#baloncesto"],header nav a[href="#nba"],header nav a[href="#acb"],header nav a[href="#euroliga"]').forEach(function(link){
-   const selected=active&&link.getAttribute('href').toLowerCase()===(location.hash||'').toLowerCase();
-   if(selected)link.setAttribute('aria-current','page');else if(link.closest('header'))link.removeAttribute('aria-current');
-  });
- }
- window.addEventListener('hashchange',syncBasketballView);
- document.addEventListener('DOMContentLoaded',syncBasketballView);
- syncBasketballView();
-})();
-</script>
-<script id="basketball-tabs-script">
-(function(){
- const tabs=Array.from(document.querySelectorAll("[data-basket-tab]"));
- const panels=Array.from(document.querySelectorAll("[data-basket-panel]"));
- if(!tabs.length||!panels.length)return;
- const hashToPanel={"#nba":"panel-basket-nba","#acb":"panel-basket-acb","#euroliga":"panel-basket-euroliga","#baloncesto":"panel-basket-general"};
- function activate(panelId,focus){
-  tabs.forEach(function(tab){const selected=tab.dataset.basketTab===panelId;tab.classList.toggle("active",selected);tab.setAttribute("aria-selected",String(selected));tab.tabIndex=selected?0:-1;if(selected&&focus)tab.focus();});
-  panels.forEach(function(panel){panel.hidden=panel.id!==panelId;});
- }
- tabs.forEach(function(tab){tab.addEventListener("click",function(){activate(tab.dataset.basketTab,false);});});
- const tablist=document.querySelector(".basket-tabs");
- tablist.addEventListener("keydown",function(event){
-  if(!["ArrowLeft","ArrowRight","Home","End"].includes(event.key))return;
-  event.preventDefault();const current=tabs.indexOf(document.activeElement);
-  const next=event.key==="Home"?0:event.key==="End"?tabs.length-1:(current+(event.key==="ArrowRight"?1:-1)+tabs.length)%tabs.length;
-  activate(tabs[next].dataset.basketTab,true);
- });
- function syncHash(){activate(hashToPanel[(location.hash||"").toLowerCase()]||"panel-basket-general",false);}
- window.addEventListener("hashchange",syncHash);syncHash();
-})();
-</script>
+
+
 </body></html>

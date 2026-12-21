@@ -4,7 +4,7 @@ const fs = require("node:fs");
 
 // Modo Carrera partido (v87): conjunto HTML+CSS+JS.
 const carrera = ["modo-carrera.html", "modo-carrera.css", "modo-carrera-hub.css",
-  "carrera-musica-entrenamiento.js", "modo-carrera.js"].map((f) => fs.readFileSync(f, "utf8")).join("\n");
+  "carrera-musica-entrenamiento.js", "modo-carrera.js", "modo-carrera-arranque.js"].map((f) => fs.readFileSync(f, "utf8")).join("\n");
 const sw = fs.readFileSync("sw.js", "utf8");
 
 test("pantalla de inicio impactante: logo, titulo y jugadores grandes", () => {

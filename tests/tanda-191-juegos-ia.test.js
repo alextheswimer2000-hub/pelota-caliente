@@ -7,7 +7,7 @@ const root = path.join(__dirname, "..");
 // Modo Carrera partido (v87): leer el conjunto HTML+CSS+JS.
 const read = (n) => n === "modo-carrera.html"
   ? ["modo-carrera.html", "modo-carrera.css", "modo-carrera-hub.css",
-  "carrera-musica-entrenamiento.js", "modo-carrera.js"].map((f) => fs.readFileSync(path.join(root, f), "utf8")).join("\n")
+  "carrera-musica-entrenamiento.js", "modo-carrera.js", "modo-carrera-arranque.js"].map((f) => fs.readFileSync(path.join(root, f), "utf8")).join("\n")
   : fs.readFileSync(path.join(root, n), "utf8");
 
 const basket = (read("basket-arena.html")+read("basket-arena.css")+read("basket-arena.js"));
@@ -32,7 +32,7 @@ assert.ok(carrera.includes('e.key==="Escape"'), "Escape sigue en vertical");
 assert.ok(carrera.includes("body.career-game-active #pcBottomNav"), "nav global no se oculta fuera de partida");
 assert.ok(!/^\s#pcBottomNav,#pcDrawerBtn/m.test(carrera), "sin ocultado global de nav");
 
-const index = (read("index.html")+read("portada.css")+read("portada.js"));
+const index = (read("index.html")+read("portada.css")+read("portada.js")+read("portada-inicio.css")+read("portada-extra.css")+read("portada-arranque.js"));
 assert.ok(index.includes("chatBusy"), "chat sin doble envio");
 assert.ok(!index.includes('"No se pudo enviar: "+error.message'), "chat sin error crudo");
 assert.ok(index.includes("[A-Za-z0-9_.-]{3,24}"), "chat nombre validado sin correo");

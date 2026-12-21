@@ -31,7 +31,7 @@ assert(sw.includes('if (request.method !== "GET") return;'),
 assert(sw.includes('!url.hostname.endsWith(".supabase.co")'),
   "Supabase fuera de la cache de imagenes");
 
-const index = (read("index.html")+read("portada.css")+read("portada.js"));
+const index = (read("index.html")+read("portada.css")+read("portada.js")+read("portada-inicio.css")+read("portada-extra.css")+read("portada-arranque.js"));
 assert(index.includes('img.loading==="eager"||img.fetchPriority==="high"'),
   "la foto destacada eager/high no se degrada a lazy");
 

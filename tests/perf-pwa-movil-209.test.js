@@ -16,7 +16,7 @@ const assert = require("assert");
 // Modo Carrera partido (v87): leer el conjunto HTML+CSS+JS.
 const read = (name) => name === "modo-carrera.html"
   ? ["modo-carrera.html", "modo-carrera.css", "modo-carrera-hub.css",
-  "carrera-musica-entrenamiento.js", "modo-carrera.js"].map((f) => fs.readFileSync(f, "utf8")).join("\n")
+  "carrera-musica-entrenamiento.js", "modo-carrera.js", "modo-carrera-arranque.js"].map((f) => fs.readFileSync(f, "utf8")).join("\n")
   : fs.readFileSync(name, "utf8");
 
 const sw = read("sw.js");
@@ -26,7 +26,7 @@ assert(sw.includes('"./equipos.html"'), "equipos precacheada");
 assert(sw.includes('"./equipo.html", "./jugador.html"'),
   "fichas protegidas de la poda");
 
-const index = (read("index.html")+read("portada.css")+read("portada.js"));
+const index = (read("index.html")+read("portada.css")+read("portada.js")+read("portada-inicio.css")+read("portada-extra.css")+read("portada-arranque.js"));
 assert(index.includes('var pages=["equipo.html","jugador.html"];'),
   "idle precarga fichas, no paginas ya precacheadas");
 assert(!index.includes('var pages=["marcadores.html"'),
@@ -49,7 +49,7 @@ assert(nf.includes("Esta página se ha ido fuera de banda"),
   "404 con red conserva su texto");
 
 for (const page of ["contacto.html", "fantasy.html"]) {
-  assert((read(page)+(page==="fantasy.html"?read("fantasy.css"):"")).includes("min-height:100vh;min-height:100svh"),
+  assert((read(page)+(page==="fantasy.html"?read("fantasy.css"):read("contacto.css"))).includes("min-height:100vh;min-height:100svh"),
     page + " con svh tras vh");
 }
 
