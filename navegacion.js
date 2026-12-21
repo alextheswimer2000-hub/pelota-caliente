@@ -320,30 +320,42 @@
     scan(document);
   }
   if ("MutationObserver" in window) {
-    var pending = [];
+    var pending = new Set();
     var queued = false;
+    var fallbackTimer = null;
     var observer = new MutationObserver(function (mutations) {
       mutations.forEach(function (m) {
         m.addedNodes.forEach(function (n) {
-          if (n.nodeType === 1) pending.push(n);
+          if (n.nodeType === 1) pending.add(n);
         });
       });
-      if (queued || !pending.length) return;
+      if (queued || !pending.size) return;
       queued = true;
-      /* Agrupar en el siguiente frame: inyectar 100 tarjetas no debe
-         lanzar 100 escaneos ni bloquear el hilo principal. Con la
-         pestana oculta rAF no dispara y la cola retendria nodos del
-         directo: un temporizador de respaldo la vacia igual. */
+      /* Agrupa inserciones del mismo frame, elimina subarboles
+         redundantes y cancela el respaldo cuando rAF ya ha vaciado
+         la cola. Asi una tanda de tarjetas no repite consultas DOM
+         ni deja temporizadores pendientes durante sesiones largas. */
       var flushed = false;
       function flush() {
         if (flushed) return;
         flushed = true;
+        if (fallbackTimer !== null) {
+          clearTimeout(fallbackTimer);
+          fallbackTimer = null;
+        }
         queued = false;
-        var nodes = pending; pending = [];
-        nodes.forEach(scan);
+        var nodes = Array.from(pending);
+        pending.clear();
+        var roots = nodes.filter(function (node) {
+          for (var parent = node.parentElement; parent; parent = parent.parentElement) {
+            if (pending.has(parent) || nodes.indexOf(parent) !== -1) return false;
+          }
+          return true;
+        });
+        roots.forEach(scan);
       }
       requestAnimationFrame(flush);
-      setTimeout(flush, 1000);
+      fallbackTimer = setTimeout(flush, 1000);
     });
     observer.observe(document.body, { childList: true, subtree: true });
   }
