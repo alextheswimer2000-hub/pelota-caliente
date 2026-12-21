@@ -19,3 +19,22 @@ main{max-width:1180px;margin:auto;padding:22px 18px 55px}.hero{padding:25px 28px
 /* Estabiliza la altura del documento mientras se hidrata el calendario en escritorio. La medición Lighthouse detectó el salto en body > main. */
 @media(min-width:1024px){main{min-height:1700px}}
 @media(max-width:720px){.monthbar{margin:10px 0;padding:9px}.monthbar .navmonth{gap:6px}.monthbar .navmonth strong{min-width:140px;font-size:16px}.monthbar .navmonth button{min-width:36px;min-height:36px;padding:6px}.monthbar #today{font-size:9px}main{padding:14px 10px 40px}.hero{padding:19px}.toolbar select{flex:1;min-width:130px}.navmonth{width:100%;justify-content:center;margin:5px 0 0}.month{gap:3px}.day{min-height:75px;padding:4px;border-radius:6px}.weekday{font-size:8px}.daynum{font-size:9px;margin-bottom:4px}.event{font-size:7px;padding:3px}.event b{font-size:7px}.event small{display:none}.match{grid-template-columns:1fr auto;gap:6px;padding:10px}.date{grid-column:1/-1}.teams{grid-column:1;grid-row:2;font-size:10px;gap:5px}.score{grid-column:2;grid-row:2}.status{grid-column:2;grid-row:1}.favoritebox{grid-template-columns:1fr}.favoritebox select{max-width:none}}
+
+/* Ficha de partido accesible desde las vistas diaria y mensual */
+.match[role="button"]{cursor:pointer;transition:border-color .15s,background .15s}
+.match[role="button"]:hover,.match[role="button"]:focus-visible{border-color:var(--gold);outline:2px solid #eab95d55;outline-offset:2px}
+.match-detail-dialog{width:min(560px,calc(100% - 24px));max-width:560px;max-height:min(86dvh,760px);padding:0;border:1px solid #465267;border-radius:17px;background:#121923;color:var(--txt);box-shadow:0 24px 80px #000b}
+.match-detail-dialog::backdrop{background:#05070bd9;backdrop-filter:blur(5px)}
+.match-detail-shell{padding:20px}
+.match-detail-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.match-detail-competition{color:var(--gold);font-size:10px;font-weight:1000;letter-spacing:1.2px;text-transform:uppercase}
+.match-detail-close{width:38px;height:38px;border:1px solid #39465a;border-radius:10px;background:#202a39;color:#fff;font-size:25px;line-height:1;cursor:pointer}
+.match-detail-title{margin:18px 0 8px;text-align:center;font-size:clamp(20px,5vw,27px);line-height:1.25}
+.match-detail-score{text-align:center;color:var(--gold);font-size:clamp(30px,8vw,42px);font-weight:1000;letter-spacing:1px}
+.match-detail-state{text-align:center;margin:5px 0 17px;color:#cbd5e1;font-size:10px;font-weight:900;letter-spacing:1px}
+.match-detail-description{margin:0 0 17px;padding:13px;border:1px solid #354154;border-radius:10px;background:#1a2330;color:#e3e9f2;font-size:12px;line-height:1.65}
+.match-detail-facts{display:grid;grid-template-columns:minmax(105px,.7fr) 1.3fr;gap:0;margin:0}
+.match-detail-facts dt,.match-detail-facts dd{padding:10px 0;border-top:1px solid #2b3545;font-size:11px;line-height:1.45}
+.match-detail-facts dt{color:#9ca8ba;font-weight:800}
+.match-detail-facts dd{margin:0;color:#f5f7fb;text-align:right;overflow-wrap:anywhere}
+@media(max-width:480px){.match-detail-shell{padding:15px}.match-detail-facts{grid-template-columns:1fr;gap:0}.match-detail-facts dt{padding:10px 0 2px;border-top:1px solid #2b3545}.match-detail-facts dd{padding:0 0 10px;text-align:left;border-top:0}}
