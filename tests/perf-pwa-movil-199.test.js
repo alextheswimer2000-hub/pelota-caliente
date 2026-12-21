@@ -23,8 +23,14 @@ const read = (name) => fs.readFileSync(name, "utf8");
 const sw = read("sw.js");
 assert(Number((sw.match(/CACHE_NAME = "pelota-caliente-v(\d+)"/) || [])[1]) >= 61,
   "SW v61 o posterior");
-assert(!sw.includes('"./community-rewards.js"'),
-  "community-rewards.js fuera del precache (solo portada, en idle)");
+/* Tras #298: community-rewards sigue fuera del precache (necesita
+   Supabase), pero protegido de la poda porque juegos.html
+   precacheada ya lo carga con defer, no solo la portada en idle. */
+const shell199 = sw.split("const CORE_SHELL")[0];
+assert(!shell199.includes('"./community-rewards.js"'),
+  "community-rewards.js fuera del precache (necesita Supabase)");
+assert(sw.includes('"./community-rewards.js"]'),
+  "community-rewards.js protegido de la poda");
 assert(!sw.includes('"./integraciones-futuras.js"'),
   "integraciones-futuras.js fuera del precache (desactivado)");
 assert(!sw.includes(", 1500)"), "sin esperas de red de 1,5s en el SW");
