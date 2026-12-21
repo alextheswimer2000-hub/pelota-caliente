@@ -359,6 +359,8 @@
       fallbackTimer = setTimeout(flush, 1000);
     });
     observer.observe(document.body, { childList: true, subtree: true });
+    /* Suscripcion-compartir reutiliza este observador para no duplicar el escaneo de imágenes. */
+    window.__pcNavigationMediaObserver = true;
   }
 })();
 
