@@ -9,5 +9,6 @@ assert.ok(css.includes("BASKET MOBILE TOOLBAR V114"), "Existe el bloque responsi
 assert.ok(css.includes(".arena-top{display:grid;grid-template-columns:minmax(0,1fr)"), "La cabecera móvil usa filas estables");
 assert.ok(css.includes(".arena-tools .sound-toggle{min-height:40px"), "Los controles tienen objetivos táctiles de 40px");
 assert.ok(css.includes(".arena-tools .live{margin-left:auto;white-space:nowrap}"), "El estado no comprime las etiquetas de los botones");
-assert.ok(sw.includes('const CACHE_NAME = "pelota-caliente-v114"'), "La PWA invalida la caché anterior para recibir el CSS nuevo");
+const cacheVersion = Number((sw.match(/CACHE_NAME = "pelota-caliente-v(\\d+)"/) || [])[1]);
+assert.ok(cacheVersion >= 114, "La PWA invalida la caché anterior para recibir el CSS nuevo");
 console.log("basket-arena-mobile.test.js OK");
