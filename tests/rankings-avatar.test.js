@@ -26,7 +26,7 @@ const porraCss = read("porra.css");
 assert.ok(porraCss.includes(".rank-identity") && porraCss.includes(".rank-avatar"),
   "Porra tiene estilos para la identidad del ranking");
 
-const migration = read("supabase/migrations/20261221200000_perfiles_avatar_rankings.sql");
+const migration = read("supabase/migrations/20261221230000_perfiles_avatar_rankings.sql");
 assert.ok(migration.includes("basketball_leaderboard_progress_with_avatar"),
   "La migración crea la RPC pública del ranking de Basket Arena");
 assert.ok(migration.includes("create or replace function public.porra_ranking(p_week_start date)"),
