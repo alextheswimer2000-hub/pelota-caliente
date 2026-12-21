@@ -14,7 +14,8 @@ permissions:
   contents: read
 concurrency:
   group: lighthouse-${{ github.ref }}
-  cancel-in-progress: false
+  # Solo interesa la auditoría del último commit; evita colas de mediciones obsoletas.
+  cancel-in-progress: true
 jobs:
   lighthouse:
     name: "${{ matrix.page }} · ${{ matrix.device }}"
