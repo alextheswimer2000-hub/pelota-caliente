@@ -44,3 +44,7 @@ jobs:
         run: python -m unittest discover -s tests -p "test_*.py" -v
       - name: Validar parser de métricas de equipo
         run: node --test tests/team-match-metrics.test.js
+      - name: Validar avatares de rankings y chat
+        run: |
+          node tests/rankings-avatar.test.js
+          node tests/chat-avatar-profile.test.js
