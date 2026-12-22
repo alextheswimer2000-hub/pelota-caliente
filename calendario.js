@@ -107,9 +107,14 @@ Promise.all([readJson("./datos_deportivos.json"),readJson("./datos_futbol_espano
     partidos cercanos por fecha, en vez de recorrer todo el calendario
     internacional. Se conserva exactamente la ventana de ±4 días y la
     comparación flexible de nombres del algoritmo anterior. */
+ const isChronological=items=>{
+  let previous=-Infinity;
+  for(const item of items){const time=dateOf(item).getTime();if(!Number.isFinite(time)||time<previous)return false;previous=time}
+  return true;
+ };
  const pdLaLiga=base.filter(m=>m.codigo_competicion==="PD"&&Number.isFinite(dateOf(m).getTime()))
-  .map((match,order)=>({match,order,time:dateOf(match).getTime()}))
-  .sort((a,b)=>a.time-b.time);
+  .map((match,order)=>({match,order,time:dateOf(match).getTime()}));
+ if(!isChronological(pdLaLiga.map(entry=>entry.match)))pdLaLiga.sort((a,b)=>a.time-b.time);
  const calTokensCache=new Map();
  const calTokens=name=>{
   const key=String(name||"");
@@ -144,7 +149,20 @@ Promise.all([readJson("./datos_deportivos.json"),readJson("./datos_futbol_espano
  /* Segunda/RFEF programados de BDFutbol a las 11:00 UTC: hora de
     jornada, no horario confirmado. Se marca para no inventarla. */
  spanishSinDuplicados.forEach(m=>{const d=dateOf(m);if(m.estado!=="FINISHED"&&m.codigo_competicion!=="BDF_spain-cup"&&d.getUTCHours()===11&&d.getUTCMinutes()===0)m.hora_confirmada=false});
- all=[...base,...spanishSinDuplicados].sort((a,b)=>dateOf(a)-dateOf(b));
+ if(isChronological(base)&&isChronological(spanishSinDuplicados)){
+  // Ambas fuentes llegan ordenadas: mezcla lineal estable y evita ordenar 5.800 partidos.
+  const merged=[];let bi=0,si=0;
+  while(bi<base.length&&si<spanishSinDuplicados.length){
+   if(dateOf(base[bi]).getTime()<=dateOf(spanishSinDuplicados[si]).getTime())merged.push(base[bi++]);
+   else merged.push(spanishSinDuplicados[si++]);
+  }
+  while(bi<base.length)merged.push(base[bi++]);
+  while(si<spanishSinDuplicados.length)merged.push(spanishSinDuplicados[si++]);
+  all=merged;
+ }else{
+  // Respaldo por si un proveedor cambia el orden o publica fechas no válidas.
+  all=[...base,...spanishSinDuplicados].sort((a,b)=>dateOf(a)-dateOf(b));
+ }
  /* all ya está ordenado por fecha: map/filter conservan ese orden y evitan una segunda ordenación de miles de fechas. */
  calendarDates=all.map(dateOf).filter(d=>!Number.isNaN(d.getTime()));
  if(!all.length)throw Error("Todavía no hay calendarios publicados. La página se completará cuando termine la sincronización de las fuentes.");
