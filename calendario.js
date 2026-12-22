@@ -1,4 +1,4 @@
-/* Con defer, Supabase llega antes de DOMContentLoaded (patron Basket/Fantasy/Juegos/Porra): el parser ya no se para a bajar/ejecutar la libreria y la navegacion inferior aparece sin esperarla. */
+/* Supabase se solicita bajo demanda al abrir «Mis equipos»; la vista general solo necesita los datos deportivos locales. */
 document.addEventListener("DOMContentLoaded",()=>{
 const $=id=>document.getElementById(id),root=$("monthGrid"),list=$("matchList"),comp=$("competition"),country=$("country");
 const todayDate=new Date();

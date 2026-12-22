@@ -28,5 +28,5 @@ assert.ok(!calendarHtml.includes("supabase-js@2.49.4"),"calendario no carga Supa
 assert.ok(!calendarHtml.includes("supabase-guard.js"),"calendario no instala el cliente degradado sin necesidad");
 assert.ok(calendarJs.includes("function getCalendarAccount()"),"cliente Supabase diferido");
 assert.ok(calendarJs.includes("account=await getCalendarAccount()"),"favoritos sincronizan al abrir su filtro");
-assert.ok(Number((read("sw.js").match(/CACHE_NAME = "pelota-caliente-v(\\d+)"/)||[])[1])>=140,"SW v140 o posterior");
+assert.ok(Number((read("sw.js").match(/CACHE_NAME = "pelota-caliente-v(\d+)"/)||[])[1])>=140,"SW v140 o posterior");
 console.log("perf-equipo-marcadores-calendario OK");
