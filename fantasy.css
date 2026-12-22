@@ -365,3 +365,7 @@ button{touch-action:manipulation}
  .btn:hover{filter:none;transform:none}
  .tab:hover{transform:none}
 }
+
+
+/* FANTASY MOBILE V137: elimina el desenfoque de la barra fija; en iPhone se repinta durante el scroll y no necesita backdrop blur. */
+@media(max-width:760px){.pc-fantasy-bottom{-webkit-backdrop-filter:none;backdrop-filter:none}}
