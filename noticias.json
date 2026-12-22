@@ -1,44 +1,42 @@
 {
-  "ultima_actualizacion": "2026-12-22T21:08:20.183126+00:00",
+  "ultima_actualizacion": "2026-12-22T21:44:40.120307+00:00",
   "total_noticias": 100,
-  "total_con_resumen_propio": 60,
-  "pendientes_de_resumen": 40,
-  "pendientes_resumibles_auto": 30,
+  "total_con_resumen_propio": 63,
+  "pendientes_de_resumen": 37,
+  "pendientes_resumibles_auto": 29,
   "diagnostico_resumenes": {
-    "actualizado": "2026-12-22T21:09:59.152711+00:00",
+    "actualizado": "2026-12-22T21:45:52.375740+00:00",
     "total": 100,
-    "con_resumen_propio": 60,
-    "pendientes_total": 40,
-    "pendientes_resumibles": 30,
+    "con_resumen_propio": 63,
+    "pendientes_total": 37,
+    "pendientes_resumibles": 29,
     "no_resumibles_auto": {
+      "directo_en_vivo": 3,
       "enlace_indirecto": 2,
-      "directo_en_vivo": 5,
-      "video_o_galeria": 1,
-      "pagina_de_datos": 2
+      "pagina_de_datos": 2,
+      "video_o_galeria": 1
     },
-    "no_resumibles_total": 10,
-    "cobertura_sobre_resumibles_pct": 66.7,
+    "no_resumibles_total": 8,
+    "cobertura_sobre_resumibles_pct": 68.5,
     "ultima_ejecucion": {
-      "fecha": "2026-12-22T21:09:59.144510+00:00",
-      "revisados": 24,
+      "fecha": "2026-12-22T21:45:52.367337+00:00",
+      "revisados": 21,
       "generados": 10,
       "descartes": {
-        "sin_texto": 1,
-        "error_ia": 2,
-        "http_fuente": 4
+        "http_fuente": 2
       },
-      "en_espera_omitidos": 0,
+      "en_espera_omitidos": 7,
       "segunda_pasada": {
         "revisados": 0,
         "generados": 0
       },
-      "aplazados_segunda_pasada": 7,
+      "aplazados_segunda_pasada": 9,
       "reintentos_espera": {
         "revisados": 0,
         "generados": 0
       },
       "imagenes_nuevas": 4,
-      "imagenes_revisadas": 4
+      "imagenes_revisadas": 5
     },
     "baloncesto_por_competicion": {
       "nba": {
@@ -55,7 +53,7 @@
       },
       "euroliga": {
         "total": 12,
-        "con_resumen_propio": 8,
+        "con_resumen_propio": 9,
         "con_imagen": 12,
         "enlace_indirecto": 0
       },
@@ -68,16 +66,16 @@
     }
   },
   "diagnostico_imagenes": {
-    "actualizado": "2026-12-22T21:09:59.152796+00:00",
+    "actualizado": "2026-12-22T21:45:52.375821+00:00",
     "total": 100,
-    "con_imagen": 93,
-    "sin_imagen": 7
+    "con_imagen": 94,
+    "sin_imagen": 6
   },
-  "duplicados_descartados": 13,
-  "directos_duplicados_descartados": 2,
+  "duplicados_descartados": 12,
+  "directos_duplicados_descartados": 1,
   "casi_identicas_descartadas": 19,
   "sin_fecha_descartadas": 0,
-  "caducadas_48h_descartadas": 471,
+  "caducadas_48h_descartadas": 461,
   "fuentes": [
     {
       "medio": "Marca",
@@ -121,17 +119,17 @@
     },
     {
       "medio": "Champions League · Actualidad internacional",
-      "noticias": 16,
-      "estado": "Correcto"
-    },
-    {
-      "medio": "Europa League · Actualidad internacional",
       "noticias": 14,
       "estado": "Correcto"
     },
     {
+      "medio": "Europa League · Actualidad internacional",
+      "noticias": 15,
+      "estado": "Correcto"
+    },
+    {
       "medio": "Premier League · Actualidad internacional",
-      "noticias": 21,
+      "noticias": 20,
       "estado": "Correcto"
     },
     {
@@ -141,17 +139,17 @@
     },
     {
       "medio": "Serie A · Actualidad internacional",
-      "noticias": 8,
+      "noticias": 7,
       "estado": "Correcto"
     },
     {
       "medio": "Bundesliga · Actualidad internacional",
-      "noticias": 24,
+      "noticias": 21,
       "estado": "Correcto"
     },
     {
       "medio": "Ligue 1 · Actualidad internacional",
-      "noticias": 21,
+      "noticias": 22,
       "estado": "Correcto"
     },
     {
@@ -181,7 +179,7 @@
     },
     {
       "medio": "ESPN Deportes · NBA",
-      "noticias": 28,
+      "noticias": 27,
       "estado": "Correcto"
     },
     {
@@ -206,7 +204,7 @@
     },
     {
       "medio": "ACB · Liga Endesa",
-      "noticias": 16,
+      "noticias": 15,
       "estado": "Correcto"
     },
     {
@@ -226,7 +224,7 @@
     },
     {
       "medio": "MARCA · Euroliga",
-      "noticias": 30,
+      "noticias": 29,
       "estado": "Correcto"
     },
     {
@@ -236,7 +234,7 @@
     },
     {
       "medio": "Mundo Deportivo · Euroliga",
-      "noticias": 28,
+      "noticias": 27,
       "estado": "Correcto"
     },
     {
@@ -639,18 +637,6 @@
     }
   ],
   "enlaces_resueltos_google": {
-    "a0f7110dc7dbd8b4": "https://espndeportes.espn.com/basquetbol/nba/jugadas/_/juegoId/401910146",
-    "14903c7792e961e7": "https://www.mundodeportivo.com/baloncesto/acb/20261219/1004265109/dani-miret-no-hablar-clasificacion-no-copa-no-hemos-sido-equipo-nivel-jugarla-decepcion-nuestra-expectativa.html",
-    "c71014525ec9ece4": "https://www.flashscore.es/noticias/futbol-ligue-1-olympique-marsella-sancion-un-punto-menos/jmErzyL8/",
-    "6f42469f682a5c69": "https://www.sport.es/es/noticias/futbol/detalle-delata-planes-futuro-abde-137707275",
-    "2e5694ff857a4cb5": "https://www.sport.es/es/noticias/futbol-internacional/precioso-gesto-jugador-anderlecht-evito-137707013",
-    "6ccf08b67c082464": "https://www.sport.es/es/noticias/barca/calvario-julian-araujo-salio-barca-137706605",
-    "105bfde30b7a04a6": "https://www.sport.es/es/noticias/futbol-internacional/incognita-braithwaite-gremio-debate-futuro-137700870",
-    "f103c5cc0e58900b": "https://onefootball.com/es/video/mls-beste-paraden-der-woche-44001170",
-    "acea80e378e38228": "https://acb.com/es/liga/noticias/danko-brankovic-sufre-una-fractura-en-la-mano-derecha-146741",
-    "1fa9042c7490d5c5": "https://acb.com/es/liga/noticias/tavares-bate-a-sabonis-y-a-carroll-con-su-gran-noche-en-zaragoza-146739",
-    "f9656cbb3a81d2a5": "https://as.com/baloncesto/euroliga/un-ex-de-la-nba-para-sergio-scariolo-f202612-n/",
-    "43f769c4acdac558": "https://www.espn.com/nba/recap?gameId=401910158",
     "e824be9f0410929b": "https://www.marca.com/baloncesto/nba/2026/12/20/baja-doncic-calendario-jokic-detienen-lakers.html",
     "f72e06ccf038aac7": "https://www.mundodeportivo.com/baloncesto/nba/20261220/1004265167/lakers-ganan-doncic-cooper-flagg-sigue-suyo-anota-48-puntos-bulls.html",
     "789c5decb6512a4e": "https://m.dongqiudi.com/es/article/100099929",
@@ -1138,61 +1124,167 @@
     "f6c14a23b037c25e": "https://en.as.com/resultados/futbol/champions_league_femenina/2026_2027/directo/regular_a_6_6a9e45e78192098/alineaciones/",
     "341100b02c251e84": "https://onefootball.com/es/video/la-superbe-finition-de-laborda-sacre-les-vancouver-whitecaps-champions-de-mls-43988900",
     "2a3c61b3b7436bee": "https://www.ole.com.ar/futbol-internacional/espana/thibautcourtois-contundente-arbitraje-laliga-champions-league-cumple-rajatabla_0_yr1K6JEJbF.html",
-    "2ee13059cfd050b6": "https://elpais.com/deportes/resultados/futbol/alemania/2026_2027/directo/regular-a-14-6a52753d057b319/"
+    "2ee13059cfd050b6": "https://elpais.com/deportes/resultados/futbol/alemania/2026_2027/directo/regular-a-14-6a52753d057b319/",
+    "6a748a7899e64231": "https://www.mundodeportivo.com/baloncesto/euroliga/20261222/1004266153/1x1-barca-asvel.html",
+    "fd15e39fb390e53c": "https://www.marca.com/baloncesto/euroliga/2026/12/22/dainja-ubal-rescatan-barcelona-frenan-caida-europea.html",
+    "6f4158978cb6db16": "https://www.espn.com/nba/story/_/id/50861397/warriors-sit-curry-green-horford-tuesday-vs-mavericks",
+    "902bea24659ce107": "https://acb.com/es/liga/noticias/el-retorno-del-rey-del-pop-en-el-top5-gwm-146740",
+    "ea7017346aba3e02": "https://www.marca.com/baloncesto/euroliga/2026/12/21/regalo-scariolo-llegar-hapoel-tel-aviv.html",
+    "3c2be69a1a15d548": "https://espndeportes.espn.com/basquetbol/nba/cronica/_/juegoId/401910157",
+    "25035f1318f85971": "https://www.beinsports.com/es-us/football/coupe-de-france/articles/c%C3%B3mo-y-d%C3%B3nde-ver-nice-vs-toulouse-en-vivo-por-bein-sports-2026-12-17",
+    "2a5a38943a9aa36e": "https://sports.yahoo.com/soccer/articles/cbf-releases-2027-brasileir-o-210900827.html",
+    "293c0503016116c0": "https://forzafootball.com/es/match/sassuolo-bologna-1220467515",
+    "3c5172a0ecd5e20f": "https://onefootball.com/es/video/wie-ein-underdog-die-bundesliga-aufmischt-43975672",
+    "48f441bdab1dd53f": "https://www.allfootballapp.com/es/articles/6201621-exinternacional-polaco-bulka-volvera-europa-interesado",
+    "255775e298b48075": "https://m.dongqiudi.com/es/article/100100994"
   },
   "intentos_resolucion_google": {
     "bf67a4bcaaba59f6": "2026-12-20T00:02:17.917900+00:00"
   },
   "noticias": [
     {
-      "titulo": "Así es el estadio que Bukele quiere inaugurar con el Barça: 50.000 asientos, zonas VVIP y pagado por China",
-      "medio": "SPORT",
-      "enlace": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPcnFYbHJmalBQUk1UalRyY3BmdnpHbklYLXctdHVmMFZiYXItU1N6MFFiR3phRXg3TE5iMGpiWUo4aWZtNE9tSW53VHB2NnczQ0Z1bGVTVVM4OWFoVS14TVhlaHdtLVNVUTlVN0dDMlRlSU9KSTBNRUdzM1ltZ0VzRHVhM3hETk5LWjNDQ3hKONIBjwFBVV95cUxPWW1TODgybWFtYkowYjBGMm5leUN2YmQzMUtwRWRTbWxsaTJkS1EzeFdRaUFfbkF6Nk1JZ29RLVhBU3FMd2xzcW9GMmNWSHR5VVRtYndSeUpleFdCUFdXX0w1OUhURXBQMEYwQWZ3WEVfVVlZbWl1NzhTaEJfbWRvUW9hN0V6R2lsazFoRzRqZw?oc=5",
-      "fecha": "2026-12-22T21:03:24+00:00",
-      "competicion": "laliga",
+      "titulo": "Inter - Lazio, en vivo: Supercopa de Italia, en directo hoy",
+      "medio": "AS",
+      "enlace": "https://as.com/futbol/internacional/inter-lazio-en-vivo-supercopa-de-italia-en-directo-hoy-f202612-d/",
+      "fecha": "2026-12-22T21:40:41+00:00",
+      "competicion": "seriea",
       "deporte": "futbol",
-      "tipo_contenido": "enlace_indirecto"
+      "tipo_contenido": "noticia",
+      "imagen": "https://img.asmedia.epimg.net/resizer/v2/5TXHWS5CWVOMVJFZTWDXZOTBPQ.jpg?auth=2807a315a60bacbb7ea7689670aea683cf0491519eaafb6bcc7574a9fd6592fa"
     },
     {
       "titulo": "Mercado de fichajes, en directo: rumores, altas y bajas de LaLiga, Premier, Serie A...",
       "medio": "AS",
       "enlace": "https://as.com/futbol/internacional/mercado-de-fichajes-en-directo-rumores-altas-y-bajas-de-laliga-premier-serie-a-f202612-d-22/",
-      "fecha": "2026-12-22T20:59:12+00:00",
+      "fecha": "2026-12-22T21:40:22+00:00",
       "competicion": "laliga",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
       "imagen": "https://img.asmedia.epimg.net/resizer/v2/KHVUKQ6HBZNC5D3RGS2VBJKFBQ.jpg?auth=5fd2e3fb0ea68a384f80da862baa1ee8931fab7018bd701b804a47f40d04eae7"
     },
     {
+      "titulo": "El mejor jugador del mundo sella la victoria del Barça en Noia entre 'resbalones'",
+      "medio": "SPORT",
+      "enlace": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNdzhjU0k2RUJGc0dDN3ZfNUZNZU1CZU9WVmtqSmpvLXFZN1RhZGdBWHRBU2t6XzZTTUdmb3MzLWpZSWd2TGR0cFVJQjNMTTJnX0tUQWhBazlwNUFPZnI0UWpvUlU0Ymh2R0VCdVhoS2RUMFN1QzdzS002Q2dqM3RKRnJnR0VERlhNLS1fa2xmYjQxd2JpSGdhREU2d9IBmwFBVV95cUxNMW1YT2Z0NHpQbGFTX1V2NDBkSXBSN29KRVpKMVdpRVY1WTdCX1lFRXFQN0JQNkFRbWQzN083RzB2UWwxR3VVb1RQX0FSRjVjM2VEemFiMVFlQkp5aTJhTm9QUF9wMU1HTGNhb2FfWjBTMWhjcWx6SVFVa09VbkY5RUhPV2xqQTJ6SmQ0VVQzUlZubnBoeXZlcG5Kaw?oc=5",
+      "fecha": "2026-12-22T21:37:52+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "enlace_indirecto"
+    },
+    {
+      "titulo": "Por qué River deja el Camp y se muda a Cantilo para entrenarse: ¿cómo es el nuevo predio y qué pasará con el otro?",
+      "medio": "Olé",
+      "enlace": "https://www.ole.com.ar/river-plate/river-leonardoponzio-monumental-di-carlo_0_3Ou4qWkscx.html",
+      "fecha": "2026-12-22T21:34:45+00:00",
+      "competicion": "argentina",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.ole.com.ar/images/2026/07/30/9E-uYkC2H_1200x630__1.jpg",
+      "resumen_propio": "River dejará de entrenar en Ezeiza en 2027 para mudarse al predio de Cantilo, a un kilómetro del Monumental, mientras el histórico River Camp pasará a ser exclusivo de juveniles y fútbol femenino."
+    },
+    {
+      "titulo": "El Barça se cura las heridas en Caldes y ya acecha el liderato",
+      "medio": "SPORT",
+      "enlace": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQOE9hNlRGY1phOGlHX01sZlBZSm1POEozdnl0azVRdlZLMzRQZGx3V0JNc2ZTMXNsaWxGNnNtMGpqY29PZ0tHeEUtYXptZktKZTh4RUcyUDFjUzA0RGRtbDVnZkRPNEo2eGFQQ3liMkhSVTVNUFAtbk5uV0kya242Uk1kYTBnbU54cTgyUTBhTWlPVHphSFHSAZYBQVVfeXFMT2FwWU9xazhUaDNnaUZkcll0NmtDU0VxUE5mMmM3Z0w3UVRmYTRuVjZVYnJ3dDVsSngtTzlzbXZQV2NOUW1jNXptTURDWFlkbGdON29Rbi1wa0tURDcwMTNiYjhseEIyWkpselJLNkFzVHh5eUc0aVhvNTVRVXZaSFNad3JVaWdTWllCTWFyMXdSQVFmbnp3?oc=5",
+      "fecha": "2026-12-22T21:33:57+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "enlace_indirecto"
+    },
+    {
+      "titulo": "Juega en el Federal A, tiene un estadio para 12 mil personas y una historia ligada a Paraguay: Sol de América, el rival de River…",
+      "medio": "Olé",
+      "enlace": "https://www.ole.com.ar/river-plate/river-sol-america-formosa-rival-copa-argentina_0_pTtkhxG4lP.html",
+      "fecha": "2026-12-22T21:33:04+00:00",
+      "competicion": "argentina",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.ole.com.ar/images/2026/12/22/tBx5tLw2X_1200x630__1.jpg"
+    },
+    {
+      "titulo": "Sorteo de la Primera B: el largo camino que deberá recorrer Chicago",
+      "medio": "Olé",
+      "enlace": "https://www.ole.com.ar/futbol-ascenso/nueva-chicago-primera-b-ascenso-nacional-metropolitana_0_J6F1HQe8HM.html",
+      "fecha": "2026-12-22T21:28:25+00:00",
+      "competicion": "argentina",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.ole.com.ar/images/2026/11/04/Et5PTSbUw_1200x630__1.jpg",
+      "resumen_propio": "Nueva Chicago, descendido a la Primera B, iniciará su regreso en Mataderos contra Camioneros en un torneo de 46 fechas. Teté Quiroz planifica el ascenso a la Primera Nacional tras la experiencia de 2026."
+    },
+    {
+      "titulo": "El 1x1 del Barça ante el ASVEL",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/baloncesto/euroliga/20261222/1004266153/1x1-barca-asvel.html",
+      "fecha": "2026-12-22T21:28:22+00:00",
+      "competicion": "euroliga",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2026/12/22/6b2ae6cb3d842.r_d.1024-683-5859.jpeg"
+    },
+    {
+      "titulo": "Dainja y Ubal rescatan al Barcelona y frenan la caída europea",
+      "medio": "MARCA",
+      "enlace": "https://www.marca.com/baloncesto/euroliga/2026/12/22/dainja-ubal-rescatan-barcelona-frenan-caida-europea.html",
+      "fecha": "2026-12-22T21:26:18+00:00",
+      "competicion": "euroliga",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/22/6b2ae578785b9.jpeg",
+      "resumen_propio": "Dain Dainja y Agustín Ubal, con 18 y 12 puntos respectivamente, lideraron la remontada del Barcelona para frenar su racha de siete derrotas consecutivas en la Euroliga tras vencer a ASVEL por 93-85."
+    },
+    {
+      "titulo": "El fixture de Boca en 2027: primero local contra River, otros clásicos en casa y varios viajes largos en la segunda parte del año",
+      "medio": "Olé",
+      "enlace": "https://www.ole.com.ar/boca-juniors/boca-fixture-torneo-primera-apertura-clausura-tabla-anual-2027_0_yqbj1efuk2.html",
+      "fecha": "2026-12-22T21:19:30+00:00",
+      "competicion": "argentina",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.ole.com.ar/images/2026/12/22/A6Y6sv-9i_1200x630__1.jpg",
+      "resumen_propio": "Boca iniciará el Apertura 2027 visitando a Estudiantes y cerrará la fase regular de ese torneo recibiendo a Deportivo Madryn. En el Clausura, el Vasco Arruabarrena debutará como local ante Gimnasia y jugará el último partido antes de los playoffs contra Godoy Cruz en la Bombonera."
+    },
+    {
+      "titulo": "Ángel Torres da pistas sobre los posibles nuevos refuerzos del Getafe",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/getafe/20261222/1004266154/angel-torres-da-pistas-sobre-posibles-nuevos-refuerzos-getafe.html",
+      "fecha": "2026-12-22T21:16:57+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/10/23/6adb352d90790.jpeg"
+    },
+    {
       "titulo": "85-93: Dainja sacude la crisis del Barça",
       "medio": "Mundo Deportivo",
       "enlace": "https://www.mundodeportivo.com/baloncesto/euroliga/20261222/1004266143/dainja-mills-sacude-crisis-barca-euroliga.html",
-      "fecha": "2026-12-22T20:59:03+00:00",
+      "fecha": "2026-12-22T21:14:19+00:00",
       "competicion": "euroliga",
       "deporte": "baloncesto",
       "tipo_contenido": "noticia",
       "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2026/12/22/6b2ad889df6f7.r_d.1038-596-5859.jpeg"
     },
     {
-      "titulo": "Ponzio firmó en River hasta 2028",
+      "titulo": "La Primera C ya tiene fixture: cómo se juega el torneo 2027, los debutantes y los interzonales",
       "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/river-plate/ponzio-firmo-contrato-2028-conferencia-river-dicarlo-francescoli_0_9nqDpHQdhe.html",
+      "enlace": "https://www.ole.com.ar/futbol-ascenso/primerac-fixture-afa-primerab-barrancas-interzonales-promocion-formato_0_mHRgKuII8M.html",
+      "fecha": "2026-12-22T21:01:21+00:00",
+      "competicion": "argentina",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.ole.com.ar/images/2026/12/22/3SHwmWlts_1200x630__1.jpg",
+      "resumen_propio": "La Primera C definió su fixture para 2027 con dos grupos de 14 clubes y cruces cruzados. Barrancas, UAI Urquiza e Ituzaingó son los nuevos integrantes tras el ascenso de Luján y Berazategui y la desafiliación de Muñiz."
+    },
+    {
+      "titulo": "Ponzio firmó hasta 2028: la \"obsesión y gran ilusión\" por la Libertadores y cómo se compite",
+      "medio": "Olé",
+      "enlace": "https://www.ole.com.ar/river-plate/leonardo-ponzio-firmo-contrato-2028-cuerpo-tecnico-rojas-ferrari-conferencia-river-dicarlo-francescoli_0_9nqDpHQdhe.html",
       "fecha": "2026-12-22T20:54:58+00:00",
       "competicion": "argentina",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
       "imagen": "https://www.ole.com.ar/images/2026/12/22/jzW-jMoFp_1200x630__1.jpg",
-      "resumen_propio": "El técnico Leonardo Ponzio renovó su contrato con River Plate hasta el 31 de diciembre de 2028, según anunció el club junto a su presidente Stefano Di Carlo."
-    },
-    {
-      "titulo": "Inter - Lazio, la fina en directo",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/serie-a/20261222/1004266113/inter-lazio-partido-futbol-hoy-en-directo-final-supercopa-italia-ext-pau.html",
-      "fecha": "2026-12-22T20:54:43+00:00",
-      "competicion": "seriea",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/22/6b2ae37c5515e.jpeg"
+      "resumen_propio": "El técnico Leonardo Ponzio renovó su contrato con River Plate hasta 2028 y se sumaron Ariel Rojas y Paulo Ferrari a su cuerpo técnico. Ponzio calificó la Copa Libertadores de 2027 como una \"obsesión y gran ilusión\"."
     },
     {
       "titulo": "Coppola recibió un reconocimiento de AFA y habló de Maradona: \"Es un día de mierda\" y sus palabras sobre el juicio",
@@ -1204,15 +1296,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://www.ole.com.ar/images/2026/12/22/tYr2UBfcD_1200x630__1.jpg",
       "resumen_propio": "El histórico representante de Diego Maradona, Guillermo Coppola, recibió un reconocimiento de la AFA por su trayectoria y calificó el juicio sobre la muerte de su amigo como \"un día de mierda\"."
-    },
-    {
-      "titulo": "Vinicius se defiende de las críticas: \"En el campo tengo que pelear con los rivales y mandar callar a la grada, es mi forma de…",
-      "medio": "SPORT",
-      "enlace": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOT0V3UEtNV3hHV2wtNzcxaDlVNnRZS24xdmE0VkowMVJXR0g3bTU5d2VHVGYtMkhtMHFIV1lSOGdBNzdCYjh2ZWQxalVERU9BUTJidWVXVjZFcUd0TTZIbVhNU3hyOXQtQ2p0MEFPRmZPc281bXdTUW5OUjZjNGVNcFFfbFN1VXZsTW1aNFNOWUItU2kwZGJmUGJ30gGaAUFVX3lxTE9OZzRwN3VWSmNlVy1hZmNDaG5YcnV1RE9jcVFjdlU1aWd1VWxzbUhoMWdSSTktWTAtVmFNdGl2Q2V2d0lWX2VjeTJtb2JoSU55RFJBMnZsUFE4Ym5FX2U5b0tXeU1zbkY3S3Q4LVY0T1NZZnJsY01DSURJdTBGeUs0TGpQRUF1Z0ZmM00xajlqMmtrTTE2RFNZZ2c?oc=5",
-      "fecha": "2026-12-22T20:37:06+00:00",
-      "competicion": "general",
-      "deporte": "futbol",
-      "tipo_contenido": "enlace_indirecto"
     },
     {
       "titulo": "El elogio de Ryan Giggs para Messi tras compartir equipo en la despedida de Tevez",
@@ -1245,61 +1328,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://www.ole.com.ar/images/2026/04/09/EW5dmnzQb_1200x630__1.jpg",
       "resumen_propio": "El arquero Rodrigo Rey se irá libre de Independiente tras no renovar su contrato, decisión que tomó el entrenador Gustavo Álvarez. El club agradeció su profesionalismo y liderazgo durante sus cuatro años en el club."
-    },
-    {
-      "titulo": "Walter Samuel y la final del mundo perdida contra España: \"Cuesta aceptar un resultado...\"",
-      "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/seleccion/walter-samuel-final-perdida-espana-cuesta-aceptar-resultado_0_OKVo6dVTQn.html",
-      "fecha": "2026-12-22T20:22:55+00:00",
-      "competicion": "argentina",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/09/11/8q5rgt4Ku_1200x630__1.jpg",
-      "resumen_propio": "El exdefensor Walter Samuel, ex ayudante de Scaloni, admite que \"cuesta aceptar\" la derrota en la final del Mundial contra España, aunque reconoce que la Roja jugó \"muy bien\"."
-    },
-    {
-      "titulo": "Boca-River y la hermosa piedra en el zapato justo después del superclásico",
-      "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/futbol-internacional/libertadores/boca-river-debut-libertadores-superclasico-apertura_0_N0twukf1x2.html",
-      "fecha": "2026-12-22T20:13:58+00:00",
-      "competicion": "internacional",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/12/22/vjXG7gpz4_1200x630__1.jpg",
-      "resumen_propio": "Boca recibirá a River el 4 de abril en la Bombonera antes de su debut como visitantes en la fase de grupos de la Libertadores. La AFA podría convocar a jugadores de ambos clubes para amistosos en Asia antes del partido."
-    },
-    {
-      "titulo": "Jude Bellingham volvió a sus raíces: la especial distinción que recibió en su tierra natal",
-      "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/futbol-internacional/inglaterra/jude-bellingham-volvio-raices-recibio-maxima-distincion-dudley-sorprendio-alumnos-viejo-colegio-real-madrid_0_VUCWlYmA67.html",
-      "fecha": "2026-12-22T20:10:36+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/12/22/SPJUr71Ku_1200x630__1.jpg",
-      "resumen_propio": "El mediocampista del Real Madrid recibió la distinción de Ciudadano Honorario del municipio de Dudley y agradeció a su familia y a los habitantes de su tierra natal."
-    },
-    {
-      "titulo": "Luciano Nakis habló tras el sorteo de la Copa Argentina: \"Estamos trabajando en la reconstrucción\"",
-      "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/futbol-primera/lucianonakis-copaargentina-independiente-gustavoalvarez-mauroicardi-nicolastagliafico_0_i4iDy0fMSj.html",
-      "fecha": "2026-12-22T20:09:09+00:00",
-      "competicion": "argentina",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/12/14/2if47Vh-h_1200x630__1.jpg",
-      "resumen_propio": "Luciano Nakis, presidente de Independiente, descartó la llegada de Mauro Icardi y aseguró que el club no puede hacer \"aventuras\" mientras trabaja en la reconstrucción y la regularización de sus deudas."
-    },
-    {
-      "titulo": "Tiene la vaca atada: el padre de Lamine Yamal ganó 60.000 euros en la lotería",
-      "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/futbol-internacional/espana/lamine-yamal-padre-gano-loteria-espana-miles-euros_0_fS8shahIWv.html",
-      "fecha": "2026-12-22T20:02:55+00:00",
-      "competicion": "internacional",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/04/23/zcIeJ1rvi_1200x630__1.jpg",
-      "resumen_propio": "Mounir Nasraoui, padre de Lamine Yamal, celebró en un bar tras ganar 60.000 euros en el Sorteo Extraordinario de Navidad y mostró su emoción en redes sociales."
     },
     {
       "titulo": "Nkunku renace en Leipzig y el Milan se frota las manos",
@@ -1341,7 +1369,8 @@
       "competicion": "seriea",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "imagen": "https://imgs.fubo.tv/s/page-manager/page-manager/common/slate?&auto=format&mask=ellipse2.png&mask-bg=230055&bg=e64244&mark-w=1.0&mark-h=1.0&mark-pad=0&mark64=aHR0cHM6Ly9pbWdzLmZ1Ym8udHYvcy9wYWdlLW1hbmFnZXIvcGFnZS1tYW5hZ2VyL2NvbW1vbi9zbGF0ZT93PTE5MjAmaD0xMDgwJmF1dG89Zm9ybWF0JmJsZW5kLW1vZGU9bm9ybWFsJmJsZW5kLXg9OTYwJmJsZW5kNjQ9YUhSMGNITTZMeTlwYldkekxtWjFZbTh1ZEhZdmN5OW5jbUZqWlc1dmRHVXZZWE56WlhSekwzUTJNak16WDJ4ZmFERTFYMkppTG5CdVp6OTNQVGsyTUNab1BURXdPREFtY0dGa1BURXhPU1p3WVdRdGRHOXdQVEk0Tmlad1lXUXRZbTkwZEc5dFBUSTROaVowY21sdFBXRnNjR2hoSm1acGREMW1hV3hzSm1acGJHeERiMnh2Y2owd01EQXdNREF3TUEmbWFyay14PTAmbWFyay1wYWQ9MCZtYXJrNjQ9YUhSMGNITTZMeTlwYldkekxtWjFZbTh1ZEhZdmN5OW5jbUZqWlc1dmRHVXZZWE56WlhSekwyRnpjMlYwY3k5ME5qSXpPVjlzWDJnNVgyRmhMbkJ1Wno5M1BUazJNQ1pvUFRFd09EQW1jR0ZrUFRFeE9TWndZV1F0ZEc5d1BUSTROaVp3WVdRdFltOTBkRzl0UFRJNE5pWjBjbWx0UFdGc2NHaGhKbVpwZEQxbWFXeHNKbVpwYkd4RGIyeHZjajB3TURBd01EQXdNQQ&kg=1?mark64=aHR0cHM6Ly9hc3NldHMtaW1neC5mdWJvLnR2L3dlbGNvbWUvdXMvZnVib2xvZ28ucG5n&w=1200&h=630&mark-align=bottom,right&mark-pad=40&mark-h=auto&mark-w=240"
+      "imagen": "https://imgs.fubo.tv/s/page-manager/page-manager/common/slate?&auto=format&mask=ellipse2.png&mask-bg=230055&bg=e64244&mark-w=1.0&mark-h=1.0&mark-pad=0&mark64=aHR0cHM6Ly9pbWdzLmZ1Ym8udHYvcy9wYWdlLW1hbmFnZXIvcGFnZS1tYW5hZ2VyL2NvbW1vbi9zbGF0ZT93PTE5MjAmaD0xMDgwJmF1dG89Zm9ybWF0JmJsZW5kLW1vZGU9bm9ybWFsJmJsZW5kLXg9OTYwJmJsZW5kNjQ9YUhSMGNITTZMeTlwYldkekxtWjFZbTh1ZEhZdmN5OW5jbUZqWlc1dmRHVXZZWE56WlhSekwzUTJNak16WDJ4ZmFERTFYMkppTG5CdVp6OTNQVGsyTUNab1BURXdPREFtY0dGa1BURXhPU1p3WVdRdGRHOXdQVEk0Tmlad1lXUXRZbTkwZEc5dFBUSTROaVowY21sdFBXRnNjR2hoSm1acGREMW1hV3hzSm1acGJHeERiMnh2Y2owd01EQXdNREF3TUEmbWFyay14PTAmbWFyay1wYWQ9MCZtYXJrNjQ9YUhSMGNITTZMeTlwYldkekxtWjFZbTh1ZEhZdmN5OW5jbUZqWlc1dmRHVXZZWE56WlhSekwyRnpjMlYwY3k5ME5qSXpPVjlzWDJnNVgyRmhMbkJ1Wno5M1BUazJNQ1pvUFRFd09EQW1jR0ZrUFRFeE9TWndZV1F0ZEc5d1BUSTROaVp3WVdRdFltOTBkRzl0UFRJNE5pWjBjbWx0UFdGc2NHaGhKbVpwZEQxbWFXeHNKbVpwYkd4RGIyeHZjajB3TURBd01EQXdNQQ&kg=1?mark64=aHR0cHM6Ly9hc3NldHMtaW1neC5mdWJvLnR2L3dlbGNvbWUvdXMvZnVib2xvZ28ucG5n&w=1200&h=630&mark-align=bottom,right&mark-pad=40&mark-h=auto&mark-w=240",
+      "resumen_propio": "El partido entre el AC Milan y la Fiorentina se disputará este martes en el Stadio Giuseppe Meazza. La Fiorentina intentará escapar de la zona de descenso mientras que el conjunto lombardo aspira a la segunda posición."
     },
     {
       "titulo": "Noia - Barça, en directo | Liga Prime Futsal: Torneo Apertura",
@@ -1471,16 +1500,6 @@
       "resumen_propio": "El Barça ha comunicado que Olivier Nkamhoua no estará disponible para el ASVEL debido a molestias físicas, aunque el técnico Aleksander Sekulic contará con la reciente incorporación de Dain Dainja."
     },
     {
-      "titulo": "Asvel Villeurbanne - Barcelona en directo | Última hora de Euroliga en vivo hoy",
-      "medio": "MARCA",
-      "enlace": "https://www.marca.com/baloncesto/euroliga/asvel-villeurbanne-barcelona/2026/12/22/02_0203_20261222_7403_6216-directo.html",
-      "fecha": "2026-12-22T18:33:01+00:00",
-      "competicion": "euroliga",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://objetos.estaticos-marca.com/assets/multimedia/imagenes/2026/12/22/17979569636203.jpg"
-    },
-    {
       "titulo": "El Metropolitano y la Ciudad del Deporte, protagonistas de la comida de Navidad",
       "medio": "Mundo Deportivo",
       "enlace": "https://www.mundodeportivo.com/futbol/atletico-madrid/20261222/1004266119/metropolitano-ciudad-deporte-protagonistas-comida-navidad-atletico.html",
@@ -1490,6 +1509,17 @@
       "tipo_contenido": "noticia",
       "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2026/12/22/6b2ac1f52f70e.r_d.500-381-0.jpeg",
       "resumen_propio": "El Atlético de Madrid celebró su comida navideña con más de mil trabajadores, homenajeando a tres empleados con 25 años de servicio. Enrique Cerezo y Miguel Ángel Gil Marín agradecieron su esfuerzo y proyectaron el crecimiento del club con la finalización de la Ciudad del Deporte en 2027."
+    },
+    {
+      "titulo": "Valencia Basket, con la duda de TJ Shorts, cierra la primera vuelta en Kaunas",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/baloncesto/euroliga/20261222/1004266118/valencia-basket-duda-tj-shorts-cierra-primera-vuelta-kaunas.html",
+      "fecha": "2026-12-22T18:31:22+00:00",
+      "competicion": "euroliga",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "resumen_propio": "Valencia Basket cierra la primera vuelta de la Euroliga en Kaunas con la duda de su base TJ Shorts, lesionado en el tobillo izquierdo. El conjunto taronja llega cuarto y busca igualar su mejor primera vuelta, mientras que el Zalgiris Kaunas, dirigido interinamente por Mantas Sernius, busca cortar dos derrotas consecutivas.",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/10/18/6ad50049e1050.jpeg"
     },
     {
       "titulo": "Dalma Maradona: \"Esta condena le deja descansar en paz\"",
@@ -1625,7 +1655,8 @@
       "competicion": "laliga",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/21/6b2977cd50533.jpeg"
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/21/6b2977cd50533.jpeg",
+      "resumen_propio": "El FC Barcelona ha anunciado la renovación de Patri Guijarro hasta 2029, asegurando la continuidad de la capitana clave del proyecto."
     },
     {
       "titulo": "Preguntas y respuestas sobre la condena del Supremo a Luis Rubiales",
@@ -1645,7 +1676,8 @@
       "competicion": "general",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "imagen": "https://img.asmedia.epimg.net/resizer/v2/4BDAHNTJGVDFVJO7DAVAWJXIFU.jpeg?auth=875937de3f06eadfde4b4a532b2dc18d4185fb2a827826c2a5885c0ef162f96a"
+      "imagen": "https://img.asmedia.epimg.net/resizer/v2/4BDAHNTJGVDFVJO7DAVAWJXIFU.jpeg?auth=875937de3f06eadfde4b4a532b2dc18d4185fb2a827826c2a5885c0ef162f96a",
+      "resumen_propio": "El césped del estadio de Vallecas se ha protegido con una manta térmica para evitar que las heladas estropeen el campo antes del partido de Liga contra el Atlético el 2 de enero."
     },
     {
       "titulo": "Peque, intervenido en Madrid de la rotura de ligamento cruzado",
@@ -1686,7 +1718,8 @@
       "competicion": "seriea",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "imagen": "https://www.tufutbolero.com/cabeceras/v4/el-mercado-de-invierno-italiano-se-abre-el-28-de-diciembre-1f46f2/es.jpg"
+      "imagen": "https://www.tufutbolero.com/cabeceras/v4/el-mercado-de-invierno-italiano-se-abre-el-28-de-diciembre-1f46f2/es.jpg",
+      "resumen_propio": "La FIGC ha aprobado el adelanto del mercado de invierno italiano, que abrirá el 28 de diciembre y cerrará el 1 de febrero de 2027, según FcInterNews."
     },
     {
       "titulo": "Angelito Arcos, forjado a fuego en A Madroa",
@@ -1739,17 +1772,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/22/6b2aad0843307.jpeg",
       "resumen_propio": "El abogado de la expareja de Maradona, Mario Baudry, asegura que el juicio prueba que \"lo mataron\" y que la condena a los seis profesionales de la salud es \"bien dada\", aunque lamenta que no entren en prisión inmediata."
-    },
-    {
-      "titulo": "El vídeo más navideño y emotivo de los jugadores del Real Madrid",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/real-madrid/20261222/1004266063/video-navideno-emotivo-jugadores-real-madrid.html",
-      "fecha": "2026-12-22T17:00:00+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/22/6b2a96c93dc73.jpeg",
-      "resumen_propio": "Courtois, Valverde, Cucurella y Bernardo Silva protagonizan un vídeo navideño en el que recuerdan sus infancias y comparten momentos emotivos con sus familias. El uruguayo Valverde destacó el esfuerzo de sus padres y el grupo envió un mensaje a sus seres queridos."
     },
     {
       "titulo": "Nemanja Nedovic, feliz por su regreso 9 años después, dice que quiere dar su \"mejor nivel\"",
@@ -1914,15 +1936,6 @@
       "resumen_propio": "El Supremo confirma la condena a Rubiales por agresión sexual tras mantener la sentencia de la Audiencia Nacional por cuatro votos a uno."
     },
     {
-      "titulo": "⚽️📺 Partidos de hoy, martes 22 de diciembre: horarios, canales de TV y plataformas para ver EN VIVO",
-      "medio": "Facebook",
-      "enlace": "https://www.facebook.com/diario.expreso/posts/%EF%B8%8F-partidos-de-hoy-martes-22-de-diciembre-horarios-canales-de-tv-y-plataformas-pa/1629330699224535/",
-      "fecha": "2026-12-22T11:14:06+00:00",
-      "competicion": "champions",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia"
-    },
-    {
       "titulo": "SuperManager: calendario de las próximas jornadas",
       "medio": "ACB",
       "enlace": "https://acb.com/es/liga/noticias/supermanager-calendario-de-las-proximas-jornadas-146743",
@@ -2051,16 +2064,6 @@
       "resumen_propio": "NYCFC espera la inauguración de su estadio propio en 2027, mientras que el LAFC ya cuenta con Wilfried Nancy como entrenador. El Galaxy desea la recuperación de Riqui Puig y Vancouver pide que Müller siga brillando."
     },
     {
-      "titulo": "A qué hora es el ASVEL - Barcelona: horario, canal y dónde ver hoy en TV el partido de Euroliga",
-      "medio": "MARCA",
-      "enlace": "https://www.marca.com/baloncesto/euroliga/2026/12/22/hora-asvel-barcelona-horario-canal-ver-hoy-tv-partido-euroliga.html",
-      "fecha": "2026-12-22T06:50:38+00:00",
-      "competicion": "euroliga",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/20/6b28253151535.jpeg"
-    },
-    {
       "titulo": "Doncic mete 39 puntos y 'El Hombre de Hierro' LaRavia salva a los Lakers en el último suspiro",
       "medio": "MARCA",
       "enlace": "https://www.marca.com/baloncesto/nba/2026/12/22/doncic-mete-39-puntos-hombre-hierro-laravia-salva-lakers-ultimo-suspiro.html",
@@ -2081,17 +2084,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://img.asmedia.epimg.net/resizer/v2/UUYQ4SU2HNMK3KOWAIBG5W5A6A.jpg?auth=0942022adec87ae1ee3ad7f5a203b7f7b99a014948afe14a9960a6e14d1fe61e&width=1472&height=828&focal=1056%2C271",
       "resumen_propio": "Tony Parker, propietario y entrenador del ASVEL, asume la dirección deportiva del club que él mismo transformó, pero su ambicioso proyecto se enfrenta a una dura realidad tras recortes presupuestarios y la salida de estrellas."
-    },
-    {
-      "titulo": "El Barça, en apuros y bajo presión ante el colista europeo",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/baloncesto/euroliga/20261222/1004265640/barca-apuros-presion-colista-europeo.html",
-      "fecha": "2026-12-22T06:00:00+00:00",
-      "competicion": "euroliga",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2026/12/21/6b292382779da.r_d.1258-808-4423.jpeg",
-      "resumen_propio": "El técnico esloveno Aleksander Sekulic afronta hoy un partido decisivo en el ASVEL para salvar su puesto al frente del Barça y evitar su peor racha histórica en la Euroliga."
     },
     {
       "titulo": "Resumen del partido Lakers 109-108 Pacers (21 de Dic., 2026)",
@@ -2146,15 +2138,6 @@
       "resumen_propio": "Edy Tavares supera a Jaycee Carroll como el máximo participante del Real Madrid y acumula un diferencial de más de 1.786 puntos desde 2017. Pablo Laso auguró que el pívot cambiaría los partidos y su impacto es tal que es el mejor de la Euroliga en esa década."
     },
     {
-      "titulo": "El Leipzig le birla al Barça otra de sus 'joyas monitorizadas'",
-      "medio": "SPORT",
-      "enlace": "https://www.sport.es/es/noticias/barca/leipzig-le-birla-barca-joyas-137729387",
-      "fecha": "2026-12-21T21:15:00+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia"
-    },
-    {
       "titulo": "Messina entra en el Olimpo de la Virtus ante el Real Madrid",
       "medio": "MARCA",
       "enlace": "https://www.marca.com/baloncesto/euroliga/2026/12/21/messina-entra-olimpo-virtus-real-madrid.html",
@@ -2162,8 +2145,27 @@
       "competicion": "euroliga",
       "deporte": "baloncesto",
       "tipo_contenido": "noticia",
-      "resumen_propio": "Ettore Messina, exentrenador del Real Madrid, será homenajeado este martes en Bolonia con su ingreso en el Salón de la Fama del Virtus antes de enfrentarse al conjunto blanco.",
-      "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/21/6b29668e57cbf.jpeg"
+      "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/21/6b29668e57cbf.jpeg",
+      "resumen_propio": "Ettore Messina, exentrenador del Real Madrid, será homenajeado este martes en Bolonia con su ingreso en el Salón de la Fama del Virtus antes de enfrentarse al conjunto blanco."
+    },
+    {
+      "titulo": "Manchester City podría descender y jugar competiciones europeas: qué dice el reglamento",
+      "medio": "El Litoral",
+      "enlace": "https://www.ellitoral.com/deportes/manchestercity-premierleague-descenso-uefa-apelacion-facup-championsleague-pepguardiola-irregularidadesfinancieras-europaleague-copadelaligainglesa_0_BYqU8RndiW.html",
+      "fecha": "2026-12-21T14:59:04+00:00",
+      "competicion": "champions",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.ellitoral.com/images/2026/12/19/Yp6nWXY4M_1300x655__1.jpg"
+    },
+    {
+      "titulo": "Power ranking de la Champions League 2026/27: Los 7 máximos favoritos",
+      "medio": "Tribuna.com",
+      "enlace": "https://tribuna.com/es/blogs/power-ranking-de-la-champions-league-202627-los-7-maximos-fa/",
+      "fecha": "2026-12-21T13:00:00+00:00",
+      "competicion": "champions",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia"
     },
     {
       "titulo": "El Marsella, sin público en Europa hasta el final de la temporada",
