@@ -1,11 +1,11 @@
 {
-  "ultima_actualizacion": "2026-12-22T04:00:32.772355+00:00",
+  "ultima_actualizacion": "2026-12-22T04:46:18.782279+00:00",
   "total_noticias": 100,
   "total_con_resumen_propio": 82,
   "pendientes_de_resumen": 18,
   "pendientes_resumibles_auto": 13,
   "diagnostico_resumenes": {
-    "actualizado": "2026-12-22T04:01:38.451379+00:00",
+    "actualizado": "2026-12-22T04:46:59.966282+00:00",
     "total": 100,
     "con_resumen_propio": 82,
     "pendientes_total": 18,
@@ -18,33 +18,32 @@
     "no_resumibles_total": 5,
     "cobertura_sobre_resumibles_pct": 86.3,
     "ultima_ejecucion": {
-      "fecha": "2026-12-22T04:01:38.446329+00:00",
-      "revisados": 22,
-      "generados": 10,
+      "fecha": "2026-12-22T04:46:59.958551+00:00",
+      "revisados": 18,
+      "generados": 3,
       "descartes": {
-        "http_fuente": 3,
-        "sin_texto": 1,
-        "copia_literal": 3,
-        "cifras_sin_respaldo": 1
+        "http_fuente": 2,
+        "sin_texto": 3,
+        "copia_literal": 5
       },
-      "en_espera_omitidos": 11,
+      "en_espera_omitidos": 8,
       "segunda_pasada": {
-        "revisados": 4,
+        "revisados": 5,
         "generados": 0
       },
       "aplazados_segunda_pasada": 0,
       "reintentos_espera": {
-        "revisados": 6,
+        "revisados": 5,
         "generados": 1
       },
       "imagenes_nuevas": 2,
-      "imagenes_revisadas": 1
+      "imagenes_revisadas": 0
     },
     "baloncesto_por_competicion": {
       "nba": {
-        "total": 9,
-        "con_resumen_propio": 9,
-        "con_imagen": 9,
+        "total": 8,
+        "con_resumen_propio": 8,
+        "con_imagen": 8,
         "enlace_indirecto": 0
       },
       "acb": {
@@ -68,16 +67,16 @@
     }
   },
   "diagnostico_imagenes": {
-    "actualizado": "2026-12-22T04:01:38.451439+00:00",
+    "actualizado": "2026-12-22T04:46:59.966370+00:00",
     "total": 100,
-    "con_imagen": 93,
-    "sin_imagen": 7
+    "con_imagen": 94,
+    "sin_imagen": 6
   },
-  "duplicados_descartados": 18,
+  "duplicados_descartados": 19,
   "directos_duplicados_descartados": 4,
-  "casi_identicas_descartadas": 32,
+  "casi_identicas_descartadas": 33,
   "sin_fecha_descartadas": 0,
-  "caducadas_48h_descartadas": 426,
+  "caducadas_48h_descartadas": 447,
   "fuentes": [
     {
       "medio": "Marca",
@@ -96,7 +95,7 @@
     },
     {
       "medio": "Mundo Deportivo",
-      "noticias": 28,
+      "noticias": 29,
       "estado": "Correcto"
     },
     {
@@ -126,7 +125,7 @@
     },
     {
       "medio": "Europa League · Actualidad internacional",
-      "noticias": 15,
+      "noticias": 16,
       "estado": "Correcto"
     },
     {
@@ -141,12 +140,12 @@
     },
     {
       "medio": "Serie A · Actualidad internacional",
-      "noticias": 4,
+      "noticias": 7,
       "estado": "Correcto"
     },
     {
       "medio": "Bundesliga · Actualidad internacional",
-      "noticias": 23,
+      "noticias": 25,
       "estado": "Correcto"
     },
     {
@@ -176,7 +175,7 @@
     },
     {
       "medio": "ESPN · Fútbol",
-      "noticias": 8,
+      "noticias": 7,
       "estado": "Correcto"
     },
     {
@@ -246,7 +245,7 @@
     },
     {
       "medio": "ESPN Deportes",
-      "noticias": 19,
+      "noticias": 18,
       "estado": "Correcto"
     },
     {
@@ -276,30 +275,31 @@
     },
     {
       "medio": "Fabrizio Romano (YouTube)",
-      "noticias": 0,
-      "estado": "Error",
-      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
+      "noticias": 1,
+      "estado": "Correcto"
     },
     {
       "medio": "Jijantes / Gerard Romero (YouTube)",
-      "noticias": 0,
-      "estado": "Error",
-      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
+      "noticias": 15,
+      "estado": "Correcto"
     }
   ],
-  "incidencias_activas": [
-    {
-      "medio": "Fabrizio Romano (YouTube)",
-      "estado": "Error",
-      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
-    },
-    {
-      "medio": "Jijantes / Gerard Romero (YouTube)",
-      "estado": "Error",
-      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
-    }
-  ],
+  "incidencias_activas": [],
   "historial_alertas": [
+    {
+      "fecha": "2026-12-22T04:46:18.240723+00:00",
+      "tipo": "recuperacion",
+      "medio": "Fabrizio Romano (YouTube)",
+      "estado": "Correcto",
+      "detalle": "La fuente vuelve a responder con noticias válidas."
+    },
+    {
+      "fecha": "2026-12-22T04:46:18.240739+00:00",
+      "tipo": "recuperacion",
+      "medio": "Jijantes / Gerard Romero (YouTube)",
+      "estado": "Correcto",
+      "detalle": "La fuente vuelve a responder con noticias válidas."
+    },
     {
       "fecha": "2026-12-22T04:00:32.403895+00:00",
       "tipo": "incidencia",
@@ -635,35 +635,9 @@
       "medio": "ESPN · Fútbol",
       "estado": "Error",
       "detalle": "HTTPSConnectionPool(host='news.google.com', port=443): Max retries exceeded with url: /rss/search?q=site%3Aespn.com%2Fsoccer&hl=en-US&gl=US&ceid=US%3Aen (Caused by ResponseError('too many 503 error responses'))"
-    },
-    {
-      "fecha": "2026-12-18T09:44:12.354639+00:00",
-      "tipo": "incidencia",
-      "medio": "ESPN · NBA",
-      "estado": "Error",
-      "detalle": "HTTPSConnectionPool(host='news.google.com', port=443): Max retries exceeded with url: /rss/search?q=site%3Aespn.com%2Fnba&hl=en-US&gl=US&ceid=US%3Aen (Caused by ResponseError('too many 503 error responses'))"
-    },
-    {
-      "fecha": "2026-12-18T09:44:12.354641+00:00",
-      "tipo": "incidencia",
-      "medio": "ESPN Deportes",
-      "estado": "Error",
-      "detalle": "HTTPSConnectionPool(host='news.google.com', port=443): Max retries exceeded with url: /rss/search?q=site%3Aespndeportes.espn.com&hl=es&gl=ES&ceid=ES%3Aes (Caused by ResponseError('too many 503 error responses'))"
     }
   ],
   "enlaces_resueltos_google": {
-    "1ddbaf58a1b04aad": "https://www.mundodeportivo.com/baloncesto/euroliga/20261219/1004264994/penarroya-expulsado-monumental-enfado-pista-olympiacos.html",
-    "febecead69322865": "https://www.marca.com/baloncesto/nba/2026/12/19/doncic-derriba-record-53-anos-e-iguala-michael-jordan-1986.html",
-    "9d557d21bf1db418": "https://www.flashscore.es/ayer/",
-    "13a04847b158b75b": "https://m.dongqiudi.com/es/highlights/50764351",
-    "71b2412391819c51": "https://m.dongqiudi.com/es/article/100096537",
-    "1580bd900c513d36": "https://en.as.com/resultados/futbol/champions_league_femenina/2026_2027/directo/regular_a_4_6a9e45e78190569/estadisticas/",
-    "ff7075e0b289bd96": "https://www.beinsports.com/es-us/football/caf-liga-de-campeones/articles-video/pyramids-fc-vs-al-hilal-sc-resumen-y-goles-caf-champions-league-2026-12-18",
-    "e8edf4238d0c5fe6": "https://www.beinsports.com/es-us/football/sper-lig/articles/be-ikta-amenaza-el-segundo-puesto-de-trabzonspor-en-la-s%C3%BCper-lig-2026-12-17",
-    "ad7a9f26eff79bd5": "https://www.mundodeportivo.com/baloncesto/acb/20261220/1004265354/cronica-casademont-zaragoza-real-madrid.html",
-    "1f8cb33f15201062": "https://acb.com/es/liga/noticias/pierre-oriola-jugador-de-la-jornada-13-de-la-liga-endesa-2026-27-146735",
-    "66e956fd6e714037": "https://acb.com/es/liga/noticias/el-real-madrid-cabeza-de-serie-en-la-copa-del-rey-146734",
-    "30fff399ab5fd08e": "https://www.mundodeportivo.com/baloncesto/acb/20261220/1004265377/sekulic-consciente-dificil-situacion-barca-situacion-complicada-existe-incertidumbre-todavia-no-hemos-trabajado-todos-continuidad.html",
     "a736ecc6e0f92be8": "https://www.eurohoops.net/es/euroleague-es/2052488/tj-warren-deja-paris-basketball-tras-media-temporada/",
     "328557ae85a9ada3": "https://www.mundodeportivo.com/baloncesto/nba/20261219/1004264925/nikola-jovic-renovar-62-millones-miami-heat-firmar-dos-tres-meses-duros-mi-vida-me-sentia-completamente-vacio.html",
     "213dbd85d5a3c903": "https://m.dongqiudi.com/es/news/431531",
@@ -1151,12 +1125,46 @@
     "ca32608f57f774f3": "https://www.dazn.com/es-ES/news/futbol/bayern-munich-hoy-donde-ver-online-cuando-juega-hora-proximo-partido-bundesliga/1i2qve7m5ju0m18bo4ft9hyprg",
     "aeacd291f07d8632": "https://fcbayern.com/es/noticias/2026/12/este-es-el-calendario-de-la-bundesliga-hasta-mediados-de-febrero",
     "b04c56d06debc541": "https://fcbayern.com/es/noticias/matchpreviews/2026/12/previa-fc-bayern---werder-bremen-bundesliga",
-    "8a9cd11da56d5091": "https://www.marca.com/futbol/futbol-femenino/champions-league/2026/12/16/bayern-munich-barcelona-horario-ver-hoy-tv-canal-partido-champions-league-femenina.html"
+    "8a9cd11da56d5091": "https://www.marca.com/futbol/futbol-femenino/champions-league/2026/12/16/bayern-munich-barcelona-horario-ver-hoy-tv-canal-partido-champions-league-femenina.html",
+    "5ead3227fcfb4726": "https://www.marca.com/baloncesto/nba/2026/12/22/nike-rompe-contrato-vitalicio-kevin-durant-sorprendido-entristecido.html",
+    "7e6b119b465f3808": "https://www.espn.com/nba/recap?gameId=401910166",
+    "a144ccf4f95641ea": "https://www.espn.com/nba/story/_/id/50854132/heat-klay-thompson-reaches-3000-career-3-pointers",
+    "2f4a9da6be000ff8": "https://www.mundodeportivo.com/baloncesto/acb/20261220/1004265368/barca-vuelve-tropezar-asi-queda-clasificacion-liga-endesa-dolorosa-derrota-surne-bilbao-basket.html",
+    "f3ffbbe0d39ac7d8": "https://www.mundodeportivo.com/baloncesto/acb/20261220/1004265343/92-91-punter-rescata-barca-crisis.html",
+    "6c3e92600fe4e0cf": "https://acb.com/es/liga/noticias/surne-bilbao-sigue-en-trance-quinta-victoria-seguida-146733",
+    "c33909e7b700c2a9": "https://www.flashscore.es/noticias/futbol-europa-league-el-marsella-jugara-sin-publico-en-el-velodrome-toda-la-temporada-en-europa/hjR1D4Np/",
+    "5b7f52793cd4a6a8": "https://m.dongqiudi.com/es/standings/9/2025-26",
+    "4e46f0c766850890": "https://www.eurosport.es/futbol/bundesliga/2026-2027/b-leverkusen-e-frankfurt_mtc21893559/live-lineup.shtml",
+    "5cc033ba1026e84d": "https://www.marca.com/mx/futbol/liga-mx/opinion/2026/12/19/gilberto-mora-acertaria-bundesliga-futbol-le-anillo-dedo.html",
+    "dcacb2d22f3e7815": "https://www.dazn.com/es-ES/news/futbol/rb-leipzig-vs-borussia-dortmund-bundesliga-2026-2027-horario-donde-ver-hoy-tv-online-partido-liga-alemana-espana-dazn/19ab3en5jz5z1swuqkzfyuxd6",
+    "956ab86453f1bafc": "https://www.dazn.com/es-MX/news/f%C3%BAtbol/rb-leipzig-vs-borussia-dortmund-vivo-canales-streaming-horarios-bundesliga/1wehmi11s3geo1rhtqtahtp6t0"
   },
   "intentos_resolucion_google": {
     "bf67a4bcaaba59f6": "2026-12-20T00:02:17.917900+00:00"
   },
   "noticias": [
+    {
+      "titulo": "Los regalos navideños de Flick, Raphinha y Fermín al staff",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261222/1004265845/regalos-navidenos-flick-raphinha-fermin-staff.html",
+      "fecha": "2026-12-22T04:30:00+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2026/01/14/6967e5d644747.r_d.1500-1000-0.jpeg",
+      "resumen_propio": "El técnico Hansi Flick, el capitán Raphinha y el joven Fermín López han obsequiado al personal del club con regalos navideños: vino y cava de Flick y Raphinha, y embutidos y quesos de Fermín."
+    },
+    {
+      "titulo": "Nike rompe su contrato vitalicio con Kevin Durant: \"Sorprendido y entristecido\"",
+      "medio": "MARCA",
+      "enlace": "https://www.marca.com/baloncesto/nba/2026/12/22/nike-rompe-contrato-vitalicio-kevin-durant-sorprendido-entristecido.html",
+      "fecha": "2026-12-22T04:01:50+00:00",
+      "competicion": "nba",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/22/6b29f5f847451.jpeg",
+      "resumen_propio": "Nike ha puesto fin a su relación comercial con Kevin Durant tras su inversión en la Futures Basketball League, una competición que compite con la EYBL de la marca. El jugador ha declarado que se siente \"sorprendido y entristecido\" por la decisión de la multinacional."
+    },
     {
       "titulo": "Catarata de anuncios NBA Europa: Madrid, Zalgiris, PSG, Bayern, Milan, Asvel, Panathinaikos, Estambul, Inglaterra y meritocracia…",
       "medio": "MARCA",
@@ -1550,6 +1558,16 @@
       "resumen_propio": "Joan Laporta se reunió con 650 deportistas y entrenadores del Barça en la Ciutat Esportiva y les felicitó por las fiestas, asegurando que son el presente y el futuro del club."
     },
     {
+      "titulo": "LA COPA EN GIJÓN EL JUEVES 7 DE ENERO. EL MOMENTO DEL BARÇA",
+      "medio": "Jijantes / Gerard Romero (YouTube)",
+      "enlace": "https://www.youtube.com/watch?v=tqnKmvo1yFs",
+      "fecha": "2026-12-21T20:09:00+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "video",
+      "imagen": "https://i1.ytimg.com/vi/tqnKmvo1yFs/hqdefault.jpg"
+    },
+    {
       "titulo": "Edu Expósito, operado con éxito: \"Eso no me va a detener\"",
       "medio": "Mundo Deportivo",
       "enlace": "https://www.mundodeportivo.com/futbol/rcd-espanyol/20261221/1004265789/edu-exposito-operado-exito-no-me-detener.html",
@@ -1718,7 +1736,8 @@
       "competicion": "laliga",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2026/03/22/69c02fabb9864.r_d.1515-815-0.jpeg"
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2026/03/22/69c02fabb9864.r_d.1515-815-0.jpeg",
+      "resumen_propio": "El Athletic y el Betis presentan cuatro cambios en sus alineaciones titulares para el partido de Liga que se disputa esta noche en San Mamés."
     },
     {
       "titulo": "Fechas y horarios de los octavos de final de la Copa del Rey",
@@ -1818,15 +1837,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://img.asmedia.epimg.net/resizer/v2/XTBA4KXHGBARVLHDGJ3Z6PH3SI.jpeg?auth=f2b9ba929db3dfcde16a9bcf5b6ef0e10d95c11ae66f98e1ea154be69dd87331",
       "resumen_propio": "Monchi, director general del Espanyol, asegura que Eder Sarabia era el perfil necesario y el \"traje perfecto\" para lo que buscaba el club."
-    },
-    {
-      "titulo": "Man City's Jérémy Doku fined over Mercedes speeding incident",
-      "medio": "ESPN",
-      "enlace": "https://news.google.com/rss/articles/CBMid0FVX3lxTE8xQ0tuZGVtTTROR0lPTXNpa1JTWUlJNWN2TzAyalBzb1ZNSU9FLUxDY1UzVUlqdHJzaU9ZLTg1a0twMXM4aDlKd1pFMmM4S1c4OGh3cEtkWmdNT3hNNGQ0ck5CNW1INU4yeFhuNldjekRBSmVQa1hR?oc=5",
-      "fecha": "2026-12-21T16:35:00+00:00",
-      "competicion": "premier",
-      "deporte": "futbol",
-      "tipo_contenido": "enlace_indirecto"
     },
     {
       "titulo": "Lo nunca visto en el United",
@@ -2036,6 +2046,16 @@
       "resumen_propio": "El pívot Edy Tavares lideró la victoria del Real Madrid en Zaragoza con 16 puntos, 7 rebotes y 4 tapones, superando a Arvydas Sabonis en el ranking histórico de rebotes y a Jaycee Carroll en minutos disputados."
     },
     {
+      "titulo": "El Marsella, sin público en Europa hasta el final de la temporada",
+      "medio": "Tu Futbolero",
+      "enlace": "https://www.tufutbolero.com/novedades/el-marsella-sin-publico-en-europa-hasta-el-final-de-la-tempo-51ce43",
+      "fecha": "2026-12-21T10:15:33+00:00",
+      "competicion": "europa-league",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.tufutbolero.com/cabeceras/v4/el-marsella-sin-publico-en-europa-hasta-el-final-de-la-tempo-51ce43/es.jpg"
+    },
+    {
       "titulo": "Radiografía del vía crucis del Barça: así se ha gestado la mayor crisis de su historia",
       "medio": "MARCA",
       "enlace": "https://www.marca.com/baloncesto/acb/2026/12/21/radiografia-via-crucis-barca-asi-gestado-mayor-crisis-historia.html",
@@ -2113,39 +2133,6 @@
       "resumen_propio": "Stephen Curry, de 38 años, anotó 17 puntos en el último cuarto ante los Bucks, llevando su media a 1,03 puntos por minuto, una cifra récord para su edad."
     },
     {
-      "titulo": "Kevin Durant, ¿retirada en NBA Europa?: la estrella habla de sus planes de futuro",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/baloncesto/nba/20261221/1004265476/kevin-durant-retirada-nba-europa-estrella-habla-planes-futuro.html",
-      "fecha": "2026-12-21T07:10:58+00:00",
-      "competicion": "nba",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/21/6b28d0746748c.jpeg",
-      "resumen_propio": "Kevin Durant, accionista del PSG, descarta jugar en la nueva liga europea de la NBA porque \"se está haciendo demasiado viejo\"."
-    },
-    {
-      "titulo": "¿Crees que ha habido una mano negra contra el Madrid?",
-      "medio": "AS",
-      "enlace": "https://as.com/futbol/primera/crees-que-ha-habido-una-mano-negra-contra-el-madrid-f202612-n/",
-      "fecha": "2026-12-21T06:56:41+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://img.asmedia.epimg.net/resizer/v2/CBXQ4WFOIRMNHPCZOP3ILIBU5U.jpg?auth=b6ef5a0d870965d7236daa11c3de8eb6048de2619a2221d71d228b93fc08f4ed",
-      "resumen_propio": "Mourinho atribuye la diferencia de ocho puntos con el Barcelona a los árbitros en su balance de la segunda etapa en el Real Madrid."
-    },
-    {
-      "titulo": "Juan Núñez, ¿rumbo a Wembanyama?",
-      "medio": "Diario AS",
-      "enlace": "https://as.com/baloncesto/nba/juan-nunez-en-el-radar-de-los-spurs-f202612-n/",
-      "fecha": "2026-12-21T06:44:59+00:00",
-      "competicion": "nba",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://img.asmedia.epimg.net/resizer/v2/AIKR4RDHENF63C3JAEREUCPQTA.jpg?auth=019cbdc339e2b8b8a91775ede8d6130b41437a78a0f0ea98a2c7fef93c9cb2cc&width=1472&height=828&smart=true",
-      "resumen_propio": "Los Spurs siguen vigilando la evolución de Juan Núñez, base del Barça lesionado, tras adquirir sus derechos en el draft de 2024. Mitch Johnson, su entrenador, espera que termine sano para valorar su participación en la Summer League."
-    },
-    {
       "titulo": "NK Celje - NEC Convocatoria & Alineación: Europa League Fútbol",
       "medio": "Eurosport",
       "enlace": "https://www.eurosport.es/futbol/europa-league/2026-2027/nk-celje-nec_mtc21878890/live-lineup.shtml",
@@ -2174,8 +2161,8 @@
       "competicion": "ligue1",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "resumen_propio": "Davide Ancelotti, entrenador del Lille, ha afirmado que no retendrá a los jugadores que deseen marcharse en el mercado de invierno, según But! Football Club.",
-      "imagen": "https://www.tufutbolero.com/cabeceras/v4/ancelotti-no-retendra-a-quien-quiera-irse-del-lille-en-invie-41d411/es.jpg"
+      "imagen": "https://www.tufutbolero.com/cabeceras/v4/ancelotti-no-retendra-a-quien-quiera-irse-del-lille-en-invie-41d411/es.jpg",
+      "resumen_propio": "Davide Ancelotti, entrenador del Lille, ha afirmado que no retendrá a los jugadores que deseen marcharse en el mercado de invierno, según But! Football Club."
     },
     {
       "titulo": "El Friburgo escala al segundo puesto con un gol japonés en el añadido",
