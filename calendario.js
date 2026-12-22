@@ -4,7 +4,33 @@ const $=id=>document.getElementById(id),root=$("monthGrid"),list=$("matchList"),
 const todayDate=new Date();
 const FAVORITE_TEAM_KEY="pelota-caliente-favorite-team",FAVORITE_TEAMS_KEY="pelota-caliente-favorite-teams";
 const CALENDAR_SUPABASE_URL="https://dhqyayfjthubyauxfndv.supabase.co",CALENDAR_SUPABASE_KEY="sb_publishable_s1ArZIg0iegOt8P9fMtosQ_6mXC48ls";
-const calendarAccount=window.supabase?.createClient(CALENDAR_SUPABASE_URL,CALENDAR_SUPABASE_KEY);
+let calendarAccount=null,calendarSupabasePromise=null;
+function getCalendarAccount(){
+ if(calendarAccount)return Promise.resolve(calendarAccount);
+ if(window.supabase?.createClient){
+  calendarAccount=window.__pcSupabaseClient||(window.__pcSupabaseClient=window.supabase.createClient(CALENDAR_SUPABASE_URL,CALENDAR_SUPABASE_KEY));
+  window.dispatchEvent(new Event("pelota:supabase-ready"));
+  window.dispatchEvent(new Event("pelota:need-supabase"));
+  return Promise.resolve(calendarAccount);
+ }
+ if(calendarSupabasePromise)return calendarSupabasePromise;
+ calendarSupabasePromise=new Promise((resolve,reject)=>{
+  const tag=document.createElement("script");
+  tag.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4";
+  tag.async=true;
+  tag.dataset.pcCalendarSupabase="1";
+  tag.onload=()=>{
+   if(!window.supabase?.createClient){calendarSupabasePromise=null;reject(new Error("Supabase no está disponible."));return}
+   calendarAccount=window.__pcSupabaseClient||(window.__pcSupabaseClient=window.supabase.createClient(CALENDAR_SUPABASE_URL,CALENDAR_SUPABASE_KEY));
+   window.dispatchEvent(new Event("pelota:supabase-ready"));
+   window.dispatchEvent(new Event("pelota:need-supabase"));
+   resolve(calendarAccount);
+  };
+  tag.onerror=()=>{calendarSupabasePromise=null;tag.remove();reject(new Error("No se pudo cargar el servicio de cuenta."))};
+  document.head.append(tag);
+ });
+ return calendarSupabasePromise;
+}
 let all=[],calendarDates=[],calendarMatchesByDay=new Map(),filter="all",viewMode="day",calendarScope="all",favoriteTeams=[],favoriteTeamsLoaded=false,favoriteTeamsLoading=false,month=new Date(todayDate.getFullYear(),todayDate.getMonth(),1),selectedDay=new Date(todayDate);
 const codes={PL:"ENG",ELC:"ENG",PD:"ESP",CL:"INT",BL1:"GER",SA:"ITA",FL1:"FRA",DED:"NED",PPL:"POR",BSA:"BRA",WC:"INT",EC:"INT","BDF_spain-1":"ESP","BDF_spain-2":"ESP","BDF_spain-rfef-1":"ESP","BDF_spain-rfef-2":"ESP","BDF_spain-cup":"ESP","BDF_spain-super-cup":"ESP"};
 // Orden del catálogo = prioridad de visualización: LaLiga primero, después
@@ -38,10 +64,39 @@ function normalizeTeamName(value){return (value||"").normalize("NFD").replace(/[
 function teamAliases(team){const values=[team.name,team.short_name].filter(Boolean),out=[];for(const value of values){const n=normalizeTeamName(value);if(n.length>=4)out.push(n);const simple=n.replace(/\b(cf|fc|sc|ac|sd|ud|cd|sad|club|de futbol|futbol club|football club)\b/g," ").replace(/\s+/g," ").trim();if(simple.length>=4)out.push(simple)}return [...new Set(out)]}
 function matchesFavoriteClub(matchName,club){const n=normalizeTeamName(matchName);if(!n)return false;return teamAliases(club).some(alias=>n===alias||n.includes(alias)||alias.includes(n))}
 function renderFavoriteBox(){const box=$("favoriteBox"),summary=$("favoriteSummary");box.hidden=calendarScope!=="favorites";$("viewAllTeams").classList.toggle("active",calendarScope==="all");$("viewMyTeams").classList.toggle("active",calendarScope==="favorites");if(!favoriteTeamsLoaded){summary.textContent="Cargando tus equipos favoritos…";return}if(!favoriteTeams.length){summary.textContent="Todavía no tienes equipos favoritos registrados. Entra en Equipos, selecciona tus clubes y volverán a aparecer aquí.";return}summary.textContent=favoriteTeams.map(t=>t.name).join(" · ")+" · Mostrando únicamente sus partidos."}
-async function loadFavoriteTeams(){if(favoriteTeamsLoaded||favoriteTeamsLoading)return;favoriteTeamsLoading=true;let ids=[];try{ids=JSON.parse(localStorage.getItem(FAVORITE_TEAMS_KEY)||"[]")}catch{}if(!Array.isArray(ids)||!ids.length){const legacy=localStorage.getItem(FAVORITE_TEAM_KEY);if(legacy)ids=[legacy]}
- try{if(calendarAccount){const {data:{session}}=await calendarAccount.auth.getSession();if(session?.user){const {data:profile,error}=await calendarAccount.from("profiles").select("favorite_team_ids,favorite_team_id").eq("id",session.user.id).maybeSingle();if(!error&&profile){if(profile.favorite_team_ids?.length)ids=profile.favorite_team_ids;else if(profile.favorite_team_id)ids=[profile.favorite_team_id]}}}
- ids=[...new Set(ids.filter(x=>typeof x==="string"))].slice(0,20);if(ids.length){localStorage.setItem(FAVORITE_TEAMS_KEY,JSON.stringify(ids));localStorage.setItem(FAVORITE_TEAM_KEY,ids[0]);const filterIds=ids.map(id=>'"'+id+'"').join(",");const response=await fetch(CALENDAR_SUPABASE_URL+"/rest/v1/career_clubs?id=in.("+encodeURIComponent(filterIds)+")&select=id,name,short_name,country_code&active=eq.true&limit=20",{headers:{apikey:CALENDAR_SUPABASE_KEY,Authorization:"Bearer "+CALENDAR_SUPABASE_KEY}});if(!response.ok)throw new Error("No se pudieron consultar los equipos guardados.");favoriteTeams=await response.json()}else favoriteTeams=[]}catch(error){console.warn("No se pudieron cargar los equipos favoritos del calendario",error);favoriteTeams=[]}
- favoriteTeamsLoaded=true;favoriteTeamsLoading=false;renderFavoriteBox();if(calendarScope==="favorites")renderCalendarView()}
+async function loadFavoriteTeams(){
+ if(favoriteTeamsLoaded||favoriteTeamsLoading)return;
+ favoriteTeamsLoading=true;
+ let ids=[];
+ try{ids=JSON.parse(localStorage.getItem(FAVORITE_TEAMS_KEY)||"[]")}catch{}
+ if(!Array.isArray(ids)||!ids.length){const legacy=localStorage.getItem(FAVORITE_TEAM_KEY);if(legacy)ids=[legacy]}
+ try{
+  /* Supabase solo se descarga cuando el usuario abre «Mis equipos».
+     La vista general del calendario no necesita sesión ni perfil. */
+  let account=null;
+  try{account=await getCalendarAccount()}catch(error){console.warn("No se pudo sincronizar la cuenta; se usarán los favoritos locales.",error)}
+  if(account){
+   const {data:{session}}=await account.auth.getSession();
+   if(session?.user){
+    const {data:profile,error}=await account.from("profiles").select("favorite_team_ids,favorite_team_id").eq("id",session.user.id).maybeSingle();
+    if(!error&&profile){
+     if(profile.favorite_team_ids?.length)ids=profile.favorite_team_ids;
+     else if(profile.favorite_team_id)ids=[profile.favorite_team_id];
+    }
+   }
+  }
+  ids=[...new Set(ids.filter(x=>typeof x==="string"))].slice(0,20);
+  if(ids.length){
+   localStorage.setItem(FAVORITE_TEAMS_KEY,JSON.stringify(ids));
+   localStorage.setItem(FAVORITE_TEAM_KEY,ids[0]);
+   const filterIds=ids.map(id=>'"'+id+'"').join(",");
+   const response=await fetch(CALENDAR_SUPABASE_URL+"/rest/v1/career_clubs?id=in.("+encodeURIComponent(filterIds)+")&select=id,name,short_name,country_code&active=eq.true&limit=20",{headers:{apikey:CALENDAR_SUPABASE_KEY,Authorization:"Bearer "+CALENDAR_SUPABASE_KEY}});
+   if(!response.ok)throw new Error("No se pudieron consultar los equipos guardados.");
+   favoriteTeams=await response.json();
+  }else favoriteTeams=[];
+ }catch(error){console.warn("No se pudieron cargar los equipos favoritos del calendario",error);favoriteTeams=[]}
+ finally{favoriteTeamsLoaded=true;favoriteTeamsLoading=false;renderFavoriteBox();if(calendarScope==="favorites")renderCalendarView()}
+}
 function filtered(dayKeyValue=null){const source=dayKeyValue?(calendarMatchesByDay.get(dayKeyValue)||[]):all;let rows=source.filter(m=>{const code=m.codigo_competicion;const countryOk=country.value==="all"||(country.value==="INT"?codes[code]==="INT":codes[code]===country.value);return countryOk&&(comp.value==="all"||code===comp.value)});if(calendarScope==="favorites")rows=rows.filter(m=>favoriteTeams.some(t=>matchesFavoriteClub(m.local,t)||matchesFavoriteClub(m.visitante,t)));if(filter==="scheduled")rows=rows.filter(m=>!done(m)&&!["CANCELLED"].includes(m.estado)&&dateOf(m).getTime()>Date.now()-3*3600*1000);if(filter==="finished")rows=rows.filter(done);return rows}
 function matchDescription(m){
  const home=m.local||"Equipo local",away=m.visitante||"equipo visitante",status=String(m.estado||"").toUpperCase();

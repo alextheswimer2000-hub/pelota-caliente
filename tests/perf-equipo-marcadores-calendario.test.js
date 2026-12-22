@@ -21,4 +21,12 @@ assert.ok(!shell.includes('"./equipo.css"'),"equipo no crece precache");
 assert.ok(read("index.html").includes('<script src="./portada-arranque.js"></script>'),"portada carga arranque");
 assert.ok(read("portada-arranque.js").includes('["equipo.css","style"]')&&read("portada-arranque.js").includes('["equipo.js","script"]'),"idle equipo piezas");
 assert.ok(Number((read("sw.js").match(/CACHE_NAME = "pelota-caliente-v(\d+)"/)||[])[1])>=93,"SW v93 o posterior");
+/* El calendario general no descarga Supabase al abrir: la sincronización
+   de equipos favoritos solicita el cliente solo tras una acción del usuario. */
+const calendarHtml=read("calendario.html"),calendarJs=read("calendario.js");
+assert.ok(!calendarHtml.includes("supabase-js@2.49.4"),"calendario no carga Supabase al inicio");
+assert.ok(!calendarHtml.includes("supabase-guard.js"),"calendario no instala el cliente degradado sin necesidad");
+assert.ok(calendarJs.includes("function getCalendarAccount()"),"cliente Supabase diferido");
+assert.ok(calendarJs.includes("account=await getCalendarAccount()"),"favoritos sincronizan al abrir su filtro");
+assert.ok(Number((read("sw.js").match(/CACHE_NAME = "pelota-caliente-v(\\d+)"/)||[])[1])>=140,"SW v140 o posterior");
 console.log("perf-equipo-marcadores-calendario OK");
