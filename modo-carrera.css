@@ -1213,3 +1213,10 @@ body.career-game-active #careerClubHeader{padding-left:max(8px,env(safe-area-ins
  .broadcast-player .pc-face{width:44px;height:50px}
 }
 @media(prefers-reduced-motion:reduce){.pc-face *{transition:none!important;animation:none!important}}
+
+
+/* MODO CARRERA MOBILE V138: evita capas translúcidas con blur en la navegación durante el scroll táctil. */
+@media(max-width:700px){
+ .sidebar{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:#111a20f7!important;box-shadow:0 -5px 18px #0004!important}
+ #workspaceTabs{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:#0d141cf7!important}
+}
