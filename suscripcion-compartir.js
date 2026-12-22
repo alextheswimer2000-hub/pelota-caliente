@@ -25,6 +25,8 @@
   /* Páginas de juego a pantalla completa: ahí no se inyecta nada al
      final para no descuadrar el campo ni la cancha. */
   var SIN_INYECCION = /(modo-carrera|basket-arena|404|aviso-legal|politica-privacidad|politica-cookies)\.html$/;
+  /* Los dos juegos a pantalla completa no muestran suscripción, compartir ni anuncios. Su navegación compartida ya gestiona la carga diferida de imágenes: evita ejecutar este módulo entero en estas páginas pesadas. */
+  if (/(modo-carrera|basket-arena)\.html$/.test(location.pathname)) return;
 
   function rpc(name, body) {
     return fetch(SUPABASE_URL + "/rest/v1/rpc/" + name, {
