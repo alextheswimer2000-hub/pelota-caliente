@@ -31,7 +31,7 @@ const done=m=>["FINISHED","AWARDED"].includes(m.estado);
 function dateOf(m){return m._calendarDate||(m._calendarDate=new Date(m.fecha))}
 function dayKey(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 const matchDayFmt=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Madrid",year:"numeric",month:"2-digit",day:"2-digit"});
-function matchDayKey(m){return matchDayFmt.format(dateOf(m))}
+function matchDayKey(m){return m._calendarDayKey||(m._calendarDayKey=matchDayFmt.format(dateOf(m)))}
 function fmt(d,opts){return d.toLocaleDateString("es-ES",opts)}
 function team(name,crest){const el=document.createElement("div");el.className="team";if(crest){const img=document.createElement("img");img.src=crest;img.alt="";img.loading="lazy";img.decoding="async";img.onerror=()=>img.remove();el.append(img)}const s=document.createElement("span");s.textContent=name||"Por confirmar";el.append(s);return el}
 function normalizeTeamName(value){return (value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("es").replace(/[^a-z0-9]+/g," ").trim()}
