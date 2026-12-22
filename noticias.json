@@ -1,51 +1,50 @@
 {
-  "ultima_actualizacion": "2026-12-22T02:19:00.219181+00:00",
+  "ultima_actualizacion": "2026-12-22T04:00:32.772355+00:00",
   "total_noticias": 100,
-  "total_con_resumen_propio": 76,
-  "pendientes_de_resumen": 24,
-  "pendientes_resumibles_auto": 18,
+  "total_con_resumen_propio": 82,
+  "pendientes_de_resumen": 18,
+  "pendientes_resumibles_auto": 13,
   "diagnostico_resumenes": {
-    "actualizado": "2026-12-22T02:19:52.195788+00:00",
+    "actualizado": "2026-12-22T04:01:38.451379+00:00",
     "total": 100,
-    "con_resumen_propio": 76,
-    "pendientes_total": 24,
-    "pendientes_resumibles": 18,
+    "con_resumen_propio": 82,
+    "pendientes_total": 18,
+    "pendientes_resumibles": 13,
     "no_resumibles_auto": {
-      "directo_en_vivo": 1,
+      "enlace_indirecto": 2,
       "pagina_de_datos": 1,
-      "video_o_galeria": 2,
-      "enlace_indirecto": 2
+      "video_o_galeria": 2
     },
-    "no_resumibles_total": 6,
-    "cobertura_sobre_resumibles_pct": 80.9,
+    "no_resumibles_total": 5,
+    "cobertura_sobre_resumibles_pct": 86.3,
     "ultima_ejecucion": {
-      "fecha": "2026-12-22T02:19:52.189554+00:00",
-      "revisados": 29,
-      "generados": 7,
+      "fecha": "2026-12-22T04:01:38.446329+00:00",
+      "revisados": 22,
+      "generados": 10,
       "descartes": {
-        "http_fuente": 6,
-        "sin_texto": 3,
-        "copia_literal": 5,
+        "http_fuente": 3,
+        "sin_texto": 1,
+        "copia_literal": 3,
         "cifras_sin_respaldo": 1
       },
-      "en_espera_omitidos": 4,
+      "en_espera_omitidos": 11,
       "segunda_pasada": {
-        "revisados": 7,
-        "generados": 1
+        "revisados": 4,
+        "generados": 0
       },
       "aplazados_segunda_pasada": 0,
       "reintentos_espera": {
-        "revisados": 1,
-        "generados": 0
+        "revisados": 6,
+        "generados": 1
       },
       "imagenes_nuevas": 2,
-      "imagenes_revisadas": 2
+      "imagenes_revisadas": 1
     },
     "baloncesto_por_competicion": {
       "nba": {
-        "total": 10,
+        "total": 9,
         "con_resumen_propio": 9,
-        "con_imagen": 10,
+        "con_imagen": 9,
         "enlace_indirecto": 0
       },
       "acb": {
@@ -69,16 +68,16 @@
     }
   },
   "diagnostico_imagenes": {
-    "actualizado": "2026-12-22T02:19:52.195858+00:00",
+    "actualizado": "2026-12-22T04:01:38.451439+00:00",
     "total": 100,
-    "con_imagen": 94,
-    "sin_imagen": 6
+    "con_imagen": 93,
+    "sin_imagen": 7
   },
-  "duplicados_descartados": 20,
+  "duplicados_descartados": 18,
   "directos_duplicados_descartados": 4,
-  "casi_identicas_descartadas": 33,
+  "casi_identicas_descartadas": 32,
   "sin_fecha_descartadas": 0,
-  "caducadas_48h_descartadas": 439,
+  "caducadas_48h_descartadas": 426,
   "fuentes": [
     {
       "medio": "Marca",
@@ -122,17 +121,17 @@
     },
     {
       "medio": "Champions League · Actualidad internacional",
-      "noticias": 10,
+      "noticias": 11,
       "estado": "Correcto"
     },
     {
       "medio": "Europa League · Actualidad internacional",
-      "noticias": 14,
+      "noticias": 15,
       "estado": "Correcto"
     },
     {
       "medio": "Premier League · Actualidad internacional",
-      "noticias": 18,
+      "noticias": 19,
       "estado": "Correcto"
     },
     {
@@ -142,7 +141,7 @@
     },
     {
       "medio": "Serie A · Actualidad internacional",
-      "noticias": 5,
+      "noticias": 4,
       "estado": "Correcto"
     },
     {
@@ -152,7 +151,7 @@
     },
     {
       "medio": "Ligue 1 · Actualidad internacional",
-      "noticias": 21,
+      "noticias": 23,
       "estado": "Correcto"
     },
     {
@@ -162,7 +161,7 @@
     },
     {
       "medio": "MLS · Actualidad internacional",
-      "noticias": 20,
+      "noticias": 21,
       "estado": "Correcto"
     },
     {
@@ -177,12 +176,12 @@
     },
     {
       "medio": "ESPN · Fútbol",
-      "noticias": 7,
+      "noticias": 8,
       "estado": "Correcto"
     },
     {
       "medio": "ESPN Deportes · NBA",
-      "noticias": 22,
+      "noticias": 21,
       "estado": "Correcto"
     },
     {
@@ -247,7 +246,7 @@
     },
     {
       "medio": "ESPN Deportes",
-      "noticias": 20,
+      "noticias": 19,
       "estado": "Correcto"
     },
     {
@@ -277,17 +276,44 @@
     },
     {
       "medio": "Fabrizio Romano (YouTube)",
-      "noticias": 1,
-      "estado": "Correcto"
+      "noticias": 0,
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
     },
     {
       "medio": "Jijantes / Gerard Romero (YouTube)",
-      "noticias": 15,
-      "estado": "Correcto"
+      "noticias": 0,
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
     }
   ],
-  "incidencias_activas": [],
+  "incidencias_activas": [
+    {
+      "medio": "Fabrizio Romano (YouTube)",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
+    },
+    {
+      "medio": "Jijantes / Gerard Romero (YouTube)",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
+    }
+  ],
   "historial_alertas": [
+    {
+      "fecha": "2026-12-22T04:00:32.403895+00:00",
+      "tipo": "incidencia",
+      "medio": "Fabrizio Romano (YouTube)",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
+    },
+    {
+      "fecha": "2026-12-22T04:00:32.403920+00:00",
+      "tipo": "incidencia",
+      "medio": "Jijantes / Gerard Romero (YouTube)",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
+    },
     {
       "fecha": "2026-12-21T05:39:55.467326+00:00",
       "tipo": "recuperacion",
@@ -626,18 +652,6 @@
     }
   ],
   "enlaces_resueltos_google": {
-    "191dfd4e147170b0": "https://www.mundodeportivo.com/baloncesto/euroliga/20261219/1004264736/primera-noche-dainja-palau-acaba-pesadilla.html",
-    "07d3bac812e6b807": "https://www.mundodeportivo.com/baloncesto/euroliga/20261219/1004264982/sorpresa-euroliga-t-j-warren-desvincula-paris-basketball.html",
-    "c33909e7b700c2a9": "https://www.flashscore.es/noticias/futbol-europa-league-el-marsella-jugara-sin-publico-en-el-velodrome-toda-la-temporada-en-europa/hjR1D4Np/",
-    "a67e90ebf1ff52bd": "https://www.beinsports.com/es-us/football/ligue-1/articles/m%C3%B3naco-podr%C3%ADa-perder-a-folarin-balogun-ante-el-inter%C3%A9s-de-un-gigante-europeo-2026-12-14",
-    "75606b40b9d73dbb": "https://fcbayern.com/es/noticias/2026/12/personalidad-del-ano-vincent-kompany-premiado-por-la-revista-deportiva-kicker",
-    "e76942fdf1bc938c": "https://onefootball.com/pt-br/video/carles-martinez-el-entrenador-lider-de-la-bundesliga-debemos-disfrutar-el-momento-43996944",
-    "dcacb2d22f3e7815": "https://www.dazn.com/es-ES/news/futbol/rb-leipzig-vs-borussia-dortmund-bundesliga-2026-2027-horario-donde-ver-hoy-tv-online-partido-liga-alemana-espana-dazn/19ab3en5jz5z1swuqkzfyuxd6",
-    "4a0008d6624dbee0": "https://www.flashscore.es/noticias/el-leverkusen-vence-al-eintracht-y-se-coloca-lider-en-la-bundesliga-3-1/vwbsHyxK/",
-    "ed618bf9795333a6": "https://www.marca.com/baloncesto/nba/grizzlies-suns/2026/12/20/02_0202_20261220_7434_7427-directo.html",
-    "6c3e92600fe4e0cf": "https://acb.com/es/liga/noticias/surne-bilbao-sigue-en-trance-quinta-victoria-seguida-146733",
-    "2f4a9da6be000ff8": "https://www.mundodeportivo.com/baloncesto/acb/20261220/1004265368/barca-vuelve-tropezar-asi-queda-clasificacion-liga-endesa-dolorosa-derrota-surne-bilbao-basket.html",
-    "f3ffbbe0d39ac7d8": "https://www.mundodeportivo.com/baloncesto/acb/20261220/1004265343/92-91-punter-rescata-barca-crisis.html",
     "1ddbaf58a1b04aad": "https://www.mundodeportivo.com/baloncesto/euroliga/20261219/1004264994/penarroya-expulsado-monumental-enfado-pista-olympiacos.html",
     "febecead69322865": "https://www.marca.com/baloncesto/nba/2026/12/19/doncic-derriba-record-53-anos-e-iguala-michael-jordan-1986.html",
     "9d557d21bf1db418": "https://www.flashscore.es/ayer/",
@@ -1125,12 +1139,99 @@
     "f474b57aa05e0995": "https://www.vietnam.vn/es/lazio-thang-frosinone-6-2-noi-rong-cach-biet-voi-inter-tren-dinh-serie-a",
     "bab3e02ef6ccc1b4": "https://fcbayern.com/es/matches/profis/bundesliga/2026-2027/fc-bayern-muenchen-sv-werder-bremen-19-12-2026/statistics",
     "2ec06c7dc962099f": "https://fcbayern.com/es/noticias/matchreports/2026/12/cronica-fc-bayern-werder-bremen-jornada-14-bundesliga-2026-27",
-    "d586d8bedd778919": "https://www.sport.es/es/noticias/premier-league/casillas-sufre-united-imaginar-duele-137721891"
+    "d586d8bedd778919": "https://www.sport.es/es/noticias/premier-league/casillas-sufre-united-imaginar-duele-137721891",
+    "fa63467314fd1934": "https://www.marca.com/baloncesto/nba/2026/12/22/catarata-anuncios-nba-europa-madrid-zalgiris-psg-bayern-milan-asvel-panathinaikos-estambul-inglaterra-meritocracia-deportiva.html",
+    "a99bb582407b7c9b": "https://espndeportes.espn.com/basquetbol/nba/cronica/_/juegoId/401910161",
+    "cffdc880aef9733c": "https://www.marca.com/baloncesto/acb/2026/12/20/barca-hunde-final-caotico-miribilla.html",
+    "ff043873288f3657": "https://www.mundodeportivo.com/baloncesto/acb/20261220/1004265341/1x1-barca-surne-bilbao.html",
+    "5f2555378a61b9c1": "https://www.espn.com/nba/recap?gameId=401910147",
+    "cee4e837aad08fab": "https://as.com/baloncesto/euroliga/scariolo-hasta-2030-en-el-hapoel-f202612-n/",
+    "f6fda2c88bd3da58": "https://www.tufutbolero.com/novedades/eliesse-ben-seghir-rumor-el-niza-lo-quiere-en-enero-bceed3",
+    "133422d03149e877": "https://sports.yahoo.com/soccer/articles/football-italia-show-laurentiis-unleashed-184700182.html",
+    "ca32608f57f774f3": "https://www.dazn.com/es-ES/news/futbol/bayern-munich-hoy-donde-ver-online-cuando-juega-hora-proximo-partido-bundesliga/1i2qve7m5ju0m18bo4ft9hyprg",
+    "aeacd291f07d8632": "https://fcbayern.com/es/noticias/2026/12/este-es-el-calendario-de-la-bundesliga-hasta-mediados-de-febrero",
+    "b04c56d06debc541": "https://fcbayern.com/es/noticias/matchpreviews/2026/12/previa-fc-bayern---werder-bremen-bundesliga",
+    "8a9cd11da56d5091": "https://www.marca.com/futbol/futbol-femenino/champions-league/2026/12/16/bayern-munich-barcelona-horario-ver-hoy-tv-canal-partido-champions-league-femenina.html"
   },
   "intentos_resolucion_google": {
     "bf67a4bcaaba59f6": "2026-12-20T00:02:17.917900+00:00"
   },
   "noticias": [
+    {
+      "titulo": "Catarata de anuncios NBA Europa: Madrid, Zalgiris, PSG, Bayern, Milan, Asvel, Panathinaikos, Estambul, Inglaterra y meritocracia…",
+      "medio": "MARCA",
+      "enlace": "https://www.marca.com/baloncesto/nba/2026/12/22/catarata-anuncios-nba-europa-madrid-zalgiris-psg-bayern-milan-asvel-panathinaikos-estambul-inglaterra-meritocracia-deportiva.html",
+      "fecha": "2026-12-22T03:32:37+00:00",
+      "competicion": "nba",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/22/6b29f17e53a8e.jpeg",
+      "resumen_propio": "Basketnews adelanta que Real Madrid y Zalgiris podrían ser los primeros equipos anunciados en enero. La NBA y FIBA planean lanzar la nueva competición en octubre de 2027, con 12 ciudades fijas y 4 plazas abiertas."
+    },
+    {
+      "titulo": "Juan Manuel Azconzábal fue oficializado como técnico de Central Córdoba junto a tres refuerzos",
+      "medio": "Olé",
+      "enlace": "https://www.ole.com.ar/central-cordoba-santiago-del-estero/juan-manuel-azconzabal-confirmado-entrenador-presentacion-refuerzos-martinez-noguera-maldonado_0_qh9aoRIHVB.html",
+      "fecha": "2026-12-22T02:41:22+00:00",
+      "competicion": "argentina",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.ole.com.ar/images/2026/12/22/3ktGUJikd_1200x630__1.jpg",
+      "resumen_propio": "Juan Manuel Azconzábal asume la dirección técnica de Central Córdoba para la temporada 2027, tras dirigir a Gimnasia y Tiro. El club ha oficializado también las incorporaciones de los mediocampistas Mauricio Martínez y Mateo Maldonado, así como del defensor Fabián Noguera."
+    },
+    {
+      "titulo": "Inter Miami y Messi conocen rival y el camino en la Concachampions 2027, uno de los pocos torneos que Leo no pudo ganar",
+      "medio": "Olé",
+      "enlace": "https://www.ole.com.ar/messi/cuadro-concachampions-2027-inter-miami-messi-rival-camino-cartagines_0_XVdRBKD6Sn.html",
+      "fecha": "2026-12-22T02:38:28+00:00",
+      "competicion": "argentina",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.ole.com.ar/images/2026/12/22/QRxaWmxJ8_1200x630__1.jpg",
+      "resumen_propio": "El Inter Miami conocerá su rival y el camino en la Concachampions 2027 tras sortearse frente al Cartaginés de Costa Rica. Si supera esa ronda, el equipo de Messi se enfrentará a Cruz Azul en octavos, con el objetivo de conseguir el título y clasificarse al Mundial de Clubes de 2029."
+    },
+    {
+      "titulo": "De Paredes y Messi a Colapinto: todos los ganadores de los Premios Olimpia 2026",
+      "medio": "Olé",
+      "enlace": "https://www.ole.com.ar/poli/messi-colapinto-ganadores-premios-olimpia-plata-2026_0_mkIsJUud64.html",
+      "fecha": "2026-12-22T02:28:30+00:00",
+      "competicion": "formula1",
+      "deporte": "formula1",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.ole.com.ar/images/2026/12/22/i3mCDK5fc_1200x630__1.jpg",
+      "resumen_propio": "Leandro Paredes y Lionel Messi se repartieron el Olimpia de Oro tras una temporada en la que el capitán del Xeneize ganó tres títulos con Boca y el rosarino conquistó la Copa Argentina. Franco Colapinto recibió el de Plata en automovilismo tras su primera temporada completa en Fórmula 1 con Alpine."
+    },
+    {
+      "titulo": "Leandro Paredes ganó el Olimpia de Oro que lo consagró como el mejor deportista argentino del 2026",
+      "medio": "Olé",
+      "enlace": "https://www.ole.com.ar/poli/leandro-paredes-olimpia-oro-premios_0_KlHKxLUFMf.html",
+      "fecha": "2026-12-22T02:24:53+00:00",
+      "competicion": "argentina",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.ole.com.ar/images/2026/12/22/qLHypG_3n_1200x630__1.jpg",
+      "resumen_propio": "Leandro Paredes, figura de Boca y de la Selección, se llevó el Olimpia de Oro y la de Plata en la gala de los Premios Olimpia, galardones que lo consagraron como el mejor deportista argentino de 2026."
+    },
+    {
+      "titulo": "Sources: Denver Summit FC nearing $1.3M Move for Emma Sears",
+      "medio": "ESPN",
+      "enlace": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOMzhhdFZ0bGZIRkdzcjRDZmlCcll1eHY1aGN2cGlwb1J5MjlZTHp2VGQ0TVNnNEFSNFdxOGJ3N0t4bmVXMkx0cTJJOEFQWjlPY1h1andPT3R1Y3NMZFd6dElZZVpFVl82cS05a1Z3NVI4YlRndHlOenRWVWkxU29nYzdmRnZoNmxDQXZDb1ZRdTFGNy1NLWlR?oc=5",
+      "fecha": "2026-12-22T02:24:00+00:00",
+      "competicion": "general",
+      "deporte": "futbol",
+      "tipo_contenido": "enlace_indirecto"
+    },
+    {
+      "titulo": "Premio especial a Juan Román Riquelme: Olimpia de Brillantes",
+      "medio": "Olé",
+      "enlace": "https://www.ole.com.ar/boca-juniors/juan-roman-riquelme-reconocimiento-premios-olimpia-brillante-2026-trayectoria-futbolista-presidente-boca-juniors_0_pCgNbMh0wK.html",
+      "fecha": "2026-12-22T02:14:42+00:00",
+      "competicion": "argentina",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.ole.com.ar/images/2026/12/22/IQ-kYdR81_1200x630__1.jpg",
+      "resumen_propio": "El actual presidente de Boca, Juan Román Riquelme, recibió el Olimpia de Brillantes del Círculo de Periodistas Deportivos por su trayectoria como futbolista, a 30 años de su debut en el club."
+    },
     {
       "titulo": "Tapia recibió un reconocimiento en los Premios Olimpia y dejó un mensaje anti grieta para el fútbol argentino",
       "medio": "Olé",
@@ -1141,16 +1242,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://www.ole.com.ar/images/2026/12/22/9tEGEl4tZ_1200x630__1.jpg",
       "resumen_propio": "Claudio Tapia agradeció el reconocimiento del Círculo de Periodistas Deportivos y defendió la unidad del fútbol argentino, afirmando que \"no hay grieta\" para explicar los títulos mundiales."
-    },
-    {
-      "titulo": "Clippers - Nuggets en directo | Última hora de NBA en vivo hoy",
-      "medio": "MARCA",
-      "enlace": "https://www.marca.com/baloncesto/nba/clippers-nuggets/2026/12/22/02_0202_20261222_7424_7421-directo.html",
-      "fecha": "2026-12-22T02:00:00+00:00",
-      "competicion": "nba",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://objetos.estaticos-marca.com/assets/amp/AMP-DIRECTO-baloncesto-es.png"
     },
     {
       "titulo": "El jugador que rescindió su contrato con Vélez",
@@ -1195,60 +1286,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://www.ole.com.ar/images/2026/12/21/D1GkYbFLU_1200x630__1.jpg",
       "resumen_propio": "Mauro Arambarri podría dejar River en este verano para incorporarse a Osasuna en préstamo con opción de compra, según informa Olé. El mediocampista uruguayo, que llegó al club en julio, disputó apenas ocho partidos en seis meses."
-    },
-    {
-      "titulo": "El drama de Mauro Peinipil tras su expulsión en la final por el ascenso y la sentida defensa de su primo Juan: \"Es una locura\"",
-      "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/futbol-ascenso/colon-madryn-deportivo-ascenso-peinipil-juan-mauro-reducido_0_LqAJNQoNw0.html",
-      "fecha": "2026-12-22T00:47:25+00:00",
-      "competicion": "argentina",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/12/22/dNg9FE8tv_1200x630__1.jpg",
-      "resumen_propio": "Juan Peinipil, primo de Mauro, ha defendido al lateral del Colón tras su expulsión en la final del ascenso, asegurando que \"dejó la vida en cada partido\"."
-    },
-    {
-      "titulo": "Juicio por la muerte de Diego: que haya justicia",
-      "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/opinion/diego-maradona-juicio-muerte-fallo_0_OeIo9FfgkJ.html",
-      "fecha": "2026-12-22T00:31:29+00:00",
-      "competicion": "argentina",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/12/21/u16sVawaz_1200x630__1.jpg",
-      "resumen_propio": "El Tribunal Oral en lo Criminal Nº7 de San Isidro leerá este martes el veredicto del juicio por la muerte de Maradona, un proceso que se desarrolló tras la investigación sobre la responsabilidad de los especialistas a cargo de su salud."
-    },
-    {
-      "titulo": "Central confirmó la renovación de Jorge Almirón",
-      "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/rosario-central/rosario-central-jorge-almiron-angel-di-maria_0_tGUzzrrLtU.html",
-      "fecha": "2026-12-22T00:23:56+00:00",
-      "competicion": "argentina",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/12/14/cUh4U7SrA_1200x630__1.jpg",
-      "resumen_propio": "Las redes oficiales de Rosario Central han confirmado la renovación de Jorge Almirón hasta finales de 2027, cerrando una tensa semana tras la final del Clausura. El presidente Gonzalo Belloso respaldó al técnico, quien rechazó una oferta del Tigres de México."
-    },
-    {
-      "titulo": "Justicia por Diego: se conoce el veredicto en el juicio por la muerte de Maradona",
-      "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/informacion-general/conoce-veredicto-juicio-muerte-diego-armando-maradona-imputados-lectura-falloppenas-condena-luque-cosachov-forlini_0_13PgWeeD7L.html",
-      "fecha": "2026-12-22T00:17:26+00:00",
-      "competicion": "argentina",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/12/21/9EB7cxEtA_1200x630__1.jpg"
-    },
-    {
-      "titulo": "Sofía Cairó con Olé en los Olimpia: \"Lo que estamos viviendo con Las Leonas es una locura\"",
-      "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/hockey/sofia-cairo-leonas-ole-premios-olimpia-china-cosentino_0_bIiLFmENku.html",
-      "fecha": "2026-12-22T00:08:48+00:00",
-      "competicion": "deportes",
-      "deporte": "hockey",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/12/21/RzT1DdOaD_1200x630__1.jpg",
-      "resumen_propio": "La jugadora argentina Sofía Cairó, nombrada mejor del mundo por la FIH, asegura que la consecución de la Copa del Mundo por Las Leonas es \"una locura\" y fija como objetivo el oro olímpico."
     },
     {
       "titulo": "El 1x1 del Athletic ante el Betis",
@@ -1513,16 +1550,6 @@
       "resumen_propio": "Joan Laporta se reunió con 650 deportistas y entrenadores del Barça en la Ciutat Esportiva y les felicitó por las fiestas, asegurando que son el presente y el futuro del club."
     },
     {
-      "titulo": "LA COPA EN GIJÓN EL JUEVES 7 DE ENERO. EL MOMENTO DEL BARÇA",
-      "medio": "Jijantes / Gerard Romero (YouTube)",
-      "enlace": "https://www.youtube.com/watch?v=tqnKmvo1yFs",
-      "fecha": "2026-12-21T20:09:00+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "video",
-      "imagen": "https://i1.ytimg.com/vi/tqnKmvo1yFs/hqdefault.jpg"
-    },
-    {
       "titulo": "Edu Expósito, operado con éxito: \"Eso no me va a detener\"",
       "medio": "Mundo Deportivo",
       "enlace": "https://www.mundodeportivo.com/futbol/rcd-espanyol/20261221/1004265789/edu-exposito-operado-exito-no-me-detener.html",
@@ -1723,7 +1750,8 @@
       "competicion": "internacional",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2026/10/12/6acd03797a096.r_d.2144-1648-0.jpeg"
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2026/10/12/6acd03797a096.r_d.2144-1648-0.jpeg",
+      "resumen_propio": "La justicia argentina dará a conocer este martes el veredicto sobre los seis profesionales acusados tras dos meses de deliberación."
     },
     {
       "titulo": "Raphinha lidera el cierre del año, Balde interesa en Italia y pendientes de Joan Garcia",
@@ -1938,7 +1966,8 @@
       "competicion": "laliga",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "imagen": "https://img.asmedia.epimg.net/resizer/v2/6HSLZWE3DFENNCVLWKVVZTDRIE.jpg?auth=22a685f304fc632ba0c05c205f7158a8c8c0245aa6ca60266bf19fd097c9f97f"
+      "imagen": "https://img.asmedia.epimg.net/resizer/v2/6HSLZWE3DFENNCVLWKVVZTDRIE.jpg?auth=22a685f304fc632ba0c05c205f7158a8c8c0245aa6ca60266bf19fd097c9f97f",
+      "resumen_propio": "Claudio Giráldez, entrenador del Celta, mantiene su puesto a pesar de los malos resultados y la eliminación en la Copa, respaldado por la historia reciente del club, la apuesta por la cantera y la confianza de figuras como Iago Aspas."
     },
     {
       "titulo": "Sergio Akieme, primer refuerzo invernal del Málaga",
@@ -1981,7 +2010,8 @@
       "competicion": "internacional",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "imagen": "https://img.asmedia.epimg.net/resizer/v2/TNDLTD43KVDGDAHGP6D7B4BYEQ.png?auth=9823ea71a291e7f7dcb4374a0256fea6a5881ad375d84e0a148ef61a6be92fe0"
+      "imagen": "https://img.asmedia.epimg.net/resizer/v2/TNDLTD43KVDGDAHGP6D7B4BYEQ.png?auth=9823ea71a291e7f7dcb4374a0256fea6a5881ad375d84e0a148ef61a6be92fe0",
+      "resumen_propio": "El Ministerio de Deportes saudí ha inaugurado dos estadios para el Mundial de 2034, con un coste de 1.860 millones, y prevé una inversión total de 22.000 millones en infraestructuras."
     },
     {
       "titulo": "Danko Branković sufre una fractura en la mano derecha",
@@ -2101,7 +2131,8 @@
       "competicion": "laliga",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "imagen": "https://img.asmedia.epimg.net/resizer/v2/CBXQ4WFOIRMNHPCZOP3ILIBU5U.jpg?auth=b6ef5a0d870965d7236daa11c3de8eb6048de2619a2221d71d228b93fc08f4ed"
+      "imagen": "https://img.asmedia.epimg.net/resizer/v2/CBXQ4WFOIRMNHPCZOP3ILIBU5U.jpg?auth=b6ef5a0d870965d7236daa11c3de8eb6048de2619a2221d71d228b93fc08f4ed",
+      "resumen_propio": "Mourinho atribuye la diferencia de ocho puntos con el Barcelona a los árbitros en su balance de la segunda etapa en el Real Madrid."
     },
     {
       "titulo": "Juan Núñez, ¿rumbo a Wembanyama?",
@@ -2113,17 +2144,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://img.asmedia.epimg.net/resizer/v2/AIKR4RDHENF63C3JAEREUCPQTA.jpg?auth=019cbdc339e2b8b8a91775ede8d6130b41437a78a0f0ea98a2c7fef93c9cb2cc&width=1472&height=828&smart=true",
       "resumen_propio": "Los Spurs siguen vigilando la evolución de Juan Núñez, base del Barça lesionado, tras adquirir sus derechos en el draft de 2024. Mitch Johnson, su entrenador, espera que termine sano para valorar su participación en la Summer League."
-    },
-    {
-      "titulo": "El Tatum más decisivo aparece para alargar la racha de los Celtics",
-      "medio": "MARCA",
-      "enlace": "https://www.marca.com/baloncesto/nba/2026/12/21/tatum-decisivo-aparece-alargar-racha-celtics.html",
-      "fecha": "2026-12-21T06:26:41+00:00",
-      "competicion": "nba",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "resumen_propio": "Jayson Tatum anotó 14 de los últimos 16 puntos de los Celtics, incluido un triple decisivo, para asegurar la victoria ante los Pistons. Hugo González jugó minutos limitados y falló sus cuatro tiros ofensivos.",
-      "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/21/hzcG61hACt40skE2b.jpeg"
     },
     {
       "titulo": "NK Celje - NEC Convocatoria & Alineación: Europa League Fútbol",
@@ -2145,6 +2165,17 @@
       "tipo_contenido": "noticia",
       "imagen": "https://livesport-ott-images.ssl.cdn.cra.cz/r1200xfq60/fe56016c-95c9-4d0e-b095-a2c15a251cfe.jpeg",
       "resumen_propio": "El RB Leipzig venció por 2-0 al Borussia Dortmund, que jugó con nueve hombres, y se situó a seis puntos del líder tras la derrota del conjunto de Mönchengladbach."
+    },
+    {
+      "titulo": "Ancelotti no retendrá a quien quiera irse del Lille en invierno",
+      "medio": "Tu Futbolero",
+      "enlace": "https://www.tufutbolero.com/novedades/ancelotti-no-retendra-a-quien-quiera-irse-del-lille-en-invie-41d411",
+      "fecha": "2026-12-20T14:57:27+00:00",
+      "competicion": "ligue1",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "resumen_propio": "Davide Ancelotti, entrenador del Lille, ha afirmado que no retendrá a los jugadores que deseen marcharse en el mercado de invierno, según But! Football Club.",
+      "imagen": "https://www.tufutbolero.com/cabeceras/v4/ancelotti-no-retendra-a-quien-quiera-irse-del-lille-en-invie-41d411/es.jpg"
     },
     {
       "titulo": "El Friburgo escala al segundo puesto con un gol japonés en el añadido",
