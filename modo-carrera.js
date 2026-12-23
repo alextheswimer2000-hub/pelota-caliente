@@ -1163,10 +1163,20 @@ async function renderWorkspaceTab(tab){
    '<div class="field"><label for="tPressing">PRESIÓN</label><select id="tPressing">'+["low","medium","high"].map(v=>'<option value="'+v+'" '+((tactic.pressing||"medium")===v?"selected":"")+'>'+({low:"Baja",medium:"Media",high:"Alta"}[v])+'</option>').join("")+'</select></div>'+
    '<div class="field"><label for="tLine">ALTURA DEFENSIVA</label><select id="tLine">'+["low","standard","high"].map(v=>'<option value="'+v+'" '+((tactic.defensive_line||"standard")===v?"selected":"")+'>'+({low:"Baja",standard:"Estándar",high:"Alta"}[v])+'</option>').join("")+'</select></div></div>'+
    '<div class="lineup-builder"><h3>ONCE TITULAR · GESTIÓN DE ALINEACIÓN</h3><div class="lineup-pitch"><small>VISTA TÁCTICA · DISTRIBUCIÓN EN EL CAMPO</small><div class="tactical-pitch" id="tacticalPitch" aria-label="Representación visual de la alineación"></div><div class="lineup-rating" id="lineupRating">Calculando fuerza del once…</div></div><div class="lineup-grid" id="lineupSlots"></div><p class="workspace-note">Selecciona un jugador por puesto. No se puede repetir futbolista. Las medias EA FC 26 solo se usan si están verificadas; si no, el motor emplea una valoración neutral.</p></div>'+
-   '<div class="workspace-actions"><button class="btn" id="saveTactics">GUARDAR TÁCTICA Y ALINEACIÓN</button></div><p class="workspace-note">Efecto real en el motor: mentalidad, presión, altura defensiva, salida de balón y formación modifican tus ocasiones (×'+tacticModifiers(tactic).attack.toFixed(2)+'), las del rival (×'+tacticModifiers(tactic).concede.toFixed(2)+'), el desgaste físico (×'+tacticModifiers(tactic).drain.toFixed(2)+') y el riesgo de lesión (×'+tacticModifiers(tactic).injuryRisk.toFixed(2)+'). Los lesionados no pueden entrar en el once.</p>';
+   '<div class="workspace-actions"><button class="btn" id="saveTactics">GUARDAR TÁCTICA Y ALINEACIÓN</button><button class="btn secondary" id="applySquadPlanner" type="button">APLICAR PLANIFICACIÓN GUARDADA</button></div><p class="workspace-note">Efecto real en el motor: mentalidad, presión, altura defensiva, salida de balón y formación modifican tus ocasiones (×'+tacticModifiers(tactic).attack.toFixed(2)+'), las del rival (×'+tacticModifiers(tactic).concede.toFixed(2)+'), el desgaste físico (×'+tacticModifiers(tactic).drain.toFixed(2)+') y el riesgo de lesión (×'+tacticModifiers(tactic).injuryRisk.toFixed(2)+'). Los lesionados no pueden entrar en el once.</p>';
   renderLineupBuilder(tactic,players);
   renderMatchdayBriefing(club,players);
   $("tFormation").addEventListener("change",()=>renderLineupBuilder(tactic,players));
+  $("applySquadPlanner").addEventListener("click",()=>{
+   const planner=c.save.settings?.squad_planner;
+   if(!planner){alert("Todavía no tienes una planificación guardada. Ve a Once y banquillo y guárdala primero.");return;}
+   const formation=FORMATION_SLOTS[planner.formation]?planner.formation:"4-3-3";
+   $("tFormation").value=formation;
+   const plannedSlots=(planner.slots||[]).map((slot,index)=>({slot:Number(slot.slot??index),position:slot.position,player_id:slot.player_id||null})).filter(slot=>slot.player_id);
+   const plannedTactic={...tactic,formation,lineup:{formation,slots:plannedSlots}};
+   renderLineupBuilder(plannedTactic,players);
+   $("lineupRating").textContent="Planificación cargada · revisa el once y guarda la táctica para aplicarla a los partidos.";
+  });
   $("saveTactics").addEventListener("click",saveCareerTactics);
  }else if(tab==="market"){
   const playersById=new Map(c.players.map(player=>[player.id,player]));
