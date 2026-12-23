@@ -967,16 +967,33 @@ async function renderWorkspaceTab(tab){
    pcHero.before(tasks);
    tasks.addEventListener("click",e=>{const b=e.target.closest("[data-pc-task]");if(b)renderWorkspaceTab(b.dataset.pcTask);});
   }
-  const pcSortedXI=[...players].sort((a,b)=>(b.current_overall??0)-(a.current_overall??0));
-  const pcPickXI=(group,n,used)=>pcSortedXI.filter(p=>!used.has(p.id)&&plannerPositionGroup(p.position)===group).slice(0,n).map(p=>{used.add(p.id);return p});
+  const pcSortedXI=[...players].sort((a,b)=>(Number(b.current_overall)||0)-(Number(a.current_overall)||0));
+  const pcPlanner=c.save.settings?.squad_planner||null;
+  const pcFormation=pcPlanner?.formation||"4-3-3";
+  const pcFormationSlots=FORMATION_SLOTS[pcFormation]||FORMATION_SLOTS["4-3-3"];
+  const pcSavedSlots=pcPlanner?.slots||[];
+  const pcHasPlanner=!!pcPlanner;
   const pcUsedXI=new Set();
-  const pcRowsXI=[["ATT",3],["MID",3],["DEF",4],["POR",1]].map(([g,n])=>pcPickXI(g,n,pcUsedXI));
+  const pcRowsXI=["ATT","MID","DEF","POR"].map(group=>{
+   const slots=pcFormationSlots.map((position,index)=>({position,index})).filter(slot=>plannerPositionGroup(slot.position)===group);
+   return slots.map(({index})=>{
+    const saved=pcSavedSlots.find((slot,slotIndex)=>Number(slot.slot??slotIndex)===index);
+    const player=saved?.player_id?players.find(p=>String(p.id)===String(saved.player_id)):null;
+    if(!player||pcUsedXI.has(String(player.id)))return null;
+    pcUsedXI.add(String(player.id));return player;
+   }).filter(Boolean);
+  }).filter(row=>row.length);
+  // Solo se propone automáticamente el mejor once si aún no existe una planificación guardada.
+  // Si el usuario ha vaciado y guardado el once, el resumen respeta esa elección.
+  if(!pcHasPlanner){
+   const used=new Set();
+   pcRowsXI.splice(0,pcRowsXI.length,...[["ATT",3],["MID",3],["DEF",4],["POR",1]].map(([group,count])=>pcSortedXI.filter(p=>!used.has(String(p.id))&&plannerPositionGroup(p.position)===group).slice(0,count).map(p=>{used.add(String(p.id));return p})));
+  }
   const pcXI=pcRowsXI.flat();
-  if(pcXI.length<11){for(const p of pcSortedXI){if(pcXI.length>=11)break;if(!pcUsedXI.has(p.id)){pcUsedXI.add(p.id);pcXI.push(p);pcRowsXI[1].push(p)}}}
   if(pcXI.length&&pcStars){
    const panel=document.createElement("section");panel.className="pc-lineup-panel pc-lineup-pitch-panel";
-    const pcPlayerBtn=p=>'<button class="pc-lineup-player" type="button" data-player-sheet="'+p.id+'">'+pcPlayerFace(p,club)+'<span><b>'+escapeHtml(p.player_name||"Jugador")+'</b><small>'+escapeHtml(p.position||"")+'</small></span><span class="pc-lineup-ovr">'+(p.current_overall??"—")+'</span></button>';
-   panel.innerHTML='<div class="pc-lineup-head"><h3>⚽ TU ONCE · 4-3-3</h3><button class="career-text-link" data-go-tab="planner">EDITAR ALINEACIÓN →</button></div><div class="pc-pitch-rows">'+
+   const pcPlayerBtn=p=>'<button class="pc-lineup-player" type="button" data-player-sheet="'+p.id+'">'+pcPlayerFace(p,club)+'<span><b>'+escapeHtml(p.player_name||"Jugador")+'</b><small>'+escapeHtml(p.position||"")+'</small></span><span class="pc-lineup-ovr">'+(p.current_overall??"—")+'</span></button>';
+   panel.innerHTML='<div class="pc-lineup-head"><h3>⚽ TU ONCE · '+escapeHtml(pcFormation)+'</h3><button class="career-text-link" data-go-tab="planner">EDITAR ALINEACIÓN →</button></div><div class="pc-pitch-rows">'+
     pcRowsXI.map(row=>'<div class="pc-pitch-row">'+row.map(pcPlayerBtn).join("")+"</div>").join("")+"</div>"+
     '<div class="pc-tier-legend" aria-label="Color de carta segun media"><span class="pc-tier-bronze">BRONCE</span><span class="pc-tier-silver">PLATA 65+</span><span class="pc-tier-gold">ORO 75+</span><span class="pc-tier-elite">ELITE 85+</span><span class="pc-tier-icon">ICONO 90+</span></div>';
    pcStars.after(panel);
