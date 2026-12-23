@@ -771,7 +771,7 @@ async function sellChallengeStar(){
  const oldBuyer={budget:Number(buyer.budget||0),wage_budget:Number(buyer.wage_budget||0)};
  const wage=Number(player.weekly_wage)||0,newSeller={budget:oldSeller.budget+fee,wage_budget:oldSeller.wage_budget+wage},newBuyer={budget:oldBuyer.budget-fee,wage_budget:Math.max(0,oldBuyer.wage_budget-wage)};
  const {error:playerError}=await db.from("career_save_players").update({club_id:buyer.id}).eq("id",player.id).eq("save_id",c.save.id);
- if(playerError){alert("No se pudo completar la venta: "+playerFailure.message);return;}
+ if(playerError){alert("No se pudo completar la venta: "+playerError.message);return;}
  const {error:sellerError}=await db.from("career_save_clubs").update(newSeller).eq("id",seller.id).eq("save_id",c.save.id);
  if(sellerError){await db.from("career_save_players").update({club_id:seller.id}).eq("id",player.id).eq("save_id",c.save.id);alert("No se pudo actualizar tu presupuesto: "+sellerFailure.message);return;}
  const {error:buyerError}=await db.from("career_save_clubs").update(newBuyer).eq("id",buyer.id).eq("save_id",c.save.id);
