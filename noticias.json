@@ -1,15 +1,15 @@
 {
-  "ultima_actualizacion": "2026-12-22T23:59:09.325798+00:00",
+  "ultima_actualizacion": "2026-12-23T00:45:30.528599+00:00",
   "total_noticias": 100,
-  "total_con_resumen_propio": 76,
-  "pendientes_de_resumen": 24,
-  "pendientes_resumibles_auto": 17,
+  "total_con_resumen_propio": 81,
+  "pendientes_de_resumen": 19,
+  "pendientes_resumibles_auto": 12,
   "diagnostico_resumenes": {
-    "actualizado": "2026-12-22T23:59:32.840047+00:00",
+    "actualizado": "2026-12-23T00:46:32.320974+00:00",
     "total": 100,
-    "con_resumen_propio": 76,
-    "pendientes_total": 24,
-    "pendientes_resumibles": 17,
+    "con_resumen_propio": 81,
+    "pendientes_total": 19,
+    "pendientes_resumibles": 12,
     "no_resumibles_auto": {
       "enlace_indirecto": 2,
       "directo_en_vivo": 2,
@@ -17,33 +17,35 @@
       "video_o_galeria": 1
     },
     "no_resumibles_total": 7,
-    "cobertura_sobre_resumibles_pct": 81.7,
+    "cobertura_sobre_resumibles_pct": 87.1,
     "ultima_ejecucion": {
-      "fecha": "2026-12-22T23:59:32.831856+00:00",
-      "revisados": 13,
+      "fecha": "2026-12-23T00:46:32.314203+00:00",
+      "revisados": 26,
       "generados": 10,
       "descartes": {
+        "http_fuente": 2,
         "sin_texto": 1,
-        "http_fuente": 1
+        "copia_literal": 5,
+        "no_publicable": 1
       },
-      "en_espera_omitidos": 2,
+      "en_espera_omitidos": 3,
       "segunda_pasada": {
-        "revisados": 0,
-        "generados": 0
+        "revisados": 7,
+        "generados": 1
       },
-      "aplazados_segunda_pasada": 1,
+      "aplazados_segunda_pasada": 0,
       "reintentos_espera": {
         "revisados": 0,
         "generados": 0
       },
-      "imagenes_nuevas": 5,
-      "imagenes_revisadas": 6
+      "imagenes_nuevas": 3,
+      "imagenes_revisadas": 2
     },
     "baloncesto_por_competicion": {
       "nba": {
-        "total": 15,
-        "con_resumen_propio": 11,
-        "con_imagen": 13,
+        "total": 16,
+        "con_resumen_propio": 12,
+        "con_imagen": 14,
         "enlace_indirecto": 0
       },
       "acb": {
@@ -53,9 +55,9 @@
         "enlace_indirecto": 0
       },
       "euroliga": {
-        "total": 18,
-        "con_resumen_propio": 15,
-        "con_imagen": 17,
+        "total": 16,
+        "con_resumen_propio": 14,
+        "con_imagen": 15,
         "enlace_indirecto": 0
       },
       "baloncesto": {
@@ -67,16 +69,16 @@
     }
   },
   "diagnostico_imagenes": {
-    "actualizado": "2026-12-22T23:59:32.840142+00:00",
+    "actualizado": "2026-12-23T00:46:32.321065+00:00",
     "total": 100,
-    "con_imagen": 92,
-    "sin_imagen": 8
+    "con_imagen": 93,
+    "sin_imagen": 7
   },
   "duplicados_descartados": 13,
   "directos_duplicados_descartados": 0,
   "casi_identicas_descartadas": 21,
   "sin_fecha_descartadas": 0,
-  "caducadas_48h_descartadas": 459,
+  "caducadas_48h_descartadas": 460,
   "fuentes": [
     {
       "medio": "Marca",
@@ -120,12 +122,12 @@
     },
     {
       "medio": "Champions League · Actualidad internacional",
-      "noticias": 14,
+      "noticias": 15,
       "estado": "Correcto"
     },
     {
       "medio": "Europa League · Actualidad internacional",
-      "noticias": 14,
+      "noticias": 15,
       "estado": "Correcto"
     },
     {
@@ -140,7 +142,7 @@
     },
     {
       "medio": "Serie A · Actualidad internacional",
-      "noticias": 4,
+      "noticias": 5,
       "estado": "Correcto"
     },
     {
@@ -150,7 +152,7 @@
     },
     {
       "medio": "Ligue 1 · Actualidad internacional",
-      "noticias": 21,
+      "noticias": 20,
       "estado": "Correcto"
     },
     {
@@ -175,12 +177,12 @@
     },
     {
       "medio": "ESPN · Fútbol",
-      "noticias": 13,
+      "noticias": 12,
       "estado": "Correcto"
     },
     {
       "medio": "ESPN Deportes · NBA",
-      "noticias": 28,
+      "noticias": 27,
       "estado": "Correcto"
     },
     {
@@ -245,7 +247,7 @@
     },
     {
       "medio": "ESPN Deportes",
-      "noticias": 22,
+      "noticias": 21,
       "estado": "Correcto"
     },
     {
@@ -638,18 +640,6 @@
     }
   ],
   "enlaces_resueltos_google": {
-    "b2333d0318dfd37e": "https://www.mundodeportivo.com/baloncesto/acb/20261219/1004265106/lleida-da-golpe-sobre-mesa-breogan.html",
-    "c2c25e91d6c6586b": "https://www.marca.com/baloncesto/nba/2026/12/19/espanol-baba-miller-muestra-muelles-miami-heat-palma-sigue-crecien-video.html",
-    "e4cbf5c77ad2c9a0": "https://m.dongqiudi.com/es/qa/europa-league",
-    "f3512fb30f4a945e": "https://www.clarosports.com/futbol/europa-league/la-uefa-sanciona-al-marsella-jugara-sin-publico-el-resto-de-la-europa-league/",
-    "142eb666669d2ae9": "https://www.flashscore.es/noticias/futbol-laliga-ea-sports-donde-ver-el-celta-atletico-de-madrid-en-tv-y-online-onces-y-previa-laliga/IV7EfivP/",
-    "0c36c85d5462dcfd": "https://m.dongqiudi.com/es/news/429495",
-    "f0562b820622010b": "https://m.dongqiudi.com/es/live/4558634",
-    "76d8d25d2be08f69": "https://www.sport.es/es/noticias/barca/haaland-operacion-300-millones-euros-137717856",
-    "da8fdba5a9c2bd97": "https://www.marca.com/baloncesto/acb/2026/12/20/juicio-sumarisimo-sekulic-plena-caida-libre-barca.html",
-    "c2bd288be92e9f28": "https://www.marca.com/baloncesto/acb/2026/12/20/surne-bilbao-barcelona-horario-ver-hoy-tv-partido-liga-endesa.html",
-    "2442e1d1f2afcabf": "https://espndeportes.espn.com/basquetbol/nba/cronica/_/juegoId/401910134",
-    "02a97578eab82b7d": "https://www.espn.com/nba/recap?gameId=401910143",
     "22320f3c5337206e": "https://www.espn.com/nba/recap?gameId=401910144",
     "aea71dd45e314629": "https://www.espn.com/nba/recap?gameId=401910133",
     "e5e33a85769f2054": "https://www.vssports.com.py/versus/2026/12/18/marsella-jugara-sus-partidos-en-casa-sin-publico-en-la-europa-league",
@@ -1137,12 +1127,87 @@
     "810f75ea71d3cf2a": "https://www.beinsports.com/es-us/football/ligue-1/articles/ligue-1-olympique-de-marsella-y-lyon-reciben-sanciones-con-consecuencias-muy-diferentes-2026-12-17",
     "07539bed9f509dbd": "https://m.dongqiudi.com/es/article/100102385",
     "b8e74ab2e6afc819": "https://onefootball.com/es/noticias/el-predictor-opta-de-la-bundesliga-que-opciones-tiene-el-bayern-44010458",
-    "f53f864a438b7ff3": "https://m.dongqiudi.com/es/article/100101607"
+    "f53f864a438b7ff3": "https://m.dongqiudi.com/es/article/100101607",
+    "dedcc679f3a76b6b": "https://www.marca.com/baloncesto/euroliga/2026/12/21/real-madrid-regresa-potro-tortura.html",
+    "67573bf866573310": "https://www.mundodeportivo.com/baloncesto/nba/20261220/1004265182/thunder-aday-mara-gafados.html",
+    "b2cfa4f65f920f1f": "https://www.eurohoops.net/es/euroleague-es/2052666/el-hapoel-tel-aviv-anuncia-oficialmente-la-llegada-de-sergio-scariolo/",
+    "de148e7dcc3d1ab4": "https://as.com/baloncesto/euroliga/oficial-scariolo-ficha-por-el-hapoel-f202612-n/",
+    "cca0701c1a3f8c08": "https://www.marca.com/baloncesto/euroliga/2026/12/20/scariolo-regresa-banquillos.html",
+    "a1e26c9fbc4deb9c": "https://www.marca.com/baloncesto/nba/2026/12/20/escandalo-nba-deja-bucks-futuro-complicado.html",
+    "22553b868c696ad0": "https://m.dongqiudi.com/es/article/100101214",
+    "4c509434665821d1": "https://m.dongqiudi.com/es/article/100101216",
+    "2bdb1ee8c331069b": "https://m.dongqiudi.com/es/article/100101167",
+    "f355f0bf3a1d6b99": "https://www.ellitoral.com/deportes/manchestercity-premierleague-fairplayfinanciero-sanciones-descenso-quitadepuntos-dsports-mercadodepases-championsleague_0_ep3ll16hyT.html",
+    "42b7d871dcc79395": "https://www.beinsports.com/es-us/football/caf-liga-de-campeones/articles-video/es-tunis-vs-atl%C3%A9tico-petr%C3%B3leos-resumen-y-goles-caf-champions-league-2026-12-18",
+    "73050490dc61b509": "https://m.dongqiudi.com/es/matches/2026-12-16"
   },
   "intentos_resolucion_google": {
     "bf67a4bcaaba59f6": "2026-12-20T00:02:17.917900+00:00"
   },
   "noticias": [
+    {
+      "titulo": "San Lorenzo: más de tres horas de reunión de CD, la oposición rechazó un cogobierno y crece la incertidumbre",
+      "medio": "Olé",
+      "enlace": "https://www.ole.com.ar/futbol-primera/sanlorenzo-comisiondirectiva-avlaplata-marceloculotta-ciclon_0_0m2wODtvqJ.html",
+      "fecha": "2026-12-23T00:23:09+00:00",
+      "competicion": "argentina",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.ole.com.ar/images/2026/12/23/SWqNgnEIs_1200x630__1.jpg",
+      "resumen_propio": "La Comisión Directiva de San Lorenzo ofreció cargos a la oposición para formar un gobierno de unidad, pero los dirigentes de la oposición rechazaron la propuesta, lo que ha aumentado la incertidumbre en el club."
+    },
+    {
+      "titulo": "Dybala llegó al país y le preguntaron por Boca: \"Con Paredes hablamos de muchas cosas...\"",
+      "medio": "Olé",
+      "enlace": "https://www.ole.com.ar/boca-juniors/dybala-pais-preguntaron-boca-paredes-hablamos-muchas-cosas_0_WNiwVaj3wJ.html",
+      "fecha": "2026-12-23T00:16:41+00:00",
+      "competicion": "argentina",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.ole.com.ar/images/2026/11/15/5xcya2I3i_1200x630__1.jpg",
+      "resumen_propio": "Dybala aseguró en el aeropuerto que su amistad con Paredes no implica nada y que, por respeto a su club, solo hablará de la Roma."
+    },
+    {
+      "titulo": "A Coruña abre sus puertas a LALIGA EXPERIENCE en la visita del Real Madrid a Riazor",
+      "medio": "LALIGA",
+      "enlace": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOSnhtSm5YcjZMM3hHUXhTOVY4SVV0cTJ5dWRHZDFuM0dYeEtxbWMtdFhKZmUySWxienoxeDIzZzZsU1NmZThvdWtGVWhJZWxfVmVnNUpGZGpIWjdpMmo2VnA5SW9QcjJRY04tQ01LZnVmM2FkVEV5Q2tPdWE3RWcycms4dW1IczR3SWZySXQzUUxmdE9SSDVWd05EU3YwWmh2Z2VkNjMxZzVOWFJDSkNRRUh3b2ZXdw?oc=5",
+      "fecha": "2026-12-23T00:11:40+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "enlace_indirecto"
+    },
+    {
+      "titulo": "Video: el impactante accidente de tráfico que sufrió el DT de Mirassol en Brasil",
+      "medio": "Olé",
+      "enlace": "https://www.ole.com.ar/futbol-internacional/video-imactante-choque-accidente-trafico-mozart-dt-mirassol-paso-imagen_0_VBP1PFGHEf.html",
+      "fecha": "2026-12-23T00:10:13+00:00",
+      "competicion": "internacional",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.ole.com.ar/images/2026/12/22/KXZdYBjlb_1200x630__1.jpg",
+      "resumen_propio": "El entrenador portugués Mozart sufrió un accidente de tráfico en Brasil este martes, aunque no resultó herido. El choque, que tuvo lugar en la ruta BR 277, destruyó su camioneta."
+    },
+    {
+      "titulo": "San Lorenzo recibió una nueva inhibición por la deuda con el Torito Rodríguez",
+      "medio": "Olé",
+      "enlace": "https://www.ole.com.ar/futbol-primera/sanlorenzo-fifa-diegorodriguez-inhibicion-ciclon_0_rhZKzEI8H2.html",
+      "fecha": "2026-12-22T23:59:58+00:00",
+      "competicion": "argentina",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.ole.com.ar/images/2020/10/03/1zqBItuGb_1200x630__1.jpg",
+      "resumen_propio": "La FIFA sancionó a San Lorenzo con una nueva inhibición por la deuda impaga con Diego Rodríguez, que asciende a cerca de un millón de dólares, según confirmó el portal de la institución. La dirigencia azulgrana anunció su intención de apelar a la medida, que se suma a otras sanciones anteriores por deudas con otros jugadores."
+    },
+    {
+      "titulo": "A Diego lo dejaron morir, lo mataron",
+      "medio": "Olé",
+      "enlace": "https://www.ole.com.ar/opinion/maradona-juicio-condena-sentencia-diego_0_504TkeYIRV.html",
+      "fecha": "2026-12-22T23:57:30+00:00",
+      "competicion": "argentina",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.ole.com.ar/images/2026/12/22/Fr_azhE84_1200x630__1.jpg"
+    },
     {
       "titulo": "NBA approves new franchise in Las Vegas",
       "medio": "BBC Sport · Baloncesto",
@@ -1173,7 +1238,7 @@
       "competicion": "laliga",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/12/10/j-BKdI4Xv_1200x630__1.jpg",
+      "imagen": "https://www.ole.com.ar/images/2026/12/23/GTjhy_r6S_1200x630__1.jpg",
       "resumen_propio": "La AFA anunció el sorteo del Apertura y Clausura de la Liga Profesional 2027, que comenzará el 24 de enero y finalizará el 12 de diciembre, con partidos los fines de semana y Boca y River en Bombonera."
     },
     {
@@ -1225,7 +1290,8 @@
       "competicion": "formula1",
       "deporte": "formula1",
       "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/12/22/crQxrnVZt_1200x630__1.jpg"
+      "imagen": "https://www.ole.com.ar/images/2026/12/22/crQxrnVZt_1200x630__1.jpg",
+      "resumen_propio": "Gladys, la dueña del kiosco, confesó a Olé que no reconoció a Franco Colapinto hasta que un vecino se lo indicó, aunque el piloto le ofreció voluntariamente tomarse una foto con ella."
     },
     {
       "titulo": "3-1: Zalazar vuelve a ser decisivo para el Sporting",
@@ -1272,15 +1338,6 @@
       "resumen_propio": "Diez años después de la tragedia aérea del Chapecoense, el club brasileño y el Atlético Nacional disputarán una final virtual de la Copa Sudamericana con inteligencia artificial para recaudar fondos para las víctimas. La simulación se emitirá en YouTube el 26 de enero."
     },
     {
-      "titulo": "Esta es la portada de SPORT de hoy, miércoles 23 de diciembre de 2026",
-      "medio": "SPORT",
-      "enlace": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNUDNKeVlPQS1kNmViVkRpYlgtWV83c3RwQWM5NU5FNlNmMC1vckNlYmRES1lOYXg1YVB4eG1GOVNvOTVnZ05LRTViZlo5TVA0bmxqTVNzcTJ2WVlFbUthM1pQblFCNjZGYnpTX25IR3h5cXU0eVYwNnpJOXEtWDU4N2hDbWE5QlVNSHdMdVpkZ1HSAZABQVVfeXFMTVVwSjJzOEdKY0xKRXdvVVdOSmRVTkNjWEFpMGhoZFhrVm5BbGR4N0VCMDRtZ1hnQmZId245aVpjR2o5VEk5WDk2NU1vOTAxSXluRmRMdThoUy03a3BBN05FMHpBUkc0QmVaUjAzcnp6Q2dhUTF3YVdvdGo1ZnB0T0FvQTF5VlJGRHJ6UEJFNmZt?oc=5",
-      "fecha": "2026-12-22T23:11:35+00:00",
-      "competicion": "general",
-      "deporte": "futbol",
-      "tipo_contenido": "enlace_indirecto"
-    },
-    {
       "titulo": "Nedovic: \"Tengo dos o tres años más de buen baloncesto en mis piernas\"",
       "medio": "MARCA",
       "enlace": "https://www.marca.com/baloncesto/acb/2026/12/23/nedovic-dos-tres-anos-buen-baloncesto-mis-piernas.html",
@@ -1290,17 +1347,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/23/6b2b02cae9a94.jpeg",
       "resumen_propio": "El escolta serbio Nemanja Nedovic, de 35 años, firma por el Unicaja y asegura que su objetivo es recuperar el ritmo sin plazos fijos, aunque cree que le quedan \"dos o tres años más de buen baloncesto\" en sus piernas."
-    },
-    {
-      "titulo": "El Toto Berizzo ya tiene a su primer refuerzo en Newell's",
-      "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/newells-old-boys/toto-berizzo-primer-refuerzo-newells-faravelli-lorenzo-mercado-pases_0_lZijiw6Tw6.html",
-      "fecha": "2026-12-22T23:01:40+00:00",
-      "competicion": "fichajes",
-      "deporte": "futbol",
-      "tipo_contenido": "mercado_fichajes",
-      "imagen": "https://www.ole.com.ar/images/2026/12/22/tZlz7MP0a_1200x630__1.jpg",
-      "resumen_propio": "Newell's ha oficializado a Lorenzo Faravelli como primer refuerzo de Eduardo Berizzo, un mediocampista de 33 años que regresa al club donde se formó y es hincha."
     },
     {
       "titulo": "Pedro Martínez, sobre la expulsión de Campazzo: \"Los árbitros fueron al 'instant replay' y señalaron técnica. No hay nada que…",
@@ -1321,7 +1367,8 @@
       "competicion": "euroliga",
       "deporte": "baloncesto",
       "tipo_contenido": "noticia",
-      "imagen": "https://img.asmedia.epimg.net/resizer/v2/DTF72BFE2JNYBJJUKDYYG6QVKU.jpg?auth=44c48dc4d7343057b67923c44edd663cd9a735b96ba17415ecc0fb96013ff12b&width=1472&height=828&smart=true"
+      "imagen": "https://img.asmedia.epimg.net/resizer/v2/DTF72BFE2JNYBJJUKDYYG6QVKU.jpg?auth=44c48dc4d7343057b67923c44edd663cd9a735b96ba17415ecc0fb96013ff12b&width=1472&height=828&smart=true",
+      "resumen_propio": "El entrenador del Real Madrid, Pedro Martínez, descarta usar la expulsión de Campazzo como excusa para la derrota en Bolonia y destaca el buen juego de Procida."
     },
     {
       "titulo": "Laporta estuvo con Joan Garcia en el hospital",
@@ -1335,28 +1382,6 @@
       "resumen_propio": "El presidente del Barça, Joan Laporta, visitó al guardameta Joan García en el hospital para interesarse por su salud tras fracturarse la nariz en un choque con Pau Cubarsí."
     },
     {
-      "titulo": "El insólito encuentro entre Palermo y Milei: el presidente le cantó \"vos nos diste los goles\" y se abrazaron en una esquina",
-      "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/informacion-general/video-martin-palermo-javier-milei-abrazo-viral_0_30A8exMRvw.html",
-      "fecha": "2026-12-22T22:52:46+00:00",
-      "competicion": "argentina",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/12/22/GYY2DFoUX_1200x630__1.jpg",
-      "resumen_propio": "El presidente Javier Milei detuvo su vehículo para saludar a Martín Palermo en la calle y le cantó \"vos nos diste los goles\" tras el adiós a Carlos Tevez en La Bombonera."
-    },
-    {
-      "titulo": "Campeones del mundo, cracks argentinos y más: todas las figuras que se retiraron en 2026",
-      "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/futbol-internacional/campeones-mundo-cracks-argentinos-jugadores-figuras-retiraron-ano-2026_0_2X4GufzihW.html",
-      "fecha": "2026-12-22T22:48:45+00:00",
-      "competicion": "internacional",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/12/22/kOyB_1wbt_1200x630__1.jpg",
-      "resumen_propio": "El brasileño naturalizado español Mario Yepes, el arquero argentino Germán Lux y el delantero alemán Miroslav Klose cerraron su carrera profesional en 2026."
-    },
-    {
       "titulo": "Walter Tavares se convierte en el extranjero con más partidos en el Real Madrid",
       "medio": "Mundo Deportivo",
       "enlace": "https://www.mundodeportivo.com/baloncesto/euroliga/20261222/1004266174/walter-tavares-convierte-extranjero-partidos-real-madrid.html",
@@ -1368,28 +1393,6 @@
       "resumen_propio": "El pívot Walter Tavares superó a Jaycee Carroll y se convirtió en el extranjero con más partidos en la historia del Real Madrid tras disputar su 710 con el conjunto blanco en la derrota ante la Virtus Bolonia."
     },
     {
-      "titulo": "Se queda sin manos: Gimnasia de Mendoza pierde a sus dos arqueros",
-      "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/gimnasia-de-mendoza/gimnasiademendoza-cesarrigamonti-primeradivision-lobo-lautaropetruchi-tomasgimenez-colon-mercado-pases_0_E2034QJsdF.html",
-      "fecha": "2026-12-22T22:31:43+00:00",
-      "competicion": "fichajes",
-      "deporte": "futbol",
-      "tipo_contenido": "mercado_fichajes",
-      "imagen": "https://www.ole.com.ar/images/2026/02/10/O00G-Rwd2_1200x630__1.jpg",
-      "resumen_propio": "El Lobo perderá a sus dos guardametas, César Rigamonti y Lautaro Petruchi, por lo que deberá buscar nuevos arqueros para la temporada 2027."
-    },
-    {
-      "titulo": "Sarmiento puso primera en el mercado y presentó dos refuerzos",
-      "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/sarmiento-junin/sarmiento-facundosava-mauroluque-tomasfernandez-aldosivi-leonesfc-refuerzos-mercado-pases_0_3xpi1R9DJZ.html",
-      "fecha": "2026-12-22T22:29:17+00:00",
-      "competicion": "fichajes",
-      "deporte": "futbol",
-      "tipo_contenido": "mercado_fichajes",
-      "imagen": "https://www.ole.com.ar/images/2026/12/22/TqtyHEH4T_1200x630__1.jpg",
-      "resumen_propio": "Sarmiento ha presentado a Mauro Luque y Tomás Fernández como sus primeros refuerzos del mercado, firmando ambos por un año con el club."
-    },
-    {
       "titulo": "113-105: El Real Madrid alarga su crisis como visitante ante una imparable Virtus Bolonia",
       "medio": "Mundo Deportivo",
       "enlace": "https://www.mundodeportivo.com/baloncesto/euroliga/20261222/1004266146/cronica-virtus-real-madrid.html",
@@ -1399,17 +1402,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2026/12/22/6b2af2f6b0739.r_d.485-386-12500.jpeg",
       "resumen_propio": "El Real Madrid pierde por 113-105 en la Euroliga ante la Virtus Bolonia, igualando a los italianos en la clasificación (10-9) y alargando su racha de cuatro derrotas consecutivas como visitante."
-    },
-    {
-      "titulo": "Sergio Scariolo (Hapoel) debuta con una sólida victoria ante Joan Peñarroya",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/baloncesto/euroliga/20261222/1004266172/sergio-scariolo-debuta-victoria-joan-penarroya.html",
-      "fecha": "2026-12-22T22:24:41+00:00",
-      "competicion": "euroliga",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2026/12/22/6b2af872e351b.r_d.474-500-12539.jpeg",
-      "resumen_propio": "El exseleccionador español Sergio Scariolo estrenó su etapa en el Hapoel Tel Aviv con una victoria por 101-90 en la Euroliga ante el Partizan de Belgrado."
     },
     {
       "titulo": "NBA owners unanimously approve Las Vegas expansion team",
@@ -1516,6 +1508,16 @@
       "resumen_propio": "El Real Madrid encajó 113 puntos frente a la Virtus de Bolonia, su peor marca de la temporada, en una nueva derrota consecutiva a domicilio."
     },
     {
+      "titulo": "El 1x1 del Barça ante el ASVEL",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/baloncesto/euroliga/20261222/1004266153/1x1-barca-asvel.html",
+      "fecha": "2026-12-22T21:54:07+00:00",
+      "competicion": "euroliga",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2026/12/22/6b2ae6cb3d842.r_d.1024-683-5859.jpeg"
+    },
+    {
       "titulo": "85-93: Dainja sacude la crisis del Barça",
       "medio": "Mundo Deportivo",
       "enlace": "https://www.mundodeportivo.com/baloncesto/euroliga/20261222/1004266143/dainja-mills-sacude-crisis-barca-euroliga.html",
@@ -1538,25 +1540,13 @@
       "resumen_propio": "El Barça venció al Noia (1-3) con goles de Antonio y Mouhoudine, acercándose al segundo puesto de la clasificación."
     },
     {
-      "titulo": "El 1x1 del Barça ante el ASVEL",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/baloncesto/euroliga/20261222/1004266153/1x1-barca-asvel.html",
-      "fecha": "2026-12-22T21:28:22+00:00",
-      "competicion": "euroliga",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2026/12/22/6b2ae6cb3d842.r_d.1024-683-5859.jpeg"
-    },
-    {
-      "titulo": "Dainja y Ubal rescatan al Barcelona y frenan la caída europea",
-      "medio": "MARCA",
-      "enlace": "https://www.marca.com/baloncesto/euroliga/2026/12/22/dainja-ubal-rescatan-barcelona-frenan-caida-europea.html",
-      "fecha": "2026-12-22T21:26:18+00:00",
-      "competicion": "euroliga",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/22/6b2ae578785b9.jpeg",
-      "resumen_propio": "Dain Dainja y Agustín Ubal, con 18 y 12 puntos respectivamente, lideraron la remontada del Barcelona para frenar su racha de siete derrotas consecutivas en la Euroliga tras vencer a ASVEL por 93-85."
+      "titulo": "Barcelona vs Real Sociedad: horario y dónde ver hoy por TV y online el partido de LaLiga 2026/27",
+      "medio": "DAZN",
+      "enlace": "https://www.dazn.com/es-ES/news/futbol/barcelona-vs-real-sociedad-horario-donde-ver-hoy-tv-online-partido-laliga-2026-2027/1uuhgd3km536x1kbq2sqtc1w0v",
+      "fecha": "2026-12-22T21:27:04+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia"
     },
     {
       "titulo": "Ángel Torres da pistas sobre los posibles nuevos refuerzos del Getafe",
@@ -1569,15 +1559,6 @@
       "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/10/23/6adb352d90790.jpeg"
     },
     {
-      "titulo": "Barcelona vs Real Sociedad: horario y dónde ver hoy por TV y online el partido de LaLiga 2026/27",
-      "medio": "DAZN",
-      "enlace": "https://www.dazn.com/es-ES/news/futbol/barcelona-vs-real-sociedad-horario-donde-ver-hoy-tv-online-partido-laliga-2026-2027/1uuhgd3km536x1kbq2sqtc1w0v",
-      "fecha": "2026-12-22T20:19:12+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia"
-    },
-    {
       "titulo": "Nkunku renace en Leipzig y el Milan se frota las manos",
       "medio": "Mundo Deportivo",
       "enlace": "https://www.mundodeportivo.com/futbol/fichajes/20261222/1004266133/nkunku.html",
@@ -1585,17 +1566,8 @@
       "competicion": "fichajes",
       "deporte": "futbol",
       "tipo_contenido": "mercado_fichajes",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/22/6b2ad60210a37.jpeg"
-    },
-    {
-      "titulo": "El Predictor Opta de la Bundesliga: ¿qué opciones tiene el Bayern?",
-      "medio": "OneFootball",
-      "enlace": "https://onefootball.com/es/noticias/el-predictor-opta-de-la-bundesliga-que-opciones-tiene-el-bayern-44010458",
-      "fecha": "2026-12-22T19:59:06+00:00",
-      "competicion": "bundesliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://photobooth-api.onefootball.com/api/screenshot/%2Fv2%2Fphotobooth%2Fcms%2Fes%2F44010458%3Fdate=2026-12-22"
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/22/6b2ad60210a37.jpeg",
+      "resumen_propio": "El delantero francés Christopher Nkunku ha recuperado su mejor nivel en el RB Leipzig, marcando un doblete que provocó la caída del Borussia Dortmund del liderato, según declaró su director deportivo, Marcel Schäfer."
     },
     {
       "titulo": "La justicia dicta que solo AFE negocie el convenio masculino con LaLiga",
@@ -1607,6 +1579,16 @@
       "tipo_contenido": "noticia",
       "imagen": "https://img.asmedia.epimg.net/resizer/v2/F75R7TDVZ5KQVNS726EPRIKIV4.jpg?auth=0b89f5dc0a653b6d367cbe2ca14d8a51c3f03af52c79eb75218c23c1559842b2",
       "resumen_propio": "La Audiencia Nacional ha dictado que AFE sea el único sindicato válido para negociar con LaLiga el nuevo convenio, decisión a la que se opone Futbolistas ON, que ha anunciado que recurrirá el fallo."
+    },
+    {
+      "titulo": "El Predictor Opta de la Bundesliga: ¿qué opciones tiene el Bayern?",
+      "medio": "OneFootball",
+      "enlace": "https://onefootball.com/en/video/el-predictor-opta-de-la-bundesliga-que-opciones-tiene-el-bayern-3NqKaXW3jllqCpvUHJfDOxcHcIQ",
+      "fecha": "2026-12-22T19:53:10+00:00",
+      "competicion": "bundesliga",
+      "deporte": "futbol",
+      "tipo_contenido": "video",
+      "imagen": "https://image-service.onefootball.com/transform?w=840&h=472&dpr=2&image=https://cdn.jwplayer.com/v2/media/dY3iGzSa/poster.jpg?width=720"
     },
     {
       "titulo": "La increíble transformación del Parque de los Príncipes durante la Navidad",
@@ -1663,16 +1645,6 @@
       "resumen_propio": "El FC Barcelona se proclama campeón de invierno por 15ª vez, aventajando al Real Madrid por ocho puntos, y en el siglo XXI lo ha logrado en 14 ocasiones, convirtiéndose en el equipo que más veces lo ha conseguido."
     },
     {
-      "titulo": "Sale a la luz cómo vivió Márquez los pitos en el Camp Nou",
-      "medio": "AS",
-      "enlace": "https://as.com/futbol/videos/sale-a-la-luz-como-vivio-marquez-los-pitos-en-el-camp-nou-f202612-v/",
-      "fecha": "2026-12-22T19:27:29+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "video",
-      "imagen": "https://vdmedia.as.com/mcv/diarioas/multimedia/20261222/1252380_192406_still.0000001.jpg"
-    },
-    {
       "titulo": "Vinicius: “No van a conseguir hundirme, voy a seguir jugando y bailando”",
       "medio": "AS",
       "enlace": "https://as.com/futbol/primera/vinicius-no-van-a-conseguir-hundirme-voy-a-seguir-jugando-y-bailando-f202612-n/",
@@ -1695,7 +1667,7 @@
       "resumen_propio": "Vinicius asegura que, al jugar en el Real Madrid, los aficionados del Barcelona y el Atlético no le querrán, aunque fuera del campo serían amigos."
     },
     {
-      "titulo": "Vinicius: \"Tengo que pelearme con mis rivales y decirle a la afición que se calle, así es como juego\"",
+      "titulo": "\"Tengo que pelearme con mis rivales y decirle a la afición que se calle, así es como juego\"",
       "medio": "Mundo Deportivo",
       "enlace": "https://www.mundodeportivo.com/futbol/real-madrid/20261222/1004266130/vinicius-pelearme-mis-rivales-decirle-aficion-calle-asi-juego.html",
       "fecha": "2026-12-22T19:09:49+00:00",
@@ -1793,6 +1765,17 @@
       "resumen_propio": "Valencia Basket cierra la primera vuelta de la Euroliga en Kaunas con la duda de su base TJ Shorts, lesionado en el tobillo izquierdo. El conjunto taronja llega cuarto y busca igualar su mejor primera vuelta, mientras que el Zalgiris Kaunas, dirigido interinamente por Mantas Sernius, busca cortar dos derrotas consecutivas."
     },
     {
+      "titulo": "Dalma Maradona: \"Esta condena le deja descansar en paz\"",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/internacional/20261222/1004266116/dalma-maradona-condena-le-deja-descansar-paz.html",
+      "fecha": "2026-12-22T18:28:08+00:00",
+      "competicion": "internacional",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/22/6b2ac0a921718.jpeg",
+      "resumen_propio": "Dalma Maradona afirmó que la condena a los médicos permite a su padre \"descansar en paz\" y expresó su alivio junto a su hermana Gianinna, aunque ambas advirtieron que continuarán reclamando justicia."
+    },
+    {
       "titulo": "Otro hito de Vicente Moreno en Qatar",
       "medio": "AS",
       "enlace": "https://as.com/futbol/internacional/otro-hito-de-vicente-moreno-en-qatar-f202612-n/",
@@ -1834,6 +1817,17 @@
       "tipo_contenido": "noticia",
       "imagen": "https://img.asmedia.epimg.net/resizer/v2/VCINJDDILJNOTLLMPPHYDALAQY.jpg?auth=bf6c5f46869e4b7ba3eb82bac2bb60cc3170594b598708f48c0e47f61e9d4339",
       "resumen_propio": "El Manchester United sondeó a Militao, pero el Madrid no aceptará ofertas debido a la baja de larga duración de Asencio."
+    },
+    {
+      "titulo": "Preguntas y respuestas sobre la condena del Supremo a Luis Rubiales",
+      "medio": "AS",
+      "enlace": "https://as.com/futbol/preguntas-y-respuestas-sobre-la-condena-del-supremo-a-luis-rubiales-f202612-n/",
+      "fecha": "2026-12-22T17:33:07+00:00",
+      "competicion": "general",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://img.asmedia.epimg.net/resizer/v2/GGH2HB5B2RJDAO3SBTVLPDX7SU.JPG?auth=f8618cd01393f788bb3bbffbd932b56699a5cd3164d24a43b86c9625d6967b2f",
+      "resumen_propio": "El Tribunal Supremo ha confirmado la condena a Luis Rubiales por agresión sexual tras desestimar su recurso, lo que abre interrogantes sobre su futuro en la RFEF. Rubiales podría presentar un recurso de amparo y fuentes cercanas han sondeado una moción de censura contra el actual presidente."
     },
     {
       "titulo": "El césped de Vallecas, protegido",
@@ -2040,7 +2034,8 @@
       "fecha": "2026-12-22T08:55:27+00:00",
       "competicion": "bundesliga",
       "deporte": "futbol",
-      "tipo_contenido": "noticia"
+      "tipo_contenido": "noticia",
+      "imagen": "https://assets.eurosport.io/web/img/og/eurosport.jpg"
     },
     {
       "titulo": "El Cádiz, en situación crítica",
@@ -2161,6 +2156,17 @@
       "resumen_propio": "Nike ha puesto fin a su relación comercial con Kevin Durant tras su inversión en la Futures Basketball League, una competición que compite con la EYBL de la marca. El jugador ha declarado que se siente \"sorprendido y entristecido\" por la decisión de la multinacional."
     },
     {
+      "titulo": "NBA Europa ultima los equipos que anunciará: Real Madrid, Zalgiris, Panathinaikos, PSG, Bayern, Milán...",
+      "medio": "MARCA",
+      "enlace": "https://www.marca.com/baloncesto/nba/2026/12/22/catarata-anuncios-nba-europa-madrid-zalgiris-psg-bayern-milan-asvel-panathinaikos-estambul-inglaterra-meritocracia-deportiva.html",
+      "fecha": "2026-12-22T03:32:37+00:00",
+      "competicion": "nba",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "resumen_propio": "Basketnews adelanta que Real Madrid y Zalgiris podrían ser los primeros equipos anunciados en enero. La NBA y FIBA planean lanzar la nueva competición en octubre de 2027, con 12 ciudades fijas y 4 plazas abiertas.",
+      "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/22/6b29f17e53a8e.jpeg"
+    },
+    {
       "titulo": "Manchester City podría descender y jugar competiciones europeas: qué dice el reglamento",
       "medio": "El Litoral",
       "enlace": "https://www.ellitoral.com/deportes/manchestercity-premierleague-descenso-uefa-apelacion-facup-championsleague-pepguardiola-irregularidadesfinancieras-europaleague-copadelaligainglesa_0_BYqU8RndiW.html",
@@ -2168,7 +2174,8 @@
       "competicion": "champions",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "imagen": "https://www.ellitoral.com/images/2026/12/19/Yp6nWXY4M_1300x655__1.jpg"
+      "imagen": "https://www.ellitoral.com/images/2026/12/19/Yp6nWXY4M_1300x655__1.jpg",
+      "resumen_propio": "El Manchester City podría disputar competiciones europeas incluso si pierde categoría, ya que las normas de la UEFA no prevén una exclusión automática, según informa la BBC. El club, que enfrenta un proceso disciplinario por irregularidades financieras y apela la decisión, podría acceder a la Europa League o la Conference League ganando la FA Cup o la Copa de la Liga, respectivamente."
     },
     {
       "titulo": "El Bayern Múnich todavía no descarta el regreso de Robert Lewandowski",
@@ -2209,7 +2216,8 @@
       "competicion": "bundesliga",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "imagen": "https://livesport-ott-images.ssl.cdn.cra.cz/r1200xfq60/df5c45f6-7dbb-4a10-a502-72754384e87c.jpeg"
+      "imagen": "https://livesport-ott-images.ssl.cdn.cra.cz/r1200xfq60/df5c45f6-7dbb-4a10-a502-72754384e87c.jpeg",
+      "resumen_propio": "El segundo entrenador del Bayer Leverkusen, Pol Garcia, asegura que no tuvo ninguna duda en seguir a Carles Martínez Novell a Alemania, donde el equipo lidera la Bundesliga."
     }
   ]
 }
