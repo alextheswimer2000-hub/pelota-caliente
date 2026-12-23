@@ -1590,8 +1590,7 @@ async function renderLiveMatch(){
  $("workspaceContent").innerHTML=broadcast+liveMatchInsights+reportMarkup+
   (decision||'<div class="match-live-status"><span class="live-pulse"></span><b>EN DIRECTO</b><span>Simulación automática · minuto a minuto</span><em>90 MIN</em></div>')+
   '<div class="panel"><div class="panel-head"><h2>CRÓNICA DEL PARTIDO</h2><span class="panel-kicker">DIRECTO · MOTOR PC MATCH 2.0</span></div><div class="match-feed">'+(eventMarkup||'<div class="empty">El partido está a punto de comenzar.</div>')+'</div></div>'+
-  (!m.finished?subPanel:"")+
-  (!m.finished?'<div class="panel"><div class="panel-head"><h2>CRÓNICA DEL PARTIDO</h2><span class="panel-kicker">DIRECTO · MOTOR PC MATCH 2.0</span></div><div class="match-feed">'+(eventMarkup||'<div class="empty">El partido está a punto de comenzar.</div>')+'</div></div>':"")+(!m.finished?subPanel:"");
+  (!m.finished?subPanel:"");
  if(m.pending)$("workspaceContent").querySelectorAll("[data-match-choice]").forEach(b=>b.addEventListener("click",()=>chooseMatchDecision(b.dataset.matchChoice)));
  $("workspaceContent").querySelectorAll("[data-sub-out]").forEach(b=>b.addEventListener("click",()=>selectSubstitutionOut(b.dataset.subOut)));
  $("workspaceContent").querySelectorAll("[data-sub-in]").forEach(b=>b.addEventListener("click",()=>completeSubstitution(b.dataset.subIn)));
