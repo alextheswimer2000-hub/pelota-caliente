@@ -968,7 +968,7 @@ async function renderWorkspaceTab(tab){
    pcHero.before(tasks);
    tasks.addEventListener("click",e=>{const b=e.target.closest("[data-pc-task]");if(b)renderWorkspaceTab(b.dataset.pcTask);});
   }
-  const pcSortedXI=[...players].sort((a,b)=>(Number(b.current_overall)||0)-(Number(a.current_overall)||0));
+  const pcSortedXI=players.filter(p=>!isPlayerInjured(p)).sort((a,b)=>(Number(b.current_overall)||0)-(Number(a.current_overall)||0));
   const pcPlanner=c.save.settings?.squad_planner||null;
   const pcFormation=pcPlanner?.formation||"4-3-3";
   const pcFormationSlots=FORMATION_SLOTS[pcFormation]||FORMATION_SLOTS["4-3-3"];
@@ -979,7 +979,7 @@ async function renderWorkspaceTab(tab){
    const slots=pcFormationSlots.map((position,index)=>({position,index})).filter(slot=>plannerPositionGroup(slot.position)===group);
    return slots.map(({index})=>{
     const saved=pcSavedSlots.find((slot,slotIndex)=>Number(slot.slot??slotIndex)===index);
-    const player=saved?.player_id?players.find(p=>String(p.id)===String(saved.player_id)):null;
+    const player=saved?.player_id?players.find(p=>String(p.id)===String(saved.player_id)&&!isPlayerInjured(p)):null;
     if(!player||pcUsedXI.has(String(player.id)))return null;
     pcUsedXI.add(String(player.id));return player;
    }).filter(Boolean);
