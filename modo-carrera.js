@@ -1491,13 +1491,21 @@ async function simulateNextMatch(restoreSnapshot=null){
   liveMatch.decisions=Array.isArray(snap.decisions)?snap.decisions:[];
   liveMatch.momentum=Number(snap.momentum)||0;
   for(const club of [home,away]){
-   const ids=(snap.rosterIds?.[club.id]||[]).map(String);
+   const ids=Array.isArray(snap.rosterIds?.[club.id])?snap.rosterIds[club.id].map(String):[];
    const squadById=new Map((squadsByClub.get(club.id)||[]).map(x=>[String(x.id),x]));
-   const restored=ids.map(id=>squadById.get(id)).filter(Boolean);
-   if(restored.length>=7)rostersByClub.set(club.id,restored.slice(0,11));
+   const restored=[...new Set(ids)].map(id=>squadById.get(id)).filter(player=>player&&String(player.club_id)===String(club.id));
+   // Solo se restaura una alineación completa y sin duplicados. Si la foto está
+   // incompleta o alterada, se conserva el once válido calculado al iniciar.
+   if(ids.length===11&&restored.length===11)rostersByClub.set(club.id,restored);
   }
-  for(const [id,value] of (snap.stamina||[]))if(liveMatch.staminaByPlayer.has(String(id)))liveMatch.staminaByPlayer.set(String(id),Number(value));
-  for(const [id,value] of (snap.playerMinutes||[]))liveMatch.playerMinutes.set(String(id),Number(value)||0);
+  for(const [id,value] of (snap.stamina||[])){
+   const key=String(id),number=Number(value);
+   if(liveMatch.staminaByPlayer.has(key)&&Number.isFinite(number))liveMatch.staminaByPlayer.set(key,Math.max(0,Math.min(100,number)));
+  }
+  for(const [id,value] of (snap.playerMinutes||[])){
+   const key=String(id),number=Number(value);
+   if(liveMatch.playerMinutes.has(key)&&Number.isFinite(number))liveMatch.playerMinutes.set(key,Math.max(0,Math.min(90,number)));
+  }
   if(snap.pendingDecision)liveMatch.pending=decisionFor(45);
   addMatchEvent("chance",liveMatch.minute,null,"▶️ Partido restaurado en el minuto "+liveMatch.minute+". Se reanuda donde lo dejaste.");
  }else{
@@ -1531,8 +1539,8 @@ async function completeSubstitution(playerId){
  const m=liveMatch;if(!m||m.finished||m.pending||!m.selectedSubOut||m.substitutions.length>=5)return;
  const roster=m.rostersByClub.get(m.userClub.id)||[],squad=m.squadsByClub.get(m.userClub.id)||[];
  const outgoing=roster.find(p=>String(p.id)===String(m.selectedSubOut));
- const incoming=squad.find(p=>String(p.id)===String(playerId));
- if(!outgoing||!incoming||isPlayerInjured(incoming)||roster.some(p=>String(p.id)===String(playerId)))return;
+ const incoming=squad.find(p=>String(p.id)===String(playerId)&&String(p.club_id)===String(m.userClub.id));
+ if(!outgoing||String(outgoing.club_id)!==String(m.userClub.id)||!incoming||isPlayerInjured(incoming)||roster.some(p=>String(p.id)===String(playerId)))return;
  const index=roster.findIndex(p=>String(p.id)===String(m.selectedSubOut));
  roster[index]=incoming;
  m.playerMinutes.set(String(incoming.id),Number(m.playerMinutes.get(String(incoming.id))||0));
