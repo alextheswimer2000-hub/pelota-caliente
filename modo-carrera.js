@@ -1779,7 +1779,7 @@ async function simulateOtherMatchesInRound(userFixture,updateClub){
    fixture.match_state=matchState;
   }
   const goalsByClub=new Map(),goalsByPlayer=new Map(),assistsByPlayer=new Map(),yellowsByPlayer=new Map();
-  for(const event of matchState.events){if(event.type==="goal"){goalsByClub.set(event.club_id,(goalsByClub.get(event.club_id)||0)+1);if(event.player_id)goalsByPlayer.set(event.player_id,(goalsByPlayer.get(event.player_id)||0)+1);if(event.secondary_player_id)assistsByPlayer.set(event.secondary_player_id,(assistsByPlayer.get(event.secondary_player_id)||0)+1);}else if(event.type==="yellow_card"&&event.player_id)yellowsByPlayer.set(event.player_id,(yellowsByPlayer.get(event.player_id)||0)+1);}
+  for(const event of matchState.events){if(event.type==="goal"){goalsByClub.set(String(event.club_id),(goalsByClub.get(String(event.club_id))||0)+1);if(event.player_id)goalsByPlayer.set(String(event.player_id),(goalsByPlayer.get(String(event.player_id))||0)+1);if(event.secondary_player_id)assistsByPlayer.set(String(event.secondary_player_id),(assistsByPlayer.get(String(event.secondary_player_id))||0)+1);}else if(event.type==="yellow_card"&&event.player_id)yellowsByPlayer.set(String(event.player_id),(yellowsByPlayer.get(String(event.player_id))||0)+1);}
   const hg=goalsByClub.get(home.id)||0,ag=goalsByClub.get(away.id)||0;
   for(const [club,opponent,scored,conceded] of [[home,away,hg,ag],[away,home,ag,hg]]){
    const roster=getRoundRoster(club.id);
@@ -1789,9 +1789,9 @@ async function simulateOtherMatchesInRound(userFixture,updateClub){
      if(applied.includes(fixture.id))return;
      const seasonStats=[...(development.careerStats||[])],index=seasonStats.findIndex(row=>row.season===seasonKey);
      const previous=index>=0?seasonStats[index]:{season:seasonKey,appearances:0,minutes:0,goals:0,assists:0,yellow_cards:0,average_rating:0};
-     const goals=goalsByPlayer.get(player.id)||0;
-     const assists=assistsByPlayer.get(player.id)||0;
-     const yellows=yellowsByPlayer.get(player.id)||0;
+     const goals=goalsByPlayer.get(String(player.id))||0;
+     const assists=assistsByPlayer.get(String(player.id))||0;
+     const yellows=yellowsByPlayer.get(String(player.id))||0;
      const won=scored>conceded,drawn=scored===conceded,rating=Math.max(4,Math.min(10,6+(won?.3:drawn?.1:-.3)+goals*1.1+assists*.55));
      const appearances=Number(previous.appearances||0)+1;
      const nextStats={season:seasonKey,appearances,minutes:Number(previous.minutes||0)+90,goals:Number(previous.goals||0)+goals,assists:Number(previous.assists||0)+assists,yellow_cards:Number(previous.yellow_cards||0)+yellows,average_rating:Number((((Number(previous.average_rating||0)*Number(previous.appearances||0))+rating)/appearances).toFixed(2))};
@@ -1801,7 +1801,7 @@ async function simulateOtherMatchesInRound(userFixture,updateClub){
      const {error:playerError}=await db.from("career_save_players").update({development}).eq("id",player.id).eq("save_id",currentCareer.save.id);
      if(playerError){
       const {data:latest}=await db.from("career_save_players").select("development").eq("id",player.id).eq("save_id",currentCareer.save.id).maybeSingle();
-      if(!latest?.development?.careerMatchIds?.includes(fixture.id))throw new Error("No se pudieron guardar las estadísticas de "+player.player_name+": "+playerFailure.message);
+      if(!latest?.development?.careerMatchIds?.includes(fixture.id))throw new Error("No se pudieron guardar las estadísticas de "+player.player_name+": "+playerError.message);
       player.development=latest.development;
      }else player.development=development;
     }));
