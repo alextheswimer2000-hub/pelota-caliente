@@ -1235,3 +1235,26 @@ body.career-game-active #careerClubHeader{padding-left:max(8px,env(safe-area-ins
  body.career-game-active #workspaceContent .squad-card-actions .btn,
  body.career-game-active #workspaceContent .workspace-actions .btn{min-height:40px}
 }
+
+
+/* Resumen SM27 en móviles estrechos: una sola columna y once sin compresión lateral. */
+@media (orientation:landscape) and (max-width:700px){
+ body.career-game-active #workspaceContent[data-tab="overview"]{grid-template-columns:minmax(0,1fr)!important;gap:9px}
+ body.career-game-active #workspaceContent[data-tab="overview"]>.pc-lineup-pitch-panel{grid-column:1!important;grid-row:auto!important;position:relative!important;top:auto!important;min-width:0}
+ body.career-game-active #workspaceContent[data-tab="overview"]>.pc-lineup-panel,
+ body.career-game-active #workspaceContent[data-tab="overview"]>.pc-board,
+ body.career-game-active #workspaceContent[data-tab="overview"]>.pc-foco,
+ body.career-game-active #workspaceContent[data-tab="overview"]>.pc-squad-status,
+ body.career-game-active #workspaceContent[data-tab="overview"]>.pc-alerts{grid-column:1!important;min-width:0}
+ body.career-game-active #workspaceContent .pc-lineup-head{align-items:flex-start;flex-wrap:wrap;gap:7px}
+ body.career-game-active #workspaceContent .pc-lineup-head h3{font-size:15px}
+ body.career-game-active #workspaceContent .pc-pitch-rows{gap:6px}
+ body.career-game-active #workspaceContent .pc-pitch-row{gap:5px;flex-wrap:nowrap}
+ body.career-game-active #workspaceContent .pc-pitch-row .pc-lineup-player{flex:1 1 0;min-width:0;max-width:none;gap:5px;padding:5px}
+ body.career-game-active #workspaceContent .pc-lineup-player img,
+ body.career-game-active #workspaceContent .pc-lineup-player .pc-face,
+ body.career-game-active #workspaceContent .pc-lineup-fallback{width:30px;height:36px;flex:0 0 30px}
+ body.career-game-active #workspaceContent .pc-lineup-player b{font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ body.career-game-active #workspaceContent .pc-lineup-player small{font-size:8px}
+ body.career-game-active #workspaceContent .pc-lineup-ovr{font-size:15px}
+}
