@@ -54,6 +54,7 @@ function populateCompetitions(){
  comp.value=[...comp.options].some(o=>o.value===previous)?previous:"all";
 }
 const done=m=>["FINISHED","AWARDED"].includes(m.estado);
+const unavailable=m=>["CANCELLED","POSTPONED","SUSPENDED"].includes(String(m.estado||"").toUpperCase());
 function dateOf(m){return m._calendarDate||(m._calendarDate=new Date(m.fecha))}
 function dayKey(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 const matchDayFmt=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Madrid",year:"numeric",month:"2-digit",day:"2-digit"});
@@ -97,7 +98,7 @@ async function loadFavoriteTeams(){
  }catch(error){console.warn("No se pudieron cargar los equipos favoritos del calendario",error);favoriteTeams=[]}
  finally{favoriteTeamsLoaded=true;favoriteTeamsLoading=false;renderFavoriteBox();if(calendarScope==="favorites")renderCalendarView()}
 }
-function filtered(dayKeyValue=null){const source=dayKeyValue?(calendarMatchesByDay.get(dayKeyValue)||[]):all;let rows=source.filter(m=>{const code=m.codigo_competicion;const countryOk=country.value==="all"||(country.value==="INT"?codes[code]==="INT":codes[code]===country.value);return countryOk&&(comp.value==="all"||code===comp.value)});if(calendarScope==="favorites")rows=rows.filter(m=>favoriteTeams.some(t=>matchesFavoriteClub(m.local,t)||matchesFavoriteClub(m.visitante,t)));if(filter==="scheduled")rows=rows.filter(m=>!done(m)&&!["CANCELLED"].includes(m.estado)&&dateOf(m).getTime()>Date.now()-3*3600*1000);if(filter==="finished")rows=rows.filter(done);return rows}
+function filtered(dayKeyValue=null){const source=dayKeyValue?(calendarMatchesByDay.get(dayKeyValue)||[]):all;let rows=source.filter(m=>{const code=m.codigo_competicion;const countryOk=country.value==="all"||(country.value==="INT"?codes[code]==="INT":codes[code]===country.value);return countryOk&&(comp.value==="all"||code===comp.value)});if(calendarScope==="favorites")rows=rows.filter(m=>favoriteTeams.some(t=>matchesFavoriteClub(m.local,t)||matchesFavoriteClub(m.visitante,t)));if(filter==="scheduled")rows=rows.filter(m=>!done(m)&&!unavailable(m)&&dateOf(m).getTime()>Date.now()-3*3600*1000);if(filter==="finished")rows=rows.filter(done);return rows}
 function matchDescription(m){
  const home=m.local||"Equipo local",away=m.visitante||"equipo visitante",status=String(m.estado||"").toUpperCase();
  const hasScore=m.goles_local!==null&&m.goles_local!==undefined&&m.goles_visitante!==null&&m.goles_visitante!==undefined;
@@ -105,6 +106,8 @@ function matchDescription(m){
  if(status==="IN_PLAY"||status==="PAUSED")return "El encuentro se está disputando"+(m.minuto_directo?" · minuto "+m.minuto_directo:"")+(hasScore?" y el marcador actual es "+m.goles_local+"–"+m.goles_visitante+".":".");
  if(status==="POSTPONED")return "El encuentro figura como aplazado. La nueva fecha queda pendiente de confirmación por la competición.";
  if(status==="CANCELLED")return "El encuentro figura como cancelado según los datos disponibles.";
+ if(status==="SUSPENDED")return "El encuentro figura como suspendido; queda pendiente la confirmación de su reanudación o resolución.";
+ if(status==="AWARDED")return "El encuentro figura como resuelto por decisión administrativa de la competición.";
  return "Partido programado de "+(m.competicion||"la competición indicada")+". La información mostrada corresponde al calendario publicado por la fuente; no se añaden datos no confirmados.";
 }
 let matchDialog=null;
@@ -130,7 +133,7 @@ function openMatchDetails(m){
  set("matchDetailCompetition",m.competicion||"Partido");
  set("matchDetailTitle",(m.local||"Por confirmar")+" vs "+(m.visitante||"Por confirmar"));
  set("matchDetailScore",hasScore?(m.goles_local+" – "+m.goles_visitante):"VS");
- set("matchDetailState",done(m)?"FINALIZADO":m.estado==="IN_PLAY"?"EN JUEGO"+(m.minuto_directo?" · "+m.minuto_directo:""):m.estado==="PAUSED"?"DESCANSO":m.estado==="POSTPONED"?"APLAZADO":m.estado==="CANCELLED"?"CANCELADO":"PROGRAMADO");
+ set("matchDetailState",done(m)?"FINALIZADO":m.estado==="IN_PLAY"?"EN JUEGO"+(m.minuto_directo?" · "+m.minuto_directo:""):m.estado==="PAUSED"?"DESCANSO":m.estado==="POSTPONED"?"APLAZADO":m.estado==="CANCELLED"?"CANCELADO":m.estado==="SUSPENDED"?"SUSPENDIDO":"PROGRAMADO");
  set("matchDetailDescription",matchDescription(m));
  const facts=document.getElementById("matchDetailFacts");facts.replaceChildren();
  const addFact=(label,value)=>{if(value===null||value===undefined||value==="")return;const dt=document.createElement("dt");dt.textContent=label;const dd=document.createElement("dd");dd.textContent=String(value);facts.append(dt,dd)};
@@ -256,8 +259,8 @@ async function refreshLiveCalendar(){
   const data=await r.json().catch(()=>({}));
   if(!r.ok)throw new Error("directo no disponible");
   const fixtures=Array.isArray(data.data)?data.data:Array.isArray(data.fixtures)?data.fixtures:[];
-  const statusMap={LIVE:"IN_PLAY","1H":"IN_PLAY","2H":"IN_PLAY",INPLAY:"IN_PLAY",IN_PLAY:"IN_PLAY",ET:"IN_PLAY",PEN:"FINISHED",PENS:"IN_PLAY",HT:"PAUSED",PAUSED:"PAUSED",FT:"FINISHED",AET:"FINISHED",FINISHED:"FINISHED",POSTPONED:"POSTPONED",CANCELLED:"CANCELLED"};
-  liveSoonCal=fixtures.some(f=>{const s=String(f.status||"").toUpperCase();if(["LIVE","1H","2H","HT","ET","PENS","IN_PLAY","PAUSED"].includes(s))return true;const t=Date.parse(f.kickoff_utc||"");return Number.isFinite(t)&&t<=Date.now()+15*60*1000&&t>=Date.now()-3*3600*1000&&!["FT","AET","POSTPONED","CANCELLED"].includes(s)});
+  const statusMap={LIVE:"IN_PLAY","1H":"IN_PLAY","2H":"IN_PLAY",INPLAY:"IN_PLAY",IN_PLAY:"IN_PLAY",ET:"IN_PLAY",PEN:"FINISHED",PENS:"IN_PLAY",HT:"PAUSED",PAUSED:"PAUSED",FT:"FINISHED",AET:"FINISHED",FINISHED:"FINISHED",POSTPONED:"POSTPONED",CANCELLED:"CANCELLED",SUSPENDED:"SUSPENDED"};
+  liveSoonCal=fixtures.some(f=>{const s=String(f.status||"").toUpperCase();if(["LIVE","1H","2H","HT","ET","PENS","IN_PLAY","PAUSED"].includes(s))return true;const t=Date.parse(f.kickoff_utc||"");return Number.isFinite(t)&&t<=Date.now()+15*60*1000&&t>=Date.now()-3*3600*1000&&!["FT","AET","POSTPONED","CANCELLED","SUSPENDED"].includes(s)});
   let changed=false;
   if(all.length){
    const todays=all.filter(m=>madridDayKey(dateOf(m))===today);
