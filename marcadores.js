@@ -367,7 +367,14 @@ async function load(){
 /* Refresco adaptativo: 10 s solo si hay partidos en juego o a punto de
    empezar (la caché compartida de la Edge Function protege la cuota de
    SportAPI); 60 s el resto del tiempo. */
-function scheduleNext(delay){clearTimeout(timer);timer=setTimeout(()=>{if(!document.hidden&&keyOf(selected)===madridDate())load();else scheduleNext(60000)},delay??(liveSoon?10000:60000))}
+function scheduleNext(delay){
+ clearTimeout(timer);
+ timer=setTimeout(()=>{
+  if(document.hidden){scheduleNext(60000);return}
+  /* Mantener actualizado también el día seleccionado, no solo HOY. */
+  load();
+ },delay??(liveSoon?10000:60000));
+}
 function choose(date){liveOnly=false;selected=new Date(date);selected.setHours(12,0,0,0);load()}
 function move(delta){const d=new Date(selected);d.setDate(d.getDate()+delta);choose(d)}
 $("prev").addEventListener("click",()=>move(-1));$("next").addEventListener("click",()=>move(1));$("today").addEventListener("click",()=>choose(parseDay(madridDate())));
