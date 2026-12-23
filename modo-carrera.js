@@ -2035,8 +2035,9 @@ async function finishInteractiveMatch(){
    attacking:["shooting","positioning","dribbling"],defensive:["defending","strength","positioning"]
   };
   const liveGoalsByPlayer=new Map(),liveAssistsByPlayer=new Map(),liveYellowsByPlayer=new Map();
-  for(const event of m.events){if(event.type==="goal"){if(event.playerId)liveGoalsByPlayer.set(event.playerId,(liveGoalsByPlayer.get(event.playerId)||0)+1);if(event.secondaryPlayerId)liveAssistsByPlayer.set(event.secondaryPlayerId,(liveAssistsByPlayer.get(event.secondaryPlayerId)||0)+1);}else if(event.type==="yellow_card"&&event.playerId)liveYellowsByPlayer.set(event.playerId,(liveYellowsByPlayer.get(event.playerId)||0)+1);}
-  const userMatchPerformances=userPlayers.filter(p=>Number(m.playerMinutes?.get(String(p.id))||0)>0).map(p=>{const events=m.events.filter(event=>String(event.playerId)===String(p.id));const goals=liveGoalsByPlayer.get(p.id)||0,assists=liveAssistsByPlayer.get(p.id)||0,yellows=liveYellowsByPlayer.get(p.id)||0,tackles=events.filter(e=>e.type==="tackle").length,interceptions=events.filter(e=>e.type==="interception").length,saves=events.filter(e=>e.type==="save").length,minutes=Number(m.playerMinutes.get(String(p.id))||0),stamina=Number(m.staminaByPlayer.get(String(p.id))??100),rating=Math.max(4,Math.min(10,Number((6+(won?.25:drawn?.1:-.25)+goals*1.15+assists*.65+tackles*.18+interceptions*.2+saves*.35-yellows*.35+(stamina-70)*.008).toFixed(1))));return {player:p,minutes,goals,assists,yellows,tackles,interceptions,saves,stamina,rating};}).sort((a,b)=>b.rating-a.rating);
+  const addPlayerEventCount=(map,id)=>{if(id===null||id===undefined||id==="")return;const key=String(id);map.set(key,(map.get(key)||0)+1);};
+  for(const event of m.events){if(event.type==="goal"){addPlayerEventCount(liveGoalsByPlayer,event.playerId);addPlayerEventCount(liveAssistsByPlayer,event.secondaryPlayerId);}else if(event.type==="yellow_card")addPlayerEventCount(liveYellowsByPlayer,event.playerId);}
+  const userMatchPerformances=userPlayers.filter(p=>Number(m.playerMinutes?.get(String(p.id))||0)>0).map(p=>{const events=m.events.filter(event=>String(event.playerId)===String(p.id));const goals=liveGoalsByPlayer.get(String(p.id))||0,assists=liveAssistsByPlayer.get(String(p.id))||0,yellows=liveYellowsByPlayer.get(String(p.id))||0,tackles=events.filter(e=>e.type==="tackle").length,interceptions=events.filter(e=>e.type==="interception").length,saves=events.filter(e=>e.type==="save").length,minutes=Number(m.playerMinutes.get(String(p.id))||0),stamina=Number(m.staminaByPlayer.get(String(p.id))??100),rating=Math.max(4,Math.min(10,Number((6+(won?.25:drawn?.1:-.25)+goals*1.15+assists*.65+tackles*.18+interceptions*.2+saves*.35-yellows*.35+(stamina-70)*.008).toFixed(1))));return {player:p,minutes,goals,assists,yellows,tackles,interceptions,saves,stamina,rating};}).sort((a,b)=>b.rating-a.rating);
   const matchMvp=userMatchPerformances[0]||null;
   for(let i=0;i<userPlayers.length;i+=10){
    const batch=userPlayers.slice(i,i+10);
@@ -2044,7 +2045,7 @@ async function finishInteractiveMatch(){
     const development={...(p.development||{})};
     // Un jugador ya actualizado no vuelve a recibir carga, estadísticas ni progresión si se reintenta el cierre.
     if((development.careerMatchIds||[]).includes(m.fixture.id))return;
-    const played=lineupIds.has(p.id);
+    const played=lineupIds.has(String(p.id));
     let fitness=Math.max(35,Math.min(100,Number(p.fitness??100)-(played?7:2)+medicalRecovery));
     const morale=Math.max(20,Math.min(100,Number(p.morale??75)+(won?4:drawn?1:-4)+(played?1:0)));
     const update={fitness,morale};
@@ -2064,7 +2065,7 @@ async function finishInteractiveMatch(){
     const previousStats=statsIndex>=0?seasonStats[statsIndex]:{season:seasonKey,appearances:0,minutes:0,goals:0,assists:0,yellow_cards:0,average_rating:0};
     const appeared=Number(m.playerMinutes?.get(String(p.id))||0)>0;
     if(appeared){
-     const scored=liveGoalsByPlayer.get(p.id)||0,assisted=liveAssistsByPlayer.get(p.id)||0,yellowCards=liveYellowsByPlayer.get(p.id)||0;
+     const scored=liveGoalsByPlayer.get(String(p.id))||0,assisted=liveAssistsByPlayer.get(String(p.id))||0,yellowCards=liveYellowsByPlayer.get(String(p.id))||0;
      const playerEvents=m.events.filter(event=>String(event.playerId)===String(p.id));
      const tackles=playerEvents.filter(event=>event.type==="tackle").length,interceptions=playerEvents.filter(event=>event.type==="interception").length,saves=playerEvents.filter(event=>event.type==="save").length;
      const minutes=Number(m.playerMinutes.get(String(p.id))||0),stamina=Number(m.staminaByPlayer.get(String(p.id))??100);
@@ -2117,7 +2118,7 @@ async function finishInteractiveMatch(){
      development.careerMatchIds=[...(development.careerMatchIds||[]),m.fixture.id].slice(-2000);
      const seasonKey=String(currentCareer.save.current_season||currentCareer.save.season||"Temporada actual"),seasonStats=[...(development.careerStats||[])],index=seasonStats.findIndex(row=>row.season===seasonKey);
      const previous=index>=0?seasonStats[index]:{season:seasonKey,appearances:0,minutes:0,goals:0,assists:0,yellow_cards:0,average_rating:0};
-     const goals=liveGoalsByPlayer.get(player.id)||0,assists=liveAssistsByPlayer.get(player.id)||0,yellows=liveYellowsByPlayer.get(player.id)||0;
+     const goals=liveGoalsByPlayer.get(String(player.id))||0,assists=liveAssistsByPlayer.get(String(player.id))||0,yellows=liveYellowsByPlayer.get(String(player.id))||0;
      const teamWon=(clubId===m.home.id?m.homeGoals>m.awayGoals:m.awayGoals>m.homeGoals),teamDrawn=m.homeGoals===m.awayGoals;
      const rating=Math.max(4,Math.min(10,6+(teamWon?.3:teamDrawn?.1:-.3)+goals*1.1+assists*.55)),appearances=Number(previous.appearances||0)+1;
      const nextStats={season:seasonKey,appearances,minutes:Number(previous.minutes||0)+90,goals:Number(previous.goals||0)+goals,assists:Number(previous.assists||0)+assists,yellow_cards:Number(previous.yellow_cards||0)+yellows,average_rating:Number((((Number(previous.average_rating||0)*Number(previous.appearances||0))+rating)/appearances).toFixed(2))};
