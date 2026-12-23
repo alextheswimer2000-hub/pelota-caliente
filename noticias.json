@@ -1,47 +1,49 @@
 {
-  "ultima_actualizacion": "2026-12-23T03:27:13.015982+00:00",
+  "ultima_actualizacion": "2026-12-23T04:20:15.812356+00:00",
   "total_noticias": 100,
-  "total_con_resumen_propio": 88,
-  "pendientes_de_resumen": 12,
-  "pendientes_resumibles_auto": 5,
+  "total_con_resumen_propio": 86,
+  "pendientes_de_resumen": 14,
+  "pendientes_resumibles_auto": 8,
   "diagnostico_resumenes": {
-    "actualizado": "2026-12-23T03:27:39.905946+00:00",
+    "actualizado": "2026-12-23T04:20:29.843780+00:00",
     "total": 100,
-    "con_resumen_propio": 88,
-    "pendientes_total": 12,
-    "pendientes_resumibles": 5,
+    "con_resumen_propio": 86,
+    "pendientes_total": 14,
+    "pendientes_resumibles": 8,
     "no_resumibles_auto": {
       "enlace_indirecto": 2,
-      "directo_en_vivo": 2,
+      "directo_en_vivo": 1,
       "pagina_de_datos": 2,
       "video_o_galeria": 1
     },
-    "no_resumibles_total": 7,
-    "cobertura_sobre_resumibles_pct": 94.6,
+    "no_resumibles_total": 6,
+    "cobertura_sobre_resumibles_pct": 91.5,
     "ultima_ejecucion": {
-      "fecha": "2026-12-23T03:27:39.897800+00:00",
+      "fecha": "2026-12-23T04:20:29.836823+00:00",
       "revisados": 13,
-      "generados": 8,
+      "generados": 2,
       "descartes": {
         "sin_texto": 2,
-        "copia_literal": 1
+        "http_fuente": 3,
+        "copia_literal": 2,
+        "no_publicable": 1
       },
-      "en_espera_omitidos": 4,
+      "en_espera_omitidos": 3,
       "segunda_pasada": {
-        "revisados": 2,
-        "generados": 1
+        "revisados": 3,
+        "generados": 0
       },
       "aplazados_segunda_pasada": 0,
       "reintentos_espera": {
-        "revisados": 2,
-        "generados": 1
+        "revisados": 3,
+        "generados": 0
       },
-      "imagenes_nuevas": 5,
-      "imagenes_revisadas": 1
+      "imagenes_nuevas": 3,
+      "imagenes_revisadas": 2
     },
     "baloncesto_por_competicion": {
       "nba": {
-        "total": 9,
+        "total": 10,
         "con_resumen_propio": 7,
         "con_imagen": 8,
         "enlace_indirecto": 0
@@ -53,9 +55,9 @@
         "enlace_indirecto": 0
       },
       "euroliga": {
-        "total": 17,
-        "con_resumen_propio": 16,
-        "con_imagen": 17,
+        "total": 18,
+        "con_resumen_propio": 15,
+        "con_imagen": 18,
         "enlace_indirecto": 0
       },
       "baloncesto": {
@@ -67,16 +69,16 @@
     }
   },
   "diagnostico_imagenes": {
-    "actualizado": "2026-12-23T03:27:39.906047+00:00",
+    "actualizado": "2026-12-23T04:20:29.843855+00:00",
     "total": 100,
-    "con_imagen": 95,
-    "sin_imagen": 5
+    "con_imagen": 94,
+    "sin_imagen": 6
   },
   "duplicados_descartados": 15,
   "directos_duplicados_descartados": 0,
   "casi_identicas_descartadas": 30,
   "sin_fecha_descartadas": 0,
-  "caducadas_48h_descartadas": 448,
+  "caducadas_48h_descartadas": 433,
   "fuentes": [
     {
       "medio": "Marca",
@@ -120,12 +122,12 @@
     },
     {
       "medio": "Champions League · Actualidad internacional",
-      "noticias": 17,
+      "noticias": 13,
       "estado": "Correcto"
     },
     {
       "medio": "Europa League · Actualidad internacional",
-      "noticias": 15,
+      "noticias": 14,
       "estado": "Correcto"
     },
     {
@@ -140,7 +142,7 @@
     },
     {
       "medio": "Serie A · Actualidad internacional",
-      "noticias": 5,
+      "noticias": 6,
       "estado": "Correcto"
     },
     {
@@ -150,7 +152,7 @@
     },
     {
       "medio": "Ligue 1 · Actualidad internacional",
-      "noticias": 22,
+      "noticias": 21,
       "estado": "Correcto"
     },
     {
@@ -160,7 +162,7 @@
     },
     {
       "medio": "MLS · Actualidad internacional",
-      "noticias": 22,
+      "noticias": 24,
       "estado": "Correcto"
     },
     {
@@ -245,7 +247,7 @@
     },
     {
       "medio": "ESPN Deportes",
-      "noticias": 15,
+      "noticias": 16,
       "estado": "Correcto"
     },
     {
@@ -275,17 +277,44 @@
     },
     {
       "medio": "Fabrizio Romano (YouTube)",
-      "noticias": 1,
-      "estado": "Correcto"
+      "noticias": 0,
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
     },
     {
       "medio": "Jijantes / Gerard Romero (YouTube)",
-      "noticias": 15,
-      "estado": "Correcto"
+      "noticias": 0,
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
     }
   ],
-  "incidencias_activas": [],
+  "incidencias_activas": [
+    {
+      "medio": "Fabrizio Romano (YouTube)",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
+    },
+    {
+      "medio": "Jijantes / Gerard Romero (YouTube)",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
+    }
+  ],
   "historial_alertas": [
+    {
+      "fecha": "2026-12-23T04:20:15.313646+00:00",
+      "tipo": "incidencia",
+      "medio": "Fabrizio Romano (YouTube)",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
+    },
+    {
+      "fecha": "2026-12-23T04:20:15.313666+00:00",
+      "tipo": "incidencia",
+      "medio": "Jijantes / Gerard Romero (YouTube)",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
+    },
     {
       "fecha": "2026-12-22T08:31:52.634360+00:00",
       "tipo": "recuperacion",
@@ -621,35 +650,9 @@
       "medio": "LaLiga · Actualidad internacional",
       "estado": "Error",
       "detalle": "HTTPSConnectionPool(host='news.google.com', port=443): Max retries exceeded with url: /rss/search?q=LaLiga+futbol&hl=es&gl=ES&ceid=ES%3Aes (Caused by ResponseError('too many 503 error responses'))"
-    },
-    {
-      "fecha": "2026-12-18T09:44:12.354622+00:00",
-      "tipo": "incidencia",
-      "medio": "Serie A · Actualidad internacional",
-      "estado": "Error",
-      "detalle": "HTTPSConnectionPool(host='news.google.com', port=443): Max retries exceeded with url: /rss/search?q=%22Serie+A%22+football+Italy&hl=es&gl=ES&ceid=ES%3Aes (Caused by ResponseError('too many 503 error responses'))"
-    },
-    {
-      "fecha": "2026-12-18T09:44:12.354625+00:00",
-      "tipo": "incidencia",
-      "medio": "Bundesliga · Actualidad internacional",
-      "estado": "Error",
-      "detalle": "HTTPSConnectionPool(host='news.google.com', port=443): Max retries exceeded with url: /rss/search?q=Bundesliga+football&hl=es&gl=ES&ceid=ES%3Aes (Caused by ResponseError('too many 503 error responses'))"
     }
   ],
   "enlaces_resueltos_google": {
-    "ec8a6c731fab0f23": "https://www.espn.com/nba/story/_/id/50810719/trade-deadline-nuggets-clippers-gordon-cavaliers",
-    "512606426164e0d9": "https://www.espn.com/nba/story/_/id/50810263/los-angeles-lakers-luka-doncic-nba-usage",
-    "55fb7bef3f922707": "https://m.dongqiudi.com/es/stadiums",
-    "bcd0d541b041e24a": "https://www.sport.es/es/noticias/la-posesion/posesion-4x20-enamorados-137719012",
-    "fff24f7a9cf11305": "https://www.sport.es/es/noticias/barca/eric-cantona-lamine-yamal-ejemplo-137718999",
-    "33a2f28899b3ec2b": "https://www.sport.es/es/noticias/futbol/espana-presume-nivel-arbitral-137721092",
-    "ce0c2810a7e00686": "https://www.sport.es/es/noticias/barca/futbol-base/ayoub-hilali-cohete-magico-lidera-137719314",
-    "9c9c0f90d2d5c5ba": "https://www.sport.es/es/noticias/futbol/segunda/sabadell-pole-cesion-delantero-albert-137721997",
-    "54e9f51b3510fb91": "https://www.marca.com/baloncesto/euroliga/2026/12/21/messina-entra-olimpo-virtus-real-madrid.html",
-    "020aa034808d9505": "https://www.marca.com/baloncesto/euroliga/2026/12/21/nuevo-hapoel-scariolo-toma-forma-incorporacion-jared-butler-2029.html",
-    "88ce743d612d0622": "https://www.eurohoops.net/es/euroleague-es/2053266/jared-butler-deja-estrella-roja-para-ser-nuevo-jugador-de-hapoel-tel-aviv/",
-    "03e1a5d23edc509e": "https://www.marca.com/baloncesto/euroliga/2026/12/18/hapoel-tel-aviv-destituye-itoudis-deja-via-libre-scariolo.html",
     "a660f4cdf8c75dff": "https://www.marca.com/baloncesto/nba/2026/12/18/aldama-lebron-coronan-adolescente-cooper-flagg-historico-triple-doble-bestia.html",
     "5dac2731d662fade": "https://www.marca.com/baloncesto/nba/opinion/2026/12/18/euroliga-disneylandia-nba-europa-casa-terror.html",
     "53f4b58a25977987": "https://sports.yahoo.com/general/articles/ac-milan-vs-parma-primavera-170000817.html",
@@ -1137,12 +1140,64 @@
     "639ac8dec0cd025d": "https://m.dongqiudi.com/es/clubes-espanoles-en-europa-vivo",
     "b9020b7cfccd642c": "https://www.tufutbolero.com/novedades/bein-sports-y-la-ligue-1-los-clubes-cobraran-menos-de-lo-anu-2a75f1",
     "66296487ba198a94": "https://www.beinsports.com/es-us/football/bundesliga/articles/el-bayern-a%C3%BAn-no-descarta-a-lewandowski-2026-12-21",
-    "af46fecdf66b9684": "https://onefootball.com/es/video/2-bundesliga-fc-energie-cottbus-1-0-holstein-kiel-43987431"
+    "af46fecdf66b9684": "https://onefootball.com/es/video/2-bundesliga-fc-energie-cottbus-1-0-holstein-kiel-43987431",
+    "1d883b6f052e5857": "https://www.espn.com/nba/recap?gameId=401910169",
+    "8162d3c31eea8c59": "https://espndeportes.espn.com/basquetbol/nba/duelo/_/juegoId/401910169",
+    "fef9722e064076a8": "https://www.marca.com/baloncesto/acb/2026/12/20/casademont-zaragoza-real-madrid-horario-ver-hoy-tv-partido-liga-endesa.html",
+    "62418cc93987efa9": "https://as.com/baloncesto/acb/zaragoza-real-madrid-horario-tv-y-donde-ver-la-acb-2026-27-f202612-n/",
+    "c21161bd70355d82": "https://as.com/baloncesto/acb/bilbao-barcelona-horario-tv-y-donde-ver-la-acb-2026-27-f202612-n/",
+    "dcf8bccec2dae084": "https://as.com/baloncesto/nba/el-escandalo-de-trent-y-los-bucks-acaba-con-sancion-de-la-nba-f202612-n/",
+    "6d05e4eb3515b105": "https://m.dongqiudi.com/es/article/100101416",
+    "8872f17fb0f23131": "https://m.dongqiudi.com/es/news/494123",
+    "882f6aa51737b7dd": "https://m.dongqiudi.com/es/conference-league",
+    "87a6cf91295666c8": "https://www.tufutbolero.com/novedades/el-marsella-sin-publico-en-europa-hasta-el-final-de-la-tempo-51ce43",
+    "7b27a6dac62e3c44": "https://www.mediotiempo.com/futbol/ligue-1/uefa-aplica-fuerte-castigo-al-marsella-jugara-sin-publico-durante-la-europa-league-2026",
+    "287a378382f2ce2f": "https://m.dongqiudi.com/es/news/494337"
   },
   "intentos_resolucion_google": {
     "bf67a4bcaaba59f6": "2026-12-20T00:02:17.917900+00:00"
   },
   "noticias": [
+    {
+      "titulo": "El Barça, con todo de cara para ir al Mundial de Clubes de 2029",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261223/1004266023/barca-cara-mundial-clubes-2029.html",
+      "fecha": "2026-12-23T04:00:00+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/11/18/6afda024ae5a1.jpeg",
+      "resumen_propio": "El Barcelona encabeza la clasificación para el Mundial de Clubes de 2029 gracias a sus resultados en la Champions, con 91 puntos y una ventaja de 10 sobre el Madrid y 21 sobre el Atlético."
+    },
+    {
+      "titulo": "Bundesliga: DT del Schalke: \"Estábamos decididos a cerrar un gran año con una victoria, y lo logramos\"",
+      "medio": "懂球帝",
+      "enlace": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1lU3JNekJrS0hHMUZGdXBxdmdCc1ZRRC1aYTZTMUl3TzRjSEdDalA1U19vblB1c1VnTjFCYkh1S3RYQ0F5SmZfcllRY1d6RWg4OHpIZWt4WQ?oc=5",
+      "fecha": "2026-12-23T03:58:54+00:00",
+      "competicion": "bundesliga",
+      "deporte": "futbol",
+      "tipo_contenido": "enlace_indirecto"
+    },
+    {
+      "titulo": "Mejor con 10 que con 11",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261223/1004265987/mejor-10-11.html",
+      "fecha": "2026-12-23T03:40:00+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/author_twitter_meta/uploads/1970/01/01/60d5bf742d063.jpeg",
+      "resumen_propio": "El técnico del Barça, Hansi Flick, proclamó que su equipo juega mejor con diez tras ganar a la Real (3-0) con Gerard Martín en el banquillo."
+    },
+    {
+      "titulo": "Estadísticas del partido Wizards 109-102 Raptors (22 de Dic., 2026)",
+      "medio": "ESPN Deportes",
+      "enlace": "https://espndeportes.espn.com/basquetbol/nba/duelo/_/juegoId/401910169",
+      "fecha": "2026-12-23T03:01:21+00:00",
+      "competicion": "nba",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia"
+    },
     {
       "titulo": "Foro acb: Veinticinco años de Cinema Paradiso",
       "medio": "ACB",
@@ -1216,15 +1271,6 @@
       "deporte": "baloncesto",
       "tipo_contenido": "noticia",
       "imagen": "https://objetos.estaticos-marca.com/assets/amp/AMP-DIRECTO-baloncesto-es.png"
-    },
-    {
-      "titulo": "Marco Beltrán, el orgullo mexicano que cumple el sueño con New Mexico",
-      "medio": "ESPN Deportes",
-      "enlace": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQTWhiZzN2Xzc5Z21LRzRHUHFEUl9tYk9LSzNSYUMwVjJCX2VCdUlGMkJNMVNSUjdhN0hEMGx0bzNHNVYyX2RRSnRwdlpyZEJCSDFHR2FRa1RvaG9xeXJQRlR1enpsUXlMNC1fWjZQYUZyNk11XzNWVTB0WmtkbVI1dE1IeGhRZ3pKWHd0c1NIRTVKYVNTQ3QyTFFWQzZoRFhEOFJPbUZqZTd2cU5hazJGRWdjdEJUVk9FVXRySVplUWpTQQ?oc=5",
-      "fecha": "2026-12-23T01:40:00+00:00",
-      "competicion": "deportes",
-      "deporte": "deportes",
-      "tipo_contenido": "enlace_indirecto"
     },
     {
       "titulo": "Di Carlo, con piel de gallina: chanza por la mitad más uno y \"somos el club más popular\"",
@@ -1769,28 +1815,6 @@
       "resumen_propio": "El Atlético de Madrid celebró su comida navideña con más de mil trabajadores, homenajeando a tres empleados con 25 años de servicio. Enrique Cerezo y Miguel Ángel Gil Marín agradecieron su esfuerzo y proyectaron el crecimiento del club con la finalización de la Ciudad del Deporte en 2027."
     },
     {
-      "titulo": "Valencia Basket, con la duda de TJ Shorts, cierra la primera vuelta en Kaunas",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/baloncesto/euroliga/20261222/1004266118/valencia-basket-duda-tj-shorts-cierra-primera-vuelta-kaunas.html",
-      "fecha": "2026-12-22T18:31:22+00:00",
-      "competicion": "euroliga",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/10/18/6ad50049e1050.jpeg",
-      "resumen_propio": "Valencia Basket cierra la primera vuelta de la Euroliga en Kaunas con la duda de su base TJ Shorts, lesionado en el tobillo izquierdo. El conjunto taronja llega cuarto y busca igualar su mejor primera vuelta, mientras que el Zalgiris Kaunas, dirigido interinamente por Mantas Sernius, busca cortar dos derrotas consecutivas."
-    },
-    {
-      "titulo": "Dalma Maradona: \"Esta condena le deja descansar en paz\"",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/internacional/20261222/1004266116/dalma-maradona-condena-le-deja-descansar-paz.html",
-      "fecha": "2026-12-22T18:28:08+00:00",
-      "competicion": "internacional",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/22/6b2ac0a921718.jpeg",
-      "resumen_propio": "Dalma Maradona afirmó que la condena a los médicos permite a su padre \"descansar en paz\" y expresó su alivio junto a su hermana Gianinna, aunque ambas advirtieron que continuarán reclamando justicia."
-    },
-    {
       "titulo": "Otro hito de Vicente Moreno en Qatar",
       "medio": "AS",
       "enlace": "https://as.com/futbol/internacional/otro-hito-de-vicente-moreno-en-qatar-f202612-n/",
@@ -1822,17 +1846,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://prod-media.beinsports.com/image/Esteban%20Lepaul.1080.JPG",
       "resumen_propio": "El delantero del Rennes cerró el 2026 con 24 tantos en la Ligue 1, igualando la cifra de Mbappé en LaLiga. Con 12 goles en 11 partidos, lidera la clasificación de goleadores y es el máximo anotador francés de las cinco grandes ligas europeas."
-    },
-    {
-      "titulo": "La UEFA estudia una nueva Copa de Europa con tres escenarios",
-      "medio": "Tu Futbolero",
-      "enlace": "https://www.tufutbolero.com/novedades/la-uefa-estudia-una-nueva-copa-de-europa-con-tres-escenarios-598b6d",
-      "fecha": "2026-12-22T17:59:22+00:00",
-      "competicion": "ligue1",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.tufutbolero.com/cabeceras/v4/la-uefa-estudia-una-nueva-copa-de-europa-con-tres-escenarios-598b6d/es.jpg",
-      "resumen_propio": "La UEFA está analizando un nuevo torneo con tres opciones, entre ellas la reaparición de la Copa de Ganadores de Copa, según Foot Mercato. El proyecto podría beneficiar a equipos de la Ligue 1 como PSG o Marsella."
     },
     {
       "titulo": "El Madrid también cierra la puerta a Militao",
@@ -2109,13 +2122,24 @@
       "resumen_propio": "El Supremo confirma la condena a Rubiales por agresión sexual tras mantener la sentencia de la Audiencia Nacional por cuatro votos a uno."
     },
     {
-      "titulo": "⚽️📺 Partidos de hoy, martes 22 de diciembre: horarios, canales de TV y plataformas para ver EN VIVO",
-      "medio": "Facebook",
-      "enlace": "https://www.facebook.com/diario.expreso/posts/%EF%B8%8F-partidos-de-hoy-martes-22-de-diciembre-horarios-canales-de-tv-y-plataformas-pa/1629330699224535/",
-      "fecha": "2026-12-22T11:14:06+00:00",
-      "competicion": "champions",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia"
+      "titulo": "Virtus - Real Madrid: horario, TV y dónde ver la Euroliga 2026-27",
+      "medio": "Diario AS",
+      "enlace": "https://as.com/baloncesto/euroliga/virtus-real-madrid-horario-tv-y-donde-ver-la-euroliga-2026-27-f202612-n/",
+      "fecha": "2026-12-22T10:43:35+00:00",
+      "competicion": "euroliga",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "imagen": "https://img.asmedia.epimg.net/resizer/v2/QFJDOLC4AJN5DFIWQQYKWYTUVI.jpg?auth=3797226fdf2de327ba2c371d50d360c4d3344aefbbee4366bcb3d4dd3e5d83eb&width=1472&height=828&focal=3823%2C1791"
+    },
+    {
+      "titulo": "ASVEL - Barcelona: horario, TV y dónde ver la Euroliga 2026-27",
+      "medio": "Diario AS",
+      "enlace": "https://as.com/baloncesto/euroliga/asvel-barcelona-horario-tv-y-como-ver-la-euroliga-2026-27-f202612-n/",
+      "fecha": "2026-12-22T10:40:36+00:00",
+      "competicion": "euroliga",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "imagen": "https://img.asmedia.epimg.net/resizer/v2/YWBBTNJYNOR6YXHNX5HLQPONZU.jpg?auth=064e1ecb7741467a647c7b8c6082549c449ada1ab2b1ef91885f272bf8307e4e&width=1472&height=828&focal=1750%2C642"
     },
     {
       "titulo": "SuperManager: calendario de las próximas jornadas",
@@ -2184,16 +2208,6 @@
       "resumen_propio": "Lorena Torres, directora de rendimiento y médico de las Golden State Valkyries, campeonas de la WNBA, destaca su trayectoria única desde Ibiza hasta el máximo nivel mundial. La experta en alto rendimiento, que también trabajó en el FC Barcelona y la NBA, reconoce haber luchado contra la desigualdad de género en el deporte."
     },
     {
-      "titulo": "FC Barcelona F - Paris FC F 5-2",
-      "medio": "Flashscore.es",
-      "enlace": "https://www.flashscore.es/partido/futbol/fc-barcelona-YFBOvfnB/paris-fc-djTazozI/",
-      "fecha": "2026-12-21T20:18:58+00:00",
-      "competicion": "champions",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://static.flashscore.com/res/image/data/6DVY2oh5-CQvppdMh-GvCqDNeg.png"
-    },
-    {
       "titulo": "El Bayern Múnich todavía no descarta el regreso de Robert Lewandowski",
       "medio": "beIN SPORTS",
       "enlace": "https://www.beinsports.com/es-us/football/bundesliga/articles/el-bayern-a%C3%BAn-no-descarta-a-lewandowski-2026-12-21",
@@ -2205,6 +2219,15 @@
       "resumen_propio": "El Bayern no descarta el regreso de Robert Lewandowski, una opción que podría surgir por la lesión de Harry Kane, según Stefan Kumberger."
     },
     {
+      "titulo": "Power ranking de la Champions League 2026/27: Los 7 máximos favoritos",
+      "medio": "Tribuna.com",
+      "enlace": "https://tribuna.com/es/blogs/power-ranking-de-la-champions-league-202627-los-7-maximos-fa/",
+      "fecha": "2026-12-21T13:00:00+00:00",
+      "competicion": "champions",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia"
+    },
+    {
       "titulo": "El Marsella, sin público en Europa hasta el final de la temporada",
       "medio": "Tu Futbolero",
       "enlace": "https://www.tufutbolero.com/novedades/el-marsella-sin-publico-en-europa-hasta-el-final-de-la-tempo-51ce43",
@@ -2214,17 +2237,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://www.tufutbolero.com/cabeceras/v4/el-marsella-sin-publico-en-europa-hasta-el-final-de-la-tempo-51ce43/es.jpg",
       "resumen_propio": "El Marsella recibirá sanción de la UEFA para jugar a puerta cerrada en la Liga Europa hasta final de temporada por los incidentes con el Levski Sofia, según confirma el club. Bruno Genesio lamenta la violencia pero considera la sanción desproporcionada y anuncia su recurso ante el TAS."
-    },
-    {
-      "titulo": "Pol Garcia: \"No tuve dudas para seguir a Carles en el Leverkusen\"",
-      "medio": "Flashscore.es",
-      "enlace": "https://www.flashscore.es/noticias/futbol-bundesliga-pol-garcia-nos-facilita-el-trabajo-contar-con-lucas-vazquez-aleix-y-miguel-gutierrez/xxpADuPi/",
-      "fecha": "2026-12-21T03:37:00+00:00",
-      "competicion": "bundesliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://livesport-ott-images.ssl.cdn.cra.cz/r1200xfq60/df5c45f6-7dbb-4a10-a502-72754384e87c.jpeg",
-      "resumen_propio": "El segundo entrenador del Bayer Leverkusen, Pol Garcia, asegura que no tuvo ninguna duda en seguir a Carles Martínez Novell a Alemania, donde el equipo lidera la Bundesliga."
     }
   ]
 }
