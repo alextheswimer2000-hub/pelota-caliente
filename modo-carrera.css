@@ -1220,3 +1220,18 @@ body.career-game-active #careerClubHeader{padding-left:max(8px,env(safe-area-ins
  .sidebar{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:#111a20f7!important;box-shadow:0 -5px 18px #0004!important}
  #workspaceTabs{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:#0d141cf7!important}
 }
+
+
+/* Ajustes táctiles para móviles en horizontal: controles cómodos sin alterar el layout SM27. */
+@media(max-width:950px) and (orientation:landscape) and (max-height:700px){
+ body.career-game-active #workspaceTabs button{min-height:44px;padding:10px 13px}
+ body.career-game-active #careerWorkspace .career-header-actions .btn{min-height:40px;padding-inline:12px}
+ body.career-game-active #workspaceContent .planner-slot-card select,
+ body.career-game-active #workspaceContent .lineup-slot select,
+ body.career-game-active #workspaceContent .squad-toolbar input,
+ body.career-game-active #workspaceContent .squad-toolbar select{min-height:40px;font-size:11px}
+ body.career-game-active #workspaceContent .planner-bench-slot{min-height:48px}
+ body.career-game-active #workspaceContent .planner-bench-slot select{min-height:38px}
+ body.career-game-active #workspaceContent .squad-card-actions .btn,
+ body.career-game-active #workspaceContent .workspace-actions .btn{min-height:40px}
+}
