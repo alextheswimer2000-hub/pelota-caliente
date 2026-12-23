@@ -394,3 +394,13 @@ nav{overflow:visible}
 
 /* Avatar del perfil en cada mensaje del chat público. */
 .live-chat-avatar{display:inline-grid;place-items:center;vertical-align:middle;width:25px;height:25px;margin-right:7px;border-radius:50%;background:linear-gradient(145deg,#293b50,#111a27);border:1px solid #53677f;font-size:15px;line-height:1}
+
+
+/* Accesibilidad móvil: el desplegable Juegos debe tener el mismo objetivo táctil que los enlaces de navegación. */
+.nav-games summary{display:inline-flex;align-items:center;min-height:44px;padding:10px 2px;line-height:1.35}
+.nav-games summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+@media(max-width:560px){
+ .nav-games summary{min-height:44px;padding:10px 4px;font-size:11px}
+ .nav-games-menu{top:calc(100% + 4px);padding:8px}
+ .nav-games-menu a{display:flex;align-items:center;min-height:44px;padding:10px 12px;font-size:12px}
+}
