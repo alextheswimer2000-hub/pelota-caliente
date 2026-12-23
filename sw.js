@@ -43,7 +43,7 @@
    comprobacion de sw.js nunca sale de la cache HTTP, asi la app
    instalada deja de quedarse dias en una version vieja (rejilla
    de portada y cabecera incluidas). */
-const CACHE_NAME = "pelota-caliente-v140";
+const CACHE_NAME = "pelota-caliente-v141";
 /* Precache minimo: solo la portada y lo imprescindible para abrirla sin red.
    El resto de paginas se guarda en cache al visitarlas (navegacion network-first),
    para no descargar juegos enteros en la primera visita desde el movil. */
@@ -130,6 +130,8 @@ const APP_SHELL = [
   "./manifest.json",
   "./icon.svg",
   "./icon-maskable.svg",
+  "./icon-192.png",
+  "./icon-512.png",
   "./cookie-consent.js",
   "./visitas.js",
   "./accesibilidad.css",
@@ -141,11 +143,8 @@ const APP_SHELL = [
   "./pwa-instalar.js",
   "./community-points.js",
   "./supabase-guard.js",
-  /* El agente IA se carga en idle en las paginas principales: precachearlo
-     (unos 8 KB entre JS y CSS) evita dos peticiones en cada visita. Los
-     iconos PNG no entran: hoy son texto base64 (~189 KB entre los dos)
-     y no deben ocupar cache hasta que sean PNG binario real; hasta
-     entonces manifest/apple-touch/og apuntan al icon.svg valido. */
+  /* Los iconos PNG reales se precachean para que la PWA pueda
+     instalarlos y mostrarlos tambien sin conexion. */
   "./agente-ia.js",
   "./agente-ia.css"
 ];
