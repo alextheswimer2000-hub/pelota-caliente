@@ -357,7 +357,8 @@ async function load(){
  if(apiMatches&&apiMatches.length){lastGoodDay=day;lastGoodMatches=apiMatches;apiMatches.forEach(m=>{[[getHome(m),getHomeLogo(m)],[getAway(m),getAwayLogo(m)]].forEach(([n,c])=>{if(n&&c&&!crestCatalog.has(normTeam(n)))crestCatalog.set(normTeam(n),c)})})}
  if(!apiMatches&&lastGoodMatches&&lastGoodDay===day){render(lastGoodMatches,"Sin conexión momentánea con el directo · último marcador conocido · reintentando en 15 s");renderPicker();scheduleNext(15000);return}
  const fallback=liveOnly?[...staticForDay(selected),...staticForDay(new Date(selected.getTime()-86400000))]:staticForDay(selected);
- const combined=apiMatches&&apiMatches.length?[...apiMatches,...fallback]:fallback;
+ /* El respaldo estático se inserta primero: si coincide el ID, el directo debe prevalecer. */
+ const combined=apiMatches&&apiMatches.length?[...fallback,...apiMatches]:fallback;
  const byId=new Map();combined.forEach(m=>{const id=m.id||m.fixture_id||[getHome(m),getAway(m),getDate(m)].join("|");byId.set(String(id),m)});
  const matches=dedupeMatches([...byId.values()]).sort((a,b)=>(Date.parse(getDate(a))||0)-(Date.parse(getDate(b))||0));
  if(!source){const stamp=scheduleUpdatedAt?new Date(scheduleUpdatedAt).toLocaleString("es-ES",{dateStyle:"short",timeStyle:"short",timeZone:"Europe/Madrid"}):"fecha desconocida";source=providerUnavailable?"Marcador en directo no disponible · respaldo actualizado "+stamp+" (puede estar desactualizado)":"Calendario publicado · respaldo actualizado "+stamp;}
