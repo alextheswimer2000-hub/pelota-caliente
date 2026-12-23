@@ -1361,24 +1361,44 @@ async function migrateCareerEconomyV1(){
 async function applyMatchdayEconomy(match){
  const save=currentCareer.save,club=currentCareer.managerClub;
  const finance=save.settings?.finance||{};
- if((finance.applied||[]).includes(match.fixture.id))return null;
+ const fixtureId=match.fixture.id;
+ if((finance.applied||[]).includes(fixtureId))return null;
  const infrastructure=getClubInfrastructure(club.id);
  const economy=weeklyEconomy({slug:save.settings?.competition_slug,players:currentCareer.players,clubId:club.id,infrastructure});
  const isHome=match.home.id===club.id;
  const gate=isHome?Math.round(stadiumCapacity(infrastructure.stadium)*0.58*18):0;
- const entry={fixtureId:match.fixture.id,date:match.fixture.kickoff_at,wages:economy.wages,
+ const entry={fixtureId,date:match.fixture.kickoff_at,wages:economy.wages,
   commercial:economy.commercial,maintenance:economy.maintenance,gate,net:economy.net+gate};
- const settings={...(save.settings||{}),finance:{
-  applied:[...(finance.applied||[]),match.fixture.id].slice(-80),
-  ledger:[entry,...(finance.ledger||[])].slice(0,12)}};
- const {error:settingsError}=await db.from("career_saves").update({settings}).eq("id",save.id);
- if(settingsError)throw new Error("No se pudo registrar la economía semanal: "+settingsError.message);
- save.settings=settings;
- const nextBudget=Number(club.budget||0)+economy.net;
- const {error:clubError}=await db.from("career_save_clubs").update({budget:nextBudget}).eq("id",club.id).eq("save_id",save.id);
- if(clubError)throw new Error("Economía registrada pero no aplicada al presupuesto: "+clubError.message);
- club.budget=nextBudget;
- return entry;
+ // La operación pendiente guarda el presupuesto final exacto. Si falla la
+ // conexión después de actualizar el club, un reintento vuelve a fijar ese
+ // mismo valor en vez de sumar la economía por segunda vez.
+ let pending=finance.pending;
+ if(pending?.fixtureId!==fixtureId){
+  const beforeBudget=Number(club.budget||0);
+  pending={fixtureId,budgetAfter:beforeBudget+economy.net,entry};
+  const stagedSettings={...(save.settings||{}),finance:{...finance,pending}};
+  const {error}=await db.from("career_saves").update({settings:stagedSettings}).eq("id",save.id);
+  if(error)throw new Error("No se pudo preparar la economía semanal: "+error.message);
+  save.settings=stagedSettings;
+ }else if(!pending.entry||!Number.isFinite(Number(pending.budgetAfter))){
+  throw new Error("La economía semanal tiene una operación pendiente incompleta; no se ha modificado el presupuesto.");
+ }
+ const targetBudget=Number(pending.budgetAfter);
+ const {error:clubError}=await db.from("career_save_clubs").update({budget:targetBudget}).eq("id",club.id).eq("save_id",save.id);
+ if(clubError)throw new Error("La economía está pendiente de aplicarse al presupuesto. Puedes reintentar sin duplicar el cobro: "+clubError.message);
+ club.budget=targetBudget;
+ const completedEntry=pending.entry;
+ const latestFinance=save.settings?.finance||finance;
+ const finalSettings={...(save.settings||{}),finance:{
+  ...latestFinance,
+  applied:[...(latestFinance.applied||[]).filter(id=>id!==fixtureId),fixtureId].slice(-80),
+  ledger:[completedEntry,...(latestFinance.ledger||[]).filter(row=>row.fixtureId!==fixtureId)].slice(0,12),
+  pending:null
+ }};
+ const {error:settingsError}=await db.from("career_saves").update({settings:finalSettings}).eq("id",save.id);
+ if(settingsError)throw new Error("El presupuesto ya está actualizado, pero falta confirmar el registro económico. Reintenta el cierre; no se volverá a sumar: "+settingsError.message);
+ save.settings=finalSettings;
+ return completedEntry;
 }
 function formatMoney(value){
  const n=Number(value||0);if(n<0)return "-"+formatMoney(-n);return n>=1000000?(n/1000000).toFixed(n%1000000===0?0:1)+" M€":n>=1000?Math.round(n/1000)+" mil €":n+" €";
