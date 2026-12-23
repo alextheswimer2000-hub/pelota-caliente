@@ -9,7 +9,7 @@ const fmtDay=d=>new Intl.DateTimeFormat("es-ES",{weekday:"long",day:"numeric",mo
 const fmtShort=d=>new Intl.DateTimeFormat("es-ES",{weekday:"short",day:"2-digit",month:"short",timeZone:"Europe/Madrid"}).format(d);
 const fmtTime=s=>{const d=new Date(s);return Number.isNaN(d.getTime())?"—":d.toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Madrid"})};
 const normStatus=m=>String(m.status||m.status_short||m.estado||"").toUpperCase().replace(/[\s-]+/g,"_");
-const isLive=m=>["LIVE","1H","2H","HT","ET","PEN","PENS","INPLAY","IN_PLAY","PAUSED"].includes(normStatus(m));
+const isLive=m=>["LIVE","1H","2H","HT","ET","PENS","INPLAY","IN_PLAY","PAUSED"].includes(normStatus(m));
 /* Un "en juego" con inicio hace >2 h 45 es un snapshot congelado (cadencia 3 h del respaldo), no un directo: ni prórroga+penaltis llega ahí. */
 const isStaleLive=m=>{const t=Date.parse(getDate(m));return isLive(m)&&Number.isFinite(t)&&t<Date.now()-165*60*1000};
 const isDone=m=>["FT","AET","PEN","FINISHED","AWARDED"].includes(normStatus(m));
