@@ -1,50 +1,49 @@
 {
-  "ultima_actualizacion": "2026-12-23T01:47:08.109945+00:00",
+  "ultima_actualizacion": "2026-12-23T02:39:15.524454+00:00",
   "total_noticias": 100,
-  "total_con_resumen_propio": 85,
-  "pendientes_de_resumen": 15,
-  "pendientes_resumibles_auto": 10,
+  "total_con_resumen_propio": 89,
+  "pendientes_de_resumen": 11,
+  "pendientes_resumibles_auto": 5,
   "diagnostico_resumenes": {
-    "actualizado": "2026-12-23T01:48:21.945279+00:00",
+    "actualizado": "2026-12-23T02:39:56.019664+00:00",
     "total": 100,
-    "con_resumen_propio": 85,
-    "pendientes_total": 15,
-    "pendientes_resumibles": 10,
+    "con_resumen_propio": 89,
+    "pendientes_total": 11,
+    "pendientes_resumibles": 5,
     "no_resumibles_auto": {
+      "directo_en_vivo": 1,
       "enlace_indirecto": 2,
       "pagina_de_datos": 2,
       "video_o_galeria": 1
     },
-    "no_resumibles_total": 5,
-    "cobertura_sobre_resumibles_pct": 89.5,
+    "no_resumibles_total": 6,
+    "cobertura_sobre_resumibles_pct": 94.7,
     "ultima_ejecucion": {
-      "fecha": "2026-12-23T01:48:21.938521+00:00",
-      "revisados": 23,
+      "fecha": "2026-12-23T02:39:56.013118+00:00",
+      "revisados": 11,
       "generados": 8,
       "descartes": {
-        "sin_texto": 2,
-        "http_fuente": 2,
-        "copia_literal": 4,
-        "error_ia": 1
+        "sin_texto": 1,
+        "copia_literal": 1
       },
-      "en_espera_omitidos": 3,
+      "en_espera_omitidos": 6,
       "segunda_pasada": {
-        "revisados": 6,
-        "generados": 1
+        "revisados": 1,
+        "generados": 0
       },
       "aplazados_segunda_pasada": 0,
       "reintentos_espera": {
-        "revisados": 2,
-        "generados": 0
+        "revisados": 3,
+        "generados": 1
       },
-      "imagenes_nuevas": 4,
+      "imagenes_nuevas": 1,
       "imagenes_revisadas": 1
     },
     "baloncesto_por_competicion": {
       "nba": {
-        "total": 14,
-        "con_resumen_propio": 11,
-        "con_imagen": 12,
+        "total": 12,
+        "con_resumen_propio": 10,
+        "con_imagen": 11,
         "enlace_indirecto": 0
       },
       "acb": {
@@ -54,9 +53,9 @@
         "enlace_indirecto": 0
       },
       "euroliga": {
-        "total": 18,
-        "con_resumen_propio": 17,
-        "con_imagen": 18,
+        "total": 16,
+        "con_resumen_propio": 15,
+        "con_imagen": 16,
         "enlace_indirecto": 0
       },
       "baloncesto": {
@@ -68,16 +67,16 @@
     }
   },
   "diagnostico_imagenes": {
-    "actualizado": "2026-12-23T01:48:21.945357+00:00",
+    "actualizado": "2026-12-23T02:39:56.019733+00:00",
     "total": 100,
-    "con_imagen": 94,
-    "sin_imagen": 6
+    "con_imagen": 95,
+    "sin_imagen": 5
   },
-  "duplicados_descartados": 15,
+  "duplicados_descartados": 14,
   "directos_duplicados_descartados": 0,
-  "casi_identicas_descartadas": 22,
+  "casi_identicas_descartadas": 23,
   "sin_fecha_descartadas": 0,
-  "caducadas_48h_descartadas": 451,
+  "caducadas_48h_descartadas": 450,
   "fuentes": [
     {
       "medio": "Marca",
@@ -121,17 +120,17 @@
     },
     {
       "medio": "Champions League · Actualidad internacional",
-      "noticias": 13,
+      "noticias": 15,
       "estado": "Correcto"
     },
     {
       "medio": "Europa League · Actualidad internacional",
-      "noticias": 14,
+      "noticias": 15,
       "estado": "Correcto"
     },
     {
       "medio": "Premier League · Actualidad internacional",
-      "noticias": 22,
+      "noticias": 21,
       "estado": "Correcto"
     },
     {
@@ -141,12 +140,12 @@
     },
     {
       "medio": "Serie A · Actualidad internacional",
-      "noticias": 7,
+      "noticias": 6,
       "estado": "Correcto"
     },
     {
       "medio": "Bundesliga · Actualidad internacional",
-      "noticias": 19,
+      "noticias": 18,
       "estado": "Correcto"
     },
     {
@@ -161,7 +160,7 @@
     },
     {
       "medio": "MLS · Actualidad internacional",
-      "noticias": 22,
+      "noticias": 23,
       "estado": "Correcto"
     },
     {
@@ -176,7 +175,7 @@
     },
     {
       "medio": "ESPN · Fútbol",
-      "noticias": 11,
+      "noticias": 12,
       "estado": "Correcto"
     },
     {
@@ -246,7 +245,7 @@
     },
     {
       "medio": "ESPN Deportes",
-      "noticias": 17,
+      "noticias": 15,
       "estado": "Correcto"
     },
     {
@@ -639,18 +638,6 @@
     }
   ],
   "enlaces_resueltos_google": {
-    "a33c4213d3bf7382": "https://www.mundodeportivo.com/baloncesto/nba/20261221/1004265472/celtics-siguen-imparables-booker-wembanyama-antetokounmpo-adebayo-dominan.html",
-    "1e21eadfbf537e1f": "https://www.mundodeportivo.com/baloncesto/nba/20261221/1004265460/aday-mara-cal-arena-nba-le-empieza-calado.html",
-    "efedf469e245db99": "https://m.dongqiudi.com/es/stats/corners/50000400-1870",
-    "63e424b357871076": "https://m.dongqiudi.com/es/team/50001279/2018-19",
-    "639ac8dec0cd025d": "https://m.dongqiudi.com/es/clubes-espanoles-en-europa-vivo",
-    "b9020b7cfccd642c": "https://www.tufutbolero.com/novedades/bein-sports-y-la-ligue-1-los-clubes-cobraran-menos-de-lo-anu-2a75f1",
-    "2aa074adb206b745": "https://m.dongqiudi.com/es/team/50001448/2019-20",
-    "66296487ba198a94": "https://www.beinsports.com/es-us/football/bundesliga/articles/el-bayern-a%C3%BAn-no-descarta-a-lewandowski-2026-12-21",
-    "2a8bdd5bdc409167": "https://as.com/baloncesto/nba/la-nba-de-estafa-en-estafa-de-kawhi-a-gary-trent-a-las-vegas-f202612-n/",
-    "69e5f726aa796c06": "https://www.espn.com/nba/story/_/id/50844983/grand-theft-auto-vi-affected-league-wide-performance",
-    "acea7a44e094fc5b": "https://www.mundodeportivo.com/baloncesto/euroliga/20261221/1004265530/scariolo-hapoel-da-golpe-mercado-firmando-jugador-euroliga-grandes-estrellas.html",
-    "fef9722e064076a8": "https://www.marca.com/baloncesto/acb/2026/12/20/casademont-zaragoza-real-madrid-horario-ver-hoy-tv-partido-liga-endesa.html",
     "f5b0280310e203dd": "https://www.marca.com/baloncesto/acb/2026/12/19/ilerna-lleida-toma-aire-cree-permanencia.html",
     "c5bf61176e9919ee": "https://espndeportes.espn.com/basquetbol/nba/cronica/_/juegoId/401910142",
     "87a6cf91295666c8": "https://www.tufutbolero.com/novedades/el-marsella-sin-publico-en-europa-hasta-el-final-de-la-tempo-51ce43",
@@ -1138,21 +1125,86 @@
     "142eb666669d2ae9": "https://www.flashscore.es/noticias/futbol-laliga-ea-sports-donde-ver-el-celta-atletico-de-madrid-en-tv-y-online-onces-y-previa-laliga/IV7EfivP/",
     "79f03a170f15fb7e": "https://m.dongqiudi.com/es/article/100102430",
     "aad69c39a5ab0402": "https://www.dazn.com/en-ES/home/i31dzatbxgzr1lqqkgrt7r623/7d6pwtf8so8rl3oaasn0sbf2g",
-    "05cbb915a6cc0bf6": "https://www.allfootballapp.com/es/articles/6196866-ceo-agensi-endrick-menyindir-di-media"
+    "05cbb915a6cc0bf6": "https://www.allfootballapp.com/es/articles/6196866-ceo-agensi-endrick-menyindir-di-media",
+    "bfa58c1557da7f44": "https://www.marca.com/baloncesto/nba/warriors-mavericks/2026/12/23/02_0202_20261223_7422_7420-directo.html",
+    "6d5964477e99e373": "https://www.mundodeportivo.com/baloncesto/euroliga/20261221/1004265498/sekulic-cuerdas.html",
+    "d93f6401acc60b6f": "https://www.espn.com/nba/story/_/id/50844076/milwaukee-bucks-gary-trent-jr-cap-circumvention-nba",
+    "2e760df3863f9878": "https://www.mundodeportivo.com/baloncesto/nba/20261221/1004265463/kevin-durant-entusiasmado-ayudar-psg-nba-europa-ayudar-todos-aspectos-juego.html",
+    "c2bd288be92e9f28": "https://www.marca.com/baloncesto/acb/2026/12/20/surne-bilbao-barcelona-horario-ver-hoy-tv-partido-liga-endesa.html",
+    "35a041d6e7b66505": "https://as.com/baloncesto/nba/flagg-es-el-futuro-f202612-n/",
+    "e5e33a85769f2054": "https://www.vssports.com.py/versus/2026/12/18/marsella-jugara-sus-partidos-en-casa-sin-publico-en-la-europa-league",
+    "dd556b12382e7a3a": "https://www.beinsports.com/es-us/football/ligue-1/articles/las-cinco-grandes-revelaciones-de-la-ligue-1-antes-del-par%C3%B3n-invernal-2026-12-18",
+    "09bdc15a6e6feae8": "https://m.dongqiudi.com/es/europa-league",
+    "30b24dd7ea05cc90": "https://m.dongqiudi.com/es/article/100101401",
+    "27e0a45a1845cae4": "https://m.dongqiudi.com/es/article/100102417",
+    "1078b59d15d90e38": "https://m.dongqiudi.com/es/article/100101380"
   },
   "intentos_resolucion_google": {
     "bf67a4bcaaba59f6": "2026-12-20T00:02:17.917900+00:00"
   },
   "noticias": [
     {
-      "titulo": "Di Carlo: \"No hay nada más sagrado que ser hincha de River y \"ya llevo 13 años de deterioro\"",
+      "titulo": "Deportivo Madryn, la revancha con poder político, viento a favor y fútbol",
+      "medio": "Olé",
+      "enlace": "https://www.ole.com.ar/deportivo-madryn/ascenso-madryn-nacional-reducido-colon-fina_0_SytG1dqSO8.html",
+      "fecha": "2026-12-23T02:18:52+00:00",
+      "competicion": "argentina",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.ole.com.ar/images/2025/10/27/XrH_vnzRD_1200x630__1.jpg",
+      "resumen_propio": "Los hermanos Sastre, dueños del Deportivo Madryn, han logrado el ascenso tras vencer a Colón en la final del Reducido, cerrando un ciclo de aspiraciones que comenzó tras la muerte de su padre Abel."
+    },
+    {
+      "titulo": "El ascenso de Deportivo Madryn y lo que se viene: el Clásico del Fibrón",
+      "medio": "Olé",
+      "enlace": "https://www.ole.com.ar/deportivo-madryn/mayor-distancia-liga-profesional-futbol-argentino-2027-kilometros-deportivo-madryn-vs-atletico-tucuman_0_2unYCeBwcm.html",
+      "fecha": "2026-12-23T02:13:07+00:00",
+      "competicion": "argentina",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.ole.com.ar/images/2026/12/20/Tba9KMIWh_1200x630__1.jpg",
+      "resumen_propio": "El ascenso del Deportivo Madryn al fútbol argentino obligará a la AFA a gestionar logísticamente viajes de casi 1.950 kilómetros para el partido más largo de la Liga Profesional 2027, frente al Atlético Tucumán. El cruce entre el estadio de Madryn y el José Fierro de Tucumán supera en distancia a los partidos más largos de las ligas de España, Italia y Francia."
+    },
+    {
+      "titulo": "Nueve campeones en tres años: no siempre ganan los mismos en el fútbol argentino",
+      "medio": "Olé",
+      "enlace": "https://www.ole.com.ar/futbol-primera/clubes-campeones-anos-futbol-argentino-abanico-competencias-liga-profesional_0_keLdEnSrc5.html",
+      "fecha": "2026-12-23T02:03:32+00:00",
+      "competicion": "argentina",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.ole.com.ar/images/2026/12/22/8UcBgk-M5_1200x630__1.jpg",
+      "resumen_propio": "El fútbol argentino ha entregado nueve campeones distintos en los últimos tres años, incluyendo equipos como Platense, Independiente Rivadavia y Central Córdoba, según recoge Olé."
+    },
+    {
+      "titulo": "Warriors - Mavericks en directo | Última hora de NBA en vivo hoy",
+      "medio": "MARCA",
+      "enlace": "https://www.marca.com/baloncesto/nba/warriors-mavericks/2026/12/23/02_0202_20261223_7422_7420-directo.html",
+      "fecha": "2026-12-23T02:00:00+00:00",
+      "competicion": "nba",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "imagen": "https://objetos.estaticos-marca.com/assets/amp/AMP-DIRECTO-baloncesto-es.png"
+    },
+    {
+      "titulo": "Marco Beltrán, el orgullo mexicano que cumple el sueño con New Mexico",
+      "medio": "ESPN Deportes",
+      "enlace": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQTWhiZzN2Xzc5Z21LRzRHUHFEUl9tYk9LSzNSYUMwVjJCX2VCdUlGMkJNMVNSUjdhN0hEMGx0bzNHNVYyX2RRSnRwdlpyZEJCSDFHR2FRa1RvaG9xeXJQRlR1enpsUXlMNC1fWjZQYUZyNk11XzNWVTB0WmtkbVI1dE1IeGhRZ3pKWHd0c1NIRTVKYVNTQ3QyTFFWQzZoRFhEOFJPbUZqZTd2cU5hazJGRWdjdEJUVk9FVXRySVplUWpTQQ?oc=5",
+      "fecha": "2026-12-23T01:40:00+00:00",
+      "competicion": "deportes",
+      "deporte": "deportes",
+      "tipo_contenido": "enlace_indirecto"
+    },
+    {
+      "titulo": "Di Carlo, con piel de gallina: chanza por la mitad más uno y \"somos un club popular\"",
       "medio": "Olé",
       "enlace": "https://www.ole.com.ar/river-plate/stefano-di-carlo-river-presidente-dijo-leonardo-ponzio_0_I4HUkrCS6O.html",
       "fecha": "2026-12-23T01:30:22+00:00",
       "competicion": "argentina",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/12/23/l1GAIBzQO_1200x630__1.jpg"
+      "imagen": "https://www.ole.com.ar/images/2026/12/23/l1GAIBzQO_1200x630__1.jpg",
+      "resumen_propio": "El presidente de River, Stéfano Di Carlo, se burló de la frase \"la mitad +1\" de Boca y aseguró que su club es el más popular del mundo."
     },
     {
       "titulo": "Ariel Holan, sobre la elección de DT en Independiente: del \"respeto la decisión aunque no esté de acuerdo\" al \"hay que apoyar\"",
@@ -1164,6 +1216,15 @@
       "tipo_contenido": "noticia",
       "imagen": "https://www.ole.com.ar/images/2026/04/05/tWgOtffEJ_1200x630__1.jpg",
       "resumen_propio": "El ex técnico Ariel Holan, que perdió la elección de DT frente a Gustavo Álvarez, respeta la decisión de la conducción de Nakis y reclama ahora \"apoyar\" al nuevo entrenador."
+    },
+    {
+      "titulo": "Whitecaps win in MLS Cup nears 1.3M viewers, biggest audience in 4 years",
+      "medio": "ESPN",
+      "enlace": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPbnJiNUR5dXZBUU9sTElKXzZaRDhweUI0eDlITFRHaGJ6d0NnSDdfT0lhZVBfWTIzWUlKMU1iMzhKa3ItU1JCRU1QT3F1Q3ExRmJncmJNY0xwWEkzNjhHeGo1WE5zSHZzaTVRRlpJRUw4eVhuTENsWTUyd3NUTF9NbkIwQTU0UUxhdnc?oc=5",
+      "fecha": "2026-12-23T00:49:00+00:00",
+      "competicion": "internacional",
+      "deporte": "futbol",
+      "tipo_contenido": "enlace_indirecto"
     },
     {
       "titulo": "Facundo Campazzo fue expulsado en el partido del Real Madrid: ¿qué pasó?",
@@ -1195,7 +1256,7 @@
       "competicion": "argentina",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/11/15/5xcya2I3i_1200x630__1.jpg",
+      "imagen": "https://www.ole.com.ar/images/2026/12/23/DZHawEDYb_1200x630__1.jpg",
       "resumen_propio": "Dybala aseguró en el aeropuerto que su amistad con Paredes no implica nada y que, por respeto a su club, solo hablará de la Roma."
     },
     {
@@ -1232,25 +1293,6 @@
       "resumen_propio": "La FIFA sancionó a San Lorenzo con una nueva inhibición por la deuda impaga con Diego Rodríguez, que asciende a cerca de un millón de dólares, según confirmó el portal de la institución. La dirigencia azulgrana anunció su intención de apelar a la medida, que se suma a otras sanciones anteriores por deudas con otros jugadores."
     },
     {
-      "titulo": "A Coruña abre sus puertas a LALIGA EXPERIENCE en la visita del Real Madrid a Riazor",
-      "medio": "LALIGA",
-      "enlace": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNXzFaMnhGZ2hTVzNWdEVobjN1c2gzQi1rc2ZXU3FIakdZX3NpdTNCOWlUWjRyTkpGQWY0M3NzMGRiX3dtdXByUHBMTW9oZEt6MGx5dmpVcXZjMFlSY0xsWmhESDNfb2lCeDg5RTN4eDZWZElIQUtMMkdvaGk3dk5hUGo0Yk92dTJia0lqQ2FSb1kyQUhtelRNRDFNQk5CRi1FYzA3b3hKbldaUk1vV1pnNHlsdUsxZkJjZjJ5RllR?oc=5",
-      "fecha": "2026-12-22T23:58:40+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "enlace_indirecto"
-    },
-    {
-      "titulo": "A Diego lo dejaron morir, lo mataron",
-      "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/opinion/maradona-juicio-condena-sentencia-diego_0_504TkeYIRV.html",
-      "fecha": "2026-12-22T23:57:30+00:00",
-      "competicion": "argentina",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/12/22/Fr_azhE84_1200x630__1.jpg"
-    },
-    {
       "titulo": "NBA approves new franchise in Las Vegas",
       "medio": "BBC Sport · Baloncesto",
       "enlace": "https://www.bbc.co.uk/sport/basketball/articles/cm9qqvpyd8ydo?at_medium=RSS&at_campaign=rss",
@@ -1269,39 +1311,8 @@
       "competicion": "acb",
       "deporte": "baloncesto",
       "tipo_contenido": "noticia",
-      "resumen_propio": "Edy Tavares iguala a Jaycee Carroll como el extranjero con más partidos en la historia del Real Madrid tras jugar ante el Casademont Zaragoza y podría superar el récord este martes en la Virtus. El pívot destacó que siente orgullo por la cifra y que su objetivo es disfrutar mientras juega.",
-      "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/21/6b28e2be2e568.jpeg"
-    },
-    {
-      "titulo": "Malaspina y un mensaje optimista para Boca por Francisco Álvarez: \"Va a salir algo bueno\"",
-      "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/boca-juniors/boca-argentinosjuniors-franciscoalvarez-juanromanriquelme-cristianmalaspina-copaargentina2027-tycsports-premiosolimpia-jabessaralegui-lucasblondel-nicolasfigal-rodolfoarruabarrena-lautarodilollo-lapaternal-xeneize_0_Q6sFm7rGzQ.html",
-      "fecha": "2026-12-22T23:41:18+00:00",
-      "competicion": "argentina",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/12/22/0OoMeoDZc_1200x630__1.jpg",
-      "resumen_propio": "El presidente de Argentinos Juniors, Cristian Malaspina, aseguró que hay avances y que \"va a salir algo bueno\" por Francisco Álvarez, aunque aún existen diferencias económicas con Boca."
-    },
-    {
-      "titulo": "Las claves de la Liga Profesional 2027",
-      "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/futbol-primera/afa-primeradivision-apertura-clausura-boca-river_0_hZhnBbgFCh.html",
-      "fecha": "2026-12-22T23:39:42+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/12/23/GTjhy_r6S_1200x630__1.jpg",
-      "resumen_propio": "La AFA anunció el sorteo del Apertura y Clausura de la Liga Profesional 2027, que comenzará el 24 de enero y finalizará el 12 de diciembre, con partidos los fines de semana y Boca y River en Bombonera."
-    },
-    {
-      "titulo": "Premier League: Sky Sports: Arsenal busca a Alex Scott por 100 mdd y podría vender a Zubimendi",
-      "medio": "懂球帝",
-      "enlace": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5ncm9ZQTJsX3hFNGRUOTZ3NV9JbmZMXzBzT1VVWmdUT29KbXJJWUFiZGt1Szc2aExhOTV3Q3lTNjBfOEFlZVZlQ3VORHNXanFsTjd5ZTNRSQ?oc=5",
-      "fecha": "2026-12-22T23:36:38+00:00",
-      "competicion": "premier",
-      "deporte": "futbol",
-      "tipo_contenido": "enlace_indirecto"
+      "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/21/6b28e2be2e568.jpeg",
+      "resumen_propio": "Edy Tavares iguala a Jaycee Carroll como el extranjero con más partidos en la historia del Real Madrid tras jugar ante el Casademont Zaragoza y podría superar el récord este martes en la Virtus. El pívot destacó que siente orgullo por la cifra y que su objetivo es disfrutar mientras juega."
     },
     {
       "titulo": "Scariolo se estrena ganando con el Hapoel Tel Aviv",
@@ -1550,17 +1561,6 @@
       "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/10/23/6adb352d90790.jpeg"
     },
     {
-      "titulo": "El Barça pone fin a su pesadilla europea con una victoria ante el ASVEL",
-      "medio": "Eurohoops",
-      "enlace": "https://www.eurohoops.net/es/euroleague-es/2054038/el-barca-pone-fin-a-su-pesadilla-europea-con-una-victoria-ante-el-asvel/",
-      "fecha": "2026-12-22T21:14:00+00:00",
-      "competicion": "euroliga",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://images.eurohoops.net/2026/12/b72084ee-umoja-gibson-600x314.jpg",
-      "resumen_propio": "El Barça rompió una racha de siete derrotas consecutivas en la Euroliga al imponerse al ASVEL por 85-93 en territorio francés, con una destacada actuación de Dain Dainja (18 puntos y 10 rebotes)."
-    },
-    {
       "titulo": "Nkunku renace en Leipzig y el Milan se frota las manos",
       "medio": "Mundo Deportivo",
       "enlace": "https://www.mundodeportivo.com/futbol/fichajes/20261222/1004266133/nkunku.html",
@@ -1768,6 +1768,17 @@
       "resumen_propio": "Valencia Basket cierra la primera vuelta de la Euroliga en Kaunas con la duda de su base TJ Shorts, lesionado en el tobillo izquierdo. El conjunto taronja llega cuarto y busca igualar su mejor primera vuelta, mientras que el Zalgiris Kaunas, dirigido interinamente por Mantas Sernius, busca cortar dos derrotas consecutivas."
     },
     {
+      "titulo": "Dalma Maradona: \"Esta condena le deja descansar en paz\"",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/internacional/20261222/1004266116/dalma-maradona-condena-le-deja-descansar-paz.html",
+      "fecha": "2026-12-22T18:28:08+00:00",
+      "competicion": "internacional",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/22/6b2ac0a921718.jpeg",
+      "resumen_propio": "Dalma Maradona afirmó que la condena a los médicos permite a su padre \"descansar en paz\" y expresó su alivio junto a su hermana Gianinna, aunque ambas advirtieron que continuarán reclamando justicia."
+    },
+    {
       "titulo": "Otro hito de Vicente Moreno en Qatar",
       "medio": "AS",
       "enlace": "https://as.com/futbol/internacional/otro-hito-de-vicente-moreno-en-qatar-f202612-n/",
@@ -1856,6 +1867,39 @@
       "resumen_propio": "Claudio Giráldez destacó el talento innato de Ángel Arcos desde prebenjamín, quien tras una progresiva incorporación al Celta y un examen de conciencia tras ser dejado fuera de la convocatoria, respondió con un gol en la prórroga para ayudar al Fortuna a clasificarse para la final del playoff de ascenso."
     },
     {
+      "titulo": "Cerezo y Gil Marín brindaron por un rojiblanco 2027 ante mil empleados",
+      "medio": "AS",
+      "enlace": "https://as.com/futbol/cerezo-y-gil-marin-brindaron-por-un-rojiblanco-2027-ante-mil-empleados-f202612-n/",
+      "fecha": "2026-12-22T17:11:09+00:00",
+      "competicion": "general",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://img.asmedia.epimg.net/resizer/v2/6ZI6KZZ27NH2NOZQNUHVX6BI4M.jpg?auth=85b7bdcf852706cf42f6bbbfd4d0db04b32f1d8faa324e3d1078d01feac10449",
+      "resumen_propio": "El presidente Enrique Cerezo y el consejero delegado Miguel Ángel Gil Gil Marín brindaron por la Navidad y por la Ciudad del Deporte, que se convertirá en realidad en 2027, en un acto con más de mil empleados."
+    },
+    {
+      "titulo": "Aguirre está subido en la montaña rusa del Valencia",
+      "medio": "AS",
+      "enlace": "https://as.com/futbol/primera/aguirre-esta-subido-en-la-montana-rusa-del-valencia-f202612-n/",
+      "fecha": "2026-12-22T17:08:39+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://img.asmedia.epimg.net/resizer/v2/CW777XOEZFMKZOITMDPC73PHLA.jpg?auth=2c74b531d7327657f533d9e1e75fb280a5d154ae7726488142faa9590ba51e26",
+      "resumen_propio": "Javier Aguirre reconoce que le cuesta revertir la dinámica del Valencia tras nueve partidos, aunque mantiene al equipo a cuatro puntos del descenso y cumple con el objetivo de evitar la cláusula de despido."
+    },
+    {
+      "titulo": "Bernardo Silva: “Tenía la opción de irme a otros países, pero al Madrid no le puedes decir que no”",
+      "medio": "AS",
+      "enlace": "https://as.com/futbol/primera/bernardo-silva-tenia-la-opcion-de-irme-a-otros-paises-pero-al-madrid-no-le-puedes-decir-que-no-f202612-n/",
+      "fecha": "2026-12-22T16:50:53+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://img.asmedia.epimg.net/resizer/v2/FD5EBGFVB5HZJCDAQ37LSCPYDM.JPG?auth=4805f7dab3b22d71e107988259e6b5ceb2c849f033fc1dea80a75686e2de83b5",
+      "resumen_propio": "El mediocentro portugués confiesa que rechazó ofertas de otros países para fichar por el Madrid y asegura que jugar bajo las órdenes de Mourinho es una oportunidad que no podía dejar pasar."
+    },
+    {
       "titulo": "Nemanja Nedovic, feliz por su regreso 9 años después, dice que quiere dar su \"mejor nivel\"",
       "medio": "Mundo Deportivo",
       "enlace": "https://www.mundodeportivo.com/baloncesto/acb/20261222/1004266090/nemanja-nedovic-feliz-regreso-9-anos-dice-quiere-dar-mejor-nivel.html",
@@ -1867,14 +1911,15 @@
       "resumen_propio": "El escolta serbio Nemanja Nedovic, de 35 años, firma hasta final de temporada con el Unicaja y asegura que hará todo lo posible por ofrecer su mejor nivel tras nueve años de ausencia."
     },
     {
-      "titulo": "Última hora sobre Manuel Neuer",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/bundesliga/20261222/1004266068/ultima-hora-sobre-manuel-neuer.html",
-      "fecha": "2026-12-22T15:52:00+00:00",
-      "competicion": "bundesliga",
+      "titulo": "Mensaje de Dro a Luis Enrique",
+      "medio": "AS",
+      "enlace": "https://as.com/futbol/internacional/dro-pide-sitio-f202612-n/",
+      "fecha": "2026-12-22T16:23:52+00:00",
+      "competicion": "internacional",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2026/12/22/6b2a9a669cb86.r_d.516-276-12500.jpeg"
+      "imagen": "https://vdmedia.as.com/mcv/diarioas/multimedia/20261222/1252350_170442_still.0000001.jpg",
+      "resumen_propio": "El asturiano Luis Enrique, técnico del PSG, ha pedido paciencia con Dro, su joven mediocentro, tras su buena racha de titularidades y asistencias en los últimos partidos."
     },
     {
       "titulo": "Arthur: “Estaba en la playa jugando con Messi y Suárez, pensé que era el mejor día de mi vida”",
@@ -2128,47 +2173,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/22/h_Mvg1hAXubYnBdxm.jpeg",
       "resumen_propio": "Doncic anotó 39 puntos y Kessler aportó 17 y 20 rebotes para guiar a los Lakers, que vencieron por 109-108 a los Pacers gracias a un robo de LaRavia en el último suspiro."
-    },
-    {
-      "titulo": "Tony Parker: cuando quieres hacerlo todo",
-      "medio": "Diario AS",
-      "enlace": "https://as.com/baloncesto/euroliga/tony-parker-cuando-quieres-hacerlo-todo-f202612-n/",
-      "fecha": "2026-12-22T06:32:39+00:00",
-      "competicion": "euroliga",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://img.asmedia.epimg.net/resizer/v2/UUYQ4SU2HNMK3KOWAIBG5W5A6A.jpg?auth=0942022adec87ae1ee3ad7f5a203b7f7b99a014948afe14a9960a6e14d1fe61e&width=1472&height=828&focal=1056%2C271",
-      "resumen_propio": "Tony Parker, propietario y entrenador del ASVEL, asume la dirección deportiva del club que él mismo transformó, pero su ambicioso proyecto se enfrenta a una dura realidad tras recortes presupuestarios y la salida de estrellas."
-    },
-    {
-      "titulo": "Resumen del partido Lakers 109-108 Pacers (21 de Dic., 2026)",
-      "medio": "ESPN Deportes",
-      "enlace": "https://espndeportes.espn.com/basquetbol/nba/cronica/_/juegoId/401910167",
-      "fecha": "2026-12-22T05:47:53+00:00",
-      "competicion": "nba",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia"
-    },
-    {
-      "titulo": "La NCAA pone límites a los fichajes de extranjeros y frena la fuga de talento en el baloncesto español",
-      "medio": "MARCA",
-      "enlace": "https://www.marca.com/baloncesto/nba/2026/12/22/ncaa-pone-limites-fichajes-extranjeros-frena-fuga-talento-baloncesto-espanol.html",
-      "fecha": "2026-12-22T04:47:32+00:00",
-      "competicion": "nba",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/22/6b2a00a8aaf51.jpeg"
-    },
-    {
-      "titulo": "Nike rompe su contrato vitalicio con Kevin Durant: \"Sorprendido y entristecido\"",
-      "medio": "MARCA",
-      "enlace": "https://www.marca.com/baloncesto/nba/2026/12/22/nike-rompe-contrato-vitalicio-kevin-durant-sorprendido-entristecido.html",
-      "fecha": "2026-12-22T04:01:50+00:00",
-      "competicion": "nba",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/22/6b29f5f847451.jpeg",
-      "resumen_propio": "Nike ha puesto fin a su relación comercial con Kevin Durant tras su inversión en la Futures Basketball League, una competición que compite con la EYBL de la marca. El jugador ha declarado que se siente \"sorprendido y entristecido\" por la decisión de la multinacional."
     },
     {
       "titulo": "Manchester City podría descender y jugar competiciones europeas: qué dice el reglamento",
