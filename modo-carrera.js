@@ -806,7 +806,8 @@ function renderCareerSquadPlanner(c,club,players,content){
  // "Rellenar mejor once". "Vaciar once" conserva los huecos vacíos.
  let autoFillMissing=!savedPlanner.lineup_cleared&&selected.filter(Boolean).length===0;
  let lineupCleared=!!savedPlanner.lineup_cleared;
- const sorted=[...players].sort((a,b)=>(Number(b.current_overall)||0)-(Number(a.current_overall)||0)||a.player_name.localeCompare(b.player_name,"es"));
+ const available=players.filter(p=>!isPlayerInjured(p));
+ const sorted=[...available].sort((a,b)=>(Number(b.current_overall)||0)-(Number(a.current_overall)||0)||a.player_name.localeCompare(b.player_name,"es"));
  const getSlots=()=>FORMATION_SLOTS[formation]||FORMATION_SLOTS["4-3-3"];
  const bestFor=(position,used)=>{
   const group=plannerPositionGroup(position);
@@ -817,13 +818,13 @@ function renderCareerSquadPlanner(c,club,players,content){
  const normalise=()=>{
   const slots=getSlots(),used=new Set();
   selected=slots.map((pos,index)=>{
-   const current=players.find(p=>p.id===selected[index]);
+   const current=available.find(p=>p.id===selected[index]);
    if(current&&!used.has(current.id)){used.add(current.id);return current.id}
    if(!autoFillMissing)return "";
    const candidate=bestFor(pos,used);if(candidate)used.add(candidate.id);return candidate?.id||"";
   });
   autoFillMissing=false;
-  bench=bench.filter(id=>players.some(p=>p.id===id)&&!used.has(id)).slice(0,7);
+  bench=bench.filter(id=>available.some(p=>p.id===id)&&!used.has(id)).slice(0,7);
  };
  const draw=()=>{
   normalise();
@@ -846,14 +847,14 @@ function renderCareerSquadPlanner(c,club,players,content){
   const known=selected.filter(Boolean).map(id=>players.find(p=>p.id===id)).filter(p=>Number.isFinite(Number(p?.current_overall)));
   const average=known.length?(known.reduce((sum,p)=>sum+Number(p.current_overall),0)/known.length).toFixed(1):"—";
   content.innerHTML='<div class="panel-head"><div><h2>SQUAD PLANNER</h2><span class="panel-kicker">PLANIFICA TU PLANTILLA · ONCE Y BANQUILLO INDEPENDIENTES DE LA TÁCTICA ACTIVA</span></div><div class="planner-save-state" id="plannerSaveState">CAMBIOS SIN GUARDAR</div></div>'+
-   '<div class="workspace-kpis"><div class="workspace-kpi"><small>JUGADORES</small><b>'+players.length+'</b></div><div class="workspace-kpi"><small>ONCE</small><b>'+selected.filter(Boolean).length+'/11</b></div><div class="workspace-kpi"><small>MEDIA CONOCIDA</small><b>'+average+'</b></div><div class="workspace-kpi"><small>SUPLENTES</small><b>'+bench.filter(Boolean).length+'/7</b></div></div>'+
+   '<div class="workspace-kpis"><div class="workspace-kpi"><small>DISPONIBLES</small><b>'+available.length+'</b></div><div class="workspace-kpi"><small>ONCE</small><b>'+selected.filter(Boolean).length+'/11</b></div><div class="workspace-kpi"><small>MEDIA CONOCIDA</small><b>'+average+'</b></div><div class="workspace-kpi"><small>SUPLENTES</small><b>'+bench.filter(Boolean).length+'/7</b></div></div>'+
    '<section class="panel planner-board"><div class="planner-toolbar"><label>FORMACIÓN<select id="plannerFormation">'+CAREER_PLANNER_FORMATIONS.map(value=>'<option '+(value===formation?"selected":"")+'>'+value+'</option>').join("")+'</select></label><button class="btn secondary" id="plannerAutoFill">RELLENAR MEJOR ONCE</button><button class="btn secondary" id="plannerClear">VACIAR ONCE</button></div>'+
    '<div class="planner-pitch-wrap"><div class="planner-pitch" id="plannerPitch"><div class="planner-pitch-line"></div><div class="planner-pitch-circle"></div><div class="planner-pitch-box planner-pitch-box-top"></div><div class="planner-pitch-box planner-pitch-box-bottom"></div><div class="planner-pitch-slots">'+slotMarkup+'</div></div></div>'+
    '<div class="planner-section-head"><h3>BANQUILLO</h3><span>7 plazas · no se repiten jugadores</span></div><div class="planner-bench-grid">'+benchMarkup+'</div>'+
    '<div class="workspace-actions"><button class="btn" id="plannerSave">GUARDAR PLANIFICACIÓN</button><button class="btn secondary" data-planner-go-tactics>ABRIR TÁCTICAS</button></div>'+
-   '<p class="workspace-note">La planificación se guarda como propuesta de plantilla. No modifica la táctica activa hasta que decidas aplicarla desde Tácticas.</p></section>'+
+   '<p class="workspace-note">Los jugadores lesionados se muestran fuera de la selección hasta recibir el alta. La planificación se guarda como propuesta de plantilla. No modifica la táctica activa hasta que decidas aplicarla desde Tácticas.</p></section>'+
    '<div class="panel"><h3>PROFUNDIDAD DE PLANTILLA</h3><p class="workspace-note">Cobertura orientativa por líneas, calculada con los jugadores disponibles.</p>'+
-   '<div class="planner-depth-grid">'+[{label:"PORTEROS",group:"POR",target:2},{label:"DEFENSAS",group:"DEF",target:6},{label:"CENTROCAMPISTAS",group:"MID",target:6},{label:"DELANTEROS",group:"ATT",target:4}].map(g=>{const list=players.filter(p=>plannerPositionGroup(p.position)===g.group);return '<div class="planner-depth-card"><b>'+g.label+'</b><strong>'+list.length+' / '+g.target+'</strong><small>'+(list.length<g.target?"Necesita refuerzos":"Cobertura suficiente")+'</small></div>'}).join("")+'</div></div>';
+   '<div class="planner-depth-grid">'+[{label:"PORTEROS",group:"POR",target:2},{label:"DEFENSAS",group:"DEF",target:6},{label:"CENTROCAMPISTAS",group:"MID",target:6},{label:"DELANTEROS",group:"ATT",target:4}].map(g=>{const list=available.filter(p=>plannerPositionGroup(p.position)===g.group);return '<div class="planner-depth-card"><b>'+g.label+'</b><strong>'+list.length+' / '+g.target+'</strong><small>'+(list.length<g.target?"Necesita refuerzos":"Cobertura suficiente")+'</small></div>'}).join("")+'</div></div>';
   pcHydrateFaces(content);
   content.querySelector("#plannerFormation").addEventListener("change",event=>{formation=event.target.value;selected=[];bench=[];lineupCleared=false;autoFillMissing=true;draw()});
   content.querySelector("#plannerAutoFill").addEventListener("click",()=>{selected=[];bench=[];lineupCleared=false;autoFillMissing=true;draw()});
