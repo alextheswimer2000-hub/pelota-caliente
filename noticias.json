@@ -1,62 +1,64 @@
 {
-  "ultima_actualizacion": "2026-12-23T23:06:17.902168+00:00",
+  "ultima_actualizacion": "2026-12-23T23:44:32.957632+00:00",
   "total_noticias": 100,
-  "total_con_resumen_propio": 80,
-  "pendientes_de_resumen": 20,
-  "pendientes_resumibles_auto": 14,
+  "total_con_resumen_propio": 78,
+  "pendientes_de_resumen": 22,
+  "pendientes_resumibles_auto": 15,
   "diagnostico_resumenes": {
-    "actualizado": "2026-12-23T23:07:32.993135+00:00",
+    "actualizado": "2026-12-23T23:45:10.149222+00:00",
     "total": 100,
-    "con_resumen_propio": 80,
-    "pendientes_total": 20,
-    "pendientes_resumibles": 14,
+    "con_resumen_propio": 78,
+    "pendientes_total": 22,
+    "pendientes_resumibles": 15,
     "no_resumibles_auto": {
-      "directo_en_vivo": 1,
+      "directo_en_vivo": 2,
       "video_o_galeria": 2,
       "enlace_indirecto": 2,
       "pagina_de_datos": 1
     },
-    "no_resumibles_total": 6,
-    "cobertura_sobre_resumibles_pct": 85.1,
+    "no_resumibles_total": 7,
+    "cobertura_sobre_resumibles_pct": 83.9,
     "ultima_ejecucion": {
-      "fecha": "2026-12-23T23:07:32.983610+00:00",
-      "revisados": 25,
-      "generados": 10,
+      "fecha": "2026-12-23T23:45:10.139753+00:00",
+      "revisados": 15,
+      "generados": 4,
       "descartes": {
-        "http_fuente": 5,
+        "http_fuente": 3,
+        "error_fuente": 1,
         "sin_texto": 1,
-        "copia_literal": 2
+        "copia_literal": 2,
+        "no_publicable": 1
       },
-      "en_espera_omitidos": 3,
+      "en_espera_omitidos": 7,
       "segunda_pasada": {
-        "revisados": 4,
-        "generados": 2
+        "revisados": 3,
+        "generados": 0
       },
-      "aplazados_segunda_pasada": 3,
+      "aplazados_segunda_pasada": 0,
       "reintentos_espera": {
         "revisados": 0,
         "generados": 0
       },
       "imagenes_nuevas": 2,
-      "imagenes_revisadas": 3
+      "imagenes_revisadas": 4
     },
     "baloncesto_por_competicion": {
       "nba": {
-        "total": 12,
-        "con_resumen_propio": 11,
-        "con_imagen": 11,
+        "total": 14,
+        "con_resumen_propio": 12,
+        "con_imagen": 13,
         "enlace_indirecto": 0
       },
       "acb": {
-        "total": 6,
-        "con_resumen_propio": 6,
-        "con_imagen": 6,
+        "total": 7,
+        "con_resumen_propio": 7,
+        "con_imagen": 7,
         "enlace_indirecto": 0
       },
       "euroliga": {
-        "total": 17,
-        "con_resumen_propio": 13,
-        "con_imagen": 16,
+        "total": 14,
+        "con_resumen_propio": 10,
+        "con_imagen": 13,
         "enlace_indirecto": 0
       },
       "baloncesto": {
@@ -68,16 +70,16 @@
     }
   },
   "diagnostico_imagenes": {
-    "actualizado": "2026-12-23T23:07:32.993238+00:00",
+    "actualizado": "2026-12-23T23:45:10.149338+00:00",
     "total": 100,
-    "con_imagen": 93,
-    "sin_imagen": 7
+    "con_imagen": 92,
+    "sin_imagen": 8
   },
-  "duplicados_descartados": 16,
+  "duplicados_descartados": 15,
   "directos_duplicados_descartados": 0,
-  "casi_identicas_descartadas": 31,
+  "casi_identicas_descartadas": 34,
   "sin_fecha_descartadas": 0,
-  "caducadas_48h_descartadas": 430,
+  "caducadas_48h_descartadas": 432,
   "fuentes": [
     {
       "medio": "Marca",
@@ -91,12 +93,12 @@
     },
     {
       "medio": "SPORT · Actualidad",
-      "noticias": 30,
+      "noticias": 29,
       "estado": "Correcto"
     },
     {
       "medio": "Mundo Deportivo",
-      "noticias": 29,
+      "noticias": 28,
       "estado": "Correcto"
     },
     {
@@ -191,7 +193,7 @@
     },
     {
       "medio": "MARCA · NBA",
-      "noticias": 29,
+      "noticias": 30,
       "estado": "Correcto"
     },
     {
@@ -201,7 +203,7 @@
     },
     {
       "medio": "ESPN · NBA",
-      "noticias": 1,
+      "noticias": 5,
       "estado": "Correcto"
     },
     {
@@ -246,7 +248,7 @@
     },
     {
       "medio": "ESPN Deportes",
-      "noticias": 19,
+      "noticias": 20,
       "estado": "Correcto"
     },
     {
@@ -639,18 +641,6 @@
     }
   ],
   "enlaces_resueltos_google": {
-    "e4909b6fa33f5750": "https://acb.com/es/liga/noticias/el-real-madrid-sigue-imbatible-tras-doblegar-a-un-aguerrido-casademont-zaragoza-84-90-146736",
-    "30fff399ab5fd08e": "https://www.mundodeportivo.com/baloncesto/acb/20261220/1004265377/sekulic-consciente-dificil-situacion-barca-situacion-complicada-existe-incertidumbre-todavia-no-hemos-trabajado-todos-continuidad.html",
-    "69ef6798ce167e9d": "https://m.dongqiudi.com/es/article/100100231",
-    "b1099a04df4cc673": "https://m.dongqiudi.com/es/article/100101528",
-    "1b6b0062a585b8df": "https://elcrackdeportivo.com.ar/independiente/sergio-aguero-busca-a-un-9-de-jerarquia-que-esta-en-italia-y-fue-figura-mundial-20261221-0018.html",
-    "3c1fcee2f4276148": "https://m.dongqiudi.com/es/team/50000529",
-    "b101fc81b7f374fa": "https://www.beinsports.com/es-us/football/premier-league/articles/el-manchester-united-es-sotanero-y-reaparecen-los-fantasmas-de-1974-2026-12-20",
-    "6e792ea2c3cb5d8f": "https://www.beinsports.com/es-us/football/premier-league/articles/todos-los-goles-arsenal-vs-manchester-united-premier-league-2026-12-20",
-    "eecca31bb01b9608": "https://acb.com/es/liga/noticias/el-corte-de-la-copa-del-rey-segun-la-historia-146745",
-    "3b7956fea1b1e123": "https://www.espn.com/nba/recap?gameId=401910163",
-    "9f7e8746ac25bcfb": "https://www.espn.com/nba/recap?gameId=401910161",
-    "cd1b2e7ebd9d2499": "https://espndeportes.espn.com/basquetbol/nba/jugadas/_/juegoId/401910151",
     "10d390cfc27447d6": "https://www.espn.com/nba/story/_/id/50841199/anthony-edwards-luka-doncic-trash-talk",
     "a99cffbcb676ce95": "https://www.mundodeportivo.com/baloncesto/acb/20261220/1004265314/insolito-joel-parra-rompe-aro-queda-manos-partido-retrasado.html",
     "e03cacaf6217a8f2": "https://www.tufutbolero.com/novedades/stephane-richard-del-om-critica-el-acuerdo-de-bein-para-la-l-895abb",
@@ -1138,12 +1128,87 @@
     "59d885edec2cd5a1": "https://as.com/futbol/internacional/la-mls-bate-records-f202612-n/",
     "96f4ef927c6b1a1e": "https://www.sport.es/es/noticias/futbol-internacional/digne-ultima-victima-feroz-ola-137804712",
     "27b62d2e8488a917": "https://www.sport.es/es/noticias/real-madrid/real-madrid-cortar-cesion-franco-137804577",
-    "07d31a0c78ec0017": "https://www.sport.es/es/noticias/real-madrid/sky-sports-da-hecho-fichaje-137803290"
+    "07d31a0c78ec0017": "https://www.sport.es/es/noticias/real-madrid/sky-sports-da-hecho-fichaje-137803290",
+    "0e054282e48483b6": "https://www.marca.com/baloncesto/nba/grizzlies-raptors/2026/12/24/02_0202_20261224_7434_7418-directo.html",
+    "aa8ef6bbb74f648b": "https://www.espn.com/nba/story/_/id/50857243/aaron-gordon-caught-guard-trade-clippers",
+    "718a570e6ea0e932": "https://www.marca.com/baloncesto/nba/2026/12/22/klay-thompson-mete-3-000-triples-nba-tercero-lograrlo-locura-video.html",
+    "25be659d5e18fc4d": "https://www.marca.com/baloncesto/nba/2026/12/22/eric-garcia-ficha-nets-jordi-fernandez-nba-video.html",
+    "7051d30cfb54e009": "https://acb.com/es/liga/noticias/casademont-zaragoza-y-joventut-badalona-jugaran-en-el-grupo-a-de-la-liga-u-146744",
+    "0d5d47b0ad93759f": "https://www.marca.com/baloncesto/acb/2026/12/20/sekulic-impotente-atrevesamos-situacion-complicada.html",
+    "25148757ccfcef34": "https://m.dongqiudi.com/es/news/494962",
+    "a53cf008e302c643": "https://m.dongqiudi.com/es/article/100101539",
+    "05013a0ef5b034c8": "https://m.dongqiudi.com/es/article/100103662",
+    "0c8721c5a9d2ff8a": "https://m.dongqiudi.com/es/article/100101540",
+    "125aea087e1e842a": "https://m.dongqiudi.com/es/article/100101542",
+    "54ebbacb196e89dd": "https://www.sport.es/es/noticias/barca/maldini-predice-campeon-liga-descubriendo-137804827"
   },
   "intentos_resolucion_google": {
     "bf67a4bcaaba59f6": "2026-12-20T00:02:17.917900+00:00"
   },
   "noticias": [
+    {
+      "titulo": "Grizzlies - Raptors en directo | Última hora de NBA en vivo hoy",
+      "medio": "MARCA",
+      "enlace": "https://www.marca.com/baloncesto/nba/grizzlies-raptors/2026/12/24/02_0202_20261224_7434_7418-directo.html",
+      "fecha": "2026-12-23T23:30:00+00:00",
+      "competicion": "nba",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "imagen": "https://objetos.estaticos-marca.com/assets/amp/AMP-DIRECTO-baloncesto-es.png"
+    },
+    {
+      "titulo": "El Barça de Flick, con cifras de récords históricos",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261224/1004266390/barca-flick-cifras-records-historicos.html",
+      "fecha": "2026-12-23T23:30:00+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/23/6b2be8a9b78a4.jpeg",
+      "resumen_propio": "El técnico alemán Hansi Flick lidera la clasificación de puntos en Europa con 99 y ostenta el mayor porcentaje de victorias de la historia del Barça, con un 78,72%. Su equipo ha sumado 33 victorias en Liga y lleva 71 goles en 18 jornadas, superando todas las marcas previas."
+    },
+    {
+      "titulo": "La queja de Excursionistas porque no hay clásico y el ninguneo de Defensores de Belgrano",
+      "medio": "Olé",
+      "enlace": "https://www.ole.com.ar/futbol-ascenso/excursionistas-defensoresdebelgrano-javiermendezcartier-marceloachile-afa-interzonales-clasicos-ascenso_0_CEJ4r5lRve.html",
+      "fecha": "2026-12-23T23:16:42+00:00",
+      "competicion": "argentina",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.ole.com.ar/images/2026/12/23/qGEoVpCFo_1200x630__1.jpg",
+      "resumen_propio": "El presidente de Excursionistas, Javier Méndez Cartier, criticó en redes la ausencia de clásicos en los interzonales y defendió que \"los clásicos se juegan\", mientras que su homólogo de Defensores de Belgrano, Marcelo Achile, respondió con una foto irónica de brindis junto a sus amigos."
+    },
+    {
+      "titulo": "Maldini predice el campeón de la Liga: \"No estoy descubriendo la pólvora\"",
+      "medio": "SPORT",
+      "enlace": "https://www.sport.es/es/noticias/barca/maldini-predice-campeon-liga-descubriendo-137804827",
+      "fecha": "2026-12-23T23:09:54+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia"
+    },
+    {
+      "titulo": "Iván Delfino rompió el silencio tras la final de Colón y reveló qué pasó con Mauro Peinipil en el entretiempo",
+      "medio": "Olé",
+      "enlace": "https://www.ole.com.ar/futbol-ascenso/ascenso-primera-nacional-colon-ivan-delfina-mauro-juan-peinipil_0_UHnM8mh4TP.html",
+      "fecha": "2026-12-23T23:01:57+00:00",
+      "competicion": "argentina",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.ole.com.ar/images/2026/12/20/Kdg2W_mv2_1200x630__1.jpg",
+      "resumen_propio": "El entrenador de Colón, Iván Delfino, negó haber decidido que Mauro Peinipil no regresara a Santa Fe y aseguró que se enteró de la medida en el aeropuerto."
+    },
+    {
+      "titulo": "Estudiantes no pierde el tiempo: negocia con Marchesín y acordó el regreso del Corcho Rodríguez",
+      "medio": "Olé",
+      "enlace": "https://www.ole.com.ar/estudiantes/estudiantes-marchesin-rodriguez-corcho-jorge-agustin-refuerzos_0_YgY8FNP2OY.html",
+      "fecha": "2026-12-23T23:00:26+00:00",
+      "competicion": "argentina",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.ole.com.ar/images/2026/01/07/6Jr3pm8l9_1200x630__1.jpg",
+      "resumen_propio": "Estudiantes negocia con el arquero Agustín Marchesín y tiene un acuerdo verbal para el regreso del volante Jorge Rodríguez."
+    },
     {
       "titulo": "La revelación de un compañero del Dibu Martínez: \"Me llevé otra impresión, creí que era...\"",
       "medio": "Olé",
@@ -1185,15 +1250,6 @@
       "tipo_contenido": "mercado_fichajes",
       "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/11/08/6aefb0b956a52.jpeg",
       "resumen_propio": "El Sporting de Portugal ha rechazado la oferta de 45 millones de euros del Everton para fichar a Luis Suárez, según informa Record. La directiva del club lisboeta ha decidido mantener al delantero y su capitán hasta final de temporada."
-    },
-    {
-      "titulo": "Digne, la última víctima de la feroz ola de robos a futbolistas",
-      "medio": "SPORT",
-      "enlace": "https://www.sport.es/es/noticias/futbol-internacional/digne-ultima-victima-feroz-ola-137804712",
-      "fecha": "2026-12-23T22:34:57+00:00",
-      "competicion": "internacional",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia"
     },
     {
       "titulo": "Así está la Euroliga al final de la primera vuelta",
@@ -1345,26 +1401,13 @@
       "resumen_propio": "El exfutbolista brasileño Robinho ha salido de prisión este miércoles tras cumplir tres años de una condena de nueve años por violación grupal en Italia, según informa G1."
     },
     {
-      "titulo": "Gio González: de los elogios a Ponzio y el reconocimiento para Coudet a su competencia con Montiel por el puesto",
-      "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/river-plate/river-giovanni-gio-gonzalez-ponzio-entrevista-montiel-boca_0_XCodZYVSO9.html",
-      "fecha": "2026-12-23T21:40:57+00:00",
-      "competicion": "argentina",
+      "titulo": "El debut de Àlex Campos contra el Sabah podría valer oro",
+      "medio": "SPORT",
+      "enlace": "https://www.sport.es/es/noticias/barca/debut-alex-campos-sabah-valer-137804116",
+      "fecha": "2026-12-23T21:40:42+00:00",
+      "competicion": "laliga",
       "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/12/23/39PN7__oa_1200x630__1.jpg",
-      "resumen_propio": "Giovanni González elogió a Leonardo Ponzio por mejorar al equipo, reconoció la labor previa de Eduardo Coudet y destacó la competencia sana con Gonzalo Montiel."
-    },
-    {
-      "titulo": "Bombazo en Nacional por un excompañero de Messi: ofertó por Renato Sanches, pero se desató la bronca por una filtración",
-      "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/futbol-internacional/america/bombazo-nacional-renato-sanches-oferto-ex-companero-messi-desato-bronca-filtracion_0_w2eyHXlFVS.html",
-      "fecha": "2026-12-23T21:39:16+00:00",
-      "competicion": "internacional",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/12/23/U-5HtK5po_1200x630__1.jpg",
-      "resumen_propio": "El Nacional presentó una oferta por Renato Sanches, pero el dirigente Alex Saúl se mostró molesto por la filtración de las negociaciones y lamentó que el acuerdo económico sea lejano."
+      "tipo_contenido": "noticia"
     },
     {
       "titulo": "Leandro Bolmaro sufrió una conmoción cerebral en el partido contra París",
@@ -1375,17 +1418,6 @@
       "deporte": "baloncesto",
       "tipo_contenido": "noticia",
       "imagen": "https://images.eurohoops.net/2026/12/fac79de4-leandro-bolmaro-olimpia-milano-paris-hyped-600x314.jpg"
-    },
-    {
-      "titulo": "Conmoción en el automovilismo: falleció a los 27 años un piloto que corrió en el TC",
-      "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/autos/ricardo-degoumois-turismo-carretera-fallecimiento-muerte_0_TrrVCGi13g.html",
-      "fecha": "2026-12-23T21:29:21+00:00",
-      "competicion": "argentina",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/12/23/0xqHGJAUFl_1200x630__1.jpg",
-      "resumen_propio": "El piloto Ricardo Degoumois, de 27 años, fue hallado sin vida este martes en Reconquista y sus causas de muerte aún se investigan. El deportista, oriundo de la ciudad, había competido en el Turismo Carretera como invitado y se había consagrado campeón en la Fórmula Metropolitana."
     },
     {
       "titulo": "RODRIGO SABE COSAS. PATRI GUIJARRO AÚN MÁS.",
@@ -1481,17 +1513,6 @@
       "imagen": "https://img.asmedia.epimg.net/resizer/v2/FODNPWX7H5AKJDFJURAATEFI64.png?auth=ac15416d3c02d1e0f283477267b048fc66b2fd9ac6473d07456890949fd59a17"
     },
     {
-      "titulo": "82-73: Moneke y Chris Jones tumban al Baskonia en Belgrado",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/baloncesto/euroliga/20261223/1004266471/82-73-moneke-chris-jones-tumban-baskonia-belgrado.html",
-      "fecha": "2026-12-23T20:55:16+00:00",
-      "competicion": "euroliga",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/image_1920_1080/files/fp/uploads/2026/12/23/6b2c33b7e0e38.r_d.1927-1567-6449.jpeg",
-      "resumen_propio": "El Estrella Roja impuso su ley en el Belgrado Arena con un parcial de 12-0 en el segundo cuarto y cerró el partido con un triple de Chris Jones, que sumó los últimos siete puntos, para vencer al Baskonia por 82-73."
-    },
-    {
       "titulo": "El día que Carlo Ancelotti llevó su árbol de Navidad al PSG",
       "medio": "beIN SPORTS",
       "enlace": "https://www.beinsports.com/es-us/football/ligue-1/articles/el-d%C3%ADa-que-carlo-ancelotti-llev%C3%B3-su-%C3%A1rbol-de-navidad-al-psg-2026-12-23",
@@ -1534,17 +1555,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://img.asmedia.epimg.net/resizer/v2/6BND5PFJ2RCTLBSVYOVY6NQC34.JPG?auth=9b5929c05a958442711c5de92b5e7b31bdb20cac1e50cac329e56801ab0e4a15&width=1472&height=828&focal=1647%2C884",
       "resumen_propio": "Kam Taylor lideró la victoria del Valencia en Lituania con 20 puntos y 24 de valoración, consolidando al equipo en el Top-4 de la Euroliga."
-    },
-    {
-      "titulo": "El Valencia cierra en Kaunas una primera vuelta fabulosa",
-      "medio": "MARCA",
-      "enlace": "https://www.marca.com/baloncesto/euroliga/2026/12/23/valencia-cierra-kaunas-primera-vuelta-fabulosa.html",
-      "fecha": "2026-12-23T20:23:14+00:00",
-      "competicion": "euroliga",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/23/6b2c2c769b9b5.jpeg",
-      "resumen_propio": "El Valencia Basket venció al Zalgiris Kaunas por 89-96 y cerró la primera vuelta de la Euroliga en cuarto lugar con un balance de 13-6, siendo el segundo mejor visitante de la competición."
     },
     {
       "titulo": "¿Cuántos campeones de invierno de la Ligue 1 terminan conquistando el título?",
@@ -1688,17 +1698,6 @@
       "resumen_propio": "Cristiano Ronaldo marcó un penalti y ayudó al Al Nassr a ganar la Supercopa de Arabia Saudí, situándose a ocho goles de los 1.000. El portugués, que se retiró con dolor muscular, sumó su tercer título desde su llegada al club en 2023."
     },
     {
-      "titulo": "Una primera vuelta para pensar y mucho",
-      "medio": "Diario AS",
-      "enlace": "https://as.com/baloncesto/euroliga/una-primera-vuelta-para-pensar-y-mucho-f202612-n/",
-      "fecha": "2026-12-23T18:31:54+00:00",
-      "competicion": "euroliga",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://img.asmedia.epimg.net/resizer/v2/7CVSYACDPBBTNMDBPAA35447Z4.jpg?auth=f7bba5054886f3f3ad8432233b01906856e8e4fe16056b7a7d5889202d017db7&width=1472&height=828&focal=705%2C223",
-      "resumen_propio": "El Real Madrid cierra la primera vuelta de la Euroliga con un balance de 10-9 y sin ser cabeza de serie, lo que obliga a plantearse cambios en la plantilla. Pedro Martínez contempla la salida de Nick Smith y busca reforzar el anotador."
-    },
-    {
       "titulo": "Barçaland ilumina la Navidad culé",
       "medio": "Mundo Deportivo",
       "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261223/1004266424/barcaland-ilumina-navidad-cule.html",
@@ -1807,6 +1806,17 @@
       "resumen_propio": "El máximo goleador del Atlético es el lateral Grimaldo con nueve tantos, y todos sus defensas han marcado esta temporada, destacando Llorente, Romero y Pubill con dos goles cada uno."
     },
     {
+      "titulo": "Gazzaniga, sancionado con dos encuentros",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/20261223/1004266430/gazzaniga-sancionado-dos-encuentros.html",
+      "fecha": "2026-12-23T17:36:34+00:00",
+      "competicion": "general",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2026/10/16/6ad1c54b47809.r_d.772-463-0.jpeg",
+      "resumen_propio": "El Comité de Disciplina de la RFEF sanciona a Paulo Gazzaniga con dos partidos tras golpear a Karrikaburu en la cabeza, entendiendo que no se trata de una agresión sino de una acción violenta al margen del juego."
+    },
+    {
       "titulo": "Aspas extrae el lado positivo de la crisis: “Esto nos viene bien para el futuro”",
       "medio": "AS",
       "enlace": "https://as.com/futbol/primera/aspas-hace-una-lectura-positiva-de-la-crisis-esto-nos-viene-bien-para-el-futuro-f202612-n/",
@@ -1816,17 +1826,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://img.asmedia.epimg.net/resizer/v2/I3AIZFRBNFEMBMIDC3GJYVBMPY.png?auth=60caf602d7b9e6e25f048c79e8b67d78311d26183c5924e6e27ede8f80a0a9da",
       "resumen_propio": "El capitán del Celta, Iago Aspas, asegura que la crisis de resultados sirve de aprendizaje para los jóvenes y pide tranquilidad al cuerpo técnico."
-    },
-    {
-      "titulo": "Klopp y la posible vuelta de Musiala a Alemania: \"Quiero trabajar con él en el futuro\"",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/bundesliga/20261223/1004266428/klopp-posible-vuelta-musiala-alemania-mejores-talentos-mundo-quiero-trabajar-futuro.html",
-      "fecha": "2026-12-23T17:27:19+00:00",
-      "competicion": "bundesliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/17/6b23e7cfb5d48.jpeg",
-      "resumen_propio": "El seleccionador alemán, Jürgen Klopp, ha mostrado su deseo de trabajar con el futbolista del Bayern de Múnich, Jamal Musiala, en el futuro, a quien considera uno de los mayores talentos del mundo."
     },
     {
       "titulo": "Foro acb: Veinticinco años de Cinema Paradiso",
@@ -2186,6 +2185,28 @@
       "resumen_propio": "Aliou Diarra, exjugador en Ruanda, domina la pintura del Real Madrid con 14 puntos y 6 rebotes en la victoria de la Virtus Bolonia. El pívot de 24 años es el máximo taponador de la Euroliga y el jugador más codiciado del continente."
     },
     {
+      "titulo": "NBA approves new Las Vegas franchise worth reported $13bn",
+      "medio": "BBC Sport · Baloncesto",
+      "enlace": "https://www.bbc.co.uk/sport/basketball/articles/cm9qqvpyd8ydo?at_medium=RSS&at_campaign=rss",
+      "fecha": "2026-12-22T23:50:17+00:00",
+      "competicion": "nba",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "imagen": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/c96a/live/6437cc90-fe60-11f1-8b9c-51a845b9d6e0.jpg",
+      "resumen_propio": "La NBA ha aprobado la expansión de la liga con un equipo en Las Vegas, que se unirá en la temporada 2029-30, y también se espera una franquicia en Seattle."
+    },
+    {
+      "titulo": "Tavares agranda su leyenda blanca: el extranjero con más partidos en la historia del Real Madrid",
+      "medio": "MARCA",
+      "enlace": "https://www.marca.com/baloncesto/acb/2026/12/21/tavares-agranda-leyenda-blanca-extranjero-partidos-historia-real-madrid.html",
+      "fecha": "2026-12-22T23:48:00+00:00",
+      "competicion": "acb",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "resumen_propio": "Edy Tavares iguala a Jaycee Carroll como el extranjero con más partidos en la historia del Real Madrid tras jugar ante el Casademont Zaragoza y podría superar el récord este martes en la Virtus. El pívot destacó que siente orgullo por la cifra y que su objetivo es disfrutar mientras juega.",
+      "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/21/6b28e2be2e568.jpeg"
+    },
+    {
       "titulo": "Fútbol ayer: partidos y resultados",
       "medio": "Flashscore.es",
       "enlace": "https://www.flashscore.es/ayer/",
@@ -2194,28 +2215,6 @@
       "deporte": "futbol",
       "tipo_contenido": "noticia",
       "imagen": "https://www.flashscore.es/res/_fs/image/og/flashscore.png"
-    },
-    {
-      "titulo": "La increíble transformación del Parque de los Príncipes durante la Navidad",
-      "medio": "beIN SPORTS",
-      "enlace": "https://www.beinsports.com/es-us/football/ligue-1/articles/la-incre%C3%ADble-transformaci%C3%B3n-del-parque-de-los-pr%C3%ADncipes-durante-la-navidad-2026-12-22",
-      "fecha": "2026-12-22T19:46:30+00:00",
-      "competicion": "ligue1",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://prod-media.beinsports.com/image/1797968774292_3e2451bc-3d2f-49b1-8be7-30f2cc88860a.1080.jpg",
-      "resumen_propio": "El Paris Saint-Germain ha convertido el Parque de los Príncipes en un escenario navideño con actividades como trineos, escalada y una casa temática hasta el 6 de enero."
-    },
-    {
-      "titulo": "Estéban Lepaul, el delantero de la Ligue 1 que igualó a Mbappé en 2026",
-      "medio": "beIN SPORTS",
-      "enlace": "https://www.beinsports.com/es-us/football/ligue-1/articles/est%C3%A9ban-lepaul-el-delantero-de-la-ligue-1-que-igual%C3%B3-a-mbapp%C3%A9-en-2026-2026-12-22",
-      "fecha": "2026-12-22T18:11:32+00:00",
-      "competicion": "ligue1",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://prod-media.beinsports.com/image/Esteban%20Lepaul.1080.JPG",
-      "resumen_propio": "El delantero del Rennes cerró el 2026 con 24 tantos en la Ligue 1, igualando la cifra de Mbappé en LaLiga. Con 12 goles en 11 partidos, lidera la clasificación de goleadores y es el máximo anotador francés de las cinco grandes ligas europeas."
     }
   ]
 }
