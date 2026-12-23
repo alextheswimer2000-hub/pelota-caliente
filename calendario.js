@@ -256,7 +256,7 @@ async function refreshLiveCalendar(){
   const data=await r.json().catch(()=>({}));
   if(!r.ok)throw new Error("directo no disponible");
   const fixtures=Array.isArray(data.data)?data.data:Array.isArray(data.fixtures)?data.fixtures:[];
-  const statusMap={LIVE:"IN_PLAY","1H":"IN_PLAY","2H":"IN_PLAY",INPLAY:"IN_PLAY",IN_PLAY:"IN_PLAY",ET:"IN_PLAY",PEN:"IN_PLAY",PENS:"IN_PLAY",HT:"PAUSED",PAUSED:"PAUSED",FT:"FINISHED",AET:"FINISHED",FINISHED:"FINISHED",POSTPONED:"POSTPONED",CANCELLED:"CANCELLED"};
+  const statusMap={LIVE:"IN_PLAY","1H":"IN_PLAY","2H":"IN_PLAY",INPLAY:"IN_PLAY",IN_PLAY:"IN_PLAY",ET:"IN_PLAY",PEN:"FINISHED",PENS:"IN_PLAY",HT:"PAUSED",PAUSED:"PAUSED",FT:"FINISHED",AET:"FINISHED",FINISHED:"FINISHED",POSTPONED:"POSTPONED",CANCELLED:"CANCELLED"};
   liveSoonCal=fixtures.some(f=>{const s=String(f.status||"").toUpperCase();if(["LIVE","1H","2H","HT","ET","PEN","PENS","IN_PLAY","PAUSED"].includes(s))return true;const t=Date.parse(f.kickoff_utc||"");return Number.isFinite(t)&&t<=Date.now()+15*60*1000&&t>=Date.now()-3*3600*1000&&!["FT","AET","POSTPONED","CANCELLED"].includes(s)});
   let changed=false;
   if(all.length){
