@@ -1,49 +1,50 @@
 {
-  "ultima_actualizacion": "2026-12-24T02:30:50.199538+00:00",
+  "ultima_actualizacion": "2026-12-24T03:18:55.694080+00:00",
   "total_noticias": 100,
-  "total_con_resumen_propio": 82,
-  "pendientes_de_resumen": 18,
-  "pendientes_resumibles_auto": 13,
+  "total_con_resumen_propio": 79,
+  "pendientes_de_resumen": 21,
+  "pendientes_resumibles_auto": 16,
   "diagnostico_resumenes": {
-    "actualizado": "2026-12-24T02:33:33.423033+00:00",
+    "actualizado": "2026-12-24T03:20:41.082278+00:00",
     "total": 100,
-    "con_resumen_propio": 82,
-    "pendientes_total": 18,
-    "pendientes_resumibles": 13,
+    "con_resumen_propio": 79,
+    "pendientes_total": 21,
+    "pendientes_resumibles": 16,
     "no_resumibles_auto": {
-      "enlace_indirecto": 2,
-      "video_o_galeria": 3
+      "video_o_galeria": 3,
+      "enlace_indirecto": 2
     },
     "no_resumibles_total": 5,
-    "cobertura_sobre_resumibles_pct": 86.3,
+    "cobertura_sobre_resumibles_pct": 83.2,
     "ultima_ejecucion": {
-      "fecha": "2026-12-24T02:33:33.416399+00:00",
+      "fecha": "2026-12-24T03:20:41.075622+00:00",
       "revisados": 20,
-      "generados": 7,
+      "generados": 1,
       "descartes": {
-        "http_fuente": 2,
-        "error_fuente": 1,
+        "http_fuente": 5,
+        "sin_texto": 1,
+        "no_publicable": 2,
         "copia_literal": 4,
-        "no_publicable": 1
+        "error_fuente": 1
       },
-      "en_espera_omitidos": 5,
+      "en_espera_omitidos": 10,
       "segunda_pasada": {
-        "revisados": 5,
+        "revisados": 6,
         "generados": 0
       },
       "aplazados_segunda_pasada": 0,
       "reintentos_espera": {
-        "revisados": 0,
+        "revisados": 7,
         "generados": 0
       },
-      "imagenes_nuevas": 1,
-      "imagenes_revisadas": 1
+      "imagenes_nuevas": 3,
+      "imagenes_revisadas": 2
     },
     "baloncesto_por_competicion": {
       "nba": {
-        "total": 14,
-        "con_resumen_propio": 11,
-        "con_imagen": 13,
+        "total": 10,
+        "con_resumen_propio": 7,
+        "con_imagen": 9,
         "enlace_indirecto": 1
       },
       "acb": {
@@ -67,16 +68,16 @@
     }
   },
   "diagnostico_imagenes": {
-    "actualizado": "2026-12-24T02:33:33.423107+00:00",
+    "actualizado": "2026-12-24T03:20:41.082405+00:00",
     "total": 100,
     "con_imagen": 94,
     "sin_imagen": 6
   },
-  "duplicados_descartados": 14,
+  "duplicados_descartados": 17,
   "directos_duplicados_descartados": 0,
-  "casi_identicas_descartadas": 32,
+  "casi_identicas_descartadas": 30,
   "sin_fecha_descartadas": 0,
-  "caducadas_48h_descartadas": 415,
+  "caducadas_48h_descartadas": 414,
   "fuentes": [
     {
       "medio": "Marca",
@@ -120,7 +121,7 @@
     },
     {
       "medio": "Champions League · Actualidad internacional",
-      "noticias": 11,
+      "noticias": 12,
       "estado": "Correcto"
     },
     {
@@ -130,7 +131,7 @@
     },
     {
       "medio": "Premier League · Actualidad internacional",
-      "noticias": 13,
+      "noticias": 12,
       "estado": "Correcto"
     },
     {
@@ -160,7 +161,7 @@
     },
     {
       "medio": "MLS · Actualidad internacional",
-      "noticias": 23,
+      "noticias": 22,
       "estado": "Correcto"
     },
     {
@@ -180,7 +181,7 @@
     },
     {
       "medio": "ESPN Deportes · NBA",
-      "noticias": 16,
+      "noticias": 19,
       "estado": "Correcto"
     },
     {
@@ -200,7 +201,7 @@
     },
     {
       "medio": "ESPN · NBA",
-      "noticias": 6,
+      "noticias": 4,
       "estado": "Correcto"
     },
     {
@@ -245,7 +246,7 @@
     },
     {
       "medio": "ESPN Deportes",
-      "noticias": 20,
+      "noticias": 18,
       "estado": "Correcto"
     },
     {
@@ -275,9 +276,8 @@
     },
     {
       "medio": "Fabrizio Romano (YouTube)",
-      "noticias": 0,
-      "estado": "Error",
-      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
+      "noticias": 1,
+      "estado": "Correcto"
     },
     {
       "medio": "Jijantes / Gerard Romero (YouTube)",
@@ -288,17 +288,19 @@
   ],
   "incidencias_activas": [
     {
-      "medio": "Fabrizio Romano (YouTube)",
-      "estado": "Error",
-      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
-    },
-    {
       "medio": "Jijantes / Gerard Romero (YouTube)",
       "estado": "Error",
       "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
     }
   ],
   "historial_alertas": [
+    {
+      "fecha": "2026-12-24T03:18:55.268695+00:00",
+      "tipo": "recuperacion",
+      "medio": "Fabrizio Romano (YouTube)",
+      "estado": "Correcto",
+      "detalle": "La fuente vuelve a responder con noticias válidas."
+    },
     {
       "fecha": "2026-12-24T02:30:49.789051+00:00",
       "tipo": "incidencia",
@@ -641,28 +643,9 @@
       "medio": "Copa Libertadores · Actualidad internacional",
       "estado": "Correcto",
       "detalle": "La fuente vuelve a responder con noticias válidas."
-    },
-    {
-      "fecha": "2026-12-18T10:23:43.884432+00:00",
-      "tipo": "recuperacion",
-      "medio": "MLS · Actualidad internacional",
-      "estado": "Correcto",
-      "detalle": "La fuente vuelve a responder con noticias válidas."
     }
   ],
   "enlaces_resueltos_google": {
-    "912e48171a5dad09": "https://www.marca.com/baloncesto/acb/2026/12/19/dylan-ennis-acerca-ucam-murcia-sueno-jugar-copa.html",
-    "191dfd4e147170b0": "https://www.mundodeportivo.com/baloncesto/euroliga/20261219/1004264736/primera-noche-dainja-palau-acaba-pesadilla.html",
-    "47b654531ee22d1f": "https://www.tufutbolero.com/novedades/bruno-genesio-sobre-la-dncg-es-incomprensible-para-mi-1bead1",
-    "cdf4e9d3f3081b73": "https://www.dazn.com/es-ES/news/futbol/ligue-1-lista-campeones-ano-palmares-todos-ganadores-liga-francesa/py383t1ntkcl1edab5x8tebh1",
-    "f05ed48c2a471bab": "https://www.dazn.com/es-MX/news/f%C3%BAtbol/cuantas-ligue-1-tiene-psg/zi67qe8yvfb51acqt67i2smh0",
-    "aa71f8cf4015ad42": "https://sports.yahoo.com/soccer/articles/manchester-city-mateo-kovacic-wants-143200995.html",
-    "43fb74ac87e9075d": "https://www.eurosport.es/futbol/bundesliga/2026-2027/leipzig-dortmund_mtc21893419/live-lineup.shtml",
-    "aa408b25a9684fad": "https://www.latimes.com/espanol/deportes/articulo/2026-12-19/bayer-leverkusen-sube-la-cima-de-la-bundesliga",
-    "31d16ddd2af6f207": "https://www.marca.com/baloncesto/nba/2026/12/21/tatum-decisivo-aparece-alargar-racha-celtics.html",
-    "78c9ebddf3224301": "https://as.com/baloncesto/nba/la-segunda-juventud-de-paul-george-f202612-n/",
-    "5e2c68ed5d1ff510": "https://www.marca.com/baloncesto/nba/2026/12/21/thunder-aday-mara-sobreviven-maldicion-lesiones.html",
-    "2b8fc15448522e78": "https://as.com/baloncesto/nba/aday-mara-vuelve-al-redil-f202612-n/",
     "07d3bac812e6b807": "https://www.mundodeportivo.com/baloncesto/euroliga/20261219/1004264982/sorpresa-euroliga-t-j-warren-desvincula-paris-basketball.html",
     "1ddbaf58a1b04aad": "https://www.mundodeportivo.com/baloncesto/euroliga/20261219/1004264994/penarroya-expulsado-monumental-enfado-pista-olympiacos.html",
     "a8d28653aee9fe87": "https://www.eurosport.es/futbol/europa-league/2026-2027/nk-celje-nec_mtc21878890/live-lineup.shtml",
@@ -1150,7 +1133,19 @@
     "8318510b88a3f46b": "https://m.dongqiudi.com/es/article/100101591",
     "74f842e7e5ae3ff7": "https://www.dazn.com/es-ES/news/producciones-dazn/programacion-dazn-espana-guia-tv-que-ver-hoy/xifu8s1x51xp1aimg0huad9da",
     "8ef101f2b2e54e6b": "https://m.dongqiudi.com/es/article/100099569",
-    "932ebd81eafa7166": "https://www.tvazteca.com/aztecadeportes/futbol-internacional/manchester-united-llegara-a-la-navidad-en-el-ultimo-de-la-premier-league-y-hay-una-estadistica-que-lo-condena-al-descenso/"
+    "932ebd81eafa7166": "https://www.tvazteca.com/aztecadeportes/futbol-internacional/manchester-united-llegara-a-la-navidad-en-el-ultimo-de-la-premier-league-y-hay-una-estadistica-que-lo-condena-al-descenso/",
+    "ed1b30f5c13d9588": "https://espndeportes.espn.com/basquetbol/nba/video/_/juegoId/401910172",
+    "50050f00c6a06c6d": "https://www.espn.com/nba/recap?gameId=401910162",
+    "9f7e8746ac25bcfb": "https://www.espn.com/nba/recap?gameId=401910161",
+    "3ce88cc4d9748ee8": "https://espndeportes.espn.com/basquetbol/nba/juego/_/juegoId/401910164/suns-timberwolves",
+    "29712825daa3e597": "https://acb.com/es/liga/noticias/real-madrid-arranque-perfecto-13-0-por-sexta-vez-146737",
+    "022a43f6fab4da4e": "https://www.marca.com/baloncesto/acb/2026/12/20/madrid-gana-gran-batalla-zaragoza-seguir-invicto.html",
+    "041d84c490762595": "https://www.infobae.com/peru/deportes/2026/12/24/el-objetivo-de-oswaldo-valenzuela-con-melgar-para-la-liga-1-y-la-copa-libertadores-2027-son-los-retos-que-tenemos-por-delante/",
+    "5b26dcd1709efa7d": "https://www.sport.es/es/noticias/futbol-internacional/argentino-prestianni-renueva-benfica-2031-137803307",
+    "df0a78bcda3fea46": "https://www.sport.es/es/videos/barca/20261223/gerard-martin-sancionado-partido-pierde/137803910.shtml",
+    "0fd05a1742179df8": "https://www.sport.es/es/noticias/barca/conoce-sancion-gerard-martin-roja-137803579",
+    "3a8d0c7b7ecee4ef": "https://www.sport.es/es/noticias/espanyol/espanyol-le-sale-dura-competencia-137802438",
+    "e5bb601c70af412a": "https://www.sport.es/es/noticias/futbol-catalan/grave-lesion-alejo-mansilla-137797035"
   },
   "intentos_resolucion_google": {
     "bf67a4bcaaba59f6": "2026-12-20T00:02:17.917900+00:00",
@@ -1168,6 +1163,27 @@
     "f0437862735b0e78": "2026-12-24T02:30:48.624546+00:00"
   },
   "noticias": [
+    {
+      "titulo": "El objetivo de Oswaldo Valenzuela con Melgar para la Liga 1 y la Copa Libertadores 2027: “Son los retos que tenemos por delante”",
+      "medio": "Infobae",
+      "enlace": "https://www.infobae.com/peru/deportes/2026/12/24/el-objetivo-de-oswaldo-valenzuela-con-melgar-para-la-liga-1-y-la-copa-libertadores-2027-son-los-retos-que-tenemos-por-delante/",
+      "fecha": "2026-12-24T02:54:00+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.infobae.com/resizer/v2/LVB3ERYKZ5HCLPYYUOT2TBV4KU.jpg?auth=395b7b9a25df7ae0a6653d6d5fdc38d4e8c37d56b66de6acde8f918cfc2d129d&smart=true&width=1024&height=512&quality=85",
+      "resumen_propio": "El defensor Oswaldo Valenzuela, nuevo jugador de Melgar, se mostró satisfecho con la infraestructura y el ambiente del club, y fijó como objetivos clasificar a fase de grupos de la Copa Libertadores y aspirar al campeonato de Liga 1."
+    },
+    {
+      "titulo": "Highlights Hawks 129-102 Pistons (23 de Dic., 2026)",
+      "medio": "ESPN Deportes",
+      "enlace": "https://espndeportes.espn.com/basquetbol/nba/video/_/juegoId/401910172",
+      "fecha": "2026-12-24T02:53:57+00:00",
+      "competicion": "nba",
+      "deporte": "baloncesto",
+      "tipo_contenido": "video",
+      "imagen": "http://s.espncdn.com/stitcher/sports/basketball/nba/events/401910172.png?templateId=espn.com.share.1"
+    },
     {
       "titulo": "Ferrari habló de su salida de Central y su llegada a River para trabajar con Ponzio: \"Hubo desinformación que me dolió, se…",
       "medio": "Olé",
@@ -1403,15 +1419,6 @@
       "resumen_propio": "Valencia Basket venció al Zalgiris y cerró la primera vuelta con 13 victorias, mientras que el Baskonia cayó ante el Crvena Zvezda y se quedó en 6-13."
     },
     {
-      "titulo": "Los cinco titulares de la noche del 23 de diciembre",
-      "medio": "SPORT",
-      "enlace": "https://www.sport.es/es/videos/futbol/20261223/cinco-titulares-noche-23-diciembre/137804489.shtml",
-      "fecha": "2026-12-23T21:53:56+00:00",
-      "competicion": "general",
-      "deporte": "futbol",
-      "tipo_contenido": "video"
-    },
-    {
       "titulo": "Hay caso Mastantuono: el Real Madrid podría romper su cesión a la Fiorentina",
       "medio": "Mundo Deportivo",
       "enlace": "https://www.mundodeportivo.com/futbol/fichajes/20261223/1004266481/mastantuono.html",
@@ -1432,6 +1439,15 @@
       "tipo_contenido": "noticia",
       "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2025/11/17/691bf51ae4ea6.jpeg",
       "resumen_propio": "El exfutbolista brasileño Robinho ha salido de prisión este miércoles tras cumplir tres años de una condena de nueve años por violación grupal en Italia, según informa G1."
+    },
+    {
+      "titulo": "El debut de Àlex Campos contra el Sabah podría valer oro",
+      "medio": "SPORT",
+      "enlace": "https://www.sport.es/es/noticias/barca/debut-alex-campos-sabah-valer-137804116",
+      "fecha": "2026-12-23T21:40:42+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia"
     },
     {
       "titulo": "Leandro Bolmaro sufrió una conmoción cerebral en el partido contra París",
@@ -2041,6 +2057,16 @@
       "imagen": "https://img.asmedia.epimg.net/resizer/v2/OG3R7IUADRNZ5LCYVT6JY3UUTM.jpg?auth=f28e2b0fccf327720d5bfde2c3f3c5092a0d5b83f956c932bf04e59504891f51"
     },
     {
+      "titulo": "Odriozola se acerca a una convocatoria diez meses después",
+      "medio": "AS",
+      "enlace": "https://as.com/futbol/primera/odriozola-se-acerca-a-una-convocatoria-diez-meses-despues-f202612-n/",
+      "fecha": "2026-12-23T11:02:58+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://img.asmedia.epimg.net/resizer/v2/CIKBTXA4VFICLKSDI66FOGHQBY.jpg?auth=e8f40a9034830b2946ab6e488861d5b77858b275e3e5578c4a22cfc3021cd9f3"
+    },
+    {
       "titulo": "La historia de Julia y Gabriel, una historia de Navidad acb",
       "medio": "ACB",
       "enlace": "https://acb.com/es/liga/noticias/la-historia-de-julia-y-gabriel-una-historia-de-navidad-acb-146753",
@@ -2081,6 +2107,16 @@
       "tipo_contenido": "noticia",
       "imagen": "https://img.asmedia.epimg.net/resizer/v2/KHL2K7OM3FKOREX5DW6RDC4XM4.jpg?auth=98ea0d3d26251ef2d411a73acfcdbf745f494dfd3167f8dabe2fbb20da62a716&width=1472&height=828&focal=1134%2C176",
       "resumen_propio": "El entrenador del Manresa, Diego Ocampo, ha confirmado que un jugador sufrió un presunto acoso sexual en el Aeropuerto de El Prat antes de viajar a Roma y tuvo que denunciar el hecho ante la Policía Nacional."
+    },
+    {
+      "titulo": "El Betis mira a enero... y a sus cuentas",
+      "medio": "AS",
+      "enlace": "https://as.com/futbol/primera/el-betis-mira-a-enero-y-a-sus-cuentas-f202612-n/",
+      "fecha": "2026-12-23T10:01:48+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://img.asmedia.epimg.net/resizer/v2/3LV5QT55ZRM6VCB67JVQA5NJXQ.jpg?auth=ee45f90d060fbf40a341ebd2f798ae1eb0e7fdd27e4d3c43431fdfff94000f45"
     },
     {
       "titulo": "Sebastian Müller | 1. FC Schweinfurt 05",
@@ -2191,58 +2227,14 @@
       "imagen": "http://s.espncdn.com/stitcher/sports/basketball/nba/events/401910171.png?templateId=espn.com.share.1"
     },
     {
-      "titulo": "Aday cumple; Oklahoma, no",
-      "medio": "Diario AS",
-      "enlace": "https://as.com/baloncesto/nba/aday-cumple-oklahoma-no-f202612-n/",
-      "fecha": "2026-12-23T05:51:14+00:00",
-      "competicion": "nba",
-      "deporte": "baloncesto",
+      "titulo": "Fútbol ayer: partidos y resultados",
+      "medio": "Flashscore.es",
+      "enlace": "https://www.flashscore.es/ayer/",
+      "fecha": "2026-12-23T01:28:37+00:00",
+      "competicion": "europa-league",
+      "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "imagen": "https://img.asmedia.epimg.net/resizer/v2/3EEZHES35VMWBPUTMX56H2CNIQ.jpg?auth=06d84e84739754309a62065364d8962493a0c7ab9ff37f80147a04fb06a230f2&width=1472&height=828&focal=2805%2C2076",
-      "resumen_propio": "Aday Mara, suplido por la recuperación de Isaiah Hartenstein, no pudo evitar la caída de los Thunder en casa ante los Pistons."
-    },
-    {
-      "titulo": "Anthony Davis sigue poniéndose en el escaparate para un posible traspaso",
-      "medio": "MARCA",
-      "enlace": "https://www.marca.com/baloncesto/nba/2026/12/23/anthony-davis-sigue-poniendose-escaparate-posible-traspaso.html",
-      "fecha": "2026-12-23T05:05:44+00:00",
-      "competicion": "nba",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/23/6b2b56542c984.jpeg",
-      "resumen_propio": "Anthony Davis sumó 15 puntos y 16 rebotes en el encuentro de los Wizards, manteniendo vivo el rumor sobre su posible traspaso."
-    },
-    {
-      "titulo": "La NBA aprueba la creación de su franquicia número 31 en Las Vegas para 2029... por 10.500 millones",
-      "medio": "MARCA",
-      "enlace": "https://www.marca.com/baloncesto/nba/2026/12/23/nba-aprueba-creacion-franquicia-numero-31-vegas-2029-10-500-millones.html",
-      "fecha": "2026-12-23T04:34:16+00:00",
-      "competicion": "nba",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/10/6b1adcf3346ec.jpeg",
-      "resumen_propio": "La Junta de Gobernadores de la NBA aprobó por unanimidad la creación de un equipo en Las Vegas para la temporada 2029-30, que será la número 31 y estará dirigida por los herederos de Walmart, los Laurie."
-    },
-    {
-      "titulo": "Los Bucks despiden a su director general tras la gran multa de la NBA",
-      "medio": "MARCA",
-      "enlace": "https://www.marca.com/baloncesto/nba/2026/12/23/bucks-despiden-director-general-gran-multa-nba.html",
-      "fecha": "2026-12-23T04:29:59+00:00",
-      "competicion": "nba",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/23/6b2b4e36c8d3b.jpeg",
-      "resumen_propio": "Los propietarios de los Bucks han cesado a Jon Horst tras la sanción de la NBA por eludir el tope salarial, que incluye una multa de 15 millones de dólares y la anulación de tres años del contrato de Gary Trent Jr."
-    },
-    {
-      "titulo": "Estadísticas del partido Wizards 109-102 Raptors (22 de Dic., 2026)",
-      "medio": "ESPN Deportes",
-      "enlace": "https://espndeportes.espn.com/basquetbol/nba/duelo/_/juegoId/401910169",
-      "fecha": "2026-12-23T03:01:21+00:00",
-      "competicion": "nba",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "http://s.espncdn.com/stitcher/sports/basketball/nba/events/401910169.png?templateId=espn.com.share.1"
+      "imagen": "https://www.flashscore.es/res/_fs/image/og/flashscore.png"
     }
   ]
 }
