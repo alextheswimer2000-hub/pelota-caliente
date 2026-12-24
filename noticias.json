@@ -1,50 +1,50 @@
 {
-  "ultima_actualizacion": "2026-12-24T04:19:30.788206+00:00",
+  "ultima_actualizacion": "2026-12-24T05:19:03.402768+00:00",
   "total_noticias": 100,
-  "total_con_resumen_propio": 82,
-  "pendientes_de_resumen": 18,
-  "pendientes_resumibles_auto": 12,
+  "total_con_resumen_propio": 81,
+  "pendientes_de_resumen": 19,
+  "pendientes_resumibles_auto": 13,
   "diagnostico_resumenes": {
-    "actualizado": "2026-12-24T04:22:06.467848+00:00",
+    "actualizado": "2026-12-24T05:19:21.966758+00:00",
     "total": 100,
-    "con_resumen_propio": 82,
-    "pendientes_total": 18,
-    "pendientes_resumibles": 12,
+    "con_resumen_propio": 81,
+    "pendientes_total": 19,
+    "pendientes_resumibles": 13,
     "no_resumibles_auto": {
-      "video_o_galeria": 3,
       "enlace_indirecto": 2,
+      "video_o_galeria": 3,
       "directo_en_vivo": 1
     },
     "no_resumibles_total": 6,
-    "cobertura_sobre_resumibles_pct": 87.2,
+    "cobertura_sobre_resumibles_pct": 86.2,
     "ultima_ejecucion": {
-      "fecha": "2026-12-24T04:22:06.458413+00:00",
-      "revisados": 20,
-      "generados": 5,
+      "fecha": "2026-12-24T05:19:21.958933+00:00",
+      "revisados": 15,
+      "generados": 1,
       "descartes": {
-        "http_fuente": 3,
-        "sin_texto": 3,
+        "sin_texto": 4,
+        "http_fuente": 2,
         "copia_literal": 3,
         "cifras_sin_respaldo": 1
       },
-      "en_espera_omitidos": 6,
+      "en_espera_omitidos": 10,
       "segunda_pasada": {
-        "revisados": 5,
-        "generados": 1
+        "revisados": 4,
+        "generados": 0
       },
       "aplazados_segunda_pasada": 0,
       "reintentos_espera": {
-        "revisados": 4,
-        "generados": 1
+        "revisados": 7,
+        "generados": 0
       },
-      "imagenes_nuevas": 5,
-      "imagenes_revisadas": 5
+      "imagenes_nuevas": 1,
+      "imagenes_revisadas": 1
     },
     "baloncesto_por_competicion": {
       "nba": {
-        "total": 9,
-        "con_resumen_propio": 6,
-        "con_imagen": 7,
+        "total": 11,
+        "con_resumen_propio": 7,
+        "con_imagen": 8,
         "enlace_indirecto": 2
       },
       "acb": {
@@ -68,16 +68,16 @@
     }
   },
   "diagnostico_imagenes": {
-    "actualizado": "2026-12-24T04:22:06.467937+00:00",
+    "actualizado": "2026-12-24T05:19:21.966828+00:00",
     "total": 100,
-    "con_imagen": 93,
-    "sin_imagen": 7
+    "con_imagen": 92,
+    "sin_imagen": 8
   },
-  "duplicados_descartados": 15,
+  "duplicados_descartados": 17,
   "directos_duplicados_descartados": 0,
-  "casi_identicas_descartadas": 29,
+  "casi_identicas_descartadas": 30,
   "sin_fecha_descartadas": 0,
-  "caducadas_48h_descartadas": 422,
+  "caducadas_48h_descartadas": 436,
   "fuentes": [
     {
       "medio": "Marca",
@@ -126,12 +126,12 @@
     },
     {
       "medio": "Europa League · Actualidad internacional",
-      "noticias": 13,
+      "noticias": 11,
       "estado": "Correcto"
     },
     {
       "medio": "Premier League · Actualidad internacional",
-      "noticias": 15,
+      "noticias": 14,
       "estado": "Correcto"
     },
     {
@@ -146,7 +146,7 @@
     },
     {
       "medio": "Bundesliga · Actualidad internacional",
-      "noticias": 19,
+      "noticias": 18,
       "estado": "Correcto"
     },
     {
@@ -181,7 +181,7 @@
     },
     {
       "medio": "ESPN Deportes · NBA",
-      "noticias": 22,
+      "noticias": 25,
       "estado": "Correcto"
     },
     {
@@ -201,12 +201,12 @@
     },
     {
       "medio": "ESPN · NBA",
-      "noticias": 4,
+      "noticias": 5,
       "estado": "Correcto"
     },
     {
       "medio": "ACB · Liga Endesa",
-      "noticias": 19,
+      "noticias": 20,
       "estado": "Correcto"
     },
     {
@@ -246,7 +246,7 @@
     },
     {
       "medio": "ESPN Deportes",
-      "noticias": 18,
+      "noticias": 19,
       "estado": "Correcto"
     },
     {
@@ -276,30 +276,31 @@
     },
     {
       "medio": "Fabrizio Romano (YouTube)",
-      "noticias": 0,
-      "estado": "Error",
-      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
+      "noticias": 1,
+      "estado": "Correcto"
     },
     {
       "medio": "Jijantes / Gerard Romero (YouTube)",
-      "noticias": 0,
-      "estado": "Error",
-      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
+      "noticias": 15,
+      "estado": "Correcto"
     }
   ],
-  "incidencias_activas": [
-    {
-      "medio": "Fabrizio Romano (YouTube)",
-      "estado": "Error",
-      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
-    },
-    {
-      "medio": "Jijantes / Gerard Romero (YouTube)",
-      "estado": "Error",
-      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
-    }
-  ],
+  "incidencias_activas": [],
   "historial_alertas": [
+    {
+      "fecha": "2026-12-24T05:19:02.891740+00:00",
+      "tipo": "recuperacion",
+      "medio": "Fabrizio Romano (YouTube)",
+      "estado": "Correcto",
+      "detalle": "La fuente vuelve a responder con noticias válidas."
+    },
+    {
+      "fecha": "2026-12-24T05:19:02.891757+00:00",
+      "tipo": "recuperacion",
+      "medio": "Jijantes / Gerard Romero (YouTube)",
+      "estado": "Correcto",
+      "detalle": "La fuente vuelve a responder con noticias válidas."
+    },
     {
       "fecha": "2026-12-24T04:19:30.142283+00:00",
       "tipo": "incidencia",
@@ -635,35 +636,9 @@
       "medio": "Serie A · Actualidad internacional",
       "estado": "Correcto",
       "detalle": "La fuente vuelve a responder con noticias válidas."
-    },
-    {
-      "fecha": "2026-12-18T10:23:43.884425+00:00",
-      "tipo": "recuperacion",
-      "medio": "Bundesliga · Actualidad internacional",
-      "estado": "Correcto",
-      "detalle": "La fuente vuelve a responder con noticias válidas."
-    },
-    {
-      "fecha": "2026-12-18T10:23:43.884427+00:00",
-      "tipo": "recuperacion",
-      "medio": "Ligue 1 · Actualidad internacional",
-      "estado": "Correcto",
-      "detalle": "La fuente vuelve a responder con noticias válidas."
     }
   ],
   "enlaces_resueltos_google": {
-    "d1aaefe4f18aa0a5": "https://as.com/baloncesto/nba/juan-nunez-en-el-radar-de-los-spurs-f202612-n/",
-    "c816b3998cfdfdbb": "https://www.mundodeportivo.com/baloncesto/acb/20261219/1004264984/jantunen-jugador-real-madrid-me-siento-volviendo-coger-ritmo-hay-dar-mejor-version-correr-jugar-rapido-fisicos.html",
-    "6f9d55440cc80972": "https://www.beinsports.com/es-us/football/ligue-1/articles/est%C3%A9ban-lepaul-el-delantero-de-la-ligue-1-que-igual%C3%B3-a-mbapp%C3%A9-en-2026-2026-12-22",
-    "4b6cfa15d305812d": "https://www.beinsports.com/es-us/football/ligue-1/articles/quentin-ndjantou-la-nueva-joya-del-psg-que-sigue-los-pasos-de-kylian-mbapp%C3%A9-y-d%C3%A9sir%C3%A9-dou%C3%A9-2026-12-20",
-    "65406e90582a998d": "https://www.mundodeportivo.com/futbol/bundesliga/20261222/1004266068/ultima-hora-sobre-manuel-neuer.html",
-    "6116124a520f7b32": "https://www.tufutbolero.com/novedades/guglielmo-vicario-cerca-de-quedarse-en-la-juventus-e52ef4",
-    "3bda70464a6ca2e0": "https://elpais.com/deportes/resultados/futbol/alemania/2026_2027/directo/regular-a-13-6a52753d057b088/alineaciones/",
-    "d5c1f15c0f63772d": "https://elpais.com/deportes/resultados/futbol/alemania/2026_2027/directo/regular-a-12-6a52753d057a490/alineaciones/",
-    "da72580171dbea90": "https://acb.com/es/liga/noticias/la-acb-muestra-sus-condolencias-por-el-fallecimiento-de-francisco-javier-fajardo-146750",
-    "ccdd527e0865be90": "https://www.mundodeportivo.com/baloncesto/euroliga/20261222/1004266115/baja-ultima-hora-barca-asvel.html",
-    "ef0f604912fe357b": "https://www.marca.com/baloncesto/euroliga/asvel-villeurbanne-barcelona/2026/12/22/02_0203_20261222_7403_6216-directo.html",
-    "fd07508a8722a285": "https://www.mundodeportivo.com/baloncesto/euroliga/20261222/1004266118/valencia-basket-duda-tj-shorts-cierra-primera-vuelta-kaunas.html",
     "4a02c70f1f6e8981": "https://www.marca.com/baloncesto/euroliga/virtus-bologna-real-madrid/2026/12/22/02_0203_20261222_6399_6210-directo.html",
     "9079610e385fe2f3": "https://www.marca.com/baloncesto/acb/2026/12/21/tavares-agranda-leyenda-blanca-extranjero-partidos-historia-real-madrid.html",
     "1ea04001dd3a9195": "https://m.dongqiudi.com/es/live/lille-vs-valenciennes/50000740-50000778",
@@ -1151,7 +1126,19 @@
     "aa408b25a9684fad": "https://www.latimes.com/espanol/deportes/articulo/2026-12-19/bayer-leverkusen-sube-la-cima-de-la-bundesliga",
     "b7f42b081a41a3de": "https://www.dazn.com/es-ES/news/futbol/boxing-day-partidos-fechas-horarios-canal-tv-donde-ver-online-premier-league-navidad-espana/5njoykah16xx1xz329g5oup06",
     "7a4379b1e805080b": "https://www.mcall.com/2026/12/20/oneil-del-ipswich-de-la-liga-premier-pierde-el-puesto-de-dt-tras-goleada-4-0-del-brighton/",
-    "ce4199eb86ccc520": "https://espndeportes.espn.com/basquetbol/nba/jugadas/_/juegoId/401910173"
+    "ce4199eb86ccc520": "https://espndeportes.espn.com/basquetbol/nba/jugadas/_/juegoId/401910173",
+    "358357c990014cd7": "https://espndeportes.espn.com/basquetbol/nba/cronica/_/juegoId/401910183",
+    "137de8ce72cae684": "https://www.mundodeportivo.com/baloncesto/nba/20261224/1004266502/aday-mara-loco-aterroriza-nba-exhibicion-bestial-record-despeinarse.html",
+    "a8584e80cb4f965e": "https://www.espn.com/nba/recap?gameId=401910183",
+    "4cfdf34b09c83897": "https://www.espn.com/nba/recap?gameId=401910182",
+    "ad7a9f26eff79bd5": "https://www.mundodeportivo.com/baloncesto/acb/20261220/1004265354/cronica-casademont-zaragoza-real-madrid.html",
+    "1f8cb33f15201062": "https://acb.com/es/liga/noticias/pierre-oriola-jugador-de-la-jornada-13-de-la-liga-endesa-2026-27-146735",
+    "a8d28653aee9fe87": "https://www.eurosport.es/futbol/europa-league/2026-2027/nk-celje-nec_mtc21878890/live-lineup.shtml",
+    "92fba5e3e72da8f5": "https://sports.yahoo.com/soccer/articles/juventus-ready-listen-offers-lloyd-210000013.html",
+    "d95d3e858086ec8a": "https://www.premierleague.com/es/news/4796724/premier-league-match-round-14-key-match-incidents-panel-outcomes",
+    "1f40fc3df6aad7bf": "https://espndeportes.espn.com/basquetbol/nba/duelo/_/juegoId/401910175",
+    "f20da4cbd92a5d57": "https://www.sport.es/es/noticias/laliga/forlan-le-roba-perla-espana-137799937",
+    "4d5bbd1fc08eba74": "https://www.sport.es/es/noticias/barca/primera-gran-decision-futuro-tornike-137800246"
   },
   "intentos_resolucion_google": {
     "bf67a4bcaaba59f6": "2026-12-20T00:02:17.917900+00:00",
@@ -1169,6 +1156,35 @@
     "f0437862735b0e78": "2026-12-24T02:30:48.624546+00:00"
   },
   "noticias": [
+    {
+      "titulo": "Resumen del partido Pacers 111-82 Suns (23 de Dic., 2026)",
+      "medio": "ESPN Deportes",
+      "enlace": "https://espndeportes.espn.com/basquetbol/nba/cronica/_/juegoId/401910183",
+      "fecha": "2026-12-24T04:50:02+00:00",
+      "competicion": "nba",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia"
+    },
+    {
+      "titulo": "Aday Mara, un ‘loco’ que aterroriza a la NBA: exhibición bestial y récord sin despeinarse",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/baloncesto/nba/20261224/1004266502/aday-mara-loco-aterroriza-nba-exhibicion-bestial-record-despeinarse.html",
+      "fecha": "2026-12-24T04:45:05+00:00",
+      "competicion": "nba",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/article_main_microformat/uploads/2026/12/24/6b2ca348092f4.jpeg",
+      "resumen_propio": "El rookie zaragozano Aday Mara batió su récord anotador con 25 puntos y 7 rebotes en la victoria del Oklahoma City Thunder ante los Pelicans, superando al MVP Shai Gilgeous-Alexander."
+    },
+    {
+      "titulo": "Rockets 124-97 76ers (Dec 23, 2026) Game Recap",
+      "medio": "ESPN",
+      "enlace": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5KQ3dlR3lJVDZqaDR2TTU5Qmxtc1JQdlM4U3JYLWJpMWpHRzRCTFhsT3IyaVBSUnRIdTlmMHVfWjUtaXo3cmVxYnBHWlRFejg5UE1ZcHRPMlNaUzA?oc=5",
+      "fecha": "2026-12-24T03:30:04+00:00",
+      "competicion": "nba",
+      "deporte": "baloncesto",
+      "tipo_contenido": "enlace_indirecto"
+    },
     {
       "titulo": "Jugar con 10, ganadr con 10 y",
       "medio": "Mundo Deportivo",
@@ -1206,15 +1222,6 @@
       "medio": "ESPN",
       "enlace": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1aOEdXUmxsMVlXRWFKMHRUeDR6YlZzbEFuUlZuTjBVM05LVDIzYmpVQ1pWNzlTUU9QNldoOF9SeG9QTlJ1TDB2VnlzNDBGRExXNG5pSThQT24zSFE?oc=5",
       "fecha": "2026-12-24T02:48:45+00:00",
-      "competicion": "nba",
-      "deporte": "baloncesto",
-      "tipo_contenido": "enlace_indirecto"
-    },
-    {
-      "titulo": "LeBron James dissolving interest in competitor to Nike youth programs",
-      "medio": "ESPN",
-      "enlace": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNNE5CSS1fQmIxeDh4WXdQdlZZYnlrYUc2enRWa2FIeWJrMlhGVDItcG1nbFFHOG1kUGlSX0poVXJFdVZWRGw5WU9idTJUbGZZb0swZHVVU3p3cE9xUmp4aXJ4aUN0cU1Bb0YzdjVaa2JiMkFSa1ZjMjlLcEZEVktUUEpUWFlWQkxGTXl1R1V5UkV6bDFNdmZ5bXI2UHpLNFhud1Q3aA?oc=5",
-      "fecha": "2026-12-24T02:17:00+00:00",
       "competicion": "nba",
       "deporte": "baloncesto",
       "tipo_contenido": "enlace_indirecto"
@@ -1835,17 +1842,6 @@
       "resumen_propio": "Leo Messi, propietario del CD Eldense, ha enviado un mensaje de felicitación navideña a la ciudad de Elda y a la afición, instando a mantener la unidad para afrontar los retos del club."
     },
     {
-      "titulo": "Aspas se pronuncia sobre el bache del Celta",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/20261223/1004266436/aspas-pronuncia-sobre-bache-celta.html",
-      "fecha": "2026-12-23T17:44:13+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/09/15/6aa952938e3ec.jpeg",
-      "resumen_propio": "El capitán del Celta, Iago Aspas, pidió tranquilidad al celtismo y confió en que el equipo saldrá adelante tras una mala racha que le deja a un punto del descenso. El delantero destacó que el año 2026 ha sido excelente para el club, aunque lamentó que no estén siendo efectivos en las áreas."
-    },
-    {
       "titulo": "Aspas extrae el lado positivo de la crisis: “Esto nos viene bien para el futuro”",
       "medio": "AS",
       "enlace": "https://as.com/futbol/primera/aspas-hace-una-lectura-positiva-de-la-crisis-esto-nos-viene-bien-para-el-futuro-f202612-n/",
@@ -2107,17 +2103,6 @@
       "resumen_propio": "El entrenador del Manresa, Diego Ocampo, ha confirmado que un jugador sufrió un presunto acoso sexual en el Aeropuerto de El Prat antes de viajar a Roma y tuvo que denunciar el hecho ante la Policía Nacional."
     },
     {
-      "titulo": "El Betis mira a enero... y a sus cuentas",
-      "medio": "AS",
-      "enlace": "https://as.com/futbol/primera/el-betis-mira-a-enero-y-a-sus-cuentas-f202612-n/",
-      "fecha": "2026-12-23T10:01:48+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://img.asmedia.epimg.net/resizer/v2/3LV5QT55ZRM6VCB67JVQA5NJXQ.jpg?auth=ee45f90d060fbf40a341ebd2f798ae1eb0e7fdd27e4d3c43431fdfff94000f45",
-      "resumen_propio": "El Betis no planea invertir en enero y necesita ingresos para fichar, algo que el entrenador Pellegrini rechaza."
-    },
-    {
       "titulo": "DAZN regala Liga Endesa por Navidad: todos los partidos del 27 y 30 de diciembre, gratis",
       "medio": "ACB",
       "enlace": "https://acb.com/es/liga/noticias/dazn-regala-liga-endesa-por-navidad-todos-los-partidos-del-27-y-30-de-diciembre-gratis-146752",
@@ -2201,8 +2186,8 @@
       "competicion": "bundesliga",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "resumen_propio": "El máximo goleador de la Bundesliga, Harry Kane, y otros destacados jugadores de la liga alemana, como Michael Olise y Luis Díaz, participarán en el Mundial de 2026.",
-      "imagen": "https://static.dw.com/image/77128927_6.jpg"
+      "imagen": "https://static.dw.com/image/77128927_6.jpg",
+      "resumen_propio": "El máximo goleador de la Bundesliga, Harry Kane, y otros destacados jugadores de la liga alemana, como Michael Olise y Luis Díaz, participarán en el Mundial de 2026."
     },
     {
       "titulo": "FC Barcelona F - Paris FC F 5-2",
@@ -2222,8 +2207,8 @@
       "competicion": "bundesliga",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "resumen_propio": "El portero alemán entrenó por primera vez tras su lesión, completando ejercicios específicos en Säbener Strasse. Se espera una reunión con el Bayern en enero para decidir su futuro, ya que medios alemanes apuntan a un 80% de probabilidad de retirada en verano.",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2026/12/22/6b2a9a669cb86.r_d.516-276-12500.jpeg"
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2026/12/22/6b2a9a669cb86.r_d.516-276-12500.jpeg",
+      "resumen_propio": "El portero alemán entrenó por primera vez tras su lesión, completando ejercicios específicos en Säbener Strasse. Se espera una reunión con el Bayern en enero para decidir su futuro, ya que medios alemanes apuntan a un 80% de probabilidad de retirada en verano."
     },
     {
       "titulo": "⚽️📺 Partidos de hoy, martes 22 de diciembre: horarios, canales de TV y plataformas para ver EN VIVO",
