@@ -1,14 +1,6 @@
 {
   "resumenes": [
     {
-      "enlace": "https://www.ole.com.ar/tenis/pedrocachin-onepointchallenge-buenosaireslawntennisclub-carlosberlocq-abiertodeaustralia_0_FQ3fv7Pi3X.html",
-      "resumen_propio": "Pedro Cachín se proclamó campeón del One Point Challenge tras vencer a Carlos Berlocq en la final y se quedó con dos entradas para el Abierto de Australia 2027. El cordobés, que ya tenía sus billetes para viajar, decidió obsequiárselos a su esposa."
-    },
-    {
-      "enlace": "https://www.mundodeportivo.com/futbol/sevilla/20261219/1004264989/garcia-plaza-cuarto-equipo-ganador.html",
-      "resumen_propio": "El entrenador del Sevilla, Luis García Plaza, asegura que su equipo es el cuarto más ganador de la categoría y valora la producción ofensiva pese a no tener un goleador definido."
-    },
-    {
       "enlace": "https://onefootball.com/es/noticias/patrik-schick-hace-historia-en-la-bundesliga-con-una-hazana-poco-comun-43992018",
       "resumen_propio": "El delantero del Bayer Leverkusen, Patrik Schick, alcanzó los 100 goles en la Bundesliga de la década al marcar el penalti que dio el 2-0 al Eintracht Frankfurt."
     },
@@ -6855,10 +6847,20 @@
       "enlace": "https://as.com/futbol/uefa-fifa-y-los-50000-folios-del-real-madrid-sobre-el-caso-negreira-f202612-n/",
       "resumen_propio": "UEFA mantiene abierto un expediente tras recibir del Real Madrid 50.000 folios sobre el caso Negreira, mientras FIFA vigila la situación. El club blanco pide a la UEFA que actúe con celeridad y considera que el Barça podría ser sancionado deportivamente si se confirma su influencia en el arbitraje.",
       "fuente_texto": "articulo"
+    },
+    {
+      "enlace": "https://www.ole.com.ar/poli/faustino-oro-premio-olimpia-dona_0_ma0OVr7NgS.html",
+      "resumen_propio": "El ajedrecista Faustino Oro donó el Olimpia de Oro al Círculo de Ajedrez Torre Blanca tras sentirse destratado por la entrega de premios. En su comunicado, agradeció el reconocimiento de sus pares y lamentó que el aplauso de los deportistas se quedara en silencio.",
+      "fuente_texto": "articulo"
+    },
+    {
+      "enlace": "https://www.ole.com.ar/river-plate/river-plate-angel-correa-mejor-jugador-ano-encuesta-ole_0_0WlhPl7TBx.html",
+      "resumen_propio": "Los hinchas de River han elegido a Ángel Correa como mejor jugador del año en la encuesta de Olé, con el 52% de los votos.",
+      "fuente_texto": "articulo"
     }
   ],
   "progreso_revision": {
-    "ultima_url_revisada": "https://www.beinsports.com/es-us/football/ligue-1/articles/florian-thauvin-el-rey-de-las-asistencias-de-la-ligue-1-en-2026-2026-12-24",
+    "ultima_url_revisada": "https://www.365scores.com/es/football/league/fifa-world-cup-5930",
     "fallos": {
       "https://as.com/futbol/segunda/victor-jr-un-acierto-del-verano-f202612-n/": {
         "intentos": 3,
@@ -6867,8 +6869,8 @@
         "via": 5
       },
       "https://www.sport.es/es/noticias/futbol-internacional/diego-forlan-compara-vida-espana-137811169": {
-        "intentos": 2,
-        "ultimo": "2026-12-24T21:44:42.698817+00:00",
+        "intentos": 3,
+        "ultimo": "2026-12-24T23:05:00.353535+00:00",
         "motivo": "http_fuente",
         "via": 5,
         "detalle": "HTTP 403"
@@ -6898,12 +6900,6 @@
         "motivo": "validacion",
         "via": 5
       },
-      "https://www.soyfutbol.com/ligas/ningun-club-de-la-premier-league-gano-en-europa-en-una-semana-crisis-inglesa-20261222-0054.html": {
-        "intentos": 1,
-        "ultimo": "2026-12-24T21:44:42.850770+00:00",
-        "motivo": "sin_texto",
-        "via": 5
-      },
       "https://www.sport.es/es/noticias/barca/carpeta-ibrahima-dione-coge-fuerza-137808123": {
         "intentos": 1,
         "ultimo": "2026-12-24T22:22:29.450594+00:00",
@@ -6911,25 +6907,31 @@
         "via": 5,
         "detalle": "HTTP 403"
       },
-      "https://www.flashscore.es/partido/futbol/fc-barcelona-YFBOvfnB/paris-fc-djTazozI/": {
+      "https://www.footboom1.com/es/football/team/mezofalva": {
         "intentos": 1,
-        "ultimo": "2026-12-24T22:22:42.665820+00:00",
+        "ultimo": "2026-12-24T23:04:59.896454+00:00",
+        "motivo": "http_fuente",
+        "via": 5,
+        "detalle": "HTTP 403"
+      },
+      "https://www.365scores.com/es/football/league/fifa-world-cup-5930": {
+        "intentos": 1,
+        "ultimo": "2026-12-24T23:05:00.958469+00:00",
         "motivo": "sin_texto",
         "via": 5
       }
     },
     "ultima_ejecucion": {
-      "fecha": "2026-12-24T22:22:57.653928+00:00",
-      "revisados": 13,
-      "generados": 4,
+      "fecha": "2026-12-24T23:05:01.639653+00:00",
+      "revisados": 5,
+      "generados": 2,
       "descartes": {
         "http_fuente": 2,
-        "sin_texto": 1,
-        "copia_literal": 3
+        "sin_texto": 1
       },
-      "en_espera_omitidos": 3,
+      "en_espera_omitidos": 6,
       "segunda_pasada": {
-        "revisados": 3,
+        "revisados": 0,
         "generados": 0
       },
       "aplazados_segunda_pasada": 0,
@@ -6937,8 +6939,8 @@
         "revisados": 0,
         "generados": 0
       },
-      "imagenes_nuevas": 2,
-      "imagenes_revisadas": 1
+      "imagenes_nuevas": 0,
+      "imagenes_revisadas": 2
     },
     "fallos_imagen": {
       "https://www.sport.es/es/noticias/futbol-internacional/diego-forlan-compara-vida-espana-137811169": {
@@ -6951,14 +6953,19 @@
         "ultimo": "2026-12-24T21:05:42.157755+00:00",
         "via": 5
       },
-      "https://www.soyfutbol.com/ligas/ningun-club-de-la-premier-league-gano-en-europa-en-una-semana-crisis-inglesa-20261222-0054.html": {
-        "intentos": 1,
-        "ultimo": "2026-12-24T21:44:42.914592+00:00",
-        "via": 5
-      },
       "https://www.sport.es/es/noticias/barca/carpeta-ibrahima-dione-coge-fuerza-137808123": {
         "intentos": 1,
         "ultimo": "2026-12-24T22:22:57.653858+00:00",
+        "via": 5
+      },
+      "https://www.footboom1.com/es/football/team/mezofalva": {
+        "intentos": 1,
+        "ultimo": "2026-12-24T23:05:01.074852+00:00",
+        "via": 5
+      },
+      "https://www.365scores.com/es/football/league/fifa-world-cup-5930": {
+        "intentos": 1,
+        "ultimo": "2026-12-24T23:05:01.639570+00:00",
         "via": 5
       }
     }
