@@ -1,48 +1,47 @@
 {
-  "ultima_actualizacion": "2026-12-24T12:25:36.024839+00:00",
+  "ultima_actualizacion": "2026-12-24T13:29:55.399347+00:00",
   "total_noticias": 100,
-  "total_con_resumen_propio": 69,
-  "pendientes_de_resumen": 31,
-  "pendientes_resumibles_auto": 26,
+  "total_con_resumen_propio": 65,
+  "pendientes_de_resumen": 35,
+  "pendientes_resumibles_auto": 29,
   "diagnostico_resumenes": {
-    "actualizado": "2026-12-24T12:26:12.173123+00:00",
+    "actualizado": "2026-12-24T13:31:52.187856+00:00",
     "total": 100,
-    "con_resumen_propio": 69,
-    "pendientes_total": 31,
-    "pendientes_resumibles": 26,
+    "con_resumen_propio": 65,
+    "pendientes_total": 35,
+    "pendientes_resumibles": 29,
     "no_resumibles_auto": {
-      "enlace_indirecto": 2,
       "directo_en_vivo": 2,
-      "video_o_galeria": 1
+      "video_o_galeria": 2,
+      "enlace_indirecto": 2
     },
-    "no_resumibles_total": 5,
-    "cobertura_sobre_resumibles_pct": 72.6,
+    "no_resumibles_total": 6,
+    "cobertura_sobre_resumibles_pct": 69.1,
     "ultima_ejecucion": {
-      "fecha": "2026-12-24T12:26:12.165940+00:00",
-      "revisados": 26,
+      "fecha": "2026-12-24T13:31:52.174957+00:00",
+      "revisados": 14,
       "generados": 10,
       "descartes": {
-        "sin_texto": 1,
-        "http_fuente": 9
+        "sin_texto": 1
       },
-      "en_espera_omitidos": 4,
+      "en_espera_omitidos": 0,
       "segunda_pasada": {
         "revisados": 0,
         "generados": 0
       },
-      "aplazados_segunda_pasada": 6,
+      "aplazados_segunda_pasada": 3,
       "reintentos_espera": {
         "revisados": 0,
         "generados": 0
       },
-      "imagenes_nuevas": 3,
-      "imagenes_revisadas": 1
+      "imagenes_nuevas": 7,
+      "imagenes_revisadas": 3
     },
     "baloncesto_por_competicion": {
       "nba": {
-        "total": 9,
+        "total": 10,
         "con_resumen_propio": 8,
-        "con_imagen": 8,
+        "con_imagen": 9,
         "enlace_indirecto": 0
       },
       "acb": {
@@ -52,9 +51,9 @@
         "enlace_indirecto": 0
       },
       "euroliga": {
-        "total": 12,
-        "con_resumen_propio": 11,
-        "con_imagen": 12,
+        "total": 14,
+        "con_resumen_propio": 12,
+        "con_imagen": 14,
         "enlace_indirecto": 0
       },
       "baloncesto": {
@@ -66,16 +65,16 @@
     }
   },
   "diagnostico_imagenes": {
-    "actualizado": "2026-12-24T12:26:12.173190+00:00",
+    "actualizado": "2026-12-24T13:31:52.187945+00:00",
     "total": 100,
     "con_imagen": 94,
     "sin_imagen": 6
   },
-  "duplicados_descartados": 20,
+  "duplicados_descartados": 23,
   "directos_duplicados_descartados": 0,
-  "casi_identicas_descartadas": 25,
+  "casi_identicas_descartadas": 26,
   "sin_fecha_descartadas": 0,
-  "caducadas_48h_descartadas": 427,
+  "caducadas_48h_descartadas": 429,
   "fuentes": [
     {
       "medio": "Marca",
@@ -119,17 +118,17 @@
     },
     {
       "medio": "Champions League · Actualidad internacional",
-      "noticias": 13,
-      "estado": "Correcto"
-    },
-    {
-      "medio": "Europa League · Actualidad internacional",
       "noticias": 11,
       "estado": "Correcto"
     },
     {
-      "medio": "Premier League · Actualidad internacional",
+      "medio": "Europa League · Actualidad internacional",
       "noticias": 10,
+      "estado": "Correcto"
+    },
+    {
+      "medio": "Premier League · Actualidad internacional",
+      "noticias": 13,
       "estado": "Correcto"
     },
     {
@@ -139,12 +138,12 @@
     },
     {
       "medio": "Serie A · Actualidad internacional",
-      "noticias": 5,
+      "noticias": 4,
       "estado": "Correcto"
     },
     {
       "medio": "Bundesliga · Actualidad internacional",
-      "noticias": 9,
+      "noticias": 15,
       "estado": "Correcto"
     },
     {
@@ -159,7 +158,7 @@
     },
     {
       "medio": "MLS · Actualidad internacional",
-      "noticias": 23,
+      "noticias": 24,
       "estado": "Correcto"
     },
     {
@@ -199,7 +198,7 @@
     },
     {
       "medio": "ESPN · NBA",
-      "noticias": 3,
+      "noticias": 2,
       "estado": "Correcto"
     },
     {
@@ -209,7 +208,7 @@
     },
     {
       "medio": "MARCA · ACB",
-      "noticias": 30,
+      "noticias": 29,
       "estado": "Correcto"
     },
     {
@@ -244,7 +243,7 @@
     },
     {
       "medio": "ESPN Deportes",
-      "noticias": 18,
+      "noticias": 17,
       "estado": "Correcto"
     },
     {
@@ -274,7 +273,7 @@
     },
     {
       "medio": "Fabrizio Romano (YouTube)",
-      "noticias": 1,
+      "noticias": 2,
       "estado": "Correcto"
     },
     {
@@ -637,18 +636,6 @@
     }
   ],
   "enlaces_resueltos_google": {
-    "cca0701c1a3f8c08": "https://www.marca.com/baloncesto/euroliga/2026/12/20/scariolo-regresa-banquillos.html",
-    "a1e26c9fbc4deb9c": "https://www.marca.com/baloncesto/nba/2026/12/20/escandalo-nba-deja-bucks-futuro-complicado.html",
-    "22553b868c696ad0": "https://m.dongqiudi.com/es/article/100101214",
-    "4c509434665821d1": "https://m.dongqiudi.com/es/article/100101216",
-    "2bdb1ee8c331069b": "https://m.dongqiudi.com/es/article/100101167",
-    "f355f0bf3a1d6b99": "https://www.ellitoral.com/deportes/manchestercity-premierleague-fairplayfinanciero-sanciones-descenso-quitadepuntos-dsports-mercadodepases-championsleague_0_ep3ll16hyT.html",
-    "42b7d871dcc79395": "https://www.beinsports.com/es-us/football/caf-liga-de-campeones/articles-video/es-tunis-vs-atl%C3%A9tico-petr%C3%B3leos-resumen-y-goles-caf-champions-league-2026-12-18",
-    "73050490dc61b509": "https://m.dongqiudi.com/es/matches/2026-12-16",
-    "bc9dc814afa5248a": "https://www.marca.com/baloncesto/euroliga/2026/12/23/jugar-ruanda-destrozo-real-madrid-jugador-quiere-toda-europa.html",
-    "653f890e00213d3a": "https://www.eurohoops.net/es/euroleague-es/2054038/el-barca-pone-fin-a-su-pesadilla-europea-con-una-victoria-ante-el-asvel/",
-    "1c78f746a94036d4": "https://espndeportes.espn.com/basquetbol/nba/video/_/juegoId/401910169",
-    "191b706455f73c15": "https://espndeportes.espn.com/basquetbol/nba/juego/_/juegoId/401910150/rockets-raptors",
     "baacc60a0488ec2b": "https://espndeportes.espn.com/basquetbol/nba/juego/_/juegoId/401910149/wizards-nets",
     "da8fdba5a9c2bd97": "https://www.marca.com/baloncesto/acb/2026/12/20/juicio-sumarisimo-sekulic-plena-caida-libre-barca.html",
     "e4cbf5c77ad2c9a0": "https://m.dongqiudi.com/es/qa/europa-league",
@@ -1136,7 +1123,19 @@
     "e34de59c13bf88b7": "https://www.goal.com/es-mx/noticias/ver-transmision-en-vivo-liverpool/bltfac5d2ac5608410b",
     "c03c85a5fc3d26a1": "https://www.dazn.com/en-ES/home/vanb6kns74it01lpzqw88cu0e0/levh0foqvaybc7ibumry4n1t",
     "2a5a38943a9aa36e": "https://sports.yahoo.com/soccer/articles/cbf-releases-2027-brasileir-o-210900827.html",
-    "51218b7533cb0829": "https://www.dazn.com/en-ES/home/kbktt02dz4m80kebse12it2wb0/3fisx98cg0xgknr5v7d6dcsfc"
+    "51218b7533cb0829": "https://www.dazn.com/en-ES/home/kbktt02dz4m80kebse12it2wb0/3fisx98cg0xgknr5v7d6dcsfc",
+    "cd3d60ad41ea565f": "https://www.marca.com/baloncesto/euroliga/2026/12/24/campazzo-estara-semanas-baja-fractura-costilla.html",
+    "b472b6e21d195c4d": "https://acb.com/es/liga/noticias/fractura-de-costilla-de-facu-campazzo-146763",
+    "7c54b6a64fd2dc11": "https://www.eurohoops.net/es/euroleague-es/2054982/facu-campazzo-sufre-una-fractura-en-la-costilla/",
+    "0489fd27753e90ac": "https://www.eurohoops.net/es/euroleague-es/2054969/leandro-bolmaro-recibe-el-alta-hospitalaria-tras-dar-negativo-en-las-pruebas-de-conmocion-cerebral/",
+    "d0dd08c9c1e4137c": "https://acb.com/es/liga/noticias/designaciones-arbitrales-de-la-jornada-14-de-la-liga-endesa-2026-27-146762",
+    "f6f737d746a85152": "https://espndeportes.espn.com/basquetbol/nba/juego/_/juegoId/401910186/warriors-clippers",
+    "a9cde0bed90a2496": "https://www.beinsports.com/es-us/football/ligue-1/articles/ferran-torres-despide-2026-como-protagonista-del-f%C3%BAtbol-internacional-2026-12-24",
+    "e2449c426b375986": "https://m.dongqiudi.com/es/article/100101137",
+    "810f75ea71d3cf2a": "https://www.beinsports.com/es-us/football/ligue-1/articles/ligue-1-olympique-de-marsella-y-lyon-reciben-sanciones-con-consecuencias-muy-diferentes-2026-12-17",
+    "5fd2bc97817e1f4e": "https://sports.yahoo.com/soccer/articles/fiorentina-real-madrid-weigh-early-093000650.html",
+    "07539bed9f509dbd": "https://m.dongqiudi.com/es/article/100102385",
+    "11d7569e8449fc04": "https://www.sport.es/es/videos/valencia/20261224/jugadores-valencia-cuentan-son-navidades/137813762.shtml"
   },
   "intentos_resolucion_google": {
     "bf67a4bcaaba59f6": "2026-12-20T00:02:17.917900+00:00",
@@ -1155,23 +1154,242 @@
   },
   "noticias": [
     {
-      "titulo": "Palo a Ferran Torres en Francia: \"Es un jugador menor dentro de una plantilla\"",
-      "medio": "SPORT",
-      "enlace": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOMWdNaEI5WTd3Q3BoNEtzdXk2UU94M0RtT0hhdUt0VlpkSGFNZ2t0WGRXeWxRNmg2aEg4WHJkYmhNbVRhM1RWNFhRd1BGcExSYjRRaTZCVlBxOUJjX3dhenFtWndIdmdLTWJhMGtEWlc3VmRhMG1fUUxwdmRFckstOWVMOEpTOUhGbDd1SHlRUk9DRWd5VG5naXhoOEp0YVnSAZ8BQVVfeXFMTVN3bGpkdDZkT2lSS0FkNDFSdi11ZWxiWnliY09ZVm0tMjhkREZCQklBdDJWSUJqbzRpdHduMUQ2dVR6S0xzUFZvMG1IV1pORzd0dU1WWFlOcFVjTzA2YkRTYWdnM0dQZTZ4dFF4YWVSOHBjRFV3dks1RTFLc1hHUXNHRmNJWF9FWlo3cjcxaktta0xleHh6OXoxWDN4VXhN?oc=5",
-      "fecha": "2026-12-24T12:14:25+00:00",
-      "competicion": "general",
+      "titulo": "Campazzo estará varias semanas de baja por la fractura de una costilla",
+      "medio": "MARCA",
+      "enlace": "https://www.marca.com/baloncesto/euroliga/2026/12/24/campazzo-estara-semanas-baja-fractura-costilla.html",
+      "fecha": "2026-12-24T13:06:21+00:00",
+      "competicion": "euroliga",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/24/6b2d16440adaa.jpeg",
+      "resumen_propio": "El Real Madrid ha comunicado que Facundo Campazzo sufrirá una fractura en la décima costilla izquierda y estará de baja varias semanas, según ha informado el club."
+    },
+    {
+      "titulo": "El Mundial preocupa en Génova",
+      "medio": "AS",
+      "enlace": "https://as.com/futbol/mundial/el-mundial-preocupa-en-genova-f202612-n/",
+      "fecha": "2026-12-24T13:02:43+00:00",
+      "competicion": "internacional",
       "deporte": "futbol",
-      "tipo_contenido": "enlace_indirecto"
+      "tipo_contenido": "noticia",
+      "imagen": "https://vdmedia.as.com/mcv/diarioas/multimedia/20261217/1250521_065546_still.0000001.jpg",
+      "resumen_propio": "Fuentes del PP aseguran que la desorganización del anterior Ejecutivo podría hacer que la final del Mundial de 2030 se celebre en Marruecos, algo que preocupa al partido."
     },
     {
       "titulo": "Mercado de fichajes, en directo: rumores, altas y bajas de LaLiga, Premier, Serie A...",
       "medio": "AS",
       "enlace": "https://as.com/futbol/internacional/mercado-de-fichajes-en-directo-rumores-altas-y-bajas-de-laliga-premier-serie-a-f202612-d-24/",
-      "fecha": "2026-12-24T12:10:00+00:00",
+      "fecha": "2026-12-24T13:00:01+00:00",
       "competicion": "laliga",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
       "imagen": "https://vdmedia.as.com/mcv/diarioas/multimedia/20261220/1251552_102153_still.0000001.jpg"
+    },
+    {
+      "titulo": "Así está la situación de Mastantuono con la Fiorentina y el Real Madrid",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/real-madrid/20261224/1004266608/asi-situacion-mastantuono-fiorentina-real-madrid.html",
+      "fecha": "2026-12-24T13:00:00+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/11/08/6af0f000c7b0a.jpeg",
+      "resumen_propio": "El Real Madrid no contempla la ruptura de la cesión de Mastantuono a la Fiorentina, según informa The Athletic, aunque el jugador no se siente a gusto en el equipo italiano y sus agentes se reunirán con la directiva florentina."
+    },
+    {
+      "titulo": "Los jugadores del Valencia cuentan cómo son sus Navidades",
+      "medio": "SPORT",
+      "enlace": "https://www.sport.es/es/videos/valencia/20261224/jugadores-valencia-cuentan-son-navidades/137813762.shtml",
+      "fecha": "2026-12-24T12:57:00+00:00",
+      "competicion": "general",
+      "deporte": "futbol",
+      "tipo_contenido": "video"
+    },
+    {
+      "titulo": "¿Cómo está Leandro Bolmaro tras el durísimo golpe que sufrió en Euroliga?",
+      "medio": "Olé",
+      "enlace": "https://www.ole.com.ar/basquet/leandro-bolmaro-estado-salud-golpe-caida-olimpia-milano_0_k8nZn7FOag.html",
+      "fecha": "2026-12-24T12:55:08+00:00",
+      "competicion": "euroliga",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.ole.com.ar/images/2026/12/24/jwm3qrMpu_1200x630__1.jpg"
+    },
+    {
+      "titulo": "Fractura de costilla de Facu Campazzo",
+      "medio": "ACB",
+      "enlace": "https://acb.com/es/liga/noticias/fractura-de-costilla-de-facu-campazzo-146763",
+      "fecha": "2026-12-24T12:52:05+00:00",
+      "competicion": "acb",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "imagen": "https://acbcom-assets-prod.s3.amazonaws.com/mediacenter/947138-146590.jpeg",
+      "resumen_propio": "El base del Real Madrid, Facundo Campazzo, sufre una fractura en la décima costilla izquierda tras las pruebas médicas del club, por lo que se encuentra baja por un periodo de tiempo indeterminado."
+    },
+    {
+      "titulo": "Ángel Correa, en modo vacaciones: visita a una tienda de Central y presentación de su vino",
+      "medio": "Olé",
+      "enlace": "https://www.ole.com.ar/river-plate/river-angel-correa-visita-tienda-rosario-central-vino-presentacion-vacaciones_0_kRAkUz1iNo.html",
+      "fecha": "2026-12-24T12:48:51+00:00",
+      "competicion": "argentina",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.ole.com.ar/images/2026/12/24/OQ6zWfAeh_1200x630__1.jpg",
+      "resumen_propio": "El delantero de River disfruta de sus vacaciones en Rosario visitando una tienda de Rosario Central y presentando su línea de vinos Ángel Correa Malbec."
+    },
+    {
+      "titulo": "El mensaje de Bryan Zaragoza a la afición perica",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/rcd-espanyol/20261224/1004266624/mensaje-bryan-zaragoza-aficion-perica.html",
+      "fecha": "2026-12-24T12:47:24+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/11/27/6b0957fe63ee6.jpeg",
+      "resumen_propio": "Bryan Zaragoza asegura que el equipo ha evolucionado y promete alegrías a la afición, calificando al club de humilde y familiar."
+    },
+    {
+      "titulo": "La felicitación de Flick, el álbum de Xavi Espart y un talento marroquí en el radar",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261224/1004266613/felicitacion-flick-album-xavi-espart-talento-marroqui-radar.html",
+      "fecha": "2026-12-24T12:44:46+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/24/6b2d13a4db851.png",
+      "resumen_propio": "El técnico alemán Hansi Flick celebra el gran momento deportivo del Barça, mientras el club trabaja en la ficha del central marroquí Ilyass Hidaoui y prepara la apertura de su decimosexta tienda oficial en Madrid."
+    },
+    {
+      "titulo": "Ferran Torres despide 2026 como protagonista del fútbol internacional",
+      "medio": "beIN SPORTS",
+      "enlace": "https://www.beinsports.com/es-us/football/ligue-1/articles/ferran-torres-despide-2026-como-protagonista-del-f%C3%BAtbol-internacional-2026-12-24",
+      "fecha": "2026-12-24T12:43:07+00:00",
+      "competicion": "ligue1",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://prod-media.beinsports.com/image/Ferran_Torres_PSG_Mamelodi_100_Goals.1080.jpg",
+      "resumen_propio": "Ferran Torres cierra 2026 como protagonista internacional tras marcar los goles decisivos en la final del Mundial con España y en la Copa Intercontinental con el PSG, según EFE."
+    },
+    {
+      "titulo": "Rosario Central cumple 137 años: el multitudinario festejo de sus hinchas",
+      "medio": "Olé",
+      "enlace": "https://www.ole.com.ar/rosario-central/rosario-central-festejo-137anos_0_Fjuopf60sV.html",
+      "fecha": "2026-12-24T12:39:59+00:00",
+      "competicion": "argentina",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.ole.com.ar/images/2026/12/24/JEuvHdPPQ_1200x630__1.jpg"
+    },
+    {
+      "titulo": "🚨💣 IT’S HAPPENING! LIVERPOOL MOVE! UNITED: HIGHER BUDGET, DIFFERENT EXITS CASES! “ANOTHER” GARNACHO!",
+      "medio": "Fabrizio Romano (YouTube)",
+      "enlace": "https://www.youtube.com/watch?v=JLpRk8nAEAs",
+      "fecha": "2026-12-24T12:36:13+00:00",
+      "competicion": "premier",
+      "deporte": "futbol",
+      "tipo_contenido": "mercado_fichajes",
+      "imagen": "https://i3.ytimg.com/vi/JLpRk8nAEAs/hqdefault.jpg"
+    },
+    {
+      "titulo": "Leandro Bolmaro recibe el alta hospitalaria tras dar negativo en las pruebas de conmoción cerebral",
+      "medio": "Eurohoops",
+      "enlace": "https://www.eurohoops.net/es/euroleague-es/2054969/leandro-bolmaro-recibe-el-alta-hospitalaria-tras-dar-negativo-en-las-pruebas-de-conmocion-cerebral/",
+      "fecha": "2026-12-24T12:34:00+00:00",
+      "competicion": "euroliga",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "imagen": "https://images.eurohoops.net/2026/12/51fcb82f-bolmaro-armani-milano-600x314.jpg",
+      "resumen_propio": "El Milan confirma que Leandro Bolmaro, tras dar negativo en las pruebas de conmoción y resonancia magnética, recibe el alta hospitalaria y debe guardar reposo absoluto."
+    },
+    {
+      "titulo": "El césped de Vallecas, otra preocupación para el Atlético",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/atletico-madrid/20261224/1004266628/cesped-vallecas-preocupacion-atletico.html",
+      "fecha": "2026-12-24T12:33:19+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2026/07/29/6a69bdf87db4d.r_d.600-400-0.jpeg"
+    },
+    {
+      "titulo": "Designaciones arbitrales de la Jornada 14 de la Liga Endesa 2026-27",
+      "medio": "ACB",
+      "enlace": "https://acb.com/es/liga/noticias/designaciones-arbitrales-de-la-jornada-14-de-la-liga-endesa-2026-27-146762",
+      "fecha": "2026-12-24T12:32:12+00:00",
+      "competicion": "acb",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "imagen": "https://acbcom-assets-prod.s3.amazonaws.com/mediacenter/828195_LpVgIzG.jpeg",
+      "resumen_propio": "El Real Madrid visitará al FC Barcelona en el Clásico de la jornada 14, que se disputará el domingo 27 de diciembre."
+    },
+    {
+      "titulo": "Insólito: el Barcelona tuvo una facturación récord, pero sigue teniendo pérdidas económicas",
+      "medio": "Olé",
+      "enlace": "https://www.ole.com.ar/futbol-internacional/espana/barcelona-espana-ingresos-egresos-transferencias-campnou-joanlaporta_0_X0zjiPrbBr.html",
+      "fecha": "2026-12-24T12:30:27+00:00",
+      "competicion": "fichajes",
+      "deporte": "futbol",
+      "tipo_contenido": "mercado_fichajes",
+      "imagen": "https://www.ole.com.ar/images/2024/07/25/Wr3ZTpLsI_1200x630__1.jpg"
+    },
+    {
+      "titulo": "Flick se gana aún más al barcelonismo con su felicitación navideña",
+      "medio": "SPORT",
+      "enlace": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPVTJZRVFmTVZEWWs2U2poUTFvaHdEX2xoRC1iVURBSGRRaTR6OVVmbWZTa0JzZ1pONHZJYnNyWVVwTk5RQVFndDZ4X1pmM0lWbHVyamFMcTFpZ0N6QnUyb0czSzlfWXpiTW9MVHZkZHozczdfcG1tNVFkWGJ3Mm9pS1ZkU3I2bi1idUNhcS00ajVBa0NMOEF4Q2ZCazJrTElfRVk3SWQ0ZjFkNXPSAasBQVVfeXFMT01wYmd6WW8zdk5famxSN29KZUZFSTRVZmFlWDVFNzYtUGpOV2RIbnprcTY0X2ZUMTV2OWUxVEs4R1prVmVndXRQLVJIQlNpRDR4UUpoWFpnS1duaU9HUVVZOEJNVUVwMExOal9rMk0yQVlHc3FYbU9maE56YnFoR3JWVk9NRmtuMkszYzVacUwtanpEYkx2dC01eVZqY2hWVkFWM0VDRzBldXVF?oc=5",
+      "fecha": "2026-12-24T12:29:12+00:00",
+      "competicion": "general",
+      "deporte": "futbol",
+      "tipo_contenido": "enlace_indirecto"
+    },
+    {
+      "titulo": "Incertidumbre por el futuro de Mastantuono: ¿Se va de la Fiorentina?",
+      "medio": "Olé",
+      "enlace": "https://www.ole.com.ar/futbol-internacional/italia/incertidumbre-futuro-franco-mastantuono-va-fiorentina-salida-real-madrid-contacto_0_hJuyEE7w1Q.html",
+      "fecha": "2026-12-24T12:20:03+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.ole.com.ar/images/2026/12/13/O0MCvxr3G_1200x630__1.jpg"
+    },
+    {
+      "titulo": "\"Es solo cuestión de tiempo\": Pochettino y su plan para que el Manchester United salga de la crisis",
+      "medio": "Olé",
+      "enlace": "https://www.ole.com.ar/futbol-internacional/inglaterra/mauricio-pochettino-declaraciones-cuestion-tiempo-planes-manchester-united-crisis-enero_0_Zl5na6OcUr.html",
+      "fecha": "2026-12-24T12:19:00+00:00",
+      "competicion": "premier",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.ole.com.ar/images/2026/12/22/Md_U_mlAG_1200x630__1.jpg"
+    },
+    {
+      "titulo": "Luka Doncic encendió las alarmas en los Lakers en la previa de Navidad",
+      "medio": "Olé",
+      "enlace": "https://www.ole.com.ar/basquet/alarma-angeles-lakers-luka-doncic-lesiono-preocupa-presencia-partido-navidad_0_xAIOYqwRf7.html",
+      "fecha": "2026-12-24T12:18:51+00:00",
+      "competicion": "nba",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.ole.com.ar/images/2026/12/24/fHNj1uomY_1200x630__1.jpg"
+    },
+    {
+      "titulo": "Así les va a los entrenadores españoles al llegar el Boxing Day",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/premier-league/20261224/1004266621/asi-les-entrenadores-espanoles-llegar-boxing-day.html",
+      "fecha": "2026-12-24T12:17:58+00:00",
+      "competicion": "deportes",
+      "deporte": "boxeo",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/09/05/6a9c56101d5b0.png"
+    },
+    {
+      "titulo": "Koundé emociona con su visita sorpresa a los niños del club de sus inicios en Francia",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261224/1004266616/kounde-emociona-visita-sorpresa-ninos-club-inicios-francia.html",
+      "fecha": "2026-12-24T12:05:00+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/24/6b2d09a005871.jpeg"
     },
     {
       "titulo": "DAZN podría cambiar de dueño",
@@ -1182,15 +1400,6 @@
       "deporte": "futbol",
       "tipo_contenido": "noticia",
       "imagen": "https://img.asmedia.epimg.net/resizer/v2/XRBCZCEWR5POTKIFJ4LD6MADFA.jpg?auth=bb856d308c5485b0d8d4044b7917a86b1f2ad793d3741eb7cb1eab6bc6bf42f7"
-    },
-    {
-      "titulo": "Acerbi desvela cómo gestó el gol que destrozó al Barça",
-      "medio": "SPORT",
-      "enlace": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPMHpyX2s5WVVuVWozZkw2QVRzdzNwRWlFTnVFblZZYTA2QUtETjE5RHYyN1BIMU5oSmRfMmVIMFNob2xHcmRldXcxWXFieXZiUTdKTG9EV21pcnNLV25uaExKVDczZWp3YjVpeDlNT1BodnE3bGZPbVhSQUtwS19qeHU4ei1WUUJjQVHSAYoBQVVfeXFMTWJsSlBfek1abkt3dXcwWWhyVXZybnZia241bE1mYjhkbERWckxOY05BYnk4NG11UWpfNzZISEN0VzFFaDdnOUpXeUZ2Q2YwUm03VGEwV2JBdGRnMGcwWDNfUzBWRVNWMXNHdU5oYzFvaTFFT3dPMWNWdjNkSnhuNUpuTDZWRHFpT2JB?oc=5",
-      "fecha": "2026-12-24T12:03:11+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "enlace_indirecto"
     },
     {
       "titulo": "Bellingham elige al mejor futbolista con el que ha jugado",
@@ -1582,16 +1791,6 @@
       "imagen": "https://img.asmedia.epimg.net/resizer/v2/NU3PGLQBCZLIVFZWTO3Y32UQ6M.jpg?auth=fddd731df8e05a2b0c4f971064d0b17ce9ec65d6664485e248eb8bcf55a41373"
     },
     {
-      "titulo": "Fofana no para ni en vacaciones",
-      "medio": "AS",
-      "enlace": "https://as.com/futbol/fofana-no-para-ni-en-vacaciones-f202612-n/",
-      "fecha": "2026-12-24T10:33:21+00:00",
-      "competicion": "general",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://img.asmedia.epimg.net/resizer/v2/QTEQKJ4INZBW5AS2TIRTPAM6BQ.jpeg?auth=2834dfd59870e5bc9867eda56268639c10beb5ac814980f0f854a9658e45cfd2"
-    },
-    {
       "titulo": "El Arsenal estaría pensando en Vinicius ¡para enero!",
       "medio": "Mundo Deportivo",
       "enlace": "https://www.mundodeportivo.com/futbol/real-madrid/20261224/1004266571/arsenal-estaria-pensando-vinicius-enero.html",
@@ -1603,70 +1802,6 @@
       "resumen_propio": "Sky Sports informa de que el Arsenal podría intentar fichar a Vinicius en enero mediante una cesión inicial, según recoge el medio inglés."
     },
     {
-      "titulo": "El Atlético puede echar mano de la 'fórmula Mouriño' con Adrián Niño",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/atletico-madrid/20261224/1004266569/atletico-echar-mano-formula-mourinho-adrian-nino.html",
-      "fecha": "2026-12-24T10:29:03+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2026/01/23/6973f31060d98.r_d.473-274-0.jpeg",
-      "resumen_propio": "El Atlético podría recuperar a Adrián Niño por dos millones de euros para venderlo al Olympique de Lyon, siguiendo la fórmula utilizada con Mouriño. El atacante gaditano, que ha marcado nueve goles con el Málaga, prefiere terminar la temporada en su actual club."
-    },
-    {
-      "titulo": "“Olise fichará por el Madrid”",
-      "medio": "AS",
-      "enlace": "https://as.com/futbol/primera/olise-fichara-por-el-madrid-f202612-n/",
-      "fecha": "2026-12-24T10:26:21+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://img.asmedia.epimg.net/resizer/v2/3SRSL2VDW5LXZBXBOJL5X7LF4A.jpg?auth=5e6053c822a7c77bd3fa5d162282781950322250476f620a18f16e19e66c9049"
-    },
-    {
-      "titulo": "La Real Sociedad frena la caída de 2025 y recupera un 25% de su valor de mercado en 2026",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/real-sociedad/20261224/1004266568/real-sociedad-frena-caida-2025-recupera-25-valor-mercado-2026.html",
-      "fecha": "2026-12-24T10:21:25+00:00",
-      "competicion": "fichajes",
-      "deporte": "futbol",
-      "tipo_contenido": "mercado_fichajes",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2026/11/29/6b0c9806730b3.r_d.1520-1174-0.jpeg",
-      "resumen_propio": "La Real Sociedad ha frenado su caída financiera de 2025 y ha recuperado 62,5 millones de euros en su valor de mercado, situándose en la quinta posición de LaLiga según Transfermarkt."
-    },
-    {
-      "titulo": "Un 2027 frenético para el Barça femenino en busca de un repóker histórico",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261224/1004266562/2027-frenetico-barca-femenino-busca-repoker-historico.html",
-      "fecha": "2026-12-24T10:16:26+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/24/6b2ceeb035ce6.jpeg",
-      "resumen_propio": "El Barça femenino aspira a lograr un histórico repóker de títulos en 2027, revalidando los conquistados en 2026 y disputando la Copa de Campeones de la FIFA."
-    },
-    {
-      "titulo": "Arteta no suelta a Mosquera",
-      "medio": "AS",
-      "enlace": "https://as.com/futbol/internacional/arteta-no-suelta-a-mosquera-f202612-n/",
-      "fecha": "2026-12-24T10:13:13+00:00",
-      "competicion": "internacional",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://img.asmedia.epimg.net/resizer/v2/XZWCHOX5KFOTVDTFPMRDHK37LU.jpg?auth=efb60018f9f5a94e0dd54f4d2f85b5b2173edbe905250795b1c6d1260e33a1a7"
-    },
-    {
-      "titulo": "Pasillo del campeón: cómo nació uno de los gestos más memorables a nivel mundial y su historia en Argentina",
-      "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/fuera-de-juego/historia-pasillo-campeon-futbol-argentino-espana-estudiantes-rosario-central-veron-pasillo-gate-espaldas_0_gbRAeTH7Dy.html",
-      "fecha": "2026-12-24T10:13:01+00:00",
-      "competicion": "argentina",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/11/26/4qVodzieT_1200x630__1.jpg",
-      "resumen_propio": "El primer pasillo del campeón se registró en 1955 en la Bombonera, cuando el River Plate de Ángel Labruna agradeció a los jugadores del Estudiantes de La Plata. La costumbre se popularizó en Argentina y luego se expandió por Europa, aunque también ha generado polémicas, como el \"Pasillo Gate\" de 2025."
-    },
-    {
       "titulo": "Estos Sixers son una ruina",
       "medio": "MARCA",
       "enlace": "https://www.marca.com/baloncesto/nba/2026/12/24/sixers-son-ruina.html",
@@ -1676,60 +1811,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/24/6b2cee9d8adef.jpeg",
       "resumen_propio": "Los Sixers sufrieron una segunda paliza en un mes a manos de los Rockets (124-97), sexto partido perdido en los últimos siete, con Joel Embiid y LeBron James ausentes."
-    },
-    {
-      "titulo": "El Liverpool quiere a Fajardo",
-      "medio": "AS",
-      "enlace": "https://as.com/futbol/primera/el-liverpool-quiere-a-fajardo-f202612-n/",
-      "fecha": "2026-12-24T10:06:15+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://img.asmedia.epimg.net/resizer/v2/RSCCBFGCFZOCBNI7XP37PPXDGQ.jpg?auth=9e783b27ff6986f4baef7f4b942a03f0a15cc8973d6830f6b1cf6c24e39e47ee"
-    },
-    {
-      "titulo": "Nelson Deossa regresa por Navidad a las minas de oro donde trabajaba",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/betis/20261224/1004266561/nelson-deossa-regresa-navidad-minas-oro-trabajaba.html",
-      "fecha": "2026-12-24T10:04:30+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2026/12/24/6b2cede75f991.r_d.749-1277-0.jpeg",
-      "resumen_propio": "El futbolista Nelson Deossa ha visitado Marmato tras las vacaciones para recordar sus inicios en la minería junto a su padre, antes de su salto profesional."
-    },
-    {
-      "titulo": "Tragedia en un partido en Sudáfrica: seis muertos fulminados por un rayo",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/internacional/20261224/1004266559/tragedia-partido-sudafrica-seis-muertos-fulminados-rayo.html",
-      "fecha": "2026-12-24T10:00:46+00:00",
-      "competicion": "internacional",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/06/12/6a2bb5ff1f9ca.jpeg",
-      "resumen_propio": "Seis personas murieron fulminadas por un rayo durante un partido de fútbol en el pueblo sudafricano de Raphahlelo, mientras otras 16 resultaron heridas y fueron trasladadas al hospital."
-    },
-    {
-      "titulo": "El 11 ideal de los argentinos que quedan libres después de fin de año",
-      "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/futbol-primera/jugadores-argentinos-quedan-libres-11-ideal-pase-poder_0_95p8bwfX8K.html",
-      "fecha": "2026-12-24T10:00:07+00:00",
-      "competicion": "argentina",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/12/23/UqT8eLr1C_1200x630__1.jpg",
-      "resumen_propio": "El medio Olé presenta un once ideal con jugadores argentinos que quedarán libres tras finalizar sus contratos en diciembre de 2026, entre ellos el arquero Franco Armani, el lateral Facundo Colidoro y el delantero Lucas Alario."
-    },
-    {
-      "titulo": "El Liverpool quiere fichar en el Betis",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/fichajes/20261224/1004266556/liverpool-quiere-fichar-betis.html",
-      "fecha": "2026-12-24T09:58:39+00:00",
-      "competicion": "fichajes",
-      "deporte": "futbol",
-      "tipo_contenido": "mercado_fichajes",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/07/24/6a6375fdb1d81.jpeg",
-      "resumen_propio": "El Liverpool quiere contratar a Manu Fajardo, director deportivo del Betis, como nuevo técnico una vez finalice el mercado de invierno, según ha confirmado David Ornstein."
     },
     {
       "titulo": "Caso Negreira, fase clave",
@@ -1752,17 +1833,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/24/6b2cdd4a58611.jpeg",
       "resumen_propio": "El base vallisoletano Sergio de Larrea regresó a la acción tras casi dos meses de inactividad y disputó nueve minutos ante los Kings, anotando un punto y cogiendo tres rebotes."
-    },
-    {
-      "titulo": "El mejor Flick por Navidad",
-      "medio": "AS",
-      "enlace": "https://as.com/futbol/primera/el-mejor-flick-por-navidad-f202612-n/",
-      "fecha": "2026-12-24T08:32:53+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://vdmedia.as.com/mcv/diarioas/multimedia/20261215/1249788_121440_still.0000001.jpg",
-      "resumen_propio": "El Barcelona ha mejorado sus registros ofensivos y defensivos en las primeras 18 jornadas, sumando cinco puntos más que el curso anterior y manteniéndose invicto en los empates."
     },
     {
       "titulo": "La aterradora caída de Bolmaro que congeló a toda la Euroliga",
@@ -1841,6 +1911,17 @@
       "resumen_propio": "Luka Doncic sufrió una contusión en el cuádriceps derecho tras chocar con Hachimura y no terminó el partido, lo que deja al equipo en desventaja en el marcador. El esloveno es duda para el partido de Navidad."
     },
     {
+      "titulo": "Estrellas de la Bundesliga en el Mundial de Fútbol 2026",
+      "medio": "DW.com",
+      "enlace": "https://www.dw.com/es/estrellas-de-la-bundesliga-que-juegan-en-el-mundial-de-f%C3%BAtbol-2026/g-77382048",
+      "fecha": "2026-12-24T07:10:44+00:00",
+      "competicion": "bundesliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "resumen_propio": "El máximo goleador de la Bundesliga, Harry Kane, y otros destacados jugadores de la liga alemana, como Michael Olise y Luis Díaz, participarán en el Mundial de 2026.",
+      "imagen": "https://static.dw.com/image/77128927_6.jpg"
+    },
+    {
       "titulo": "Resumen del partido Nuggets 132-110 Lakers (23 de Dic., 2026)",
       "medio": "ESPN Deportes",
       "enlace": "https://espndeportes.espn.com/basquetbol/nba/cronica/_/juegoId/401910184",
@@ -1870,60 +1951,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://www.infobae.com/resizer/v2/LVB3ERYKZ5HCLPYYUOT2TBV4KU.jpg?auth=395b7b9a25df7ae0a6653d6d5fdc38d4e8c37d56b66de6acde8f918cfc2d129d&smart=true&width=1024&height=512&quality=85",
       "resumen_propio": "El defensor Oswaldo Valenzuela, nuevo jugador de Melgar, se mostró satisfecho con la infraestructura y el ambiente del club, y fijó como objetivos clasificar a fase de grupos de la Copa Libertadores y aspirar al campeonato de Liga 1."
-    },
-    {
-      "titulo": "Ferrari habló de su salida de Central y su llegada a River para trabajar con Ponzio: \"Hubo desinformación que me dolió, se…",
-      "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/river-plate/paulo-ferrari-hablo-salida-central-llegada-river-trabajar-ponzio_0_DbWUiEhjwt.html",
-      "fecha": "2026-12-24T02:11:31+00:00",
-      "competicion": "argentina",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/12/24/77OTkVVG1_1200x630__1.jpg"
-    },
-    {
-      "titulo": "¿Tiene razón Di Carlo? ¿River es el club más convocante del mundo?",
-      "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/river-plate/river-estadio-monumental-club-convocante-mundo-ranking-di-carlo-frase-movimiento-popular_0_EYfXb78Flg.html",
-      "fecha": "2026-12-24T01:35:43+00:00",
-      "competicion": "argentina",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/02/26/-evX-luE0_1200x630__1.jpg",
-      "resumen_propio": "El presidente de River, Stefano Di Carlo, aseguró en una entrevista que su club es el más popular y convocante del mundo, una afirmación avalada por datos que sitúan al Millonario como líder del ranking mundial por cuarto año consecutivo."
-    },
-    {
-      "titulo": "Video: el durísimo golpazo que sufrió Bolmaro en la cabeza y preocupó a todos los presentes",
-      "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/basquet/video-durisimo-golpazo-leandro-bolmaro-euroliga-caida_0_ifShWkySt2.html",
-      "fecha": "2026-12-24T01:33:51+00:00",
-      "competicion": "euroliga",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/12/24/eGqoOnsNn_1200x630__1.jpg",
-      "resumen_propio": "Leandro Bolmaro sufrió una conmoción tras caer al suelo tras un contraataque en la Euroliga y tuvo que ser retirado en camilla, aunque los exámenes descartaron lesiones en el cuello o columna."
-    },
-    {
-      "titulo": "No frenan por Navidad y habrá clásicos: ¿qué ligas y torneos se jugarán el 24 y 25 de diciembre?",
-      "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/futbol-internacional/frenan-navidad-ligas-torneos-jugaran-24-25-diciembre_0_zWLqhahsQA.html",
-      "fecha": "2026-12-24T01:24:58+00:00",
-      "competicion": "internacional",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/12/23/oOTNsaO-U_1200x630__1.jpg",
-      "resumen_propio": "En Turquía se disputan los octavos de la Copa y en Marruecos se enfrenta el Raja al Wydad en el Derbi de Casablanca. Además, en Argelia se jugará el clásico entre el USM Alger y el MC Alger."
-    },
-    {
-      "titulo": "Colapinto se subió por primera vez a un auto del TC y no ocultó su felicidad: “Al fin”",
-      "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/autos/colapinto-dejo-f1-subio-tc-plenas-vacaciones_0_EC048ZAm2o.html",
-      "fecha": "2026-12-24T00:56:32+00:00",
-      "competicion": "formula1",
-      "deporte": "formula1",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/12/24/sX-rb7bLU_1200x630__1.jpg",
-      "resumen_propio": "Franco Colapinto, piloto de Alpine, probó un Ford Mustang de Turismo Carretera en San Nicolás con su amigo Gabriel Gandulia, quien ascendió a la categoría. El argentino expresó su emoción en redes sociales al cumplir uno de sus deseos durante sus vacaciones."
     },
     {
       "titulo": "100 Champions League Packs öffnen, welcher Spieler ziehe ich?",
@@ -2122,17 +2149,6 @@
       "resumen_propio": "El Foro acb cumple 25 años, una comunidad que nació en 2001 y que, pese a caídas y cambios tecnológicos, se ha mantenido como un referente para aficionados y profesionales del baloncesto."
     },
     {
-      "titulo": "Albert Aliaga, presidente del iLerna Lleida: \"El equipo está en la UCI, pero tiene otra imagen\"",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/baloncesto/acb/20261223/1004266400/albert-aliaga-presidente-ilerna-lleida-equipo-uci-imagen.html",
-      "fecha": "2026-12-23T16:09:57+00:00",
-      "competicion": "acb",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/image_1920_1080/files/fp/uploads/2026/12/13/6b1ea3321ff89.r_d.1500-1000-6400.jpeg",
-      "resumen_propio": "El presidente del Força Lleida, Albert Aliaga, asegura que el equipo está en la zona de descenso pero que tiene otra imagen tras las cuatro incorporaciones recientes que han permitido sumar dos victorias consecutivas."
-    },
-    {
       "titulo": "Los 5 mejores momentos de Diego Simeone en el Atlético de Madrid",
       "medio": "Sports Illustrated",
       "enlace": "https://www.si.com/es-us/los-5-mejores-momentos-de-diego-simeone-en-el-atletico-de-madrid",
@@ -2186,36 +2202,15 @@
       "resumen_propio": "El Rennes lidera la Ligue 1 en goles anotados con 32 tras 14 jornadas, pero su defensa es la peor del campeonato al recibir 30 goles."
     },
     {
-      "titulo": "La historia de Julia y Gabriel, una historia de Navidad acb",
-      "medio": "ACB",
-      "enlace": "https://acb.com/es/liga/noticias/la-historia-de-julia-y-gabriel-una-historia-de-navidad-acb-146753",
-      "fecha": "2026-12-23T11:01:17+00:00",
-      "competicion": "acb",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://acbcom-assets-prod.s3.amazonaws.com/mediacenter/966116.jpeg",
-      "resumen_propio": "La ACB y sus clubes expresan su más sentido pésame por el fallecimiento de Francisco Javier Fajardo. Además, DAZN ofrece gratis los partidos del 27 de diciembre y 30 de diciembre, incluyendo el clásico entre Barça y Real Madrid."
-    },
-    {
-      "titulo": "Sebastian Müller | 1. FC Schweinfurt 05",
-      "medio": "Bundesliga | official website",
-      "enlace": "https://www.bundesliga.com/es/jugador/sebastian-muller",
-      "fecha": "2026-12-23T09:54:33+00:00",
+      "titulo": "Última hora sobre Manuel Neuer",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/bundesliga/20261222/1004266068/ultima-hora-sobre-manuel-neuer.html",
+      "fecha": "2026-12-22T15:52:00+00:00",
       "competicion": "bundesliga",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "imagen": "https://assets.bundesliga.com/placeholder/fallback-bundesliga-2026-2027.jpg?fit=1200,630"
-    },
-    {
-      "titulo": "Watch AC Milan vs Fiorentina",
-      "medio": "Fubo",
-      "enlace": "https://www.fubo.tv/welcome/matches/EP001599748786",
-      "fecha": "2026-12-22T19:33:53+00:00",
-      "competicion": "seriea",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imgs.fubo.tv/s/page-manager/page-manager/common/slate?&auto=format&mask=ellipse2.png&mask-bg=230055&bg=e64244&mark-w=1.0&mark-h=1.0&mark-pad=0&mark64=aHR0cHM6Ly9pbWdzLmZ1Ym8udHYvcy9wYWdlLW1hbmFnZXIvcGFnZS1tYW5hZ2VyL2NvbW1vbi9zbGF0ZT93PTE5MjAmaD0xMDgwJmF1dG89Zm9ybWF0JmJsZW5kLW1vZGU9bm9ybWFsJmJsZW5kLXg9OTYwJmJsZW5kNjQ9YUhSMGNITTZMeTlwYldkekxtWjFZbTh1ZEhZdmN5OW5jbUZqWlc1dmRHVXZZWE56WlhSekwzUTJNak16WDJ4ZmFERTFYMkppTG5CdVp6OTNQVGsyTUNab1BURXdPREFtY0dGa1BURXhPU1p3WVdRdGRHOXdQVEk0Tmlad1lXUXRZbTkwZEc5dFBUSTROaVowY21sdFBXRnNjR2hoSm1acGREMW1hV3hzSm1acGJHeERiMnh2Y2owd01EQXdNREF3TUEmbWFyay14PTAmbWFyay1wYWQ9MCZtYXJrNjQ9YUhSMGNITTZMeTlwYldkekxtWjFZbTh1ZEhZdmN5OW5jbUZqWlc1dmRHVXZZWE56WlhSekwyRnpjMlYwY3k5ME5qSXpPVjlzWDJnNVgyRmhMbkJ1Wno5M1BUazJNQ1pvUFRFd09EQW1jR0ZrUFRFeE9TWndZV1F0ZEc5d1BUSTROaVp3WVdRdFltOTBkRzl0UFRJNE5pWjBjbWx0UFdGc2NHaGhKbVpwZEQxbWFXeHNKbVpwYkd4RGIyeHZjajB3TURBd01EQXdNQQ&kg=1?mark64=aHR0cHM6Ly9hc3NldHMtaW1neC5mdWJvLnR2L3dlbGNvbWUvdXMvZnVib2xvZ28ucG5n&w=1200&h=630&mark-align=bottom,right&mark-pad=40&mark-h=auto&mark-w=240",
-      "resumen_propio": "El partido entre el AC Milan y la Fiorentina se disputará este martes en el Stadio Giuseppe Meazza. La Fiorentina intentará escapar de la zona de descenso mientras que el conjunto lombardo aspira a la segunda posición."
+      "resumen_propio": "El portero alemán entrenó por primera vez tras su lesión, completando ejercicios específicos en Säbener Strasse. Se espera una reunión con el Bayern en enero para decidir su futuro, ya que medios alemanes apuntan a un 80% de probabilidad de retirada en verano.",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2026/12/22/6b2a9a669cb86.r_d.516-276-12500.jpeg"
     }
   ]
 }
