@@ -1,35 +1,37 @@
 {
-  "ultima_actualizacion": "2026-12-24T01:35:39.319884+00:00",
+  "ultima_actualizacion": "2026-12-24T02:30:50.199538+00:00",
   "total_noticias": 100,
-  "total_con_resumen_propio": 78,
-  "pendientes_de_resumen": 22,
-  "pendientes_resumibles_auto": 16,
+  "total_con_resumen_propio": 82,
+  "pendientes_de_resumen": 18,
+  "pendientes_resumibles_auto": 13,
   "diagnostico_resumenes": {
-    "actualizado": "2026-12-24T01:37:04.547143+00:00",
+    "actualizado": "2026-12-24T02:33:33.423033+00:00",
     "total": 100,
-    "con_resumen_propio": 78,
-    "pendientes_total": 22,
-    "pendientes_resumibles": 16,
+    "con_resumen_propio": 82,
+    "pendientes_total": 18,
+    "pendientes_resumibles": 13,
     "no_resumibles_auto": {
-      "directo_en_vivo": 1,
-      "video_o_galeria": 3,
-      "enlace_indirecto": 2
+      "enlace_indirecto": 2,
+      "video_o_galeria": 3
     },
-    "no_resumibles_total": 6,
-    "cobertura_sobre_resumibles_pct": 83.0,
+    "no_resumibles_total": 5,
+    "cobertura_sobre_resumibles_pct": 86.3,
     "ultima_ejecucion": {
-      "fecha": "2026-12-24T01:37:04.539205+00:00",
-      "revisados": 19,
-      "generados": 10,
+      "fecha": "2026-12-24T02:33:33.416399+00:00",
+      "revisados": 20,
+      "generados": 7,
       "descartes": {
-        "http_fuente": 5
+        "http_fuente": 2,
+        "error_fuente": 1,
+        "copia_literal": 4,
+        "no_publicable": 1
       },
-      "en_espera_omitidos": 4,
+      "en_espera_omitidos": 5,
       "segunda_pasada": {
-        "revisados": 0,
+        "revisados": 5,
         "generados": 0
       },
-      "aplazados_segunda_pasada": 4,
+      "aplazados_segunda_pasada": 0,
       "reintentos_espera": {
         "revisados": 0,
         "generados": 0
@@ -39,10 +41,10 @@
     },
     "baloncesto_por_competicion": {
       "nba": {
-        "total": 13,
+        "total": 14,
         "con_resumen_propio": 11,
         "con_imagen": 13,
-        "enlace_indirecto": 0
+        "enlace_indirecto": 1
       },
       "acb": {
         "total": 6,
@@ -51,9 +53,9 @@
         "enlace_indirecto": 0
       },
       "euroliga": {
-        "total": 12,
-        "con_resumen_propio": 10,
-        "con_imagen": 12,
+        "total": 13,
+        "con_resumen_propio": 11,
+        "con_imagen": 13,
         "enlace_indirecto": 0
       },
       "baloncesto": {
@@ -65,16 +67,16 @@
     }
   },
   "diagnostico_imagenes": {
-    "actualizado": "2026-12-24T01:37:04.547220+00:00",
+    "actualizado": "2026-12-24T02:33:33.423107+00:00",
     "total": 100,
     "con_imagen": 94,
     "sin_imagen": 6
   },
   "duplicados_descartados": 14,
   "directos_duplicados_descartados": 0,
-  "casi_identicas_descartadas": 31,
+  "casi_identicas_descartadas": 32,
   "sin_fecha_descartadas": 0,
-  "caducadas_48h_descartadas": 424,
+  "caducadas_48h_descartadas": 415,
   "fuentes": [
     {
       "medio": "Marca",
@@ -118,12 +120,12 @@
     },
     {
       "medio": "Champions League · Actualidad internacional",
-      "noticias": 12,
+      "noticias": 11,
       "estado": "Correcto"
     },
     {
       "medio": "Europa League · Actualidad internacional",
-      "noticias": 11,
+      "noticias": 12,
       "estado": "Correcto"
     },
     {
@@ -138,12 +140,12 @@
     },
     {
       "medio": "Serie A · Actualidad internacional",
-      "noticias": 4,
+      "noticias": 5,
       "estado": "Correcto"
     },
     {
       "medio": "Bundesliga · Actualidad internacional",
-      "noticias": 11,
+      "noticias": 13,
       "estado": "Correcto"
     },
     {
@@ -173,7 +175,7 @@
     },
     {
       "medio": "ESPN · Fútbol",
-      "noticias": 11,
+      "noticias": 10,
       "estado": "Correcto"
     },
     {
@@ -198,7 +200,7 @@
     },
     {
       "medio": "ESPN · NBA",
-      "noticias": 4,
+      "noticias": 6,
       "estado": "Correcto"
     },
     {
@@ -273,17 +275,44 @@
     },
     {
       "medio": "Fabrizio Romano (YouTube)",
-      "noticias": 1,
-      "estado": "Correcto"
+      "noticias": 0,
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
     },
     {
       "medio": "Jijantes / Gerard Romero (YouTube)",
-      "noticias": 15,
-      "estado": "Correcto"
+      "noticias": 0,
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
     }
   ],
-  "incidencias_activas": [],
+  "incidencias_activas": [
+    {
+      "medio": "Fabrizio Romano (YouTube)",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
+    },
+    {
+      "medio": "Jijantes / Gerard Romero (YouTube)",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
+    }
+  ],
   "historial_alertas": [
+    {
+      "fecha": "2026-12-24T02:30:49.789051+00:00",
+      "tipo": "incidencia",
+      "medio": "Fabrizio Romano (YouTube)",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
+    },
+    {
+      "fecha": "2026-12-24T02:30:49.789069+00:00",
+      "tipo": "incidencia",
+      "medio": "Jijantes / Gerard Romero (YouTube)",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
+    },
     {
       "fecha": "2026-12-23T08:21:47.420640+00:00",
       "tipo": "recuperacion",
@@ -617,20 +646,6 @@
       "fecha": "2026-12-18T10:23:43.884432+00:00",
       "tipo": "recuperacion",
       "medio": "MLS · Actualidad internacional",
-      "estado": "Correcto",
-      "detalle": "La fuente vuelve a responder con noticias válidas."
-    },
-    {
-      "fecha": "2026-12-18T10:23:43.884436+00:00",
-      "tipo": "recuperacion",
-      "medio": "ESPN · Fútbol",
-      "estado": "Correcto",
-      "detalle": "La fuente vuelve a responder con noticias válidas."
-    },
-    {
-      "fecha": "2026-12-18T10:23:43.884439+00:00",
-      "tipo": "recuperacion",
-      "medio": "ESPN · NBA",
       "estado": "Correcto",
       "detalle": "La fuente vuelve a responder con noticias válidas."
     }
@@ -1138,9 +1153,62 @@
     "932ebd81eafa7166": "https://www.tvazteca.com/aztecadeportes/futbol-internacional/manchester-united-llegara-a-la-navidad-en-el-ultimo-de-la-premier-league-y-hay-una-estadistica-que-lo-condena-al-descenso/"
   },
   "intentos_resolucion_google": {
-    "bf67a4bcaaba59f6": "2026-12-20T00:02:17.917900+00:00"
+    "bf67a4bcaaba59f6": "2026-12-20T00:02:17.917900+00:00",
+    "c5f5cb21cb1d9173": "2026-12-24T02:29:12.209862+00:00",
+    "2fed0357331195a4": "2026-12-24T02:29:20.880097+00:00",
+    "0edbee33707f376d": "2026-12-24T02:29:29.752677+00:00",
+    "119e08473565ece7": "2026-12-24T02:29:38.550645+00:00",
+    "7b773f8ac8928d4d": "2026-12-24T02:29:47.120207+00:00",
+    "2376cd52402c96a4": "2026-12-24T02:29:55.819719+00:00",
+    "ce28d03dcb17ab87": "2026-12-24T02:30:05.040151+00:00",
+    "2ff2163b4124864e": "2026-12-24T02:30:13.696471+00:00",
+    "5cfef9805e1f19b2": "2026-12-24T02:30:22.373981+00:00",
+    "a6d0074de184d596": "2026-12-24T02:30:31.214766+00:00",
+    "16735aa1aa98a740": "2026-12-24T02:30:40.041322+00:00",
+    "f0437862735b0e78": "2026-12-24T02:30:48.624546+00:00"
   },
   "noticias": [
+    {
+      "titulo": "Ferrari habló de su salida de Central y su llegada a River para trabajar con Ponzio: \"Hubo desinformación que me dolió, se…",
+      "medio": "Olé",
+      "enlace": "https://www.ole.com.ar/river-plate/paulo-ferrari-hablo-salida-central-llegada-river-trabajar-ponzio_0_DbWUiEhjwt.html",
+      "fecha": "2026-12-24T02:11:31+00:00",
+      "competicion": "argentina",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.ole.com.ar/images/2026/12/24/77OTkVVG1_1200x630__1.jpg"
+    },
+    {
+      "titulo": "Clippers - Warriors en directo | Última hora de NBA en vivo hoy",
+      "medio": "MARCA",
+      "enlace": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPc3F2bXVMWjREN3FuaVdsT2R4amhOZ3FIb3QtZmQ2M0pOUDc4TnhCSy13aUN2V3FWNFVyUm01UjBIcV9tMUtINWFtSk1MbjQtZGVaRGN4eVhaam9McDM1Uk9Sc2FwbTRRb1hoR2RaWW11NWNWT3NGbl9uWVNaYWR5ZUlhMWpHUjdFRXA2aDl2dHF4OFdpdUJjS0ZxSFAwWjJSYXhDZ1hRVmLSAagBQVVfeXFMTWxDamtRVGZaNmRCR202U0dJb2EzckR1NWpUSjhZbGZ6YWNNNUY4dDFKNXJYUmk1WHlWMlF0UkxXZkpFODhMY1k2RUU0U0x3Tl9zWW9vRm03SExLQ3lTQU9YdmI0ZE43U09MYTRuZUlJQmNQMzM5MmdweW9IRU13bU1VOEdOZG5OdXBwRi1USEl1UXVxMXd1dXA5czVJTGkyRXNZZTlXNThw?oc=5",
+      "fecha": "2026-12-24T02:00:00+00:00",
+      "competicion": "nba",
+      "deporte": "baloncesto",
+      "tipo_contenido": "enlace_indirecto"
+    },
+    {
+      "titulo": "¿Tiene razón Di Carlo? ¿River es el club más convocante del mundo?",
+      "medio": "Olé",
+      "enlace": "https://www.ole.com.ar/river-plate/river-estadio-monumental-club-convocante-mundo-ranking-di-carlo-frase-movimiento-popular_0_EYfXb78Flg.html",
+      "fecha": "2026-12-24T01:35:43+00:00",
+      "competicion": "argentina",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.ole.com.ar/images/2026/02/26/-evX-luE0_1200x630__1.jpg",
+      "resumen_propio": "El presidente de River, Stefano Di Carlo, aseguró en una entrevista que su club es el más popular y convocante del mundo, una afirmación avalada por datos que sitúan al Millonario como líder del ranking mundial por cuarto año consecutivo."
+    },
+    {
+      "titulo": "Video: el durísimo golpazo que sufrió Bolmaro en la cabeza y preocupó a todos los presentes",
+      "medio": "Olé",
+      "enlace": "https://www.ole.com.ar/basquet/video-durisimo-golpazo-leandro-bolmaro-euroliga-caida_0_ifShWkySt2.html",
+      "fecha": "2026-12-24T01:33:51+00:00",
+      "competicion": "euroliga",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.ole.com.ar/images/2026/12/24/eGqoOnsNn_1200x630__1.jpg",
+      "resumen_propio": "Leandro Bolmaro sufrió una conmoción tras caer al suelo tras un contraataque en la Euroliga y tuvo que ser retirado en camilla, aunque los exámenes descartaron lesiones en el cuello o columna."
+    },
     {
       "titulo": "No frenan por Navidad y habrá clásicos: ¿qué ligas y torneos se jugarán el 24 y 25 de diciembre?",
       "medio": "Olé",
@@ -1160,7 +1228,8 @@
       "competicion": "formula1",
       "deporte": "formula1",
       "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/12/24/sX-rb7bLU_1200x630__1.jpg"
+      "imagen": "https://www.ole.com.ar/images/2026/12/24/sX-rb7bLU_1200x630__1.jpg",
+      "resumen_propio": "Franco Colapinto, piloto de Alpine, probó un Ford Mustang de Turismo Carretera en San Nicolás con su amigo Gabriel Gandulia, quien ascendió a la categoría. El argentino expresó su emoción en redes sociales al cumplir uno de sus deseos durante sus vacaciones."
     },
     {
       "titulo": "Abel Poza, presidente de Huracán: \"Biscay pidió seis jugadores” y la situación de Hernán Galíndez",
@@ -1181,7 +1250,8 @@
       "competicion": "formula1",
       "deporte": "formula1",
       "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/12/24/Kud8pVLtC_1200x630__1.jpg"
+      "imagen": "https://www.ole.com.ar/images/2026/12/24/Kud8pVLtC_1200x630__1.jpg",
+      "resumen_propio": "El piloto de Fórmula 1 Franco Colapinto compartió cancha con Lionel Messi en La Bombonera durante la despedida de Carlos Tevez y subió una foto con el capitán."
     },
     {
       "titulo": "Quién es el argentino que asumió como DT de un grande de Colombia",
@@ -1202,17 +1272,8 @@
       "competicion": "argentina",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/05/21/vaDVBa30E_1200x630__1.jpg"
-    },
-    {
-      "titulo": "Suns - Pacers en directo | Última hora de NBA en vivo hoy",
-      "medio": "MARCA",
-      "enlace": "https://www.marca.com/baloncesto/nba/suns-pacers/2026/12/24/02_0202_20261224_7427_7411-directo.html",
-      "fecha": "2026-12-24T00:30:00+00:00",
-      "competicion": "nba",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://objetos.estaticos-marca.com/assets/amp/AMP-DIRECTO-baloncesto-es.png"
+      "imagen": "https://www.ole.com.ar/images/2026/05/21/vaDVBa30E_1200x630__1.jpg",
+      "resumen_propio": "San Lorenzo recibe una cuarta sanción de la FIFA por un trámite de pase de Nicolás Tripichio, una multa inferior a 10.000 dólares que dificulta las operaciones de su nuevo director deportivo, Matías Caruzzo."
     },
     {
       "titulo": "El micrófono de Tevez en su despedida: chicanas, bromas y un particular pedido por Palermo",
@@ -1224,39 +1285,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://www.ole.com.ar/images/2026/12/21/wY1CIN7p7_1200x630__1.jpg",
       "resumen_propio": "ESPN difundió imágenes inéditas del homenaje a Carlos Tevez en La Bombonera donde se escuchan bromas, indicaciones al árbitro y la petición de que Martín Palermo patee un penal enfrente de la hinchada. Patrice Evra, por su parte, confesó que le quedó pendiente jugar en Boca."
-    },
-    {
-      "titulo": "Olimpia: no hay debate en el error",
-      "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/opinion/paredes-olimpia-oro-faustino_0_YKhE6STHGq.html",
-      "fecha": "2026-12-24T00:24:51+00:00",
-      "competicion": "argentina",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/12/22/QmHEpE8K1_1200x630__1.jpg",
-      "resumen_propio": "El error en la entrega del Olimpia de Oro a Leandro Paredes y Faustino Oro no tiene debate, ya que los organizadores pusieron en riesgo su credibilidad según la opinión de Olé."
-    },
-    {
-      "titulo": "Platense confirmó la vuelta de Favio Orsi y Sergio Gómez tras la salida de Martín Palermo",
-      "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/platense/favio-orsi-sergio-gomez-platense_0_GTUmGzlyJJ.html",
-      "fecha": "2026-12-24T00:09:21+00:00",
-      "competicion": "argentina",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2025/06/11/AfNChM6m8_1200x630__1.jpg",
-      "resumen_propio": "Favio Orsi y Sergio Gómez regresan a Platense tras la salida de Martín Palermo para afrontar la Copa Libertadores."
-    },
-    {
-      "titulo": "Confirmadas las sanciones para los dos jugadores de River expulsados en el Trofeo de Campeones",
-      "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/river-plate/sanciones-pereyra-centurion-rojas-trofeo-campeones_0_usm9wM8c5G.html",
-      "fecha": "2026-12-24T00:08:36+00:00",
-      "competicion": "argentina",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/12/24/ZN0Quy6Jd_1200x630__1.jpg",
-      "resumen_propio": "El Tribunal de Disciplina de la AFA sanciona a dos jugadores de River, Lautaro Pereyra y Ezequiel Centurión, con dos partidos de suspensión tras las rojas que recibieron en el Trofeo de Campeones."
     },
     {
       "titulo": "100 Champions League Packs öffnen, welcher Spieler ziehe ich?",
@@ -1406,15 +1434,6 @@
       "resumen_propio": "El exfutbolista brasileño Robinho ha salido de prisión este miércoles tras cumplir tres años de una condena de nueve años por violación grupal en Italia, según informa G1."
     },
     {
-      "titulo": "El debut de Àlex Campos contra el Sabah podría valer oro",
-      "medio": "SPORT",
-      "enlace": "https://www.sport.es/es/noticias/barca/debut-alex-campos-sabah-valer-137804116",
-      "fecha": "2026-12-23T21:40:42+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia"
-    },
-    {
       "titulo": "Leandro Bolmaro sufrió una conmoción cerebral en el partido contra París",
       "medio": "Eurohoops",
       "enlace": "https://www.eurohoops.net/es/euroleague-es/2054658/leandro-bolmaro-sufrio-una-conmocion-cerebral-en-el-partido-contra-paris/",
@@ -1423,16 +1442,6 @@
       "deporte": "baloncesto",
       "tipo_contenido": "noticia",
       "imagen": "https://images.eurohoops.net/2026/12/fac79de4-leandro-bolmaro-olimpia-milano-paris-hyped-600x314.jpg"
-    },
-    {
-      "titulo": "RODRIGO SABE COSAS. PATRI GUIJARRO AÚN MÁS.",
-      "medio": "Jijantes / Gerard Romero (YouTube)",
-      "enlace": "https://www.youtube.com/watch?v=d8x8DgoZ5ug",
-      "fecha": "2026-12-23T21:19:10+00:00",
-      "competicion": "general",
-      "deporte": "futbol",
-      "tipo_contenido": "video",
-      "imagen": "https://i1.ytimg.com/vi/d8x8DgoZ5ug/hqdefault.jpg"
     },
     {
       "titulo": "El Estrella Roja corta en seco el ascenso del Baskonia",
@@ -1455,15 +1464,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://img.asmedia.epimg.net/resizer/v2/GBDHT4UI7VPL3AHWO2C4GYTLDE.jpg?auth=d911ff8ba393246fc93c31dc52b79107eaf8b05666b6bf81562816967e32e4e1",
       "resumen_propio": "Mourinho asegura que el equipo luchará por todos los títulos en 2027, tras una sequía de dos años sin trofeos."
-    },
-    {
-      "titulo": "David Villa: \"Tuilla era un pueblo obrero, pero también era un sitio muy alegre, con mucha gente, no cambiaría mi infancia por…",
-      "medio": "SPORT",
-      "enlace": "https://www.sport.es/es/noticias/futbol/david-villa-tuilla-pueblo-obrero-137804025",
-      "fecha": "2026-12-23T21:12:24+00:00",
-      "competicion": "general",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia"
     },
     {
       "titulo": "El presidente ejecutivo del Sporting admite que el ascenso está \"más lejos\" de lo previsto",
@@ -1639,16 +1639,6 @@
       "resumen_propio": "Rodri y Patri Guijarro dialogaron en la Revista Barça sobre el liderazgo y la importancia del mediocentro, coincidiendo en que ambos equipos azulgranas comparten esa figura de cerebro en el campo."
     },
     {
-      "titulo": "LUIS ENRIQUE REPASA ACTUALIDAD. ELOGIOS A FLICK, SU FUTURO Y SU PREDICCIÓN PARA LA COPA.",
-      "medio": "Jijantes / Gerard Romero (YouTube)",
-      "enlace": "https://www.youtube.com/watch?v=pcBPaHK7S5E",
-      "fecha": "2026-12-23T19:00:14+00:00",
-      "competicion": "general",
-      "deporte": "futbol",
-      "tipo_contenido": "video",
-      "imagen": "https://i1.ytimg.com/vi/pcBPaHK7S5E/hqdefault.jpg"
-    },
-    {
       "titulo": "MLS 2026: diez momentos que hicieron historia en un año inolvidable",
       "medio": "MLS Español",
       "enlace": "https://es.mlssoccer.com/noticias/mls-2026-diez-momentos-que-hicieron-historia-en-un-ano-inolvidable",
@@ -1713,6 +1703,15 @@
       "tipo_contenido": "noticia",
       "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/23/6b2c003c11cd6.jpeg",
       "resumen_propio": "Barçaland transforma los alrededores del Camp Nou y el Museu del Barça en un espacio festivo con juegos, música y actividades navideñas hasta el 5 de enero. La mascota CAT, el Tió y las visitas de Papá Noel y los Reyes Magos completan una oferta que atrae a millones de visitantes."
+    },
+    {
+      "titulo": "¿Qué pasa con los jugadores de la MLS que nadie reclama en waivers?",
+      "medio": "UNANIMO Deportes",
+      "enlace": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQU2IxSTZjZVdtWVJocHp5R2luQS1nRTdlcEJhUFhVR3FaUUdxdEZnWTdMMXFya0cyYVZXNlptUUZOcGtfdjN6a0kycGJlSUZ0Z2p1V1VzM21BZnptMWNZTzNIOEZxc1NMb2NKQkFYLUpXbk5qN3Q3dElCMUhSSzRySEZwc2h5eVVtYlhiWThLU1ZvSF84dzJJTW1BZTdRMkZuaVFlU3o3RXVoTUtmZFlqTFNKVHg?oc=5",
+      "fecha": "2026-12-23T18:25:58+00:00",
+      "competicion": "internacional",
+      "deporte": "futbol",
+      "tipo_contenido": "enlace_indirecto"
     },
     {
       "titulo": "Araujo, del enorme elogio de Gary Neville a su amor al Barça: \"No me he ido del todo\"",
@@ -2017,7 +2016,29 @@
       "competicion": "laliga",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "imagen": "https://img.asmedia.epimg.net/resizer/v2/DB7IRYVS7ZIYNIW67B4BEI45MM.jpg?auth=85d38088ea1c1e544eba316d604131eb74dc9989f7d8fa24fbbbf4d6273a2130"
+      "imagen": "https://img.asmedia.epimg.net/resizer/v2/DB7IRYVS7ZIYNIW67B4BEI45MM.jpg?auth=85d38088ea1c1e544eba316d604131eb74dc9989f7d8fa24fbbbf4d6273a2130",
+      "resumen_propio": "El Málaga amplió su límite salarial y espera ingresos por un nuevo patrocinio, aunque Miguel Ángel Corona deberá liberar fichas para reforzar la plantilla, según José María Muñoz."
+    },
+    {
+      "titulo": "El Ceuta, ante un mercado aún más hostil",
+      "medio": "AS",
+      "enlace": "https://as.com/futbol/segunda/el-ceuta-ante-un-mercado-aun-mas-hostil-f202612-n/",
+      "fecha": "2026-12-23T11:08:27+00:00",
+      "competicion": "laliga2",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://img.asmedia.epimg.net/resizer/v2/CNPFRS7OKND3REJTZKHZQWXT5Q.jpeg?auth=5604c103093731129c52145e329b56bbc3d65db6f0285bb19c34a6459057bad3",
+      "resumen_propio": "La dirección del Ceuta afronta un mercado de invierno complicado debido a la crisis migratoria y la mala situación clasificatoria, lo que dificulta convencer a los jugadores. Edu Villegas prioriza fichar delanteros de rendimiento inmediato para evitar la descenso."
+    },
+    {
+      "titulo": "Rodri: “Vine para dar un empujón y lograr la Champions que se resiste”",
+      "medio": "AS",
+      "enlace": "https://as.com/futbol/primera/rodri-vine-para-dar-un-empujon-y-lograr-la-champions-que-se-resiste-f202612-n/",
+      "fecha": "2026-12-23T11:08:23+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://img.asmedia.epimg.net/resizer/v2/OG3R7IUADRNZ5LCYVT6JY3UUTM.jpg?auth=f28e2b0fccf327720d5bfde2c3f3c5092a0d5b83f956c932bf04e59504891f51"
     },
     {
       "titulo": "La historia de Julia y Gabriel, una historia de Navidad acb",
@@ -2212,6 +2233,16 @@
       "tipo_contenido": "noticia",
       "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/23/6b2b4e36c8d3b.jpeg",
       "resumen_propio": "Los propietarios de los Bucks han cesado a Jon Horst tras la sanción de la NBA por eludir el tope salarial, que incluye una multa de 15 millones de dólares y la anulación de tres años del contrato de Gary Trent Jr."
+    },
+    {
+      "titulo": "Estadísticas del partido Wizards 109-102 Raptors (22 de Dic., 2026)",
+      "medio": "ESPN Deportes",
+      "enlace": "https://espndeportes.espn.com/basquetbol/nba/duelo/_/juegoId/401910169",
+      "fecha": "2026-12-23T03:01:21+00:00",
+      "competicion": "nba",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "imagen": "http://s.espncdn.com/stitcher/sports/basketball/nba/events/401910169.png?templateId=espn.com.share.1"
     }
   ]
 }
