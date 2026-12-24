@@ -1,46 +1,49 @@
 {
-  "ultima_actualizacion": "2026-12-24T20:20:02.846103+00:00",
+  "ultima_actualizacion": "2026-12-24T21:04:35.596492+00:00",
   "total_noticias": 100,
-  "total_con_resumen_propio": 89,
-  "pendientes_de_resumen": 11,
-  "pendientes_resumibles_auto": 7,
+  "total_con_resumen_propio": 86,
+  "pendientes_de_resumen": 14,
+  "pendientes_resumibles_auto": 10,
   "diagnostico_resumenes": {
-    "actualizado": "2026-12-24T20:20:39.669171+00:00",
+    "actualizado": "2026-12-24T21:05:42.166671+00:00",
     "total": 100,
-    "con_resumen_propio": 89,
-    "pendientes_total": 11,
-    "pendientes_resumibles": 7,
+    "con_resumen_propio": 86,
+    "pendientes_total": 14,
+    "pendientes_resumibles": 10,
     "no_resumibles_auto": {
       "enlace_indirecto": 2,
       "video_o_galeria": 2
     },
     "no_resumibles_total": 4,
-    "cobertura_sobre_resumibles_pct": 92.7,
+    "cobertura_sobre_resumibles_pct": 89.6,
     "ultima_ejecucion": {
-      "fecha": "2026-12-24T20:20:39.662805+00:00",
-      "revisados": 16,
-      "generados": 10,
+      "fecha": "2026-12-24T21:05:42.157835+00:00",
+      "revisados": 20,
+      "generados": 6,
       "descartes": {
-        "http_fuente": 2
+        "http_fuente": 4,
+        "sin_texto": 1,
+        "no_publicable": 1,
+        "copia_literal": 3
       },
       "en_espera_omitidos": 1,
       "segunda_pasada": {
-        "revisados": 0,
-        "generados": 0
+        "revisados": 5,
+        "generados": 1
       },
-      "aplazados_segunda_pasada": 4,
+      "aplazados_segunda_pasada": 0,
       "reintentos_espera": {
         "revisados": 0,
         "generados": 0
       },
       "imagenes_nuevas": 2,
-      "imagenes_revisadas": 1
+      "imagenes_revisadas": 4
     },
     "baloncesto_por_competicion": {
       "nba": {
-        "total": 8,
+        "total": 10,
         "con_resumen_propio": 8,
-        "con_imagen": 8,
+        "con_imagen": 9,
         "enlace_indirecto": 0
       },
       "acb": {
@@ -50,9 +53,9 @@
         "enlace_indirecto": 0
       },
       "euroliga": {
-        "total": 9,
-        "con_resumen_propio": 9,
-        "con_imagen": 9,
+        "total": 8,
+        "con_resumen_propio": 7,
+        "con_imagen": 8,
         "enlace_indirecto": 0
       },
       "baloncesto": {
@@ -64,16 +67,16 @@
     }
   },
   "diagnostico_imagenes": {
-    "actualizado": "2026-12-24T20:20:39.669245+00:00",
+    "actualizado": "2026-12-24T21:05:42.166753+00:00",
     "total": 100,
-    "con_imagen": 96,
-    "sin_imagen": 4
+    "con_imagen": 95,
+    "sin_imagen": 5
   },
-  "duplicados_descartados": 17,
+  "duplicados_descartados": 20,
   "directos_duplicados_descartados": 0,
   "casi_identicas_descartadas": 33,
   "sin_fecha_descartadas": 0,
-  "caducadas_48h_descartadas": 438,
+  "caducadas_48h_descartadas": 441,
   "fuentes": [
     {
       "medio": "Marca",
@@ -87,7 +90,7 @@
     },
     {
       "medio": "SPORT · Actualidad",
-      "noticias": 30,
+      "noticias": 29,
       "estado": "Correcto"
     },
     {
@@ -117,22 +120,22 @@
     },
     {
       "medio": "Champions League · Actualidad internacional",
-      "noticias": 13,
+      "noticias": 11,
       "estado": "Correcto"
     },
     {
       "medio": "Europa League · Actualidad internacional",
-      "noticias": 14,
+      "noticias": 15,
       "estado": "Correcto"
     },
     {
       "medio": "Premier League · Actualidad internacional",
-      "noticias": 13,
+      "noticias": 16,
       "estado": "Correcto"
     },
     {
       "medio": "LaLiga · Actualidad internacional",
-      "noticias": 28,
+      "noticias": 29,
       "estado": "Correcto"
     },
     {
@@ -142,7 +145,7 @@
     },
     {
       "medio": "Bundesliga · Actualidad internacional",
-      "noticias": 12,
+      "noticias": 14,
       "estado": "Correcto"
     },
     {
@@ -157,7 +160,7 @@
     },
     {
       "medio": "MLS · Actualidad internacional",
-      "noticias": 23,
+      "noticias": 22,
       "estado": "Correcto"
     },
     {
@@ -172,7 +175,7 @@
     },
     {
       "medio": "ESPN · Fútbol",
-      "noticias": 9,
+      "noticias": 10,
       "estado": "Correcto"
     },
     {
@@ -242,7 +245,7 @@
     },
     {
       "medio": "ESPN Deportes",
-      "noticias": 20,
+      "noticias": 21,
       "estado": "Correcto"
     },
     {
@@ -635,18 +638,6 @@
     }
   ],
   "enlaces_resueltos_google": {
-    "ec4b11205ffe000e": "https://as.com/baloncesto/euroliga/un-dato-demoledor-de-tavares-1786-f202612-n/",
-    "d574fe13e47df4dc": "https://www.marca.com/baloncesto/euroliga/2026/12/21/nuevo-hapoel-scariolo-toma-forma-incorporacion-jared-butler-2029.html",
-    "a1331654975bd4ad": "https://www.beinsports.com/en-mena/football/copa-del-rey/antequera-vs-real-sociedad-2027-01-06",
-    "b711e90ee2a81140": "https://m.dongqiudi.com/es/news/491675",
-    "55b340797899c59e": "https://m.dongqiudi.com/es/article/100100915",
-    "3e285e1549e1addc": "https://m.dongqiudi.com/es/article/100100908",
-    "93edd45f5cda76bb": "https://m.dongqiudi.com/es/news/490798",
-    "bb36d77ff5c40bec": "https://www.beinsports.com/es-us/football/premier-league/articles/bruno-fernandes-afirma-que-el-manchester-united-no-va-a-descender-2026-12-20",
-    "8da225616735111d": "https://www.marca.com/baloncesto/acb/2026/12/23/jugador-manresa-sufrio-presunto-caso-acoso-sexual.html",
-    "2d33f5dacbd28148": "https://as.com/baloncesto/acb/un-jugador-del-manresa-denuncia-un-abuso-sexual-en-el-aeropuerto-de-el-prat-f202612-n/",
-    "83db3852ef11eb6b": "https://www.espn.com/nba/recap?gameId=401910159",
-    "685a83bc57b92bbc": "https://www.marca.com/baloncesto/nba/2026/12/21/hezonja-revive-fantasmas-nba.html",
     "b5a8f7ac4d70b9cf": "https://www.mundodeportivo.com/baloncesto/acb/20261221/1004265641/brankovic-estara-baja-seis-semanas-fractura-mano.html",
     "2b527d49fa56dba0": "https://espndeportes.espn.com/basquetbol/nba/juego/_/juegoId/401910170/pistons-thunder",
     "9ce6792b36c08567": "https://www.beinsports.com/es-us/football/premier-league/articles/-podr%C3%ADa-el-manchester-city-jugar-la-europa-league-incluso-si-desciende-2026-12-17",
@@ -1134,7 +1125,19 @@
     "35b06e19e4b3b8a5": "https://m.dongqiudi.com/es/article/100102759",
     "792a9b244a3a459f": "https://m.dongqiudi.com/es/article/100101622",
     "48201fbcec08e5ab": "https://www.ellitoral.com/deportes/manchestercity-premierleague-descenso-uefa-apelacion-facup-championsleague-pepguardiola-irregularidadesfinancieras-europaleague-copadelaligainglesa_0_BYqU8RndiW.html",
-    "7436f80ad5308b60": "https://sports.yahoo.com/soccer/articles/juve-increase-roma-misery-como-230152655.html"
+    "7436f80ad5308b60": "https://sports.yahoo.com/soccer/articles/juve-increase-roma-misery-como-230152655.html",
+    "1ff614cdf61d4362": "https://as.com/baloncesto/nba/la-ruta-hacia-una-nba-diferente-f202612-n/",
+    "97667d415b4cebbd": "https://www.mundodeportivo.com/baloncesto/nba/20261223/1004266230/bucks-despiden-director-general-multa-nba.html",
+    "dfc364b05a1d2932": "https://espndeportes.espn.com/basquetbol/nba/duelo/_/juegoId/401910171",
+    "b705580ca63437e1": "https://espndeportes.espn.com/basquetbol/nba/juego/_/juegoId/401910171/mavericks-warriors",
+    "acea80e378e38228": "https://acb.com/es/liga/noticias/danko-brankovic-sufre-una-fractura-en-la-mano-derecha-146741",
+    "1fa9042c7490d5c5": "https://acb.com/es/liga/noticias/tavares-bate-a-sabonis-y-a-carroll-con-su-gran-noche-en-zaragoza-146739",
+    "57c4d2ef8e868ab3": "https://www.soyfutbol.com/ligas/la-premier-league-gasto-3560-millones-de-libras-por-que-no-gana-en-europa-20261222-0055.html",
+    "4312a2eeac5efe32": "https://www.soyfutbol.com/ligas/ningun-club-de-la-premier-league-gano-en-europa-en-una-semana-crisis-inglesa-20261222-0054.html",
+    "a060c38b1dbc902e": "https://www.sport.es/es/videos/futbol/20261222/predictor-opta-bundesliga-opciones-bayern/137767432.shtml",
+    "4c55aea76a246ff7": "https://www.dazn.com/es-ES/news/futbol/donde-ver-real-madrid-femenino-hoy/10an1hqsb6zxj1n0qie27p5hot",
+    "64cf9881f816e44d": "https://m.dongqiudi.com/es/match/54494497",
+    "ee0651d6fb616812": "https://m.dongqiudi.com/es/match/54494511"
   },
   "intentos_resolucion_google": {
     "bf67a4bcaaba59f6": "2026-12-20T00:02:17.917900+00:00",
@@ -1152,6 +1155,60 @@
     "f0437862735b0e78": "2026-12-24T02:30:48.624546+00:00"
   },
   "noticias": [
+    {
+      "titulo": "El gesto navideño de Sebastián Villa en Colombia",
+      "medio": "Olé",
+      "enlace": "https://www.ole.com.ar/boca-juniors/navidad-sebastianvilla-colombia-barrioenciso-medellin-sectorelpraga-boca-copaargentina-copasudamericana-tablaanual-juguetes-xeneize-regalos_0_yduR85FzPP.html",
+      "fecha": "2026-12-24T20:55:42+00:00",
+      "competicion": "argentina",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.ole.com.ar/images/2026/12/24/ro5qyq9QP_1200x630__1.jpg",
+      "resumen_propio": "El delantero de Boca repartirá juguetes en Medellín el 24 de diciembre en una jornada solidaria en el barrio Enciso."
+    },
+    {
+      "titulo": "Precios de entradas para el fútbol argentino en 2027",
+      "medio": "Olé",
+      "enlace": "https://www.ole.com.ar/futbol-primera/afa-entradas-valores-precios-proxima-temporada-pesos-valores_0_Esdy0x3H9g.html",
+      "fecha": "2026-12-24T20:53:48+00:00",
+      "competicion": "argentina",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.ole.com.ar/images/2026/12/24/hdcC6BrTq_1200x630__1.jpg",
+      "resumen_propio": "La AFA ha fijado los precios de las entradas para 2027 tras un pequeño ajuste respecto al último semestre, con subidas en todas las categorías. En Primera, la general subió 10.000 pesos, mientras que en la Primera B Metro pasó de 35.000 a 40.000."
+    },
+    {
+      "titulo": "Mercado de pases de Navidad: todos los refuerzos y las bajas para el 2027",
+      "medio": "Olé",
+      "enlace": "https://www.ole.com.ar/futbol-primera/mrecado-pases-navidad-2027-torneo-apertura_0_aKwViIr5tg.html",
+      "fecha": "2026-12-24T20:18:10+00:00",
+      "competicion": "fichajes",
+      "deporte": "futbol",
+      "tipo_contenido": "mercado_fichajes",
+      "imagen": "https://www.ole.com.ar/images/2026/12/24/uIDU3zFRb_1200x630__1.jpg"
+    },
+    {
+      "titulo": "Lalo Maradona recordó los últimos días de Diego: “Ya no era mi hermano”",
+      "medio": "Olé",
+      "enlace": "https://www.ole.com.ar/maradona/lalo-maradona-veredicto-juicio-muerte-diego-gianina-dalma_0_WRIf7pJ2ia.html",
+      "fecha": "2026-12-24T20:17:34+00:00",
+      "competicion": "argentina",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.ole.com.ar/images/2026/12/24/ODaazjmEL_1200x630__1.jpg",
+      "resumen_propio": "Lalo Maradona lamentó que el veredicto no devuelva a su hermano y aseguró que Diego ya no era el mismo en sus últimos meses. Sus hijas, Dalma y Gianinna, pidieron que el proceso no termine ahí y exigieron que los condenados cumplan su pena."
+    },
+    {
+      "titulo": "El gran desafío que tendrá Montero en el arco de Boca en 2027",
+      "medio": "Olé",
+      "enlace": "https://www.ole.com.ar/boca-juniors/gran-desafio-montero-arco-boca-2027_0_q0MLCkxVn2.html",
+      "fecha": "2026-12-24T20:12:03+00:00",
+      "competicion": "argentina",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.ole.com.ar/images/2026/11/07/O7PyHtSTu_1200x630__1.jpg",
+      "resumen_propio": "Tras ganar tres títulos y consolidarse como titular tras la salida de Marchesín, el colombiano Álvaro Montero debe mantener el nivel para convertirse en el arquero que Boca necesita tras la larga sequía de porteros desde 2016."
+    },
     {
       "titulo": "Cuándo y dónde es el sorteo de la Copa Libertadores 2027",
       "medio": "Olé",
@@ -1186,6 +1243,15 @@
       "resumen_propio": "Una bailarina del Miami Heat sufrió una descompensación durante el entretiempo del partido ante los Chicago Bulls y tuvo que ser retirada en camilla. La franquicia informó que la joven está despierta y alerta tras la asistencia del personal médico."
     },
     {
+      "titulo": "Ariel Holan saca pecho por sus partidos ante Palmeiras: \"La diferencia fue un gol\"",
+      "medio": "VS Sports",
+      "enlace": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNS1NKZlBZc3dlYmNpelBaN1M3bmpzMndINGdlR0p3XzkyQUlpZWMwYkNWaThXYzV6MXZaY2M3UlN4M1hpaVNUWEZlQUZDajZrMWFMRnRjc3owZVYzd1RfTldwLWFqdzJ2OXNTaUt2ajVTN1BPUV8xUnpYRUQyZGsyTnBvLTJMNnpoOEJhcEE2akhwcHBKOXh1dlBJZHVZcV8walVRYjc3SDVxOTZVcUhfbGJfTUo3SXZQcE1hdkVXQWpaT0U?oc=5",
+      "fecha": "2026-12-24T19:45:32+00:00",
+      "competicion": "internacional",
+      "deporte": "futbol",
+      "tipo_contenido": "enlace_indirecto"
+    },
+    {
       "titulo": "Navidad a lo River: el lugar especial en el Monumental para seguir festejando",
       "medio": "Olé",
       "enlace": "https://www.ole.com.ar/river-plate/river-navidad-copas-monumental-decoracion_0_3iup5o7IH3.html",
@@ -1216,61 +1282,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://prod-media.beinsports.com/image/1798140064152_acd1b5cc-a18b-468a-aa40-599594dca418.1080.jpg",
       "resumen_propio": "Ferran Torres y Maghnes Akliouche llegaron al PSG tras dejar el Barcelona y el Mónaco respectivamente, mientras que Ansu Fati y Matthis Abline reforzaron al conjunto monegasco."
-    },
-    {
-      "titulo": "El juvenil de Boca que Gago hizo debutar y que quiere llevarse a Chile",
-      "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/boca-juniors/camiloreydomenech-universidaddechile-boca-fernandogago-copalibertadores-alianzalima-juventude-copaargentina-rodolfoarruabarrena-claudioubeda-gimnasiademendoza-torneoapertura-reserva-pintita-xeneize_0_QkIU1zyLPj.html",
-      "fecha": "2026-12-24T19:14:41+00:00",
-      "competicion": "argentina",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/09/24/5t_U_WcCI_1200x630__1.jpg",
-      "resumen_propio": "Universidad de Chile negocia con Boca la cesión de Camilo Rey Domenech, un mediocampista de 20 años que Gago hizo debutar, según informa Olé."
-    },
-    {
-      "titulo": "Atlético Tucumán sumó a Gerónimo Poblete y Gonzalo Carneiro, los primeros refuerzos de Pedro Troglio",
-      "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/futbol-primera/atletico-tucuman-pedrotroglio-geronimopoblete-gonzalocarneiro_0_HsHibm5Ndi.html",
-      "fecha": "2026-12-24T19:11:28+00:00",
-      "competicion": "argentina",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/12/22/BHV96S1Os_1200x630__1.jpg",
-      "resumen_propio": "El Atlético Tucumán oficializó a los mediocampista Gerónimo Poblete y al delantero Gonzalo Carneiro como los primeros refuerzos de Pedro Troglio para la temporada 2027, tras firmar ambos por una temporada."
-    },
-    {
-      "titulo": "Se definió oficialmente el futuro del Pity Martínez: ¿se queda en Tigre?",
-      "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/tigre/gonzalo-pity-martinez-ex-river-tigre-futuro-mercado-pases-inmediato_0_sMqZP2Gy9f.html",
-      "fecha": "2026-12-24T19:10:59+00:00",
-      "competicion": "fichajes",
-      "deporte": "futbol",
-      "tipo_contenido": "mercado_fichajes",
-      "imagen": "https://www.ole.com.ar/images/2026/02/16/cPMJB9Fo7_1200x630__1.jpg",
-      "resumen_propio": "El Club Atlético Tigre ha confirmado la renovación de Gonzalo Martínez hasta junio de 2028, cerrando así los rumores sobre su futuro."
-    },
-    {
-      "titulo": "De las Inferiores a figuras de Primera: los juveniles revelación del fútbol argentino en 2026 sin Boca ni River",
-      "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/futbol-primera/pibes-figuras-2026-futbol-argentino-torneo-clausura-apertura-referentes_0_JFnIzdhDwC.html",
-      "fecha": "2026-12-24T19:06:47+00:00",
-      "competicion": "argentina",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/12/24/FniB3GPHWU_1200x630__1.jpg",
-      "resumen_propio": "El defensor Ignacio Ovando, de Rosario Central, y el mediocampista Luca Regiardo, de Newell's, destacaron como los juveniles con mayor protagonismo en el fútbol argentino durante 2026, según recoge Olé."
-    },
-    {
-      "titulo": "El brillante año de Nacho Fernández: figura de GELP, récords y números espectaculares",
-      "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/gimnasia-y-esgrima/gimnasia-nacho-fernandez-futbol-primera-lobo-capitan_0_SbFoHJ4TRg.html",
-      "fecha": "2026-12-24T18:58:53+00:00",
-      "competicion": "argentina",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/10/24/TfAl862s5_1200x630__1.jpg",
-      "resumen_propio": "Nacho Fernández, capitán de Gimnasia, confirmó su gran temporada con 36 partidos, 15 goles y asistencias, además de convertirse en el futbolista de más de 36 años con más minutos jugados en la Primera División."
     },
     {
       "titulo": "Las cinco grandes decepciones de la Ligue 1 antes del parón invernal",
@@ -1411,15 +1422,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2026/10/21/6ad921ef85c5e.r_d.770-727-0.jpeg",
       "resumen_propio": "El portero del Atlético, Jan Oblak, se ha convertido en candidato al galardón de la mejor parada de diciembre de LaLiga gracias a una intervención decisiva en el triunfo por 0-2 en Balaídos, según la patronal."
-    },
-    {
-      "titulo": "Combate Mayweather vs Floyd cerca de hacerse realidad tras fallo de un juez",
-      "medio": "ESPN Deportes",
-      "enlace": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPcmJ0NEZIaXA5SWdsVTRuS1hyUElqdjJod1pDUVZDZzhIUFB0bUktcExqclhzWEs2b1h4QkRoSUhmbW9CbEhaWU9mZEVjN2w2NF85bndxWDJwSDAyc3ExVHB1b1RJMUZiMEhaZGtERzNFUnc4ZF9xY0RUVG9tc2FhXzNERldoT1NqOGJHTGItYjNtQnB4SjhBX2Zwc24wbVU2TVRmTHJ3?oc=5",
-      "fecha": "2026-12-24T17:14:00+00:00",
-      "competicion": "deportes",
-      "deporte": "deportes",
-      "tipo_contenido": "enlace_indirecto"
     },
     {
       "titulo": "Salomón Rondón, la explosión del fútbol mexicano en 2026",
@@ -1893,6 +1895,15 @@
       "resumen_propio": "El presidente de Flamengo, Luiz Eduardo Baptista, destaca el nivel de su categoría Sub-16 y asegura que estará lista para ayudar al primer equipo a partir de 2028."
     },
     {
+      "titulo": "Harry Kane (33 años), sobre la diferencia entre pasar la Navidad en Inglaterra y en Alemania: \"En la Premier League no puedes…",
+      "medio": "SPORT",
+      "enlace": "https://www.sport.es/es/noticias/futbol/harry-kane-diferencia-navidad-premier-league-bundesliga-inglaterra-alemania-futbol-vacaciones-137810911",
+      "fecha": "2026-12-24T11:44:24+00:00",
+      "competicion": "premier",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia"
+    },
+    {
       "titulo": "Las remontadas y arrasar con 10 no sólo es por Juanito y suerte",
       "medio": "AS",
       "enlace": "https://as.com/futbol/las-remontadas-y-arrasar-con-10-no-solo-es-por-juanito-y-suerte-f202612-n/",
@@ -1979,15 +1990,6 @@
       "resumen_propio": "El Real Madrid visitará al Barça en la jornada 14 del domingo 27 de diciembre, que se podrá ver en abierto."
     },
     {
-      "titulo": "La carpeta de Ibrahima Dione coge fuerza: el Barça ya negocia por uno de los delanteros africanos más prometedores",
-      "medio": "SPORT",
-      "enlace": "https://www.sport.es/es/noticias/barca/carpeta-ibrahima-dione-coge-fuerza-137808123",
-      "fecha": "2026-12-24T10:46:24+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia"
-    },
-    {
       "titulo": "La Liga Endesa, presente en el Pro Basketball Manager 2027",
       "medio": "ACB",
       "enlace": "https://acb.com/es/liga/noticias/la-liga-endesa-presente-en-el-pro-basketball-manager-2027-146757",
@@ -2008,6 +2010,26 @@
       "tipo_contenido": "noticia",
       "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/24/6b2cee9d8adef.jpeg",
       "resumen_propio": "Los Sixers sufrieron una segunda paliza en un mes a manos de los Rockets (124-97), sexto partido perdido en los últimos siete, con Joel Embiid y LeBron James ausentes."
+    },
+    {
+      "titulo": "La Euroliga rompe la banca: 230 millones por sus derechos televisivos",
+      "medio": "Diario AS",
+      "enlace": "https://as.com/baloncesto/euroliga/la-euroliga-rompe-la-banca-230-millones-por-sus-derechos-televisivos-f202612-n/",
+      "fecha": "2026-12-24T10:03:10+00:00",
+      "competicion": "euroliga",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "imagen": "https://img.asmedia.epimg.net/resizer/v2/VSCTKOCVGZPINDFSVW5REMXJCE.jpg?auth=8af0246d8fa9aedc042060286f4ebe91156de5063f826409d575f7ceea8f8b69&width=1472&height=828&focal=3070%2C2037"
+    },
+    {
+      "titulo": "UEFA, FIFA y los 50.000 folios del Real Madrid sobre el Caso Negreira",
+      "medio": "AS",
+      "enlace": "https://as.com/futbol/uefa-fifa-y-los-50000-folios-del-real-madrid-sobre-el-caso-negreira-f202612-n/",
+      "fecha": "2026-12-24T10:00:16+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://vdmedia.as.com/mcv/diarioas/multimedia/20261001/1220763_155617_still.0000001.jpg"
     },
     {
       "titulo": "Caso Negreira, fase clave",
@@ -2061,7 +2083,8 @@
       "competicion": "ligue1",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "imagen": "https://assets.goal.com/images/v3/getty-2310130675/crop/MM5DIMBZGU5DEMZQGM5G433XMU5DAORSGEZQ====/GettyImages-2310130675.jpg"
+      "imagen": "https://assets.goal.com/images/v3/getty-2310130675/crop/MM5DIMBZGU5DEMZQGM5G433XMU5DAORSGEZQ====/GettyImages-2310130675.jpg",
+      "resumen_propio": "Los presidentes del Marsella, Rennes, Paris FC y Lens han enviado una carta a la LFP pidiendo que se revise la adjudicación de los derechos televisivos para 2027-2032, alegando falta de garantías y pidiendo que no se firme ningún contrato hasta el 31 de enero."
     },
     {
       "titulo": "Terror en Miami: una bailarina colapsa en plena actuación",
@@ -2097,6 +2120,17 @@
       "resumen_propio": "Nike amenaza con romper el contrato vitalicio de LeBron James por sus inversiones en la Future Leagues, pero el jugador ha emitido un comunicado para asegurar que la relación con la marca sigue intacta."
     },
     {
+      "titulo": "Hay caso Mastantuono",
+      "medio": "AS",
+      "enlace": "https://as.com/futbol/internacional/hay-caso-mastantuono-f202612-n/",
+      "fecha": "2026-12-24T07:30:03+00:00",
+      "competicion": "internacional",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://vdmedia.as.com/mcv/diarioas/multimedia/20261109/1235593_102524_still.0000001.jpg",
+      "resumen_propio": "El Real Madrid ha sido informado por la Fiorentina sobre las quejas del jugador por su situación en el equipo."
+    },
+    {
       "titulo": "Alarma en los Lakers: Doncic lesionado y derrota ante los Nuggets",
       "medio": "MARCA",
       "enlace": "https://www.marca.com/baloncesto/nba/2026/12/24/alarma-lakers-doncic-lesionado-derrota-nuggets.html",
@@ -2106,6 +2140,25 @@
       "tipo_contenido": "noticia",
       "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/24/1hBD6t4rngR5.jpeg",
       "resumen_propio": "Luka Doncic sufrió una contusión en el cuádriceps derecho tras chocar con Hachimura y no terminó el partido, lo que deja al equipo en desventaja en el marcador. El esloveno es duda para el partido de Navidad."
+    },
+    {
+      "titulo": "Resumen del partido Nuggets 132-110 Lakers (23 de Dic., 2026)",
+      "medio": "ESPN Deportes",
+      "enlace": "https://espndeportes.espn.com/basquetbol/nba/cronica/_/juegoId/401910184",
+      "fecha": "2026-12-24T06:16:11+00:00",
+      "competicion": "nba",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia"
+    },
+    {
+      "titulo": "Pesadilla antes de Navidad",
+      "medio": "Diario AS",
+      "enlace": "https://as.com/baloncesto/nba/pesadilla-antes-de-navidad-f202612-n/",
+      "fecha": "2026-12-24T06:14:00+00:00",
+      "competicion": "nba",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "imagen": "https://img.asmedia.epimg.net/resizer/v2/R3ATS4QFPZJMLFKN5K5IHJDXJQ.jpg?auth=a8757d5e631c55b5b4f4aa2d928bb6d9becac6dda14c19cdd3a9699d2b93f3b8&width=1472&height=828&focal=1554%2C888"
     },
     {
       "titulo": "El ex del Barça Bolmaro sufre una conmoción cerebral tras una escalofriante caída",
@@ -2140,17 +2193,6 @@
       "imagen": "https://photobooth-api.onefootball.com/api/screenshot/%2Fv2%2Fphotobooth%2Fcms%2Fes%2F44016985%3Fdate=2026-12-24"
     },
     {
-      "titulo": "La MLS bate récords",
-      "medio": "Diario AS",
-      "enlace": "https://as.com/futbol/internacional/la-mls-bate-records-f202612-n/",
-      "fecha": "2026-12-23T22:46:05+00:00",
-      "competicion": "internacional",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://img.asmedia.epimg.net/resizer/v2/POOEEX7WRBN4NCA5R4CHCZCOEI.jpg?auth=eaa3d095c9bee10c7493dd0ceff8712076e12b91726368f7811c2127ecfa2f6c&width=1472&height=828&focal=3827%2C2317",
-      "resumen_propio": "El título inédito del Vancouver Whitecaps impulsó la audiencia televisiva de la final de la MLS hasta los 1,298 millones de espectadores, el mejor dato desde 2022."
-    },
-    {
       "titulo": "Así está la Euroliga al final de la primera vuelta",
       "medio": "MARCA",
       "enlace": "https://www.marca.com/baloncesto/euroliga/2026/12/23/asi-euroliga-final-primera-vuelta.html",
@@ -2160,39 +2202,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/23/6b2c4b0146fcc.jpeg",
       "resumen_propio": "Valencia Basket encabeza la lucha por los Playoffs con un balance de 13-6, mientras que el Real Madrid ocupa el primer puesto del Play-In con 10-9 y el Barça y el Baskonia se sitúan fuera de la zona de clasificación."
-    },
-    {
-      "titulo": "Entradas para Stade Rennais - RC Lens en la Ligue 1 2027",
-      "medio": "KarloBag.eu",
-      "enlace": "https://karlobag.eu/es/deportes/noticias/entradas-para-stade-rennais-rc-lens-en-la-ligue-1-2027-utlh8/",
-      "fecha": "2026-12-23T22:21:24+00:00",
-      "competicion": "ligue1",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://karlobag.eu/images/upload/bxmn8.jpg",
-      "resumen_propio": "El Rennes recibirá al Lens el 16 de enero de 2027 en el Roazhon Park para disputar la 16ª jornada de la Ligue 1."
-    },
-    {
-      "titulo": "Resumen de la Euroliga: cara y cruz para los españoles",
-      "medio": "Eurohoops",
-      "enlace": "https://www.eurohoops.net/es/euroleague-es/2054686/resumen-de-la-euroliga-cara-y-cruz-para-los-espanoles/",
-      "fecha": "2026-12-23T21:54:00+00:00",
-      "competicion": "euroliga",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://images.eurohoops.net/2026/12/af71e37d-kendrick-nunn-dubai-panathinaikos-600x314.jpg",
-      "resumen_propio": "Valencia Basket venció al Zalgiris y cerró la primera vuelta con 13 victorias, mientras que el Baskonia cayó ante el Crvena Zvezda y se quedó en 6-13."
-    },
-    {
-      "titulo": "Leandro Bolmaro sufrió una conmoción cerebral en el partido contra París",
-      "medio": "Eurohoops",
-      "enlace": "https://www.eurohoops.net/es/euroleague-es/2054658/leandro-bolmaro-sufrio-una-conmocion-cerebral-en-el-partido-contra-paris/",
-      "fecha": "2026-12-23T21:39:00+00:00",
-      "competicion": "euroliga",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://images.eurohoops.net/2026/12/fac79de4-leandro-bolmaro-olimpia-milano-paris-hyped-600x314.jpg",
-      "resumen_propio": "El base del Armani Milan sufrió una conmoción cerebral tras caer al suelo tras un choque con Allan Dokossi en un contraataque, siendo trasladado al hospital para pruebas."
     },
     {
       "titulo": "La vez que la Ligue 1 tuvo su propio Boxing Day",
@@ -2226,16 +2235,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://media.elobservador.com.uy/p/bf843de749a92f04e8ca1c0e34cbe2f5/adjuntos/362/imagenes/100/302/0100302890/1200x675/324x67:344x87/renato-sanches-un-entrenamiento-la-seleccion-portugal-la-eurocopa-2021.webp",
       "resumen_propio": "El dirigente de Nacional, Alex Saúl, ha confesado que el club ha hecho una oferta al mediocampista portugués, campeón de Europa en 2016, aunque están \"lejos\" de los números que busca."
-    },
-    {
-      "titulo": "Sebastian Müller | 1. FC Schweinfurt 05",
-      "medio": "Bundesliga | official website",
-      "enlace": "https://www.bundesliga.com/es/jugador/sebastian-muller",
-      "fecha": "2026-12-23T09:54:33+00:00",
-      "competicion": "bundesliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://assets.bundesliga.com/player/dfl-obj-002g83-dfl-clu-000n7b-dfl-sea-0001k9-body.png?crop=0,0,100,55&fit=1200,630"
     }
   ]
 }
