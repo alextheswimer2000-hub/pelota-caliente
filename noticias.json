@@ -1,42 +1,41 @@
 {
-  "ultima_actualizacion": "2026-12-25T02:28:24.385395+00:00",
+  "ultima_actualizacion": "2026-12-25T03:17:56.217964+00:00",
   "total_noticias": 100,
-  "total_con_resumen_propio": 86,
-  "pendientes_de_resumen": 14,
-  "pendientes_resumibles_auto": 10,
+  "total_con_resumen_propio": 87,
+  "pendientes_de_resumen": 13,
+  "pendientes_resumibles_auto": 9,
   "diagnostico_resumenes": {
-    "actualizado": "2026-12-25T02:28:46.471070+00:00",
+    "actualizado": "2026-12-25T03:18:08.918774+00:00",
     "total": 100,
-    "con_resumen_propio": 86,
-    "pendientes_total": 14,
-    "pendientes_resumibles": 10,
+    "con_resumen_propio": 87,
+    "pendientes_total": 13,
+    "pendientes_resumibles": 9,
     "no_resumibles_auto": {
       "enlace_indirecto": 2,
       "video_o_galeria": 2
     },
     "no_resumibles_total": 4,
-    "cobertura_sobre_resumibles_pct": 89.6,
+    "cobertura_sobre_resumibles_pct": 90.6,
     "ultima_ejecucion": {
-      "fecha": "2026-12-25T02:28:46.461275+00:00",
-      "revisados": 9,
+      "fecha": "2026-12-25T03:18:08.909274+00:00",
+      "revisados": 6,
       "generados": 1,
       "descartes": {
-        "http_fuente": 3,
-        "sin_texto": 3,
+        "sin_texto": 2,
         "copia_literal": 1
       },
-      "en_espera_omitidos": 5,
+      "en_espera_omitidos": 9,
       "segunda_pasada": {
-        "revisados": 1,
-        "generados": 0
+        "revisados": 2,
+        "generados": 1
       },
       "aplazados_segunda_pasada": 0,
       "reintentos_espera": {
-        "revisados": 2,
+        "revisados": 3,
         "generados": 0
       },
-      "imagenes_nuevas": 2,
-      "imagenes_revisadas": 1
+      "imagenes_nuevas": 1,
+      "imagenes_revisadas": 0
     },
     "baloncesto_por_competicion": {
       "nba": {
@@ -66,16 +65,16 @@
     }
   },
   "diagnostico_imagenes": {
-    "actualizado": "2026-12-25T02:28:46.471163+00:00",
+    "actualizado": "2026-12-25T03:18:08.918855+00:00",
     "total": 100,
     "con_imagen": 93,
     "sin_imagen": 7
   },
   "duplicados_descartados": 19,
   "directos_duplicados_descartados": 0,
-  "casi_identicas_descartadas": 27,
+  "casi_identicas_descartadas": 28,
   "sin_fecha_descartadas": 0,
-  "caducadas_48h_descartadas": 459,
+  "caducadas_48h_descartadas": 453,
   "fuentes": [
     {
       "medio": "Marca",
@@ -139,7 +138,7 @@
     },
     {
       "medio": "Serie A · Actualidad internacional",
-      "noticias": 3,
+      "noticias": 4,
       "estado": "Correcto"
     },
     {
@@ -174,7 +173,7 @@
     },
     {
       "medio": "ESPN · Fútbol",
-      "noticias": 9,
+      "noticias": 10,
       "estado": "Correcto"
     },
     {
@@ -274,17 +273,44 @@
     },
     {
       "medio": "Fabrizio Romano (YouTube)",
-      "noticias": 2,
-      "estado": "Correcto"
+      "noticias": 0,
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
     },
     {
       "medio": "Jijantes / Gerard Romero (YouTube)",
-      "noticias": 15,
-      "estado": "Correcto"
+      "noticias": 0,
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
     }
   ],
-  "incidencias_activas": [],
+  "incidencias_activas": [
+    {
+      "medio": "Fabrizio Romano (YouTube)",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
+    },
+    {
+      "medio": "Jijantes / Gerard Romero (YouTube)",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
+    }
+  ],
   "historial_alertas": [
+    {
+      "fecha": "2026-12-25T03:17:55.685197+00:00",
+      "tipo": "incidencia",
+      "medio": "Fabrizio Romano (YouTube)",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
+    },
+    {
+      "fecha": "2026-12-25T03:17:55.685215+00:00",
+      "tipo": "incidencia",
+      "medio": "Jijantes / Gerard Romero (YouTube)",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
+    },
     {
       "fecha": "2026-12-24T08:29:02.186464+00:00",
       "tipo": "recuperacion",
@@ -620,35 +646,9 @@
       "medio": "Jijantes / Gerard Romero (YouTube)",
       "estado": "Error",
       "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
-    },
-    {
-      "fecha": "2026-12-18T10:23:43.884401+00:00",
-      "tipo": "recuperacion",
-      "medio": "SPORT · Actualidad",
-      "estado": "Correcto",
-      "detalle": "La fuente vuelve a responder con noticias válidas."
-    },
-    {
-      "fecha": "2026-12-18T10:23:43.884411+00:00",
-      "tipo": "recuperacion",
-      "medio": "Champions League · Actualidad internacional",
-      "estado": "Correcto",
-      "detalle": "La fuente vuelve a responder con noticias válidas."
     }
   ],
   "enlaces_resueltos_google": {
-    "2f4a9da6be000ff8": "https://www.mundodeportivo.com/baloncesto/acb/20261220/1004265368/barca-vuelve-tropezar-asi-queda-clasificacion-liga-endesa-dolorosa-derrota-surne-bilbao-basket.html",
-    "cee4e837aad08fab": "https://as.com/baloncesto/euroliga/scariolo-hasta-2030-en-el-hapoel-f202612-n/",
-    "f6fda2c88bd3da58": "https://www.tufutbolero.com/novedades/eliesse-ben-seghir-rumor-el-niza-lo-quiere-en-enero-bceed3",
-    "ae4f90910ec142da": "https://m.dongqiudi.com/es/news/495997",
-    "ca32608f57f774f3": "https://www.dazn.com/es-ES/news/futbol/bayern-munich-hoy-donde-ver-online-cuando-juega-hora-proximo-partido-bundesliga/1i2qve7m5ju0m18bo4ft9hyprg",
-    "b04c56d06debc541": "https://fcbayern.com/es/noticias/matchpreviews/2026/12/previa-fc-bayern---werder-bremen-bundesliga",
-    "11b617a43f91b725": "https://m.dongqiudi.com/es/article/100101752",
-    "e92270df20d691fd": "https://www.beinsports.com/es-us/football/premier-league/articles/victor-osimhen-lanza-un-contundente-mensaje-sobre-los-rumores-de-su-salida-al-manchester-united-2026-12-16",
-    "90d50eedb392037b": "https://acb.com/es/liga/noticias/foro-acb-veinticinco-anos-de-cinema-paradiso-146751",
-    "8a2393a6dd157300": "https://www.mundodeportivo.com/baloncesto/euroliga/20261223/1004266409/europa-pendiente-decision-real-madrid-sobre-fichaje-apuntaba-estrella.html",
-    "1c655f71485fcfb9": "https://espndeportes.espn.com/basquetbol/nba/cronica/_/juegoId/401910171",
-    "d9c1360d1be17cc2": "https://www.espn.com/nba/story/_/id/50855095/hart-warns-knicks-improve-trades-made",
     "30a4b9a725cef1a9": "https://www.marca.com/baloncesto/nba/2026/12/22/ncaa-pone-limites-fichajes-extranjeros-frena-fuga-talento-baloncesto-espanol.html",
     "6709b661c1573871": "https://www.marca.com/baloncesto/nba/2026/12/22/nike-rompe-contrato-vitalicio-kevin-durant-sorprendido-entristecido.html",
     "c33909e7b700c2a9": "https://www.flashscore.es/noticias/futbol-europa-league-el-marsella-jugara-sin-publico-en-el-velodrome-toda-la-temporada-en-europa/hjR1D4Np/",
@@ -1136,7 +1136,19 @@
     "920bf8adf8e55562": "https://www.pagina12.com.ar/2026/12/18/serie-a-de-italia-lautaro-asistio-para-la-goleada-de-inter-a-lecce/",
     "f4cc86d5a7873f80": "https://www.beinsports.com/es-us/football/premier-league/articles/manchester-united-va-a-la-carga-por-un-socio-clave-de-cristiano-ronaldo-2026-12-17",
     "3bc88f593c0bf074": "https://www.tudn.com/futbol/los-campeones-de-2026-en-el-mundo-del-futbol-competiciones-mas-importantes",
-    "39083f4e37396731": "https://espndeportes.espn.com/boxeo/nota/_/id/17674785/jake-paul-memes-nocaut-cedric-doumbe"
+    "39083f4e37396731": "https://espndeportes.espn.com/boxeo/nota/_/id/17674785/jake-paul-memes-nocaut-cedric-doumbe",
+    "ae2c4d7d0d1c1332": "https://www.mundodeportivo.com/baloncesto/acb/20261223/1004266400/albert-aliaga-presidente-ilerna-lleida-equipo-uci-imagen.html",
+    "7c946cc397af6071": "https://as.com/baloncesto/nba/luka-doncic-se-frota-las-manos-con-lebron-en-los-angeles-f202612-n/",
+    "45875f462ca0c534": "https://www.marca.com/baloncesto/nba/2026/12/21/baba-miller-exprime-primera-titularidad-nba.html",
+    "2a967a4b5081482b": "https://www.mundodeportivo.com/baloncesto/nba/20261221/1004265472/celtics-siguen-imparables-booker-wembanyama-antetokounmpo-adebayo-dominan.html",
+    "78c9ebddf3224301": "https://as.com/baloncesto/nba/la-segunda-juventud-de-paul-george-f202612-n/",
+    "bc6a25a0c8ef6055": "https://www.mundodeportivo.com/baloncesto/acb/20261220/1004265307/increible-sobre-bocina-campo-canaston-oriola-derbi-catalan.html",
+    "8b3cdde6b10e0910": "https://www.365scores.com/es-mx/football/match/ligue-1-7700/casa-sport-essamaye-fc-18372-97231-7700",
+    "cf7d9a3fe3f9b828": "https://www.tycsports.com/serie-a/en-italia-aseguran-que-mastantuono-podria-dejar-fiorentina-antes-de-lo-pensado-id776265.html",
+    "2ec06c7dc962099f": "https://fcbayern.com/es/noticias/matchreports/2026/12/cronica-fc-bayern-werder-bremen-jornada-14-bundesliga-2026-27",
+    "bab3e02ef6ccc1b4": "https://fcbayern.com/es/matches/profis/bundesliga/2026-2027/fc-bayern-muenchen-sv-werder-bremen-19-12-2026/statistics",
+    "a73c620008449327": "https://m.dongqiudi.com/es/news/492167",
+    "1ff5c727cb690d7e": "https://espndeportes.espn.com/boxeo/nota/_/id/17674776/jake-paul-nocaut-cedric-doumbe-dubai"
   },
   "intentos_resolucion_google": {
     "bf67a4bcaaba59f6": "2026-12-20T00:02:17.917900+00:00",
@@ -2181,16 +2193,6 @@
       "resumen_propio": "Nike amenaza con romper el contrato vitalicio de LeBron James por sus inversiones en la Future Leagues, pero el jugador ha emitido un comunicado para asegurar que la relación con la marca sigue intacta."
     },
     {
-      "titulo": "Athletic Club vs Deportivo de A Coruña",
-      "medio": "beIN SPORTS",
-      "enlace": "https://www.beinsports.com/en-mena/football/copa-del-rey/athletic-club-vs-deportivo-de-a-corua-2027-01-06",
-      "fecha": "2026-12-24T07:30:34+00:00",
-      "competicion": "europa-league",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.beinsports.com/images/bein_logo_social.webp"
-    },
-    {
       "titulo": "El ex del Barça Bolmaro sufre una conmoción cerebral tras una escalofriante caída",
       "medio": "Mundo Deportivo",
       "enlace": "https://www.mundodeportivo.com/baloncesto/euroliga/20261224/1004266497/ex-barca-bolmaro-sufre-conmocion-cerebral-escalofriante-caida.html",
@@ -2221,6 +2223,17 @@
       "tipo_contenido": "noticia",
       "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/23/6b2c4b0146fcc.jpeg",
       "resumen_propio": "Valencia Basket encabeza la lucha por los Playoffs con un balance de 13-6, mientras que el Real Madrid ocupa el primer puesto del Play-In con 10-9 y el Barça y el Baskonia se sitúan fuera de la zona de clasificación."
+    },
+    {
+      "titulo": "En Italia aseguran que Mastantuono podría dejar Fiorentina antes de lo pensado",
+      "medio": "TyC Sports",
+      "enlace": "https://www.tycsports.com/serie-a/en-italia-aseguran-que-mastantuono-podria-dejar-fiorentina-antes-de-lo-pensado-id776265.html",
+      "fecha": "2026-12-23T21:53:04+00:00",
+      "competicion": "seriea",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://media.tycsports.com/files/2026/12/23/1013209/franco-mastantuono_1440x810.webp",
+      "resumen_propio": "Las directivas de Fiorentina y Real Madrid evaluarán el préstamo de Franco Mastantuono en las próximas semanas, descartando que se interrumpa la cesión y buscarle un nuevo destino."
     },
     {
       "titulo": "Los 5 mejores momentos de Diego Simeone en el Atlético de Madrid",
