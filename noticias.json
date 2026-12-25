@@ -1,49 +1,48 @@
 {
-  "ultima_actualizacion": "2026-12-25T07:39:32.364356+00:00",
+  "ultima_actualizacion": "2026-12-25T08:32:36.493229+00:00",
   "total_noticias": 100,
-  "total_con_resumen_propio": 89,
-  "pendientes_de_resumen": 11,
-  "pendientes_resumibles_auto": 6,
+  "total_con_resumen_propio": 88,
+  "pendientes_de_resumen": 12,
+  "pendientes_resumibles_auto": 7,
   "diagnostico_resumenes": {
-    "actualizado": "2026-12-25T07:40:13.978063+00:00",
+    "actualizado": "2026-12-25T08:32:51.482598+00:00",
     "total": 100,
-    "con_resumen_propio": 89,
-    "pendientes_total": 11,
-    "pendientes_resumibles": 6,
+    "con_resumen_propio": 88,
+    "pendientes_total": 12,
+    "pendientes_resumibles": 7,
     "no_resumibles_auto": {
-      "video_o_galeria": 3,
-      "enlace_indirecto": 2
+      "enlace_indirecto": 2,
+      "video_o_galeria": 3
     },
     "no_resumibles_total": 5,
-    "cobertura_sobre_resumibles_pct": 93.7,
+    "cobertura_sobre_resumibles_pct": 92.6,
     "ultima_ejecucion": {
-      "fecha": "2026-12-25T07:40:13.970381+00:00",
-      "revisados": 17,
-      "generados": 9,
+      "fecha": "2026-12-25T08:32:51.473244+00:00",
+      "revisados": 8,
+      "generados": 2,
       "descartes": {
         "http_fuente": 2,
         "sin_texto": 2,
-        "copia_literal": 1,
-        "no_publicable": 1
+        "copia_literal": 1
       },
-      "en_espera_omitidos": 1,
+      "en_espera_omitidos": 5,
       "segunda_pasada": {
-        "revisados": 2,
+        "revisados": 1,
         "generados": 0
       },
       "aplazados_segunda_pasada": 0,
       "reintentos_espera": {
-        "revisados": 1,
+        "revisados": 3,
         "generados": 0
       },
-      "imagenes_nuevas": 4,
-      "imagenes_revisadas": 4
+      "imagenes_nuevas": 1,
+      "imagenes_revisadas": 3
     },
     "baloncesto_por_competicion": {
       "nba": {
-        "total": 8,
-        "con_resumen_propio": 8,
-        "con_imagen": 8,
+        "total": 7,
+        "con_resumen_propio": 7,
+        "con_imagen": 7,
         "enlace_indirecto": 0
       },
       "acb": {
@@ -53,9 +52,9 @@
         "enlace_indirecto": 0
       },
       "euroliga": {
-        "total": 9,
-        "con_resumen_propio": 9,
-        "con_imagen": 9,
+        "total": 7,
+        "con_resumen_propio": 7,
+        "con_imagen": 7,
         "enlace_indirecto": 0
       },
       "baloncesto": {
@@ -67,16 +66,16 @@
     }
   },
   "diagnostico_imagenes": {
-    "actualizado": "2026-12-25T07:40:13.978132+00:00",
+    "actualizado": "2026-12-25T08:32:51.482687+00:00",
     "total": 100,
-    "con_imagen": 93,
-    "sin_imagen": 7
+    "con_imagen": 92,
+    "sin_imagen": 8
   },
   "duplicados_descartados": 17,
   "directos_duplicados_descartados": 0,
   "casi_identicas_descartadas": 18,
   "sin_fecha_descartadas": 0,
-  "caducadas_48h_descartadas": 464,
+  "caducadas_48h_descartadas": 475,
   "fuentes": [
     {
       "medio": "Marca",
@@ -120,22 +119,22 @@
     },
     {
       "medio": "Champions League · Actualidad internacional",
-      "noticias": 12,
+      "noticias": 11,
       "estado": "Correcto"
     },
     {
       "medio": "Europa League · Actualidad internacional",
-      "noticias": 16,
+      "noticias": 17,
       "estado": "Correcto"
     },
     {
       "medio": "Premier League · Actualidad internacional",
-      "noticias": 12,
+      "noticias": 13,
       "estado": "Correcto"
     },
     {
       "medio": "LaLiga · Actualidad internacional",
-      "noticias": 28,
+      "noticias": 29,
       "estado": "Correcto"
     },
     {
@@ -275,30 +274,31 @@
     },
     {
       "medio": "Fabrizio Romano (YouTube)",
-      "noticias": 0,
-      "estado": "Error",
-      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
+      "noticias": 2,
+      "estado": "Correcto"
     },
     {
       "medio": "Jijantes / Gerard Romero (YouTube)",
-      "noticias": 0,
-      "estado": "Error",
-      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
+      "noticias": 15,
+      "estado": "Correcto"
     }
   ],
-  "incidencias_activas": [
-    {
-      "medio": "Fabrizio Romano (YouTube)",
-      "estado": "Error",
-      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
-    },
-    {
-      "medio": "Jijantes / Gerard Romero (YouTube)",
-      "estado": "Error",
-      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
-    }
-  ],
+  "incidencias_activas": [],
   "historial_alertas": [
+    {
+      "fecha": "2026-12-25T08:32:35.980368+00:00",
+      "tipo": "recuperacion",
+      "medio": "Fabrizio Romano (YouTube)",
+      "estado": "Correcto",
+      "detalle": "La fuente vuelve a responder con noticias válidas."
+    },
+    {
+      "fecha": "2026-12-25T08:32:35.980383+00:00",
+      "tipo": "recuperacion",
+      "medio": "Jijantes / Gerard Romero (YouTube)",
+      "estado": "Correcto",
+      "detalle": "La fuente vuelve a responder con noticias válidas."
+    },
     {
       "fecha": "2026-12-25T07:39:31.986630+00:00",
       "tipo": "incidencia",
@@ -634,35 +634,9 @@
       "medio": "The Guardian · Fútbol",
       "estado": "Sin titulares válidos",
       "detalle": ""
-    },
-    {
-      "fecha": "2026-12-19T20:55:19.705757+00:00",
-      "tipo": "incidencia",
-      "medio": "BBC Sport · Deportes",
-      "estado": "Sin titulares válidos",
-      "detalle": ""
-    },
-    {
-      "fecha": "2026-12-19T20:55:19.705758+00:00",
-      "tipo": "incidencia",
-      "medio": "BBC Sport · Baloncesto",
-      "estado": "Sin titulares válidos",
-      "detalle": ""
     }
   ],
   "enlaces_resueltos_google": {
-    "9303389dd9cbd5f9": "https://www.mundodeportivo.com/baloncesto/nba/20261222/1004265855/cavaliers-dan-respiro-costa-knicks.html",
-    "d4aab2de4d94d243": "https://as.com/baloncesto/acb/pedro-martinez-hemos-de-estar-contentos-por-sacar-un-partido-tan-dificil-f202612-n/",
-    "6bfa761d2e749dd3": "https://m.dongqiudi.com/es/article/100101193",
-    "cdd71c994a81806d": "https://onefootball.com/es/video/ligue-1-winterfazit-psg-erneut-auf-kurs-44006499",
-    "bb867b3cc39978e0": "https://www.tufutbolero.com/novedades/canal-recupera-el-partido-del-domingo-por-la-noche-de-la-lig-c00173",
-    "c5b0c9d514fc65ea": "https://www.sport.es/es/noticias/baloncesto/semana-fantastica-alex-mumbru-corono-137798190",
-    "8ba1eb6923b6e4ba": "https://www.sport.es/es/noticias/real-madrid/promesa-mourinho-madridismo-florentino-navidad-137798509",
-    "0755a3343b5e46b8": "https://www.sport.es/es/noticias/barca/acabo-ver-normal-llamada-barca-137510473",
-    "fd047811675257dc": "https://www.eurohoops.net/es/euroleague-es/2054600/punto-y-final-a-la-racha-victoriosa-del-kosner-baskonia/",
-    "86f2b21c060f944d": "https://as.com/baloncesto/euroliga/taylor-tambien-es-una-superestrella-f202612-n/",
-    "09993ad65e2ca069": "https://www.marca.com/baloncesto/euroliga/2026/12/23/valencia-cierra-kaunas-primera-vuelta-fabulosa.html",
-    "5766c2749875d79a": "https://www.eurohoops.net/es/euroleague-es/2054562/valencia-basket-sigue-sumando-en-la-euroliga/",
     "15e395b43db9ae4f": "https://www.marca.com/baloncesto/nba/2026/12/22/dunn-salta-sobre-kuminga-mejores-mates-nba-video.html",
     "002904c70111b9a9": "https://www.marca.com/baloncesto/nba/2026/12/22/show-nba-egor-demin-magic-ruso-forjo-real-madr-video.html",
     "ade4fa52f1a78b4a": "https://www.beinsports.com/es-us/football/ligue-1/articles/el-d%C3%ADa-que-carlo-ancelotti-llev%C3%B3-su-%C3%A1rbol-de-navidad-a-psg-2026-12-23",
@@ -1150,7 +1124,19 @@
     "ff7075e0b289bd96": "https://www.beinsports.com/es-us/football/caf-liga-de-campeones/articles-video/pyramids-fc-vs-al-hilal-sc-resumen-y-goles-caf-champions-league-2026-12-18",
     "5df5539e5b33cdbc": "https://www.sport.es/es/videos/barca/20261225/flick-propio-caganer/137817772.shtml",
     "3769b13779cae668": "https://www.sport.es/es/noticias/barca/flick-nino-caganer-137707646",
-    "2f75ac97a52cbf8a": "https://www.sport.es/es/noticias/opinion/debate-desea-barcelonismo-137767992"
+    "2f75ac97a52cbf8a": "https://www.sport.es/es/noticias/opinion/debate-desea-barcelonismo-137767992",
+    "3709b58e13320ebe": "https://www.marca.com/baloncesto/nba/2026/12/25/nba-regalo-navidad-doncic.html",
+    "365de87168d9fe71": "https://www.mundodeportivo.com/baloncesto/euroliga/20261225/1004266646/dainja-ilusiona-barca-actuacion-historica-clasico-madrid.html",
+    "363568098d914291": "https://acb.com/es/liga/noticias/ganar-para-jugar-en-el-grupo-a-el-play-out-de-la-liga-u-este-miercoles-146744",
+    "4f54fde4d840e227": "https://www.marca.com/baloncesto/nba/2026/12/22/nba-rinde-unicornio-espanol-planto-madrid-cielo-limite-baba-miller.html",
+    "87ceb344228a7890": "https://as.com/baloncesto/nba/gordon-llega-a-un-vacio-f202612-n/",
+    "383c6ce31ff6b43e": "https://www.marca.com/baloncesto/nba/2026/12/22/cavaliers-entrenador-espanol-kenny-atkinson-dan-respiro-costa-knicks.html",
+    "b809063c2ff15bb2": "https://www.footboom1.com/es/football/team/greystones-united",
+    "3916f1b85a1c4e83": "https://www.footboom1.com/es/football/team/gyomaendrodi",
+    "636aa5f6e04fa07d": "https://www.beinsports.com/es-us/football/ligue-1/as-mnaco-vs-niza-2027-01-02",
+    "645f628d407f3aba": "https://m.dongqiudi.com/es/article/100104524",
+    "b12d822a07f8d393": "https://m.dongqiudi.com/es/article/100101536",
+    "ff7fe053619cb23f": "https://www.beinsports.com/es-us/football/premier-league/articles/-por-qu%C3%A9-la-premier-league-no-descansa-en-navidad-como-las-otras-grandes-ligas-2026-12-23"
   },
   "intentos_resolucion_google": {
     "bf67a4bcaaba59f6": "2026-12-20T00:02:17.917900+00:00",
@@ -1168,6 +1154,26 @@
     "f0437862735b0e78": "2026-12-24T02:30:48.624546+00:00"
   },
   "noticias": [
+    {
+      "titulo": "La NBA, un regalo en Navidad pero con una pesadilla: no juega Doncic",
+      "medio": "MARCA",
+      "enlace": "https://www.marca.com/baloncesto/nba/2026/12/25/nba-regalo-navidad-doncic.html",
+      "fecha": "2026-12-25T08:27:27+00:00",
+      "competicion": "nba",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/24/6b2cfe7892dec.jpeg",
+      "resumen_propio": "La NBA mantiene la tradición navideña con partidos estelares como Knicks-Spurs y Lakers-Sixers, aunque la ausencia de Luka Doncic por lesión y el auge de la NFL amenazan su hegemonía."
+    },
+    {
+      "titulo": "Las dos condiciones que el United ha impuesto al Madrid por JJ Gabriel",
+      "medio": "SPORT",
+      "enlace": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPTTNNdTd4OXdmLW5fZUFBOXByd1dxWkdQNjZYdUhwOGlGVVVkWF9tX2Z3cmxJODJUU0R0X0FSbGpUaUo2THpiZjZjTjNPbENVdThWejVqcWRRVmpRd1dQaUlmQ1Y0VmRBV3I4a0hQTWREdG9yakJ0STcyM3NPMTFncjZ5RmxEUFhoS0JqelEzMl9VY05XcTlr0gGXAUFVX3lxTE0yXzNJVEVvNmpTN09mYjNoU25BUEJwSTFJNEcyQkZsWDZmd0N2RGNha1A4OFlxNG13YVZQM2JlSEpCWTA0ZUxSTWpPVnFpSzNoOTlKZ0pJWjJranQ1Y3BvaFZ6cDFidFA3VXRKOGtqRVpsX2JhNEpmTjlGQ1B1VGpEYXpjQ0Z2UFpqQnRmUG1vVTF6ak1zOVU?oc=5",
+      "fecha": "2026-12-25T08:15:51+00:00",
+      "competicion": "general",
+      "deporte": "futbol",
+      "tipo_contenido": "enlace_indirecto"
+    },
     {
       "titulo": "¡Flick ya tiene su propio \"caganer\"!",
       "medio": "SPORT",
@@ -1198,13 +1204,15 @@
       "resumen_propio": "Luka Doncic se perderá el duelo de Navidad de los Lakers ante los Philadelphia 76ers por una contusión en el cuádriceps derecho, según informó el equipo."
     },
     {
-      "titulo": "El debate que desea el barcelonismo",
-      "medio": "SPORT",
-      "enlace": "https://www.sport.es/es/noticias/opinion/debate-desea-barcelonismo-137767992",
-      "fecha": "2026-12-25T07:10:11+00:00",
-      "competicion": "general",
+      "titulo": "Continúa el sube y baja en el lateral derecho entre Hugo Rincón y Areso",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/athletic-bilbao/20261225/1004266666/continua-sube-baja-lateral-derecho-hugo-rincon-areso.html",
+      "fecha": "2026-12-25T07:00:00+00:00",
+      "competicion": "laliga",
       "deporte": "futbol",
-      "tipo_contenido": "noticia"
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2026/12/24/6b2d331023d0d.r_d.1517-1089-0.jpeg",
+      "resumen_propio": "Hugo Rincón y Areso se disputan el lateral derecho del Athletic, alternando titularidades y minutos, mientras Gorosabel sigue sin debutar tras su cesión al Espanyol."
     },
     {
       "titulo": "De una Navidad a otra: así le ha ido al Real Madrid en un año",
@@ -1587,15 +1595,6 @@
       "resumen_propio": "El sorteo de la Copa Libertadores 2027 se celebrará el 17 de marzo en Luque, Paraguay, una vez finalizadas las fases preliminares. Millonario y Boca, que se enfrentarán en la final de la Copa Argentina, se sitúan en el Bombo 1, mientras que River y Central se sitúan en el segundo y tercero respectivamente."
     },
     {
-      "titulo": "Ariel Holan saca pecho por sus partidos ante Palmeiras: \"La diferencia fue un gol\"",
-      "medio": "VS Sports",
-      "enlace": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNS1NKZlBZc3dlYmNpelBaN1M3bmpzMndINGdlR0p3XzkyQUlpZWMwYkNWaThXYzV6MXZaY2M3UlN4M1hpaVNUWEZlQUZDajZrMWFMRnRjc3owZVYzd1RfTldwLWFqdzJ2OXNTaUt2ajVTN1BPUV8xUnpYRUQyZGsyTnBvLTJMNnpoOEJhcEE2akhwcHBKOXh1dlBJZHVZcV8walVRYjc3SDVxOTZVcUhfbGJfTUo3SXZQcE1hdkVXQWpaT0U?oc=5",
-      "fecha": "2026-12-24T19:45:32+00:00",
-      "competicion": "internacional",
-      "deporte": "futbol",
-      "tipo_contenido": "enlace_indirecto"
-    },
-    {
       "titulo": "Los mejores fichajes de la temporada hasta el momento en la Ligue 1",
       "medio": "beIN SPORTS",
       "enlace": "https://www.beinsports.com/es-us/football/ligue-1/articles/los-mejores-fichajes-de-la-temporada-hasta-el-momento-en-la-ligue-1-2026-12-24",
@@ -1605,6 +1604,15 @@
       "tipo_contenido": "noticia",
       "imagen": "https://prod-media.beinsports.com/image/1798140064152_acd1b5cc-a18b-468a-aa40-599594dca418.1080.jpg",
       "resumen_propio": "Ferran Torres y Maghnes Akliouche llegaron al PSG tras dejar el Barcelona y el Mónaco respectivamente, mientras que Ansu Fati y Matthis Abline reforzaron al conjunto monegasco."
+    },
+    {
+      "titulo": "Greystones United: partidos, resultados y plantilla",
+      "medio": "Footboom",
+      "enlace": "https://www.footboom1.com/es/football/team/greystones-united",
+      "fecha": "2026-12-24T18:31:42+00:00",
+      "competicion": "europa-league",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia"
     },
     {
       "titulo": "Las cinco grandes decepciones de la Ligue 1 antes del parón invernal",
@@ -1738,15 +1746,13 @@
       "imagen": "https://prod-media.beinsports.com/image/Thauvin%20Lens.1080.JPG"
     },
     {
-      "titulo": "Trabzonspor reúne a Salah y Richarlison: la revolución del fútbol turco para conquistar Europa",
-      "medio": "Claro Sports",
-      "enlace": "https://www.clarosports.com/futbol/trabzonspor-reune-a-salah-y-richarlison-la-revolucion-del-futbol-turco-para-conquistar-europa/",
-      "fecha": "2026-12-24T16:18:05+00:00",
+      "titulo": "Gyomaendrodi: partidos, resultados y plantilla",
+      "medio": "Footboom",
+      "enlace": "https://www.footboom1.com/es/football/team/gyomaendrodi",
+      "fecha": "2026-12-24T16:34:50+00:00",
       "competicion": "europa-league",
       "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://cdn.amxinfra.com/clarosports/images/2026/12/trabzonspor-reune-a-salah-y-richarlison-la-revolucion-del-futbol-turco-para-conquistar-europa-100304.jpg",
-      "resumen_propio": "El Trabzonspor fichó a Richarlison hasta 2029 y pagó ocho millones de euros al Tottenham, mientras que el club turco busca competir en Europa con Salah, Fabinho y Onana."
+      "tipo_contenido": "noticia"
     },
     {
       "titulo": "El refuerzo que anhela Cesc Fàbregas para 2027",
@@ -2120,6 +2126,28 @@
       "resumen_propio": "La competición europea firma un contrato histórico con SKAI/SportFM TV por 230 millones de euros para retransmitir la Euroliga en Grecia desde 2028. El acuerdo, que triplica el valor de la anterior licencia, se convierte en el más grande de la historia de la liga y beneficia a clubes como Olympiacos y Panathinaikos."
     },
     {
+      "titulo": "UEFA, FIFA y los 50.000 folios del Real Madrid sobre el Caso Negreira",
+      "medio": "AS",
+      "enlace": "https://as.com/futbol/uefa-fifa-y-los-50000-folios-del-real-madrid-sobre-el-caso-negreira-f202612-n/",
+      "fecha": "2026-12-24T10:00:16+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://vdmedia.as.com/mcv/diarioas/multimedia/20261001/1220763_155617_still.0000001.jpg",
+      "resumen_propio": "UEFA mantiene abierto un expediente tras recibir del Real Madrid 50.000 folios sobre el caso Negreira, mientras FIFA vigila la situación. El club blanco pide a la UEFA que actúe con celeridad y considera que el Barça podría ser sancionado deportivamente si se confirma su influencia en el arbitraje."
+    },
+    {
+      "titulo": "Caso Negreira, fase clave",
+      "medio": "AS",
+      "enlace": "https://as.com/futbol/caso-negreira-fase-clave-f202612-n/",
+      "fecha": "2026-12-24T09:58:34+00:00",
+      "competicion": "general",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://vdmedia.as.com/mcv/diarioas/multimedia/20261002/1221069_103355_still.0000001.jpg",
+      "resumen_propio": "La jueza Alejandra Gil debe decidir si continúa el procedimiento o si se archiva el caso Negreira, que investiga los pagos del Barça al exvicepresidente del CTA entre 2001 y 2018."
+    },
+    {
       "titulo": "El mate de la temporada en la NBA ¡saltando por encima de Kuminga!",
       "medio": "MARCA",
       "enlace": "https://www.marca.com/baloncesto/nba/2026/12/24/mate-temporada-nba-saltando-encima-kuminga-video.html",
@@ -2164,58 +2192,14 @@
       "resumen_propio": "Leandro Bolmaro sufrió una conmoción cerebral tras caer al suelo tras un mate contra el Paris Basketball y fue trasladado al hospital, aunque se encuentra consciente."
     },
     {
-      "titulo": "Terror en Miami: una bailarina colapsa en plena actuación",
-      "medio": "MARCA",
-      "enlace": "https://www.marca.com/baloncesto/nba/2026/12/24/terror-miami-bailarina-colapsa-plena-actuacion.html",
-      "fecha": "2026-12-24T07:56:04+00:00",
-      "competicion": "nba",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/24/i2f9I1hBDFQQSuLhJ.jpeg",
-      "resumen_propio": "Los servicios médicos trasladaron a una bailarina de los Miami HEAT a un hospital tras sufrir una emergencia médica en plena actuación del descanso."
-    },
-    {
-      "titulo": "Baba Miller ve el cielo abierto",
-      "medio": "Diario AS",
-      "enlace": "https://as.com/baloncesto/nba/baba-miller-ve-el-cielo-abierto-f202612-n/",
-      "fecha": "2026-12-24T07:47:04+00:00",
-      "competicion": "nba",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://img.asmedia.epimg.net/resizer/v2/WJAQCL2KN5MHFD2DDVALCXNLOQ.jpg?auth=a85423f359d3488c29b0421c7b71f1c4903d77570530b2a94e8000fb64bc0125&width=1472&height=828&focal=1856%2C1264",
-      "resumen_propio": "Baba Miller, que ya ha salido de titular en dos de los últimos tres encuentros, aprovecha el espacio en la rotación tras el traspaso de Aaron Gordon para sumar 11 puntos y 6 rebotes en la victoria de los Clippers sobre los Warriors."
-    },
-    {
-      "titulo": "El ex del Barça Bolmaro sufre una conmoción cerebral tras una escalofriante caída",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/baloncesto/euroliga/20261224/1004266497/ex-barca-bolmaro-sufre-conmocion-cerebral-escalofriante-caida.html",
-      "fecha": "2026-12-24T06:00:00+00:00",
-      "competicion": "euroliga",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/article_main_microformat/files/fp/uploads/2026/12/23/6b2c4e1bd34ea.r_d.433-354-14925.jpeg",
-      "resumen_propio": "Leo Bolmaro sufrió una conmoción cerebral tras caer al suelo tras realizar un mate en el tercer cuarto del partido de la Euroliga entre el Armani Milán y el Paris Basketball. El jugador fue trasladado a un hospital en camilla y el club informó que se encuentra consciente."
-    },
-    {
       "titulo": "100 Champions League Packs öffnen, welcher Spieler ziehe ich?",
       "medio": "OneFootball",
       "enlace": "https://onefootball.com/es/video/100-champions-league-packs-oeffnen-welcher-spieler-ziehe-ich-44016985",
-      "fecha": "2026-12-24T00:06:04+00:00",
+      "fecha": "2026-12-24T00:04:46+00:00",
       "competicion": "champions",
       "deporte": "futbol",
       "tipo_contenido": "video",
       "imagen": "https://photobooth-api.onefootball.com/api/screenshot/%2Fv2%2Fphotobooth%2Fcms%2Fes%2F44016985%3Fdate=2026-12-24"
-    },
-    {
-      "titulo": "Así está la Euroliga al final de la primera vuelta",
-      "medio": "MARCA",
-      "enlace": "https://www.marca.com/baloncesto/euroliga/2026/12/23/asi-euroliga-final-primera-vuelta.html",
-      "fecha": "2026-12-23T22:33:20+00:00",
-      "competicion": "euroliga",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/23/6b2c4b0146fcc.jpeg",
-      "resumen_propio": "Valencia Basket encabeza la lucha por los Playoffs con un balance de 13-6, mientras que el Real Madrid ocupa el primer puesto del Play-In con 10-9 y el Barça y el Baskonia se sitúan fuera de la zona de clasificación."
     },
     {
       "titulo": "En Italia aseguran que Mastantuono podría dejar Fiorentina antes de lo pensado",
@@ -2236,8 +2220,8 @@
       "competicion": "premier",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "resumen_propio": "La Premier League mantiene su tradición navideña, que se remonta a 1860, frente a otras ligas europeas que sí descansan. Este calendario, que incluye 20 partidos en cinco días, responde a motivos culturales y comerciales, aunque supone un reto para los entrenadores.",
-      "imagen": "https://prod-media.beinsports.com/image/Premier%20League%20-%20boxing%20day.1080.jpg"
+      "imagen": "https://prod-media.beinsports.com/image/Premier%20League%20-%20boxing%20day.1080.jpg",
+      "resumen_propio": "La Premier League mantiene su tradición navideña, que se remonta a 1860, frente a otras ligas europeas que sí descansan. Este calendario, que incluye 20 partidos en cinco días, responde a motivos culturales y comerciales, aunque supone un reto para los entrenadores."
     },
     {
       "titulo": "Los 5 mejores momentos de Diego Simeone en el Atlético de Madrid",
