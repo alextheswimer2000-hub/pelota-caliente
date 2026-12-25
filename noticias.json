@@ -1,11 +1,11 @@
 {
-  "ultima_actualizacion": "2026-12-25T04:21:56.412644+00:00",
+  "ultima_actualizacion": "2026-12-25T05:22:01.020139+00:00",
   "total_noticias": 100,
   "total_con_resumen_propio": 87,
   "pendientes_de_resumen": 13,
   "pendientes_resumibles_auto": 9,
   "diagnostico_resumenes": {
-    "actualizado": "2026-12-25T04:22:15.957746+00:00",
+    "actualizado": "2026-12-25T05:22:10.502348+00:00",
     "total": 100,
     "con_resumen_propio": 87,
     "pendientes_total": 13,
@@ -17,18 +17,17 @@
     "no_resumibles_total": 4,
     "cobertura_sobre_resumibles_pct": 90.6,
     "ultima_ejecucion": {
-      "fecha": "2026-12-25T04:22:15.948211+00:00",
-      "revisados": 12,
-      "generados": 4,
+      "fecha": "2026-12-25T05:22:10.494452+00:00",
+      "revisados": 7,
+      "generados": 0,
       "descartes": {
-        "http_fuente": 2,
+        "http_fuente": 3,
         "sin_texto": 2,
-        "no_publicable": 1,
         "copia_literal": 1
       },
       "en_espera_omitidos": 6,
       "segunda_pasada": {
-        "revisados": 2,
+        "revisados": 1,
         "generados": 0
       },
       "aplazados_segunda_pasada": 0,
@@ -36,14 +35,14 @@
         "revisados": 3,
         "generados": 0
       },
-      "imagenes_nuevas": 2,
-      "imagenes_revisadas": 0
+      "imagenes_nuevas": 0,
+      "imagenes_revisadas": 1
     },
     "baloncesto_por_competicion": {
       "nba": {
-        "total": 7,
-        "con_resumen_propio": 7,
-        "con_imagen": 7,
+        "total": 6,
+        "con_resumen_propio": 6,
+        "con_imagen": 6,
         "enlace_indirecto": 0
       },
       "acb": {
@@ -67,16 +66,16 @@
     }
   },
   "diagnostico_imagenes": {
-    "actualizado": "2026-12-25T04:22:15.957824+00:00",
+    "actualizado": "2026-12-25T05:22:10.502428+00:00",
     "total": 100,
     "con_imagen": 93,
     "sin_imagen": 7
   },
-  "duplicados_descartados": 18,
+  "duplicados_descartados": 19,
   "directos_duplicados_descartados": 0,
-  "casi_identicas_descartadas": 25,
+  "casi_identicas_descartadas": 22,
   "sin_fecha_descartadas": 0,
-  "caducadas_48h_descartadas": 462,
+  "caducadas_48h_descartadas": 458,
   "fuentes": [
     {
       "medio": "Marca",
@@ -120,7 +119,7 @@
     },
     {
       "medio": "Champions League · Actualidad internacional",
-      "noticias": 12,
+      "noticias": 13,
       "estado": "Correcto"
     },
     {
@@ -135,17 +134,17 @@
     },
     {
       "medio": "LaLiga · Actualidad internacional",
-      "noticias": 29,
+      "noticias": 28,
       "estado": "Correcto"
     },
     {
       "medio": "Serie A · Actualidad internacional",
-      "noticias": 4,
+      "noticias": 5,
       "estado": "Correcto"
     },
     {
       "medio": "Bundesliga · Actualidad internacional",
-      "noticias": 11,
+      "noticias": 12,
       "estado": "Correcto"
     },
     {
@@ -175,7 +174,7 @@
     },
     {
       "medio": "ESPN · Fútbol",
-      "noticias": 10,
+      "noticias": 9,
       "estado": "Correcto"
     },
     {
@@ -205,7 +204,7 @@
     },
     {
       "medio": "ACB · Liga Endesa",
-      "noticias": 24,
+      "noticias": 23,
       "estado": "Correcto"
     },
     {
@@ -245,7 +244,7 @@
     },
     {
       "medio": "ESPN Deportes",
-      "noticias": 19,
+      "noticias": 18,
       "estado": "Correcto"
     },
     {
@@ -281,8 +280,9 @@
     },
     {
       "medio": "Jijantes / Gerard Romero (YouTube)",
-      "noticias": 15,
-      "estado": "Correcto"
+      "noticias": 0,
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
     }
   ],
   "incidencias_activas": [
@@ -290,9 +290,21 @@
       "medio": "Fabrizio Romano (YouTube)",
       "estado": "Error",
       "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
+    },
+    {
+      "medio": "Jijantes / Gerard Romero (YouTube)",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
     }
   ],
   "historial_alertas": [
+    {
+      "fecha": "2026-12-25T05:22:00.622513+00:00",
+      "tipo": "incidencia",
+      "medio": "Jijantes / Gerard Romero (YouTube)",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
+    },
     {
       "fecha": "2026-12-25T04:21:55.846222+00:00",
       "tipo": "recuperacion",
@@ -635,28 +647,9 @@
       "medio": "Jijantes / Gerard Romero (YouTube)",
       "estado": "Correcto",
       "detalle": "La fuente vuelve a responder con noticias válidas."
-    },
-    {
-      "fecha": "2026-12-19T05:42:53.945175+00:00",
-      "tipo": "incidencia",
-      "medio": "Fabrizio Romano (YouTube)",
-      "estado": "Error",
-      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
     }
   ],
   "enlaces_resueltos_google": {
-    "ad35ac952c4dec2d": "https://as.com/baloncesto/nba/laravia-de-los-lakers-f202612-n/",
-    "24d80dc5737ed88f": "https://www.mundodeportivo.com/baloncesto/euroliga/20261222/1004265640/barca-apuros-presion-colista-europeo.html",
-    "95b92086fde7bc24": "https://www.si.com/es-us/los-5-mejores-momentos-de-diego-simeone-en-el-atletico-de-madrid",
-    "b9f0caf3af8c05a1": "https://m.dongqiudi.com/es/conference-league/final-day-live",
-    "71b2412391819c51": "https://m.dongqiudi.com/es/article/100096537",
-    "1580bd900c513d36": "https://en.as.com/resultados/futbol/champions_league_femenina/2026_2027/directo/regular_a_4_6a9e45e78190569/estadisticas/",
-    "e7094983a194b68e": "https://www.sport.es/es/videos/barca/futbol-femenino/20261223/claves-renovacion-patri-guijarro/137800480.shtml",
-    "508a009dbdf3ead2": "https://www.sport.es/es/noticias/futbol-internacional/992-cristiano-ronaldo-penalti-vale-137800055",
-    "669b19c7a5a3f272": "https://as.com/baloncesto/euroliga/tavares-nunca-vi-a-nadie-meter-tantas-canastas-seguidas-como-a-carroll-f202612-n/",
-    "a152f86eccabf4b4": "https://as.com/baloncesto/euroliga/una-primera-vuelta-para-pensar-y-mucho-f202612-n/",
-    "3242568f64dcf999": "https://www.marca.com/baloncesto/euroliga/estrella-roja-kosner-baskonia/2026/12/23/02_0203_20261223_7800_6205-directo.html",
-    "6cd746844b29cc0f": "https://www.marca.com/baloncesto/acb/2026/12/23/liga-u-directo-i-casademont-zaragoza-obradoiro.html",
     "242a0f20955a4965": "https://as.com/baloncesto/nba/philly-esta-en-problemas-f202612-n/",
     "7a204a7909bb778f": "https://www.marca.com/baloncesto/euroliga/2026/12/22/hora-virtus-real-madrid-horario-canal-ver-hoy-tv-partido-euroliga.html",
     "68b2073269b5de72": "https://www.beinsports.com/es-us/football/ligue-1/articles/la-vez-que-la-ligue-1-tuvo-su-propio-boxing-day-2026-12-23",
@@ -1144,7 +1137,19 @@
     "ae4f90910ec142da": "https://m.dongqiudi.com/es/news/495997",
     "56e1bb715857aa6f": "https://fcbayern.com/es/noticias/2026/12/reacciones-fc-bayern-werder-bremen-bundesliga-2026-27",
     "3b1ea0ec2e8210f1": "https://www.dazn.com/es-MX/news/f%C3%BAtbol/cuando-fue-ultima-vez-arsenal-gano-premier-league/1voy3uh9oobvu1wqvrfxt8h6er",
-    "11b617a43f91b725": "https://m.dongqiudi.com/es/article/100101752"
+    "11b617a43f91b725": "https://m.dongqiudi.com/es/article/100101752",
+    "e969ec17bf300123": "https://www.mundodeportivo.com/baloncesto/nba/20261222/1004265848/polemica-kevin-durant-nike-rompe-contrato-vitalicio-estrella-corazon-roto.html",
+    "30a4b9a725cef1a9": "https://www.marca.com/baloncesto/nba/2026/12/22/ncaa-pone-limites-fichajes-extranjeros-frena-fuga-talento-baloncesto-espanol.html",
+    "6709b661c1573871": "https://www.marca.com/baloncesto/nba/2026/12/22/nike-rompe-contrato-vitalicio-kevin-durant-sorprendido-entristecido.html",
+    "fef9722e064076a8": "https://www.marca.com/baloncesto/acb/2026/12/20/casademont-zaragoza-real-madrid-horario-ver-hoy-tv-partido-liga-endesa.html",
+    "ff54052739a297fe": "https://www.mundodeportivo.com/baloncesto/euroliga/20261220/1004265304/sergio-scariolo-nuevo-entrenador-hapoel-tel-aviv.html",
+    "3ece814bb015fb69": "https://www.mundodeportivo.com/baloncesto/acb/20261220/1004265297/100-81-baskonia-despierta-ultimo-cuarto-hunde-andorra.html",
+    "3b0bd5565d0d7628": "https://m.dongqiudi.com/es/news/504166",
+    "a843f46100baef6d": "https://www.tufutbolero.com/novedades/federico-dimarco-sale-al-descanso-por-molestias-en-el-muslo-939f49",
+    "5cc033ba1026e84d": "https://www.marca.com/mx/futbol/liga-mx/opinion/2026/12/19/gilberto-mora-acertaria-bundesliga-futbol-le-anillo-dedo.html",
+    "956ab86453f1bafc": "https://www.dazn.com/es-MX/news/f%C3%BAtbol/rb-leipzig-vs-borussia-dortmund-vivo-canales-streaming-horarios-bundesliga/1wehmi11s3geo1rhtqtahtp6t0",
+    "55b340797899c59e": "https://m.dongqiudi.com/es/article/100100915",
+    "10078696522f1ba2": "https://www.espn.com/soccer/story/_/id/50875022/enzo-maresca-man-city-recover-form-challenge-arsenal"
   },
   "intentos_resolucion_google": {
     "bf67a4bcaaba59f6": "2026-12-20T00:02:17.917900+00:00",
@@ -1199,7 +1204,7 @@
       "titulo": "Los campeones de 2026 en el mundo del futbol",
       "medio": "TUDN",
       "enlace": "https://www.tudn.com/futbol/los-campeones-de-2026-en-el-mundo-del-futbol-competiciones-mas-importantes",
-      "fecha": "2026-12-24T23:55:39+00:00",
+      "fecha": "2026-12-25T00:13:28+00:00",
       "competicion": "internacional",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
@@ -1282,15 +1287,6 @@
       "resumen_propio": "El delantero del Barcelona, Lamine Yamal, viajó a Dubái para ver la pelea de Jake Paul y se reunió con el estadounidense en su vestuario antes del combate."
     },
     {
-      "titulo": "Maresca: City need to recover early-season form to challenge Arsenal",
-      "medio": "ESPN",
-      "enlace": "https://news.google.com/rss/articles/CBMiogFBVV95cUxONGdPMmZSX3RaR1N5dy0yeUNITVN2X2tVNlI4X2MtYlQxZGR0UGw1OW01ZUt2Q01qRXhPRFdWSmRlbmNMR3Iwdlo5aXczNGFaSUUxQm5sVjhnZXZWdTlWbXZoM0RqTWpjMmpNcFB0TUtkVU5Fa2o0U3RkV2JzZm1oeFBIcGNoZkNweE0xa0hEeWo0QmpJc21wdGRFVGxLOHJBcHc?oc=5",
-      "fecha": "2026-12-24T21:22:00+00:00",
-      "competicion": "premier",
-      "deporte": "futbol",
-      "tipo_contenido": "enlace_indirecto"
-    },
-    {
       "titulo": "El PSG busca cerrar un año extraordinario en los Globe Soccer Awards",
       "medio": "beIN SPORTS",
       "enlace": "https://www.beinsports.com/es-us/football/ligue-1/articles/el-psg-busca-cerrar-un-a%C3%B1o-extraordinario-en-los-globe-soccer-awards-2026-12-24",
@@ -1360,6 +1356,15 @@
       "medio": "Olé",
       "enlace": "https://news.google.com/rss/articles/CBMimwJBVV95cUxQZWQyS1UyaThDTVVYeXJUV1ZYUHNhNWd4RVNhN0lib0xPbUstQURlSTM3d084d1RFWTVjZmpmYWZsNDVjYkRPVG9obmI0N3Y4YU1JUnF5RjZRS0RLVjJNYktOUEE2ZnBNdXlsZkZrVlR3V0dtZFJzRFJIZWlMeVBiS0h3RWtEVDRBTXpsaDAta1dVLXNBcXdGNzVyV2xUa2p0WFdoT29aUWJSdHFDYVhWT1F2UkozLUlMdS0tMnBqZUMzMU5nbWF5UXhORkxjbjNNVHFBMmN2Q1ZrMS1TXzVrSlpheXBVeGJoZWplemdoS09Vc21LRXFyeUJxTHY1YXh1LXJ5S0MyZW5VLW9yTlBER2dBT3pWeGMzcFdj?oc=5",
       "fecha": "2026-12-24T19:58:09+00:00",
+      "competicion": "internacional",
+      "deporte": "futbol",
+      "tipo_contenido": "enlace_indirecto"
+    },
+    {
+      "titulo": "Ariel Holan saca pecho por sus partidos ante Palmeiras: \"La diferencia fue un gol\"",
+      "medio": "VS Sports",
+      "enlace": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNS1NKZlBZc3dlYmNpelBaN1M3bmpzMndINGdlR0p3XzkyQUlpZWMwYkNWaThXYzV6MXZaY2M3UlN4M1hpaVNUWEZlQUZDajZrMWFMRnRjc3owZVYzd1RfTldwLWFqdzJ2OXNTaUt2ajVTN1BPUV8xUnpYRUQyZGsyTnBvLTJMNnpoOEJhcEE2akhwcHBKOXh1dlBJZHVZcV8walVRYjc3SDVxOTZVcUhfbGJfTUo3SXZQcE1hdkVXQWpaT0U?oc=5",
+      "fecha": "2026-12-24T19:45:32+00:00",
       "competicion": "internacional",
       "deporte": "futbol",
       "tipo_contenido": "enlace_indirecto"
@@ -1791,6 +1796,17 @@
       "resumen_propio": "El máximo goleador del Espanyol, Roberto Fernández, es objetivo de dos clubes ingleses de la Premier League que podrían presentar ofertas formales en el mercado de invierno, según advierte el experto Matteo Moretto."
     },
     {
+      "titulo": "Marruecos hace oficial la salida de Jorge Vilda al frente del femenino",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/femenino/20261224/1004266644/marruecos-oficial-salida-jorge-vilda-frente-femenino.html",
+      "fecha": "2026-12-24T13:48:23+00:00",
+      "competicion": "femenino",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/10/08/6ac72e17eeaaf.jpeg",
+      "resumen_propio": "La Federación Real Marroquí del Fútbol ha hecho oficial el cese de Jorge Vilda, que dirigía al equipo desde 2023, tras sustituirlo en octubre por el francés Eric Blahic. La federación ha agradecido su labor y ha recordado que Marruecos se clasificó para el Mundial de Brasil 2027."
+    },
+    {
       "titulo": "Las Palmas, entre la represalia y la billetera",
       "medio": "AS",
       "enlace": "https://as.com/futbol/segunda/las-palmas-entre-la-represalia-y-la-billetera-f202612-n/",
@@ -2176,17 +2192,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://img.asmedia.epimg.net/resizer/v2/WJAQCL2KN5MHFD2DDVALCXNLOQ.jpg?auth=a85423f359d3488c29b0421c7b71f1c4903d77570530b2a94e8000fb64bc0125&width=1472&height=828&focal=1856%2C1264",
       "resumen_propio": "Baba Miller, que ya ha salido de titular en dos de los últimos tres encuentros, aprovecha el espacio en la rotación tras el traspaso de Aaron Gordon para sumar 11 puntos y 6 rebotes en la victoria de los Clippers sobre los Warriors."
-    },
-    {
-      "titulo": "Nike amenaza a LeBron James y esto es lo que dice The King",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/baloncesto/nba/20261224/1004266523/nike-amenaza-lebron-james-esto-dice-the-king.html",
-      "fecha": "2026-12-24T07:41:51+00:00",
-      "competicion": "nba",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/image_1920_1080/files/fp/uploads/2026/11/28/6b0a818b79153.r_d.1474-887-0.jpeg",
-      "resumen_propio": "Nike amenaza con romper el contrato vitalicio de LeBron James por sus inversiones en la Future Leagues, pero el jugador ha emitido un comunicado para asegurar que la relación con la marca sigue intacta."
     },
     {
       "titulo": "El ex del Barça Bolmaro sufre una conmoción cerebral tras una escalofriante caída",
