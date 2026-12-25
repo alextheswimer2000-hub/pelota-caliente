@@ -1,34 +1,35 @@
 {
-  "ultima_actualizacion": "2026-12-25T17:20:18.583834+00:00",
+  "ultima_actualizacion": "2026-12-25T17:58:06.314480+00:00",
   "total_noticias": 100,
   "total_con_resumen_propio": 75,
   "pendientes_de_resumen": 25,
-  "pendientes_resumibles_auto": 17,
+  "pendientes_resumibles_auto": 18,
   "diagnostico_resumenes": {
-    "actualizado": "2026-12-25T17:21:40.189301+00:00",
+    "actualizado": "2026-12-25T17:58:28.045067+00:00",
     "total": 100,
     "con_resumen_propio": 75,
     "pendientes_total": 25,
-    "pendientes_resumibles": 17,
+    "pendientes_resumibles": 18,
     "no_resumibles_auto": {
-      "directo_en_vivo": 3,
+      "directo_en_vivo": 2,
       "video_o_galeria": 3,
       "enlace_indirecto": 2
     },
-    "no_resumibles_total": 8,
-    "cobertura_sobre_resumibles_pct": 81.5,
+    "no_resumibles_total": 7,
+    "cobertura_sobre_resumibles_pct": 80.6,
     "ultima_ejecucion": {
-      "fecha": "2026-12-25T17:21:40.182518+00:00",
-      "revisados": 20,
-      "generados": 10,
+      "fecha": "2026-12-25T17:58:28.035333+00:00",
+      "revisados": 14,
+      "generados": 5,
       "descartes": {
-        "error_ia": 1,
-        "http_fuente": 8
+        "http_fuente": 4,
+        "sin_texto": 3,
+        "copia_literal": 1
       },
-      "en_espera_omitidos": 8,
+      "en_espera_omitidos": 10,
       "segunda_pasada": {
         "revisados": 1,
-        "generados": 1
+        "generados": 0
       },
       "aplazados_segunda_pasada": 0,
       "reintentos_espera": {
@@ -36,25 +37,25 @@
         "generados": 0
       },
       "imagenes_nuevas": 3,
-      "imagenes_revisadas": 2
+      "imagenes_revisadas": 1
     },
     "baloncesto_por_competicion": {
       "nba": {
-        "total": 7,
-        "con_resumen_propio": 6,
-        "con_imagen": 7,
-        "enlace_indirecto": 0
-      },
-      "acb": {
         "total": 7,
         "con_resumen_propio": 7,
         "con_imagen": 7,
         "enlace_indirecto": 0
       },
+      "acb": {
+        "total": 6,
+        "con_resumen_propio": 6,
+        "con_imagen": 6,
+        "enlace_indirecto": 0
+      },
       "euroliga": {
-        "total": 9,
-        "con_resumen_propio": 9,
-        "con_imagen": 9,
+        "total": 8,
+        "con_resumen_propio": 8,
+        "con_imagen": 8,
         "enlace_indirecto": 0
       },
       "baloncesto": {
@@ -66,16 +67,16 @@
     }
   },
   "diagnostico_imagenes": {
-    "actualizado": "2026-12-25T17:21:40.189382+00:00",
+    "actualizado": "2026-12-25T17:58:28.045153+00:00",
     "total": 100,
-    "con_imagen": 83,
-    "sin_imagen": 17
+    "con_imagen": 84,
+    "sin_imagen": 16
   },
-  "duplicados_descartados": 21,
+  "duplicados_descartados": 20,
   "directos_duplicados_descartados": 0,
-  "casi_identicas_descartadas": 18,
+  "casi_identicas_descartadas": 17,
   "sin_fecha_descartadas": 0,
-  "caducadas_48h_descartadas": 479,
+  "caducadas_48h_descartadas": 480,
   "fuentes": [
     {
       "medio": "Marca",
@@ -119,7 +120,7 @@
     },
     {
       "medio": "Champions League · Actualidad internacional",
-      "noticias": 12,
+      "noticias": 13,
       "estado": "Correcto"
     },
     {
@@ -144,7 +145,7 @@
     },
     {
       "medio": "Bundesliga · Actualidad internacional",
-      "noticias": 15,
+      "noticias": 14,
       "estado": "Correcto"
     },
     {
@@ -637,18 +638,6 @@
     }
   ],
   "enlaces_resueltos_google": {
-    "25a759a03cd7706c": "https://www.mundodeportivo.com/baloncesto/euroliga/20261222/1004266143/dainja-mills-sacude-crisis-barca-euroliga.html",
-    "ccdd527e0865be90": "https://www.mundodeportivo.com/baloncesto/euroliga/20261222/1004266115/baja-ultima-hora-barca-asvel.html",
-    "546b424228fe7ee3": "https://www.365scores.com/es/football/team/psg-480",
-    "11285598fe898e9b": "https://www.beinsports.com/es-us/football/ligue-1/articles/la-incre%C3%ADble-transformaci%C3%B3n-del-parque-de-los-pr%C3%ADncipes-durante-la-navidad-2026-12-22",
-    "66605214fceb6340": "https://www.tufutbolero.com/novedades/h-jbjerg-el-om-pide-10-millones-y-la-juventus-insiste-7a69e2",
-    "aa0d9e921bb5a9e0": "https://www.tufutbolero.com/novedades/el-psg-avanza-en-las-renovaciones-de-dembele-y-kvaratskhelia-2b9a96",
-    "7a7de1bce80492ac": "https://m.dongqiudi.com/es/news/500910",
-    "b16931e50d1765a6": "https://m.dongqiudi.com/es/article/100101581",
-    "ebcb1edfcd0434aa": "https://www.marca.com/baloncesto/nba/2026/12/24/mate-temporada-nba-saltando-encima-kuminga-video.html",
-    "6b3988052c07673f": "https://www.marca.com/baloncesto/nba/2026/12/24/larrea-vuelve-dos-meses-despues-exhibicion-cooper-flagg.html",
-    "f5777d5cb81cb754": "https://www.marca.com/baloncesto/euroliga/2026/12/24/aterradora-caida-bolmaro-congelo-toda-euroliga.html",
-    "b91219cc2d9adb26": "https://www.marca.com/baloncesto/nba/2026/12/24/alarma-lakers-doncic-lesionado-derrota-nuggets.html",
     "acb125b147642a0d": "https://www.mundodeportivo.com/baloncesto/nba/20261224/1004266515/clippers-gran-baba-miller-arruinan-noche-historica-stephen-curry.html",
     "6a748a7899e64231": "https://www.mundodeportivo.com/baloncesto/euroliga/20261222/1004266153/1x1-barca-asvel.html",
     "3b9e31d9a6384b8d": "https://www.facebook.com/diario.expreso/posts/%EF%B8%8F-partidos-de-hoy-martes-22-de-diciembre-horarios-canales-de-tv-y-plataformas-pa/1629330699224535/",
@@ -1136,7 +1125,19 @@
     "6f9d55440cc80972": "https://www.beinsports.com/es-us/football/ligue-1/articles/est%C3%A9ban-lepaul-el-delantero-de-la-ligue-1-que-igual%C3%B3-a-mbapp%C3%A9-en-2026-2026-12-22",
     "65406e90582a998d": "https://www.mundodeportivo.com/futbol/bundesliga/20261222/1004266068/ultima-hora-sobre-manuel-neuer.html",
     "3d5255fd059a5791": "https://www.dazn.com/es-ES/news/futbol/plan-futbol-dazn-cuanto-cuesta-precio-tiene-competiciones-programas-pueden-ver-como-contratar-suscripcion/gphfbdfiqeq21gfxkuvdythcz",
-    "14d235ea768cf72e": "https://www.clubdeportivotenerife.es/noticias/christian-gomis-tannuestro"
+    "14d235ea768cf72e": "https://www.clubdeportivotenerife.es/noticias/christian-gomis-tannuestro",
+    "4b9f1b1b9b6ae9e1": "https://www.marca.com/baloncesto/nba/2026/12/25/acabo-culebron-towns-knicks-cuatros-anos-220-millones.html",
+    "d1cdb5cd99e17794": "https://www.marca.com/baloncesto/euroliga/2026/12/25/scariolo-estuviera-perfecto-estaria-hapoel.html",
+    "21eb31434d6e84ec": "https://www.marca.com/baloncesto/euroliga/2026/12/25/llull-secreto-mandarinas-pequeno-cuenta-atras-tiraba-ultimo-segundo.html",
+    "acf17366acf343bf": "https://www.marca.com/baloncesto/nba/2026/12/24/terror-miami-bailarina-colapsa-plena-actuacion.html",
+    "6ed373e7971166c3": "https://as.com/baloncesto/nba/baba-miller-ve-el-cielo-abierto-f202612-n/",
+    "5a1bb908b1afb6c3": "https://www.mundodeportivo.com/baloncesto/nba/20261224/1004266523/nike-amenaza-lebron-james-esto-dice-the-king.html",
+    "0964673b96a9fbac": "https://m.dongqiudi.com/es/news/500537",
+    "1ea04001dd3a9195": "https://m.dongqiudi.com/es/live/lille-vs-valenciennes/50000740-50000778",
+    "8a52657b59467a12": "https://m.dongqiudi.com/es/article/100101636",
+    "dcacb2d22f3e7815": "https://www.dazn.com/es-ES/news/futbol/rb-leipzig-vs-borussia-dortmund-bundesliga-2026-2027-horario-donde-ver-hoy-tv-online-partido-liga-alemana-espana-dazn/19ab3en5jz5z1swuqkzfyuxd6",
+    "3bda70464a6ca2e0": "https://elpais.com/deportes/resultados/futbol/alemania/2026_2027/directo/regular-a-13-6a52753d057b088/alineaciones/",
+    "d5c1f15c0f63772d": "https://elpais.com/deportes/resultados/futbol/alemania/2026_2027/directo/regular-a-12-6a52753d057a490/alineaciones/"
   },
   "intentos_resolucion_google": {
     "bf67a4bcaaba59f6": "2026-12-20T00:02:17.917900+00:00",
@@ -1158,11 +1159,75 @@
       "titulo": "Mercado de fichajes, en directo: rumores, altas y bajas de LaLiga, Premier, Serie A...",
       "medio": "AS",
       "enlace": "https://as.com/futbol/internacional/mercado-de-fichajes-en-directo-rumores-altas-y-bajas-de-laliga-premier-serie-a-f202612-d-25/",
-      "fecha": "2026-12-25T17:15:00+00:00",
+      "fecha": "2026-12-25T17:50:00+00:00",
       "competicion": "laliga",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
       "imagen": "https://img.asmedia.epimg.net/resizer/v2/3NVSSANF7BHCNJ3KWDY6R3CUU4.jpg?auth=5051b718661a0dd3d7a39f6a2575e58a7b1099f7a1aa583f9ee85620d5498e17"
+    },
+    {
+      "titulo": "Se acabó el culebrón Towns en los Knicks: cuatros años y 220 millones",
+      "medio": "MARCA",
+      "enlace": "https://www.marca.com/baloncesto/nba/2026/12/25/acabo-culebron-towns-knicks-cuatros-anos-220-millones.html",
+      "fecha": "2026-12-25T17:43:00+00:00",
+      "competicion": "nba",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/25/6b2eaadebf9eb.jpeg",
+      "resumen_propio": "Karl-Anthony Towns ha firmado una extensión de contrato de cuatro años y 220 millones de dólares con los Knicks, cerrando el culebrón que amenazaba con romper la dinámica del equipo. El pívot aceptó una oferta inferior al máximo salarial para ofrecer flexibilidad financiera a la franquicia."
+    },
+    {
+      "titulo": "El cambio de look de Vincius Junior que ya es viral en redes",
+      "medio": "AS",
+      "enlace": "https://as.com/futbol/videos/el-cambio-de-look-de-vincius-junior-que-ya-es-viral-en-redes-f202612-v/",
+      "fecha": "2026-12-25T17:39:05+00:00",
+      "competicion": "general",
+      "deporte": "futbol",
+      "tipo_contenido": "video",
+      "imagen": "https://img.asmedia.epimg.net/resizer/v2/4QMFKAUNGBBJPK567HSD7YIJEM.png?auth=5478061a2bcd7366f12856db3373533c030cd17426c1e6862424dfe8723760a7"
+    },
+    {
+      "titulo": "El mapa del mercado de pases de Boca: refuerzos cerca, renovaciones y salidas confirmadas",
+      "medio": "Olé",
+      "enlace": "https://www.ole.com.ar/boca-juniors/mapa-mercado-pases-boca-2027-refuerzos-prestamos-renovaciones-salidas_0_bQXGL75bop.html",
+      "fecha": "2026-12-25T17:32:46+00:00",
+      "competicion": "argentina",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.ole.com.ar/images/2026/12/11/GClw8b2O3_1200x630__1.jpg",
+      "resumen_propio": "Boca planifica su plantel para 2027 con la renovación de Battaglia y García, mientras se negocia la salida de jugadores como Marchesín y Ramírez, y se estudian refuerzos como Álvarez y Palacios."
+    },
+    {
+      "titulo": "Scariolo: \"Si todo estuviera perfecto, no estaría en el Hapoel\"",
+      "medio": "MARCA",
+      "enlace": "https://www.marca.com/baloncesto/euroliga/2026/12/25/scariolo-estuviera-perfecto-estaria-hapoel.html",
+      "fecha": "2026-12-25T17:25:48+00:00",
+      "competicion": "euroliga",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/25/6b2ea61949143.jpeg",
+      "resumen_propio": "Sergio Scariolo, nuevo entrenador del Hapoel de Tel Aviv, confiesa que su llegada se debe a la necesidad de mejorar el equipo y que, si todo estuviera perfecto, no estaría allí."
+    },
+    {
+      "titulo": "Más del polémico Olimpia de Oro: por qué Paredes no estuvo en la votación y se nombró a Messi, y cuándo premiarán a Faustino",
+      "medio": "Olé",
+      "enlace": "https://www.ole.com.ar/poli/olimpiadeoro-leandroparedes-robertogervasini-circulodeperiodistasdeportivos-faustinooro-torneos-lionelmessi-boca-sofiacairo-agostinahein_0_qIXiCJGjDS.html",
+      "fecha": "2026-12-25T17:22:36+00:00",
+      "competicion": "argentina",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.ole.com.ar/images/2026/12/25/1MAM6X6Fi_1200x630__1.jpg"
+    },
+    {
+      "titulo": "Atajó en el Ascenso, fue récord y le diagnosticaron \"depresión\" en 2026: \"El año me cagó a palos pero me paré de manos\"",
+      "medio": "Olé",
+      "enlace": "https://www.ole.com.ar/futbol-ascenso/matias-cano-arquero-2026-depresion-ascenso-fin-ano-posteo-mensaje_0_9KMTJ8bk9W.html",
+      "fecha": "2026-12-25T17:19:58+00:00",
+      "competicion": "argentina",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.ole.com.ar/images/2026/12/25/Tscy-CylS_1200x630__1.jpg",
+      "resumen_propio": "El arquero argentino Matías Cano confiesa que 2026 le \"cagó a palos\" y que le diagnosticaron depresión, aunque afirma haber ganado la prueba personal y profesional."
     },
     {
       "titulo": "Moncho Fernández: \"Cuando juegas contra este tipo de transatlánticos debes estar muy bien\"",
@@ -1239,16 +1304,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://imagenes2.mundodeportivo.com/files/image_1920_1080/files/fp/uploads/2026/12/03/6b11e387ad4ff.r_d.1655-866-8341.jpeg",
       "resumen_propio": "Sergio Llull, que disputa su vigésima temporada en la Euroliga, asegura que desea ser recordado como un jugador que dio el cien por cien en la cancha. El base madrileño, de 39 años, añade que vestir la camiseta blanca conlleva una responsabilidad especial más allá de los títulos."
-    },
-    {
-      "titulo": "Knicks - Spurs en directo | Última hora de NBA en vivo hoy",
-      "medio": "MARCA",
-      "enlace": "https://www.marca.com/baloncesto/nba/knicks-spurs/2026/12/25/02_0202_20261225_7415_7430-directo.html",
-      "fecha": "2026-12-25T16:45:48+00:00",
-      "competicion": "nba",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://objetos.estaticos-marca.com/assets/amp/AMP-DIRECTO-baloncesto-es.png"
     },
     {
       "titulo": "Llull y el secreto de sus mandarinas: \"Desde pequeño hacía la cuenta atrás y tiraba en el último segundo...\"",
@@ -1355,39 +1410,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://www.ole.com.ar/images/2026/12/09/MGiFliijf_1200x630__1.jpg",
       "resumen_propio": "Daniel Vila, presidente de Independiente Rivadavia, criticó el arbitraje actual y propuso que los árbitros se sorteen para aumentar la transparencia, responsabilizando a Claudio Tapia de la situación si \"temblequea\"."
-    },
-    {
-      "titulo": "Representó a la Argentina en los Juegos Olímpicos, ganó un premio Olimpia y ahora fue detenido por una causa narco junto a su…",
-      "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/informacion-general/represento-argentina-juegos-olimpicos-gano-premio-olimpia-ahora-detenido-causa-narco-junto-padre_0_YYPXVuqtC8.html",
-      "fecha": "2026-12-25T15:26:56+00:00",
-      "competicion": "argentina",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/12/25/qbs9Smgdm_1200x630__1.jpg",
-      "resumen_propio": "El ex pesista Carlos Espeleta, ganador del premio Olimpia y representante de Argentina en los Juegos Olímpicos de 2008, fue detenido junto a su padre y otros cinco imputados en una causa de narcotráfico en Córdoba."
-    },
-    {
-      "titulo": "Video: el emotivo gesto que tuvo River en Navidad con un grupo de hinchas",
-      "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/river-plate/river-navidad-gesto-hinchas-monumental-nochebuena-comida-acompana_0_Q6dtUyO1to.html",
-      "fecha": "2026-12-25T15:25:48+00:00",
-      "competicion": "argentina",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/12/25/xIh-YwQyn_1200x630__1.jpg",
-      "resumen_propio": "River Plate abrió las puertas del Monumental para recibir a socios en Navidad, quienes disfrutaron de una cena y el encuentro con dirigentes y el ídolo Beto Alonso."
-    },
-    {
-      "titulo": "Jugó la Copa Davis contra Argentina y será operado a corazón abierto con 24 años",
-      "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/tenis/jugo-copa-davis-argentina-operado-corazon-abierto-guy-den-ouden_0_vhHvu5yLfh.html",
-      "fecha": "2026-12-25T14:47:59+00:00",
-      "competicion": "tenis",
-      "deporte": "tenis",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/12/25/PSrdc1Tyw_1200x630__1.jpg",
-      "resumen_propio": "El tenista neerlandés Guy den Ouden, que participó en la Copa Davis 2025 contra Argentina, ha anunciado que se someterá a una operación a corazón abierto a los 24 años."
     },
     {
       "titulo": "\"El Atlético de Madrid se reunió con los agentes de Dodò\"",
@@ -1582,15 +1604,6 @@
       "tipo_contenido": "noticia"
     },
     {
-      "titulo": "Clásico en Dubái: Lamine y Diomande comparten primera fila en el KO a Jake Paul durante el parón",
-      "medio": "SPORT",
-      "enlace": "https://www.sport.es/es/noticias/barca/clasico-dubai-lamine-diomande-comparten-137824944",
-      "fecha": "2026-12-25T11:57:12+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia"
-    },
-    {
       "titulo": "La maldición del heredero de Carroll",
       "medio": "Diario AS",
       "enlace": "https://as.com/baloncesto/euroliga/la-maldicion-del-heredero-de-carroll-f202612-n/",
@@ -1655,16 +1668,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://img.asmedia.epimg.net/resizer/v2/LXPUV4GRTNOIDAQ4YYOATZ4ZRE.jpg?auth=556bcc0c83ab170b13721ebb0e757b1a0a6d056e0b1a43e0b6a5ef3b755036a1",
       "resumen_propio": "Lucien Agoumé, que rechazó ofertas de Arabia el verano pasado, lidera al Sevilla y su valor de mercado ha subido hasta los 22 millones. Luis García ha logrado su mejor versión con el francocamerunés."
-    },
-    {
-      "titulo": "Lamine y Fermín, a penaltis contra Bono: trae loco a ‘X’ y en Marruecos celebran",
-      "medio": "AS",
-      "enlace": "https://as.com/futbol/videos/lamine-y-fermin-a-penaltis-contra-bono-trae-loco-a-x-y-en-marruecos-celebran-f202612-v/",
-      "fecha": "2026-12-25T11:12:53+00:00",
-      "competicion": "general",
-      "deporte": "futbol",
-      "tipo_contenido": "video",
-      "imagen": "https://vdmedia.as.com/mcv/diarioas/multimedia/20261225/1253168_122228_still.0000001.jpg"
     },
     {
       "titulo": "Todo le sale al revés al Ceuta",
@@ -1859,6 +1862,17 @@
       "resumen_propio": "Mikel Oyarzabal cerró un 2026 histórico levantando la Copa del Rey con la Real y ganando el Mundial con España, además de ser padre por segunda vez."
     },
     {
+      "titulo": "Carles Planchart: “Guardiola tiene que reencontrarse con la vida para volver”",
+      "medio": "AS",
+      "enlace": "https://as.com/futbol/primera/carles-panchart-guardiola-tiene-que-reecontrarse-con-la-vida-para-volver-f202612-n/",
+      "fecha": "2026-12-25T09:05:43+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://img.asmedia.epimg.net/resizer/v2/JCRILHXPO5FNDB6ZRAV5GD2GNA.jpeg?auth=8f91ed6c12d597f088447e469d020ba910e55a75f1a8e20f7f58d26d91997aa1",
+      "resumen_propio": "El ex analista de vídeo de Guardiola asegura que el técnico necesita reencontrarse con su vida personal para volver a entrenar, según revela Carles Planchart en exclusiva para AS."
+    },
+    {
       "titulo": "Otra opción para el lateral izquierdo del Atlético, desde la Premier",
       "medio": "Mundo Deportivo",
       "enlace": "https://www.mundodeportivo.com/futbol/atletico-madrid/20261225/1004266755/opcion-lateral-izquierdo-premier.html",
@@ -1890,6 +1904,17 @@
       "tipo_contenido": "noticia",
       "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/24/6b2d5047bb7aa.jpeg",
       "resumen_propio": "Las plantillas de fútbol y baloncesto del Real Madrid celebraron una comida navideña el pasado 18 de diciembre, a la que asistieron los deportistas junto a la Junta Directiva, salvo Florentino Pérez, que sigue recuperándose de una operación. Durante el evento, los jugadores posaron con disfraces y elementos navideños que han sido publicados por el club en redes sociales."
+    },
+    {
+      "titulo": "El partido entre el Racing y el Athletic es declarado de alto riesgo",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/athletic-bilbao/20261225/1004266672/partido-racing-athletic-declarado-alto-riesgo.html",
+      "fecha": "2026-12-25T09:00:00+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2026/12/24/6b2d35649a54c.r_d.1500-999-0.jpeg",
+      "resumen_propio": "La Comisión Antiviolencia ha declarado de alto riesgo el Racing-Athletic, junto al Espanyol-Barça y el Celta-Deportivo, para la jornada que abre el 2027."
     },
     {
       "titulo": "Renovación millonaria para Karl-Anthony Towns",
@@ -2128,17 +2153,6 @@
       "resumen_propio": "El Real Madrid confirma la fractura de décima costilla de Facundo Campazzo, que se perderá el Clásico ante el Barça y podría estar apartado un mes. La lesión suma a la baja de otros jugadores como Luwawu-Cabarrot, Deck, Sarr y Garuba."
     },
     {
-      "titulo": "Campazzo estará varias semanas de baja por la fractura de una costilla",
-      "medio": "MARCA",
-      "enlace": "https://www.marca.com/baloncesto/euroliga/2026/12/24/campazzo-estara-semanas-baja-fractura-costilla.html",
-      "fecha": "2026-12-24T13:06:21+00:00",
-      "competicion": "euroliga",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/24/6b2d16440adaa.jpeg",
-      "resumen_propio": "El Real Madrid ha comunicado que Facundo Campazzo sufrirá una fractura en la décima costilla izquierda y estará de baja varias semanas, según ha informado el club."
-    },
-    {
       "titulo": "Fractura de costilla de Facu Campazzo",
       "medio": "ACB",
       "enlace": "https://acb.com/es/liga/noticias/fractura-de-costilla-de-facu-campazzo-146763",
@@ -2161,28 +2175,6 @@
       "resumen_propio": "El Real Madrid visitará al FC Barcelona en el Clásico de la jornada 14, que se disputará el domingo 27 de diciembre."
     },
     {
-      "titulo": "Sonido del Banquillo: ¡Lo mejor del 2026!",
-      "medio": "ACB",
-      "enlace": "https://acb.com/es/liga/noticias/sonido-del-banquillo-lo-mejor-del-2026-146761",
-      "fecha": "2026-12-24T11:35:15+00:00",
-      "competicion": "acb",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://acbcom-assets-prod.s3.amazonaws.com/mediacenter/966358.jpeg",
-      "resumen_propio": "El medio ACB recopila los mejores momentos del programa Sonido del Banquillo de 2026, que incluye discursos motivadores, broncas y referencias a figuras como Kobe Bryant. Además, se anuncia la visita del líder Real Madrid al Barça en la jornada 14."
-    },
-    {
-      "titulo": "Ofer Yannay, presidente del Hapoel Tel Aviv: \"Carlik Jones anota 33 puntos, se lleva todas las decisiones a su favor de los…",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/baloncesto/euroliga/20261224/1004266554/ofer-yannay-presidente-hapoel-tel-aviv-anota-33-puntos-lleva-todas-decisiones-favor-arbitros-no-calla-segundo-bebe-lloron.html",
-      "fecha": "2026-12-24T11:13:34+00:00",
-      "competicion": "euroliga",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/article_main_microformat/uploads/2026/01/07/695d9b4485fe0.jpeg",
-      "resumen_propio": "El presidente del Hapoel Tel Aviv, Ofer Yannay, calificó en redes sociales de \"bebé llorón\" al base estadounidense Carlik Jones tras su actuación con 33 puntos, a lo que el jugador respondió que no le importó el comentario porque no se dirigió a él en persona."
-    },
-    {
       "titulo": "Copa del Mundo: posiciones, resultados y camino al Mundial 2030",
       "medio": "365Scores",
       "enlace": "https://www.365scores.com/es/football/league/fifa-world-cup-5930",
@@ -2190,6 +2182,16 @@
       "competicion": "europa-league",
       "deporte": "futbol",
       "tipo_contenido": "noticia"
+    },
+    {
+      "titulo": "Arsenal - Borussia Dortmund 1-1",
+      "medio": "Flashscore.es",
+      "enlace": "https://www.flashscore.es/partido/futbol/arsenal-hA1Zm19f/dortmund-nP1i5US1/",
+      "fecha": "2026-12-24T05:30:39+00:00",
+      "competicion": "champions",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://static.flashscore.com/res/image/data/pfchdCg5-IBwhaat4-WrjrBuU2.png"
     },
     {
       "titulo": "100 Champions League Packs öffnen, welcher Spieler ziehe ich?",
