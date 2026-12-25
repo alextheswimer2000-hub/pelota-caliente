@@ -1,42 +1,40 @@
 {
-  "ultima_actualizacion": "2026-12-25T05:22:01.020139+00:00",
+  "ultima_actualizacion": "2026-12-25T06:16:38.981998+00:00",
   "total_noticias": 100,
-  "total_con_resumen_propio": 87,
-  "pendientes_de_resumen": 13,
-  "pendientes_resumibles_auto": 9,
+  "total_con_resumen_propio": 86,
+  "pendientes_de_resumen": 14,
+  "pendientes_resumibles_auto": 10,
   "diagnostico_resumenes": {
-    "actualizado": "2026-12-25T05:22:10.502348+00:00",
+    "actualizado": "2026-12-25T06:17:16.999045+00:00",
     "total": 100,
-    "con_resumen_propio": 87,
-    "pendientes_total": 13,
-    "pendientes_resumibles": 9,
+    "con_resumen_propio": 86,
+    "pendientes_total": 14,
+    "pendientes_resumibles": 10,
     "no_resumibles_auto": {
       "enlace_indirecto": 2,
       "video_o_galeria": 2
     },
     "no_resumibles_total": 4,
-    "cobertura_sobre_resumibles_pct": 90.6,
+    "cobertura_sobre_resumibles_pct": 89.6,
     "ultima_ejecucion": {
-      "fecha": "2026-12-25T05:22:10.494452+00:00",
-      "revisados": 7,
-      "generados": 0,
+      "fecha": "2026-12-25T06:17:16.989657+00:00",
+      "revisados": 13,
+      "generados": 10,
       "descartes": {
-        "http_fuente": 3,
-        "sin_texto": 2,
-        "copia_literal": 1
+        "http_fuente": 1
       },
-      "en_espera_omitidos": 6,
+      "en_espera_omitidos": 7,
       "segunda_pasada": {
-        "revisados": 1,
+        "revisados": 0,
         "generados": 0
       },
-      "aplazados_segunda_pasada": 0,
+      "aplazados_segunda_pasada": 2,
       "reintentos_espera": {
-        "revisados": 3,
+        "revisados": 0,
         "generados": 0
       },
-      "imagenes_nuevas": 0,
-      "imagenes_revisadas": 1
+      "imagenes_nuevas": 4,
+      "imagenes_revisadas": 2
     },
     "baloncesto_por_competicion": {
       "nba": {
@@ -46,9 +44,9 @@
         "enlace_indirecto": 0
       },
       "acb": {
-        "total": 9,
-        "con_resumen_propio": 9,
-        "con_imagen": 9,
+        "total": 10,
+        "con_resumen_propio": 10,
+        "con_imagen": 10,
         "enlace_indirecto": 0
       },
       "euroliga": {
@@ -66,16 +64,16 @@
     }
   },
   "diagnostico_imagenes": {
-    "actualizado": "2026-12-25T05:22:10.502428+00:00",
+    "actualizado": "2026-12-25T06:17:16.999131+00:00",
     "total": 100,
-    "con_imagen": 93,
-    "sin_imagen": 7
+    "con_imagen": 94,
+    "sin_imagen": 6
   },
-  "duplicados_descartados": 19,
+  "duplicados_descartados": 18,
   "directos_duplicados_descartados": 0,
-  "casi_identicas_descartadas": 22,
+  "casi_identicas_descartadas": 19,
   "sin_fecha_descartadas": 0,
-  "caducadas_48h_descartadas": 458,
+  "caducadas_48h_descartadas": 461,
   "fuentes": [
     {
       "medio": "Marca",
@@ -94,7 +92,7 @@
     },
     {
       "medio": "Mundo Deportivo",
-      "noticias": 30,
+      "noticias": 29,
       "estado": "Correcto"
     },
     {
@@ -129,7 +127,7 @@
     },
     {
       "medio": "Premier League · Actualidad internacional",
-      "noticias": 12,
+      "noticias": 13,
       "estado": "Correcto"
     },
     {
@@ -139,7 +137,7 @@
     },
     {
       "medio": "Serie A · Actualidad internacional",
-      "noticias": 5,
+      "noticias": 4,
       "estado": "Correcto"
     },
     {
@@ -199,8 +197,8 @@
     },
     {
       "medio": "ESPN · NBA",
-      "noticias": 0,
-      "estado": "Sin titulares en español (fuente en inglés)"
+      "noticias": 1,
+      "estado": "Correcto"
     },
     {
       "medio": "ACB · Liga Endesa",
@@ -244,7 +242,7 @@
     },
     {
       "medio": "ESPN Deportes",
-      "noticias": 18,
+      "noticias": 19,
       "estado": "Correcto"
     },
     {
@@ -274,9 +272,8 @@
     },
     {
       "medio": "Fabrizio Romano (YouTube)",
-      "noticias": 0,
-      "estado": "Error",
-      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
+      "noticias": 2,
+      "estado": "Correcto"
     },
     {
       "medio": "Jijantes / Gerard Romero (YouTube)",
@@ -287,17 +284,19 @@
   ],
   "incidencias_activas": [
     {
-      "medio": "Fabrizio Romano (YouTube)",
-      "estado": "Error",
-      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
-    },
-    {
       "medio": "Jijantes / Gerard Romero (YouTube)",
       "estado": "Error",
       "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
     }
   ],
   "historial_alertas": [
+    {
+      "fecha": "2026-12-25T06:16:38.467141+00:00",
+      "tipo": "recuperacion",
+      "medio": "Fabrizio Romano (YouTube)",
+      "estado": "Correcto",
+      "detalle": "La fuente vuelve a responder con noticias válidas."
+    },
     {
       "fecha": "2026-12-25T05:22:00.622513+00:00",
       "tipo": "incidencia",
@@ -640,28 +639,9 @@
       "medio": "Fabrizio Romano (YouTube)",
       "estado": "Correcto",
       "detalle": "La fuente vuelve a responder con noticias válidas."
-    },
-    {
-      "fecha": "2026-12-19T08:28:31.034249+00:00",
-      "tipo": "recuperacion",
-      "medio": "Jijantes / Gerard Romero (YouTube)",
-      "estado": "Correcto",
-      "detalle": "La fuente vuelve a responder con noticias válidas."
     }
   ],
   "enlaces_resueltos_google": {
-    "242a0f20955a4965": "https://as.com/baloncesto/nba/philly-esta-en-problemas-f202612-n/",
-    "7a204a7909bb778f": "https://www.marca.com/baloncesto/euroliga/2026/12/22/hora-virtus-real-madrid-horario-canal-ver-hoy-tv-partido-euroliga.html",
-    "68b2073269b5de72": "https://www.beinsports.com/es-us/football/ligue-1/articles/la-vez-que-la-ligue-1-tuvo-su-propio-boxing-day-2026-12-23",
-    "ff7075e0b289bd96": "https://www.beinsports.com/es-us/football/caf-liga-de-campeones/articles-video/pyramids-fc-vs-al-hilal-sc-resumen-y-goles-caf-champions-league-2026-12-18",
-    "e8edf4238d0c5fe6": "https://www.beinsports.com/es-us/football/sper-lig/articles/be-ikta-amenaza-el-segundo-puesto-de-trabzonspor-en-la-s%C3%BCper-lig-2026-12-17",
-    "1378f94e24a349c8": "https://www.mundodeportivo.com/futbol/bundesliga/20261217/1004264229/buena-noticia-kompany-olise.html",
-    "e49a5cceb90b03f3": "https://www.beinsports.com/es-us/football/bundesliga/articles/el-bayern-podr%C3%ADa-vender-a-lennart-karl-2026-12-16",
-    "4fa70263d355f87d": "https://www.semana.com/mejor-colombia/articulo/este-es-el-bogotano-detras-del-millonario-acuerdo-que-llevara-a-nike-de-regreso-a-la-champions-league/202633/",
-    "635ef6bdc9ba53e1": "https://www.mundodeportivo.com/baloncesto/nba/20261222/1004265870/giannis-antetokounmpo-estrella-nba-jugar-37-anos-llegar-3-000-triples-klay-thompson-locura.html",
-    "284ca3716e5d6a8c": "https://www.mundodeportivo.com/baloncesto/nba/20261222/1004265876/eric-garcia-ficha-brooklyn-nets-jordi-fernandez.html",
-    "972a05d9729e0083": "https://www.marca.com/baloncesto/euroliga/2026/12/22/hora-asvel-barcelona-horario-canal-ver-hoy-tv-partido-euroliga.html",
-    "f72cd73ebce0eea1": "https://www.mundodeportivo.com/baloncesto/nba/20261222/1004265852/nba-alucina-nino-real-madrid-mate-brutal-jokic-compania.html",
     "d18db72ed2fbf392": "https://www.marca.com/baloncesto/nba/2026/12/22/doncic-mete-39-puntos-hombre-hierro-laravia-salva-lakers-ultimo-suspiro.html",
     "cfa3fa5a3fc71e6b": "https://as.com/baloncesto/euroliga/tony-parker-cuando-quieres-hacerlo-todo-f202612-n/",
     "636aa5f6e04fa07d": "https://www.beinsports.com/es-us/football/ligue-1/as-mnaco-vs-niza-2027-01-02",
@@ -1149,7 +1129,19 @@
     "5cc033ba1026e84d": "https://www.marca.com/mx/futbol/liga-mx/opinion/2026/12/19/gilberto-mora-acertaria-bundesliga-futbol-le-anillo-dedo.html",
     "956ab86453f1bafc": "https://www.dazn.com/es-MX/news/f%C3%BAtbol/rb-leipzig-vs-borussia-dortmund-vivo-canales-streaming-horarios-bundesliga/1wehmi11s3geo1rhtqtahtp6t0",
     "55b340797899c59e": "https://m.dongqiudi.com/es/article/100100915",
-    "10078696522f1ba2": "https://www.espn.com/soccer/story/_/id/50875022/enzo-maresca-man-city-recover-form-challenge-arsenal"
+    "10078696522f1ba2": "https://www.espn.com/soccer/story/_/id/50875022/enzo-maresca-man-city-recover-form-challenge-arsenal",
+    "9a8f41807b28c215": "https://www.mundodeportivo.com/baloncesto/acb/20261225/1004266535/dain-dainja-como-gasta-edy-tavares.html",
+    "669b19c7a5a3f272": "https://as.com/baloncesto/euroliga/tavares-nunca-vi-a-nadie-meter-tantas-canastas-seguidas-como-a-carroll-f202612-n/",
+    "a152f86eccabf4b4": "https://as.com/baloncesto/euroliga/una-primera-vuelta-para-pensar-y-mucho-f202612-n/",
+    "6cd746844b29cc0f": "https://www.marca.com/baloncesto/acb/2026/12/23/liga-u-directo-i-casademont-zaragoza-obradoiro.html",
+    "ad35ac952c4dec2d": "https://as.com/baloncesto/nba/laravia-de-los-lakers-f202612-n/",
+    "24d80dc5737ed88f": "https://www.mundodeportivo.com/baloncesto/euroliga/20261222/1004265640/barca-apuros-presion-colista-europeo.html",
+    "95b92086fde7bc24": "https://www.si.com/es-us/los-5-mejores-momentos-de-diego-simeone-en-el-atletico-de-madrid",
+    "9bf3db8c22fa26d0": "https://m.dongqiudi.com/es/article/100101702",
+    "3558c43a03dcdb76": "https://forzafootball.com/es/match/venezia-juventus-1220467464/lineups",
+    "1580bd900c513d36": "https://en.as.com/resultados/futbol/champions_league_femenina/2026_2027/directo/regular_a_4_6a9e45e78190569/estadisticas/",
+    "fc4087d76e68ceb8": "https://www.sport.es/es/noticias/opinion/mourinho-barca-historia-perdedor-137810192",
+    "e81cdf9e8f496bb1": "https://www.ole.com.ar/futbol-internacional/copa-libertadores-2027-sorteo-boca-river-rosario-central-fase-grupos-argentinos-juniors-belgrano-platense-independiente-rivadavia_0_P8iDGNUEuA.html"
   },
   "intentos_resolucion_google": {
     "bf67a4bcaaba59f6": "2026-12-20T00:02:17.917900+00:00",
@@ -1167,6 +1159,145 @@
     "f0437862735b0e78": "2026-12-24T02:30:48.624546+00:00"
   },
   "noticias": [
+    {
+      "titulo": "Guía del Boxing Day más duro para Manchester",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/premier-league/20261225/1004266686/guia-boxing-day-duro-manchester.html",
+      "fecha": "2026-12-25T06:00:00+00:00",
+      "competicion": "deportes",
+      "deporte": "boxeo",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2026/12/24/6b2d43db431f7.r_d.738-455-0.png",
+      "resumen_propio": "El Manchester United, colista de la Premier, y el Manchester City, pendiente de la resolución de su recurso contra cargos financieros, afrontan una Navidad muy complicada en el fútbol inglés."
+    },
+    {
+      "titulo": "Raphinha: compromiso de capitán y resiliencia para triunfar en el Barça",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261225/1004266685/raphinha-compromiso-capitan-resiliencia-triunfar-barca.html",
+      "fecha": "2026-12-25T06:00:00+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/24/6b2d3bb8a51c0.jpeg"
+    },
+    {
+      "titulo": "Raphinha desvela el jugador que más le ha sorprendido y reparte elogios para otros",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261225/1004266681/raphinha-desvela-jugador-le-sorprendido-reparte-elogios-otros.html",
+      "fecha": "2026-12-25T06:00:00+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/24/6b2d3c4b92b66.jpeg",
+      "resumen_propio": "El brasileño Raphinha destaca a Fermín López como el compañero que más le sorprende esta temporada, al que califica de futbolista con confianza capaz de todo."
+    },
+    {
+      "titulo": "Newcastle, alegre ‘Cold Moon’",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/premier-league/20261225/1004266660/newcastle-alegre-cold-moon.html",
+      "fecha": "2026-12-25T06:00:00+00:00",
+      "competicion": "premier",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/24/6b2d2f92d4a46.jpeg",
+      "resumen_propio": "El Newcastle celebra la 'Cold Moon' coincidiendo con la victoria de su equipo y el optimismo por el nuevo estadio, mientras el técnico alemán Matthias Jaissle busca consolidar el proyecto tras la etapa de Eddie Howe."
+    },
+    {
+      "titulo": "Los brazos de Flick en el campo",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261225/1004266641/brazos-flick-campo.html",
+      "fecha": "2026-12-25T06:00:00+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/author_twitter_meta/uploads/2022/02/11/62069e422ac1a.jpeg",
+      "resumen_propio": "Flick designó a Raphinha como capitán por encima de las votaciones y el brasileño lidera la intensidad del equipo, mientras que Rodri ejecuta la idea táctica del entrenador."
+    },
+    {
+      "titulo": "Toni Martínez, de récord: el gran secreto del despegue del Alavés",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/alaves/20261225/1004266612/toni-martinez-gran-secreto-despegue-alaves.html",
+      "fecha": "2026-12-25T06:00:00+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/20/6b2829c9dbffe.jpeg",
+      "resumen_propio": "El delantero Toni Martínez ha marcado 18 goles en 2026, batiendo el récord de máximo anotador liguero de la historia del Alavés. Su racha de seis tantos en cuatro partidos ha sido clave para que el equipo vitoriano termine el año en novena posición."
+    },
+    {
+      "titulo": "La filosofía del Barça, líder en cuatro de las cinco grandes Ligas",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261225/1004266548/filosofia-barca-lider-cuatro-cinco-grandes-ligas.html",
+      "fecha": "2026-12-25T06:00:00+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/24/6b2d1faee5153.png"
+    },
+    {
+      "titulo": "Tres auténticos regalos para el Espanyol",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/rcd-espanyol/20261225/1004266456/tres-autenticos-regalos-espanyol.html",
+      "fecha": "2026-12-25T06:00:00+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/21/6b298b1bc4fae.jpeg",
+      "resumen_propio": "El RCD Espanyol celebra un 2026 fantástico para Roberto Fernández, Ángel Fortuño y Javi Hernández, quienes han consolidado su presencia en el primer equipo y cosechado éxitos individuales como la llamada de la selección absoluta del primero y la mejor asistencia de LaLiga del segundo."
+    },
+    {
+      "titulo": "Mourinho contra el Barça: la historia de un perdedor",
+      "medio": "SPORT",
+      "enlace": "https://www.sport.es/es/noticias/opinion/mourinho-barca-historia-perdedor-137810192",
+      "fecha": "2026-12-25T05:30:55+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia"
+    },
+    {
+      "titulo": "¿Dain Dainja ya sabe cómo las gasta Edy Tavares?",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/baloncesto/acb/20261225/1004266535/dain-dainja-como-gasta-edy-tavares.html",
+      "fecha": "2026-12-25T05:15:00+00:00",
+      "competicion": "acb",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/author_twitter_meta/uploads/1970/01/01/60d5be5b0bf19.png",
+      "resumen_propio": "El nuevo fichaje del Barça, Dain Dainja, sorprendió con su rendimiento tras su llegada desde la competición americana. Sekulic confía en él para afrontar el duelo en el Palau ante el Real Madrid y su pívot, Edy Tavares."
+    },
+    {
+      "titulo": "Los emocionantes dos últimos goles de Rojo",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/barca-goles/20261225/1004266425/emocionantes-dos-ultimos-goles-rojo.html",
+      "fecha": "2026-12-25T05:15:00+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/23/6b2c01116d5c7.jpeg",
+      "resumen_propio": "El delantero Juan Carlos Rojo marcó sus dos últimos goles con el Barça el 10 de diciembre de 1986 en la Copa de la UEFA, tras reaparecer tras una lesión."
+    },
+    {
+      "titulo": "Raphinha, camino de batir varios récords históricos con su ritmo goleador",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261225/1004266620/raphinha-camino-batir-records-historicos-ritmo-goleador.html",
+      "fecha": "2026-12-25T05:10:00+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/24/6b2d35e5c4dd1.jpeg",
+      "resumen_propio": "Raphinha, líder de la Bota de Oro con 24 goles en 18 jornadas, podría superar los 30 de Romario y los 34 de Ronaldo en la Liga, y amenaza con los 50 de Messi si mantiene su ritmo."
+    },
+    {
+      "titulo": "Capeando la tormenta",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261225/1004266419/capeando-tormenta.html",
+      "fecha": "2026-12-25T05:05:00+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/author_twitter_meta/uploads/2021/08/20/611fd0e0109fb.jpeg",
+      "resumen_propio": "Joan Laporta no ha aclarado los retrasos en el Nou Camp, mientras el club prioriza asientos VIP sobre la comodidad de los socios. El presidente evita informar sobre la ubicación de los abonados tras la venta de sus localidades históricas."
+    },
     {
       "titulo": "Cuando te respetas",
       "medio": "Mundo Deportivo",
@@ -1221,7 +1352,7 @@
       "tipo_contenido": "noticia"
     },
     {
-      "titulo": "Raphinha felicita las fiestas de Navidad a los lectores de Mundo Deportivo",
+      "titulo": "FOTOS EXCLUSIVAS : Raphinha felicita la Navidad a los lectores de Mundo Deportivo",
       "medio": "Mundo Deportivo",
       "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261225/1004266549/raphinha-felicita-fiestas-navidad-lectores-mundo-deportivo.html",
       "fecha": "2026-12-24T23:30:00+00:00",
@@ -1354,11 +1485,13 @@
     {
       "titulo": "Cuándo y dónde es el sorteo de la Copa Libertadores 2027 :: Olé - ole.com.ar",
       "medio": "Olé",
-      "enlace": "https://news.google.com/rss/articles/CBMimwJBVV95cUxQZWQyS1UyaThDTVVYeXJUV1ZYUHNhNWd4RVNhN0lib0xPbUstQURlSTM3d084d1RFWTVjZmpmYWZsNDVjYkRPVG9obmI0N3Y4YU1JUnF5RjZRS0RLVjJNYktOUEE2ZnBNdXlsZkZrVlR3V0dtZFJzRFJIZWlMeVBiS0h3RWtEVDRBTXpsaDAta1dVLXNBcXdGNzVyV2xUa2p0WFdoT29aUWJSdHFDYVhWT1F2UkozLUlMdS0tMnBqZUMzMU5nbWF5UXhORkxjbjNNVHFBMmN2Q1ZrMS1TXzVrSlpheXBVeGJoZWplemdoS09Vc21LRXFyeUJxTHY1YXh1LXJ5S0MyZW5VLW9yTlBER2dBT3pWeGMzcFdj?oc=5",
+      "enlace": "https://www.ole.com.ar/futbol-internacional/copa-libertadores-2027-sorteo-boca-river-rosario-central-fase-grupos-argentinos-juniors-belgrano-platense-independiente-rivadavia_0_P8iDGNUEuA.html",
       "fecha": "2026-12-24T19:58:09+00:00",
-      "competicion": "internacional",
+      "competicion": "argentina",
       "deporte": "futbol",
-      "tipo_contenido": "enlace_indirecto"
+      "tipo_contenido": "noticia",
+      "resumen_propio": "El sorteo de la Copa Libertadores 2027 se celebrará el 17 de marzo en Luque, Paraguay, una vez finalizadas las fases preliminares. Millonario y Boca, que se enfrentarán en la final de la Copa Argentina, se sitúan en el Bombo 1, mientras que River y Central se sitúan en el segundo y tercero respectivamente.",
+      "imagen": "https://www.ole.com.ar/images/2026/03/19/COrb0tFLV_2000x1500__1.jpg"
     },
     {
       "titulo": "Ariel Holan saca pecho por sus partidos ante Palmeiras: \"La diferencia fue un gol\"",
@@ -1468,6 +1601,15 @@
       "resumen_propio": "La ACB y sus clubes desean unas felices fiestas y un próspero año 2027. Florentino Pérez augura salud, trabajo y felicidad para el 2027."
     },
     {
+      "titulo": "Imanol Alguacil frena a la Hormiga González: suplente tres días después de su doblete",
+      "medio": "SPORT",
+      "enlace": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOVER4WWxzTVNOZDRHU0I4TkxhQ01LT2ktUnVsMk9MYWZjbmF6MVJ1VmNxNEk2dU5GVnV0MnRxZlg3MGU1UVEzVE80Mm52T3J3cE9UR3FHYjJJWTlBR2hqQXV1NWd1bkVDdnpHNk1UNjBZcjRVQmhpQ1NXeXRMV3pPSGpDZ0JjemRoU2pEbGtyT0ZnNTMxRnBjS2s5cFhCTHc0eGloVNIBpAFBVV95cUxNSXA4UFJUSjdTRU9kM2V6UjBGbm1PTkFleFRuWkhiLVdETmo0WDAxSm5qWE1mci1QWkFMWXliSWktRjI5VnEzWVR6bTM5cDVnelAzVVhnd0gxQWk5SkpWOVplUWxhbUJZZFpVYTZOc0tmdzNXMmF6ZndFdFFfQU5VaHRXOW94TmVyRWVnSHdUeXpKVndDSkxIdHdBTk51a2IzUDVidg?oc=5",
+      "fecha": "2026-12-24T18:04:54+00:00",
+      "competicion": "general",
+      "deporte": "futbol",
+      "tipo_contenido": "enlace_indirecto"
+    },
+    {
       "titulo": "El Al Nassr responde al Real Madrid por Cristiano Ronaldo",
       "medio": "Mundo Deportivo",
       "enlace": "https://www.mundodeportivo.com/futbol/real-madrid/20261224/1004266675/nassr-responde-real-madrid-cristiano-ronaldo.html",
@@ -1499,28 +1641,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/08/10/6a7979d83609c.jpeg",
       "resumen_propio": "Jorge Vilda ha anunciado su salida de la selección marroquí tras tres años, agradeciendo a la Federación y destacando la clasificación del equipo para el Mundial como logro principal."
-    },
-    {
-      "titulo": "Oblak, candidato a uno de los galardones del mes de diciembre en LaLiga",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/atletico-madrid/20261224/1004266718/oblak-candidato-galardones-mes-diciembre-laliga.html",
-      "fecha": "2026-12-24T17:31:10+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2026/10/21/6ad921ef85c5e.r_d.770-727-0.jpeg",
-      "resumen_propio": "El portero del Atlético, Jan Oblak, se ha convertido en candidato al galardón de la mejor parada de diciembre de LaLiga gracias a una intervención decisiva en el triunfo por 0-2 en Balaídos, según la patronal."
-    },
-    {
-      "titulo": "Salomón Rondón, la explosión del fútbol mexicano en 2026",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/20261224/1004266711/salomon-rondon-explosion-futbol-mexicano-2026.html",
-      "fecha": "2026-12-24T17:02:45+00:00",
-      "competicion": "general",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/24/6b2d4f20d42ac.jpeg",
-      "resumen_propio": "El venezolano Salomón Rondón, de 37 años, ha sido la gran figura del fútbol mexicano en 2026 al marcar 23 goles con el Pachuca, título de goleador en el Apertura. El máximo anotador de Venezuela, que ya cumplió 20 años como profesional, confiesa que sigue con ilusión y ganas de seguir compitiendo."
     },
     {
       "titulo": "Leandro Bolmaro, ex del Barça: \"Fue un momento aterrador, pero afortunadamente estoy bien\"",
@@ -1577,17 +1697,6 @@
       "resumen_propio": "El Heliodoro registró en 2026 la cifra más baja de los últimos cuatro años, con 298.444 espectadores, una media de 14.211 por partido."
     },
     {
-      "titulo": "Simeone, un aniversario espectacular y un debate sobre la mesa",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/atletico-madrid/20261224/1004266689/simeone-aniversario-espectacular-debate-sobre-mesa.html",
-      "fecha": "2026-12-24T16:03:41+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/09/6b19c73041e37.jpeg",
-      "resumen_propio": "Diego Simeone cumple 15 años al frente del Atlético con el récord de victorias en LaLiga, pero su futuro en el club se debate tras la falta de renovación y la sequía de títulos."
-    },
-    {
       "titulo": "Carlos Sainz y la entrada de Rafa Nadal en la Junta Directiva del Real Madrid: \"Va a ayudar a que el Real Madrid sea mejor cada…",
       "medio": "Mundo Deportivo",
       "enlace": "https://www.mundodeportivo.com/futbol/real-madrid/20261224/1004266662/carlos-sainz-entrada-rafa-nadal-junta-directiva-real-madrid-ayudar-real-madrid-sea-mejor-dia.html",
@@ -1597,28 +1706,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2026/12/18/6b25851a18c08.r_d.1423-881-0.jpeg",
       "resumen_propio": "El piloto confiesa que la incorporación de Nadal mejorará al club y asegura que estaría encantado de ayudar a la entidad."
-    },
-    {
-      "titulo": "Cucurella, Navidad en Dubai",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/real-madrid/20261224/1004266657/cucurella-navidad-dubai.html",
-      "fecha": "2026-12-24T16:00:00+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/24/6b2d2b1fbcedc.jpeg",
-      "resumen_propio": "El lateral del Real Madrid, Marc Cucurella, disfruta de sus vacaciones navideñas en Dubai con su pareja, donde ha compartido imágenes en Instagram luciendo estilismo local y practicando golf."
-    },
-    {
-      "titulo": "Joao Cancelo hace barrio en Setúbal con la primera edición de un torneo para niños",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261224/1004266682/joao-cancelo.html",
-      "fecha": "2026-12-24T15:44:01+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/24/6b2d3d88efb8a.jpeg",
-      "resumen_propio": "El futbolista Joao Cancelo organizó en Setúbal el primer 'Torneo Joao Cancelo' para niños, un evento impulsado por él y un grupo de jóvenes emprendedores que reunió a cuatro clubes locales."
     },
     {
       "titulo": "Mbappé va a por Cristiano",
@@ -1698,28 +1785,6 @@
       "resumen_propio": "La RFEF y clubes como el Racing Louisville, el Chelsea y el São Paulo impulsan políticas de preservación de fertilidad y apoyo a la maternidad para que las futbolistas no tengan que elegir entre ser madres y profesionales."
     },
     {
-      "titulo": "\"Vinicius puede llevar al Arsenal al siguiente nivel, ganar la Champions\"",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/real-madrid/20261224/1004266654/vinicius-llevar-arsenal-siguiente-nivel-ganar-champions.html",
-      "fecha": "2026-12-24T15:00:00+00:00",
-      "competicion": "premier",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2025/04/02/67ed17c730bcf.r_d.619-293-0.jpeg",
-      "resumen_propio": "Paul Merson, exjugador del Arsenal, asegura que el fichaje de Vinicius podría llevar al equipo londinense al siguiente nivel y a la Champions League."
-    },
-    {
-      "titulo": "Un equipo de la Premier League llega al Boxing Day sin entrenador",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/premier-league/20261224/1004266658/ipswich.html",
-      "fecha": "2026-12-24T14:50:02+00:00",
-      "competicion": "deportes",
-      "deporte": "boxeo",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2026/04/29/69f264ebcca7e.r_d.1319-528-0.jpeg",
-      "resumen_propio": "El Ipswich Town sigue sin entrenador tras que Anthony Barry desestimara la oferta y siga como asistente de Tuchel en la selección inglesa. Sone Aluko asumirá el cargo de manera interina para el partido del Boxing Day."
-    },
-    {
       "titulo": "El regalo navideño que recibió cada jugador del Madrid: lo de Mbappé es tremendo",
       "medio": "AS",
       "enlace": "https://as.com/futbol/videos/el-regalo-navideno-que-recibio-cada-jugador-del-madrid-lo-de-mbappe-es-tremendo-f202612-v/",
@@ -1728,17 +1793,6 @@
       "deporte": "futbol",
       "tipo_contenido": "video",
       "imagen": "https://vdmedia.as.com/mcv/diarioas/multimedia/20261224/1253040_140641_still.0000001.jpg"
-    },
-    {
-      "titulo": "El histórico Cosmos, ex equipo de Pelé, Beckenbauer y Raúl, se hunde otra vez",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/internacional/major-league-soccer/20261224/1004266651/cosmos.html",
-      "fecha": "2026-12-24T14:14:40+00:00",
-      "competicion": "internacional",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/24/6b2d2817cbcb3.jpeg",
-      "resumen_propio": "El histórico New York Cosmos, que resurgió en 2026, anuncia su retirada de la USL League One por problemas económicos, tras una temporada en la que los jugadores llevaban seis semanas sin cobrar."
     },
     {
       "titulo": "Así fue la muerte de Maradona: homicidio simple",
@@ -1761,50 +1815,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://img.asmedia.epimg.net/resizer/v2/WWEJH7GI45LCLKTAUZLCZCTGC4.jpg?auth=5cd56f4b17dd7dd71911a3944f4193778c3a1511e7f3d81a84c19007d3c6f7c6",
       "resumen_propio": "El capitán Francesco Totti asegura que la Roma no ayudó a Luis Enrique en su etapa, al exigirle resultados inmediatos en una ciudad complicada."
-    },
-    {
-      "titulo": "El idioma que se le resiste a Mbappé en un reto viral",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/real-madrid/20261224/1004266615/idioma-le-resiste-mbappe-reto-viral.html",
-      "fecha": "2026-12-24T14:00:00+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/20/6b2845ed43aff.jpeg",
-      "resumen_propio": "El Real Madrid sometió a Mbappé al reto de los idiomas en redes sociales, donde falló al intentar decir 'gracias' en polaco."
-    },
-    {
-      "titulo": "La selección femenina celebra la Navidad con la mirada puesta en el Mundial de Brasil",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/femenino/seleccion-espanola/20261224/1004266647/seleccion-femenina-celebra-navidad-mirada-puesta-mundial-brasil.html",
-      "fecha": "2026-12-24T13:53:50+00:00",
-      "competicion": "femenino",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/24/6b2d23c38ba2a.jpeg",
-      "resumen_propio": "La selección española femenina ha celebrado la Navidad con una sesión fotográfica festiva, a seis meses de defender su título en Brasil. El equipo ya conoce a sus rivales del Grupo C y se estrena el 26 de junio ante Australia."
-    },
-    {
-      "titulo": "Pesadilla antes de Navidad para el Espanyol: Roberto, acechado por la Premier League",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/rcd-espanyol/20261224/1004266642/pesadilla-navidad-espanyol-roberto-fernandez-acechado-premier-league.html",
-      "fecha": "2026-12-24T13:51:46+00:00",
-      "competicion": "premier",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/24/6b2d2184d5424.jpeg",
-      "resumen_propio": "El máximo goleador del Espanyol, Roberto Fernández, es objetivo de dos clubes ingleses de la Premier League que podrían presentar ofertas formales en el mercado de invierno, según advierte el experto Matteo Moretto."
-    },
-    {
-      "titulo": "Marruecos hace oficial la salida de Jorge Vilda al frente del femenino",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/femenino/20261224/1004266644/marruecos-oficial-salida-jorge-vilda-frente-femenino.html",
-      "fecha": "2026-12-24T13:48:23+00:00",
-      "competicion": "femenino",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/10/08/6ac72e17eeaaf.jpeg",
-      "resumen_propio": "La Federación Real Marroquí del Fútbol ha hecho oficial el cese de Jorge Vilda, que dirigía al equipo desde 2023, tras sustituirlo en octubre por el francés Eric Blahic. La federación ha agradecido su labor y ha recordado que Marruecos se clasificó para el Mundial de Brasil 2027."
     },
     {
       "titulo": "Las Palmas, entre la represalia y la billetera",
@@ -2014,15 +2024,6 @@
       "resumen_propio": "El Barça y el Real Madrid se enfrentarán el domingo 27 de diciembre en el 306º Clásico, con el conjunto azulgrana buscando recuperar tras romper su peor racha en la Euroliga y el madridista intentando cerrar la jornada 14."
     },
     {
-      "titulo": "Diego Forlán compara su vida en España con Japón e Inglaterra: \"De Japón me traería casi todo, sobre todo la seguridad, cómo…",
-      "medio": "SPORT",
-      "enlace": "https://www.sport.es/es/noticias/futbol-internacional/diego-forlan-compara-vida-espana-137811169",
-      "fecha": "2026-12-24T11:32:23+00:00",
-      "competicion": "internacional",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia"
-    },
-    {
       "titulo": "Los Consejos de Luisheel para la Jornada 14",
       "medio": "ACB",
       "enlace": "https://acb.com/es/liga/noticias/los-consejos-de-luisheel-para-la-jornada-14-146759",
@@ -2054,15 +2055,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://acbcom-assets-prod.s3.amazonaws.com/mediacenter/966350.jpeg",
       "resumen_propio": "El Real Madrid visitará al Barça en la jornada 14 del domingo 27 de diciembre, que se podrá ver en abierto."
-    },
-    {
-      "titulo": "La carpeta de Ibrahima Dione coge fuerza: el Barça ya negocia por uno de los delanteros africanos más prometedores",
-      "medio": "SPORT",
-      "enlace": "https://www.sport.es/es/noticias/barca/carpeta-ibrahima-dione-coge-fuerza-137808123",
-      "fecha": "2026-12-24T10:46:24+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia"
     },
     {
       "titulo": "La Liga Endesa, presente en el Pro Basketball Manager 2027",
