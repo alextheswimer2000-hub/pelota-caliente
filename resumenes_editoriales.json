@@ -6862,7 +6862,7 @@
     }
   ],
   "progreso_revision": {
-    "ultima_url_revisada": "https://as.com/futbol/segunda/victor-jr-un-acierto-del-verano-f202612-n/",
+    "ultima_url_revisada": "https://www.ole.com.ar/futbol-primera/mrecado-pases-navidad-2027-torneo-apertura_0_aKwViIr5tg.html",
     "fallos": {
       "https://as.com/futbol/segunda/victor-jr-un-acierto-del-verano-f202612-n/": {
         "intentos": 4,
@@ -6893,8 +6893,8 @@
         "detalle": "HTTP 403"
       },
       "https://www.ole.com.ar/futbol-primera/mrecado-pases-navidad-2027-torneo-apertura_0_aKwViIr5tg.html": {
-        "intentos": 1,
-        "ultimo": "2026-12-24T21:05:23.519498+00:00",
+        "intentos": 2,
+        "ultimo": "2026-12-25T00:19:37.769943+00:00",
         "motivo": "no_publicable",
         "via": 5
       },
@@ -6912,21 +6912,29 @@
         "detalle": "HTTP 403"
       },
       "https://www.365scores.com/es/football/league/fifa-world-cup-5930": {
-        "intentos": 1,
-        "ultimo": "2026-12-24T23:05:00.958469+00:00",
+        "intentos": 2,
+        "ultimo": "2026-12-25T00:19:36.918546+00:00",
         "motivo": "sin_texto",
         "via": 5
+      },
+      "https://as.com/baloncesto/nba/pesadilla-antes-de-navidad-f202612-n/": {
+        "intentos": 1,
+        "ultimo": "2026-12-25T00:19:36.492740+00:00",
+        "motivo": "http_fuente",
+        "via": 5,
+        "detalle": "HTTP 403"
       }
     },
     "ultima_ejecucion": {
-      "fecha": "2026-12-24T23:45:29.609287+00:00",
-      "revisados": 8,
-      "generados": 2,
+      "fecha": "2026-12-25T00:19:38.156223+00:00",
+      "revisados": 4,
+      "generados": 0,
       "descartes": {
-        "http_fuente": 4,
-        "copia_literal": 1
+        "http_fuente": 1,
+        "sin_texto": 1,
+        "no_publicable": 1
       },
-      "en_espera_omitidos": 4,
+      "en_espera_omitidos": 7,
       "segunda_pasada": {
         "revisados": 1,
         "generados": 0
@@ -6936,8 +6944,8 @@
         "revisados": 1,
         "generados": 0
       },
-      "imagenes_nuevas": 1,
-      "imagenes_revisadas": 0
+      "imagenes_nuevas": 0,
+      "imagenes_revisadas": 1
     },
     "fallos_imagen": {
       "https://www.sport.es/es/noticias/futbol-internacional/diego-forlan-compara-vida-espana-137811169": {
@@ -6958,6 +6966,11 @@
       "https://www.365scores.com/es/football/league/fifa-world-cup-5930": {
         "intentos": 1,
         "ultimo": "2026-12-24T23:05:01.639570+00:00",
+        "via": 5
+      },
+      "https://as.com/baloncesto/nba/pesadilla-antes-de-navidad-f202612-n/": {
+        "intentos": 1,
+        "ultimo": "2026-12-25T00:19:38.156158+00:00",
         "via": 5
       }
     }
