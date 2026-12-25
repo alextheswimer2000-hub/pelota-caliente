@@ -1,11 +1,11 @@
 {
-  "ultima_actualizacion": "2026-12-25T03:17:56.217964+00:00",
+  "ultima_actualizacion": "2026-12-25T04:21:56.412644+00:00",
   "total_noticias": 100,
   "total_con_resumen_propio": 87,
   "pendientes_de_resumen": 13,
   "pendientes_resumibles_auto": 9,
   "diagnostico_resumenes": {
-    "actualizado": "2026-12-25T03:18:08.918774+00:00",
+    "actualizado": "2026-12-25T04:22:15.957746+00:00",
     "total": 100,
     "con_resumen_propio": 87,
     "pendientes_total": 13,
@@ -17,31 +17,33 @@
     "no_resumibles_total": 4,
     "cobertura_sobre_resumibles_pct": 90.6,
     "ultima_ejecucion": {
-      "fecha": "2026-12-25T03:18:08.909274+00:00",
-      "revisados": 6,
-      "generados": 1,
+      "fecha": "2026-12-25T04:22:15.948211+00:00",
+      "revisados": 12,
+      "generados": 4,
       "descartes": {
+        "http_fuente": 2,
         "sin_texto": 2,
+        "no_publicable": 1,
         "copia_literal": 1
       },
-      "en_espera_omitidos": 9,
+      "en_espera_omitidos": 6,
       "segunda_pasada": {
         "revisados": 2,
-        "generados": 1
+        "generados": 0
       },
       "aplazados_segunda_pasada": 0,
       "reintentos_espera": {
         "revisados": 3,
         "generados": 0
       },
-      "imagenes_nuevas": 1,
+      "imagenes_nuevas": 2,
       "imagenes_revisadas": 0
     },
     "baloncesto_por_competicion": {
       "nba": {
-        "total": 6,
-        "con_resumen_propio": 6,
-        "con_imagen": 6,
+        "total": 7,
+        "con_resumen_propio": 7,
+        "con_imagen": 7,
         "enlace_indirecto": 0
       },
       "acb": {
@@ -65,16 +67,16 @@
     }
   },
   "diagnostico_imagenes": {
-    "actualizado": "2026-12-25T03:18:08.918855+00:00",
+    "actualizado": "2026-12-25T04:22:15.957824+00:00",
     "total": 100,
     "con_imagen": 93,
     "sin_imagen": 7
   },
-  "duplicados_descartados": 19,
+  "duplicados_descartados": 18,
   "directos_duplicados_descartados": 0,
-  "casi_identicas_descartadas": 28,
+  "casi_identicas_descartadas": 25,
   "sin_fecha_descartadas": 0,
-  "caducadas_48h_descartadas": 453,
+  "caducadas_48h_descartadas": 462,
   "fuentes": [
     {
       "medio": "Marca",
@@ -88,7 +90,7 @@
     },
     {
       "medio": "SPORT · Actualidad",
-      "noticias": 29,
+      "noticias": 30,
       "estado": "Correcto"
     },
     {
@@ -128,12 +130,12 @@
     },
     {
       "medio": "Premier League · Actualidad internacional",
-      "noticias": 11,
+      "noticias": 12,
       "estado": "Correcto"
     },
     {
       "medio": "LaLiga · Actualidad internacional",
-      "noticias": 28,
+      "noticias": 29,
       "estado": "Correcto"
     },
     {
@@ -143,7 +145,7 @@
     },
     {
       "medio": "Bundesliga · Actualidad internacional",
-      "noticias": 12,
+      "noticias": 11,
       "estado": "Correcto"
     },
     {
@@ -279,9 +281,8 @@
     },
     {
       "medio": "Jijantes / Gerard Romero (YouTube)",
-      "noticias": 0,
-      "estado": "Error",
-      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
+      "noticias": 15,
+      "estado": "Correcto"
     }
   ],
   "incidencias_activas": [
@@ -289,14 +290,16 @@
       "medio": "Fabrizio Romano (YouTube)",
       "estado": "Error",
       "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
-    },
-    {
-      "medio": "Jijantes / Gerard Romero (YouTube)",
-      "estado": "Error",
-      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
     }
   ],
   "historial_alertas": [
+    {
+      "fecha": "2026-12-25T04:21:55.846222+00:00",
+      "tipo": "recuperacion",
+      "medio": "Jijantes / Gerard Romero (YouTube)",
+      "estado": "Correcto",
+      "detalle": "La fuente vuelve a responder con noticias válidas."
+    },
     {
       "fecha": "2026-12-25T03:17:55.685197+00:00",
       "tipo": "incidencia",
@@ -639,28 +642,9 @@
       "medio": "Fabrizio Romano (YouTube)",
       "estado": "Error",
       "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
-    },
-    {
-      "fecha": "2026-12-19T05:42:53.945194+00:00",
-      "tipo": "incidencia",
-      "medio": "Jijantes / Gerard Romero (YouTube)",
-      "estado": "Error",
-      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
     }
   ],
   "enlaces_resueltos_google": {
-    "30a4b9a725cef1a9": "https://www.marca.com/baloncesto/nba/2026/12/22/ncaa-pone-limites-fichajes-extranjeros-frena-fuga-talento-baloncesto-espanol.html",
-    "6709b661c1573871": "https://www.marca.com/baloncesto/nba/2026/12/22/nike-rompe-contrato-vitalicio-kevin-durant-sorprendido-entristecido.html",
-    "c33909e7b700c2a9": "https://www.flashscore.es/noticias/futbol-europa-league-el-marsella-jugara-sin-publico-en-el-velodrome-toda-la-temporada-en-europa/hjR1D4Np/",
-    "3b0bd5565d0d7628": "https://m.dongqiudi.com/es/news/504166",
-    "4e46f0c766850890": "https://www.eurosport.es/futbol/bundesliga/2026-2027/b-leverkusen-e-frankfurt_mtc21893559/live-lineup.shtml",
-    "5cc033ba1026e84d": "https://www.marca.com/mx/futbol/liga-mx/opinion/2026/12/19/gilberto-mora-acertaria-bundesliga-futbol-le-anillo-dedo.html",
-    "dcacb2d22f3e7815": "https://www.dazn.com/es-ES/news/futbol/rb-leipzig-vs-borussia-dortmund-bundesliga-2026-2027-horario-donde-ver-hoy-tv-online-partido-liga-alemana-espana-dazn/19ab3en5jz5z1swuqkzfyuxd6",
-    "956ab86453f1bafc": "https://www.dazn.com/es-MX/news/f%C3%BAtbol/rb-leipzig-vs-borussia-dortmund-vivo-canales-streaming-horarios-bundesliga/1wehmi11s3geo1rhtqtahtp6t0",
-    "0aca4f94a1d390cc": "https://as.com/baloncesto/euroliga/zalgiris-kaunas-valencia-en-directo-euroliga-de-baloncesto-2026-en-vivo-hoy-f202612-n/",
-    "e5dfbbd180a0f8a3": "https://www.marca.com/baloncesto/euroliga/zalgiris-kaunas-valencia-basket/2026/12/23/02_0203_20261223_6397_6206-directo.html",
-    "d705a5535ea54b39": "https://www.marca.com/baloncesto/acb/2026/12/23/liga-u-directo-i-casademont-zaragoza-obradoiro.html",
-    "e969ec17bf300123": "https://www.mundodeportivo.com/baloncesto/nba/20261222/1004265848/polemica-kevin-durant-nike-rompe-contrato-vitalicio-estrella-corazon-roto.html",
     "ad35ac952c4dec2d": "https://as.com/baloncesto/nba/laravia-de-los-lakers-f202612-n/",
     "24d80dc5737ed88f": "https://www.mundodeportivo.com/baloncesto/euroliga/20261222/1004265640/barca-apuros-presion-colista-europeo.html",
     "95b92086fde7bc24": "https://www.si.com/es-us/los-5-mejores-momentos-de-diego-simeone-en-el-atletico-de-madrid",
@@ -1148,7 +1132,19 @@
     "2ec06c7dc962099f": "https://fcbayern.com/es/noticias/matchreports/2026/12/cronica-fc-bayern-werder-bremen-jornada-14-bundesliga-2026-27",
     "bab3e02ef6ccc1b4": "https://fcbayern.com/es/matches/profis/bundesliga/2026-2027/fc-bayern-muenchen-sv-werder-bremen-19-12-2026/statistics",
     "a73c620008449327": "https://m.dongqiudi.com/es/news/492167",
-    "1ff5c727cb690d7e": "https://espndeportes.espn.com/boxeo/nota/_/id/17674776/jake-paul-nocaut-cedric-doumbe-dubai"
+    "1ff5c727cb690d7e": "https://espndeportes.espn.com/boxeo/nota/_/id/17674776/jake-paul-nocaut-cedric-doumbe-dubai",
+    "f46a734631069461": "https://www.marca.com/baloncesto/nba/2026/12/24/todas-acciones-mejor-partido-aday-mara-nba-video.html",
+    "90d50eedb392037b": "https://acb.com/es/liga/noticias/foro-acb-veinticinco-anos-de-cinema-paradiso-146751",
+    "8a2393a6dd157300": "https://www.mundodeportivo.com/baloncesto/euroliga/20261223/1004266409/europa-pendiente-decision-real-madrid-sobre-fichaje-apuntaba-estrella.html",
+    "1c655f71485fcfb9": "https://espndeportes.espn.com/basquetbol/nba/cronica/_/juegoId/401910171",
+    "2b8fc15448522e78": "https://as.com/baloncesto/nba/aday-mara-vuelve-al-redil-f202612-n/",
+    "2f4a9da6be000ff8": "https://www.mundodeportivo.com/baloncesto/acb/20261220/1004265368/barca-vuelve-tropezar-asi-queda-clasificacion-liga-endesa-dolorosa-derrota-surne-bilbao-basket.html",
+    "7f4fe5807d6d5876": "https://m.dongqiudi.com/es/article/100103105",
+    "b1099a04df4cc673": "https://m.dongqiudi.com/es/article/100101528",
+    "ae4f90910ec142da": "https://m.dongqiudi.com/es/news/495997",
+    "56e1bb715857aa6f": "https://fcbayern.com/es/noticias/2026/12/reacciones-fc-bayern-werder-bremen-bundesliga-2026-27",
+    "3b1ea0ec2e8210f1": "https://www.dazn.com/es-MX/news/f%C3%BAtbol/cuando-fue-ultima-vez-arsenal-gano-premier-league/1voy3uh9oobvu1wqvrfxt8h6er",
+    "11b617a43f91b725": "https://m.dongqiudi.com/es/article/100101752"
   },
   "intentos_resolucion_google": {
     "bf67a4bcaaba59f6": "2026-12-20T00:02:17.917900+00:00",
@@ -1166,6 +1162,39 @@
     "f0437862735b0e78": "2026-12-24T02:30:48.624546+00:00"
   },
   "noticias": [
+    {
+      "titulo": "Cuando te respetas",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261225/1004266422/te-respetas.html",
+      "fecha": "2026-12-25T04:00:00+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/author_twitter_meta/uploads/2022/10/06/633e8a7271f29.jpeg",
+      "resumen_propio": "Hansi Flick respeta a Raphinha por su profesionalidad y ejemplo dentro y fuera del campo, según recoge Mundo Deportivo. El medio destaca su trato con los jóvenes y su lucha por la selección brasileña."
+    },
+    {
+      "titulo": "El año de Pau Cubarsí... y vendrán más",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261225/1004266533/ano-pau-cubarsi-vendran.html",
+      "fecha": "2026-12-25T03:55:00+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/24/6b2cdca581eb1.jpeg",
+      "resumen_propio": "Pau Cubarsí cerró 2026 como líder defensiva del Barça y ganó el Golden Boy, además de ser nombrado Mejor Joven del Mundial tras su decisiva intervención en la final."
+    },
+    {
+      "titulo": "El extraño partido de Liga que el Barça jugó el día de Navidad",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261225/1004266537/extrano-partido-liga-barca-jugo-dia-navidad.html",
+      "fecha": "2026-12-25T03:40:00+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/24/6b2cdf5348e2d.jpeg",
+      "resumen_propio": "El FC Barcelona jugó su único partido oficial de Liga en Navidad en 1965, una victoria por 3-2 ante Las Palmas ante 93.000 espectadores."
+    },
     {
       "titulo": "Los campeones de 2026 en el mundo del futbol",
       "medio": "TUDN",
@@ -1273,15 +1302,6 @@
       "resumen_propio": "El Paris Saint-Germain llega a los Globe Soccer Awards de Dubái tras conquistar cinco títulos en 2026, con Ousmane Dembélé nominado al mejor jugador masculino."
     },
     {
-      "titulo": "Llegó la Navidad para los hinchas de Independiente Santa Fe: Franco Fagúndez seguirá en el equipo para disputar la Libertadores…",
-      "medio": "Infobae",
-      "enlace": "https://news.google.com/rss/articles/CBMiqwJBVV95cUxPVktOVkV1V1oxOUlTbEl6eUtUNkN4SFNQeWFrVjZ3N2hhc0M0aE9fLWgzckcwOUVlLTFIOHVWSUowcHlLNlVZMEFpTmN1bUFBOWlDNHFTeXRPOExQVmg5cWY2TjhiSTFPYXhPWXhqa1UzQUpnd2Z3cWhEUzFycFlCd25iaWpielFCQlRlOGhQWVlOd2tXbk9UUXZTSUx2cndqLS1DdTl0UjR3VGJJbkNJb2pTV3VDeGVFRy1WX0ZMb2t0Nms4YUV2eGRiYUktWUxmUWdpdlFYdG8zVV84c2draHdnaVBPNUNLaUdkSDRMcDhIWkozWHFMTGxqQy1zRURxU2JPOWhXdDJLY2dYdnE0OXFrQU5hazl5bUxtaVlJSUtBQUQ4Uk5aZGxEVdIBxgJBVV95cUxPZUtLVHp3Z2l2bU9lVUxjdWVLbTZhQ05HXzl4b1dMMXBaNmFRa0RQRjRUN25Zd2EyYW42aks2RzVDWWl6VUlIRGV3eUlKSnhOUUNuazA4NkVlRWQ2ZFp0YU5sb0xidjIyRzhCMlBFVkpOU0gyd21RY3dLRUJtRGdheVE3MWlSM3Fhc25Eb2VHd0FuUmRZYzhpNnhGZGdKN1F1cFQybEJtcENJM2htbGdqdi10eWx3RVJsUnJXZXlrekcwOHZRNkRpSTZnNV83NzE2Q0hSSU9HQWtJTHp4WmZxN1pQVDcyVDRxRmxPZzJBeTF6VzhxX19saGVTdkhLUTdGMHphQW9Vd0Q5Z0pxQ3psTDBsZEdQUFlNMHozWnhhdm1Mb0xsN3RLeUZTYS0ycHlnX3FIa2hvb0E0U05UYUwxZ2NLYVUyZw?oc=5",
-      "fecha": "2026-12-24T21:06:00+00:00",
-      "competicion": "internacional",
-      "deporte": "futbol",
-      "tipo_contenido": "enlace_indirecto"
-    },
-    {
       "titulo": "El mercado de River: la joya de selección que sigue firme en carpeta",
       "medio": "Olé",
       "enlace": "https://www.ole.com.ar/river-plate/river-plate-mauro-coronel-negociacion-joya-paraguay_0_2ELCyF9txL.html",
@@ -1334,6 +1354,15 @@
       "tipo_contenido": "noticia",
       "imagen": "https://www.ole.com.ar/images/2026/12/24/ODaazjmEL_1200x630__1.jpg",
       "resumen_propio": "Lalo Maradona lamentó que el veredicto no devuelva a su hermano y aseguró que Diego ya no era el mismo en sus últimos meses. Sus hijas, Dalma y Gianinna, pidieron que el proceso no termine ahí y exigieron que los condenados cumplan su pena."
+    },
+    {
+      "titulo": "Cuándo y dónde es el sorteo de la Copa Libertadores 2027 :: Olé - ole.com.ar",
+      "medio": "Olé",
+      "enlace": "https://news.google.com/rss/articles/CBMimwJBVV95cUxQZWQyS1UyaThDTVVYeXJUV1ZYUHNhNWd4RVNhN0lib0xPbUstQURlSTM3d084d1RFWTVjZmpmYWZsNDVjYkRPVG9obmI0N3Y4YU1JUnF5RjZRS0RLVjJNYktOUEE2ZnBNdXlsZkZrVlR3V0dtZFJzRFJIZWlMeVBiS0h3RWtEVDRBTXpsaDAta1dVLXNBcXdGNzVyV2xUa2p0WFdoT29aUWJSdHFDYVhWT1F2UkozLUlMdS0tMnBqZUMzMU5nbWF5UXhORkxjbjNNVHFBMmN2Q1ZrMS1TXzVrSlpheXBVeGJoZWplemdoS09Vc21LRXFyeUJxTHY1YXh1LXJ5S0MyZW5VLW9yTlBER2dBT3pWeGMzcFdj?oc=5",
+      "fecha": "2026-12-24T19:58:09+00:00",
+      "competicion": "internacional",
+      "deporte": "futbol",
+      "tipo_contenido": "enlace_indirecto"
     },
     {
       "titulo": "Los mejores fichajes de la temporada hasta el momento en la Ligue 1",
@@ -1762,39 +1791,6 @@
       "resumen_propio": "El máximo goleador del Espanyol, Roberto Fernández, es objetivo de dos clubes ingleses de la Premier League que podrían presentar ofertas formales en el mercado de invierno, según advierte el experto Matteo Moretto."
     },
     {
-      "titulo": "Marruecos hace oficial la salida de Jorge Vilda al frente del femenino",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/femenino/20261224/1004266644/marruecos-oficial-salida-jorge-vilda-frente-femenino.html",
-      "fecha": "2026-12-24T13:48:23+00:00",
-      "competicion": "femenino",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/10/08/6ac72e17eeaaf.jpeg",
-      "resumen_propio": "La Federación Real Marroquí del Fútbol ha hecho oficial el cese de Jorge Vilda, que dirigía al equipo desde 2023, tras sustituirlo en octubre por el francés Eric Blahic. La federación ha agradecido su labor y ha recordado que Marruecos se clasificó para el Mundial de Brasil 2027."
-    },
-    {
-      "titulo": "Cómo mataron a Maradona: las bases de la sentencia",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/internacional/20261224/1004266645/mataron-maradona-bases-sentencia.html",
-      "fecha": "2026-12-24T13:43:50+00:00",
-      "competicion": "internacional",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/22/6b2ac81eb84d2.jpeg",
-      "resumen_propio": "La Justicia argentina condena a seis profesionales de la salud por el homicidio de Diego Armando Maradona, al considerar que una atención adecuada habría evitado su muerte durante un tratamiento domiciliario."
-    },
-    {
-      "titulo": "El Vasconia se corona en el tradicional Torneo Alevín de Navidad de Zubieta",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/real-sociedad/20261224/1004266638/vasconia-corona-tradicional-torneo-alevin-navidad-zubieta.html",
-      "fecha": "2026-12-24T13:32:47+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2026/12/24/6b2d1e0dd086d.r_d.1500-1000-0.jpeg",
-      "resumen_propio": "El Vasconia se impuso en la final del Torneo Alevín de Navidad de Zubieta al Tolosa por 2-0, tras vencer antes a Anaitasuna en semifinales."
-    },
-    {
       "titulo": "Las Palmas, entre la represalia y la billetera",
       "medio": "AS",
       "enlace": "https://as.com/futbol/segunda/las-palmas-entre-la-represalia-y-la-billetera-f202612-n/",
@@ -2127,6 +2123,17 @@
       "resumen_propio": "Ryan Dunn protagonizó un mate espectacular saltando por encima de Kuminga en el partido entre Suns y Wolves, que terminó con victoria de los primeros."
     },
     {
+      "titulo": "Todas las acciones del mejor partido de Aday Mara en la NBA",
+      "medio": "MARCA",
+      "enlace": "https://www.marca.com/baloncesto/nba/2026/12/24/todas-acciones-mejor-partido-aday-mara-nba-video.html",
+      "fecha": "2026-12-24T08:56:59+00:00",
+      "competicion": "nba",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/24/i2gsI1hBDCNXdJ69Y.jpeg",
+      "resumen_propio": "El pívot zaragozano registró una actuación de gran nivel, rozando el triple-doble."
+    },
+    {
       "titulo": "De Larrea vuelve casi dos meses después en otra exhibición de Cooper Flagg",
       "medio": "MARCA",
       "enlace": "https://www.marca.com/baloncesto/nba/2026/12/24/larrea-vuelve-dos-meses-despues-exhibicion-cooper-flagg.html",
@@ -2147,17 +2154,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/24/i2fNQ1hBCqvFegx4A.jpeg",
       "resumen_propio": "Leandro Bolmaro sufrió una conmoción cerebral tras caer al suelo tras un mate contra el Paris Basketball y fue trasladado al hospital, aunque se encuentra consciente."
-    },
-    {
-      "titulo": "Oficial: cuatro clubes franceses se rebelan contra «beIN Sports»",
-      "medio": "Goal.com",
-      "enlace": "https://www.goal.com/es/noticias/oficial-cuatro-clubes-franceses-se-rebelan-contra-bein-sports/blt85c6bb901965f013",
-      "fecha": "2026-12-24T08:19:49+00:00",
-      "competicion": "ligue1",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://assets.goal.com/images/v3/getty-2310130675/crop/MM5DIMBZGU5DEMZQGM5G433XMU5DAORSGEZQ====/GettyImages-2310130675.jpg",
-      "resumen_propio": "Los presidentes del Marsella, Rennes, Paris FC y Lens han enviado una carta a la LFP pidiendo que se revise la adjudicación de los derechos televisivos para 2027-2032, alegando falta de garantías y pidiendo que no se firme ningún contrato hasta el 31 de enero."
     },
     {
       "titulo": "Terror en Miami: una bailarina colapsa en plena actuación",
