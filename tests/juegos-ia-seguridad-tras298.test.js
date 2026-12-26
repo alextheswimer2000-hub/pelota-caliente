@@ -30,6 +30,6 @@ assert.ok(mig.includes("Rollback:"), "rollback documentado");
 assert.ok(!/sb_secret_[A-Za-z0-9]|service_role.{0,20}eyJ/.test(mig), "sin claves");
 
 const sw = read("sw.js");
-assert.ok(sw.includes('const CACHE_NAME = "pelota-caliente-v110";'));
+assert.ok(Number((sw.match(/CACHE_NAME = "pelota-caliente-v(\d+)"/) || [])[1]) >= 110, "SW v110 o posterior (invariante, no version exacta caducada)");
 
 console.log("juegos-ia-seguridad-tras298.test.js OK");
