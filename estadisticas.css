@@ -25,3 +25,7 @@ td.team button{background:none;border:0;color:inherit;font:inherit;display:flex;
 .links{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
 .links a{border:1px solid var(--line);border-radius:12px;padding:16px;background:#121925;font-weight:900;font-size:13px}.links a small{display:block;color:var(--muted);font-weight:600;margin-top:5px;line-height:1.5}
 [hidden]{display:none!important}
+
+/* Rendimiento móvil tras #320: tarjetas y filas de estadísticas
+   fuera de pantalla no se pintan hasta acercarse. */
+@media(max-width:820px){.card,.row{content-visibility:auto;contain-intrinsic-size:auto 140px}}

@@ -35,3 +35,8 @@ footer{text-align:center;color:#7f899a;font-size:10px;padding:24px}
 
 /* Avatar del perfil junto al nombre en la clasificación semanal. */
 .rank-identity{display:flex;align-items:center;gap:8px;min-width:0}.rank-avatar{width:30px;height:30px;flex:0 0 30px;display:inline-grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#293b50,#111a27);border:1px solid #566a80;font-size:17px;line-height:1}.rank-identity-meta{min-width:0}.rank-identity-meta b{display:block;overflow-wrap:anywhere}.rank-identity-meta small{display:block}
+
+/* Rendimiento móvil tras #320: partidos y ranking de la porra
+   fuera de pantalla no se pintan hasta acercarse (mismo patrón
+   que calendario/equipos/clasificaciones en SW v142). */
+@media(max-width:820px){.match,.rank{content-visibility:auto;contain-intrinsic-size:auto 120px}}
