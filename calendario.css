@@ -38,3 +38,6 @@ main{max-width:1180px;margin:auto;padding:22px 18px 55px}.hero{padding:25px 28px
 .match-detail-facts dt{color:#9ca8ba;font-weight:800}
 .match-detail-facts dd{margin:0;color:#f5f7fb;text-align:right;overflow-wrap:anywhere}
 @media(max-width:480px){.match-detail-shell{padding:15px}.match-detail-facts{grid-template-columns:1fr;gap:0}.match-detail-facts dt{padding:10px 0 2px;border-top:1px solid #2b3545}.match-detail-facts dd{padding:0 0 10px;text-align:left;border-top:0}}
+
+/* Rendimiento movil tras #309: las competiciones del dia fuera de pantalla no se pintan hasta acercarse (mismo patron que marcadores/basket/fantasy). */
+@media(max-width:820px){.daily-competition{content-visibility:auto;contain-intrinsic-size:auto 360px}}
