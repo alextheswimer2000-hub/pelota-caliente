@@ -665,3 +665,73 @@ body.career-game-active #workspaceContent[data-tab="overview"] .pc-lineup-head .
  .pc-title-card.center{width:min(36%,180px)}
  .pc-title-chips{display:none}
 }
+
+/* --- SM27-PC tras333: siguiente salto de disposicion, colores PC.
+   Auditoria tras #333: el feed dejaba fuera (ocultos o sin area, con
+   auto-colocacion) el hero, los protagonistas y los premios; el fondo
+   del once tapaba las lineas del campo; las cartas del once quedaban
+   cuadradas de 34px con escudo/equipacion ilegibles; y el sticky del
+   once era mas alto que el hueco visible bajo la barra compacta.
+   Feed completo a la izquierda, once fijo a la derecha en la columna
+   derecha de la referencia, rail difuminado. Identidad propia, sin assets. --- */
+@media(min-width:700px){
+ body.career-game-active #workspaceContent[data-tab="overview"]{
+  grid-template-areas:"top top" "tasks lineup" "match lineup" "hero lineup" "players lineup" "form lineup" "league lineup" "shortcuts-a lineup" "shortcuts-b lineup" "foco lineup" "board lineup" "alerts lineup" "squad lineup" "streak lineup" "awards lineup"!important;
+ }
+ body.career-game-active #workspaceContent[data-tab="overview"]>.career-game-hero{grid-area:hero;display:grid!important;min-height:92px}
+ body.career-game-active #workspaceContent[data-tab="overview"]>.career-players-feature{grid-area:players;display:block!important;padding:10px 12px}
+ body.career-game-active #workspaceContent[data-tab="overview"]>.pc-lineup-panel:not(.pc-lineup-pitch-panel){grid-area:awards;display:block!important;padding:12px 14px}
+ body.career-game-active #workspaceContent[data-tab="overview"] .career-hero-player-strip{grid-auto-columns:minmax(104px,124px);gap:8px;padding:2px 0 6px;scroll-snap-type:x proximity}
+ body.career-game-active #workspaceContent[data-tab="overview"] .career-hero-player-photo{height:76px}
+ body.career-game-active #workspaceContent[data-tab="overview"] .career-hero-player-info b{font-size:12px}
+ /* Campo dibujado: circulo central, linea de medio campo y areas
+    sobre las franjas, sin tapar las cartas. */
+ body.career-game-active #workspaceContent[data-tab="overview"]>.pc-lineup-pitch-panel{
+  top:0;max-height:calc(100dvh - 76px);
+  background:
+   radial-gradient(ellipse 34% 17% at 50% 54%,transparent 62%,#ffffff2e 63%,#ffffff2e 65%,transparent 66%),
+   linear-gradient(#ffffff2e,#ffffff2e) center 54%/100% 2px no-repeat,
+   linear-gradient(#ffffff24,#ffffff24) center 4%/52% 2px no-repeat,
+   linear-gradient(#ffffff24,#ffffff24) center 96%/52% 2px no-repeat,
+   repeating-linear-gradient(90deg,#14532d 0 46px,#17663a 46px 92px),#14532d;
+ }
+ /* Cartas del once: cara vertical con escudo y equipacion legibles,
+    nombre y media por color de tier, como el resto de cartas PC. */
+ body.career-game-active #workspaceContent[data-tab="overview"] .pc-pitch-rows{gap:7px}
+ body.career-game-active #workspaceContent[data-tab="overview"] .pc-pitch-row{gap:6px;flex-wrap:nowrap}
+ body.career-game-active #workspaceContent[data-tab="overview"] .pc-pitch-row .pc-lineup-player{
+  flex:1 1 0;min-width:0;max-width:118px;display:flex;flex-direction:column;align-items:center;gap:3px;
+  padding:6px 3px 5px;border-radius:10px;background:#0b101bd9;text-align:center;box-shadow:0 6px 16px #0007;
+ }
+ body.career-game-active #workspaceContent[data-tab="overview"] .pc-lineup-player .pc-face{flex:0 0 46px;width:46px;height:56px;border-radius:8px}
+ body.career-game-active #workspaceContent[data-tab="overview"] .pc-lineup-player .pc-crest-mini{width:30%;left:2px;top:2px}
+ body.career-game-active #workspaceContent[data-tab="overview"] .pc-lineup-player .pc-kit-mini{width:44%;right:1px;bottom:1px}
+ body.career-game-active #workspaceContent[data-tab="overview"] .pc-lineup-player b{font-size:9.5px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+ body.career-game-active #workspaceContent[data-tab="overview"] .pc-lineup-player small{display:block;font-size:7.5px;color:#ffda8b;font-weight:900;letter-spacing:.6px}
+ body.career-game-active #workspaceContent[data-tab="overview"] .pc-lineup-ovr{min-width:24px;padding:2px 5px;border-radius:6px;background:#ffbf47;color:#241a00;font-size:12px}
+}
+/* Movil tumbado: rail fino difuminado, feed y once sin apretarse y
+   barra compacta sin tapar (el once cabe bajo ella). */
+@media(orientation:landscape) and (min-width:700px) and (max-height:560px){
+ body.career-game-active #careerWorkspace{grid-template-columns:118px minmax(0,1fr);column-gap:8px}
+ body.career-game-active #workspaceTabs{padding:8px 6px 124px}
+ body.career-game-active #workspaceTabs::before{font-size:10px;padding:2px 4px 8px}
+ body.career-game-active #workspaceTabs button{padding:7px 8px;font-size:8px}
+ body.career-game-active #workspaceContent[data-tab="overview"]{grid-template-columns:minmax(0,1fr) minmax(266px,.94fr)!important;gap:7px!important}
+ body.career-game-active #workspaceContent[data-tab="overview"]>.pc-lineup-pitch-panel{max-height:calc(100dvh - 66px);padding:8px}
+ body.career-game-active #workspaceContent[data-tab="overview"] .pc-lineup-player .pc-face{flex-basis:38px;width:38px;height:46px}
+ body.career-game-active #workspaceContent[data-tab="overview"] .pc-lineup-player b{font-size:8.5px}
+ body.career-game-active #workspaceContent[data-tab="overview"]>.pc-tasks{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+ body.career-game-active #workspaceContent[data-tab="overview"]>.pc-tasks button{flex:0 0 auto;padding:7px 10px;font-size:10.5px}
+ body.career-game-active #workspaceContent[data-tab="overview"] .career-hero-player-photo{height:60px}
+ /* Inicio en tumbado: menu izquierda y cartas derecha en el primer
+    pantallazo, sin que la copia empuje las cartas fuera. */
+ .hero.pc-title{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:14px}
+ .hero.pc-title h1{font-size:40px}
+ .pc-start-menu .pc-start-item{min-height:46px}
+ .pc-title-card{width:min(30%,132px)}
+ .pc-title-card.center{width:min(37%,158px)}
+}
+@media(prefers-reduced-motion:reduce){
+ body.career-game-active #workspaceContent[data-tab="overview"] .career-hero-player-strip{scroll-behavior:auto}
+}
