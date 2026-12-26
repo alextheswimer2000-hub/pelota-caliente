@@ -16,7 +16,7 @@ function setAuthMessage(t){$("authMsg").textContent=t}
    enlace dependia del Site URL de Supabase), hay reenvio y recuperacion
    de contrasena, y los errores de Auth se explican en espanol (antes
    "correo sin confirmar" caia en el mensaje generico de conexion). */
-const FANTASY_AUTH_REDIRECT="https://alextheswimer2000-hub.github.io/pelota-caliente/fantasy.html";
+const FANTASY_AUTH_REDIRECT=location.origin+location.pathname;
 const RESERVED_USERNAMES=new Set(["admin","administrador","administracion","soporte","pelotacaliente","pelotacalientees","cuentaoficial","pelotacalienteoficial","oficial","moderador","moderacion","staff","sistema","root","aficionado","manager","jugador"]);
 const isReservedUsername=name=>RESERVED_USERNAMES.has(String(name||"").toLowerCase().replace(/[._-]/g,""));
 let pendingConfirmationEmail="";

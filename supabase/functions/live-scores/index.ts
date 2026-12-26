@@ -1,7 +1,7 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
-const ALLOWED_ORIGINS = new Set(["https://alextheswimer2000-hub.github.io"]);
+const ALLOWED_ORIGINS = new Set(["https://pelotacaliente.es","https://www.pelotacaliente.es","https://alextheswimer2000-hub.github.io"]);
 const corsHeaders = (origin: string | null) => ({
   ...(origin && ALLOWED_ORIGINS.has(origin) ? { "Access-Control-Allow-Origin": origin } : {}),
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",

@@ -27,7 +27,7 @@ for (const marca of [
   'property="og:title"',
   'name="twitter:card"',
   'name="robots" content="index,follow',
-  '<link rel="canonical" href="https://alextheswimer2000-hub.github.io/pelota-caliente/estadisticas.html">'
+  '<link rel="canonical" href="https://pelotacaliente.es/estadisticas.html">'
 ]) assert(head.includes(marca), "estadisticas head sin " + marca);
 /* accesibilidad.css es la ultima hoja del head. */
 const hojas = [...head.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map((m) => m[1]);
@@ -55,7 +55,7 @@ for (const bloque of bloquesImg) {
     "img sin dimensiones: " + bloque);
 }
 assert(read("sitemap.xml").includes(
-  "<loc>https://alextheswimer2000-hub.github.io/pelota-caliente/estadisticas.html</loc>"),
+  "<loc>https://pelotacaliente.es/estadisticas.html</loc>"),
   "estadisticas fuera del sitemap");
 
 /* Instalador: en las paginas de contenido, fuera de juegos a

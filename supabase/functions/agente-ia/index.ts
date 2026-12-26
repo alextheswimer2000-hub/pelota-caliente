@@ -9,11 +9,13 @@ import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const ALLOWED_ORIGINS = new Set([
+  "https://pelotacaliente.es",
+  "https://www.pelotacaliente.es",
   "https://alextheswimer2000-hub.github.io",
   "http://localhost:8000",
   "http://127.0.0.1:8000",
 ]);
-const SITE = "https://alextheswimer2000-hub.github.io/pelota-caliente";
+const SITE = "https://pelotacaliente.es";
 const MODEL = Deno.env.get("CLOUDFLARE_AI_MODEL") || "@cf/meta/llama-3.1-8b-instruct-fast";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL") ?? "";

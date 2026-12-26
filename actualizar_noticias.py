@@ -1601,7 +1601,7 @@ def enlace_publicacion(enlace, categoria=""):
         RESOLUCIONES_POR_CATEGORIA.get(categoria, 0) + 1
     article_id = coincidencia.group(1)
     cabeceras = {
-        "User-Agent": "Mozilla/5.0 (compatible; PelotaCalienteBot/1.0; +https://alextheswimer2000-hub.github.io/pelota-caliente/)",
+        "User-Agent": "Mozilla/5.0 (compatible; PelotaCalienteBot/1.0; +https://pelotacaliente.es/)",
         "Accept": "text/html,application/xhtml+xml"
     }
 

@@ -458,7 +458,7 @@ def _obtener_texto_original(url, _es_amp=False):
         timeout=TIMEOUT,
         allow_redirects=True,
         headers={
-            "User-Agent": "Mozilla/5.0 (compatible; PelotaCalienteBot/1.0; +https://alextheswimer2000-hub.github.io/pelota-caliente/)",
+            "User-Agent": "Mozilla/5.0 (compatible; PelotaCalienteBot/1.0; +https://pelotacaliente.es/)",
             "Accept": "text/html,application/xhtml+xml",
             "Accept-Language": "es-ES,es;q=0.9,en;q=0.5",
         },

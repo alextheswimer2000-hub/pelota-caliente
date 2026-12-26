@@ -41,7 +41,7 @@ for (const page of pages) {
     page + " no referencia el PNG roto");
   assert(html.includes('<link rel="apple-touch-icon" href="./icon.svg">'),
     page + " apple-touch-icon valido");
-  assert(html.includes("pelota-caliente/icon.svg\""),
+  assert(html.includes("pelotacaliente.es/icon.svg\""),
     page + " og/twitter image valida");
 }
 

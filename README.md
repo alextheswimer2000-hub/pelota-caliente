@@ -11,7 +11,7 @@ Periódico digital independiente de fútbol y baloncesto.
 
 ## Publicación
 El repositorio está preparado para GitHub Pages desde la rama `main`. La URL esperada es:
-https://alextheswimer2000-hub.github.io/pelota-caliente/
+https://pelotacaliente.es/
 
 ## Automatización
 El flujo `.github/workflows/actualizar-noticias.yml` ejecuta `actualizar_noticias.py` y actualiza `noticias.json`.
