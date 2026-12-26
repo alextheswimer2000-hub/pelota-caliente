@@ -936,6 +936,19 @@ def motivo_no_resumible(noticia):
     if "en directo el programa" in titulo or \
             "en vivo el programa" in titulo:
         return "pagina_de_datos"
+    # Espejo de titulo_es_pagina_datos: horarios de cantera y
+    # ficha «X vs Y» pelada no gastan cuota IA (2026-12-26).
+    if titulo.lstrip().startswith(("horarios del ", "horarios de la ",
+                                   "horarios de los ", "horario del ",
+                                   "horario de la ")) and any(
+            x in titulo for x in ("torneo", "infantil", "juvenil",
+                                  "cadete", "cantera", "futures")):
+        return "pagina_de_datos"
+    _partes = titulo.strip().replace(" vs. ", " vs ").split(" vs ")
+    if len(_partes) == 2 and all(
+            2 <= len(x) <= 40 and ":" not in x and "?" not in x
+            and "¿" not in x for x in _partes):
+        return "pagina_de_datos"
     if "convocatoria & alineación" in titulo or \
             "convocatoria y alineación" in titulo or \
             "convocatoria & alineacion" in titulo or \

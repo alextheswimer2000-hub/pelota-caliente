@@ -396,6 +396,19 @@ def motivo_no_resumible(enlace, titulo):
     if "en directo el programa" in titulo or \
             "en vivo el programa" in titulo:
         return "pagina_de_datos"
+    # Espejo de titulo_es_pagina_datos: horarios de cantera y
+    # ficha «X vs Y» pelada no gastan cuota IA (2026-12-26).
+    if titulo.lstrip().startswith(("horarios del ", "horarios de la ",
+                                   "horarios de los ", "horario del ",
+                                   "horario de la ")) and any(
+            x in titulo for x in ("torneo", "infantil", "juvenil",
+                                  "cadete", "cantera", "futures")):
+        return "pagina_de_datos"
+    _partes = titulo.strip().replace(" vs. ", " vs ").split(" vs ")
+    if len(_partes) == 2 and all(
+            2 <= len(x) <= 40 and ":" not in x and "?" not in x
+            and "¿" not in x for x in _partes):
+        return "pagina_de_datos"
     if "convocatoria & alineación" in titulo or \
             "convocatoria y alineación" in titulo or \
             "convocatoria & alineacion" in titulo or \
@@ -1350,6 +1363,30 @@ def titulo_es_pagina_datos(titulo, enlace=""):
                                  "resultados y horarios")):
         return True
     if re.match(r"noticias\s+.+\s-\s.+:", texto):
+        return True
+    # Servicio de cantera y ficha de partido pelada (top-100
+    # 2026-12-26 14:26 UTC): «Horarios del Infantil B en el
+    # XXX Torneo Internacional LaLiga FC Futures» (Real Madrid
+    # oficial, con foto y sin resumen) y «Flamengo vs
+    # Fluminense» (TUDN vía Google, sin foto ni resumen) no son
+    # piezas. Una crónica «X vs Y: ...» con titular propio no
+    # cae: se exige que el título sea solo el enfrentamiento.
+    # Vídeo-quiz de OneFootball («Bundesliga Quiz HARD!»,
+    # cupo Bundesliga sin resumen) igual: entretenimiento del
+    # medio, no noticia; una pieza sobre un concurso con
+    # titular propio y sin ruta de vídeo no cae.
+    if texto.startswith(("horarios del ", "horarios de la ",
+                         "horarios de los ", "horario del ",
+                         "horario de la ")) and any(
+            x in texto for x in ("torneo", "infantil", "juvenil",
+                                 "cadete", "cantera", "futures")):
+        return True
+    if re.fullmatch(r"[\wáéíóúñü .'-]{2,40} vs\.? "
+                    r"[\wáéíóúñü .'-]{2,40}", texto):
+        return True
+    if " quiz" in texto and ("/video" in enlace
+                             or texto.rstrip("!¡ ").endswith(
+                                 ("quiz", "hard"))):
         return True
     if any(x in texto for x in ("tabla de posiciones",
                                  "clasificación y puntos",
@@ -2695,10 +2732,20 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
     # cobertura de imagen. Lo de más de 48 h (en producción ya
     # caducó antes de seleccionar) solo rellena al final.
     def _sin_calidad_posible(noticia):
+        # Host bloqueado que cuenta para su tope (SPORT sin foto,
+        # AS sin resumen: 403 al artículo) tampoco es «resumible
+        # fresca»: la pasada forzada la reintroducía por encima
+        # del tope antes de mirar el resto de 24-48 h (SPORT 5
+        # sin foto ni resumen pese a tope 3 el 2026-12-26 14:26
+        # UTC, con 78/100 resúmenes y 90/100 fotos). Espera tras
+        # el resto reciente como las demás sin calidad posible;
+        # si falta pool, el forzado final la devuelve igual.
         return (_es_indirecto_sin_resumen(noticia)
                 or _es_no_resumible_sin_directo(noticia)
                 or _es_directo_caducado(noticia)
-                or _es_directo_sin_calidad(noticia))
+                or _es_directo_sin_calidad(noticia)
+                or bool(_host_bloqueado(noticia)
+                        and _cuenta_para_tope(noticia)))
     apartadas_frescas = _pasada(frescas)
     _pasada([n for n in apartadas_frescas
              if not _sin_calidad_posible(n)], forzar=True)
