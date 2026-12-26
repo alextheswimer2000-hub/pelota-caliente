@@ -224,8 +224,10 @@ class RellenoFrescuraTests(unittest.TestCase):
 
     def test_apartada_fresca_antes_que_directa_vieja(self):
         # 4 SPORT sin foto de hoy (tope 3) y una directa de
-        # hace 36 h: el cuarto hueco es para la fresca apartada,
-        # no para la vieja con foto.
+        # hace 36 h con foto y resumen: desde el 2026-12-26 el
+        # cuarto hueco es para la crónica completa, no para la
+        # cuarta SPORT sin foto ni resumen (5/100 pese al tope
+        # hundían la cobertura a 78 resúmenes y 90 fotos).
         def item(titulo, fecha, enlace, imagen=False):
             n = {"titulo": titulo, "competicion": "laliga",
                  "deporte": "futbol", "medio": "SPORT",
@@ -254,8 +256,8 @@ class RellenoFrescuraTests(unittest.TestCase):
         ]
         salida = self.r["seleccionar_top_noticias"](pool, limite=4)
         titulos = [n["titulo"] for n in salida]
-        self.assertIn("Noticia fresca cuatro del Barça", titulos)
-        self.assertNotIn("Crónica vieja con foto y resumen", titulos)
+        self.assertNotIn("Noticia fresca cuatro del Barça", titulos)
+        self.assertIn("Crónica vieja con foto y resumen", titulos)
 
     def test_espn_transfer_rumors_fuera(self):
         self.assertTrue(self.r["titular_probablemente_ingles"](
