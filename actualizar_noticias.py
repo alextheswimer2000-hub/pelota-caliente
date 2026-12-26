@@ -2639,12 +2639,12 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
         1 for noticia in noticias
         if id(noticia) in seleccionadas
         and _es_directo_sin_calidad(noticia))
-    # Equilibrio editorial: un solo medio no debe pasar de 30
+    # Equilibrio editorial: un solo medio no debe pasar de 25
     # del top-100 (Mundo Deportivo 38/100 el 2026-12-21, con
     # AS otros 25: dos medios eran 63/100). Las reservadas por
     # cupo cuentan; si no hay candidatas suficientes, la
     # pasada forzada rellena con las apartadas en su orden.
-    TOPE_POR_MEDIO = 30
+    TOPE_POR_MEDIO = 25
     def _medio_canonico(noticia):
         # «AS» y «Diario AS» son el mismo medio con dos nombres
         # de feed: contaban por separado para el tope de 30
