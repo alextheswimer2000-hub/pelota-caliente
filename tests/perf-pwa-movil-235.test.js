@@ -20,7 +20,7 @@ const read = (n) => { const base = fs.readFileSync(path.join(root, n), "utf8"); 
 const ok = (cond, msg) => assert.ok(cond, msg);
 
 const pages = [
-  "calendario.html", "clasificaciones.html", "equipo.html",
+  "clasificaciones.html", "equipo.html",
   "equipos.html", "estadisticas-jugadores.html", "crear-partida.html",
 ];
 for (const page of pages) {

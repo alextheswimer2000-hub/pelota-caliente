@@ -22,7 +22,7 @@ ok(!index.includes('lista.filter(n=>{const key=n.enlace||n.titulo;if(!key||usado
 const marc = leer('marcadores.html');
 ok(marc.includes('tab("HOY",fmtShort(today)') && marc.includes('keyOf(selected)===keyOf(today)'),
    'marcadores: HOY debe ser el día de hoy, no el seleccionado');
-ok(marc.includes('[...apiMatches,...fallback]'),
+ok(marc.includes('[...fallback,...apiMatches]'),
    'marcadores: el respaldo debe completar a SportAPI, no desaparecer');
 ok(marc.includes('AMBIGUOS') && marc.includes('"madrid"'),
    'marcadores: un token ambiguo suelto no debe fusionar clubes');
@@ -32,7 +32,7 @@ ok(marc.includes('(!isLive(m)&&!isDone(m))'),
 // Calendario: día del partido en Madrid, Próximos sin pasados sin
 // resolver, aviso de fútbol español caducado y un solo refresco en vuelo.
 const cal = leer('calendario.html');
-ok(cal.includes('function matchDayKey(m)') && cal.includes('matchDayKey(m)===dayKey(selectedDay)'),
+ok(cal.includes('function matchDayKey(m)') && cal.includes('filtered(dayKey(selectedDay))') && cal.includes('calendarMatchesByDay'),
    'calendario: el día debe agruparse en hora de Madrid');
 ok(cal.includes('dateOf(m).getTime()>Date.now()-3*3600*1000'),
    'calendario: Próximos no debe traer partidos pasados sin resolver');
@@ -40,7 +40,7 @@ ok(cal.includes('edadEspanolH>24'),
    'calendario: debe avisar si el fútbol español lleva días sin sincronizar');
 ok(cal.includes('liveCalEnVuelo'),
    'calendario: un solo refresco en directo en vuelo');
-ok(cal.includes('spanishSinDuplicados') && cal.includes('pdLaLiga.find'),
+ok(cal.includes('spanishSinDuplicados') && cal.includes('pdLaLiga[index++]'),
    'calendario: solo se descarta el duplicado BDF que PD trae de verdad');
 
 // Clasificaciones: sin carrera al cambiar de liga, forma saneada y

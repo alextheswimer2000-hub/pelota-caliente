@@ -52,8 +52,9 @@ ok(at('src="./carrera-musica-entrenamiento.js"') > -1 &&
    at('src="./supabase-guard.js"') < at('src="./carrera-identidad.js"') &&
    at('src="./carrera-identidad.js"') < at('src="./modo-carrera.js"'),
   "orden JS identico al inline original");
-ok(!/defer src="\.\/(modo-carrera|carrera-musica-entrenamiento)\.js"/.test(html),
-  "sin defer: el arranque no cambia");
+ok(/defer src="\.\/modo-carrera\.js"/.test(html) &&
+   /defer src="\.\/carrera-musica-entrenamiento\.js"/.test(html),
+  "con defer en orden: el arranque no cambia y no bloquea en movil");
 
 // Precarga en head con prioridad baja (descarga en paralelo sin
 // robar ancho al CSS ni a Supabase en la primera visita).

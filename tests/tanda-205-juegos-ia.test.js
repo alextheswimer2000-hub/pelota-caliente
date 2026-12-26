@@ -22,7 +22,7 @@ assert.ok(fn.includes("cuotas de apuestas, prevision del tiempo"), "agente respu
 // (con el canal caido no se veia aunque estuviera guardado).
 const index = (read("index.html")+read("portada.css")+read("portada.js"));
 assert.ok(index.includes('.select("id,display_name,message,created_at").single()'), "chat insert devuelve la fila entera");
-assert.ok(index.includes("ownIds.add(String(inserted.id));add(inserted);"), "chat pinta el mensaje propio al enviar");
+assert.ok(index.includes("ownIds.add(String(inserted.id));add({...inserted,avatar_choice:"), "chat pinta el mensaje propio al enviar");
 
 // Fantasy: guardado pendiente persistido; al recargar no se pisa la
 // copia local con la del servidor y se reintenta el guardado.
