@@ -611,3 +611,57 @@ body.career-game-active #workspaceContent[data-tab="overview"]>.pc-lineup-panel{
  #workspaceContent .market-player-card{content-visibility:auto;contain-intrinsic-size:auto 300px}
  .workspace-tabs,#pcBottomNav{backdrop-filter:none;-webkit-backdrop-filter:none}
 }
+
+/* --- SM27-PC tras332: misma disposicion que SM27, colores Pelota
+   Caliente. Barra superior fina, tareas y feed a la izquierda, once
+   fijo a la derecha donde SM27 pone pago/anuncios, rail difuminado.
+   Revierte el FIX que ocultaba la alineacion lateral. Identidad y
+   materiales propios, sin assets ajenos. --- */
+body.career-game-active #careerWorkspace .workspace-tabs button.active{border-color:#ffbf47!important;background:linear-gradient(180deg,#ff3548,#b3122a)!important;color:#fff!important}
+body.career-game-active #workspaceContent[data-tab="overview"]>.pc-hub-strip{border-color:#ff354888;background:linear-gradient(90deg,#4a0d1d,#171c28 48%,#3a2a05);box-shadow:inset 3px 0 #ffbf47}
+body.career-game-active #workspaceContent[data-tab="overview"] .career-match-feature{border-left:4px solid #ff3548}
+body.career-game-active #workspaceContent[data-tab="overview"]>.pc-lineup-pitch-panel{display:flex!important;flex-direction:column;border:1px solid #ffbf4766;border-radius:14px;background:repeating-linear-gradient(90deg,#14532d 0 46px,#166534 46px 92px),#14532d;box-shadow:inset 0 0 0 2px #ffffff22,0 14px 34px #0008}
+body.career-game-active #workspaceContent[data-tab="overview"] .pc-lineup-head h3{color:#fff;text-shadow:0 2px 8px #000a}
+body.career-game-active #workspaceContent[data-tab="overview"] .pc-lineup-head .career-text-link{color:#ffbf47}
+#pcDrawer{background:linear-gradient(180deg,#171c28e8,#2b0d16e8);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-right:1px solid #ff354866}
+#pcDrawer button.active{background:linear-gradient(90deg,#ff3548,#ff7a3d);color:#fff}
+@media(min-width:700px){
+ body.career-game-active #workspaceContent[data-tab="overview"]{
+  grid-template-columns:minmax(0,1.58fr) minmax(300px,.95fr)!important;
+  grid-template-rows:auto!important;
+  grid-template-areas:"top top" "tasks lineup" "match lineup" "form lineup" "league lineup" "shortcuts-a lineup" "shortcuts-b lineup" "foco lineup" "board lineup" "alerts lineup" "squad lineup" "streak lineup"!important;
+  height:auto!important;max-height:none!important;min-height:0!important;overflow:visible!important;gap:8px!important;
+ }
+ body.career-game-active #workspaceContent[data-tab="overview"]>.pc-tasks{grid-area:tasks;display:flex!important;flex-wrap:wrap;gap:6px}
+ body.career-game-active #workspaceContent[data-tab="overview"]>.pc-foco{grid-area:foco;display:flex!important}
+ body.career-game-active #workspaceContent[data-tab="overview"]>.pc-board{grid-area:board;display:block!important}
+ body.career-game-active #workspaceContent[data-tab="overview"]>.pc-alerts{grid-area:alerts;display:block!important}
+ body.career-game-active #workspaceContent[data-tab="overview"]>.pc-squad-status{grid-area:squad;display:block!important}
+ body.career-game-active #workspaceContent[data-tab="overview"]>.pc-streak{grid-area:streak;display:block!important}
+ body.career-game-active #workspaceContent[data-tab="overview"]>.pc-lineup-pitch-panel{grid-area:lineup;position:sticky;top:8px;align-self:start;max-height:calc(100dvh - 16px);overflow-y:auto;scrollbar-width:thin;padding:10px}
+ body.career-game-active #workspaceContent[data-tab="overview"] .career-shortcuts button:nth-child(1){border-top:3px solid #ff3548}
+ body.career-game-active #workspaceContent[data-tab="overview"] .career-shortcuts button:nth-child(2){border-top:3px solid #ffbf47}
+ body.career-game-active #workspaceContent[data-tab="overview"] .career-shortcuts button:nth-child(3){border-top:3px solid #19e3b1}
+ body.career-game-active #workspaceContent[data-tab="overview"] .career-shortcuts button:nth-child(4){border-top:3px solid #38bdf8}
+}
+@media(max-width:699px){
+ body.career-game-active #workspaceContent[data-tab="overview"]{
+  grid-template-areas:"top" "match" "lineup" "form" "league" "shortcuts-a" "shortcuts-b"!important;
+  grid-template-rows:auto!important;
+ }
+ body.career-game-active #workspaceContent[data-tab="overview"]>.pc-lineup-pitch-panel{grid-area:lineup;padding:9px}
+}
+/* Inicio tipo SM en movil tumbado: menu izquierda, cartas derecha,
+   todo en el primer pantallazo sin scroll. */
+@media(orientation:landscape) and (max-height:520px){
+ .hero.pc-title{min-height:0;padding:14px 18px;gap:16px}
+ .hero.pc-title h1{font-size:44px;margin:8px 0 4px}
+ .hero.pc-title p{display:none}
+ .pc-title-brand .brand-mark{width:42px;height:42px;flex-basis:42px}
+ .pc-start-menu{gap:7px;margin-top:10px}
+ .pc-start-menu .pc-start-item{padding:9px 13px}
+ .pc-start-icon{width:32px;height:32px;flex-basis:32px}
+ .pc-title-card{width:min(29%,150px)}
+ .pc-title-card.center{width:min(36%,180px)}
+ .pc-title-chips{display:none}
+}
