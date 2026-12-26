@@ -165,33 +165,28 @@ class BasuraFueraTests(unittest.TestCase):
 
 
 class ResumenesEditorialesTests(unittest.TestCase):
-    def test_seis_pendientes_con_resumen_propio(self):
+    def test_registro_editorial_integro_tras_rotacion(self):
+        # Antes exigia los seis enlaces resumidos a mano el
+        # 2026-12-20, pero generar_resumenes_ia.py capa el
+        # registro a los ultimos 1500 (guardar(): [-1500:]), asi
+        # que esos enlaces rotan fuera por diseno y el test
+        # caducaba solo. La invariante que importa es la del
+        # registro entero: tope, sin enlaces duplicados y cada
+        # resumen propio dentro de la longitud editorial.
         registro = json.loads(
             (RAIZ / "resumenes_editoriales.json").read_text(
                 encoding="utf-8"))
-        por_enlace = {item["enlace"]: item["resumen_propio"]
-                      for item in registro["resumenes"]}
-        esperados = [
-            "https://www.mundodeportivo.com/baloncesto/acb/20261219/"
-            "1004264953/derbi-aroma-copero.html",
-            "https://www.ole.com.ar/futbol-primera/ultima-vez-final-"
-            "futbol-argentino-goles-diferencia-river-belgrano-trofeo-"
-            "campeones_0_jloMjtRBkf.html",
-            "https://as.com/futbol/internacional/la-juve-compromete-"
-            "la-roma-f202612-n/",
-            "https://www.sport.es/es/noticias/barca/futbol-femenino/"
-            "barca-patri-principio-acuerdo-renovacion-137667525",
-            "https://espndeportes.espn.com/futbol-americano/ncaaf/nota/"
-            "_/id/17659187/ncaa-college-football-cfp-iowa-derrota-"
-            "tennessee-avanza",
-            "https://www.beinsports.com/es-us/football/coupe-de-france/"
-            "articles-video/ferran-torres-marca-en-cada-debut-con-el-"
-            "psg-ligue-1-champions-copa-intercontinental-y-coupe-de-"
-            "france-2026-12-20",
-        ]
-        for enlace in esperados:
-            self.assertIn(enlace, por_enlace)
-            self.assertTrue(80 <= len(por_enlace[enlace]) <= 450, enlace)
+        resumenes = registro["resumenes"]
+        self.assertTrue(resumenes)
+        self.assertLessEqual(len(resumenes), 1500)
+        enlaces = [item["enlace"] for item in resumenes]
+        self.assertEqual(len(enlaces), len(set(enlaces)))
+        for item in resumenes:
+            self.assertTrue(item["enlace"].startswith("http"),
+                            item["enlace"])
+            self.assertTrue(
+                80 <= len(item["resumen_propio"]) <= 450,
+                item["enlace"])
 
 
 class MarcadoresFrescosTests(unittest.TestCase):

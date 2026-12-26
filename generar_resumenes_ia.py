@@ -885,6 +885,34 @@ def motivo_no_resumible(noticia):
     # y 1x1/notas «al descanso» caducados no consumen cuota IA.
     if "dongqiudi.com" in enlace:
         return "pagina_de_datos"
+    # Plantillas y servicio colados como noticia (top-100 del
+    # 2026-12-21 20:18 UTC, sin resumen propio): crónica/jugadas
+    # plantilla de ESPN Deportes (/cronica/_/juegoId, /jugadas/_/
+    # juegoId, «Resumen del partido Warriors 116-101 Bucks» y
+    # «Relato Suns 105-96 Grizzlies»), ficha de alineaciones de
+    # Eurosport (live-lineup, «NK Celje - NEC Convocatoria &
+    # Alineación»), guía de TV de DAZN («Programación DAZN
+    # España: Guía de TV y qué ver hoy», cupo Champions) y promo
+    # de programa («Sigue en directo el programa Colgados del
+    # Aro», cupo ACB). No son piezas: fuera en la ingesta y sin
+    # gastar cuota IA. Una crónica con titular propio no cae:
+    # se exige la ruta plantilla o la fórmula de servicio.
+    if any(x in enlace for x in ("/cronica/_/juegoid",
+                                  "/jugadas/_/juegoid",
+                                  "live-lineup", "live-line")):
+        return "pagina_de_datos"
+    if "guía de tv" in titulo or "guia de tv" in titulo or \
+            ("programación" in titulo and "qué ver hoy" in titulo) or \
+            ("programacion" in titulo and "que ver hoy" in titulo):
+        return "pagina_de_datos"
+    if "en directo el programa" in titulo or \
+            "en vivo el programa" in titulo:
+        return "pagina_de_datos"
+    if "convocatoria & alineación" in titulo or \
+            "convocatoria y alineación" in titulo or \
+            "convocatoria & alineacion" in titulo or \
+            "convocatoria y alineacion" in titulo:
+        return "pagina_de_datos"
     if "al descanso" in titulo and ("1x1" in titulo
                                     or "notas" in titulo):
         return "pagina_de_datos"

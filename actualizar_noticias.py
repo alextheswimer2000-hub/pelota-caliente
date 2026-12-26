@@ -345,6 +345,34 @@ def motivo_no_resumible(enlace, titulo):
     # y 1x1/notas «al descanso» caducados no consumen cuota IA.
     if "dongqiudi.com" in enlace:
         return "pagina_de_datos"
+    # Plantillas y servicio colados como noticia (top-100 del
+    # 2026-12-21 20:18 UTC, sin resumen propio): crónica/jugadas
+    # plantilla de ESPN Deportes (/cronica/_/juegoId, /jugadas/_/
+    # juegoId, «Resumen del partido Warriors 116-101 Bucks» y
+    # «Relato Suns 105-96 Grizzlies»), ficha de alineaciones de
+    # Eurosport (live-lineup, «NK Celje - NEC Convocatoria &
+    # Alineación»), guía de TV de DAZN («Programación DAZN
+    # España: Guía de TV y qué ver hoy», cupo Champions) y promo
+    # de programa («Sigue en directo el programa Colgados del
+    # Aro», cupo ACB). No son piezas: fuera en la ingesta y sin
+    # gastar cuota IA. Una crónica con titular propio no cae:
+    # se exige la ruta plantilla o la fórmula de servicio.
+    if any(x in enlace for x in ("/cronica/_/juegoid",
+                                  "/jugadas/_/juegoid",
+                                  "live-lineup", "live-line")):
+        return "pagina_de_datos"
+    if "guía de tv" in titulo or "guia de tv" in titulo or \
+            ("programación" in titulo and "qué ver hoy" in titulo) or \
+            ("programacion" in titulo and "que ver hoy" in titulo):
+        return "pagina_de_datos"
+    if "en directo el programa" in titulo or \
+            "en vivo el programa" in titulo:
+        return "pagina_de_datos"
+    if "convocatoria & alineación" in titulo or \
+            "convocatoria y alineación" in titulo or \
+            "convocatoria & alineacion" in titulo or \
+            "convocatoria y alineacion" in titulo:
+        return "pagina_de_datos"
     if "al descanso" in titulo and ("1x1" in titulo
                                     or "notas" in titulo):
         return "pagina_de_datos"
@@ -991,11 +1019,38 @@ def deduplicar_casi_identicas(noticias, umbral=0.75, horas=48):
             and len(propios[i] & propios[j]) >= 2
             and len(compartidas - _GENERICAS) >= 3
             and (compartidas & _DESENLACE))
+        # Anuncio de horarios de una ronda (2026-12-21 18:37-
+        # 19:18 UTC, 6 piezas del mismo anuncio en el top-100:
+        # «Ya se conocen todos los horarios de los octavos de
+        # Copa» MD/AS/SPORT + «Ya hay horario para el Sporting-
+        # Barça» + «Ya hay horario del Athletic-Deportivo» +
+        # «Regalo de Reyes para la Real con el horario de los
+        # octavos»): la pieza general de la ronda ya trae el
+        # horario de cada cruce, la específica por equipo es el
+        # mismo anuncio. Solo colapsa específica contra general
+        # (octavos/todos/fechas) con horario+copa en ambas; dos
+        # específicas de equipos distintos sin general se quedan.
+        def _anuncio_general(titulo):
+            return "horari" in titulo and "copa" in titulo and (
+                "octavo" in titulo or "todos los horarios" in titulo
+                or "fechas y horarios" in titulo)
+        def _anuncio_horario(titulo):
+            return "horari" in titulo and "copa" in titulo
+        _ti = unicodedata.normalize("NFKD", titulo_i0)
+        _ti = "".join(c for c in _ti
+                      if not unicodedata.combining(c))
+        _tj = unicodedata.normalize("NFKD", titulo_j0)
+        _tj = "".join(c for c in _tj
+                      if not unicodedata.combining(c))
+        anuncio_horarios = bool(
+            (_anuncio_general(_ti) and _anuncio_horario(_tj))
+            or (_anuncio_general(_tj) and _anuncio_horario(_ti)))
         if not mismo_marcador and not mismo_hecho_completo \
                 and not evento_con_propio \
                 and not estadistica_compartida \
                 and not estadistica_completa \
                 and not cita_compartida \
+                and not anuncio_horarios \
                 and not cronica_baloncesto:
             if len(compartidas) < 3 or \
                     len(compartidas) / min(len(a), len(b)) < 0.5:
@@ -1116,6 +1171,34 @@ def titulo_es_pagina_datos(titulo, enlace=""):
     # cada tanda tapaba una ruta (/standings/, /stats/, /season/,
     # /round/) y entraba por /es/news/.
     if "dongqiudi.com" in enlace:
+        return True
+    # Plantillas y servicio colados como noticia (top-100 del
+    # 2026-12-21 20:18 UTC, sin resumen propio): crónica/jugadas
+    # plantilla de ESPN Deportes (/cronica/_/juegoId, /jugadas/_/
+    # juegoId, «Resumen del partido Warriors 116-101 Bucks» y
+    # «Relato Suns 105-96 Grizzlies»), ficha de alineaciones de
+    # Eurosport (live-lineup, «NK Celje - NEC Convocatoria &
+    # Alineación»), guía de TV de DAZN («Programación DAZN
+    # España: Guía de TV y qué ver hoy», cupo Champions) y promo
+    # de programa («Sigue en directo el programa Colgados del
+    # Aro», cupo ACB). No son piezas: fuera en la ingesta y sin
+    # gastar cuota IA. Una crónica con titular propio no cae:
+    # se exige la ruta plantilla o la fórmula de servicio.
+    if any(x in enlace for x in ("/cronica/_/juegoid",
+                                  "/jugadas/_/juegoid",
+                                  "live-lineup", "live-line")):
+        return True
+    if "guía de tv" in texto or "guia de tv" in texto or \
+            ("programación" in texto and "qué ver hoy" in texto) or \
+            ("programacion" in texto and "que ver hoy" in texto):
+        return True
+    if "en directo el programa" in texto or \
+            "en vivo el programa" in texto:
+        return True
+    if "convocatoria & alineación" in texto or \
+            "convocatoria y alineación" in texto or \
+            "convocatoria & alineacion" in texto or \
+            "convocatoria y alineacion" in texto:
         return True
     # 1x1/notas «al descanso»: pieza efímera de mitad de partido
     # («El 1x1 del Barça contra la Real Sociedad al descanso»,
@@ -1355,7 +1438,11 @@ def titular_probablemente_ingles(titulo, enlace=""):
         # como noticia sin resumen ni imagen.
         "defends", "defend", "defended", "benching", "benched",
         "drops", "dropped", "starting", "lineup", "ruled",
-        "sidelined", "doubt", "boost", "blow", "setback"
+        "sidelined", "doubt", "boost", "blow", "setback",
+        # «Fàbregas gives verdict on Como performance against
+        # Milan» (Yahoo Sports, top-100 2026-12-21): solo sumaba
+        # on+against y el acento de Fàbregas tapaba el inglés.
+        "gives", "verdict", "performance", "praises", "hails"
     }
     espanol = {
         "el", "la", "los", "las", "del", "de", "en", "con", "para", "por",
