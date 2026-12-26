@@ -365,6 +365,25 @@ def motivo_no_resumible(enlace, titulo):
             ("programación" in titulo and "qué ver hoy" in titulo) or \
             ("programacion" in titulo and "que ver hoy" in titulo):
         return "pagina_de_datos"
+    # Servicio colado tras #314 (top-100 2026-12-26 11:22 UTC):
+    # ficha plantilla de equipo de Footboom («Greystones United:
+    # partidos, resultados y plantilla», /football/team/, sin foto,
+    # cupo Europa League x2), agenda de Olé («Partidos de HOY...:
+    # horario y por dónde ver fútbol en vivo», /agenda-deportiva/)
+    # y guía de TV de La Vanguardia («... hoy en TV: horarios y
+    # canales», /deportes-hoy/). No son piezas. Una noticia sobre
+    # derechos de TV o sobre la plantilla de un equipo no cae:
+    # se exige la ruta plantilla o la fórmula de servicio.
+    if "/football/team/" in enlace or \
+            "partidos, resultados y plantilla" in titulo or \
+            "resultados y plantilla" in titulo:
+        return "pagina_de_datos"
+    if "/agenda-deportiva/" in enlace or "/deportes-hoy/" in enlace or \
+            "horario y por dónde ver" in titulo or \
+            "horario y por donde ver" in titulo or \
+            ("hoy en tv" in titulo and ("horarios" in titulo
+                                        or "canales" in titulo)):
+        return "pagina_de_datos"
     if "en directo el programa" in titulo or \
             "en vivo el programa" in titulo:
         return "pagina_de_datos"
@@ -1191,6 +1210,25 @@ def titulo_es_pagina_datos(titulo, enlace=""):
     if "guía de tv" in texto or "guia de tv" in texto or \
             ("programación" in texto and "qué ver hoy" in texto) or \
             ("programacion" in texto and "que ver hoy" in texto):
+        return True
+    # Servicio colado tras #314 (top-100 2026-12-26 11:22 UTC):
+    # ficha plantilla de equipo de Footboom («Greystones United:
+    # partidos, resultados y plantilla», /football/team/, sin foto,
+    # cupo Europa League x2), agenda de Olé («Partidos de HOY...:
+    # horario y por dónde ver fútbol en vivo», /agenda-deportiva/)
+    # y guía de TV de La Vanguardia («... hoy en TV: horarios y
+    # canales», /deportes-hoy/). No son piezas. Una noticia sobre
+    # derechos de TV o sobre la plantilla de un equipo no cae:
+    # se exige la ruta plantilla o la fórmula de servicio.
+    if "/football/team/" in enlace or \
+            "partidos, resultados y plantilla" in texto or \
+            "resultados y plantilla" in texto:
+        return True
+    if "/agenda-deportiva/" in enlace or "/deportes-hoy/" in enlace or \
+            "horario y por dónde ver" in texto or \
+            "horario y por donde ver" in texto or \
+            ("hoy en tv" in texto and ("horarios" in texto
+                                        or "canales" in texto)):
         return True
     if "en directo el programa" in texto or \
             "en vivo el programa" in texto:
