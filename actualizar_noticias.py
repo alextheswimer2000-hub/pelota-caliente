@@ -2355,6 +2355,26 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
                             "espndeportes.espn.com")):
             puntos -= 2
         return puntos
+    def _calidad_reserva(noticia):
+        # Calidad 0 sin foto ni resumen es host bloqueado
+        # (SPORT/ESPN Deportes 403/sin texto): el suelo >=0 lo
+        # reservaba en paneles Bundesliga/Ligue 1 y en Más
+        # deportes (3 SPORT y 2 boxeo ESPN sin nada en el
+        # top-100 del 2026-12-26 14:41 UTC, 82/100 resúmenes
+        # y 93/100 fotos). No se reserva; puede entrar por
+        # relleno con su tope de host si falta pool.
+        puntos = _calidad_cupo(noticia)
+        if puntos > 0:
+            return True
+        if puntos < 0:
+            return False
+        if noticia.get("imagen") or noticia.get("resumen_propio"):
+            return True
+        # ESPN Deportes es la fuente NBA en español: su cupo
+        # no cae por no traer foto (como hasta ahora).
+        enlace = (noticia.get("enlace") or "").lower()
+        return "espndeportes.espn.com" in enlace and str(
+            noticia.get("competicion", "")).lower() == "nba"
     orden_cupo = sorted(
         noticias,
         key=lambda n: (0 if _en_espanol(n) else 1, -_calidad_cupo(n)))
@@ -2392,7 +2412,7 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
                 break
             if predicado(noticia) and id(noticia) not in reservadas \
                     and _fresca(noticia) \
-                    and _calidad_cupo(noticia) >= 0:
+                    and _calidad_reserva(noticia):
                 reservadas.add(id(noticia))
                 tomadas += 1
     # Paneles de competición de portada (Champions/Premier/LaLiga/
@@ -2428,7 +2448,7 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
             fecha = _fecha(noticia)
             if _corte_panel and fecha and fecha < _corte_panel:
                 continue
-            if _calidad_cupo(noticia) < 0:
+            if not _calidad_reserva(noticia):
                 continue
             reservadas.add(id(noticia))
             tomadas += 1
@@ -2454,7 +2474,7 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
         fecha = _fecha(noticia)
         if _corte and fecha and fecha < _corte:
             continue
-        if _calidad_cupo(noticia) < 0:
+        if not _calidad_reserva(noticia):
             continue
         reservadas.add(id(noticia))
         tomadas += 1
@@ -2625,10 +2645,16 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
     # cupo cuentan; si no hay candidatas suficientes, la
     # pasada forzada rellena con las apartadas en su orden.
     TOPE_POR_MEDIO = 30
+    def _medio_canonico(noticia):
+        # «AS» y «Diario AS» son el mismo medio con dos nombres
+        # de feed: contaban por separado para el tope de 30
+        # (17+7=24 en el top-100 del 2026-12-26).
+        medio = str(noticia.get("medio", "")).strip().lower()
+        return "as" if medio in ("as", "diario as") else medio
     conteo_por_medio = {}
     for noticia in noticias:
         if id(noticia) in seleccionadas:
-            medio = str(noticia.get("medio", "")).strip().lower()
+            medio = _medio_canonico(noticia)
             conteo_por_medio[medio] = conteo_por_medio.get(medio, 0) + 1
     # Directos caducados: un «en directo» de hace >3 h respecto a la
     # noticia más reciente ya no es directo (2026-12-19 22:34 UTC:
@@ -2657,6 +2683,20 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
             if id(noticia) in seleccionadas:
                 continue
             host = _host_bloqueado(noticia)
+            if not forzar and host \
+                    and not (host == "espndeportes.espn.com"
+                             and str(noticia.get(
+                                 "competicion", "")).lower() == "nba") \
+                    and _cuenta_para_tope(noticia) \
+                    and not noticia.get("imagen") \
+                    and not noticia.get("resumen_propio"):
+                # Sin foto ni resumen y host que bloquea: no
+                # entra por frescura dentro de su tope, espera
+                # como sin calidad posible (3 SPORT + 2 ESPN
+                # sin nada el 2026-12-26); el forzado final la
+                # devuelve si falta pool.
+                apartadas.append(noticia)
+                continue
             if not forzar and host and _cuenta_para_tope(noticia) \
                     and conteo_bloqueados.get(host, 0) \
                     >= TOPES_HOST_BLOQUEADO[host]:
@@ -2680,7 +2720,7 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
                     and conteo_directos >= TOPE_DIRECTOS_SIN_CALIDAD:
                 apartadas.append(noticia)
                 continue
-            medio = str(noticia.get("medio", "")).strip().lower()
+            medio = _medio_canonico(noticia)
             if not forzar and conteo_por_medio.get(medio, 0) \
                     >= TOPE_POR_MEDIO:
                 apartadas.append(noticia)
