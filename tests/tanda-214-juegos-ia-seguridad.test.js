@@ -18,7 +18,7 @@ assert.ok(mig.includes("pg_advisory_xact_lock"), "freno chat sin carrera");
 assert.ok(mig.includes("grant select on table public.live_chat_public to anon, authenticated"), "espejo lectura publica");
 assert.ok(!/grant (insert|update|delete)[^;]*live_chat_public/.test(mig), "espejo sin escritura cliente");
 const index = (read("index.html")+read("portada.css")+read("portada.js"));
-assert.ok(index.includes('from("live_chat_public").select("id,display_name,message,created_at")'), "chat carga del espejo");
+assert.ok(index.includes('from("live_chat_public").select("id,display_name,message,created_at,avatar_choice")'), "chat carga del espejo");
 assert.strictEqual((index.match(/table:"live_chat_public"/g) || []).length, 2, "chat realtime del espejo");
 assert.ok(index.includes('from("live_chat_messages").insert('), "chat inserta en el original");
 assert.ok(index.includes("from('live_chat_messages').delete()"), "chat borra en el original");

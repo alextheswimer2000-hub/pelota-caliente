@@ -4,7 +4,7 @@ for(const [html,css,js,max] of [["index.html","portada.css","portada.js",45000],
  const h=read(html);
  assert.ok(Buffer.byteLength(h)<max,html+" ligero: "+Buffer.byteLength(h));
  assert.ok(h.includes(`<link rel="stylesheet" href="./${css}">`),html+" enlaza css");
- assert.ok(h.includes(`<script src="./${js}"></script>`),html+" enlaza js en su punto");
+ assert.ok(h.includes(`<script defer src="./${js}"></script>`),html+" enlaza js en su punto");
  assert.ok(h.includes(`<link rel="preload" as="script" href="./${js}" fetchpriority="low">`),html+" preload js");
  assert.ok(read(css).length>30000&&read(js).length>60000,html+" piezas con contenido");
  assert.ok(read("sw.js").includes(`"./${css}"`)&&read("sw.js").includes(`"./${js}"`),html+" piezas protegidas poda");

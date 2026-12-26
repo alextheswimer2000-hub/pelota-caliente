@@ -35,7 +35,7 @@ for (const name of fs.readdirSync(root).filter((n) => n.endsWith(".html"))) {
 // Desde la tanda 235 tambien calendario/clasificaciones/equipo/equipos/
 // estadisticas-jugadores/crear-partida (antes paraban el parser).
 for (const page of ["basket-arena.html", "fantasy.html", "juegos.html", "porra.html",
-  "calendario.html", "clasificaciones.html", "equipo.html", "equipos.html",
+  "clasificaciones.html", "equipo.html", "equipos.html",
   "estadisticas-jugadores.html", "crear-partida.html"]) {
   const html = read(page);
   const cdn = html.indexOf(`<script defer src="${CDN}"></script>`);
@@ -53,13 +53,13 @@ for (const page of [
   assert.ok(!/<script[^>]+supabase-js/.test(head), `${page}: CDN bloqueante fuera del head (preload si vale)`);
   assert.ok(
     html.includes(
-      `<script src="${CDN}"></script>\n<script src="./supabase-guard.js"></script>`
+      `<script defer src="${CDN}"></script>\n<script defer src="./supabase-guard.js"></script>`
     ) ||
       html.includes(
-        `<script src="${CDN}"></script><script src="./supabase-guard.js"></script>`
+        `<script defer src="${CDN}"></script><script defer src="./supabase-guard.js"></script>`
       ) ||
       html.includes(
-        `<script src="${CDN}"></script>\n<script src="./supabase-guard.js"></script>\n<script>`
+        `<script defer src="${CDN}"></script>\n<script defer src="./supabase-guard.js"></script>\n<script>`
       ),
     `${page}: CDN + guarda antes del script principal`
   );

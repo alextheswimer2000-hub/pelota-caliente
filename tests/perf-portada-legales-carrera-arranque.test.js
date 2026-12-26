@@ -17,8 +17,7 @@ assert.ok(Buffer.byteLength(index)<30000,"index ligero: "+Buffer.byteLength(inde
 assert.ok(!/<style[\s>]/.test(index),"index sin style inline");
 const order=["portada.css","portada-inicio.css","navegacion.css","barra-inferior.css","accesibilidad.css","portada-extra.css"];
 for(let i=1;i<order.length;i++)assert.ok(index.indexOf(order[i-1])<index.indexOf(order[i]),"cascada "+order[i]);
-assert.ok(index.includes('<script src="./portada-arranque.js"></script>'),"arranque clasico");
-assert.ok(!index.includes('<script defer src="./portada-arranque.js">'),"arranque sin defer");
+assert.ok(index.includes('<script defer src="./portada-arranque.js"></script>'),"arranque con defer tras el DOM");
 assert.ok(index.indexOf('data-basket-tab')<index.indexOf("portada-arranque.js"),"tabs en DOM antes del arranque");
 assert.ok(index.indexOf('id="live-chat-launcher"')<index.indexOf("portada-arranque.js"),"chat en DOM antes");
 for(const t of ["#account-profile-editor","content-visibility:auto",":focus-visible"])

@@ -1480,7 +1480,11 @@ def titular_probablemente_ingles(titulo, enlace=""):
         # «Fàbregas gives verdict on Como performance against
         # Milan» (Yahoo Sports, top-100 2026-12-21): solo sumaba
         # on+against y el acento de Fàbregas tapaba el inglés.
-        "gives", "verdict", "performance", "praises", "hails"
+        "gives", "verdict", "performance", "praises", "hails",
+        # BBC F1 2026-12-26: «From caravans to Las Vegas - Palmowski's
+        # road to F1 Academy glory» solo sumaba from+to y «las» (Las
+        # Vegas) contaba como marcador español.
+        "road", "glory", "caravans"
     }
     espanol = {
         "el", "la", "los", "las", "del", "de", "en", "con", "para", "por",
@@ -1872,7 +1876,9 @@ def clasificar_deporte(medio, titulo, enlace, categoria_base):
         # NHL y boxeo entraban como «deportes»/«argentina» (Olé y ESPN
         # Deportes, 2026-12-19) y ocupaban hueco de fútbol/baloncesto.
         ("hockey", [r"\bnhl\b", r"\bhockey\b"]),
-        ("boxeo", [r"\bboxeo\b", r"\bboxing\b"]),
+        # «Boxing Day» es la jornada navideña de la Premier, no boxeo:
+        # Buendía/Aston Villa y Dick Kerr Ladies salían «boxeo» (2026-12-26).
+        ("boxeo", [r"\bboxeo\b", r"\bboxing\b(?! day)"]),
         ("cricket", [r"\bcricket\b"]),
         ("golf", [r"\bgolf\b"]),
         ("rugby", [r"\brugby\b"]),
@@ -1909,7 +1915,7 @@ def clasificar_deporte(medio, titulo, enlace, categoria_base):
                         r"joel embiid", r"jayson tatum", r"kevin durant",
                         r"anthony davis", r"victor wembanyama",
                         r"\bunicaja\b", r"\bbaskonia\b", r"\bjoventut\b",
-                        r"valencia basket", r"gran canaria",
+                        r"valencia basket", r"dreamland gran canaria", r"gran canaria basket",
                         r"\bbreogan\b", r"\bbreogán\b", r"bilbao basket",
                         r"ucam murcia", r"casademont zaragoza",
                         r"panathinaikos", r"olympiacos", r"fenerbahce",
@@ -1956,6 +1962,20 @@ def clasificar(medio, titulo, enlace, categoria_base):
     # Las competiciones africanas no deben confundirse con las competiciones UEFA.
     if re.search(r"caf champions league|african champions league", texto):
         return "internacional"
+    # Fútbol base no es LaLiga ni ACB: el Barça rumbo a Gran Canaria
+    # para LaLiga FC Futures salía «acb» por «gran canaria» y los
+    # horarios del Infantil B salían «laliga» (2026-12-26).
+    if re.search(r"futbol base|fútbol base|fc futures|\binfantil\b|\bjuvenil\b|\bcadete\b", texto):
+        return "general"
+    # Serie A brasileña / Liga Carioca no es la Serie A italiana:
+    # «Americano vs Flamengo» (TUDN /brasileno-serie-a/) ocupaba el
+    # panel Serie A como página de partido futuro (2026-12-26).
+    if re.search(r"brasileno serie a|brasileño serie a|liga carioca|\bflamengo\b", texto):
+        return "internacional"
+    # El superordenador de LaLiga menciona Champions/Europa League
+    # de pasada; la noticia es de LaLiga, no del panel Europa League.
+    if "superordenador" in texto and "laliga" in texto:
+        return "laliga"
 
     # Primero identificamos deportes no futbolísticos para evitar que una mención
     # secundaria a LaLiga contamine una noticia de Fórmula 1, tenis o baloncesto.
@@ -2040,7 +2060,9 @@ def clasificar(medio, titulo, enlace, categoria_base):
                      r"as\.com futbol segunda(?! rfef)"]),
         ("rfef", [r"primera rfef", r"segunda rfef", r"\brfef\b"]),
         ("femenino", [r"copa de la reina", r"copa reina", r"liga f\b",
-                      r"futbol femenino", r"fútbol femenino"]),
+                      r"futbol femenino", r"fútbol femenino",
+                      r"one club woman", r"dick kerr ladies",
+                      r"\brolfo\b", r"\brolf[öo]\b"]),
         ("laliga", [r"laliga", r"la liga",
                     r"as\.com futbol primera(?! rfef| catalana)"]),
         ("seriea", [r"serie a", r"scudetto", r"calcio"]),

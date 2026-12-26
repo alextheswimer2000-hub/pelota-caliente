@@ -7,7 +7,7 @@ for(const base of ["jugador","crear-partida"]){
  const h=read(base+".html");
  assert.ok(Buffer.byteLength(h)<10000,base+" ligero: "+Buffer.byteLength(h));
  assert.ok(h.includes(`<link rel="stylesheet" href="./${base}.css">`),base+" enlaza css");
- assert.ok(h.includes(`<script src="./${base}.js"></script>`),base+" enlaza js en su punto");
+ assert.ok(h.includes(`<script src="./${base}.js"></script>`)||h.includes(`<script defer src="./${base}.js"></script>`),base+" enlaza js en su punto");
  assert.ok(h.includes(`<link rel="preload" as="script" href="./${base}.js" fetchpriority="low">`),base+" preload js");
  assert.ok(read(base+".css").length>3000&&read(base+".js").length>10000,base+" piezas con contenido");
  assert.ok(h.indexOf(base+".css")<h.indexOf("accesibilidad.css"),base+" cascada intacta");
@@ -46,7 +46,7 @@ const prot=sw.split("PROTECTED_PATHS")[1].split("]);")[0];
 for(const f of ["jugador.css","jugador.js","fantasy.css"])
  assert.ok(prot.includes(`"./${f}"`),"poda protege "+f);
 const index=read("index.html");
-assert.ok(index.includes('<script src="./portada-arranque.js"></script>'),"portada carga arranque");
+assert.ok(index.includes('<script defer src="./portada-arranque.js"></script>'),"portada carga arranque");
 assert.ok(read("portada-arranque.js").includes('["jugador.css","style"]')&&read("portada-arranque.js").includes('["jugador.js","script"]'),"portada precarga piezas de jugador");
 assert.ok(Number((sw.match(/CACHE_NAME = "pelota-caliente-v(\d+)"/)||[])[1])>=103,"SW v103 o posterior");
 /* Directo 10s y contador privado intactos: este frente no los toca. */

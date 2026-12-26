@@ -12,7 +12,7 @@ ok(s.includes('--crest-hue')&&s.includes('clip-path:polygon'),'fallback escudo b
 ok(!s.includes('cache:"no-store"')&&!s.includes('"&t="+Date.now()'),'sin cache-buster que frenaba la carga');
 ok(s.includes('Promise.allSettled([fetchJson("./datos_proximos.json")'),'calendarios en paralelo');
 ok(s.includes('const apiPromise=load();'),'directo en paralelo, no en serie');
-ok(s.includes('[...apiMatches,...fallback]'),'fusion API+calendario: RFEF no desaparece');
+ok(s.includes('[...fallback,...apiMatches]'),'fusion API+calendario: RFEF no desaparece y el directo prevalece');
 ok(s.includes('content-visibility:auto'),'render ligero de ligas fuera de pantalla');
 ok(s.includes('rel="preload" as="fetch" href="./datos_proximos.json"'),'preload calendario');
 if(f){console.error(f+' fallos');process.exit(1)}console.log('OK marcadores-veloz-escudos');

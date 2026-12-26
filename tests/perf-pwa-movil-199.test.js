@@ -58,7 +58,7 @@ for (const page of pages) {
       page + ": precarga Supabase sin cargar la libreria (descarga inutil)");
   }
 }
-assert(preloaded >= 11, "11+ paginas con Supabase precargado");
+assert(preloaded >= 10, "10+ paginas con Supabase precargado (calendario ya no lo carga al abrir)");
 
 const index = (read("index.html")+read("portada.css")+read("portada.js"));
 assert(index.includes('<link rel="preload" as="fetch" href="./noticias.json" crossorigin'),
