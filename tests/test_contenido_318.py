@@ -13,13 +13,21 @@ RAIZ = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ / "tests"))
 from test_contenido_240 import cargar_recolector  # noqa: E402
 
-_r = cargar_recolector()
-clasificar = _r["clasificar"]
-clasificar_deporte = _r["clasificar_deporte"]
-titular_probablemente_ingles = _r["titular_probablemente_ingles"]
+clasificar = clasificar_deporte = titular_probablemente_ingles = None
 
 
 class Contenido318(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        # No cargar al importar: cargar_recolector sustituye
+        # requests.Session por un stub y rompería en CI los módulos
+        # que se importan después en el discover.
+        global clasificar, clasificar_deporte, titular_probablemente_ingles
+        r = cargar_recolector()
+        clasificar = r["clasificar"]
+        clasificar_deporte = r["clasificar_deporte"]
+        titular_probablemente_ingles = r["titular_probablemente_ingles"]
+
     def test_boxing_day_es_futbol_no_boxeo(self):
         titulo = "Buendía, titular en el Aston Villa por el primer partido del Boxing Day de la Premier League"
         enlace = "https://www.ole.com.ar/futbol-internacional/inglaterra/buendia.html"
