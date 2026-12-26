@@ -65,3 +65,5 @@ body:has(#jugadores) header .top{justify-content:space-between}
  #playersTable tbody td:nth-child(n+2){width:33.333%!important}
  #playersTable .avatar{width:34px;height:34px}
 }
+/* Rendimiento tras #315: historial y tarjetas de partido fuera de pantalla no se pintan en movil. */
+@media(max-width:820px){.match-card,.history-panel,.stadium-card{content-visibility:auto;contain-intrinsic-size:auto 300px}}

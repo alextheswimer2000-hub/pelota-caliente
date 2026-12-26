@@ -29,8 +29,8 @@ assert(gen.includes('candidatas.sort(key=lambda n: str(n.get("fecha") or ""), re
 const manifest = JSON.parse(read("manifest.json"));
 assert(manifest.icons.length >= 2, "manifest con iconos");
 assert(manifest.icons.every((i) => !i.src.endsWith(".png")),
-  "manifest sin PNG roto (texto base64)");
-assert(manifest.icons.some((i) => i.purpose === "maskable"),
+  "manifest sin PNG roto (texto base64, no binario)");
+assert(manifest.icons.some((i) => (i.purpose || "").includes("maskable")),
   "manifest con icono maskable");
 
 const pages = fs.readdirSync(".").filter((f) => f.endsWith(".html"));

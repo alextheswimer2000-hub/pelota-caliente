@@ -26,7 +26,7 @@ assert(!sw.includes('"./modo-carrera.html",\n  "./clasificaciones.html"'),
 
 /* Manifest: maskable propio a sangre completa, any sigue en icon.svg. */
 const manifest = JSON.parse(read("manifest.json"));
-const maskable = manifest.icons.find((i) => i.purpose === "maskable");
+const maskable = manifest.icons.find((i) => (i.purpose || "").includes("maskable"));
 assert(maskable && maskable.src === "./icon-maskable.svg",
   "manifest maskable debe ser icon-maskable.svg");
 assert(manifest.icons.some((i) => i.purpose === "any" &&
