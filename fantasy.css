@@ -369,3 +369,9 @@ button{touch-action:manipulation}
 
 /* FANTASY MOBILE V137: elimina el desenfoque de la barra fija; en iPhone se repinta durante el scroll y no necesita backdrop blur. */
 @media(max-width:760px){.pc-fantasy-bottom{-webkit-backdrop-filter:none;backdrop-filter:none}}
+
+
+/* Rendimiento tras #322: mercado por tandas de 24 tarjetas (antes hasta 80 de golpe, ~1.400 nodos y 56 fotos lazy menos en el primer pintado movil) y tarjetas fuera de pantalla sin pintar. */
+.market-more{grid-column:1/-1;min-height:48px;border:1px solid #46536a;border-radius:11px;background:#1b2431;color:#e8edf5;font-weight:900;font-size:12px;cursor:pointer}
+.market-more:hover{border-color:var(--gold);color:var(--gold)}
+@media(max-width:820px){#market .player-card{content-visibility:auto;contain-intrinsic-size:auto 430px}}

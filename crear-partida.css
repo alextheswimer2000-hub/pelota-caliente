@@ -86,3 +86,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
  .cp-club{min-height:54px;padding:8px 10px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+
+/* Rendimiento tras #322: clubes fuera de la zona visible de la rejilla sin pintar. */
+.cp-club{content-visibility:auto;contain-intrinsic-size:auto 64px}

@@ -8,3 +8,8 @@ main{max-width:1120px;margin:auto;padding:27px 20px 60px}.hero{padding:30px;bord
 
 /* Rendimiento movil tras #309: tarjetas de equipo fuera de pantalla sin pintar hasta acercarse. */
 @media(max-width:820px){.grid .team{content-visibility:auto;contain-intrinsic-size:auto 150px}}
+
+
+/* Rendimiento tras #322: rejilla por tandas de 60 equipos (antes 180 tarjetas y escudos de golpe). */
+.teams-more{grid-column:1/-1;min-height:48px;border:1px solid #46536a;border-radius:11px;background:#1b2431;color:#e8edf5;font-weight:1000;font-size:12px;cursor:pointer}
+.teams-more:hover{border-color:var(--gold);color:var(--gold)}
