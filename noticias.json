@@ -1,38 +1,38 @@
 {
-  "ultima_actualizacion": "2026-12-26T05:09:58.496949+00:00",
+  "ultima_actualizacion": "2026-12-26T05:47:24.525549+00:00",
   "total_noticias": 100,
   "total_con_resumen_propio": 86,
   "pendientes_de_resumen": 14,
-  "pendientes_resumibles_auto": 10,
+  "pendientes_resumibles_auto": 11,
   "diagnostico_resumenes": {
-    "actualizado": "2026-12-26T05:09:59.767796+00:00",
+    "actualizado": "2026-12-26T05:47:37.021006+00:00",
     "total": 100,
     "con_resumen_propio": 86,
     "pendientes_total": 14,
-    "pendientes_resumibles": 10,
+    "pendientes_resumibles": 11,
     "no_resumibles_auto": {
       "video_o_galeria": 2,
-      "enlace_indirecto": 1,
       "directo_en_vivo": 1
     },
-    "no_resumibles_total": 4,
-    "cobertura_sobre_resumibles_pct": 89.6,
+    "no_resumibles_total": 3,
+    "cobertura_sobre_resumibles_pct": 88.7,
     "ultima_ejecucion": {
-      "fecha": "2026-12-26T05:09:59.713870+00:00",
-      "revisados": 3,
+      "fecha": "2026-12-26T05:47:37.015016+00:00",
+      "revisados": 9,
       "generados": 0,
       "descartes": {
-        "sin_texto": 1,
-        "http_fuente": 2
+        "http_fuente": 3,
+        "copia_literal": 2,
+        "sin_texto": 2
       },
-      "en_espera_omitidos": 7,
+      "en_espera_omitidos": 8,
       "segunda_pasada": {
-        "revisados": 0,
+        "revisados": 2,
         "generados": 0
       },
       "aplazados_segunda_pasada": 0,
       "reintentos_espera": {
-        "revisados": 0,
+        "revisados": 4,
         "generados": 0
       },
       "imagenes_nuevas": 0,
@@ -66,16 +66,16 @@
     }
   },
   "diagnostico_imagenes": {
-    "actualizado": "2026-12-26T05:09:59.767867+00:00",
+    "actualizado": "2026-12-26T05:47:37.021079+00:00",
     "total": 100,
-    "con_imagen": 92,
-    "sin_imagen": 8
+    "con_imagen": 91,
+    "sin_imagen": 9
   },
   "duplicados_descartados": 27,
   "directos_duplicados_descartados": 0,
-  "casi_identicas_descartadas": 19,
+  "casi_identicas_descartadas": 18,
   "sin_fecha_descartadas": 0,
-  "caducadas_48h_descartadas": 483,
+  "caducadas_48h_descartadas": 472,
   "fuentes": [
     {
       "medio": "Marca",
@@ -119,7 +119,7 @@
     },
     {
       "medio": "Champions League · Actualidad internacional",
-      "noticias": 11,
+      "noticias": 10,
       "estado": "Correcto"
     },
     {
@@ -149,7 +149,7 @@
     },
     {
       "medio": "Ligue 1 · Actualidad internacional",
-      "noticias": 25,
+      "noticias": 26,
       "estado": "Correcto"
     },
     {
@@ -279,12 +279,26 @@
     },
     {
       "medio": "Jijantes / Gerard Romero (YouTube)",
-      "noticias": 15,
-      "estado": "Correcto"
+      "noticias": 0,
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
     }
   ],
-  "incidencias_activas": [],
+  "incidencias_activas": [
+    {
+      "medio": "Jijantes / Gerard Romero (YouTube)",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
+    }
+  ],
   "historial_alertas": [
+    {
+      "fecha": "2026-12-26T05:47:24.296668+00:00",
+      "tipo": "incidencia",
+      "medio": "Jijantes / Gerard Romero (YouTube)",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
+    },
     {
       "fecha": "2026-12-26T05:09:58.254005+00:00",
       "tipo": "recuperacion",
@@ -627,28 +641,9 @@
       "medio": "ESPN · NBA",
       "estado": "Sin titulares válidos",
       "detalle": ""
-    },
-    {
-      "fecha": "2026-12-19T20:58:23.073240+00:00",
-      "tipo": "incidencia",
-      "medio": "Eurohoops",
-      "estado": "Sin titulares válidos",
-      "detalle": ""
     }
   ],
   "enlaces_resueltos_google": {
-    "f9656cbb3a81d2a5": "https://as.com/baloncesto/euroliga/un-ex-de-la-nba-para-sergio-scariolo-f202612-n/",
-    "902bea24659ce107": "https://acb.com/es/liga/noticias/el-retorno-del-rey-del-pop-en-el-top5-gwm-146740",
-    "13d2d9d694444d76": "https://www.beinsports.com/es-us/football/ligue-1/articles/el-psg-busca-cerrar-un-a%C3%B1o-extraordinario-en-los-globe-soccer-awards-2026-12-24",
-    "3c43b6d78d015977": "https://m.dongqiudi.com/es/article/100101669",
-    "5f170a19b14c8e8b": "https://m.dongqiudi.com/es/news/494531",
-    "7e5ef8dea41420a8": "https://m.dongqiudi.com/es/news/487951",
-    "6f9f189e24920030": "https://m.dongqiudi.com/es/news/486870",
-    "43f6cb6e6fb96a9d": "https://onefootball.com/es/video/labordas-brilliant-finish-seals-vancouver-whitecaps-mls-cup-champions-43988858",
-    "957dd7d71f589432": "https://www.marca.com/baloncesto/nba/2026/12/24/momento-exacto-lesion-doncic-enciende-todas-alarmas-video.html",
-    "016ee24349bc174b": "https://www.mundodeportivo.com/baloncesto/euroliga/20261223/1004266331/exazulgrana-satoransky-ultima-salida-hapoel-fichaje-equipo-top-euroliga.html",
-    "250dd30eb1230a6d": "https://as.com/baloncesto/euroliga/scariolo-empieza-a-tope-f202612-n/",
-    "2457ccc07eba0869": "https://espndeportes.espn.com/basquetbol/nba/juego/_/juegoId/401910166/bucks-spurs",
     "d574fe13e47df4dc": "https://www.marca.com/baloncesto/euroliga/2026/12/21/nuevo-hapoel-scariolo-toma-forma-incorporacion-jared-butler-2029.html",
     "ea7017346aba3e02": "https://www.marca.com/baloncesto/euroliga/2026/12/21/regalo-scariolo-llegar-hapoel-tel-aviv.html",
     "def5db8739030944": "https://www.footboom1.com/es/football/team/mezofalva",
@@ -1136,7 +1131,19 @@
     "a060c38b1dbc902e": "https://www.sport.es/es/videos/futbol/20261222/predictor-opta-bundesliga-opciones-bayern/137767432.shtml",
     "5fa31d288bed4f6c": "https://m.dongqiudi.com/es/article/100101597",
     "64cf9881f816e44d": "https://m.dongqiudi.com/es/match/54494497",
-    "ee0651d6fb616812": "https://m.dongqiudi.com/es/match/54494511"
+    "ee0651d6fb616812": "https://m.dongqiudi.com/es/match/54494511",
+    "af615f54ab78bf95": "https://www.espn.com/nba/recap?gameId=401909100",
+    "e6b55bf0ad4bf271": "https://acb.com/es/liga/noticias/la-historia-de-julia-y-gabriel-una-historia-de-navidad-acb-146753",
+    "afe927d9067fe94b": "https://www.marca.com/baloncesto/euroliga/2026/12/23/estrella-roja-baskonia-horario-ver-hoy-tv-canal-partido-euroliga.html",
+    "aaa50afd6180f473": "https://www.marca.com/baloncesto/euroliga/2026/12/23/zalgiris-valencia-basket-horario-ver-hoy-tv-canal-partido-euroliga.html",
+    "f3beb1b909e38e6f": "https://www.mundodeportivo.com/baloncesto/nba/20261223/1004266197/nba-aprueba-creacion-franquicia-numero-31-vegas-2029.html",
+    "1a58babaf50c9f79": "https://as.com/baloncesto/nba/aday-cumple-oklahoma-no-f202612-n/",
+    "10b398b1b9ffdd0a": "https://www.dazn.com/es-ES/news/futbol/donde-ver-ligue1-directo-tv-espana-liga-francesa/i3xdu8e9ht371va7fxu318wdp",
+    "cd3097693234f054": "https://www.soyfutbol.com/noticias/mateo-chavez-lanza-un-reto-a-la-hormiga-gonzalez-en-europa-para-2027-se-enfrentaran-20261220-0010.html",
+    "bed01d6845dd5a6c": "https://www.sportytrader.com/us/picks/sunderland-crystal-palace-395258/",
+    "a1331654975bd4ad": "https://www.beinsports.com/en-mena/football/copa-del-rey/antequera-vs-real-sociedad-2027-01-06",
+    "29ab5d8cb7dd1ce1": "https://m.dongqiudi.com/es/match/54494514",
+    "a20d4e745bd9f7ad": "https://m.dongqiudi.com/es/match/54494503"
   },
   "intentos_resolucion_google": {
     "bf67a4bcaaba59f6": "2026-12-20T00:02:17.917900+00:00",
@@ -1164,6 +1171,17 @@
       "tipo_contenido": "noticia",
       "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2018/09/02/60e7a01bf3251.jpeg",
       "resumen_propio": "El Huesca venció al Barça por 8-2, un resultado histórico que situó al equipo blaugrana como líder de la Liga. Messi, con dos goles y dos asistencias, y Suárez, con dos tantos, fueron los máximos goleadores del encuentro."
+    },
+    {
+      "titulo": "Resumen del partido Bears 21-19 Packers (25 de Dic., 2026)",
+      "medio": "ESPN Deportes",
+      "enlace": "https://espndeportes.espn.com/futbol-americano/nfl/cronica/_/juegoId/401873141",
+      "fecha": "2026-12-26T01:28:01+00:00",
+      "competicion": "deportes",
+      "deporte": "futbol-americano",
+      "tipo_contenido": "noticia",
+      "imagen": "http://s.espncdn.com/stitcher/sports/football/nfl/events/401873141.png?templateId=espn.com.share.1",
+      "resumen_propio": "Caleb Williams y los Bears aseguran su pase a los playoffs por segunda temporada consecutiva tras imponerse por 21-19 a los Packers, mientras Detroit también se clasifica."
     },
     {
       "titulo": "LeBron le roba la Navidad a los Lakers",
@@ -1405,17 +1423,6 @@
       "resumen_propio": "La Real Federación de Fútbol de Marruecos celebró una reunión con el Gobierno y la Fundación 2030 para evaluar las infraestructuras y las exigencias de la candidatura, que incluye la final del Mundial."
     },
     {
-      "titulo": "Resumen del partido Bears 21-19 Packers (25 de Dic., 2026)",
-      "medio": "ESPN Deportes",
-      "enlace": "https://espndeportes.espn.com/futbol-americano/nfl/cronica/_/juegoId/401873141",
-      "fecha": "2026-12-25T21:17:13+00:00",
-      "competicion": "deportes",
-      "deporte": "futbol-americano",
-      "tipo_contenido": "noticia",
-      "imagen": "http://s.espncdn.com/stitcher/sports/football/nfl/events/401873141.png?templateId=espn.com.share.1",
-      "resumen_propio": "Caleb Williams y los Bears aseguran su pase a los playoffs por segunda temporada consecutiva tras imponerse por 21-19 a los Packers, mientras Detroit también se clasifica."
-    },
-    {
       "titulo": "Wembanyama se venga en el Madison",
       "medio": "Diario AS",
       "enlace": "https://as.com/baloncesto/nba/wembanyama-se-venga-en-el-madison-f202612-n/",
@@ -1639,6 +1646,15 @@
       "tipo_contenido": "noticia",
       "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/25/6b2ea18248f94.jpeg",
       "resumen_propio": "El extremo del Barça acudió con su pareja a la velada de boxeo en Dubai y protagonizó momentos destacados como saludar a figuras del deporte y subir al ring. Tras ver el combate que terminó con un KO de Cedric Doumbé, Yamal se marchará a recoger el premio de Mejor Jugador de la Temporada."
+    },
+    {
+      "titulo": "El Barça vuelve a tener un lío con Ter Stegen",
+      "medio": "SPORT",
+      "enlace": "https://www.sport.es/es/noticias/barca/barca-vuelve-lio-ter-stegen-137828149",
+      "fecha": "2026-12-25T17:31:00+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia"
     },
     {
       "titulo": "Scariolo: \"Si todo estuviera perfecto, no estaría en el Hapoel\"",
@@ -1923,16 +1939,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/16/6b225d4864779.jpeg",
       "resumen_propio": "El Getafe cuenta con José Bordalás, quien dirigió al club en dos de sus cuatro campañas europeas y salvó la categoría en su segunda etapa. El técnico, que debutó en Primera tras ascender al Alavés, busca enderezar el rumbo tras una primera vuelta complicada."
-    },
-    {
-      "titulo": "CHARLAMOS CON ELENA PUÑITOS DURÁN. SUS INICIOS, EL MUNDIAL, EL BARÇA...",
-      "medio": "Jijantes / Gerard Romero (YouTube)",
-      "enlace": "https://www.youtube.com/watch?v=6Sh01D4cLXU",
-      "fecha": "2026-12-25T11:00:09+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "video",
-      "imagen": "https://i3.ytimg.com/vi/6Sh01D4cLXU/hqdefault.jpg"
     },
     {
       "titulo": "Expediente Lo Celso",
