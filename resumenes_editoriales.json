@@ -7030,7 +7030,7 @@
     }
   ],
   "progreso_revision": {
-    "ultima_url_revisada": "https://www.365scores.com/es/football/league/fifa-world-cup-5930",
+    "ultima_url_revisada": "https://www.sport.es/es/noticias/futbol-internacional/bundesliga/novato-le-teme-nadie-claves-137529228",
     "fallos": {
       "https://www.365scores.com/es/football/league/fifa-world-cup-5930": {
         "intentos": 25,
@@ -7046,8 +7046,8 @@
         "detalle": "HTTP 403"
       },
       "https://www.sport.es/es/noticias/futbol-internacional/bundesliga/novato-le-teme-nadie-claves-137529228": {
-        "intentos": 8,
-        "ultimo": "2026-12-26T02:52:22.603723+00:00",
+        "intentos": 9,
+        "ultimo": "2026-12-26T05:09:59.525378+00:00",
         "motivo": "http_fuente",
         "via": 5,
         "detalle": "HTTP 403"
@@ -7072,8 +7072,8 @@
         "via": 5
       },
       "https://www.sport.es/es/noticias/real-madrid/endrick-reta-madrid-mou-quiere-137830408": {
-        "intentos": 5,
-        "ultimo": "2026-12-26T02:52:22.371012+00:00",
+        "intentos": 6,
+        "ultimo": "2026-12-26T05:09:59.313902+00:00",
         "motivo": "http_fuente",
         "via": 5,
         "detalle": "HTTP 403"
@@ -7090,28 +7090,33 @@
         "motivo": "http_fuente",
         "via": 5,
         "detalle": "HTTP 403"
+      },
+      "https://espndeportes.espn.com/basquetbol/nba/cronica/_/juegoId/401909099": {
+        "intentos": 1,
+        "ultimo": "2026-12-26T05:09:58.923315+00:00",
+        "motivo": "sin_texto",
+        "via": 5
       }
     },
     "ultima_ejecucion": {
-      "fecha": "2026-12-26T04:26:44.046650+00:00",
-      "revisados": 12,
-      "generados": 3,
+      "fecha": "2026-12-26T05:09:59.713870+00:00",
+      "revisados": 3,
+      "generados": 0,
       "descartes": {
-        "http_fuente": 2,
-        "copia_literal": 2,
-        "sin_texto": 2
+        "sin_texto": 1,
+        "http_fuente": 2
       },
-      "en_espera_omitidos": 9,
+      "en_espera_omitidos": 7,
       "segunda_pasada": {
-        "revisados": 3,
-        "generados": 1
+        "revisados": 0,
+        "generados": 0
       },
       "aplazados_segunda_pasada": 0,
       "reintentos_espera": {
-        "revisados": 6,
-        "generados": 2
+        "revisados": 0,
+        "generados": 0
       },
-      "imagenes_nuevas": 3,
+      "imagenes_nuevas": 0,
       "imagenes_revisadas": 1
     },
     "fallos_imagen": {
@@ -7148,6 +7153,11 @@
       "https://www.sport.es/es/noticias/premier-league/navidad-incomoda-xabi-alonso-chelsea-137829116": {
         "intentos": 1,
         "ultimo": "2026-12-26T04:26:44.046585+00:00",
+        "via": 5
+      },
+      "https://espndeportes.espn.com/basquetbol/nba/cronica/_/juegoId/401909099": {
+        "intentos": 1,
+        "ultimo": "2026-12-26T05:09:59.713818+00:00",
         "via": 5
       }
     }

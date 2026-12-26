@@ -1,48 +1,48 @@
 {
-  "ultima_actualizacion": "2026-12-26T04:26:24.414512+00:00",
+  "ultima_actualizacion": "2026-12-26T05:09:58.496949+00:00",
   "total_noticias": 100,
-  "total_con_resumen_propio": 88,
-  "pendientes_de_resumen": 12,
-  "pendientes_resumibles_auto": 9,
+  "total_con_resumen_propio": 86,
+  "pendientes_de_resumen": 14,
+  "pendientes_resumibles_auto": 10,
   "diagnostico_resumenes": {
-    "actualizado": "2026-12-26T04:26:44.053280+00:00",
+    "actualizado": "2026-12-26T05:09:59.767796+00:00",
     "total": 100,
-    "con_resumen_propio": 88,
-    "pendientes_total": 12,
-    "pendientes_resumibles": 9,
+    "con_resumen_propio": 86,
+    "pendientes_total": 14,
+    "pendientes_resumibles": 10,
     "no_resumibles_auto": {
       "video_o_galeria": 2,
+      "enlace_indirecto": 1,
       "directo_en_vivo": 1
     },
-    "no_resumibles_total": 3,
-    "cobertura_sobre_resumibles_pct": 90.7,
+    "no_resumibles_total": 4,
+    "cobertura_sobre_resumibles_pct": 89.6,
     "ultima_ejecucion": {
-      "fecha": "2026-12-26T04:26:44.046650+00:00",
-      "revisados": 12,
-      "generados": 3,
+      "fecha": "2026-12-26T05:09:59.713870+00:00",
+      "revisados": 3,
+      "generados": 0,
       "descartes": {
-        "http_fuente": 2,
-        "copia_literal": 2,
-        "sin_texto": 2
+        "sin_texto": 1,
+        "http_fuente": 2
       },
-      "en_espera_omitidos": 9,
+      "en_espera_omitidos": 7,
       "segunda_pasada": {
-        "revisados": 3,
-        "generados": 1
+        "revisados": 0,
+        "generados": 0
       },
       "aplazados_segunda_pasada": 0,
       "reintentos_espera": {
-        "revisados": 6,
-        "generados": 2
+        "revisados": 0,
+        "generados": 0
       },
-      "imagenes_nuevas": 3,
+      "imagenes_nuevas": 0,
       "imagenes_revisadas": 1
     },
     "baloncesto_por_competicion": {
       "nba": {
         "total": 13,
-        "con_resumen_propio": 13,
-        "con_imagen": 13,
+        "con_resumen_propio": 12,
+        "con_imagen": 12,
         "enlace_indirecto": 0
       },
       "acb": {
@@ -66,16 +66,16 @@
     }
   },
   "diagnostico_imagenes": {
-    "actualizado": "2026-12-26T04:26:44.053351+00:00",
+    "actualizado": "2026-12-26T05:09:59.767867+00:00",
     "total": 100,
-    "con_imagen": 93,
-    "sin_imagen": 7
+    "con_imagen": 92,
+    "sin_imagen": 8
   },
-  "duplicados_descartados": 28,
+  "duplicados_descartados": 27,
   "directos_duplicados_descartados": 0,
-  "casi_identicas_descartadas": 18,
+  "casi_identicas_descartadas": 19,
   "sin_fecha_descartadas": 0,
-  "caducadas_48h_descartadas": 470,
+  "caducadas_48h_descartadas": 483,
   "fuentes": [
     {
       "medio": "Marca",
@@ -144,12 +144,12 @@
     },
     {
       "medio": "Bundesliga · Actualidad internacional",
-      "noticias": 11,
+      "noticias": 10,
       "estado": "Correcto"
     },
     {
       "medio": "Ligue 1 · Actualidad internacional",
-      "noticias": 24,
+      "noticias": 25,
       "estado": "Correcto"
     },
     {
@@ -159,7 +159,7 @@
     },
     {
       "medio": "MLS · Actualidad internacional",
-      "noticias": 18,
+      "noticias": 20,
       "estado": "Correcto"
     },
     {
@@ -204,7 +204,7 @@
     },
     {
       "medio": "ACB · Liga Endesa",
-      "noticias": 20,
+      "noticias": 19,
       "estado": "Correcto"
     },
     {
@@ -274,30 +274,31 @@
     },
     {
       "medio": "Fabrizio Romano (YouTube)",
-      "noticias": 0,
-      "estado": "Error",
-      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
+      "noticias": 1,
+      "estado": "Correcto"
     },
     {
       "medio": "Jijantes / Gerard Romero (YouTube)",
-      "noticias": 0,
-      "estado": "Error",
-      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
+      "noticias": 15,
+      "estado": "Correcto"
     }
   ],
-  "incidencias_activas": [
-    {
-      "medio": "Fabrizio Romano (YouTube)",
-      "estado": "Error",
-      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
-    },
-    {
-      "medio": "Jijantes / Gerard Romero (YouTube)",
-      "estado": "Error",
-      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
-    }
-  ],
+  "incidencias_activas": [],
   "historial_alertas": [
+    {
+      "fecha": "2026-12-26T05:09:58.254005+00:00",
+      "tipo": "recuperacion",
+      "medio": "Fabrizio Romano (YouTube)",
+      "estado": "Correcto",
+      "detalle": "La fuente vuelve a responder con noticias válidas."
+    },
+    {
+      "fecha": "2026-12-26T05:09:58.254020+00:00",
+      "tipo": "recuperacion",
+      "medio": "Jijantes / Gerard Romero (YouTube)",
+      "estado": "Correcto",
+      "detalle": "La fuente vuelve a responder con noticias válidas."
+    },
     {
       "fecha": "2026-12-26T04:26:24.139200+00:00",
       "tipo": "incidencia",
@@ -633,35 +634,9 @@
       "medio": "Eurohoops",
       "estado": "Sin titulares válidos",
       "detalle": ""
-    },
-    {
-      "fecha": "2026-12-19T20:56:50.111163+00:00",
-      "tipo": "incidencia",
-      "medio": "Sky Sports · Fútbol",
-      "estado": "Sin titulares válidos",
-      "detalle": ""
-    },
-    {
-      "fecha": "2026-12-19T20:55:19.705723+00:00",
-      "tipo": "incidencia",
-      "medio": "BBC Sport · Fútbol",
-      "estado": "Sin titulares válidos",
-      "detalle": ""
     }
   ],
   "enlaces_resueltos_google": {
-    "2a8bdd5bdc409167": "https://as.com/baloncesto/nba/la-nba-de-estafa-en-estafa-de-kawhi-a-gary-trent-a-las-vegas-f202612-n/",
-    "685a83bc57b92bbc": "https://www.marca.com/baloncesto/nba/2026/12/21/hezonja-revive-fantasmas-nba.html",
-    "cd3097693234f054": "https://www.soyfutbol.com/noticias/mateo-chavez-lanza-un-reto-a-la-hormiga-gonzalez-en-europa-para-2027-se-enfrentaran-20261220-0010.html",
-    "bed01d6845dd5a6c": "https://www.sportytrader.com/us/picks/sunderland-crystal-palace-395258/",
-    "a1331654975bd4ad": "https://www.beinsports.com/en-mena/football/copa-del-rey/antequera-vs-real-sociedad-2027-01-06",
-    "29ab5d8cb7dd1ce1": "https://m.dongqiudi.com/es/match/54494514",
-    "a20d4e745bd9f7ad": "https://m.dongqiudi.com/es/match/54494503",
-    "a143108749129ce1": "https://onefootball.com/es/video/labordas-brilliant-finish-seals-vancouver-whitecaps-mls-cup-champions-3Ng6YlzvkkrDe5DgRiU6SKm8WmG",
-    "e6b55bf0ad4bf271": "https://acb.com/es/liga/noticias/la-historia-de-julia-y-gabriel-una-historia-de-navidad-acb-146753",
-    "afe927d9067fe94b": "https://www.marca.com/baloncesto/euroliga/2026/12/23/estrella-roja-baskonia-horario-ver-hoy-tv-canal-partido-euroliga.html",
-    "aaa50afd6180f473": "https://www.marca.com/baloncesto/euroliga/2026/12/23/zalgiris-valencia-basket-horario-ver-hoy-tv-canal-partido-euroliga.html",
-    "b5a8f7ac4d70b9cf": "https://www.mundodeportivo.com/baloncesto/acb/20261221/1004265641/brankovic-estara-baja-seis-semanas-fractura-mano.html",
     "f9656cbb3a81d2a5": "https://as.com/baloncesto/euroliga/un-ex-de-la-nba-para-sergio-scariolo-f202612-n/",
     "902bea24659ce107": "https://acb.com/es/liga/noticias/el-retorno-del-rey-del-pop-en-el-top5-gwm-146740",
     "13d2d9d694444d76": "https://www.beinsports.com/es-us/football/ligue-1/articles/el-psg-busca-cerrar-un-a%C3%B1o-extraordinario-en-los-globe-soccer-awards-2026-12-24",
@@ -1149,7 +1124,19 @@
     "ff0feaccb78c844c": "https://www.flashscore.es/partido/futbol/fc-barcelona-YFBOvfnB/paris-fc-djTazozI/",
     "7436f80ad5308b60": "https://sports.yahoo.com/soccer/articles/juve-increase-roma-misery-como-230152655.html",
     "e040c198660b81b0": "https://m.dongqiudi.com/es/article/100104033",
-    "85db28016e8d2ce5": "https://espndeportes.espn.com/futbol-americano/nfl/cronica/_/juegoId/401873141"
+    "85db28016e8d2ce5": "https://espndeportes.espn.com/futbol-americano/nfl/cronica/_/juegoId/401873141",
+    "1e6ad2ac7a59a700": "https://espndeportes.espn.com/basquetbol/nba/cronica/_/juegoId/401909099",
+    "8da225616735111d": "https://www.marca.com/baloncesto/acb/2026/12/23/jugador-manresa-sufrio-presunto-caso-acoso-sexual.html",
+    "2d33f5dacbd28148": "https://as.com/baloncesto/acb/un-jugador-del-manresa-denuncia-un-abuso-sexual-en-el-aeropuerto-de-el-prat-f202612-n/",
+    "48c644b7ba173ebb": "https://as.com/baloncesto/nba/dallas-sin-activar-aun-a-de-larrea-aprovecha-los-contextos-f202612-n/",
+    "dfc364b05a1d2932": "https://espndeportes.espn.com/basquetbol/nba/duelo/_/juegoId/401910171",
+    "5f68e9f27dcb7eb1": "https://www.mundodeportivo.com/baloncesto/nba/20261223/1004266200/sergio-larrea-vuelve-queda-banquillo.html",
+    "35b06e19e4b3b8a5": "https://m.dongqiudi.com/es/article/100102759",
+    "488c2c1884b32454": "https://www.365scores.com/es/football/league/uefa-europa-league-573",
+    "a060c38b1dbc902e": "https://www.sport.es/es/videos/futbol/20261222/predictor-opta-bundesliga-opciones-bayern/137767432.shtml",
+    "5fa31d288bed4f6c": "https://m.dongqiudi.com/es/article/100101597",
+    "64cf9881f816e44d": "https://m.dongqiudi.com/es/match/54494497",
+    "ee0651d6fb616812": "https://m.dongqiudi.com/es/match/54494511"
   },
   "intentos_resolucion_google": {
     "bf67a4bcaaba59f6": "2026-12-20T00:02:17.917900+00:00",
@@ -1188,6 +1175,15 @@
       "tipo_contenido": "noticia",
       "imagen": "https://img.asmedia.epimg.net/resizer/v2/ZUUBRX5UVNMIVHM7Y3KKUR4YNE.jpg?auth=51d79d100fc57c1fabb5b9f75aa009a01654e5bf1fc20c270465e65787c0616f&width=1472&height=828&focal=1508%2C435",
       "resumen_propio": "LeBron James batió récords en su partido de Navidad ante los Lakers, mientras que el equipo californiano sufrió una nueva derrota en casa."
+    },
+    {
+      "titulo": "Resumen del partido 76ers 126-104 Lakers (25 de Dic., 2026)",
+      "medio": "ESPN Deportes",
+      "enlace": "https://espndeportes.espn.com/basquetbol/nba/cronica/_/juegoId/401909099",
+      "fecha": "2026-12-26T00:47:53+00:00",
+      "competicion": "nba",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia"
     },
     {
       "titulo": "LeBron James estuvo enfrentado con su hijo en Navidad, pero no por una pelea sino por el básquet",
@@ -1440,17 +1436,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/25/6b2ed165412f7.jpeg",
       "resumen_propio": "El Málaga negocia con el Betis la cesión de Iker Losada, un atacante que no cuenta para Manuel Pellegrini y que el colista de LaLiga quiere reforzar en invierno."
-    },
-    {
-      "titulo": "Resumen del partido Spurs 93-91 Knicks (25 de Dic., 2026)",
-      "medio": "ESPN Deportes",
-      "enlace": "https://espndeportes.espn.com/basquetbol/nba/cronica/_/juegoId/401909097",
-      "fecha": "2026-12-25T20:17:42+00:00",
-      "competicion": "nba",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "http://s.espncdn.com/stitcher/sports/basketball/nba/events/401909097.png?templateId=espn.com.share.1",
-      "resumen_propio": "Wembanyama lideró a los Spurs con 41 puntos y 13 rebotes para vencer 93-91 a los Knicks en el primer enfrentamiento desde las Finales de la NBA, donde el francés fue decisivo en el cierre del encuentro."
     },
     {
       "titulo": "Bonucci rechaza la propuesta para entrenar al Lecce y seguirá en la Azzurra",
@@ -1940,6 +1925,16 @@
       "resumen_propio": "El Getafe cuenta con José Bordalás, quien dirigió al club en dos de sus cuatro campañas europeas y salvó la categoría en su segunda etapa. El técnico, que debutó en Primera tras ascender al Alavés, busca enderezar el rumbo tras una primera vuelta complicada."
     },
     {
+      "titulo": "CHARLAMOS CON ELENA PUÑITOS DURÁN. SUS INICIOS, EL MUNDIAL, EL BARÇA...",
+      "medio": "Jijantes / Gerard Romero (YouTube)",
+      "enlace": "https://www.youtube.com/watch?v=6Sh01D4cLXU",
+      "fecha": "2026-12-25T11:00:09+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "video",
+      "imagen": "https://i3.ytimg.com/vi/6Sh01D4cLXU/hqdefault.jpg"
+    },
+    {
       "titulo": "Expediente Lo Celso",
       "medio": "AS",
       "enlace": "https://as.com/futbol/primera/expediente-lo-celso-f202612-n/",
@@ -2121,17 +2116,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://a.espncdn.com/combiner/i?img=%2Fphoto%2F2026%2F1224%2Fr1764026_1296x729_16%2D9.jpg",
       "resumen_propio": "Jake Paul ha sufrido un nocaut en Dubái tras un año de inactividad, lo que ha provocado una oleada de memes en redes sociales."
-    },
-    {
-      "titulo": "Jake Paul cae inconsciente tras brutal nocaut de Cédric Doumbé",
-      "medio": "ESPN Deportes",
-      "enlace": "https://espndeportes.espn.com/boxeo/nota/_/id/17674776/jake-paul-nocaut-cedric-doumbe-dubai",
-      "fecha": "2026-12-24T23:22:00+00:00",
-      "competicion": "deportes",
-      "deporte": "boxeo",
-      "tipo_contenido": "noticia",
-      "imagen": "https://a3.espncdn.com/combiner/i?img=%2Fphoto%2F2026%2F1224%2Fr1764024_1296x729_16%2D9.jpg",
-      "resumen_propio": "El francés Cédric Doumbé dejó inconsciente a Jake Paul con un golpe de izquierda a la mandíbula a segundos del final del sexto asalto en Dubái, en lo que constituye la segunda derrota por nocaut del estadounidense."
     },
     {
       "titulo": "El PSG busca cerrar un año extraordinario en los Globe Soccer Awards",
