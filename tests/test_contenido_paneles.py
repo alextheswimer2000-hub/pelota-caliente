@@ -150,7 +150,10 @@ class CupoPanelesTests(unittest.TestCase):
         sel = self.r["seleccionar_top_noticias"](ns, limite=15)
         espn = [n for n in sel if "www.espn.com" in n["enlace"]]
         espn_es = [n for n in sel if "espndeportes" in n["enlace"]]
-        self.assertEqual(len(espn), 3)
+        # Tras #325: espn.com sin foto ni resumen no entra por
+        # frescura si hay pool (antes ocupaba su tope de 3);
+        # ESPN Deportes NBA sigue con su cupo intacto.
+        self.assertEqual(len(espn), 0)
         self.assertEqual(len(espn_es), 6)
 
 
