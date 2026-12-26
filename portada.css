@@ -404,3 +404,11 @@ nav{overflow:visible}
  .nav-games-menu{top:calc(100% + 4px);padding:8px}
  .nav-games-menu a{display:flex;align-items:center;min-height:44px;padding:10px 12px;font-size:12px}
 }
+/* Rendimiento tras #326: la portada pinta decenas de tarjetas
+   (paneles por competicion, mercado, baloncesto y noticias por
+   tandas de 12); en movil las fuera de pantalla no se pintan
+   hasta acercarse, mismo patron que calendario/equipos. */
+@media(max-width:820px){
+ .competition-panel{content-visibility:auto;contain-intrinsic-size:auto 640px}
+ .grid .card,.editorial-item{content-visibility:auto;contain-intrinsic-size:auto 420px}
+}
