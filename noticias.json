@@ -1,47 +1,46 @@
 {
-  "ultima_actualizacion": "2026-12-26T02:52:21.846904+00:00",
+  "ultima_actualizacion": "2026-12-26T03:32:19.734186+00:00",
   "total_noticias": 100,
   "total_con_resumen_propio": 85,
   "pendientes_de_resumen": 15,
-  "pendientes_resumibles_auto": 9,
+  "pendientes_resumibles_auto": 10,
   "diagnostico_resumenes": {
-    "actualizado": "2026-12-26T02:52:40.414221+00:00",
+    "actualizado": "2026-12-26T03:32:22.318505+00:00",
     "total": 100,
     "con_resumen_propio": 85,
     "pendientes_total": 15,
-    "pendientes_resumibles": 9,
+    "pendientes_resumibles": 10,
     "no_resumibles_auto": {
       "directo_en_vivo": 2,
-      "enlace_indirecto": 2,
-      "video_o_galeria": 2
+      "video_o_galeria": 2,
+      "enlace_indirecto": 1
     },
-    "no_resumibles_total": 6,
-    "cobertura_sobre_resumibles_pct": 90.4,
+    "no_resumibles_total": 5,
+    "cobertura_sobre_resumibles_pct": 89.5,
     "ultima_ejecucion": {
-      "fecha": "2026-12-26T02:52:40.404316+00:00",
-      "revisados": 9,
-      "generados": 0,
+      "fecha": "2026-12-26T03:32:22.310607+00:00",
+      "revisados": 3,
+      "generados": 1,
       "descartes": {
-        "http_fuente": 2,
-        "sin_texto": 3,
-        "copia_literal": 2
+        "sin_texto": 1,
+        "http_fuente": 1
       },
-      "en_espera_omitidos": 7,
+      "en_espera_omitidos": 8,
       "segunda_pasada": {
-        "revisados": 2,
+        "revisados": 0,
         "generados": 0
       },
       "aplazados_segunda_pasada": 0,
       "reintentos_espera": {
-        "revisados": 5,
+        "revisados": 0,
         "generados": 0
       },
-      "imagenes_nuevas": 1,
+      "imagenes_nuevas": 0,
       "imagenes_revisadas": 2
     },
     "baloncesto_por_competicion": {
       "nba": {
-        "total": 13,
+        "total": 14,
         "con_resumen_propio": 11,
         "con_imagen": 12,
         "enlace_indirecto": 0
@@ -67,16 +66,16 @@
     }
   },
   "diagnostico_imagenes": {
-    "actualizado": "2026-12-26T02:52:40.414312+00:00",
+    "actualizado": "2026-12-26T03:32:22.318581+00:00",
     "total": 100,
     "con_imagen": 92,
     "sin_imagen": 8
   },
   "duplicados_descartados": 26,
   "directos_duplicados_descartados": 0,
-  "casi_identicas_descartadas": 20,
+  "casi_identicas_descartadas": 19,
   "sin_fecha_descartadas": 0,
-  "caducadas_48h_descartadas": 483,
+  "caducadas_48h_descartadas": 481,
   "fuentes": [
     {
       "medio": "Marca",
@@ -120,7 +119,7 @@
     },
     {
       "medio": "Champions League · Actualidad internacional",
-      "noticias": 12,
+      "noticias": 11,
       "estado": "Correcto"
     },
     {
@@ -145,7 +144,7 @@
     },
     {
       "medio": "Bundesliga · Actualidad internacional",
-      "noticias": 11,
+      "noticias": 10,
       "estado": "Correcto"
     },
     {
@@ -180,7 +179,7 @@
     },
     {
       "medio": "ESPN Deportes · NBA",
-      "noticias": 28,
+      "noticias": 27,
       "estado": "Correcto"
     },
     {
@@ -275,9 +274,8 @@
     },
     {
       "medio": "Fabrizio Romano (YouTube)",
-      "noticias": 0,
-      "estado": "Error",
-      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
+      "noticias": 1,
+      "estado": "Correcto"
     },
     {
       "medio": "Jijantes / Gerard Romero (YouTube)",
@@ -285,14 +283,15 @@
       "estado": "Correcto"
     }
   ],
-  "incidencias_activas": [
-    {
-      "medio": "Fabrizio Romano (YouTube)",
-      "estado": "Error",
-      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
-    }
-  ],
+  "incidencias_activas": [],
   "historial_alertas": [
+    {
+      "fecha": "2026-12-26T03:32:19.410178+00:00",
+      "tipo": "recuperacion",
+      "medio": "Fabrizio Romano (YouTube)",
+      "estado": "Correcto",
+      "detalle": "La fuente vuelve a responder con noticias válidas."
+    },
     {
       "fecha": "2026-12-26T02:52:21.452174+00:00",
       "tipo": "incidencia",
@@ -635,28 +634,9 @@
       "medio": "BBC Sport · Fútbol europeo",
       "estado": "Sin titulares válidos",
       "detalle": ""
-    },
-    {
-      "fecha": "2026-12-19T20:55:19.705745+00:00",
-      "tipo": "incidencia",
-      "medio": "BBC Sport · Premier League",
-      "estado": "Sin titulares válidos",
-      "detalle": ""
     }
   ],
   "enlaces_resueltos_google": {
-    "ffe06e34eaef2319": "https://as.com/baloncesto/euroliga/otra-oportunidad-para-reivindicarse-f202612-n/",
-    "1e21eadfbf537e1f": "https://www.mundodeportivo.com/baloncesto/nba/20261221/1004265460/aday-mara-cal-arena-nba-le-empieza-calado.html",
-    "1e453687a5416bd6": "https://www.beinsports.com/es-us/football/ligue-1/articles/los-mejores-fichajes-de-la-temporada-hasta-el-momento-en-la-ligue-1-2026-12-24",
-    "fed92a7a2cd42653": "https://www.365scores.com/es-mx/football/match/-7685/freiburg-trabzonspor-354-950-7685",
-    "35b06e19e4b3b8a5": "https://m.dongqiudi.com/es/article/100102759",
-    "792a9b244a3a459f": "https://m.dongqiudi.com/es/article/100101622",
-    "48201fbcec08e5ab": "https://www.ellitoral.com/deportes/manchestercity-premierleague-descenso-uefa-apelacion-facup-championsleague-pepguardiola-irregularidadesfinancieras-europaleague-copadelaligainglesa_0_BYqU8RndiW.html",
-    "7436f80ad5308b60": "https://sports.yahoo.com/soccer/articles/juve-increase-roma-misery-como-230152655.html",
-    "1ff614cdf61d4362": "https://as.com/baloncesto/nba/la-ruta-hacia-una-nba-diferente-f202612-n/",
-    "97667d415b4cebbd": "https://www.mundodeportivo.com/baloncesto/nba/20261223/1004266230/bucks-despiden-director-general-multa-nba.html",
-    "dfc364b05a1d2932": "https://espndeportes.espn.com/basquetbol/nba/duelo/_/juegoId/401910171",
-    "b705580ca63437e1": "https://espndeportes.espn.com/basquetbol/nba/juego/_/juegoId/401910171/mavericks-warriors",
     "acea80e378e38228": "https://acb.com/es/liga/noticias/danko-brankovic-sufre-una-fractura-en-la-mano-derecha-146741",
     "1fa9042c7490d5c5": "https://acb.com/es/liga/noticias/tavares-bate-a-sabonis-y-a-carroll-con-su-gran-noche-en-zaragoza-146739",
     "57c4d2ef8e868ab3": "https://www.soyfutbol.com/ligas/la-premier-league-gasto-3560-millones-de-libras-por-que-no-gana-en-europa-20261222-0055.html",
@@ -1144,7 +1124,19 @@
     "02a9d9b6ae94ab96": "https://www.365scores.com/es-mx/football/league/uefa-conference-league-7685",
     "50c935cb8e8ade96": "https://www.dw.com/es/estrellas-de-la-bundesliga-que-juegan-en-el-mundial-de-f%C3%BAtbol-2026/g-77382048",
     "4dc3923c55a1a126": "https://sports.yahoo.com/soccer/articles/italy-legend-leonardo-bonucci-close-170900328.html",
-    "10c647bc06b84fd8": "https://www.sport.es/es/noticias/futbol/harry-kane-diferencia-navidad-premier-league-bundesliga-inglaterra-alemania-futbol-vacaciones-137810911"
+    "10c647bc06b84fd8": "https://www.sport.es/es/noticias/futbol/harry-kane-diferencia-navidad-premier-league-bundesliga-inglaterra-alemania-futbol-vacaciones-137810911",
+    "2b0660399543835f": "https://espndeportes.espn.com/basquetbol/nba/cronica/_/juegoId/401909098",
+    "cf1030dbe3be456a": "https://www.espn.com/nba/story/_/id/50874652/timberwolves-anthony-edwards-knee-targeting-january-return",
+    "c077bc97a6eef963": "https://acb.com/es/liga/noticias/dazn-regala-liga-endesa-por-navidad-todos-los-partidos-del-27-y-30-de-diciembre-gratis-146752",
+    "bef890bbf4146e3b": "https://as.com/baloncesto/nba/los-bucks-despiden-a-horst-el-gm-responsable-del-fraude-con-trent-f202612-n/",
+    "de854551d91e7ee9": "https://www.marca.com/baloncesto/nba/2026/12/23/conexion-altos-vuelos-santi-aldama-cooper-flagg-video.html",
+    "03bb9703b6b1686f": "https://www.mundodeportivo.com/baloncesto/euroliga/20261222/1004266171/sekulic-hemos-empezado-oxidados-nerviosos-importante-ganar.html",
+    "048d96a4ce6e016e": "https://www.beinsports.com/es-us/football/ligue-1/articles/las-cinco-grandes-decepciones-de-la-ligue-1-antes-del-par%C3%B3n-invernal-2026-12-24",
+    "5d9660a291abbcea": "https://www.beinsports.com/en-mena/football/copa-del-rey/athletic-club-vs-deportivo-de-a-corua-2027-01-06",
+    "27c08f1c5806134e": "https://m.dongqiudi.com/es/team/50001447",
+    "4a5b57f36701d6f0": "https://m.dongqiudi.com/es/team/50001759",
+    "a6330d79b11c3caa": "https://m.dongqiudi.com/es/news/494343",
+    "0bcb0f61ba691f98": "https://m.dongqiudi.com/es/article/100102505"
   },
   "intentos_resolucion_google": {
     "bf67a4bcaaba59f6": "2026-12-20T00:02:17.917900+00:00",
@@ -1162,6 +1154,17 @@
     "f0437862735b0e78": "2026-12-24T02:30:48.624546+00:00"
   },
   "noticias": [
+    {
+      "titulo": "El último 8 se lo llevó el Huesca",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/barca-goles/20261226/1004266427/ultimo-8-llevo-huesca.html",
+      "fecha": "2026-12-26T03:20:00+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2018/09/02/60e7a01bf3251.jpeg",
+      "resumen_propio": "El Huesca venció al Barça por 8-2, un resultado histórico que situó al equipo blaugrana como líder de la Liga. Messi, con dos goles y dos asistencias, y Suárez, con dos tantos, fueron los máximos goleadores del encuentro."
+    },
     {
       "titulo": "Warriors - Nuggets en directo | Última hora de NBA en vivo hoy",
       "medio": "MARCA",
@@ -1236,6 +1239,15 @@
       "tipo_contenido": "noticia",
       "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/25/i55qY1hBkpRamHKOi.jpeg",
       "resumen_propio": "Los Boston Celtics aniquilaron a los Miami Heat en el TD Garden, imponiendo un claro 131-85 que supuso una de las mayores goleadas en Navidad y dejó claro el estado de forma del equipo."
+    },
+    {
+      "titulo": "Resumen del partido Celtics 131-85 Heat (25 de Dic., 2026)",
+      "medio": "ESPN Deportes",
+      "enlace": "https://espndeportes.espn.com/basquetbol/nba/cronica/_/juegoId/401909098",
+      "fecha": "2026-12-25T22:57:34+00:00",
+      "competicion": "nba",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia"
     },
     {
       "titulo": "Alianza Lima anunció la renovación de Esteban Pavez para la Liga 1 y Copa Libertadores 2027",
@@ -1368,15 +1380,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://img.asmedia.epimg.net/resizer/v2/FNWWAEYKYFDKDNKEQIY5YT2SSA.jpg?auth=d7cf357d434cc7fd17e01635590a38ad776e8c15637963043be5e09a1f0fca08",
       "resumen_propio": "Rachad Fettal, fichado por el Castilla por 900.000 euros, sufre una lesión en la rodilla que le impide recuperar su confianza y titularidad tras una inyección de ácido hialurónico para proteger la articulación."
-    },
-    {
-      "titulo": "Box Score Bills 24-20 Broncos (25 de Dic., 2026)",
-      "medio": "ESPN Deportes",
-      "enlace": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQNV9ZSkRaMENPekxkUnZpM0tfVlpQTHVwbkNpZkJvSklGbDRrV2I2ZGRsaE04WDNnVGdmalpPLWpzMENxdmlsd3dKY282UmRFbDJuMjlvT2oxQnNXLVpkcGhVYmx1UG1UU2Q3OTd5RUpPVXMxalBrRW5TeTI1UVdCM25B?oc=5",
-      "fecha": "2026-12-25T21:47:19+00:00",
-      "competicion": "deportes",
-      "deporte": "deportes",
-      "tipo_contenido": "enlace_indirecto"
     },
     {
       "titulo": "Así han celebrado los Messi la Navidad",
@@ -1980,17 +1983,6 @@
       "competicion": "bundesliga",
       "deporte": "futbol",
       "tipo_contenido": "noticia"
-    },
-    {
-      "titulo": "Le Normand, a expensas del plan del Inter de Milán",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/atletico-madrid/20261225/1004266762/le-normand-expensas-plan-inter-milan.html",
-      "fecha": "2026-12-25T10:31:32+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2026/11/07/6aef0d744e1c5.r_d.672-573-0.jpeg",
-      "resumen_propio": "El Inter de Milán tiene al defensa rojiblanco en su lista de centrales, aunque su plan A es Mohamed Simakan y el Al-Nassr se resiste a negociar con él."
     },
     {
       "titulo": "Fajardo encarrila su salida del Betis rumbo al Liverpool",

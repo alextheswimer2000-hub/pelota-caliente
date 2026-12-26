@@ -1,10 +1,6 @@
 {
   "resumenes": [
     {
-      "enlace": "https://www.ole.com.ar/river-plate/river-plate-lucas-beltran-belgrano-kempes_0_1LvmY5uKjR.html",
-      "resumen_propio": "El delantero de River, Lucas Beltrán, cubrió su nariz al pasar frente a la hinchada de Belgrano en la previa del Trofeo de Campeones en el estadio Kempes."
-    },
-    {
       "enlace": "https://www.ole.com.ar/futbol-primera/matiascaruzzo-sanlorenzo-manager-ciclon-azulgrana_0_1RHfprMtKz.html",
       "resumen_propio": "Matías Caruzzo confirmó a Fox Sports que será el nuevo manager de San Lorenzo, aunque aún falta la firma del contrato."
     },
@@ -7023,10 +7019,15 @@
       "enlace": "https://as.com/baloncesto/nba/lebron-le-roba-la-navidad-a-los-lakers-f202612-n/",
       "resumen_propio": "LeBron James batió récords en su partido de Navidad ante los Lakers, mientras que el equipo californiano sufrió una nueva derrota en casa.",
       "fuente_texto": "articulo"
+    },
+    {
+      "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/barca-goles/20261226/1004266427/ultimo-8-llevo-huesca.html",
+      "resumen_propio": "El Huesca venció al Barça por 8-2, un resultado histórico que situó al equipo blaugrana como líder de la Liga. Messi, con dos goles y dos asistencias, y Suárez, con dos tantos, fueron los máximos goleadores del encuentro.",
+      "fuente_texto": "articulo"
     }
   ],
   "progreso_revision": {
-    "ultima_url_revisada": "https://www.365scores.com/es/football/league/fifa-world-cup-5930",
+    "ultima_url_revisada": "https://www.footboom1.com/es/football/team/greystones-united",
     "fallos": {
       "https://www.365scores.com/es/football/league/fifa-world-cup-5930": {
         "intentos": 24,
@@ -7049,8 +7050,8 @@
         "detalle": "HTTP 403"
       },
       "https://www.footboom1.com/es/football/team/greystones-united": {
-        "intentos": 6,
-        "ultimo": "2026-12-26T01:13:07.724772+00:00",
+        "intentos": 7,
+        "ultimo": "2026-12-26T03:32:22.034240+00:00",
         "motivo": "http_fuente",
         "via": 5,
         "detalle": "HTTP 403"
@@ -7085,28 +7086,33 @@
         "ultimo": "2026-12-26T02:52:22.843444+00:00",
         "motivo": "sin_texto",
         "via": 5
+      },
+      "https://espndeportes.espn.com/basquetbol/nba/cronica/_/juegoId/401909098": {
+        "intentos": 1,
+        "ultimo": "2026-12-26T03:32:20.130901+00:00",
+        "motivo": "sin_texto",
+        "via": 5
       }
     },
     "ultima_ejecucion": {
-      "fecha": "2026-12-26T02:52:40.404316+00:00",
-      "revisados": 9,
-      "generados": 0,
+      "fecha": "2026-12-26T03:32:22.310607+00:00",
+      "revisados": 3,
+      "generados": 1,
       "descartes": {
-        "http_fuente": 2,
-        "sin_texto": 3,
-        "copia_literal": 2
+        "sin_texto": 1,
+        "http_fuente": 1
       },
-      "en_espera_omitidos": 7,
+      "en_espera_omitidos": 8,
       "segunda_pasada": {
-        "revisados": 2,
+        "revisados": 0,
         "generados": 0
       },
       "aplazados_segunda_pasada": 0,
       "reintentos_espera": {
-        "revisados": 5,
+        "revisados": 0,
         "generados": 0
       },
-      "imagenes_nuevas": 1,
+      "imagenes_nuevas": 0,
       "imagenes_revisadas": 2
     },
     "fallos_imagen": {
@@ -7126,8 +7132,8 @@
         "via": 5
       },
       "https://www.footboom1.com/es/football/team/greystones-united": {
-        "intentos": 2,
-        "ultimo": "2026-12-25T21:16:22.834976+00:00",
+        "intentos": 3,
+        "ultimo": "2026-12-26T03:32:22.310536+00:00",
         "via": 5
       },
       "https://www.sport.es/es/noticias/real-madrid/endrick-reta-madrid-mou-quiere-137830408": {
@@ -7143,6 +7149,11 @@
       "https://www.footboom1.com/es/football/game/ce-europa-real-madrid-b-2027-05-23": {
         "intentos": 1,
         "ultimo": "2026-12-26T02:52:40.404234+00:00",
+        "via": 5
+      },
+      "https://espndeportes.espn.com/basquetbol/nba/cronica/_/juegoId/401909098": {
+        "intentos": 1,
+        "ultimo": "2026-12-26T03:32:22.194427+00:00",
         "via": 5
       }
     }
