@@ -894,7 +894,14 @@ def deduplicar_casi_identicas(noticias, umbral=0.75, horas=48):
         texto = "".join(c for c in texto
                         if not unicodedata.combining(c))
         citas = set()
-        for trozo in re.findall(r'["“«]([^"”»]{4,})["”»]', texto):
+        # Cita truncada sin cierre («Sekulic, antes del Clásico:
+        # "Estos días... un cambio en el ambiente del equipo. Hay
+        # más…» MD + «Sekulic: "Veo un cambio en el ambiente..."»
+        # MARCA, x2 en el top-100 del 2026-12-26 19:49 UTC): el
+        # RSS corta el titular y la comilla de cierre no llega;
+        # la cita vale hasta el final del titular.
+        for trozo in re.findall(r'["“«]([^"”»]{4,})(?:["”»]|$)',
+                                texto):
             palabras = tuple(
                 w for w in re.findall(r"[a-z0-9]+", trozo)
                 if len(w) > 2 and w not in _TOKENS_RUIDO_TITULO)
@@ -1051,9 +1058,15 @@ def deduplicar_casi_identicas(noticias, umbral=0.75, horas=48):
         # «Baskonia gana al Andorra» y «Baskonia gana al
         # Valencia» compartirían equipo+verbo y son partidos
         # distintos; aquí hacen falta los dos equipos.
+        # «Aniquilan» no estaba: «Los Celtics aniquilan a los
+        # Heat» + «...y mandan un mensaje a la NBA» (MARCA x2,
+        # top-100 del 2026-12-26 19:49 UTC) ocupaban 2 huecos
+        # NBA para la misma crónica. Arrasa/destroza/humilla
+        # son el mismo desenlace con dos equipos compartidos.
         _DESENLACE = {"hunde", "hundio", "arroll", "golea",
                       "remont", "aplast", "vapule", "barre",
-                      "derrot", "vence", "gana", "gano"}
+                      "derrot", "vence", "gana", "gano",
+                      "aniqui", "arrasa", "destro", "humill"}
         cronica_baloncesto = bool(
             _comp_i == _comp_j
             and _comp_i in ("nba", "acb", "euroliga", "baloncesto")
@@ -2128,7 +2141,14 @@ def clasificar(medio, titulo, enlace, categoria_base):
                       r"futbol femenino", r"fútbol femenino",
                       r"one club woman", r"dick kerr ladies",
                       r"\brolfo\b", r"\brolf[öo]\b"]),
-        ("laliga", [r"laliga", r"la liga",
+        # Copa Libertadores/Sudamericana no es LaLiga: «Alianza
+        # Lima anunció la renovación de Esteban Pavez para la
+        # Liga 1 y Copa Libertadores 2027» (Infobae vía Google)
+        # salía «laliga» porque «la Liga 1» contiene «la liga»
+        # (top-100 del 2026-12-26 19:49 UTC).
+        ("internacional", [r"copa libertadores",
+                           r"copa sudamericana"]),
+        ("laliga", [r"laliga", r"la liga(?!\s*1\b)",
                     r"as\.com futbol primera(?! rfef| catalana)"]),
         ("seriea", [r"serie a", r"scudetto", r"calcio"]),
         ("bundesliga", [r"bundesliga"]),
