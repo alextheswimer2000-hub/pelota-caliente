@@ -1,10 +1,6 @@
 {
   "resumenes": [
     {
-      "enlace": "https://m.dongqiudi.com/es/news/416354",
-      "resumen_propio": "El Bochum venció 4-2 al Heidenheim en la jornada 15 de la 2. Bundesliga. Jean-Manuel Mbom marcó el cuarto gol y dio la asistencia del tercero tras entrar en el segundo tiempo."
-    },
-    {
       "enlace": "https://www.ole.com.ar/river-plate/river-plate-angel-correa_0_M8SeXrOZZC.html",
       "resumen_propio": "Correa cerró el año con un gol y una asistencia en la victoria de River sobre Belgrano, actuación que calificó de \"diez\" y destacó la exigencia de la camiseta. El jugador reconoció que su llegada al club le ha servido para disfrutar y agradeció a sus compañeros por los títulos conseguidos."
     },
@@ -7104,10 +7100,15 @@
       "enlace": "https://acb.com/es/liga/noticias/marcio-santos-sufre-una-lesion-muscular-en-el-gemelo-izquierdo-146768",
       "resumen_propio": "Márcio Santos se rompe un fibras del gemelo izquierdo tras sentir molestias en el entrenamiento del Kosner Baskonia y trabaja actualmente en su recuperación.",
       "fuente_texto": "articulo"
+    },
+    {
+      "enlace": "https://www.ole.com.ar/fuera-de-juego/harrypotter-serie-guinos-detalles-futbol-argentino-diegomaradona-tango78-estreno_0_UFOd1yx7iZ.html",
+      "resumen_propio": "La serie de Harry Potter incluye una figurita de Diego Maradona y un balón Tango 78, guiños al fútbol argentino que la creadora Francesca Gardiner explica que se deben a que el protagonista es fanático del deporte.",
+      "fuente_texto": "articulo"
     }
   ],
   "progreso_revision": {
-    "ultima_url_revisada": "https://espndeportes.espn.com/boxeo/nota/_/id/17674204/juez-deniega-mocion-csi-entertainment-mayweather",
+    "ultima_url_revisada": "https://www.sport.es/es/noticias/espanyol/tottenham-everton-dispuestos-pagar-clausula-137826247",
     "fallos": {
       "https://as.com/futbol/internacional/manchester-united-retrato-de-una-crisis-anunciada-f202612-n/": {
         "intentos": 15,
@@ -7123,8 +7124,8 @@
         "detalle": "HTTP 403"
       },
       "https://as.com/futbol/a-falta-de-francotiradores-un-peloton-de-fusilamiento-f202612-n/": {
-        "intentos": 1,
-        "ultimo": "2026-12-26T13:25:06.550827+00:00",
+        "intentos": 2,
+        "ultimo": "2026-12-26T14:26:53.354271+00:00",
         "motivo": "http_fuente",
         "via": 5,
         "detalle": "HTTP 403"
@@ -7142,12 +7143,6 @@
         "motivo": "http_fuente",
         "via": 5,
         "detalle": "HTTP 403"
-      },
-      "https://espndeportes.espn.com/boxeo/nota/_/id/17675470/jake-paul-limites-boxeo-regreso-youtube": {
-        "intentos": 2,
-        "ultimo": "2026-12-26T14:24:50.068488+00:00",
-        "motivo": "sin_texto",
-        "via": 5
       },
       "https://espndeportes.espn.com/boxeo/nota/_/id/17674204/juez-deniega-mocion-csi-entertainment-mayweather": {
         "intentos": 2,
@@ -7167,41 +7162,53 @@
         "motivo": "sin_texto",
         "via": 5
       },
-      "https://tribuna.com/es/blogs/globe-soccer-awards-2026-todo-lo-que-necesitas-saber-sobre-e/": {
-        "intentos": 1,
-        "ultimo": "2026-12-26T14:24:24.427539+00:00",
-        "motivo": "http_fuente",
-        "via": 5,
-        "detalle": "HTTP 403"
-      },
       "https://as.com/futbol/primera/zubieta-sigue-marcando-la-pauta-en-el-primer-ano-de-matarazzo-f202612-n/": {
         "intentos": 1,
         "ultimo": "2026-12-26T14:24:26.234786+00:00",
         "motivo": "validacion",
         "via": 5
+      },
+      "https://www.sport.es/es/noticias/barca/segundo-gran-salto-lamine-yamal-137138575": {
+        "intentos": 1,
+        "ultimo": "2026-12-26T14:26:52.903365+00:00",
+        "motivo": "http_fuente",
+        "via": 5,
+        "detalle": "HTTP 403"
+      },
+      "https://www.sport.es/es/noticias/futbol-internacional/psg/ferran-torres-claro-futuro-137833099": {
+        "intentos": 1,
+        "ultimo": "2026-12-26T14:26:53.527316+00:00",
+        "motivo": "http_fuente",
+        "via": 5,
+        "detalle": "HTTP 403"
+      },
+      "https://www.sport.es/es/noticias/espanyol/tottenham-everton-dispuestos-pagar-clausula-137826247": {
+        "intentos": 1,
+        "ultimo": "2026-12-26T14:26:53.739214+00:00",
+        "motivo": "http_fuente",
+        "via": 5,
+        "detalle": "HTTP 403"
       }
     },
     "ultima_ejecucion": {
-      "fecha": "2026-12-26T14:24:50.452123+00:00",
-      "revisados": 12,
-      "generados": 2,
+      "fecha": "2026-12-26T14:26:57.023052+00:00",
+      "revisados": 5,
+      "generados": 1,
       "descartes": {
-        "http_fuente": 1,
-        "copia_literal": 3,
-        "sin_texto": 3
+        "http_fuente": 4
       },
-      "en_espera_omitidos": 10,
+      "en_espera_omitidos": 8,
       "segunda_pasada": {
-        "revisados": 3,
+        "revisados": 0,
         "generados": 0
       },
       "aplazados_segunda_pasada": 0,
       "reintentos_espera": {
-        "revisados": 6,
-        "generados": 1
+        "revisados": 0,
+        "generados": 0
       },
       "imagenes_nuevas": 2,
-      "imagenes_revisadas": 2
+      "imagenes_revisadas": 5
     },
     "fallos_imagen": {
       "https://www.sport.es/es/noticias/futbol-internacional/bundesliga/alemania-alucinan-carles-martinez-dia-137833667": {
@@ -7219,11 +7226,6 @@
         "ultimo": "2026-12-26T13:34:01.405333+00:00",
         "via": 5
       },
-      "https://espndeportes.espn.com/boxeo/nota/_/id/17675470/jake-paul-limites-boxeo-regreso-youtube": {
-        "intentos": 1,
-        "ultimo": "2026-12-26T13:34:02.369015+00:00",
-        "via": 5
-      },
       "https://espndeportes.espn.com/boxeo/nota/_/id/17674204/juez-deniega-mocion-csi-entertainment-mayweather": {
         "intentos": 1,
         "ultimo": "2026-12-26T13:34:02.456443+00:00",
@@ -7239,19 +7241,19 @@
         "ultimo": "2026-12-26T14:02:57.372964+00:00",
         "via": 5
       },
-      "https://www.mundodeportivo.com/futbol/premier-league/20261226/1004265682/fulham-brighton-and-hove-albion-directo-premier-league.html": {
+      "https://www.sport.es/es/noticias/barca/segundo-gran-salto-lamine-yamal-137138575": {
         "intentos": 1,
-        "ultimo": "2026-12-26T14:02:57.439174+00:00",
+        "ultimo": "2026-12-26T14:26:54.698700+00:00",
         "via": 5
       },
-      "https://www.mundodeportivo.com/futbol/premier-league/20261226/1004265679/everton-sunderland-directo-premier-league.html": {
+      "https://www.sport.es/es/noticias/futbol-internacional/psg/ferran-torres-claro-futuro-137833099": {
         "intentos": 1,
-        "ultimo": "2026-12-26T14:02:57.491085+00:00",
+        "ultimo": "2026-12-26T14:26:54.919651+00:00",
         "via": 5
       },
-      "https://tribuna.com/es/blogs/globe-soccer-awards-2026-todo-lo-que-necesitas-saber-sobre-e/": {
+      "https://www.sport.es/es/noticias/espanyol/tottenham-everton-dispuestos-pagar-clausula-137826247": {
         "intentos": 1,
-        "ultimo": "2026-12-26T14:24:50.452053+00:00",
+        "ultimo": "2026-12-26T14:26:57.022960+00:00",
         "via": 5
       }
     }
