@@ -7060,18 +7060,11 @@
     }
   ],
   "progreso_revision": {
-    "ultima_url_revisada": "https://as.com/futbol/primera/los-fichajes-de-deco-tienen-mucho-peso-en-el-barca-de-flick-f202612-n/",
+    "ultima_url_revisada": "https://www.sport.es/es/noticias/futbol-internacional/bundesliga/alemania-alucinan-carles-martinez-dia-137833667",
     "fallos": {
       "https://as.com/futbol/internacional/manchester-united-retrato-de-una-crisis-anunciada-f202612-n/": {
         "intentos": 13,
         "ultimo": "2026-12-26T10:59:29.255635+00:00",
-        "motivo": "http_fuente",
-        "via": 5,
-        "detalle": "HTTP 403"
-      },
-      "https://as.com/baloncesto/nba/jokic-se-resiste-a-ser-mundano-f202612-n/": {
-        "intentos": 3,
-        "ultimo": "2026-12-26T10:57:03.673227+00:00",
         "motivo": "http_fuente",
         "via": 5,
         "detalle": "HTTP 403"
@@ -7233,16 +7226,23 @@
         "motivo": "http_fuente",
         "via": 5,
         "detalle": "HTTP 403"
+      },
+      "https://www.sport.es/es/noticias/futbol-internacional/bundesliga/alemania-alucinan-carles-martinez-dia-137833667": {
+        "intentos": 1,
+        "ultimo": "2026-12-26T11:56:46.869393+00:00",
+        "motivo": "http_fuente",
+        "via": 5,
+        "detalle": "HTTP 403"
       }
     },
     "ultima_ejecucion": {
-      "fecha": "2026-12-26T11:53:16.055024+00:00",
-      "revisados": 5,
-      "generados": 1,
+      "fecha": "2026-12-26T11:56:47.193032+00:00",
+      "revisados": 1,
+      "generados": 0,
       "descartes": {
-        "http_fuente": 4
+        "http_fuente": 1
       },
-      "en_espera_omitidos": 23,
+      "en_espera_omitidos": 26,
       "segunda_pasada": {
         "revisados": 0,
         "generados": 0
@@ -7253,7 +7253,7 @@
         "generados": 0
       },
       "imagenes_nuevas": 0,
-      "imagenes_revisadas": 5
+      "imagenes_revisadas": 1
     },
     "fallos_imagen": {
       "https://espndeportes.espn.com/boxeo/nota/_/id/17675470/jake-paul-limites-boxeo-regreso-youtube": {
@@ -7304,6 +7304,11 @@
       "https://www.footboom1.com/es/football/game/ce-europa-real-madrid-b-2027-05-23": {
         "intentos": 1,
         "ultimo": "2026-12-26T11:53:16.054938+00:00",
+        "via": 5
+      },
+      "https://www.sport.es/es/noticias/futbol-internacional/bundesliga/alemania-alucinan-carles-martinez-dia-137833667": {
+        "intentos": 1,
+        "ultimo": "2026-12-26T11:56:47.192940+00:00",
         "via": 5
       }
     }
