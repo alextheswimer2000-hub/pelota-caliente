@@ -2474,6 +2474,15 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
         fecha = _fecha(noticia)
         if _corte and fecha and fecha < _corte:
             continue
+        # Sin foto no se reserva en Más deportes aunque ya traiga
+        # resumen: el 2026-12-26 17:55 UTC las 2 tarjetas de boxeo
+        # de ESPN Deportes sin imagen (97/100 fotos) ocupaban 2 de
+        # las 3 reservas del panel por delante de piezas con foto,
+        # porque «deportes» cuenta como español y ordena antes que
+        # Olé/RTVE. Puede entrar por relleno con su tope de host
+        # (1 sin foto) y el forzado final la devuelve si falta pool.
+        if not noticia.get("imagen"):
+            continue
         if not _calidad_reserva(noticia):
             continue
         reservadas.add(id(noticia))
@@ -2700,6 +2709,17 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
             if not forzar and host and _cuenta_para_tope(noticia) \
                     and conteo_bloqueados.get(host, 0) \
                     >= TOPES_HOST_BLOQUEADO[host]:
+                apartadas.append(noticia)
+                continue
+            if not forzar and _es_indirecto_sin_resumen(noticia) \
+                    and not noticia.get("imagen"):
+                # Indirecto sin foto ni resumen posible: tarjeta
+                # vacía que no entra por frescura aunque esté dentro
+                # de su tope (PrimerTiempo.CO de Copa Libertadores
+                # en el top-100 del 2026-12-26 17:55 UTC, 1 de las
+                # 3 sin imagen). Espera tras el resto reciente como
+                # las demás sin calidad posible; el forzado final la
+                # devuelve si falta pool.
                 apartadas.append(noticia)
                 continue
             if not forzar and _es_indirecto_sin_resumen(noticia) \
