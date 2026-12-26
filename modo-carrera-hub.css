@@ -735,3 +735,21 @@ body.career-game-active #workspaceContent[data-tab="overview"] .pc-lineup-head .
 @media(prefers-reduced-motion:reduce){
  body.career-game-active #workspaceContent[data-tab="overview"] .career-hero-player-strip{scroll-behavior:auto}
 }
+/* SM27-PC tras337: resto de pestanas en tumbado como el hub: barra
+   compacta sin tapar, contenido con scroll propio dentro del alto
+   visible y paneles en dos columnas donde caben. Colores PC. */
+@media(orientation:landscape) and (min-width:700px) and (max-height:560px){
+ body.career-game-active #workspaceContent:not([data-tab="overview"]){
+  max-height:calc(100dvh - 66px);overflow-y:auto;scrollbar-width:thin;
+  padding-right:4px;align-content:start;
+ }
+ body.career-game-active #workspaceContent[data-tab="squad"],
+ body.career-game-active #workspaceContent[data-tab="market"],
+ body.career-game-active #workspaceContent[data-tab="academy"],
+ body.career-game-active #workspaceContent[data-tab="facilities"]{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;
+ }
+ body.career-game-active #workspaceContent:not([data-tab="overview"]) .panel{padding:10px 12px}
+ body.career-game-active #workspaceContent:not([data-tab="overview"]) h2{font-size:15px}
+ body.career-game-active #workspaceContent:not([data-tab="overview"]) h3{font-size:12.5px}
+}
