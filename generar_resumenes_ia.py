@@ -914,6 +914,15 @@ def motivo_no_resumible(noticia):
     # canales», /deportes-hoy/). No son piezas. Una noticia sobre
     # derechos de TV o sobre la plantilla de un equipo no cae:
     # se exige la ruta plantilla o la fórmula de servicio.
+    # Ficha de partido futuro Footboom (/football/game/...2027,
+    # «CE Europa vs Real Madrid B en vivo: alineaciones y stats»)
+    # y líderes plantilla ACB (/lideres/detalle) ocupaban Europa
+    # League/ACB sin resumen el 2026-12-26: plantillas, no piezas.
+    if "/football/game/" in enlace or "/lideres/detalle" in enlace or \
+            "alineaciones y stats" in titulo or \
+            titulo.lstrip().startswith(("líderes históricos en puntos",
+                                       "lideres historicos en puntos")):
+        return "pagina_de_datos"
     if "/football/team/" in enlace or \
             "partidos, resultados y plantilla" in titulo or \
             "resultados y plantilla" in titulo:

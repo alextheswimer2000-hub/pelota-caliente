@@ -374,6 +374,15 @@ def motivo_no_resumible(enlace, titulo):
     # canales», /deportes-hoy/). No son piezas. Una noticia sobre
     # derechos de TV o sobre la plantilla de un equipo no cae:
     # se exige la ruta plantilla o la fórmula de servicio.
+    # Ficha de partido futuro Footboom (/football/game/...2027,
+    # «CE Europa vs Real Madrid B en vivo: alineaciones y stats»)
+    # y líderes plantilla ACB (/lideres/detalle) ocupaban Europa
+    # League/ACB sin resumen el 2026-12-26: plantillas, no piezas.
+    if "/football/game/" in enlace or "/lideres/detalle" in enlace or \
+            "alineaciones y stats" in titulo or \
+            titulo.lstrip().startswith(("líderes históricos en puntos",
+                                       "lideres historicos en puntos")):
+        return "pagina_de_datos"
     if "/football/team/" in enlace or \
             "partidos, resultados y plantilla" in titulo or \
             "resultados y plantilla" in titulo:
@@ -1220,6 +1229,15 @@ def titulo_es_pagina_datos(titulo, enlace=""):
     # canales», /deportes-hoy/). No son piezas. Una noticia sobre
     # derechos de TV o sobre la plantilla de un equipo no cae:
     # se exige la ruta plantilla o la fórmula de servicio.
+    # Ficha de partido futuro Footboom (/football/game/...2027,
+    # «CE Europa vs Real Madrid B en vivo: alineaciones y stats»)
+    # y líderes plantilla ACB (/lideres/detalle) ocupaban Europa
+    # League/ACB sin resumen el 2026-12-26: plantillas, no piezas.
+    if "/football/game/" in enlace or "/lideres/detalle" in enlace or \
+            "alineaciones y stats" in texto or \
+            texto.lstrip().startswith(("líderes históricos en puntos",
+                                       "lideres historicos en puntos")):
+        return True
     if "/football/team/" in enlace or \
             "partidos, resultados y plantilla" in texto or \
             "resultados y plantilla" in texto:
@@ -1484,7 +1502,11 @@ def titular_probablemente_ingles(titulo, enlace=""):
         # BBC F1 2026-12-26: «From caravans to Las Vegas - Palmowski's
         # road to F1 Academy glory» solo sumaba from+to y «las» (Las
         # Vegas) contaba como marcador español.
-        "road", "glory", "caravans"
+        "road", "glory", "caravans",
+        # Fabrizio YouTube 2026-12-26: «LUKAKU SURPRISE! BALDE
+        # BLITZ! TRENT: BIG DECISION! MAN UTD REJECT: DIFFERENT
+        # IDEA! JJ: 7 FIGURE!» solo sumaba decision.
+        "surprise", "blitz", "reject", "different", "figure", "big"
     }
     espanol = {
         "el", "la", "los", "las", "del", "de", "en", "con", "para", "por",
@@ -1869,6 +1891,12 @@ def clasificar_deporte(medio, titulo, enlace, categoria_base):
     # «deportes»/general y Milan-Como no entraba en Serie A.
     texto = " " + re.sub(r"[-_/]+", " ",
                          " ".join((medio, titulo, enlace)).lower()) + " "
+    # «Boxing Day» en titular pero slug cortado en «boxing»
+    # (MD /premier-league/.../gol-comico-apertura-boxing...)
+    # seguía saliendo boxeo el 2026-12-26: si la jornada se
+    # nombra, es fútbol aunque la URL traiga boxing suelto.
+    if "boxing day" in texto and "boxeo" not in texto:
+        return "futbol"
     reglas = [
         # Antes que fútbol: el enlace de ESPN Deportes lleva
         # «futbol-americano» y la noticia de NFL salía como fútbol.
@@ -2263,6 +2291,12 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
             puntos -= 4
         elif motivo in ("video_o_galeria", "pagina_de_datos"):
             puntos -= 1
+        elif motivo == "directo_en_vivo" and not noticia.get("imagen") \
+                and not noticia.get("resumen_propio"):
+            # Directo sin foto ni resumen no se reserva en panel
+            # (4 de Premier seguidos el 2026-12-26); puede entrar
+            # por relleno con su tope de 2.
+            puntos -= 1
         if not noticia.get("imagen") and (
                 host.endswith("fcbayern.com")
                 or host.endswith("forzafootball.com")):
@@ -2531,6 +2565,23 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
         1 for noticia in noticias
         if id(noticia) in seleccionadas
         and _es_no_resumible_sin_directo(noticia))
+    # Directos sin foto ni resumen: valor en vivo, pero 4 seguidos
+    # de MD («Tottenham-Bournemouth, en directo» y tres más de
+    # Premier) ocupaban el top-100 sin imagen el 2026-12-26.
+    # Tope 2 en el relleno; con foto o resumen no cuentan y las
+    # apartadas rellenan al final si falta pool.
+    TOPE_DIRECTOS_SIN_CALIDAD = 2
+    def _es_directo_sin_calidad(noticia):
+        if noticia.get("resumen_propio") or noticia.get("imagen"):
+            return False
+        titulo = (noticia.get("titulo") or "").lower()
+        return ("en directo" in titulo or "en vivo" in titulo
+                or "minuto a minuto" in titulo
+                or "live blog" in titulo)
+    conteo_directos = sum(
+        1 for noticia in noticias
+        if id(noticia) in seleccionadas
+        and _es_directo_sin_calidad(noticia))
     # Equilibrio editorial: un solo medio no debe pasar de 30
     # del top-100 (Mundo Deportivo 38/100 el 2026-12-21, con
     # AS otros 25: dos medios eran 63/100). Las reservadas por
@@ -2561,7 +2612,7 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
         fecha = _fecha(noticia)
         return bool(fecha and _ahora_pool - fecha > _td(hours=3))
     def _pasada(candidatas, forzar=False):
-        nonlocal conteo_indirectos, conteo_no_resumibles
+        nonlocal conteo_indirectos, conteo_no_resumibles, conteo_directos
         apartadas = []
         for noticia in candidatas:
             if len(seleccionadas) >= limite:
@@ -2588,6 +2639,10 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
             if not forzar and _es_directo_caducado(noticia):
                 apartadas.append(noticia)
                 continue
+            if not forzar and _es_directo_sin_calidad(noticia) \
+                    and conteo_directos >= TOPE_DIRECTOS_SIN_CALIDAD:
+                apartadas.append(noticia)
+                continue
             medio = str(noticia.get("medio", "")).strip().lower()
             if not forzar and conteo_por_medio.get(medio, 0) \
                     >= TOPE_POR_MEDIO:
@@ -2600,6 +2655,8 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
                 conteo_indirectos += 1
             if _es_no_resumible_sin_directo(noticia):
                 conteo_no_resumibles += 1
+            if _es_directo_sin_calidad(noticia):
+                conteo_directos += 1
             conteo_por_medio[medio] = conteo_por_medio.get(medio, 0) + 1
             seleccionadas.add(id(noticia))
         return apartadas
@@ -2640,7 +2697,8 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
     def _sin_calidad_posible(noticia):
         return (_es_indirecto_sin_resumen(noticia)
                 or _es_no_resumible_sin_directo(noticia)
-                or _es_directo_caducado(noticia))
+                or _es_directo_caducado(noticia)
+                or _es_directo_sin_calidad(noticia))
     apartadas_frescas = _pasada(frescas)
     _pasada([n for n in apartadas_frescas
              if not _sin_calidad_posible(n)], forzar=True)
