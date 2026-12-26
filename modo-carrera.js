@@ -26,11 +26,11 @@ async function authAction(kind){
    const username=$("username").value.trim();
    if(!/^[A-Za-z0-9_.-]{3,24}$/.test(username)){authMessage("Elige un nombre de usuario válido: 3 a 24 caracteres, letras, números, punto, guion o guion bajo, sin espacios.");return}
    if(window.PcCuenta?.validateUsername&&!window.PcCuenta.validateUsername(username)){authMessage("Ese nombre de usuario está reservado para Pelota Caliente. Elige otro.");return}
-   const {data,error}=await db.auth.signUp({email,password,options:{data:{username,display_name:username,avatar_choice:"⚽"},emailRedirectTo:"https://alextheswimer2000-hub.github.io/pelota-caliente/modo-carrera.html"}});
+   const {data,error}=await db.auth.signUp({email,password,options:{data:{username,display_name:username,avatar_choice:"⚽"},emailRedirectTo:location.origin+location.pathname}});
    if(error)throw error;
    if(!data.session){pendingAuthEmail=email;$("resendConfirmation").hidden=false;authMessage("Registro iniciado. Hemos solicitado el correo de confirmación. Revisa Recibidos, Spam y Promociones; después vuelve aquí e inicia sesión.");return}
   }else if(kind==="reset"){
-   const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:"https://alextheswimer2000-hub.github.io/pelota-caliente/modo-carrera.html"});
+   const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
    if(error)throw error;
    authMessage("Si el correo está registrado, recibirás un enlace para restablecer la contraseña. Revisa también Spam y Promociones.");return;
   }else{
@@ -51,7 +51,7 @@ $("resendConfirmation").addEventListener("click",async()=>{
  if(!pendingAuthEmail){authMessage("Escribe primero el correo con el que te has registrado.");return}
  const button=$("resendConfirmation");button.disabled=true;
  try{
-  const {error}=await db.auth.resend({type:"signup",email:pendingAuthEmail,options:{emailRedirectTo:"https://alextheswimer2000-hub.github.io/pelota-caliente/modo-carrera.html"}});
+  const {error}=await db.auth.resend({type:"signup",email:pendingAuthEmail,options:{emailRedirectTo:location.origin+location.pathname}});
   if(error)throw error;
   authMessage("Hemos solicitado otro correo de confirmación. Si no llega, revisa Spam y espera antes de volver a intentarlo.");
  }catch(error){authMessage(error.message||"No se ha podido reenviar el correo.")}

@@ -412,7 +412,7 @@ $('start').addEventListener('click',()=>{if(pendingFinish){finishGame();return;}
 /* Acceso Basket con mensajes claros: antes un correo sin confirmar se
    explicaba como "correo o contraseña no válidos" y no había ni
    reenvío de confirmación ni recuperación desde esta página. */
-const BASKET_AUTH_REDIRECT='https://alextheswimer2000-hub.github.io/pelota-caliente/basket-arena.html';
+const BASKET_AUTH_REDIRECT=location.origin+location.pathname;
 let basketPendingEmail='';
 function basketAuthError(error){const m=String(error?.message||error||'').toLowerCase();
  if(/email not confirmed|not confirmed/.test(m))return 'Tu correo aún no está confirmado. Abre el enlace que te enviamos (revisa Spam y Promociones) o pide otro con «Reenviar correo de confirmación».';

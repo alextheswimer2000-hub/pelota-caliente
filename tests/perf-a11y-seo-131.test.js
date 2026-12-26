@@ -50,7 +50,7 @@ assert(agenteCss.includes("env(safe-area-inset-bottom)"),
 const porra = read("porra.html");
 const head = porra.slice(0, porra.indexOf("</head>"));
 for (const m of [
-  'rel="canonical" href="https://alextheswimer2000-hub.github.io/pelota-caliente/porra.html"',
+  'rel="canonical" href="https://pelotacaliente.es/porra.html"',
   'name="robots" content="index,follow',
   'property="og:title"', 'property="og:description"',
   'property="og:url"', 'name="twitter:card"',

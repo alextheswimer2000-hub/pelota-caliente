@@ -13,7 +13,7 @@ const fantasy = (read("fantasy.html")+read("fantasy.css")+read("fantasy.js"));
 // El correo de confirmacion vuelve a Fantasy, no al Site URL generico.
 assert.ok(fantasy.includes('emailRedirectTo:FANTASY_AUTH_REDIRECT'),
   "signUp Fantasy con emailRedirectTo");
-assert.ok(fantasy.includes("pelota-caliente/fantasy.html"),
+assert.ok(fantasy.includes("FANTASY_AUTH_REDIRECT=location.origin+location.pathname"),
   "redirect de confirmacion a fantasy.html");
 assert.ok(fantasy.includes('id="resendConfirmation"'), "boton de reenvio en Fantasy");
 assert.ok(fantasy.includes("db.auth.resend({type:\"signup\""),
@@ -31,7 +31,7 @@ assert.ok(fantasy.includes('kind==="signup"?8:6'),
 const basket = (read("basket-arena.html")+read("basket-arena.css")+read("basket-arena.js"));
 assert.ok(basket.includes('id="resendConfirmation"'), "reenvio de confirmacion en Basket");
 assert.ok(basket.includes('id="resetPassword"'), "recuperacion de contrasena en Basket");
-assert.ok(basket.includes("pelota-caliente/basket-arena.html"),
+assert.ok(basket.includes("BASKET_AUTH_REDIRECT=location.origin+location.pathname"),
   "redirects de correo a basket-arena.html");
 assert.ok(basket.includes("Tu correo aún no está confirmado"),
   "Basket ya no explica el correo sin confirmar como clave invalida");

@@ -268,7 +268,7 @@ def _sincronizar_comp_rfef(comp,temporada,ahora):
   pagina=comp["pagina"].format(temporada=temporada)
   r=requests.get("https://es.wikipedia.org/w/api.php",params={
    "action":"parse","page":pagina,"prop":"text","format":"json","formatversion":"2"},
-   headers={"User-Agent":"PelotaCalienteBot/1.0 (+https://alextheswimer2000-hub.github.io/pelota-caliente/)"},
+   headers={"User-Agent":"PelotaCalienteBot/1.0 (+https://pelotacaliente.es/)"},
    timeout=35)
   r.raise_for_status()
   html=((r.json().get("parse") or {}).get("text") or "")
