@@ -1,29 +1,30 @@
 {
-  "ultima_actualizacion": "2026-12-26T02:04:03.023541+00:00",
+  "ultima_actualizacion": "2026-12-26T02:52:21.846904+00:00",
   "total_noticias": 100,
   "total_con_resumen_propio": 85,
   "pendientes_de_resumen": 15,
-  "pendientes_resumibles_auto": 11,
+  "pendientes_resumibles_auto": 9,
   "diagnostico_resumenes": {
-    "actualizado": "2026-12-26T02:04:15.198258+00:00",
+    "actualizado": "2026-12-26T02:52:40.414221+00:00",
     "total": 100,
     "con_resumen_propio": 85,
     "pendientes_total": 15,
-    "pendientes_resumibles": 11,
+    "pendientes_resumibles": 9,
     "no_resumibles_auto": {
+      "directo_en_vivo": 2,
       "enlace_indirecto": 2,
       "video_o_galeria": 2
     },
-    "no_resumibles_total": 4,
-    "cobertura_sobre_resumibles_pct": 88.5,
+    "no_resumibles_total": 6,
+    "cobertura_sobre_resumibles_pct": 90.4,
     "ultima_ejecucion": {
-      "fecha": "2026-12-26T02:04:15.192281+00:00",
-      "revisados": 11,
-      "generados": 1,
+      "fecha": "2026-12-26T02:52:40.404316+00:00",
+      "revisados": 9,
+      "generados": 0,
       "descartes": {
-        "http_fuente": 3,
-        "copia_literal": 2,
-        "sin_texto": 3
+        "http_fuente": 2,
+        "sin_texto": 3,
+        "copia_literal": 2
       },
       "en_espera_omitidos": 7,
       "segunda_pasada": {
@@ -32,17 +33,17 @@
       },
       "aplazados_segunda_pasada": 0,
       "reintentos_espera": {
-        "revisados": 4,
+        "revisados": 5,
         "generados": 0
       },
       "imagenes_nuevas": 1,
-      "imagenes_revisadas": 1
+      "imagenes_revisadas": 2
     },
     "baloncesto_por_competicion": {
       "nba": {
-        "total": 12,
+        "total": 13,
         "con_resumen_propio": 11,
-        "con_imagen": 11,
+        "con_imagen": 12,
         "enlace_indirecto": 0
       },
       "acb": {
@@ -66,16 +67,16 @@
     }
   },
   "diagnostico_imagenes": {
-    "actualizado": "2026-12-26T02:04:15.198320+00:00",
+    "actualizado": "2026-12-26T02:52:40.414312+00:00",
     "total": 100,
-    "con_imagen": 91,
-    "sin_imagen": 9
+    "con_imagen": 92,
+    "sin_imagen": 8
   },
-  "duplicados_descartados": 24,
+  "duplicados_descartados": 26,
   "directos_duplicados_descartados": 0,
   "casi_identicas_descartadas": 20,
   "sin_fecha_descartadas": 0,
-  "caducadas_48h_descartadas": 485,
+  "caducadas_48h_descartadas": 483,
   "fuentes": [
     {
       "medio": "Marca",
@@ -119,17 +120,17 @@
     },
     {
       "medio": "Champions League · Actualidad internacional",
-      "noticias": 11,
+      "noticias": 12,
       "estado": "Correcto"
     },
     {
       "medio": "Europa League · Actualidad internacional",
-      "noticias": 18,
+      "noticias": 17,
       "estado": "Correcto"
     },
     {
       "medio": "Premier League · Actualidad internacional",
-      "noticias": 14,
+      "noticias": 13,
       "estado": "Correcto"
     },
     {
@@ -149,7 +150,7 @@
     },
     {
       "medio": "Ligue 1 · Actualidad internacional",
-      "noticias": 26,
+      "noticias": 25,
       "estado": "Correcto"
     },
     {
@@ -159,7 +160,7 @@
     },
     {
       "medio": "MLS · Actualidad internacional",
-      "noticias": 18,
+      "noticias": 19,
       "estado": "Correcto"
     },
     {
@@ -244,7 +245,7 @@
     },
     {
       "medio": "ESPN Deportes",
-      "noticias": 20,
+      "noticias": 19,
       "estado": "Correcto"
     },
     {
@@ -274,8 +275,9 @@
     },
     {
       "medio": "Fabrizio Romano (YouTube)",
-      "noticias": 1,
-      "estado": "Correcto"
+      "noticias": 0,
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
     },
     {
       "medio": "Jijantes / Gerard Romero (YouTube)",
@@ -283,8 +285,21 @@
       "estado": "Correcto"
     }
   ],
-  "incidencias_activas": [],
+  "incidencias_activas": [
+    {
+      "medio": "Fabrizio Romano (YouTube)",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
+    }
+  ],
   "historial_alertas": [
+    {
+      "fecha": "2026-12-26T02:52:21.452174+00:00",
+      "tipo": "incidencia",
+      "medio": "Fabrizio Romano (YouTube)",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
+    },
     {
       "fecha": "2026-12-25T08:32:35.980368+00:00",
       "tipo": "recuperacion",
@@ -627,28 +642,9 @@
       "medio": "BBC Sport · Premier League",
       "estado": "Sin titulares válidos",
       "detalle": ""
-    },
-    {
-      "fecha": "2026-12-19T20:55:19.705750+00:00",
-      "tipo": "incidencia",
-      "medio": "The Guardian · Fútbol",
-      "estado": "Sin titulares válidos",
-      "detalle": ""
     }
   ],
   "enlaces_resueltos_google": {
-    "6d5964477e99e373": "https://www.mundodeportivo.com/baloncesto/euroliga/20261221/1004265498/sekulic-cuerdas.html",
-    "dedcc679f3a76b6b": "https://www.marca.com/baloncesto/euroliga/2026/12/21/real-madrid-regresa-potro-tortura.html",
-    "048d96a4ce6e016e": "https://www.beinsports.com/es-us/football/ligue-1/articles/las-cinco-grandes-decepciones-de-la-ligue-1-antes-del-par%C3%B3n-invernal-2026-12-24",
-    "5d9660a291abbcea": "https://www.beinsports.com/en-mena/football/copa-del-rey/athletic-club-vs-deportivo-de-a-corua-2027-01-06",
-    "27c08f1c5806134e": "https://m.dongqiudi.com/es/team/50001447",
-    "4a5b57f36701d6f0": "https://m.dongqiudi.com/es/team/50001759",
-    "0bcb0f61ba691f98": "https://m.dongqiudi.com/es/article/100102505",
-    "ff0feaccb78c844c": "https://www.flashscore.es/partido/futbol/fc-barcelona-YFBOvfnB/paris-fc-djTazozI/",
-    "cf1030dbe3be456a": "https://www.espn.com/nba/story/_/id/50874652/timberwolves-anthony-edwards-knee-targeting-january-return",
-    "c077bc97a6eef963": "https://acb.com/es/liga/noticias/dazn-regala-liga-endesa-por-navidad-todos-los-partidos-del-27-y-30-de-diciembre-gratis-146752",
-    "bef890bbf4146e3b": "https://as.com/baloncesto/nba/los-bucks-despiden-a-horst-el-gm-responsable-del-fraude-con-trent-f202612-n/",
-    "de854551d91e7ee9": "https://www.marca.com/baloncesto/nba/2026/12/23/conexion-altos-vuelos-santi-aldama-cooper-flagg-video.html",
     "ffe06e34eaef2319": "https://as.com/baloncesto/euroliga/otra-oportunidad-para-reivindicarse-f202612-n/",
     "1e21eadfbf537e1f": "https://www.mundodeportivo.com/baloncesto/nba/20261221/1004265460/aday-mara-cal-arena-nba-le-empieza-calado.html",
     "1e453687a5416bd6": "https://www.beinsports.com/es-us/football/ligue-1/articles/los-mejores-fichajes-de-la-temporada-hasta-el-momento-en-la-ligue-1-2026-12-24",
@@ -1136,7 +1132,19 @@
     "7644a224958fe21a": "https://www.tufutbolero.com/novedades/lois-openda-de-baja-hasta-mediados-de-enero-con-el-lyon-f521cb",
     "b8c79391282a4dc6": "https://m.dongqiudi.com/es/news/489990",
     "66296487ba198a94": "https://www.beinsports.com/es-us/football/bundesliga/articles/el-bayern-a%C3%BAn-no-descarta-a-lewandowski-2026-12-21",
-    "c03c85a5fc3d26a1": "https://www.dazn.com/en-ES/home/vanb6kns74it01lpzqw88cu0e0/levh0foqvaybc7ibumry4n1t"
+    "c03c85a5fc3d26a1": "https://www.dazn.com/en-ES/home/vanb6kns74it01lpzqw88cu0e0/levh0foqvaybc7ibumry4n1t",
+    "3569cb2ea44f11e2": "https://www.marca.com/baloncesto/nba/warriors-nuggets/2026/12/26/02_0202_20261226_7422_7421-directo.html",
+    "68a5e27314e89469": "https://espndeportes.espn.com/basquetbol/nba/video/_/juegoId/401909099",
+    "dd7bcb47684c5b30": "https://espndeportes.espn.com/basquetbol/nba/juego/_/juegoId/401910177/bulls-heat",
+    "bb1282488d2e8108": "https://www.marca.com/baloncesto/nba/2026/12/23/impacto-nike-despido-kevin-durant-situacion-queda-lebron-james.html",
+    "eb701641e62b6c11": "https://as.com/baloncesto/euroliga/al-madrid-le-falta-arsenal-f202612-n/",
+    "9532389e13579f9a": "https://www.eurohoops.net/es/euroleague-es/2054099/pedro-martinez-tras-la-derrota-ante-la-virtus-no-defendimos-de-manera-inteligente/",
+    "db50933a838447be": "https://www.si.com/es-us/los-5-mejores-momentos-de-diego-simeone-en-el-atletico-de-madrid/app/?utm_source=fotmob&v=1798041763",
+    "9d06a1409b33af4a": "https://www.365scores.com/es/football/team/nottingham-forest-29",
+    "02a9d9b6ae94ab96": "https://www.365scores.com/es-mx/football/league/uefa-conference-league-7685",
+    "50c935cb8e8ade96": "https://www.dw.com/es/estrellas-de-la-bundesliga-que-juegan-en-el-mundial-de-f%C3%BAtbol-2026/g-77382048",
+    "4dc3923c55a1a126": "https://sports.yahoo.com/soccer/articles/italy-legend-leonardo-bonucci-close-170900328.html",
+    "10c647bc06b84fd8": "https://www.sport.es/es/noticias/futbol/harry-kane-diferencia-navidad-premier-league-bundesliga-inglaterra-alemania-futbol-vacaciones-137810911"
   },
   "intentos_resolucion_google": {
     "bf67a4bcaaba59f6": "2026-12-20T00:02:17.917900+00:00",
@@ -1154,6 +1162,16 @@
     "f0437862735b0e78": "2026-12-24T02:30:48.624546+00:00"
   },
   "noticias": [
+    {
+      "titulo": "Warriors - Nuggets en directo | Última hora de NBA en vivo hoy",
+      "medio": "MARCA",
+      "enlace": "https://www.marca.com/baloncesto/nba/warriors-nuggets/2026/12/26/02_0202_20261226_7422_7421-directo.html",
+      "fecha": "2026-12-26T02:00:00+00:00",
+      "competicion": "nba",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "imagen": "https://objetos.estaticos-marca.com/assets/amp/AMP-DIRECTO-baloncesto-es.png"
+    },
     {
       "titulo": "LeBron le roba la Navidad a los Lakers",
       "medio": "Diario AS",
@@ -1574,15 +1592,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/25/6b2eaadebf9eb.jpeg",
       "resumen_propio": "Karl-Anthony Towns ha firmado una extensión de contrato de cuatro años y 220 millones de dólares con los Knicks, cerrando el culebrón que amenazaba con romper la dinámica del equipo. El pívot aceptó una oferta inferior al máximo salarial para ofrecer flexibilidad financiera a la franquicia."
-    },
-    {
-      "titulo": "La Navidad más incómoda de Xabi Alonso: el Chelsea, décimo y con siete derrotas",
-      "medio": "SPORT",
-      "enlace": "https://www.sport.es/es/noticias/premier-league/navidad-incomoda-xabi-alonso-chelsea-137829116",
-      "fecha": "2026-12-25T17:42:25+00:00",
-      "competicion": "premier",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia"
     },
     {
       "titulo": "El cambio de look de Vincius Junior que ya es viral en redes",
@@ -2169,10 +2178,10 @@
       "resumen_propio": "Leandro Bolmaro, ex del Barça, agradeció el apoyo tras sufrir una conmoción cerebral en un partido de Euroliga contra el Paris Basketball y recibir el alta hospitalaria."
     },
     {
-      "titulo": "Gyomaendrodi: partidos, resultados y plantilla",
+      "titulo": "CE Europa vs Real Madrid B en vivo: alineaciones y stats (23/05)",
       "medio": "Footboom",
-      "enlace": "https://www.footboom1.com/es/football/team/gyomaendrodi",
-      "fecha": "2026-12-24T16:34:50+00:00",
+      "enlace": "https://www.footboom1.com/es/football/game/ce-europa-real-madrid-b-2027-05-23",
+      "fecha": "2026-12-24T16:34:33+00:00",
       "competicion": "europa-league",
       "deporte": "futbol",
       "tipo_contenido": "noticia"
