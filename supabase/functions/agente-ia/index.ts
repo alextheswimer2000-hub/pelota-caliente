@@ -997,16 +997,22 @@ Deno.serve(async (req: Request) => {
 
   // TV/entradas/arbitro y bajas/sanciones/contratos: el contexto no
   // trae canal, precios, colegiado, parte medico ni clausulas, y el
+  // Tras #316 tambien: cuanto cobra/gana, hasta cuando tiene
+  // contrato, seguidores en redes, presupuesto/deuda/ingresos del
+  // club, patrocinador, botas y vida privada (pareja/hijos), cifras
+  // y datos que el modelo rellenaba de memoria. En Fantasy/Carrera
+  // sigue exento (consejo de juego) y las noticias de eso van al
+  // modelo por basketNewsIntent.
   // modelo los inventaba con total seguridad. Noticias de eso si van
   // al modelo; en Fantasy/Carrera, lesionados es consejo de juego y
   // la guardia del prompt ya limita lo que puede afirmar.
   const noDataIntent = !gameIntent && !basketNewsIntent &&
     (/\b(que canal|en que canal|a que canal|donde (lo )?(veo|ver|echan|dan|televisan)|donde puedo ver|donde se (ve|puede ver)|televisado|por la tele|en abierto|entradas?|precio de las entradas|comprar entradas|taquilla|quien arbitra|quien es el arbitro|arbitro del|colegiado del|var del partido|cuotas?|apostar|apuestas?|casa de apuestas|que tiempo hara|tiempo que hara|clima del partido|llovera|hara frio|hara calor)\b/
       .test(padded(question)) ||
-     (/\b(lesionados|bajas|sancionados|apercibidos|parte medico|clausula|salario|sueldo|valor de mercado|cuanto vale|contrato hasta|cuando acaba su contrato|edad de|que edad|edad tiene|cuantos anos tiene|altura de|cuanto mide|peso de|cuanto pesa|fecha de nacimiento|cuando nacio|telefono de|numero de telefono|whatsapp de|correo electronico de|email de|direccion de su casa|donde vive|datos personales)\b/
+     (/\b(lesionados|bajas|sancionados|apercibidos|parte medico|clausula|salario|sueldo|cuanto cobra|cuanto gana|ficha por|valor de mercado|cuanto vale|contrato hasta|cuando acaba su contrato|hasta cuando tiene contrato|cuando termina su contrato|cuando vence su contrato|cuantos seguidores|seguidores (tiene|en instagram|en tiktok|en twitter)|presupuesto (de|del)|deuda (de|del)|ingresos (de|del)|patrocinador (de|del)|marca de botas|tiene novia|tiene novio|pareja de|cuantos hijos|edad de|que edad|edad tiene|cuantos anos tiene|altura de|cuanto mide|peso de|cuanto pesa|fecha de nacimiento|cuando nacio|telefono de|numero de telefono|whatsapp de|correo electronico de|email de|direccion de su casa|donde vive|datos personales)\b/
       .test(padded(question)) && page !== "fantasy.html" && page !== "modo-carrera.html"));
   if (noDataIntent) {
-    const answer = "Ese dato no lo tengo en Pelota Caliente ahora mismo: no traigo canal de TV, entradas, arbitro, cuotas de apuestas, prevision del tiempo, parte de lesionados o sancionados ni clausulas, salarios, valores de mercado o datos personales de nadie, asi que no te lo invento. Preguntame por noticias, partidos, clasificaciones, tu Fantasy o la porra, o mira Marcadores para el horario.";
+    const answer = "Ese dato no lo tengo en Pelota Caliente ahora mismo: no traigo canal de TV, entradas, arbitro, cuotas de apuestas, prevision del tiempo, parte de lesionados o sancionados ni clausulas, salarios, fin de contrato, valores de mercado, seguidores en redes, presupuestos o deudas de clubes ni datos personales de nadie, asi que no te lo invento. Preguntame por noticias, partidos, clasificaciones, tu Fantasy o la porra, o mira Marcadores para el horario.";
     if (cacheKey) cachePut(cacheKey, answer, cacheTtl);
     if (!wantStream) return reply({ answer, configured: true, model: MODEL }, 200, origin);
     const enc = new TextEncoder();
