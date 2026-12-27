@@ -299,12 +299,22 @@ function dedupeMatches(list){
  });
  return out;
 }
-let lastRendered=null,apiRendered=false;
+let lastRendered=null,apiRendered=false,lastRenderSignature="";
 function render(allMatches,source){lastRendered={matches:allMatches,source};const matches=liveOnly?allMatches.filter(m=>isLive(m)&&!isStaleLive(m)):allMatches;
  $("day-title").textContent=liveOnly?"En directo":fmtDay(selected);$("day-subtitle").textContent=liveOnly?"EN JUEGO AHORA":keyOf(selected)===madridDate()?"PARTIDOS DE HOY":"JORNADA · "+keyOf(selected);
  $("match-count").textContent=liveOnly?matches.length+" en directo":matches.length+" "+(matches.length===1?"partido":"partidos");
  $("source-note").textContent=source+" · Horarios en hora peninsular española.";
- const root=$("matches");root.replaceChildren();
+ const root=$("matches");
+ /* Rendimiento tras #341: el refresco de directo (10 s) reconstruia todo
+    el DOM aunque marcador, minuto y estado fueran identicos; solo cambia
+    la hora de la nota de fuente. Con la misma firma se conserva el DOM
+    (scroll, foco y escudos ya cargados) y se actualiza solo la cabecera. */
+ const signature=JSON.stringify([liveOnly,keyOf(selected),favoriteTeamKeys,favoriteCountries,favoriteLeagueKeys,
+  matches.map(m=>[m.id||m.fixture_id||"",getLeague(m),getDate(m),getHome(m),getAway(m),getHomeLogo(m),getAwayLogo(m),getHomeScore(m),getAwayScore(m),state(m),tvOf(m),m.hora_confirmada]),
+  liveOnly&&!matches.length?Math.floor(Date.now()/60000):0]);
+ if(signature===lastRenderSignature&&root.children.length)return;
+ lastRenderSignature=signature;
+ root.replaceChildren();
  if(!matches.length){
   if(liveOnly){const box=document.createElement("div");box.className="empty-live";box.setAttribute("role","status");
    const title=document.createElement("strong");title.textContent="Ahora mismo no hay partidos en directo";
