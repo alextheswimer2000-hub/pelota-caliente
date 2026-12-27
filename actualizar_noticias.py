@@ -2682,8 +2682,15 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
     def _medio_canonico(noticia):
         # «AS» y «Diario AS» son el mismo medio con dos nombres
         # de feed: contaban por separado para el tope de 30
-        # (17+7=24 en el top-100 del 2026-12-26).
+        # (17+7=24 en el top-100 del 2026-12-26). El sufijo de
+        # seccion tambien contaba aparte: «Mundo Deportivo»,
+        # «Mundo Deportivo · ACB» y «Mundo Deportivo · Euroliga»
+        # tenian 25 huecos cada uno y el top-100 del 2026-12-27
+        # salio con Mundo Deportivo 39/100 pese al tope, con
+        # Relevo ya dentro (5). El medio es lo de antes del
+        # separador; la seccion no crea un medio nuevo.
         medio = str(noticia.get("medio", "")).strip().lower()
+        medio = medio.split(" · ")[0].strip()
         return "as" if medio in ("as", "diario as") else medio
     conteo_por_medio = {}
     for noticia in noticias:
