@@ -1,53 +1,53 @@
 {
-  "ultima_actualizacion": "2026-12-27T07:37:55.065744+00:00",
+  "ultima_actualizacion": "2026-12-27T08:23:06.444932+00:00",
   "total_noticias": 100,
-  "total_con_resumen_propio": 93,
-  "pendientes_de_resumen": 7,
+  "total_con_resumen_propio": 92,
+  "pendientes_de_resumen": 8,
   "pendientes_resumibles_auto": 4,
   "diagnostico_resumenes": {
-    "actualizado": "2026-12-27T07:38:18.069740+00:00",
+    "actualizado": "2026-12-27T08:23:31.988836+00:00",
     "total": 100,
-    "con_resumen_propio": 93,
-    "pendientes_total": 7,
+    "con_resumen_propio": 92,
+    "pendientes_total": 8,
     "pendientes_resumibles": 4,
     "no_resumibles_auto": {
-      "video_o_galeria": 3
+      "video_o_galeria": 3,
+      "enlace_indirecto": 1
     },
-    "no_resumibles_total": 3,
-    "cobertura_sobre_resumibles_pct": 95.9,
+    "no_resumibles_total": 4,
+    "cobertura_sobre_resumibles_pct": 95.8,
     "ultima_ejecucion": {
-      "fecha": "2026-12-27T07:38:18.060418+00:00",
+      "fecha": "2026-12-27T08:23:31.982118+00:00",
       "revisados": 12,
-      "generados": 6,
+      "generados": 4,
       "descartes": {
-        "sin_texto": 1,
-        "http_fuente": 1,
-        "copia_literal": 2
+        "copia_literal": 2,
+        "sin_texto": 1
       },
-      "en_espera_omitidos": 0,
+      "en_espera_omitidos": 3,
       "segunda_pasada": {
-        "revisados": 2,
-        "generados": 0
+        "revisados": 5,
+        "generados": 3
       },
       "aplazados_segunda_pasada": 0,
       "reintentos_espera": {
-        "revisados": 0,
+        "revisados": 2,
         "generados": 0
       },
-      "imagenes_nuevas": 2,
-      "imagenes_revisadas": 1
+      "imagenes_nuevas": 5,
+      "imagenes_revisadas": 2
     },
     "baloncesto_por_competicion": {
       "nba": {
-        "total": 8,
-        "con_resumen_propio": 7,
-        "con_imagen": 7,
+        "total": 10,
+        "con_resumen_propio": 8,
+        "con_imagen": 9,
         "enlace_indirecto": 0
       },
       "acb": {
-        "total": 12,
-        "con_resumen_propio": 11,
-        "con_imagen": 12,
+        "total": 10,
+        "con_resumen_propio": 10,
+        "con_imagen": 10,
         "enlace_indirecto": 0
       },
       "euroliga": {
@@ -65,16 +65,16 @@
     }
   },
   "diagnostico_imagenes": {
-    "actualizado": "2026-12-27T07:38:18.069830+00:00",
+    "actualizado": "2026-12-27T08:23:31.988914+00:00",
     "total": 100,
     "con_imagen": 97,
     "sin_imagen": 3
   },
   "duplicados_descartados": 21,
   "directos_duplicados_descartados": 0,
-  "casi_identicas_descartadas": 15,
+  "casi_identicas_descartadas": 14,
   "sin_fecha_descartadas": 0,
-  "caducadas_48h_descartadas": 470,
+  "caducadas_48h_descartadas": 480,
   "fuentes": [
     {
       "medio": "Marca",
@@ -128,22 +128,22 @@
     },
     {
       "medio": "Premier League · Actualidad internacional",
-      "noticias": 16,
+      "noticias": 15,
       "estado": "Correcto"
     },
     {
       "medio": "LaLiga · Actualidad internacional",
-      "noticias": 25,
+      "noticias": 24,
       "estado": "Correcto"
     },
     {
       "medio": "Serie A · Actualidad internacional",
-      "noticias": 7,
+      "noticias": 8,
       "estado": "Correcto"
     },
     {
       "medio": "Bundesliga · Actualidad internacional",
-      "noticias": 12,
+      "noticias": 13,
       "estado": "Correcto"
     },
     {
@@ -158,7 +158,7 @@
     },
     {
       "medio": "MLS · Actualidad internacional",
-      "noticias": 18,
+      "noticias": 16,
       "estado": "Correcto"
     },
     {
@@ -198,8 +198,8 @@
     },
     {
       "medio": "ESPN · NBA",
-      "noticias": 0,
-      "estado": "Sin titulares en español (fuente en inglés)"
+      "noticias": 1,
+      "estado": "Correcto"
     },
     {
       "medio": "ACB · Liga Endesa",
@@ -274,29 +274,23 @@
     {
       "medio": "Fabrizio Romano (YouTube)",
       "noticias": 0,
-      "estado": "Error",
-      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
+      "estado": "Sin titulares en español (fuente en inglés)"
     },
     {
       "medio": "Jijantes / Gerard Romero (YouTube)",
-      "noticias": 0,
-      "estado": "Error",
-      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
+      "noticias": 15,
+      "estado": "Correcto"
     }
   ],
-  "incidencias_activas": [
-    {
-      "medio": "Fabrizio Romano (YouTube)",
-      "estado": "Error",
-      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
-    },
-    {
-      "medio": "Jijantes / Gerard Romero (YouTube)",
-      "estado": "Error",
-      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
-    }
-  ],
+  "incidencias_activas": [],
   "historial_alertas": [
+    {
+      "fecha": "2026-12-27T08:23:06.092532+00:00",
+      "tipo": "recuperacion",
+      "medio": "Jijantes / Gerard Romero (YouTube)",
+      "estado": "Correcto",
+      "detalle": "La fuente vuelve a responder con noticias válidas."
+    },
     {
       "fecha": "2026-12-27T05:53:46.189502+00:00",
       "tipo": "incidencia",
@@ -639,28 +633,9 @@
       "medio": "Jijantes / Gerard Romero (YouTube)",
       "estado": "Error",
       "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
-    },
-    {
-      "fecha": "2026-12-21T05:39:55.467326+00:00",
-      "tipo": "recuperacion",
-      "medio": "Jijantes / Gerard Romero (YouTube)",
-      "estado": "Correcto",
-      "detalle": "La fuente vuelve a responder con noticias válidas."
     }
   ],
   "enlaces_resueltos_google": {
-    "972a05d9729e0083": "https://www.marca.com/baloncesto/euroliga/2026/12/22/hora-asvel-barcelona-horario-canal-ver-hoy-tv-partido-euroliga.html",
-    "cfa3fa5a3fc71e6b": "https://as.com/baloncesto/euroliga/tony-parker-cuando-quieres-hacerlo-todo-f202612-n/",
-    "2478db55e38733f8": "https://www.ellitoral.com/deportes/astonvilla-emilianobuendia-unaiemery-europaleague-birmingham-riverplate-seleccionargentina-norwichcity-friburgo_0_y23h5cA4Bz.html",
-    "77424061db555ced": "https://www.clarosports.com/futbol/trabzonspor-reune-a-salah-y-richarlison-la-revolucion-del-futbol-turco-para-conquistar-europa/",
-    "e91a025af9b8af39": "https://www.elobservador.com.uy/futbol/sorpresa-el-mercado-pases-nacional-renato-sanches-campeon-europa-portugal-2016-fue-ofrecido-al-tricolor-n6068082",
-    "6e3f44aeabec32ec": "https://m.dongqiudi.com/es/fdr/313",
-    "73e8aa97bed1bfef": "https://m.dongqiudi.com/es/article/100106020",
-    "ca32608f57f774f3": "https://www.dazn.com/es-ES/news/futbol/bayern-munich-hoy-donde-ver-online-cuando-juega-hora-proximo-partido-bundesliga/1i2qve7m5ju0m18bo4ft9hyprg",
-    "a8694c0a3463326b": "https://www.mundodeportivo.com/baloncesto/acb/20261226/1004266961/sekulic-clasico-dias-han-sido-importantes-he-podido-apreciar-cambio-ambiente-equipo-hay-confianza-todos-empiezan-creer.html",
-    "359923dc4e73d074": "https://as.com/baloncesto/nba/los-knicks-y-towns-intercambian-regalos-f202612-n/",
-    "4011d50f85381fcf": "https://as.com/baloncesto/euroliga/fin-a-la-racha-triunfal-de-nueve-partidos-consecutivos-f202612-n/",
-    "d18db72ed2fbf392": "https://www.marca.com/baloncesto/nba/2026/12/22/doncic-mete-39-puntos-hombre-hierro-laravia-salva-lakers-ultimo-suspiro.html",
     "9303389dd9cbd5f9": "https://www.mundodeportivo.com/baloncesto/nba/20261222/1004265855/cavaliers-dan-respiro-costa-knicks.html",
     "e30c4360eac97313": "https://www.mundodeportivo.com/baloncesto/nba/20261222/1004265853/laravia-salva-lakers-ultimo-suspiro.html",
     "cdf4e9d3f3081b73": "https://www.dazn.com/es-ES/news/futbol/ligue-1-lista-campeones-ano-palmares-todos-ganadores-liga-francesa/py383t1ntkcl1edab5x8tebh1",
@@ -1148,7 +1123,19 @@
     "73470cdaf60921ff": "https://m.dongqiudi.com/es/article/100107194",
     "c24920a8652b64c1": "https://onefootball.com/es/video/bundesliga-quiz-hard-3NzIEGNmCyGbRrSLezupSTWo2J5",
     "f7cadcf4819585fa": "https://www.dazn.com/es-ES/news/futbol/donde-ver-la-serie-a-en-directo-tv-en-espana-de-la-liga-italiana/1848wuif9vf8a1rauvb7tuqpvk",
-    "f4d800b000034ae5": "https://www.flashscore.es/noticias/carles-martinez-el-artifice-del-inesperado-liderato-del-bayer-leverkusen/WARnmjnD/"
+    "f4d800b000034ae5": "https://www.flashscore.es/noticias/carles-martinez-el-artifice-del-inesperado-liderato-del-bayer-leverkusen/WARnmjnD/",
+    "daaf6f540b51abdf": "https://www.marca.com/baloncesto/nba/2026/12/27/aldama-larrea-ponen-sello-espanol-recital-cooper-flagg.html",
+    "4416b0e8e37a0f36": "https://www.marca.com/baloncesto/nba/2026/12/27/baba-miller-reivindica-doble-doble-derrota-clippers.html",
+    "d3dd8366a1dae52e": "https://www.mundodeportivo.com/baloncesto/nba/20261227/1004267098/nets-jordi-fernandez-racha-tercer-triunfo-ultimos-cuatro-partidos.html",
+    "6eb018786b55d5c1": "https://as.com/baloncesto/nba/jordi-fernandez-reconstruye-un-desastre-f202612-n/",
+    "7b773f8ac8928d4d": "https://www.mundodeportivo.com/baloncesto/acb/20261222/1004266035/haremos-movimientos-necesarios-firmar-gran-temporada.html",
+    "605b61c934dcfe51": "https://www.eurohoops.net/es/euroleague-es/2053705/chus-bueno-aboga-por-una-tregua-en-el-calendario-de-la-fiba-%E2%80%8B%E2%80%8By-lanza-una-advertencia-a-la-nba/",
+    "bc8405cdebc67af9": "https://www.dazn.com/es-ES/news/futbol/psg-hoy-donde-ver-online-cuando-juega-hora-proximo-partido-ligue-1/ouyb9h9rbjxd1di2if1nilkyd",
+    "42db567e4c3cca3f": "https://www.dazn.com/es-ES/news/futbol/como-queda-fase-grupos-champions-league-202627-rivales-fc-barcelona-real-madrid-atletico-madrid-villarreal-real-betis/147ophwa2hyn31xh4xj6sqos1k",
+    "657a5453fa264782": "https://www.dazn.com/es-ES/news/futbol/donde-ver-la-champions-league-en-directo-tv-en-espana-de-la-liga-de-campeones-de-la-uefa/1dny5iaeuipue14afavgw4ojci",
+    "6da8efc1dc790962": "https://www.dazn.com/es-ES/home/sn0slfsj8xi90pt1nujads4iz0/3e4747egi9nqetun191016nii",
+    "f414130f6cfbaffd": "https://onefootball.com/es/noticias/boxing-day-donde-ver-los-partidos-de-la-premier-league-este-sabado-26-44025352",
+    "10244a160ff13ca3": "https://www.sport.es/es/noticias/premier-league/castigo-donnarumma-probablemente-tengamos-pensar-137850175"
   },
   "intentos_resolucion_google": {
     "bf67a4bcaaba59f6": "2026-12-20T00:02:17.917900+00:00",
@@ -1167,14 +1154,68 @@
   },
   "noticias": [
     {
-      "titulo": "Diomande, evacuado de un concierto en una imagen terrorífica y lamentable",
+      "titulo": "Aldama y De Larrea ponen el sello español al recital de Cooper Flagg",
+      "medio": "MARCA",
+      "enlace": "https://www.marca.com/baloncesto/nba/2026/12/27/aldama-larrea-ponen-sello-espanol-recital-cooper-flagg.html",
+      "fecha": "2026-12-27T08:05:51+00:00",
+      "competicion": "nba",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/27/6b30c6c446565.jpeg"
+    },
+    {
+      "titulo": "El español Baba Miller se reivindica con un doble-doble en la derrota de los Clippers",
+      "medio": "MARCA",
+      "enlace": "https://www.marca.com/baloncesto/nba/2026/12/27/baba-miller-reivindica-doble-doble-derrota-clippers.html",
+      "fecha": "2026-12-27T07:59:14+00:00",
+      "competicion": "nba",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/27/6b30c54b5f853.jpeg",
+      "resumen_propio": "El ala-pívot Baba Miller firmó un doble-doble de 10 puntos y 10 rebotes ante los Memphis Grizzlies, aunque Los Angeles Clippers cayó derrotada por 122-100."
+    },
+    {
+      "titulo": "Los cedidos del Athletic no salen en la escena y toca buscar una solución",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/athletic-bilbao/20261227/1004267053/cedidos-athletic-no-salen-escena-toca-buscar-solucion.html",
+      "fecha": "2026-12-27T07:45:00+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2026/12/26/6b302133aa1b0.r_d.1495-920-0.jpeg",
+      "resumen_propio": "El Athletic debe solucionar la falta de minutos de los cedidos Gorosabel y Adama Boiro, que no han debutado o apenas han jugado tras su salida del club."
+    },
+    {
+      "titulo": "Difícil ver una rajada así contra tu propio jugador: el hartazgo de Maresca ya es un clamor en Inglaterra",
       "medio": "AS",
-      "enlace": "https://as.com/futbol/videos/diomande-evacuado-de-un-concierto-en-una-imagen-terrorifica-y-lamentable-f202612-v/",
-      "fecha": "2026-12-27T07:19:26+00:00",
+      "enlace": "https://as.com/futbol/videos/el-rajadon-de-maresca-contra-donnarumma-tras-su-calamitoso-error-impropio-ver-algo-asi-contra-tu-propio-jugador-f202612-v/",
+      "fecha": "2026-12-27T07:43:24+00:00",
       "competicion": "general",
       "deporte": "futbol",
       "tipo_contenido": "video",
-      "imagen": "https://vdmedia.as.com/mcv/diarioas/multimedia/20261227/1253381_071343_still.0000001.jpg"
+      "imagen": "https://vdmedia.as.com/mcv/diarioas/multimedia/20261227/1253384_074005_still.0000001.jpg"
+    },
+    {
+      "titulo": "Los Nets de Jordi Fernández están en racha: tercer triunfo en los últimos cuatro partidos",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/baloncesto/nba/20261227/1004267098/nets-jordi-fernandez-racha-tercer-triunfo-ultimos-cuatro-partidos.html",
+      "fecha": "2026-12-27T07:41:28+00:00",
+      "competicion": "nba",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/image_1920_1080/uploads/2026/12/27/6b30c0fb62897.jpeg",
+      "resumen_propio": "El técnico español Jordi Fernández dirige a los Brooklyn Nets a una victoria por 113-110 sobre los New Orleans Pelicans, con 33 puntos de Julius Randle, para sumar su tercer triunfo en los últimos cuatro encuentros."
+    },
+    {
+      "titulo": "Sanciones por dopaje en el fútbol: los cambios que vienen",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/20261227/1004267095/sanciones-dopaje-futbol-cambios-vienen.html",
+      "fecha": "2026-12-27T07:38:25+00:00",
+      "competicion": "general",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2026/12/17/6b238196e63cd.r_d.607-360-0.jpeg",
+      "resumen_propio": "La nueva normativa antidopaje de la UEFA entrará en vigor el 1 de enero y introduce cambios como la flexibilidad en las sanciones, la reducción de la inhabilitación por contaminación y la ampliación de los derechos en las suspensiones provisionales."
     },
     {
       "titulo": "El Athletic, pendiente de otras dos puertas para regresar a Europa",
@@ -1559,17 +1600,6 @@
       "resumen_propio": "El delantero de Palmeiras y la Selección Argentina, José Manuel López, recibió un homenaje en su pueblo natal de San Lorenzo, donde se inauguró un mural suyo y disputó un partido amistoso en el estadio que lleva su nombre."
     },
     {
-      "titulo": "El gol más insólito del año que está dando la vuelta al mundo: imposible de creer",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/20261226/1004267077/gol-insolito-ano-dando-vuelta-mundo-imposible-creer.html",
-      "fecha": "2026-12-26T22:58:02+00:00",
-      "competicion": "general",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/26/6b304668a38c5.jpeg",
-      "resumen_propio": "El portero del Cambridge United, Jake Eastwood, cometió un error garrafal al creer que el balón se había ido a saque de esquina tras un saque de puerta, permitiendo que el delantero del Notts County, Jamie Robinson, marcara en un mano a mano."
-    },
-    {
       "titulo": "El primer balance de la 26/27 de la Ligue 1, en datos",
       "medio": "OneFootball",
       "enlace": "https://onefootball.com/es/noticias/el-primer-balance-de-la-2627-de-la-ligue-1-en-datos-44028572",
@@ -1579,17 +1609,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://photobooth-api.onefootball.com/api/screenshot/%2Fv2%2Fphotobooth%2Fcms%2Fes%2F44028572%3Fdate=2026-12-27",
       "resumen_propio": "La Universidad Católica lidera la Ligue 1 tras vencer a Boca Juniors en la fase de grupos de la Libertadores. Florentino asegura que la relación con el Barça está rota."
-    },
-    {
-      "titulo": "Simone Inzaghi, operado de urgencia",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/internacional/20261226/1004267075/simone-inzaghi-operado-urgencia.html",
-      "fecha": "2026-12-26T22:38:23+00:00",
-      "competicion": "internacional",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/09/08/6a9fbf5558aa9.jpeg",
-      "resumen_propio": "El técnico del Al Hilal, Simone Inzaghi, ha sido operado de urgencia de apendicitis y no se sabe si podrá dirigir al equipo en el derbi de Riad contra el Al Nassr."
     },
     {
       "titulo": "Asencio, con muletas, protagonista en la inauguración de LaLiga FC Futures",
@@ -1603,17 +1622,6 @@
       "resumen_propio": "Raúl Asencio, operado de una fractura de tibia, acudió a la inauguración de LaLiga FC Futures en Gran Canaria para acompañar a los equipos sub13."
     },
     {
-      "titulo": "Posible reencuentro de Pochettino con el jugador más polémico del Mundial",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/fichajes/20261226/1004267068/united.html",
-      "fecha": "2026-12-26T22:22:59+00:00",
-      "competicion": "fichajes",
-      "deporte": "futbol",
-      "tipo_contenido": "mercado_fichajes",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/07/07/6a4c603d38eea.jpeg",
-      "resumen_propio": "El Manchester United, colista de la Premier League, busca reforzar su ataque con nombres como Ollie Watkins o Robert Lewandowski. Mauricio Pochettino, nuevo técnico del club, quiere reencontrarse con Florin Balogun, delantero del Mónaco y exjugador suyo en la selección de Estados Unidos."
-    },
-    {
       "titulo": "Cañón Haaland, tragedia Donnarumma",
       "medio": "AS",
       "enlace": "https://as.com/futbol/internacional/doku-redime-a-donnarumma-f202612-n/",
@@ -1623,28 +1631,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://vdmedia.as.com/mcv/diarioas/multimedia/20261226/1253362_222842_still.0000001.jpg",
       "resumen_propio": "Haaland y Doku salvaron a Donnarumma tras un error del portero que regaló el balón a Murphy y permitió al City igualar el partido."
-    },
-    {
-      "titulo": "Iraola: \"El árbitro ha cometido varios errores seguidos\"",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/20261226/1004267070/iraola-arbitro-cometido-errores-seguidos.html",
-      "fecha": "2026-12-26T22:14:58+00:00",
-      "competicion": "general",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/04/6b12b4922556b.jpeg",
-      "resumen_propio": "Andoni Iraola lamentó el empate del Liverpool en Hull (1-1) y criticó al árbitro por varios errores en la jugada que supuso el gol local, especialmente por no pitar una falta sobre Joe Gómez."
-    },
-    {
-      "titulo": "Newcastle - Manchester City: resumen, resultado y goles del partido del Boxing Day de la Premier League de fútbol",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/premier-league/20261226/1004265837/newcastle-manchester-city-directo-sigue-partido-boxing-day-premier-league-futbol.html",
-      "fecha": "2026-12-26T22:06:24+00:00",
-      "competicion": "premier",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/26/6b303a0a2eacc.jpeg",
-      "resumen_propio": "El Newcastle empató con el Manchester City en St James' Park gracias a un gol de Jacob Murphy tras un error defensivo del portero del City."
     },
     {
       "titulo": "Armando León la ‘rompe’ en Croacia y le echan ojo en la Bundesliga",
@@ -2019,16 +2005,6 @@
       "resumen_propio": "El próximo domingo se disputa el Clásico entre el Barça y el Real Madrid en Liga Endesa, que será el último del año. Además, el Surne Bilbao Basket ha comunicado las lesiones de Frey y Duščak tras el partido ante Igokea."
     },
     {
-      "titulo": "El Asisa Joventut y el Kids&Us Manresa miden sus urgencias en un derbi navideño",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/baloncesto/acb/20261226/1004266932/asisa-joventut-kids-us-manresa-miden-urgencias-derbi-navideno.html",
-      "fecha": "2026-12-26T12:15:39+00:00",
-      "competicion": "acb",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/image_1920_1080/uploads/2026/12/26/6b2fafd7925d1.jpeg"
-    },
-    {
       "titulo": "Los seis mandamientos de Mou",
       "medio": "AS",
       "enlace": "https://as.com/futbol/primera/los-seis-mandamientos-de-mou-f202612-n/",
@@ -2062,6 +2038,27 @@
       "resumen_propio": "Dubái ha fichado a Xavi Pascual y a jugadores como Élie Okobo y Jarod Blossomgame, además de mantener a varios en cesión para frenar a rivales."
     },
     {
+      "titulo": "CHARLAMOS CON PABLO HERNÁNDEZ, MÍSTER DEL CASTELLON. LÍDER DE LA HYPERMOTION.",
+      "medio": "Jijantes / Gerard Romero (YouTube)",
+      "enlace": "https://www.youtube.com/watch?v=jIuzBSrgiG8",
+      "fecha": "2026-12-26T11:00:23+00:00",
+      "competicion": "general",
+      "deporte": "futbol",
+      "tipo_contenido": "video",
+      "imagen": "https://i3.ytimg.com/vi/jIuzBSrgiG8/hqdefault.jpg"
+    },
+    {
+      "titulo": "📺 ¡Boxing Day! Dónde ver los partidos de la Premier League este sábado (26)",
+      "medio": "OneFootball",
+      "enlace": "https://onefootball.com/es/noticias/boxing-day-donde-ver-los-partidos-de-la-premier-league-este-sabado-26-44025352",
+      "fecha": "2026-12-26T10:14:35+00:00",
+      "competicion": "premier",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "resumen_propio": "La Premier League continúa este sábado 26 de diciembre con un calendario repleto de partidos. Los aficionados pueden seguir Aston Villa vs. Leeds, Tottenham vs. Bournemouth y otros encuentros en ESPN y Disney+.",
+      "imagen": "https://photobooth-api.onefootball.com/api/screenshot/%2Fv2%2Fphotobooth%2Fcms%2Fes%2F44025352%3Fdate=2026-12-27"
+    },
+    {
       "titulo": "Globe Soccer Awards 2026: Todo lo que necesitas saber sobre el \"Dubai d’Or\"",
       "medio": "Tribuna.com",
       "enlace": "https://tribuna.com/es/blogs/globe-soccer-awards-2026-todo-lo-que-necesitas-saber-sobre-e/",
@@ -2069,17 +2066,6 @@
       "competicion": "europa-league",
       "deporte": "futbol",
       "tipo_contenido": "noticia"
-    },
-    {
-      "titulo": "La lista del Barça para el Clásico, con una incógnita",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/baloncesto/acb/20261226/1004266893/lista-barca-clasico-incognita.html",
-      "fecha": "2026-12-26T08:57:47+00:00",
-      "competicion": "acb",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/image_1920_1080/files/fp/uploads/2026/11/14/6af896ce7b7ea.r_d.1541-1058-8339.jpeg",
-      "resumen_propio": "El técnico del Barça debe descartar a uno de sus tres extracomunitarios para cumplir la normativa de la Liga Endesa, con la decisión aparcada entre Justin Robinson y Tyrese Martin."
     },
     {
       "titulo": "Juani Marcos, centenario en Liga Endesa",
@@ -2159,17 +2145,6 @@
       "resumen_propio": "La Virtus de Bolonia, dirigida por Álex Mumbrú, lidera la Liga italiana con un balance de 11-1 y se ha colado en el play-in de la Euroliga tras ganar al Barça y al Real Madrid."
     },
     {
-      "titulo": "LeBron le roba la Navidad a los Lakers",
-      "medio": "Diario AS",
-      "enlace": "https://as.com/baloncesto/nba/lebron-le-roba-la-navidad-a-los-lakers-f202612-n/",
-      "fecha": "2026-12-26T01:18:07+00:00",
-      "competicion": "nba",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://img.asmedia.epimg.net/resizer/v2/ZUUBRX5UVNMIVHM7Y3KKUR4YNE.jpg?auth=51d79d100fc57c1fabb5b9f75aa009a01654e5bf1fc20c270465e65787c0616f&width=1472&height=828&focal=1508%2C435",
-      "resumen_propio": "LeBron James batió récords en su partido de Navidad ante los Lakers, mientras que el equipo californiano sufrió una nueva derrota en casa."
-    },
-    {
       "titulo": "El Inter de Milán prepara la renovación de sus grandes estrellas",
       "medio": "beIN SPORTS",
       "enlace": "https://www.beinsports.com/es-us/football/serie-a/articles/el-inter-prepara-el-blindaje-de-sus-estrellas-2026-12-25",
@@ -2179,6 +2154,17 @@
       "tipo_contenido": "noticia",
       "imagen": "https://prod-media.beinsports.com/image/1797890402921_7109278d-6727-4780-9e58-1b4a9013cfea.1080.jpg",
       "resumen_propio": "El Inter de Milán blindará a sus figuras tras ganar la Serie A y la Copa Italia, con renovaciones previstas para Hakan Çalhanoğlu, Marcus Thuram, Federico Dimarco, Alessandro Bastoni y Manuel Akanji."
+    },
+    {
+      "titulo": "Esta será la jornada 2026 del Boxing Day en la Premier League",
+      "medio": "beIN SPORTS",
+      "enlace": "https://www.beinsports.com/es-us/football/premier-league/articles/esta-ser%C3%A1-la-jornada-2026-del-boxing-day-en-la-premier-league-2026-12-25",
+      "fecha": "2026-12-25T19:00:05+00:00",
+      "competicion": "premier",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "resumen_propio": "La Premier League recupera su tradicional Boxing Day en 2026 con diez partidos entre el 26 y 27 de diciembre, una jornada clave que enfrenta a Manchester City y Liverpool contra Newcastle y Arsenal, respectivamente.",
+      "imagen": "https://prod-media.beinsports.com/image/United%2C%20Arsenal%2C%20manchester%20city.1080.jpg"
     },
     {
       "titulo": "El Real Madrid, pendiente de la situación de Mastantuono en la Fiorentina",
