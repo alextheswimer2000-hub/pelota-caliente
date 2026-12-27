@@ -21,5 +21,8 @@ assert.ok(
   js.indexOf('$("source-note").textContent') < js.indexOf("if(signature===lastRenderSignature"),
   "source-note se actualiza aunque no se repinte"
 );
-assert.ok(sw.includes('pelota-caliente-v153'), "SW v153");
+assert.ok(
+  Number((sw.match(/CACHE_NAME = "pelota-caliente-v(\d+)"/) || [])[1]) >= 153,
+  "SW v153 o posterior"
+);
 console.log("rendimiento-tras341 OK");
