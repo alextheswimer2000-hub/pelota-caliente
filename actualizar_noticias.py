@@ -3152,7 +3152,10 @@ for fuente_estado in estadisticas:
             "detalle": "La fuente vuelve a responder con noticias válidas."
         })
 
-historial_alertas = (alertas_nuevas + alertas_anteriores)[:50]
+# 25 (antes 50): el historial solo lo lee salud-fuentes y
+# ocupaba 13,7 KB de los 155 KB de noticias.json que baja
+# la portada (medido 2026-12-27).
+historial_alertas = (alertas_nuevas + alertas_anteriores)[:25]
 incidencias_activas = [
     {
         "medio": item.get("medio"),
@@ -3292,8 +3295,12 @@ datos = {
     "fuentes": estadisticas,
     "incidencias_activas": incidencias_activas,
     "historial_alertas": historial_alertas,
-    "enlaces_resueltos_google": dict(list(ENLACES_RESUELTOS_GOOGLE.items())[-500:]),
-    "intentos_resolucion_google": dict(list(INTENTOS_RESOLUCION_GOOGLE.items())[-500:]),
+    # 200 (antes 500): la cache era 61 KB de los 155 KB de
+    # noticias.json y el frontend no la usa; las piezas caducan
+    # a las 48 h y el presupuesto es 12 resoluciones por pasada,
+    # 200 entradas recientes sobran (ahorro ~45 KB, ~11 KB gzip).
+    "enlaces_resueltos_google": dict(list(ENLACES_RESUELTOS_GOOGLE.items())[-200:]),
+    "intentos_resolucion_google": dict(list(INTENTOS_RESOLUCION_GOOGLE.items())[-200:]),
     "noticias": noticias
 }
 
