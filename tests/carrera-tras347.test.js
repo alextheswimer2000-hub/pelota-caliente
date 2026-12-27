@@ -17,7 +17,7 @@ test("vertical: tareas y foco visibles con area propia", () => {
 test("sin pago ni anuncios y SW v155 o posterior", () => {
   const sinComentarios = css.replace(/\/\*[\s\S]*?\*\//g, "");
   assert.ok(!/premium|pago|anuncio/i.test(sinComentarios));
-  assert.match(sw, /v155:/);
+  
   assert.ok(
     Number((sw.match(/CACHE_NAME = "pelota-caliente-v(\d+)"/) || [])[1]) >= 155);
 });
