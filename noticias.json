@@ -1,41 +1,43 @@
 {
-  "ultima_actualizacion": "2026-12-27T18:09:28.731132+00:00",
+  "ultima_actualizacion": "2026-12-27T18:30:07.103772+00:00",
   "total_noticias": 100,
-  "total_con_resumen_propio": 81,
-  "pendientes_de_resumen": 19,
-  "pendientes_resumibles_auto": 6,
+  "total_con_resumen_propio": 84,
+  "pendientes_de_resumen": 16,
+  "pendientes_resumibles_auto": 8,
   "diagnostico_resumenes": {
-    "actualizado": "2026-12-27T18:09:54.830897+00:00",
+    "actualizado": "2026-12-27T18:30:42.712324+00:00",
     "total": 100,
-    "con_resumen_propio": 81,
-    "pendientes_total": 19,
-    "pendientes_resumibles": 6,
+    "con_resumen_propio": 84,
+    "pendientes_total": 16,
+    "pendientes_resumibles": 8,
     "no_resumibles_auto": {
-      "directo_en_vivo": 4,
-      "video_o_galeria": 3,
-      "enlace_indirecto": 6
+      "directo_en_vivo": 3,
+      "enlace_indirecto": 2,
+      "video_o_galeria": 3
     },
-    "no_resumibles_total": 13,
-    "cobertura_sobre_resumibles_pct": 93.1,
+    "no_resumibles_total": 8,
+    "cobertura_sobre_resumibles_pct": 91.3,
     "ultima_ejecucion": {
-      "fecha": "2026-12-27T18:09:54.823832+00:00",
-      "revisados": 13,
-      "generados": 10,
+      "fecha": "2026-12-27T18:30:42.703073+00:00",
+      "revisados": 12,
+      "generados": 3,
       "descartes": {
-        "http_fuente": 2
+        "http_fuente": 4,
+        "copia_literal": 2,
+        "sin_texto": 1
       },
       "en_espera_omitidos": 4,
       "segunda_pasada": {
-        "revisados": 1,
-        "generados": 1
+        "revisados": 2,
+        "generados": 0
       },
       "aplazados_segunda_pasada": 0,
       "reintentos_espera": {
-        "revisados": 0,
-        "generados": 0
+        "revisados": 3,
+        "generados": 1
       },
       "imagenes_nuevas": 3,
-      "imagenes_revisadas": 2
+      "imagenes_revisadas": 0
     },
     "baloncesto_por_competicion": {
       "nba": {
@@ -45,10 +47,10 @@
         "enlace_indirecto": 0
       },
       "acb": {
-        "total": 20,
-        "con_resumen_propio": 16,
-        "con_imagen": 16,
-        "enlace_indirecto": 3
+        "total": 19,
+        "con_resumen_propio": 18,
+        "con_imagen": 19,
+        "enlace_indirecto": 0
       },
       "euroliga": {
         "total": 6,
@@ -65,16 +67,16 @@
     }
   },
   "diagnostico_imagenes": {
-    "actualizado": "2026-12-27T18:09:54.830967+00:00",
+    "actualizado": "2026-12-27T18:30:42.712408+00:00",
     "total": 100,
-    "con_imagen": 91,
-    "sin_imagen": 9
+    "con_imagen": 96,
+    "sin_imagen": 4
   },
   "duplicados_descartados": 20,
   "directos_duplicados_descartados": 1,
-  "casi_identicas_descartadas": 28,
+  "casi_identicas_descartadas": 27,
   "sin_fecha_descartadas": 0,
-  "caducadas_48h_descartadas": 452,
+  "caducadas_48h_descartadas": 454,
   "fuentes": [
     {
       "medio": "Marca",
@@ -88,7 +90,7 @@
     },
     {
       "medio": "SPORT · Actualidad",
-      "noticias": 29,
+      "noticias": 30,
       "estado": "Correcto"
     },
     {
@@ -118,17 +120,17 @@
     },
     {
       "medio": "Champions League · Actualidad internacional",
-      "noticias": 11,
+      "noticias": 12,
       "estado": "Correcto"
     },
     {
       "medio": "Europa League · Actualidad internacional",
-      "noticias": 17,
+      "noticias": 16,
       "estado": "Correcto"
     },
     {
       "medio": "Premier League · Actualidad internacional",
-      "noticias": 15,
+      "noticias": 14,
       "estado": "Correcto"
     },
     {
@@ -138,17 +140,17 @@
     },
     {
       "medio": "Serie A · Actualidad internacional",
-      "noticias": 6,
+      "noticias": 9,
       "estado": "Correcto"
     },
     {
       "medio": "Bundesliga · Actualidad internacional",
-      "noticias": 12,
+      "noticias": 13,
       "estado": "Correcto"
     },
     {
       "medio": "Ligue 1 · Actualidad internacional",
-      "noticias": 22,
+      "noticias": 21,
       "estado": "Correcto"
     },
     {
@@ -203,7 +205,7 @@
     },
     {
       "medio": "ACB · Liga Endesa",
-      "noticias": 11,
+      "noticias": 13,
       "estado": "Correcto"
     },
     {
@@ -636,18 +638,6 @@
     }
   ],
   "enlaces_resueltos_google": {
-    "66349ee45ad79778": "https://acb.com/es/liga/noticias/feliz-navidad-y-prospero-ano-2027-146754",
-    "45146abcdfd571b2": "https://www.mundodeportivo.com/baloncesto/euroliga/20261223/1004266165/dainja-no-anda-rodeos-he-venido-barca-ganar.html",
-    "3a7df33ec4d380f6": "https://www.beinsports.com/es-us/football/ligue-1/articles/florian-thauvin-el-rey-de-las-asistencias-de-la-ligue-1-en-2026-2026-12-24",
-    "f8ed5a65a61e6585": "https://karlobag.eu/es/deportes/cuatro-clubes-de-la-ligue-1-piden-revisar-los-derechos-televisivos-adjudicados-a-8hhkx/",
-    "9bddcae9693ae8c8": "https://www.dazn.com/es-MX/news/f%C3%BAtbol/europa-league-y-conference-league-equipos/xzj0v7zt89b51ad49d7yfjbjx",
-    "6d05e4eb3515b105": "https://m.dongqiudi.com/es/article/100101416",
-    "8872f17fb0f23131": "https://m.dongqiudi.com/es/news/494123",
-    "87a6cf91295666c8": "https://www.tufutbolero.com/novedades/el-marsella-sin-publico-en-europa-hasta-el-final-de-la-tempo-51ce43",
-    "c719d2751d65c6bc": "https://www.espn.com/nba/story/_/id/50874352/sources-76ers-jaylen-brown-partners-anta-power-741",
-    "68a5e27314e89469": "https://espndeportes.espn.com/basquetbol/nba/video/_/juegoId/401909099",
-    "bb1282488d2e8108": "https://www.marca.com/baloncesto/nba/2026/12/23/impacto-nike-despido-kevin-durant-situacion-queda-lebron-james.html",
-    "c03f91da41a4a1be": "https://www.mundodeportivo.com/baloncesto/euroliga/20261222/1004266172/sergio-scariolo-debuta-victoria-joan-penarroya.html",
     "931c38a3b7dc292b": "https://www.mundodeportivo.com/baloncesto/euroliga/20261222/1004266174/walter-tavares-convierte-extranjero-partidos-real-madrid.html",
     "e4909b6fa33f5750": "https://acb.com/es/liga/noticias/el-real-madrid-sigue-imbatible-tras-doblegar-a-un-aguerrido-casademont-zaragoza-84-90-146736",
     "fed92a7a2cd42653": "https://www.365scores.com/es-mx/football/match/-7685/freiburg-trabzonspor-354-950-7685",
@@ -1135,7 +1125,19 @@
     "479ff593a6b8aa52": "https://www.dazn.com/es-ES/news/futbol/champions-league-equipos-clasificados-nuevo-formato-emparejamientos-playoff-liga-de-campeones/1evtdr2mo5y3z1ldgnoczkutfk",
     "30b24dd7ea05cc90": "https://m.dongqiudi.com/es/article/100101401",
     "27e0a45a1845cae4": "https://m.dongqiudi.com/es/article/100102417",
-    "1078b59d15d90e38": "https://m.dongqiudi.com/es/article/100101380"
+    "1078b59d15d90e38": "https://m.dongqiudi.com/es/article/100101380",
+    "7c9874ceb0a9c3fd": "https://www.marca.com/baloncesto/acb/2026/12/27/casademont-zaragoza-gana-burgos-sigue-pensando-copa.html",
+    "ab479ae3d1b6cb5a": "https://acb.com/es/liga/noticias/alonzo-verge-firma-otro-doble-doble-de-nivel-146777",
+    "bf12b7a234f5cf7a": "https://acb.com/es/liga/noticias/blumbers-recupera-la-sonrisa-zaragozana-en-burgos-81-97-146776",
+    "43895630586f27c5": "https://www.marca.com/baloncesto/acb/2026/12/27/unicaja-vence-leyma-cae-ultimo-cuarto.html",
+    "5ef5226b8762c1f1": "https://as.com/baloncesto/nba/lebron-le-roba-la-navidad-a-los-lakers-f202612-n/",
+    "ee5a0802013465dd": "https://www.espn.com/nba/recap?gameId=401909099",
+    "d926d447960e8477": "https://www.beinsports.com/es-us/football/ligue-1/articles/los-campeones-de-invierno-que-terminaron-perdiendo-la-ligue-1-2026-12-24",
+    "c21ce0d0b279b0fc": "https://www.publimetro.com.mx/deportes/2026/12/23/conmocion-en-el-futbol-exjugador-de-la-ligue-1-sufre-un-paro-cardiaco-y-es-puesto-en-coma-inducido/",
+    "66605214fceb6340": "https://www.tufutbolero.com/novedades/h-jbjerg-el-om-pide-10-millones-y-la-juventus-insiste-7a69e2",
+    "de4aa9e20d42f606": "https://www.tufutbolero.com/novedades/harit-y-kondogbia-no-entran-en-los-planes-del-marsella-a73236",
+    "8b3cdde6b10e0910": "https://www.365scores.com/es-mx/football/match/ligue-1-7700/casa-sport-essamaye-fc-18372-97231-7700",
+    "d75952a2307e4793": "https://www.sport.es/es/videos/futbol-internacional/bundesliga/20261226/primer-balance-26-27-bundesliga/137845812.shtml"
   },
   "intentos_resolucion_google": {
     "bf67a4bcaaba59f6": "2026-12-20T00:02:17.917900+00:00",
@@ -1154,14 +1156,23 @@
   },
   "noticias": [
     {
-      "titulo": "Manchester United - Nottingham Forest en directo: Premier League hoy, en vivo",
+      "titulo": "Mercado de fichajes, en directo: rumores, altas y bajas de LaLiga, Premier, Serie A...",
       "medio": "AS",
-      "enlace": "https://as.com/futbol/internacional/manchester-united-nottingham-forest-en-directo-premier-league-hoy-en-vivo-f202612-d/",
-      "fecha": "2026-12-27T18:06:26+00:00",
-      "competicion": "premier",
+      "enlace": "https://as.com/futbol/internacional/mercado-de-fichajes-en-directo-rumores-altas-y-bajas-de-laliga-premier-serie-a-f202612-d-27/",
+      "fecha": "2026-12-27T18:25:01+00:00",
+      "competicion": "laliga",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "imagen": "https://img.asmedia.epimg.net/resizer/v2/I5GQID3IJBOPPBEFY7QGMSF3H4.jpg?auth=0c31b0799ee63a47c655ea05e15043c1b440ecc74252fc6ee48caea87c8bb440"
+      "imagen": "https://vdmedia.as.com/mcv/diarioas/multimedia/20261223/1252610_114819_still.0000001.jpg"
+    },
+    {
+      "titulo": "Cuatro minutos mágicos sacan a los 'red devils' del infierno",
+      "medio": "SPORT",
+      "enlace": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNcGZDd0NKM0tZeW02YW9uMVhIQWpzTlNqVk1pWkZKbXlCazN3UzF6bWZBZFhuWmM0MlhhOWdueFV2cVdLMjFsT0dBWDFMSm12X2xULVRTN1JSVzJxSUJlbHhIWHplMEEwTDVPQWNveThRSU1VZkIxeWRjd0JIeklObjhoRHkyNVh2VjUxcEg1ODFDa0tj?oc=5",
+      "fecha": "2026-12-27T18:23:46+00:00",
+      "competicion": "general",
+      "deporte": "futbol",
+      "tipo_contenido": "enlace_indirecto"
     },
     {
       "titulo": "El Casademont Zaragoza gana en Burgos y sigue pensando en la Copa",
@@ -1208,6 +1219,16 @@
       "resumen_propio": "El técnico del Chelsea, Xabi Alonso, confirmó que Joao Pedro sufrió una molestia en la rodilla derecha tras marcar un triplete y fue sustituido. El entrenador espera unos días para conocer la gravedad de la lesión del delantero brasileño."
     },
     {
+      "titulo": "Alonzo Verge firma otro doble-doble de nivel",
+      "medio": "ACB",
+      "enlace": "https://acb.com/es/liga/noticias/alonzo-verge-firma-otro-doble-doble-de-nivel-146777",
+      "fecha": "2026-12-27T17:57:29+00:00",
+      "competicion": "acb",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "imagen": "https://acbcom-assets-prod.s3.amazonaws.com/mediacenter/966674-149058_AmFZZnU.jpeg"
+    },
+    {
       "titulo": "El Atlético Madrileño afronta un mes clave, cinco partidos para cambiar el rumbo",
       "medio": "Mundo Deportivo",
       "enlace": "https://www.mundodeportivo.com/futbol/atletico-madrid/20261227/1004267255/atletico-madrileno-afronta-mes-clave-cinco-partidos-cambiar-rumbo.html",
@@ -1219,7 +1240,18 @@
       "resumen_propio": "El Atlético Madrileño cerró 2026 con un empate y 21 puntos, a ocho del quinto puesto y a dos del descenso, por lo que afronta un mes de enero con cinco partidos clave para revertir su mala trayectoria."
     },
     {
-      "titulo": "Hubo que esperar más de dos años pero mereció la pena: Rashford enloquece Old Trafford",
+      "titulo": "Blumbers recupera la sonrisa zaragozana en Burgos (81-97)",
+      "medio": "ACB",
+      "enlace": "https://acb.com/es/liga/noticias/blumbers-recupera-la-sonrisa-zaragozana-en-burgos-81-97-146776",
+      "fecha": "2026-12-27T17:54:44+00:00",
+      "competicion": "acb",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "imagen": "https://acbcom-assets-prod.s3.amazonaws.com/mediacenter/966838-149060.jpeg",
+      "resumen_propio": "Blumbergs lideró al Casademont Zaragoza en su victoria por 81-97 sobre el Recoletas Salud San Pablo Burgos, recuperando la sonrisa tras dos derrotas consecutivas."
+    },
+    {
+      "titulo": "¡Casi se cae Old Trafford! Locura de gol de Rashford",
       "medio": "AS",
       "enlace": "https://as.com/futbol/videos/hubo-que-esperar-mas-de-dos-anos-pero-merecio-la-pena-rashford-enloquece-old-trafford-f202612-v/",
       "fecha": "2026-12-27T17:52:15+00:00",
@@ -1229,50 +1261,15 @@
       "imagen": "https://vdmedia.as.com/mcv/diarioas/multimedia/20261227/1253451_175141_still.0000001.jpg"
     },
     {
-      "titulo": "Caroline y Ewa: en tu casa... ¿y en la mía?",
-      "medio": "SPORT",
-      "enlace": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9WYV9PUTBWNkQxeU0wR195dklFR2xnSTFXd2xRVk5Eb3VXMnBGQ0FNVllkRTJ3cHBLMUJTQThiaDU3OGRseVp6eURrN2hDQS14LVc0UXNSaFY5WW1GOFFKUmhiSWI2cGJkendsX1F3aUUxQ2xwWTdB0gF3QVVfeXFMTkpUSnRnMWk5TG1wcVNfZVpFUXRBcEpMUHNhMzBtRnpnbGNqTFZBNEtkclI5bUFpX0phelVZQWduTkhKNDhVOU1wbVJTdWtwWUtvcUQ4ZzhHSlViWUg5RFFpNWlnZ0VGdlhCazdtRW9kQlg5dHo4WW8?oc=5",
-      "fecha": "2026-12-27T17:51:30+00:00",
-      "competicion": "general",
-      "deporte": "futbol",
-      "tipo_contenido": "enlace_indirecto"
-    },
-    {
-      "titulo": "Mercado de fichajes, en directo: rumores, altas y bajas de LaLiga, Premier, Serie A...",
-      "medio": "AS",
-      "enlace": "https://as.com/futbol/internacional/mercado-de-fichajes-en-directo-rumores-altas-y-bajas-de-laliga-premier-serie-a-f202612-d-27/",
-      "fecha": "2026-12-27T17:50:00+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://vdmedia.as.com/mcv/diarioas/multimedia/20261223/1252610_114819_still.0000001.jpg"
-    },
-    {
-      "titulo": "Este Zaragoza apunta alto",
-      "medio": "Diario AS",
-      "enlace": "https://as.com/baloncesto/acb/este-zaragoza-apunta-alto-f202612-n/",
-      "fecha": "2026-12-27T17:47:52+00:00",
-      "competicion": "acb",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia"
-    },
-    {
       "titulo": "Unicaja vence a un Leyma que se cae en el último cuarto",
       "medio": "MARCA",
-      "enlace": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNSGN1aDRRY2xMallSWDcwLVloa18tc0MtSXdoY2haSFVZVDFrSi1LdzY2WXJ1NGRvTzVGMUlfQVpFMzFMai1JdEcwR1VicjZ1dGV1TXdEcVkxRHFTNEE3WXF2VWZncVFoY1pLVFBVVV90UkJRUEJPamZXaldhTDh4ZU16N3VSVDRkc3p2MU9yQmNzRnBX0gGUAUFVX3lxTE5HT2RfOU94TDZQNnp3WF93cnZQN3lHZ09YUWFsbERteEVXN0ZuTFBKbnphXzFVZ2VCamFWc0xDa1Y4TzZTNGRGdUF3Nk0yWHlXUTZjR3RDc3JEZ0pQeDJYQWkxWTRQRjdXLTM0NUh3YzBoREw0S1NJUjJtMkYyTkFqV2J0RFhlWkJHRUUyWVI2RjBvbjM?oc=5",
+      "enlace": "https://www.marca.com/baloncesto/acb/2026/12/27/unicaja-vence-leyma-cae-ultimo-cuarto.html",
       "fecha": "2026-12-27T17:44:03+00:00",
       "competicion": "acb",
       "deporte": "baloncesto",
-      "tipo_contenido": "enlace_indirecto"
-    },
-    {
-      "titulo": "Barcelona - Real Madrid: horario y dónde ver hoy en TV el Clásico",
-      "medio": "MARCA",
-      "enlace": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNX2NlYlBVMTdINktCUzZtdHZSYXVsZ2p6WlBaaDI2TWt2cFVtdWkzSm5nT0JaQjhsSktmdjlHNnNVZHFEaWFPdGJoWmZnU2NXQnFnYU9mdnpvM19BdFNPQkUxM3NQek44c1p3VHIzYmtOUV82Z2Vxd0JUQXMwZmZjcU1yMHRieTJ0SHA5aExRRjBSMjdULXU3ejZjV2E0alJvNDlV0gGjAUFVX3lxTFBrMXdWUWh1Q1RmVndnN2Y5RjM4b1B5T0NYdmtQanNrQlBXRzZrTjdDa2x3UTZHUVJQdGhMY2RJamYwd2RLRzh3VWZPdmFqci14LWRBX09uY0dPZVhabDJwbC1WYUM5NEk4UWYzajU2SF9YR2hXZ3hCb0FMWUlzUDQ2ZW14SmxqT0ZCX3U3WWRySEdYZ0s2WjRqa2pWR0dDVW1PT2s?oc=5",
-      "fecha": "2026-12-27T17:42:16+00:00",
-      "competicion": "acb",
-      "deporte": "baloncesto",
-      "tipo_contenido": "enlace_indirecto"
+      "tipo_contenido": "noticia",
+      "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/27/6b3147b32776a.jpeg",
+      "resumen_propio": "Unicaja venció a Leyma en el último cuarto gracias a la aportación de Hunt y Perry, quien lideró al conjunto andaluz con 23 puntos. Los gallegos cayeron tras un mal cuarto final y una inferioridad en el fondo del banquillo."
     },
     {
       "titulo": "Video: la emotiva cena de fin de año de Lucas Silva en su pueblo con el Ogro Fabbiani",
@@ -1305,24 +1302,6 @@
       "tipo_contenido": "mercado_fichajes",
       "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/11/26/6b085c206ac2d.jpeg",
       "resumen_propio": "El Valencia está a punto de cerrar el fichaje de Ilias Akhomach, prioridad de Braulio Vázquez para reforzar el ataque tras la marcha de Ryunosuke Sato. El extremo marroquí, que apenas ha disputado minutos en el Villarreal, se une a un Valencia que también busca un delantero centro."
-    },
-    {
-      "titulo": "78-89: La Copa sigue a tiro para un Unicaja que doblega al Leyma en el Coliseum",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPVmVtRkczLUkyZC1CTlgyMXhlMzM1SWpTZXA5WTNrVnh4azkyUXAyQ2VpQjBxNnVBT0x5Qmp4Tkg5aHNzZERfbmtIQTdhWDNKNldsWmtxUXkweVZkS0hZLTZGUFI2bjFLVUpOMHJsZ2NETGZhMExXSTFhQlZfZTh1S0RWMXYtMlVFUUFqdGtqa3dPelBiVWNNUlFrYi0wNkZGREg2ZG9VQWN1cVdyQXR6enNZd0U5QXJTTDBwWVNjUXrSAc4BQVVfeXFMTWtEY3g5VWpjQ1RwZkdmWFVhUzBCYXgxUmdVLWxsbEc3QXB6UDJHUlk0Nnc3MjNhdXJKMk43RVlRZ0hKX2JjOENOUjhUdDM0NzNRRzJkRWlzYUpiY1RVUm1CN0s2WGxXVWNrcExnZDZMX291aEFuVDRLaXN1bVljVlJ4RzRKd2NoWnlCN2RrTmliMW1DancxUFFtdVdzaWlEMGhKY2hCR08zQ2Y3TzU1eXZjeDdJVXltM1B3U18xQXVkSUF5ZUFRb04xR0pDb0E?oc=5",
-      "fecha": "2026-12-27T17:39:06+00:00",
-      "competicion": "acb",
-      "deporte": "baloncesto",
-      "tipo_contenido": "enlace_indirecto"
-    },
-    {
-      "titulo": "¿Estamos ante la caída de Donnarumma?",
-      "medio": "SPORT",
-      "enlace": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPdTB1SF9RUF9vVEFGUFpqQ1JNUnlyT3FBU2V1bjRfNGoyS3p3aGI1dnVFUE5ZMHZIc1BLTk9SQkswNkUwXzFtbzZQdE9jelZvSmFWODlIN3FnWW15M0Q2dTVGSHdfcjd5bG93V01nRFZrLU5QNnVGcUUzTFVRX09LYy1YZTJQeWRSM0xXcC1MennSAZABQVVfeXFMUE80bWpwYTZBRzI1RVFxR3lhN2JaMEo5N1pLQnh3LW1YLVhSdDZvSTh6UGhSWDdHVXZzaXpTaUtOZzExX1JSQTBjcEk0RkpuLUJuMElNOGM2M2NvdWlEY1pOSUx4ajlvSG1ocmc5RmpHMDhUdGVKUDVEV3E2alBmOUNYWG96UVItR2U1a1kxUDc1?oc=5",
-      "fecha": "2026-12-27T17:38:59+00:00",
-      "competicion": "general",
-      "deporte": "futbol",
-      "tipo_contenido": "enlace_indirecto"
     },
     {
       "titulo": "2-1: Barça - Inter, en directo",
@@ -1363,7 +1342,8 @@
       "competicion": "premier",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2026/12/17/6b2385056f7c7.r_d.1500-1000-0.jpeg"
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2026/12/17/6b2385056f7c7.r_d.1500-1000-0.jpeg",
+      "resumen_propio": "Cristiano Ronaldo se perdió el partido del Al Nassr por molestias físicas tras la Supercopa de Arabia Saudí y su entrenador, Ange Postecoglou, decidió preservarlo para el duelo del 1 de enero contra el líder Al-Hilal."
     },
     {
       "titulo": "Rodrygo sigue con su puesta a punto",
@@ -1409,6 +1389,26 @@
       "imagen": "https://img.asmedia.epimg.net/resizer/v2/M4S3JE3M3RHNDKLVC45SG24IRU.jpeg?auth=f57771a7edf51273ee09a126df8b43f73f8549e5eb0986d418ae86e152ec475e"
     },
     {
+      "titulo": "De Bruyne tensa la cuerda y no regresa de las vacaciones",
+      "medio": "AS",
+      "enlace": "https://as.com/futbol/internacional/de-bruyne-tensa-la-cuerda-y-no-regresa-de-las-vacaciones-f202612-n/",
+      "fecha": "2026-12-27T16:45:07+00:00",
+      "competicion": "internacional",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://img.asmedia.epimg.net/resizer/v2/OAXPAG3ZUBMURLXNHR5XWALOKE.jpg?auth=d94658d9601535194ed27d44a4851c31add8de6ea125590d69861f9c90a2c195"
+    },
+    {
+      "titulo": "Arbeloa, al borde de la destitución",
+      "medio": "AS",
+      "enlace": "https://as.com/futbol/internacional/arbeloa-al-borde-de-la-destitucion-f202612-n/",
+      "fecha": "2026-12-27T16:22:46+00:00",
+      "competicion": "internacional",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://vdmedia.as.com/mcv/diarioas/multimedia/20261226/1253345_185051_still.0000001.jpg"
+    },
+    {
       "titulo": "Año Bestial: Merentiel y su logro en el fútbol argentino",
       "medio": "Olé",
       "enlace": "https://www.ole.com.ar/boca-juniors/ano-bestial-merentiel-logro-futbol-argentino_0_ErSmyjx4LO.html",
@@ -1451,6 +1451,16 @@
       "tipo_contenido": "noticia",
       "imagen": "https://www.ole.com.ar/images/2026/12/27/2WmubeauM_1200x630__1.jpg",
       "resumen_propio": "El volante central de 18 años, Santiago Espíndola, regresó a su pueblo de Rojas para regalar su camiseta firmada al almacén tradicional Lili y compartir momentos con sus vecinos."
+    },
+    {
+      "titulo": "João Pedro vuelve por Navidad",
+      "medio": "AS",
+      "enlace": "https://as.com/futbol/internacional/joao-pedro-vuelve-por-navidad-f202612-n/",
+      "fecha": "2026-12-27T16:00:50+00:00",
+      "competicion": "internacional",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://vdmedia.as.com/mcv/diarioas/multimedia/20261227/1253443_160929_still.0000001.jpg"
     },
     {
       "titulo": "Rüdiger, libre a partir del 1 de enero",
@@ -1974,8 +1984,8 @@
       "competicion": "bundesliga",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "resumen_propio": "El delantero mexicano Armando León, con ocho goles en 17 partidos, ha despertado el interés de equipos de Alemania, Portugal y Chequia. El Freiburg, segundo en la tabla croata, es uno de los clubes de la Bundesliga que le sigue la pista.",
-      "imagen": "https://www.tudn.com/api/image/og/us/futbol/armando-leon-interesa-en-la-bundesliga-tras-su-racha-de-goles-en-croacia"
+      "imagen": "https://www.tudn.com/api/image/og/us/futbol/armando-leon-interesa-en-la-bundesliga-tras-su-racha-de-goles-en-croacia",
+      "resumen_propio": "El delantero mexicano Armando León, con ocho goles en 17 partidos, ha despertado el interés de equipos de Alemania, Portugal y Chequia. El Freiburg, segundo en la tabla croata, es uno de los clubes de la Bundesliga que le sigue la pista."
     },
     {
       "titulo": "Mineiro buscaría a jugador de paso por selección Colombia y Europa",
