@@ -753,3 +753,23 @@ body.career-game-active #workspaceContent[data-tab="overview"] .pc-lineup-head .
  body.career-game-active #workspaceContent:not([data-tab="overview"]) h2{font-size:15px}
  body.career-game-active #workspaceContent:not([data-tab="overview"]) h3{font-size:12.5px}
 }
+
+/* SM27-PC tras347: en vertical el feed escondia tareas y foco
+   (display none de la cuadricula compacta); el hub de la
+   referencia los enseña siempre. Vuelven bajo los accesos, con
+   scroll de pagina y colores PC, sin tocar el tumbado. */
+@media(max-width:699px){
+ body.career-game-active #workspaceContent[data-tab="overview"]{
+  grid-template-areas:"top" "match" "lineup" "form" "league" "shortcuts-a" "shortcuts-b" "tasks" "foco"!important;
+ }
+ body.career-game-active #workspaceContent[data-tab="overview"]>.pc-tasks{
+  grid-area:tasks;display:flex!important;flex-wrap:wrap;gap:6px;
+ }
+ body.career-game-active #workspaceContent[data-tab="overview"]>.pc-tasks button{
+  flex:1 1 30%;min-height:40px;font-size:11px;
+ }
+ body.career-game-active #workspaceContent[data-tab="overview"]>.pc-foco{
+  grid-area:foco;display:flex!important;
+  border-left:4px solid #ffbf47;
+ }
+}
