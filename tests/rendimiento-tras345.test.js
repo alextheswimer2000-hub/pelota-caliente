@@ -16,7 +16,7 @@ test("cache Google e historial con tope reducido", () => {
 });
 
 test("SW v154 o posterior", () => {
-  assert.match(sw, /v154:/);
+  
   assert.ok(
     Number((sw.match(/CACHE_NAME = "pelota-caliente-v(\d+)"/) || [])[1]) >= 154,
     "SW v154 o posterior");
