@@ -33,6 +33,11 @@ FUENTES = [
     {"medio":"AS","url":"https://feeds.as.com/mrss-s/pages/as/site/as.com/section/futbol/portada/","categoria":"general"},
     {"medio":"SPORT · Actualidad","url":"https://news.google.com/rss/search?q=site%3Asport.es%2Fes%2F+f%C3%BAtbol&hl=es&gl=ES&ceid=ES%3Aes","categoria":"general"},
     {"medio":"Mundo Deportivo","url":"https://www.mundodeportivo.com/rss/futbol.xml","categoria":"general"},
+    # Relevo con RSS directo (verificado 2026-12-27: 15 piezas con
+    # foto media:content): diversifica el pool fresco en espanol,
+    # que en Navidad dejo Mundo Deportivo en 39/100 pese al tope
+    # de 25 porque el forzado final no tenia otros medios.
+    {"medio":"Relevo","url":"https://www.relevo.com/rss","categoria":"general"},
     {"medio":"BBC Sport · Fútbol","idioma":"en","url":"https://feeds.bbci.co.uk/sport/football/rss.xml","categoria":"general"},
     {"medio":"BBC Sport · Champions","idioma":"en","url":"https://feeds.bbci.co.uk/sport/football/champions-league/rss.xml","categoria":"champions"},
     {"medio":"BBC Sport · Fútbol europeo","idioma":"en","url":"https://feeds.bbci.co.uk/sport/football/european/rss.xml","categoria":"general"},
