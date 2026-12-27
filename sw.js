@@ -1,8 +1,10 @@
-/* v156: rendimiento tras349: historial de versiones recortado (18 KB de
+/* v157: Modo Carrera tras350: en vertical vuelven directiva, avisos,
+   estado de plantilla y racha al feed del hub SM27-PC, colores PC.
+   v156: rendimiento tras349: historial de versiones recortado (18 KB de
    comentario que cada cliente descargaba en cada chequeo de actualizacion;
    el detalle vive en el historial de PR del repo). Sin cambios de logica:
-   mismo precache, mismas estrategias, cache renovada a v156. */
-const CACHE_NAME = "pelota-caliente-v156";
+   mismo precache, mismas estrategias, cache renovada a v157. */
+const CACHE_NAME = "pelota-caliente-v157";
 /* Precache minimo: solo la portada y lo imprescindible para abrirla sin red.
    El resto de paginas se guarda en cache al visitarlas (navegacion network-first),
    para no descargar juegos enteros en la primera visita desde el movil. */
