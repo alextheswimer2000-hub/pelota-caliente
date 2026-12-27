@@ -2703,7 +2703,7 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
             return False
         fecha = _fecha(noticia)
         return bool(fecha and _ahora_pool - fecha > _td(hours=3))
-    def _pasada(candidatas, forzar=False):
+    def _pasada(candidatas, forzar=False, respetar_medio=False):
         nonlocal conteo_indirectos, conteo_no_resumibles, conteo_directos
         apartadas = []
         for noticia in candidatas:
@@ -2761,7 +2761,8 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
                 apartadas.append(noticia)
                 continue
             medio = _medio_canonico(noticia)
-            if not forzar and conteo_por_medio.get(medio, 0) \
+            if (not forzar or respetar_medio) \
+                    and conteo_por_medio.get(medio, 0) \
                     >= TOPE_POR_MEDIO:
                 apartadas.append(noticia)
                 continue
@@ -2827,8 +2828,14 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
                 or bool(_host_bloqueado(noticia)
                         and _cuenta_para_tope(noticia)))
     apartadas_frescas = _pasada(frescas)
+    # Respetando el tope por medio: forzarlas sin el dejaba
+    # Mundo Deportivo en 36/100 pese al tope de 25 (top-100
+    # del 2026-12-27, 91 resumenes y 97 fotos), porque las
+    # frescas resumibles apartadas solo por el tope entraban
+    # antes de mirar el resto de 24-48 h de otros medios.
     _pasada([n for n in apartadas_frescas
-             if not _sin_calidad_posible(n)], forzar=True)
+             if not _sin_calidad_posible(n)], forzar=True,
+            respetar_medio=True)
     _corte_resto = _ahora_pool - _td(hours=48) if _ahora_pool else None
     resto_reciente = [
         n for n in resto
