@@ -40,7 +40,10 @@ test("feed desde el primer pantallazo: tareas, proximo, bandeja, competiciones, 
 
 test("alineacion fija a la derecha desde la primera fila, sin pago", () => {
   assert.ok(css.includes(">.pc-lineup-pitch-panel{grid-column:2;grid-row:1/span 20;position:sticky"), "once fijo derecha");
-  assert.ok(!/premium|pago|anuncio/i.test(css), "sin pago ni anuncios");
+  // Sin comentarios: el CSS explica que el once va donde SM27 pone
+  // pago/anuncios; lo que no debe existir es UI de pago o anuncios.
+  const cssSinComentarios = css.replace(/\/\*[\s\S]*?\*\//g, "");
+  assert.ok(!/premium|pago|anuncio/i.test(cssSinComentarios), "sin pago ni anuncios");
 });
 
 test("apaisado movil tumbado y ordenador, rail difuminado, cartas intactas", () => {
