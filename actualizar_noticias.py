@@ -2833,9 +2833,10 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
     # del 2026-12-27, 91 resumenes y 97 fotos), porque las
     # frescas resumibles apartadas solo por el tope entraban
     # antes de mirar el resto de 24-48 h de otros medios.
-    _pasada([n for n in apartadas_frescas
-             if not _sin_calidad_posible(n)], forzar=True,
-            respetar_medio=True)
+    apartadas_medio = _pasada(
+        [n for n in apartadas_frescas
+         if not _sin_calidad_posible(n)], forzar=True,
+        respetar_medio=True)
     _corte_resto = _ahora_pool - _td(hours=48) if _ahora_pool else None
     resto_reciente = [
         n for n in resto
@@ -2843,9 +2844,14 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
         or _fecha(n) >= _corte_resto]
     resto_viejo = [n for n in resto if n not in resto_reciente]
     apartadas_resto = _pasada(resto_reciente)
-    _pasada([n for n in apartadas_frescas
-             if _sin_calidad_posible(n)]
-            + apartadas_resto + resto_viejo, forzar=True)
+    # Las apartadas solo por el tope por medio rellenan al
+    # final si falta pool de otros medios: sin esto los
+    # paneles quedaban cortos cuando un medio dominaba.
+    _pasada(apartadas_medio
+            + [n for n in apartadas_frescas
+               if _sin_calidad_posible(n)]
+            + apartadas_resto + resto_viejo,
+            forzar=True)
     return [noticia for noticia in noticias
             if id(noticia) in seleccionadas][:limite]
 
