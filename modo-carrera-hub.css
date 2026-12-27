@@ -773,3 +773,25 @@ body.career-game-active #workspaceContent[data-tab="overview"] .pc-lineup-head .
   border-left:4px solid #ffbf47;
  }
 }
+
+/* SM27-PC tras350: en vertical tambien vuelven directiva, avisos,
+   estado de plantilla y racha (seguian ocultos bajo el feed tras
+   devolver tareas y foco en tras347). Area propia bajo el foco,
+   colores Pelota Caliente, sin tocar tumbado ni ordenador. */
+@media(max-width:699px){
+ body.career-game-active #workspaceContent[data-tab="overview"]{
+  grid-template-areas:"top" "match" "lineup" "form" "league" "shortcuts-a" "shortcuts-b" "tasks" "foco" "board" "alerts" "squad" "streak"!important;
+ }
+ body.career-game-active #workspaceContent[data-tab="overview"]>.pc-board{
+  grid-area:board;display:block!important;border-left:4px solid #19e3b1;
+ }
+ body.career-game-active #workspaceContent[data-tab="overview"]>.pc-alerts{
+  grid-area:alerts;display:block!important;border-left:4px solid #ff9f43;
+ }
+ body.career-game-active #workspaceContent[data-tab="overview"]>.pc-squad-status{
+  grid-area:squad;display:block!important;border-left:4px solid #38bdf8;
+ }
+ body.career-game-active #workspaceContent[data-tab="overview"]>.pc-streak{
+  grid-area:streak;display:block!important;border-left:4px solid #ff3548;
+ }
+}
