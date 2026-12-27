@@ -1,54 +1,55 @@
 {
-  "ultima_actualizacion": "2026-12-27T01:04:24.532900+00:00",
+  "ultima_actualizacion": "2026-12-27T02:00:21.940914+00:00",
   "total_noticias": 100,
-  "total_con_resumen_propio": 88,
-  "pendientes_de_resumen": 12,
-  "pendientes_resumibles_auto": 5,
+  "total_con_resumen_propio": 91,
+  "pendientes_de_resumen": 9,
+  "pendientes_resumibles_auto": 4,
   "diagnostico_resumenes": {
-    "actualizado": "2026-12-27T01:04:55.525012+00:00",
+    "actualizado": "2026-12-27T02:00:33.606959+00:00",
     "total": 100,
-    "con_resumen_propio": 88,
-    "pendientes_total": 12,
-    "pendientes_resumibles": 5,
+    "con_resumen_propio": 91,
+    "pendientes_total": 9,
+    "pendientes_resumibles": 4,
     "no_resumibles_auto": {
-      "directo_en_vivo": 3,
+      "directo_en_vivo": 1,
       "video_o_galeria": 3,
       "enlace_indirecto": 1
     },
-    "no_resumibles_total": 7,
-    "cobertura_sobre_resumibles_pct": 94.6,
+    "no_resumibles_total": 5,
+    "cobertura_sobre_resumibles_pct": 95.8,
     "ultima_ejecucion": {
-      "fecha": "2026-12-27T01:04:55.519446+00:00",
-      "revisados": 10,
-      "generados": 5,
+      "fecha": "2026-12-27T02:00:33.597637+00:00",
+      "revisados": 6,
+      "generados": 2,
       "descartes": {
-        "sin_texto": 2,
-        "copia_literal": 1
+        "http_fuente": 1,
+        "longitud": 1,
+        "sin_texto": 1
       },
-      "en_espera_omitidos": 5,
+      "en_espera_omitidos": 3,
       "segunda_pasada": {
-        "revisados": 2,
-        "generados": 1
+        "revisados": 1,
+        "generados": 0
       },
       "aplazados_segunda_pasada": 0,
       "reintentos_espera": {
-        "revisados": 3,
-        "generados": 1
+        "revisados": 2,
+        "generados": 0
       },
       "imagenes_nuevas": 2,
-      "imagenes_revisadas": 1
+      "imagenes_revisadas": 2
     },
     "baloncesto_por_competicion": {
       "nba": {
         "total": 8,
-        "con_resumen_propio": 6,
+        "con_resumen_propio": 7,
         "con_imagen": 7,
         "enlace_indirecto": 0
       },
       "acb": {
-        "total": 11,
-        "con_resumen_propio": 10,
-        "con_imagen": 11,
+        "total": 12,
+        "con_resumen_propio": 11,
+        "con_imagen": 12,
         "enlace_indirecto": 0
       },
       "euroliga": {
@@ -66,16 +67,16 @@
     }
   },
   "diagnostico_imagenes": {
-    "actualizado": "2026-12-27T01:04:55.525057+00:00",
+    "actualizado": "2026-12-27T02:00:33.607046+00:00",
     "total": 100,
     "con_imagen": 97,
     "sin_imagen": 3
   },
-  "duplicados_descartados": 16,
+  "duplicados_descartados": 15,
   "directos_duplicados_descartados": 0,
   "casi_identicas_descartadas": 12,
   "sin_fecha_descartadas": 0,
-  "caducadas_48h_descartadas": 488,
+  "caducadas_48h_descartadas": 492,
   "fuentes": [
     {
       "medio": "Marca",
@@ -119,7 +120,7 @@
     },
     {
       "medio": "Champions League · Actualidad internacional",
-      "noticias": 10,
+      "noticias": 11,
       "estado": "Correcto"
     },
     {
@@ -129,12 +130,12 @@
     },
     {
       "medio": "Premier League · Actualidad internacional",
-      "noticias": 16,
+      "noticias": 15,
       "estado": "Correcto"
     },
     {
       "medio": "LaLiga · Actualidad internacional",
-      "noticias": 24,
+      "noticias": 25,
       "estado": "Correcto"
     },
     {
@@ -144,12 +145,12 @@
     },
     {
       "medio": "Bundesliga · Actualidad internacional",
-      "noticias": 12,
+      "noticias": 14,
       "estado": "Correcto"
     },
     {
       "medio": "Ligue 1 · Actualidad internacional",
-      "noticias": 22,
+      "noticias": 23,
       "estado": "Correcto"
     },
     {
@@ -159,7 +160,7 @@
     },
     {
       "medio": "MLS · Actualidad internacional",
-      "noticias": 19,
+      "noticias": 18,
       "estado": "Correcto"
     },
     {
@@ -179,7 +180,7 @@
     },
     {
       "medio": "ESPN Deportes · NBA",
-      "noticias": 16,
+      "noticias": 17,
       "estado": "Correcto"
     },
     {
@@ -204,7 +205,7 @@
     },
     {
       "medio": "ACB · Liga Endesa",
-      "noticias": 21,
+      "noticias": 22,
       "estado": "Correcto"
     },
     {
@@ -244,7 +245,7 @@
     },
     {
       "medio": "ESPN Deportes",
-      "noticias": 15,
+      "noticias": 14,
       "estado": "Correcto"
     },
     {
@@ -637,18 +638,6 @@
     }
   ],
   "enlaces_resueltos_google": {
-    "6cd746844b29cc0f": "https://www.marca.com/baloncesto/acb/2026/12/23/liga-u-directo-i-casademont-zaragoza-obradoiro.html",
-    "2f3027f2c5f00c1d": "https://www.marca.com/baloncesto/nba/2026/12/22/luka-doncic-mete-39-puntos-suma-14-partidos-curso-superando-35-tope-nba-video.html",
-    "3b0bd5565d0d7628": "https://m.dongqiudi.com/es/news/504166",
-    "eb3a580190c5e9d4": "https://www.dazn.com/es-ES/news/futbol/cuantos-titulos-tiene-el-psg/1ky1oeapgxup61s3coy252oebh",
-    "c1224f7b15c5a08a": "https://sports.yahoo.com/soccer/articles/football-life-gattuso-rebuilt-lazio-114205970.html",
-    "a843f46100baef6d": "https://www.tufutbolero.com/novedades/federico-dimarco-sale-al-descanso-por-molestias-en-el-muslo-939f49",
-    "5cc033ba1026e84d": "https://www.marca.com/mx/futbol/liga-mx/opinion/2026/12/19/gilberto-mora-acertaria-bundesliga-futbol-le-anillo-dedo.html",
-    "a46bb3e0926cafba": "https://m.dongqiudi.com/es/article/100101379",
-    "f81c409e00356daa": "https://as.com/baloncesto/euroliga/overbooking-en-dubai-f202612-n/",
-    "5a3045d31cab822c": "https://www.mundodeportivo.com/baloncesto/nba/20261225/1004266737/no-habra-duelo-lebron-doncic-navidad.html",
-    "42c638e30bb2167e": "https://www.mundodeportivo.com/baloncesto/nba/20261225/1004266729/aday-mara-bestia-jugoso-menu-navideno-partidos-nba.html",
-    "635ef6bdc9ba53e1": "https://www.mundodeportivo.com/baloncesto/nba/20261222/1004265870/giannis-antetokounmpo-estrella-nba-jugar-37-anos-llegar-3-000-triples-klay-thompson-locura.html",
     "e969ec17bf300123": "https://www.mundodeportivo.com/baloncesto/nba/20261222/1004265848/polemica-kevin-durant-nike-rompe-contrato-vitalicio-estrella-corazon-roto.html",
     "24d80dc5737ed88f": "https://www.mundodeportivo.com/baloncesto/euroliga/20261222/1004265640/barca-apuros-presion-colista-europeo.html",
     "46fe9c1bd05e62ac": "https://m.dongqiudi.com/es/article/100105657",
@@ -1136,7 +1125,19 @@
     "c73efa95e54230f0": "https://m.dongqiudi.com/es/article/100103878",
     "e3725676f983e403": "https://m.dongqiudi.com/es/article/100103493",
     "a08def044e07a509": "https://www.goal.com/es-mx/noticias/ver-transmision-en-vivo-manchester-city/blt41c2fac8e96040e2",
-    "bb36d77ff5c40bec": "https://www.beinsports.com/es-us/football/premier-league/articles/bruno-fernandes-afirma-que-el-manchester-united-no-va-a-descender-2026-12-20"
+    "bb36d77ff5c40bec": "https://www.beinsports.com/es-us/football/premier-league/articles/bruno-fernandes-afirma-que-el-manchester-united-no-va-a-descender-2026-12-20",
+    "94a32065a65d1505": "https://espndeportes.espn.com/basquetbol/nba/jugadas/_/juegoId/401910192",
+    "30bc31240effdbc9": "https://www.espn.com/nba/recap?gameId=401910189",
+    "c354436768ab66d7": "https://espndeportes.espn.com/basquetbol/nba/cronica/_/juegoId/401909101",
+    "9a8f41807b28c215": "https://www.mundodeportivo.com/baloncesto/acb/20261225/1004266535/dain-dainja-como-gasta-edy-tavares.html",
+    "669b19c7a5a3f272": "https://as.com/baloncesto/euroliga/tavares-nunca-vi-a-nadie-meter-tantas-canastas-seguidas-como-a-carroll-f202612-n/",
+    "a152f86eccabf4b4": "https://as.com/baloncesto/euroliga/una-primera-vuelta-para-pensar-y-mucho-f202612-n/",
+    "1b685041349aa5d2": "https://www.dazn.com/es-MX/news/f%C3%BAtbol/como-ver-europa-league-usa-espanol-donde-ver-vivo-streaming-canal-tv-estados-unidos/d1i7664b0jy11too6lkt371sr",
+    "a35cf5af2e73a228": "https://onefootball.com/es/video/hansi-flick-quiere-la-champions-league-3NxsW6PlMETyt73pW1x7vsHfV2U",
+    "7f4fe5807d6d5876": "https://m.dongqiudi.com/es/article/100103105",
+    "c848deab9d425731": "https://www.dazn.com/es-ES/news/futbol/que-equipos-estan-clasificados-a-la-champions-league-202627/7whl7l99dq821831a2kpvkn4w",
+    "b1099a04df4cc673": "https://m.dongqiudi.com/es/article/100101528",
+    "ae4f90910ec142da": "https://m.dongqiudi.com/es/news/495997"
   },
   "intentos_resolucion_google": {
     "bf67a4bcaaba59f6": "2026-12-20T00:02:17.917900+00:00",
@@ -1154,6 +1155,28 @@
     "f0437862735b0e78": "2026-12-24T02:30:48.624546+00:00"
   },
   "noticias": [
+    {
+      "titulo": "Lula elogió a Messi y dio su tajante opinión sobre quién es el último crack que salió de Brasil...",
+      "medio": "Olé",
+      "enlace": "https://www.ole.com.ar/futbol-internacional/lula-elogio-messi-dio-tajante-opinion-ultimo-crack-salio-brasil_0_9uA3IUF2et.html",
+      "fecha": "2026-12-27T01:28:27+00:00",
+      "competicion": "internacional",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.ole.com.ar/images/2026/12/27/oSv3PaMuN_1200x630__1.jpg",
+      "resumen_propio": "El presidente brasileño Lula afirmó que el último crack nacido en su país fue Neymar y que actualmente Brasil no tiene figuras al nivel de Messi o Cristiano Ronaldo."
+    },
+    {
+      "titulo": "Berti palpitó el cruce de Independiente Rivadavia en la Fase Previa de Libertadores: \"Va a ser una llave difícil\"",
+      "medio": "Olé",
+      "enlace": "https://www.ole.com.ar/independiente-rivadavia/alfredo-berti-palpito-cruce-fase-previa-libertadores-independiente-rivadavia-the-strongest-dijo_0_ODV5VLxheP.html",
+      "fecha": "2026-12-27T01:05:03+00:00",
+      "competicion": "argentina",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.ole.com.ar/images/2026/08/25/ZL6qq9X3V_1200x630__1.jpg",
+      "resumen_propio": "El entrenador de Independiente Rivadavia, Alfredo Berti, advirtió que el cruce de la Fase 2 de la Libertadores ante The Strongest será difícil debido a la altura, y aseguró que su equipo debe llegar bien preparado al partido de ida en Mendoza."
+    },
     {
       "titulo": "Pablo Lavallén con Olé: \"Hoy mi único sueño es devolver a Ferro a Primera\"",
       "medio": "Olé",
@@ -1284,17 +1307,6 @@
       "resumen_propio": "El nuevo técnico Gustavo Álvarez firmó contrato hasta diciembre de 2027 y comenzó la pretemporada con 34 futbolistas en Villa Domínico, mientras que el arquero Rodrigo Rey no continuará en el club."
     },
     {
-      "titulo": "El primer balance de la 26/27 de la Ligue 1, en datos",
-      "medio": "OneFootball",
-      "enlace": "https://onefootball.com/es/noticias/el-primer-balance-de-la-2627-de-la-ligue-1-en-datos-44028572",
-      "fecha": "2026-12-26T22:39:40+00:00",
-      "competicion": "ligue1",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://photobooth-api.onefootball.com/api/screenshot/%2Fv2%2Fphotobooth%2Fcms%2Fes%2F44028572%3Fdate=2026-12-27",
-      "resumen_propio": "La Universidad Católica lidera la Ligue 1 tras vencer a Boca Juniors en la fase de grupos de la Libertadores. Florentino asegura que la relación con el Barça está rota."
-    },
-    {
       "titulo": "Simone Inzaghi, operado de urgencia",
       "medio": "Mundo Deportivo",
       "enlace": "https://www.mundodeportivo.com/futbol/internacional/20261226/1004267075/simone-inzaghi-operado-urgencia.html",
@@ -1314,16 +1326,6 @@
       "deporte": "futbol",
       "tipo_contenido": "video",
       "imagen": "https://img.asmedia.epimg.net/resizer/v2/PBODCP3GKBCDHMMIFGU76E3ZPM.jpg?auth=6b7d297c705539567717527ac1b273f25de6f4bb36dc7c29074843375acc5952"
-    },
-    {
-      "titulo": "Magic - Raptors en directo | Última hora de NBA en vivo hoy",
-      "medio": "MARCA",
-      "enlace": "https://www.marca.com/baloncesto/nba/magic-raptors/2026/12/27/02_0202_20261227_7416_7418-directo.html",
-      "fecha": "2026-12-26T22:30:00+00:00",
-      "competicion": "nba",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://objetos.estaticos-marca.com/assets/amp/AMP-DIRECTO-baloncesto-es.png"
     },
     {
       "titulo": "Posible reencuentro de Pochettino con el jugador más polémico del Mundial",
@@ -1359,17 +1361,6 @@
       "resumen_propio": "Andoni Iraola lamentó el empate del Liverpool en Hull (1-1) y criticó al árbitro por varios errores en la jugada que supuso el gol local, especialmente por no pitar una falta sobre Joe Gómez."
     },
     {
-      "titulo": "En un Boxing Day picante para Enzo Fernández, Manchester City le ganó 2-1 al Newcastle",
-      "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/futbol-internacional/inglaterra/boxing-day-picante-enzo-fernandez-manchester-city-newcastle-premier-league-fecha-17-goles-resultado-tabla_0_SNlBdp8G3w.html",
-      "fecha": "2026-12-26T22:12:50+00:00",
-      "competicion": "premier",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/12/26/Vrk-T8JYH_1200x630__1.jpg",
-      "resumen_propio": "El Manchester City ganó 2-1 al Newcastle y Enzo Fernández protagonizó un choque tenso con Nicolás González, quien le provocó una lesión que obligó a su sustitución."
-    },
-    {
       "titulo": "Newcastle - Manchester City: resumen, resultado y goles del partido del Boxing Day de la Premier League de fútbol",
       "medio": "Mundo Deportivo",
       "enlace": "https://www.mundodeportivo.com/futbol/premier-league/20261226/1004265837/newcastle-manchester-city-directo-sigue-partido-boxing-day-premier-league-futbol.html",
@@ -1401,27 +1392,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://www.tudn.com/api/image/og/us/futbol/armando-leon-interesa-en-la-bundesliga-tras-su-racha-de-goles-en-croacia",
       "resumen_propio": "El delantero mexicano Armando León, con ocho goles en 17 partidos, ha despertado el interés de equipos de Alemania, Portugal y Chequia. El Freiburg, segundo en la tabla croata, es uno de los clubes de la Bundesliga que le sigue la pista."
-    },
-    {
-      "titulo": "Donnarumma, otro blooper con el City y Maresca advirtió: \"Probablemente tengamos que pensar en darle descanso\"",
-      "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/futbol-internacional/inglaterra/manchester-city-donnarumma-error-blooper-premier-league-rulli_0_ekofA0egmx.html",
-      "fecha": "2026-12-26T21:48:44+00:00",
-      "competicion": "premier",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/12/26/wTV9VqoEp_1200x630__1.jpg",
-      "resumen_propio": "Gianluigi Donnarumma falló con el Manchester City en el partido frente al Newcastle y la transmisión oficial enfocó al arquero suplente Gero Rulli, lo que ha reavivado las críticas de los hinchas que piden su cambio."
-    },
-    {
-      "titulo": "Mercado de fichajes, en directo: rumores, altas y bajas de LaLiga, Premier, Serie A...",
-      "medio": "AS",
-      "enlace": "https://as.com/futbol/internacional/mercado-de-fichajes-en-directo-rumores-altas-y-bajas-de-laliga-premier-serie-a-f202612-d-26/",
-      "fecha": "2026-12-26T21:43:22+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://vdmedia.as.com/mcv/diarioas/multimedia/20261223/1252610_114819_still.0000001.jpg"
     },
     {
       "titulo": "El Bayern piensa en la misma solución puente que adoptó el Barça: Rashford",
@@ -2014,6 +1984,28 @@
       "imagen": "https://imagenes2.mundodeportivo.com/files/image_1920_1080/uploads/2026/12/26/6b2fafd7925d1.jpeg"
     },
     {
+      "titulo": "Los seis mandamientos de Mou",
+      "medio": "AS",
+      "enlace": "https://as.com/futbol/primera/los-seis-mandamientos-de-mou-f202612-n/",
+      "fecha": "2026-12-26T12:09:02+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://img.asmedia.epimg.net/resizer/v2/3WQSOBUVBFBGJDMPRIXVCN4S4M.JPG?auth=4cd1735b4b6d7f68d80719d26923aba1aa321da528387100fe3b187fceecd374",
+      "resumen_propio": "El Real Madrid es el equipo menos goleado de la Liga con 14 goles en contra en 18 jornadas, según recoge AS. El entrenador portugués ha asentado su sistema defensivo sobre principios inmutables."
+    },
+    {
+      "titulo": "Dumfries: “Juego menos de lo que me gustaría”",
+      "medio": "AS",
+      "enlace": "https://as.com/futbol/primera/dumfries-juego-menos-de-lo-que-me-gustaria-f202612-n/",
+      "fecha": "2026-12-26T11:30:06+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://vdmedia.as.com/mcv/diarioas/multimedia/20260823/1206925_083900_still.0000001.jpg",
+      "resumen_propio": "Dumfries reconoce que juega menos de lo que desea en el Real Madrid y asegura que afronta el reto de ganar minutos tras perder la titularidad a favor de Valverde."
+    },
+    {
       "titulo": "‘Overbooking’ en Dubái",
       "medio": "Diario AS",
       "enlace": "https://as.com/baloncesto/euroliga/overbooking-en-dubai-f202612-n/",
@@ -2035,16 +2027,6 @@
       "imagen": "https://i3.ytimg.com/vi/jIuzBSrgiG8/hqdefault.jpg"
     },
     {
-      "titulo": "PSG F - Bayern Múnich F 1-2",
-      "medio": "Flashscore.pe",
-      "enlace": "https://www.flashscore.pe/partido/futbol/bayern-vkjy3nF9/psg-8U7ZUNF2/",
-      "fecha": "2026-12-26T10:57:38+00:00",
-      "competicion": "champions",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://static.flashscore.com/res/image/data/GSQZijHG-2ix0GUMh-GvWQ6nVp.png"
-    },
-    {
       "titulo": "📺 ¡Boxing Day! Dónde ver los partidos de la Premier League este sábado (26)",
       "medio": "OneFootball",
       "enlace": "https://onefootball.com/es/noticias/boxing-day-donde-ver-los-partidos-de-la-premier-league-este-sabado-26-44025352",
@@ -2063,6 +2045,17 @@
       "competicion": "europa-league",
       "deporte": "futbol",
       "tipo_contenido": "noticia"
+    },
+    {
+      "titulo": "La lista del Barça para el Clásico, con una incógnita",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/baloncesto/acb/20261226/1004266893/lista-barca-clasico-incognita.html",
+      "fecha": "2026-12-26T08:57:47+00:00",
+      "competicion": "acb",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "resumen_propio": "El técnico del Barça debe descartar a uno de sus tres extracomunitarios para cumplir la normativa de la Liga Endesa, con la decisión aparcada entre Justin Robinson y Tyrese Martin.",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/image_1920_1080/files/fp/uploads/2026/11/14/6af896ce7b7ea.r_d.1541-1058-8339.jpeg"
     },
     {
       "titulo": "Juani Marcos, centenario en Liga Endesa",
@@ -2151,6 +2144,17 @@
       "tipo_contenido": "noticia",
       "imagen": "https://img.asmedia.epimg.net/resizer/v2/ZUUBRX5UVNMIVHM7Y3KKUR4YNE.jpg?auth=51d79d100fc57c1fabb5b9f75aa009a01654e5bf1fc20c270465e65787c0616f&width=1472&height=828&focal=1508%2C435",
       "resumen_propio": "LeBron James batió récords en su partido de Navidad ante los Lakers, mientras que el equipo californiano sufrió una nueva derrota en casa."
+    },
+    {
+      "titulo": "Los Celtics aniquilan a los Heat",
+      "medio": "MARCA",
+      "enlace": "https://www.marca.com/baloncesto/nba/2026/12/26/celtics-aniquilan-heat-video.html",
+      "fecha": "2026-12-25T23:00:00+00:00",
+      "competicion": "nba",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "resumen_propio": "Los Boston Celtics aniquilaron a los Miami Heat en el TD Garden, imponiendo un claro 131-85 que supuso una de las mayores goleadas en Navidad y dejó claro el estado de forma del equipo.",
+      "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/25/i55qY1hBkpRamHKOi.jpeg"
     },
     {
       "titulo": "El Inter de Milán prepara la renovación de sus grandes estrellas",
