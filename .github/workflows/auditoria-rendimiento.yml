@@ -31,7 +31,7 @@ jobs:
       - name: Esperar a que GitHub Pages publique
         if: github.event_name == 'push'
         env:
-          SITE_URL: https://alextheswimer2000-hub.github.io/pelota-caliente/
+          SITE_URL: https://pelotacaliente.es/
         run: |
           for attempt in $(seq 1 18); do
             if curl --fail --silent --show-error --max-time 10 "$SITE_URL" -o /dev/null; then
@@ -58,9 +58,9 @@ jobs:
         run: |
           mkdir -p reports
           if [ "$PAGE" = "portada" ]; then
-            SITE_URL="https://alextheswimer2000-hub.github.io/pelota-caliente/"
+            SITE_URL="https://pelotacaliente.es/"
           else
-            SITE_URL="https://alextheswimer2000-hub.github.io/pelota-caliente/$PAGE.html"
+            SITE_URL="https://pelotacaliente.es/$PAGE.html"
           fi
           if [ "$DEVICE" = "desktop" ]; then
             lighthouse "$SITE_URL" --preset=desktop --output=json --output-path="reports/$PAGE-$DEVICE.json" --chrome-flags="--headless --no-sandbox"
