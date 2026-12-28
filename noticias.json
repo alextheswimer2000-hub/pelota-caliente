@@ -1,54 +1,53 @@
 {
-  "ultima_actualizacion": "2026-12-28T03:15:28.142720+00:00",
+  "ultima_actualizacion": "2026-12-28T04:12:30.875658+00:00",
   "total_noticias": 100,
-  "total_con_resumen_propio": 90,
-  "pendientes_de_resumen": 10,
-  "pendientes_resumibles_auto": 7,
+  "total_con_resumen_propio": 94,
+  "pendientes_de_resumen": 6,
+  "pendientes_resumibles_auto": 2,
   "diagnostico_resumenes": {
-    "actualizado": "2026-12-28T03:15:36.173934+00:00",
+    "actualizado": "2026-12-28T04:12:43.898117+00:00",
     "total": 100,
-    "con_resumen_propio": 90,
-    "pendientes_total": 10,
-    "pendientes_resumibles": 7,
+    "con_resumen_propio": 94,
+    "pendientes_total": 6,
+    "pendientes_resumibles": 2,
     "no_resumibles_auto": {
-      "directo_en_vivo": 1,
+      "video_o_galeria": 2,
       "pagina_de_datos": 1,
-      "video_o_galeria": 1
+      "enlace_indirecto": 1
     },
-    "no_resumibles_total": 3,
-    "cobertura_sobre_resumibles_pct": 92.8,
+    "no_resumibles_total": 4,
+    "cobertura_sobre_resumibles_pct": 97.9,
     "ultima_ejecucion": {
-      "fecha": "2026-12-28T03:15:36.165815+00:00",
-      "revisados": 7,
+      "fecha": "2026-12-28T04:12:43.891726+00:00",
+      "revisados": 4,
       "generados": 2,
       "descartes": {
-        "http_fuente": 1,
-        "sin_texto": 3
+        "sin_texto": 2
       },
-      "en_espera_omitidos": 8,
+      "en_espera_omitidos": 2,
       "segunda_pasada": {
-        "revisados": 1,
-        "generados": 1
+        "revisados": 0,
+        "generados": 0
       },
       "aplazados_segunda_pasada": 0,
       "reintentos_espera": {
-        "revisados": 5,
-        "generados": 2
+        "revisados": 2,
+        "generados": 0
       },
-      "imagenes_nuevas": 2,
-      "imagenes_revisadas": 2
+      "imagenes_nuevas": 4,
+      "imagenes_revisadas": 5
     },
     "baloncesto_por_competicion": {
       "nba": {
-        "total": 8,
+        "total": 7,
         "con_resumen_propio": 6,
-        "con_imagen": 7,
+        "con_imagen": 6,
         "enlace_indirecto": 0
       },
       "acb": {
-        "total": 20,
-        "con_resumen_propio": 18,
-        "con_imagen": 20,
+        "total": 22,
+        "con_resumen_propio": 20,
+        "con_imagen": 21,
         "enlace_indirecto": 0
       },
       "euroliga": {
@@ -66,16 +65,16 @@
     }
   },
   "diagnostico_imagenes": {
-    "actualizado": "2026-12-28T03:15:36.174006+00:00",
+    "actualizado": "2026-12-28T04:12:43.898186+00:00",
     "total": 100,
-    "con_imagen": 96,
-    "sin_imagen": 4
+    "con_imagen": 97,
+    "sin_imagen": 3
   },
-  "duplicados_descartados": 17,
+  "duplicados_descartados": 22,
   "directos_duplicados_descartados": 0,
   "casi_identicas_descartadas": 35,
   "sin_fecha_descartadas": 0,
-  "caducadas_48h_descartadas": 453,
+  "caducadas_48h_descartadas": 466,
   "fuentes": [
     {
       "medio": "Marca",
@@ -124,17 +123,17 @@
     },
     {
       "medio": "Champions League · Actualidad internacional",
-      "noticias": 19,
+      "noticias": 15,
       "estado": "Correcto"
     },
     {
       "medio": "Europa League · Actualidad internacional",
-      "noticias": 12,
+      "noticias": 14,
       "estado": "Correcto"
     },
     {
       "medio": "Premier League · Actualidad internacional",
-      "noticias": 19,
+      "noticias": 20,
       "estado": "Correcto"
     },
     {
@@ -144,7 +143,7 @@
     },
     {
       "medio": "Serie A · Actualidad internacional",
-      "noticias": 15,
+      "noticias": 16,
       "estado": "Correcto"
     },
     {
@@ -184,7 +183,7 @@
     },
     {
       "medio": "ESPN Deportes · NBA",
-      "noticias": 18,
+      "noticias": 19,
       "estado": "Correcto"
     },
     {
@@ -280,29 +279,23 @@
     {
       "medio": "Fabrizio Romano (YouTube)",
       "noticias": 0,
-      "estado": "Error",
-      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
+      "estado": "Sin titulares en español (fuente en inglés)"
     },
     {
       "medio": "Jijantes / Gerard Romero (YouTube)",
-      "noticias": 0,
-      "estado": "Error",
-      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
+      "noticias": 15,
+      "estado": "Correcto"
     }
   ],
-  "incidencias_activas": [
-    {
-      "medio": "Fabrizio Romano (YouTube)",
-      "estado": "Error",
-      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
-    },
-    {
-      "medio": "Jijantes / Gerard Romero (YouTube)",
-      "estado": "Error",
-      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
-    }
-  ],
+  "incidencias_activas": [],
   "historial_alertas": [
+    {
+      "fecha": "2026-12-28T04:12:30.433431+00:00",
+      "tipo": "recuperacion",
+      "medio": "Jijantes / Gerard Romero (YouTube)",
+      "estado": "Correcto",
+      "detalle": "La fuente vuelve a responder con noticias válidas."
+    },
     {
       "fecha": "2026-12-28T03:15:27.609427+00:00",
       "tipo": "incidencia",
@@ -470,28 +463,9 @@
       "medio": "Jijantes / Gerard Romero (YouTube)",
       "estado": "Correcto",
       "detalle": "La fuente vuelve a responder con noticias válidas."
-    },
-    {
-      "fecha": "2026-12-25T03:17:55.685197+00:00",
-      "tipo": "incidencia",
-      "medio": "Fabrizio Romano (YouTube)",
-      "estado": "Error",
-      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
     }
   ],
   "enlaces_resueltos_google": {
-    "97667d415b4cebbd": "https://www.mundodeportivo.com/baloncesto/nba/20261223/1004266230/bucks-despiden-director-general-multa-nba.html",
-    "6e080a5b9a1f9211": "https://www.marca.com/baloncesto/euroliga/2026/12/23/pedro-martinez-quiero-excusa-expulsion-campazzo.html",
-    "4dc3923c55a1a126": "https://sports.yahoo.com/soccer/articles/italy-legend-leonardo-bonucci-close-170900328.html",
-    "10c647bc06b84fd8": "https://www.sport.es/es/noticias/futbol/harry-kane-diferencia-navidad-premier-league-bundesliga-inglaterra-alemania-futbol-vacaciones-137810911",
-    "fb7fee95469548d7": "https://m.dongqiudi.com/es/news/500839",
-    "1f6bb86acb69fbbc": "https://www.beinsports.com/es-us/football/premier-league/articles/todos-los-goles-tottenham-vs-bornemouth-premier-league-2026-12-26",
-    "fe9675fceddb9533": "https://www.sport.es/es/noticias/real-madrid/problema-tres-bandas-franco-mastantuono-137861867",
-    "ae0b5b0d0fe34715": "https://www.sport.es/es/noticias/futbol-sala/gran-feixas-desactiva-inter-sellar-137861036",
-    "1e6ad2ac7a59a700": "https://espndeportes.espn.com/basquetbol/nba/cronica/_/juegoId/401909099",
-    "8da225616735111d": "https://www.marca.com/baloncesto/acb/2026/12/23/jugador-manresa-sufrio-presunto-caso-acoso-sexual.html",
-    "2d33f5dacbd28148": "https://as.com/baloncesto/acb/un-jugador-del-manresa-denuncia-un-abuso-sexual-en-el-aeropuerto-de-el-prat-f202612-n/",
-    "23b73d5714c77876": "https://www.mundodeportivo.com/baloncesto/nba/20261223/1004266193/descomunal-aday-mara-vuelve-fueros-desliz.html",
     "1e4634e76b18c79b": "https://www.mundodeportivo.com/baloncesto/nba/20261223/1004266207/mark-daigneault-entrenador-aday-mara-podrias-lista-interminable-cosas-necesita-mejorar-miras-16-puntos-7-rebotes-6-asistencias.html",
     "b8e6b19d2f16722c": "https://www.marca.com/baloncesto/euroliga/2026/12/23/scariolo-estrena-ganando-hapoel-tel-aviv.html",
     "2f7c3cbb06f42579": "https://m.dongqiudi.com/es/article/100107688",
@@ -679,7 +653,19 @@
     "87a6cf91295666c8": "https://www.tufutbolero.com/novedades/el-marsella-sin-publico-en-europa-hasta-el-final-de-la-tempo-51ce43",
     "645f628d407f3aba": "https://m.dongqiudi.com/es/article/100104524",
     "14d235ea768cf72e": "https://www.clubdeportivotenerife.es/noticias/christian-gomis-tannuestro",
-    "05013a0ef5b034c8": "https://m.dongqiudi.com/es/article/100103662"
+    "05013a0ef5b034c8": "https://m.dongqiudi.com/es/article/100103662",
+    "0ae356d4a7b071e9": "https://www.espn.com/nba/recap?gameId=401910203",
+    "0da6c087939540d3": "https://espndeportes.espn.com/basquetbol/nba/video/_/juegoId/401910203",
+    "b842e7dee5a13553": "https://www.espn.com/nba/recap/_/gameId/401910201",
+    "58cd644234337b67": "https://as.com/baloncesto/nba/milagro-de-mara-y-sus-thunder-f202612-n/",
+    "f4759a4730db14dd": "https://as.com/baloncesto/acb/kuric-resucita-al-andorra-f202612-n/",
+    "1ef94c708b547af5": "https://acb.com/es/liga/noticias/surne-bilbao-incorpora-a-kassius-robertson-146774",
+    "c1cc9254e5b6d735": "https://www.dazn.com/es-ES/news/futbol/manchester-city-o-manchester-united-quien-tiene-mas-titulos/gljjyi7xd71q1a7npite4vjtr",
+    "e91ca96196ba7a71": "https://www.dazn.com/es-ES/news/futbol/quienes-son-los-entrenadores-de-premier-league/2tv85gi0968811dv7xko51hd8",
+    "882f6aa51737b7dd": "https://m.dongqiudi.com/es/conference-league",
+    "fed92a7a2cd42653": "https://www.365scores.com/es-mx/football/match/-7685/freiburg-trabzonspor-354-950-7685",
+    "6dd992f944af4e6b": "https://t.co/nr54N7rrwh",
+    "4bcdc39f07e760e0": "https://onefootball.com/es/video/hansi-flick-quiere-la-champions-league-44022405"
   },
   "intentos_resolucion_google": {
     "bf67a4bcaaba59f6": "2026-12-20T00:02:17.917900+00:00",
@@ -697,6 +683,15 @@
     "f0437862735b0e78": "2026-12-24T02:30:48.624546+00:00"
   },
   "noticias": [
+    {
+      "titulo": "Highlights Nuggets 125-102 Pacers (27 de Dic., 2026)",
+      "medio": "ESPN Deportes",
+      "enlace": "https://espndeportes.espn.com/basquetbol/nba/video/_/juegoId/401910203",
+      "fecha": "2026-12-28T03:29:00+00:00",
+      "competicion": "nba",
+      "deporte": "baloncesto",
+      "tipo_contenido": "video"
+    },
     {
       "titulo": "Video: el saludo y el homenaje del Flaco López a Martín Palermo y la reacción del Titán",
       "medio": "Olé",
@@ -720,15 +715,6 @@
       "resumen_propio": "Eduardo Coudet abandona River para dirigir al Elche, un equipo que ocupa el puesto 19º de LaLiga y que su manager, Cristian Bragarnik, propietario del club, intenta salvar del descenso."
     },
     {
-      "titulo": "Estadísticas del partido Thunder 119-102 Rockets (27 de Dic., 2026)",
-      "medio": "ESPN Deportes",
-      "enlace": "https://espndeportes.espn.com/basquetbol/nba/duelo/_/juegoId/401910195",
-      "fecha": "2026-12-28T00:34:31+00:00",
-      "competicion": "nba",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia"
-    },
-    {
       "titulo": "Escándalo, bengalas e incendio: se suspendió la final de básquet femenino en Turquía por graves incidentes",
       "medio": "Olé",
       "enlace": "https://www.ole.com.ar/basquet/escandalo-incendio-final-femenina-basquet-turquia-violencia-incidentes-galatasaray-fenerbahce_0_fRIeCaWT8A.html",
@@ -747,18 +733,8 @@
       "competicion": "nba",
       "deporte": "baloncesto",
       "tipo_contenido": "noticia",
-      "resumen_propio": "El pívot español Aday Mara, titular y con 13 puntos, 6 rebotes y 3 tapones, lideró al Oklahoma City Thunder, que afrontó el encuentro con solo nueve jugadores, hasta derrotar a los Rockets de Kevin Durant y Alperen Sengun por 102-119.",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/image_1920_1080/files/fp/uploads/2026/12/27/6b3195c09ea13.r_d.1563-1030-6400.jpeg"
-    },
-    {
-      "titulo": "Clippers - 76ers en directo | Última hora de NBA en vivo hoy",
-      "medio": "MARCA",
-      "enlace": "https://www.marca.com/baloncesto/nba/clippers-76ers/2026/12/28/02_0202_20261228_7424_7417-directo.html",
-      "fecha": "2026-12-28T00:30:00+00:00",
-      "competicion": "nba",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://objetos.estaticos-marca.com/assets/amp/AMP-DIRECTO-baloncesto-es.png"
+      "imagen": "https://imagenes2.mundodeportivo.com/files/image_1920_1080/files/fp/uploads/2026/12/27/6b3195c09ea13.r_d.1563-1030-6400.jpeg",
+      "resumen_propio": "El pívot español Aday Mara, titular y con 13 puntos, 6 rebotes y 3 tapones, lideró al Oklahoma City Thunder, que afrontó el encuentro con solo nueve jugadores, hasta derrotar a los Rockets de Kevin Durant y Alperen Sengun por 102-119."
     },
     {
       "titulo": "De vuelo sobre Brasil a buceo con tiburones en las Maldivas: las excéntricas vacaciones de Vinicius y Mbappé",
@@ -969,17 +945,6 @@
       "resumen_propio": "El entrenador del Manchester City, Enzo Maresca, considera dar descanso a Gianluigi Donnarumma debido a los errores que han provocado goles en partidos recientes, como el entregado a Jacob Murphy en la victoria por 1-2 sobre el Newcastle."
     },
     {
-      "titulo": "Llull domina el Clásico para el Madrid y devuelve al Barça a su crisis",
-      "medio": "MARCA",
-      "enlace": "https://www.marca.com/baloncesto/acb/2026/12/27/llull-domina-clasico-madrid-devuelve-barca-crisis.html",
-      "fecha": "2026-12-27T22:22:09+00:00",
-      "competicion": "acb",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/27/6b318da448ec7.jpeg",
-      "resumen_propio": "Sergio Llull, con 18 puntos, lideró al Real Madrid en su victoria por 107-89 en el Palau, cerrando una racha de 13 victorias en los últimos 14 Clásicos. El triunfo del conjunto blanco, dirigido por Pedro Martínez, sumió al FC Barcelona en una crisis tras un parcial de 0-12 en el tercer cuarto."
-    },
-    {
       "titulo": "En Italia ya se mueven para fichar a Donnarumma",
       "medio": "Mundo Deportivo",
       "enlace": "https://www.mundodeportivo.com/futbol/fichajes/20261227/1004267319/donnarumma.html",
@@ -989,6 +954,16 @@
       "tipo_contenido": "mercado_fichajes",
       "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/27/6b318e2f96487.jpeg",
       "resumen_propio": "El Manchester City podría verse obligado a vender a Gianluigi Donnarumma si recibe una sanción por incumplimiento financiero, según informa La Gazzetta dello Sport, lo que ha despertado el interés del Inter."
+    },
+    {
+      "titulo": "El Madrid hace sangrar al Barça",
+      "medio": "Diario AS",
+      "enlace": "https://as.com/baloncesto/acb/el-madrid-hace-sangrar-al-barca-f202612-n/",
+      "fecha": "2026-12-27T22:15:49+00:00",
+      "competicion": "acb",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "resumen_propio": "El Real Madrid, con Sergio Llull como máximo anotador (18 puntos), venció al FC Barcelona por 107-89 en el Palau, desempatando históricamente la serie y agravando la crisis del equipo azulgrana y de su técnico, Aleksander Sekulic."
     },
     {
       "titulo": "Kendrick Perry, Jugador de la Jornada 14",
@@ -1011,17 +986,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/07/10/6a50bcf5e415e.jpeg",
       "resumen_propio": "El Celta de Vigo ha iniciado oficialmente las negociaciones con el entorno de Romelu Lukaku, delantero de 33 años del Fenerbahçe, quien quiere abandonar Turquía. El salario del belga podría suponer un problema económico para el club gallego."
-    },
-    {
-      "titulo": "El Real Madrid asegura el liderato de la primera vuelta",
-      "medio": "ACB",
-      "enlace": "https://acb.com/es/liga/noticias/el-real-madrid-asegura-el-liderato-de-la-primera-vuelta-146783",
-      "fecha": "2026-12-27T22:08:06+00:00",
-      "competicion": "acb",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://acbcom-assets-prod.s3.amazonaws.com/mediacenter/940207-145757.jpeg",
-      "resumen_propio": "El Real Madrid ha vencido al Barça en el Palau (89-107) y, con un balance de 14-0, se asegura matemáticamente el liderato de la primera vuelta de la Liga Endesa."
     },
     {
       "titulo": "Arteta, enfadado: \"Hay que hacer autocrítica, les dimos esperanzas y pasó lo que pasó\"",
@@ -1108,6 +1072,17 @@
       "deporte": "futbol",
       "tipo_contenido": "video",
       "imagen": "https://vdmedia.as.com/mcv/diarioas/multimedia/20261227/1253473_210629_still.0000001.jpg"
+    },
+    {
+      "titulo": "Sin Cristiano Ronaldo, Al-Nassr cayó en la Champions League Asiática",
+      "medio": "Howl.link",
+      "enlace": "https://t.co/nr54N7rrwh",
+      "fecha": "2026-12-27T21:06:31+00:00",
+      "competicion": "champions",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://static.foxdeportes.com/2026/12/2026-12-27T173302Z_463748699_UP1EMCR1CR16H_RTRMADP_3_SOCCER-AFCCHAMPIONS-NSR-WAS.JPG",
+      "resumen_propio": "Sin Cristiano Ronaldo ni Joao Félix, el Al-Nassr cayó por 2-1 frente al Al-Wasl en la Champions League Asiática. Serginho y Mehdi Taremi marcaron para el conjunto emiratí, que superó a los saudíes en la clasificación."
     },
     {
       "titulo": "Pochettino se rinde a Rashford: \"Es un jugador especial, clave para nosotros\"",
@@ -1374,6 +1349,17 @@
       "resumen_propio": "El Espanyol retoma los entrenamientos tras el parón navideño para preparar el derbi del sábado en el RCDE Stadium, donde Kike García podría ser convocado."
     },
     {
+      "titulo": "4-0: El Espanyol mete miedo con un Jan Treserra brutal antes del miniderbi",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/20261227/1004267269/espanyol-mete-miedo-jan-treserra-brutal-miniderbi.html",
+      "fecha": "2026-12-27T18:28:09+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/27/6b3157d38b5a3.jpeg",
+      "resumen_propio": "El capitán del Espanyol, Jan Treserra, lleva cuatro goles en el torneo y lucirá el dorsal 21 en el miniderbi contra el Barça."
+    },
+    {
       "titulo": "El Casademont Zaragoza gana en Burgos y sigue pensando en la Copa",
       "medio": "MARCA",
       "enlace": "https://www.marca.com/baloncesto/acb/2026/12/27/casademont-zaragoza-gana-burgos-sigue-pensando-copa.html",
@@ -1396,6 +1382,17 @@
       "resumen_propio": "El escolta estadounidense Jordan Loyd, tras renovar con el Anadolu Efes en verano de 2026, firma por el Olympiacos hasta 2028 para reforzar su juego exterior. El vigente campeón europeo, que lidera la clasificación de la Euroliga, busca paliar las bajas de Jean Montero y Tyler Dorsey."
     },
     {
+      "titulo": "El Surne Bilbao ficha a Kassius Robertson hasta final de temporada",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/baloncesto/acb/20261227/1004267259/surne-bilbao-ficha-kassius-robertson-final-temporada.html",
+      "fecha": "2026-12-27T17:57:19+00:00",
+      "competicion": "acb",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "resumen_propio": "El Surne Bilbao ha contratado al escolta canadiense Kassius Robertson hasta final de temporada tras su salida del MoraBanc Andorra, donde promediaba 9,2 puntos. El jugador, de 32 años, llega para reforzar al conjunto bilbaíno debido a las bajas por lesión de sus bases Harald Frey y Dan Duscak.",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/image_1920_1080/uploads/2026/11/08/6af05739eb07c.jpeg"
+    },
+    {
       "titulo": "Blumbers recupera la sonrisa zaragozana en Burgos (81-97)",
       "medio": "ACB",
       "enlace": "https://acb.com/es/liga/noticias/blumbers-recupera-la-sonrisa-zaragozana-en-burgos-81-97-146776",
@@ -1405,6 +1402,17 @@
       "tipo_contenido": "noticia",
       "imagen": "https://acbcom-assets-prod.s3.amazonaws.com/mediacenter/966838-149060.jpeg",
       "resumen_propio": "Blumbergs lideró al Casademont Zaragoza en su victoria por 81-97 sobre el Recoletas Salud San Pablo Burgos, recuperando la sonrisa tras dos derrotas consecutivas."
+    },
+    {
+      "titulo": "83-69: Un imparable Laprovittola le regala el derbi navideño al Joventut",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/baloncesto/acb/20261227/1004267171/imparable-laprovittola-le-regala-derbi-navideno-joventut.html",
+      "fecha": "2026-12-27T17:25:33+00:00",
+      "competicion": "acb",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "resumen_propio": "El base argentino Nico Laprovittola, con 22 puntos y cinco triples, lideró al Asisa Joventut en su victoria por 83-69 sobre el Kids&Us Manresa en el derbi navideño.",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/image_1920_1080/uploads/2026/12/27/6b3110d76764e.jpeg"
     },
     {
       "titulo": "El Maccabi pierde al base Kamar Baldwin entre 6 y 8 semanas por una lesión de tobillo",
@@ -1473,13 +1481,15 @@
       "resumen_propio": "João Pedro marcó un hat-trick en su primera titularidad desde octubre para dar la victoria al Chelsea en Coventry. El brasileño suma ocho goles en ocho jornadas y Xabi Alonso se mantiene en cuarta posición."
     },
     {
-      "titulo": "CAF Champions League",
-      "medio": "BeSoccer ES",
-      "enlace": "https://es.besoccer.com/Competition/info/liga_campeones_caf/2008/grupo1",
-      "fecha": "2026-12-27T15:03:09+00:00",
-      "competicion": "internacional",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia"
+      "titulo": "105-88: La Laguna Tenerife cierra el año a lo grande ante Bilbao Basket",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/baloncesto/acb/20261227/1004267208/105-88-laguna-tenerife-cierra-ano-grande-bilbao-basket.html",
+      "fecha": "2026-12-27T15:09:56+00:00",
+      "competicion": "acb",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "resumen_propio": "La Laguna Tenerife ha cerrado el año con una victoria contundente por 105-88 sobre el Surne Bilbao Basket, remontando un parcial adverso en el segundo cuarto para imponerse en el Pabellón Santiago Martín.",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/image_1920_1080/uploads/2026/12/27/6b31295bc1c73.jpeg"
     },
     {
       "titulo": "La locura tiene nombre: Hugo Galdeano, el hijo de Apoño y la estrella del Barça",
@@ -1566,7 +1576,8 @@
       "competicion": "laliga2",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "imagen": "https://img.asmedia.epimg.net/resizer/v2/LG5ZFOFV4RL4LFJY5F6PBENFDM.jpg?auth=177f6887dc4a44c94b8ff71afbf024a0719714c5ebc1156326af32b48f268e47"
+      "imagen": "https://img.asmedia.epimg.net/resizer/v2/LG5ZFOFV4RL4LFJY5F6PBENFDM.jpg?auth=177f6887dc4a44c94b8ff71afbf024a0719714c5ebc1156326af32b48f268e47",
+      "resumen_propio": "Edu Villegas debe reinventarse tras la destitución de José Juan Romero, su socio en la dirección deportiva del Ceuta, y afronta un mercado de invierno complicado para el equipo que lucha por la permanencia."
     },
     {
       "titulo": "Kochen se diluye en Dinamarca",
@@ -1578,16 +1589,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://img.asmedia.epimg.net/resizer/v2/W276RA7KD5F5PPDLWCVXTJI3RM.jpeg?auth=153d44cfb0b13edcb9527485317e60c08a6b48066ace23332e0ee271dcec5b7b",
       "resumen_propio": "Diego Kochen ha perdido la titularidad en el Lyngby tras disputar solo dos de los últimos cinco partidos, según informa AS. El portero estadounidense, cedido por el Barcelona, debe competir con otro guardameta para mantener su puesto."
-    },
-    {
-      "titulo": "El Málaga busca un jefe",
-      "medio": "AS",
-      "enlace": "https://as.com/futbol/primera/el-malaga-busca-un-jefe-f202612-n/",
-      "fecha": "2026-12-27T11:37:49+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://img.asmedia.epimg.net/resizer/v2/WWIUSDDJKZNF3CIEQGH2GSGCVA.jpg?auth=4bfed6a4f262d7cb5dcb7149bdf676d7c1b2df8830ad5b67cc0aee456427a0de"
     },
     {
       "titulo": "Baba Miller acumula buenas noticias",
@@ -1711,17 +1712,6 @@
       "resumen_propio": "El delantero mexicano Armando León, con ocho goles en 17 partidos, ha despertado el interés de equipos de Alemania, Portugal y Chequia. El Freiburg, segundo en la tabla croata, es uno de los clubes de la Bundesliga que le sigue la pista."
     },
     {
-      "titulo": "Mineiro buscaría a jugador de paso por selección Colombia y Europa",
-      "medio": "Win Sports",
-      "enlace": "https://www.winsports.co/futbol-internacional/noticias/mineiro-buscaria-a-jugador-de-paso-por-seleccion-colombia-y-europa-488007",
-      "fecha": "2026-12-26T18:31:38+00:00",
-      "competicion": "europa-league",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://files.winsports.co/cms/2026/11/02152407/Mira-la-convocatoria-de-la-seleccion-Colombia-Sub-19.jpg?w=1280",
-      "resumen_propio": "El Atlético Mineiro ha presentado una oferta formal por Óscar Estupiñán, delantero colombiano de 29 años que juega en el FC Juárez y que posee experiencia en selecciones y clubes europeos."
-    },
-    {
       "titulo": "¡La última y se acabó! Se filtra el balón de la Final de la Champions 2027; último de Adidas",
       "medio": "Estadio Deportes",
       "enlace": "https://www.estadiodeportes.mx/futbol/la-ultima-y-se-acabo-se-filtra-el-balon-de-la-final-de-la-champions--2027-ultimo-de-adidas-20261226-0006.html",
@@ -1753,13 +1743,14 @@
       "resumen_propio": "El superordenador Opta calcula que el Real Madrid y el Barcelona podrían disputar la final de la Champions League en el Metropolitano, con probabilidades de 16,31 % y 20,15 % respectivamente."
     },
     {
-      "titulo": "Globe Soccer Awards 2026: Todo lo que necesitas saber sobre el \"Dubai d’Or\"",
-      "medio": "Tribuna.com",
-      "enlace": "https://tribuna.com/es/blogs/globe-soccer-awards-2026-todo-lo-que-necesitas-saber-sobre-e/",
-      "fecha": "2026-12-26T10:00:00+00:00",
-      "competicion": "europa-league",
+      "titulo": "CHARLAMOS CON PABLO HERNÁNDEZ, MÍSTER DEL CASTELLON. LÍDER DE LA HYPERMOTION.",
+      "medio": "Jijantes / Gerard Romero (YouTube)",
+      "enlace": "https://www.youtube.com/watch?v=jIuzBSrgiG8",
+      "fecha": "2026-12-26T11:00:23+00:00",
+      "competicion": "general",
       "deporte": "futbol",
-      "tipo_contenido": "noticia"
+      "tipo_contenido": "video",
+      "imagen": "https://i3.ytimg.com/vi/jIuzBSrgiG8/hqdefault.jpg"
     },
     {
       "titulo": "Barça-Real Madrid en el Palau: el primer Clásico de la Liga Endesa cierra 2026",
