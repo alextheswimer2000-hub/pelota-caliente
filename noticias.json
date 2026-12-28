@@ -1,42 +1,43 @@
 {
-  "ultima_actualizacion": "2026-12-28T11:28:44.323370+00:00",
+  "ultima_actualizacion": "2026-12-28T12:15:00.602020+00:00",
   "total_noticias": 100,
-  "total_con_resumen_propio": 80,
-  "pendientes_de_resumen": 20,
-  "pendientes_resumibles_auto": 14,
+  "total_con_resumen_propio": 81,
+  "pendientes_de_resumen": 19,
+  "pendientes_resumibles_auto": 13,
   "diagnostico_resumenes": {
-    "actualizado": "2026-12-28T11:30:25.970478+00:00",
+    "actualizado": "2026-12-28T12:16:40.446037+00:00",
     "total": 100,
-    "con_resumen_propio": 80,
-    "pendientes_total": 20,
-    "pendientes_resumibles": 14,
+    "con_resumen_propio": 81,
+    "pendientes_total": 19,
+    "pendientes_resumibles": 13,
     "no_resumibles_auto": {
+      "pagina_de_datos": 2,
       "directo_en_vivo": 2,
       "enlace_indirecto": 1,
-      "video_o_galeria": 2,
-      "pagina_de_datos": 1
+      "video_o_galeria": 1
     },
     "no_resumibles_total": 6,
-    "cobertura_sobre_resumibles_pct": 85.1,
+    "cobertura_sobre_resumibles_pct": 86.2,
     "ultima_ejecucion": {
-      "fecha": "2026-12-28T11:30:25.962002+00:00",
-      "revisados": 19,
+      "fecha": "2026-12-28T12:16:40.435768+00:00",
+      "revisados": 16,
       "generados": 10,
       "descartes": {
-        "http_fuente": 4
+        "http_fuente": 2,
+        "error_ia": 1
       },
-      "en_espera_omitidos": 1,
+      "en_espera_omitidos": 2,
       "segunda_pasada": {
         "revisados": 0,
         "generados": 0
       },
-      "aplazados_segunda_pasada": 5,
+      "aplazados_segunda_pasada": 3,
       "reintentos_espera": {
         "revisados": 0,
         "generados": 0
       },
-      "imagenes_nuevas": 5,
-      "imagenes_revisadas": 5
+      "imagenes_nuevas": 4,
+      "imagenes_revisadas": 4
     },
     "baloncesto_por_competicion": {
       "nba": {
@@ -46,15 +47,15 @@
         "enlace_indirecto": 0
       },
       "acb": {
-        "total": 21,
+        "total": 22,
         "con_resumen_propio": 19,
-        "con_imagen": 21,
+        "con_imagen": 22,
         "enlace_indirecto": 0
       },
       "euroliga": {
-        "total": 7,
-        "con_resumen_propio": 5,
-        "con_imagen": 7,
+        "total": 8,
+        "con_resumen_propio": 7,
+        "con_imagen": 8,
         "enlace_indirecto": 0
       },
       "baloncesto": {
@@ -66,16 +67,16 @@
     }
   },
   "diagnostico_imagenes": {
-    "actualizado": "2026-12-28T11:30:25.970547+00:00",
+    "actualizado": "2026-12-28T12:16:40.446168+00:00",
     "total": 100,
     "con_imagen": 97,
     "sin_imagen": 3
   },
   "duplicados_descartados": 22,
   "directos_duplicados_descartados": 0,
-  "casi_identicas_descartadas": 46,
+  "casi_identicas_descartadas": 47,
   "sin_fecha_descartadas": 0,
-  "caducadas_48h_descartadas": 456,
+  "caducadas_48h_descartadas": 459,
   "fuentes": [
     {
       "medio": "Marca",
@@ -84,7 +85,7 @@
     },
     {
       "medio": "AS",
-      "noticias": 29,
+      "noticias": 30,
       "estado": "Correcto"
     },
     {
@@ -124,12 +125,12 @@
     },
     {
       "medio": "Champions League · Actualidad internacional",
-      "noticias": 13,
+      "noticias": 14,
       "estado": "Correcto"
     },
     {
       "medio": "Europa League · Actualidad internacional",
-      "noticias": 12,
+      "noticias": 13,
       "estado": "Correcto"
     },
     {
@@ -144,7 +145,7 @@
     },
     {
       "medio": "Serie A · Actualidad internacional",
-      "noticias": 18,
+      "noticias": 17,
       "estado": "Correcto"
     },
     {
@@ -154,7 +155,7 @@
     },
     {
       "medio": "Ligue 1 · Actualidad internacional",
-      "noticias": 23,
+      "noticias": 25,
       "estado": "Correcto"
     },
     {
@@ -164,7 +165,7 @@
     },
     {
       "medio": "MLS · Actualidad internacional",
-      "noticias": 25,
+      "noticias": 26,
       "estado": "Correcto"
     },
     {
@@ -179,7 +180,7 @@
     },
     {
       "medio": "ESPN · Fútbol",
-      "noticias": 6,
+      "noticias": 5,
       "estado": "Correcto"
     },
     {
@@ -204,12 +205,12 @@
     },
     {
       "medio": "ESPN · NBA",
-      "noticias": 4,
+      "noticias": 5,
       "estado": "Correcto"
     },
     {
       "medio": "ACB · Liga Endesa",
-      "noticias": 12,
+      "noticias": 14,
       "estado": "Correcto"
     },
     {
@@ -467,18 +468,6 @@
     }
   ],
   "enlaces_resueltos_google": {
-    "313ee814134023c1": "https://espndeportes.espn.com/basquetbol/nba/video/_/juegoId/401910191",
-    "94a32065a65d1505": "https://espndeportes.espn.com/basquetbol/nba/jugadas/_/juegoId/401910192",
-    "ca784134db112155": "https://www.footboom1.com/es/football/players/vladimir-darida-23826",
-    "2e6745cad1f2658b": "https://www.footboom1.com/es/football/players/brady-krysiewics-89645",
-    "f48258e94c62b040": "https://www.footboom1.com/es/football/players/finn-dean-89695",
-    "1a179205cd44a1a9": "https://www.footboom1.com/es/football/live-zone/anderlecht-sunderland-2027-01-21",
-    "d50b5cc6475b9b37": "https://www.goal.com/es/noticias/oficial-cuatro-clubes-franceses-se-rebelan-contra-bein-sports/blt85c6bb901965f013",
-    "a0faa5f520998828": "https://www.footboom1.com/es/football/team/jose-bonifacio-ec-u20",
-    "02f54a0bceb7ad35": "https://as.com/baloncesto/acb/las-cuentas-del-barca-para-no-quedarse-fuera-de-la-copa-f202612-n/",
-    "30bc31240effdbc9": "https://www.espn.com/nba/recap?gameId=401910189",
-    "064a4166d6ae1bd4": "https://espndeportes.espn.com/basquetbol/nba/jugadas/_/juegoId/401910191",
-    "5e6974de017725e5": "https://www.espn.com/nba/recap?gameId=401910188",
     "e35e5b8f84081a9b": "https://as.com/baloncesto/nba/a-los-que-no-me-draftearon-les-doy-las-gracias-estoy-donde-quiero-f202612-n/",
     "7d3a684c3a805f03": "https://www.mundodeportivo.com/baloncesto/acb/20261226/1004266882/barca-real-madrid-navidad-vera-abierto.html",
     "981b506ff58346aa": "https://m.dongqiudi.com/es/article/100102294",
@@ -666,7 +655,19 @@
     "49d3af2a39041bfd": "https://www.dazn.com/es-ES/news/futbol/quien-europa-si-campeon-copa-rey-ya-esta-clasificado-laliga/1bvs4iz71939d1wuga4im2aqbb",
     "1b685041349aa5d2": "https://www.dazn.com/es-MX/news/f%C3%BAtbol/como-ver-europa-league-usa-espanol-donde-ver-vivo-streaming-canal-tv-estados-unidos/d1i7664b0jy11too6lkt371sr",
     "b286ac6a14414eba": "https://www.dazn.com/es-ES/news/futbol/europa-league-y-conference-league-equipos/xzj0v7zt89b51ad49d7yfjbjx",
-    "c4e6fbc71e4cd2fe": "https://www.beinsports.com/es-us/football/ligue-1/articles/el-sorprendente-caso-del-rennes-la-mejor-ofensiva-pero-la-peor-defensiva-2026-12-23"
+    "c4e6fbc71e4cd2fe": "https://www.beinsports.com/es-us/football/ligue-1/articles/el-sorprendente-caso-del-rennes-la-mejor-ofensiva-pero-la-peor-defensiva-2026-12-23",
+    "5e26f080082a133c": "https://acb.com/es/liga/noticias/calendario-liga-u-la-segunda-fase-desde-el-4-de-enero-146790",
+    "8a24c60701780886": "https://acb.com/es/liga/noticias/casademont-zaragoza-y-caleb-homesley-separan-sus-caminos-146792",
+    "7c4a9612cd924184": "https://www.marca.com/baloncesto/nba/2026/12/28/baba-miller-gigante-espanol-2-11-metros-empieza-ganar-terreno-nba.html",
+    "531a17aaab87d0e3": "https://www.mundodeportivo.com/baloncesto/acb/20261227/1004267304/84-80-obradoiro-frena-dinamica-positiva-ucam-postula-copa.html",
+    "0f2d51ac2f1eba70": "https://www.mundodeportivo.com/baloncesto/acb/20261227/1004267171/imparable-laprovittola-le-regala-derbi-navideno-joventut.html",
+    "4ecc3ff4dab9f9a4": "https://as.com/baloncesto/euroliga/hezonja-y-diallo-ponen-al-mercado-en-alerta-f202612-n/",
+    "e91a025af9b8af39": "https://www.elobservador.com.uy/futbol/sorpresa-el-mercado-pases-nacional-renato-sanches-campeon-europa-portugal-2016-fue-ofrecido-al-tricolor-n6068082",
+    "bc8405cdebc67af9": "https://www.dazn.com/es-ES/news/futbol/psg-hoy-donde-ver-online-cuando-juega-hora-proximo-partido-ligue-1/ouyb9h9rbjxd1di2if1nilkyd",
+    "10b398b1b9ffdd0a": "https://www.dazn.com/es-ES/news/futbol/donde-ver-ligue1-directo-tv-espana-liga-francesa/i3xdu8e9ht371va7fxu318wdp",
+    "cdf4e9d3f3081b73": "https://www.dazn.com/es-ES/news/futbol/ligue-1-lista-campeones-ano-palmares-todos-ganadores-liga-francesa/py383t1ntkcl1edab5x8tebh1",
+    "ea2bcd3fd8a2c343": "https://www.dazn.com/es-ES/news/futbol/que-equipos-premier-league-jugaran-champions-league-europa-league-conference-league-proxima-temporada/1c6vjms985yj61cshe1ywg6brq",
+    "11285598fe898e9b": "https://www.beinsports.com/es-us/football/ligue-1/articles/la-incre%C3%ADble-transformaci%C3%B3n-del-parque-de-los-pr%C3%ADncipes-durante-la-navidad-2026-12-22"
   },
   "intentos_resolucion_google": {
     "bf67a4bcaaba59f6": "2026-12-20T00:02:17.917900+00:00",
@@ -685,14 +686,162 @@
   },
   "noticias": [
     {
+      "titulo": "El palito de Zico contra la administración del Maracaná por el show de Xuxa: \"Fue muy insensible\"",
+      "medio": "Olé",
+      "enlace": "https://www.ole.com.ar/futbol-internacional/america/zico-xuxa-maracana-brasil-recital-polemica-palo_0_8yLG6yBZto.html",
+      "fecha": "2026-12-28T12:04:02+00:00",
+      "competicion": "internacional",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.ole.com.ar/images/2026/12/28/bLCCsZzP5_1200x630__1.jpg",
+      "resumen_propio": "Zico criticó la administración del Maracaná por priorizar un recital de Xuxa sobre un partido benéfico del exjugador, aunque luego pidió disculpas por sus burlas."
+    },
+    {
+      "titulo": "El Real Madrid quiere a Gonzalo Petit para reforzar al Castilla",
+      "medio": "AS",
+      "enlace": "https://as.com/futbol/el-real-madrid-quiere-a-gonzalo-petit-para-reforzar-al-castilla-f202612-n/",
+      "fecha": "2026-12-28T12:02:39+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://img.asmedia.epimg.net/resizer/v2/5A27UHVWRZCWJHN23PYKYIQTCA.jpg?auth=36c7b8a27ccccbe2bef8cae647fb8c80c6232d61753ca58f8372516c0965924b"
+    },
+    {
+      "titulo": "Calendario Liga U: la Segunda Fase, desde el 4 de enero",
+      "medio": "ACB",
+      "enlace": "https://acb.com/es/liga/noticias/calendario-liga-u-la-segunda-fase-desde-el-4-de-enero-146790",
+      "fecha": "2026-12-28T12:00:35+00:00",
+      "competicion": "acb",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "imagen": "https://acbcom-assets-prod.s3.amazonaws.com/mediacenter/860588-135464.jpeg"
+    },
+    {
+      "titulo": "Dos de los tres jugadores que más valor de mercando han perdido en 2026 son del Real Madrid",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/real-madrid/20261228/1004267482/dos-tres-jugadores-valor-mercando-han-perdido-2026-son-real-madrid.html",
+      "fecha": "2026-12-28T12:00:00+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/17/6b24528204362.jpeg",
+      "resumen_propio": "Musiala es el jugador que más valor ha perdido este año (80 millones), seguido de Vinicius y Valverde, ambos del Real Madrid, que han caído 40 millones."
+    },
+    {
+      "titulo": "El Atlético vuelve al trabajo con un auténtico 'parte de guerra'",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/atletico-madrid/20261228/1004267486/atletico-vuelve-trabajo-autentico-parte-guerra.html",
+      "fecha": "2026-12-28T11:54:41+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2026/12/28/6b324cfaa60fe.r_d.1544-1396-0.jpeg",
+      "resumen_propio": "El Atlético de Madrid retoma los entrenamientos tras la navidad con Julián Álvarez recuperado, aunque Simeone debe gestionar la lesión de varios jugadores para el partido del Rayo."
+    },
+    {
       "titulo": "Mercado de fichajes, en directo: rumores, altas y bajas de LaLiga, Premier, Serie A...",
       "medio": "AS",
       "enlace": "https://as.com/futbol/internacional/mercado-de-fichajes-en-directo-rumores-altas-y-bajas-de-laliga-premier-serie-a-f202612-d-28/",
-      "fecha": "2026-12-28T11:15:00+00:00",
+      "fecha": "2026-12-28T11:50:01+00:00",
       "competicion": "laliga",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
       "imagen": "https://vdmedia.as.com/mcv/diarioas/multimedia/20261223/1252610_114819_still.0000001.jpg"
+    },
+    {
+      "titulo": "El Betis negocia un crédito de 400 millones para su estadio",
+      "medio": "AS",
+      "enlace": "https://as.com/futbol/el-betis-negocia-un-credito-de-400-millones-para-su-estadio-f202612-n/",
+      "fecha": "2026-12-28T11:49:20+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://img.asmedia.epimg.net/resizer/v2/RIXQ5SKQTRFNXNMHC4G4AQP3VY.jpg?auth=059419a3dd889dc0d85f33d46f6ae17a04176d26e97791171cdbb93aea4c6a40"
+    },
+    {
+      "titulo": "Reunión de Hamza con el seleccionador de Egipto",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261228/1004267485/reunion-hamza-seleccionador-egipto.html",
+      "fecha": "2026-12-28T11:49:19+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/28/6b3248e9289dc.jpeg"
+    },
+    {
+      "titulo": "Casademont Zaragoza y Caleb Homesley separan sus caminos",
+      "medio": "ACB",
+      "enlace": "https://acb.com/es/liga/noticias/casademont-zaragoza-y-caleb-homesley-separan-sus-caminos-146792",
+      "fecha": "2026-12-28T11:42:52+00:00",
+      "competicion": "acb",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "imagen": "https://acbcom-assets-prod.s3.amazonaws.com/mediacenter/944925-149108.jpeg",
+      "resumen_propio": "Casademont Zaragoza y Caleb Homesley han acordado la rescisión de su contrato a petición del jugador, quien disputó 11 partidos con el club."
+    },
+    {
+      "titulo": "Hay acuerdo: Pitarch, al Racing",
+      "medio": "AS",
+      "enlace": "https://as.com/futbol/hay-acuerdo-pitarch-al-racing-f202612-n/",
+      "fecha": "2026-12-28T11:42:09+00:00",
+      "competicion": "general",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://img.asmedia.epimg.net/resizer/v2/Z2QGK3ZCWJBFXI4P6P4UWPYTLY.JPG?auth=78b403190b196c6edc27add4007d4dbe61f8cbeb808ecb3702c57fb0146be21b"
+    },
+    {
+      "titulo": "Coudet ya manda en el Elche",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/elche-cf/20261228/1004267475/coudet-manda-elche.html",
+      "fecha": "2026-12-28T11:41:41+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/06/17/6a32532f522a3.jpeg",
+      "resumen_propio": "Eduardo Coudet inició su etapa en el Elche este lunes dirigiendo su primer entrenamiento a puerta cerrada, donde animó a los jugadores a trabajar con intensidad. El técnico argentino debutará oficialmente el domingo frente al Málaga, tras haber completado la suspensión de Buonanotte y Redondo."
+    },
+    {
+      "titulo": "Seedorf: \"Cualquiera que no haga nada para cambiar el sistema es racista\"",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/20261228/1004267467/seedorf.html",
+      "fecha": "2026-12-28T11:40:06+00:00",
+      "competicion": "general",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/10/20/6ad6fbb9aee2e.jpeg",
+      "resumen_propio": "El entrenador del Corinthians, Clarence Seedorf, asegura que los medios de comunicación deben hablar del racismo para acabar con el sistema y que quien no haga nada para cambiarlo es racista."
+    },
+    {
+      "titulo": "Courtois: \"No pienso en la retirada, me quedan tres o cuatro años más en el fútbol activo\"",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/real-madrid/20261228/1004267478/courtois-no-pienso-retirada-me-quedan-tres-cuatro-anos-futbol-activo.html",
+      "fecha": "2026-12-28T11:39:34+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/10/6b1aa24a8acb1.jpeg",
+      "resumen_propio": "Thibaut Courtois, en una mesa redonda en Dubai, descartó retirarse y afirmó que le quedan \"tres o cuatro años\" de carrera, con contrato hasta 2028."
+    },
+    {
+      "titulo": "Crnogorcevic estalla tras el fracaso de Suiza, que se queda sin Mundial",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/femenino/20261228/1004267473/crnogorcevic-estalla-fracaso-suiza-queda-mundial-autentico-escandalo.html",
+      "fecha": "2026-12-28T11:30:50+00:00",
+      "competicion": "femenino",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2024/02/14/65cc66fb2c8e3.jpeg",
+      "resumen_propio": "Ana-Maria Crnogorcevic califica de \"auténtico escándalo\" la eliminación de Suiza en la repesca tras fallar un penalti Sydney Schertenleib y critica la actitud de algunas compañeras tras perder el partido de ida. La exjugadora del Barcelona defiende a la capitana Lia Wälti, a la que acusa de ser víctima de un ataque injusto."
+    },
+    {
+      "titulo": "La Real Sociedad, séptima en tiempo efectivo: así le favorece el nuevo ritmo de LaLiga",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/real-sociedad/20261228/1004267464/real-sociedad-septima-efectivo-asi-le-favorece-nuevo-ritmo-laliga.html",
+      "fecha": "2026-12-28T11:13:22+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/13/6b1ee984db184.jpeg"
     },
     {
       "titulo": "El halago de Dibu Martínez a un futbolista brasileño",
@@ -706,7 +855,7 @@
       "resumen_propio": "Dibu Martínez elogió a Joao Pedro tras el hat-trick de este en la victoria del Chelsea sobre el Coventry City. El arquero argentino reconoció al delantero brasileño como un crack y agradeció a los aficionados por el apoyo."
     },
     {
-      "titulo": "Mercado de fichajes de fútbol, en directo hoy | Traspasos, cesiones y rumores",
+      "titulo": "Mercado de fichajes de fútbol, en directo",
       "medio": "Mundo Deportivo",
       "enlace": "https://www.mundodeportivo.com/futbol/fichajes/20261228/1004267129/mercado-fichajes-futbol-directo-hoy-traspasos-cesiones-rumores.html",
       "fecha": "2026-12-28T11:00:12+00:00",
@@ -723,7 +872,8 @@
       "competicion": "femenino",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/28/6b324038b6b5c.png"
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/28/6b324038b6b5c.png",
+      "resumen_propio": "La Federación de Futbol de las Islas Baleares ha incluido a Mariona Caldentey en su paseo de la fama tras una trayectoria que incluye tres Champions, el Mundial de 2023 y el Balón de Oro de 2024. La futbolista, que jugó diez temporadas en el FC Barcelona y una en el Arsenal, calificó el homenaje de \"espectacular\"."
     },
     {
       "titulo": "El Real Madrid se interesa por un jugador del Betis",
@@ -900,16 +1050,6 @@
       "resumen_propio": "El Eibar ha traspasado al extremo Adu Ares al Krasnodar ruso, según anunció la entidad vasca. El jugador, que llegó al club en verano de 2025, continuará su carrera en el club ruso."
     },
     {
-      "titulo": "Nou Mestalla, el kilómetro 0 para otro Valencia",
-      "medio": "AS",
-      "enlace": "https://as.com/futbol/primera/nou-mestalla-el-kilometro-0-para-otro-valencia-f202612-n/",
-      "fecha": "2026-12-28T09:56:30+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://img.asmedia.epimg.net/resizer/v2/S2D5F2H4KZIGJNK2ZUVTIFW2LY.jpg?auth=54844cd52a294e060b1a2dd007cbfa4a7c67a65aee8ffbb0c8fd4927ce7ab84b"
-    },
-    {
       "titulo": "La caída en picado de Garnacho y sus consecuencias: pérdida de valor y Turquía como «salvación»",
       "medio": "Relevo",
       "enlace": "https://www.relevo.com/futbol/premier-league/garnacho-salida-aston-villa-fenerbahce.html",
@@ -917,7 +1057,8 @@
       "competicion": "euroliga",
       "deporte": "baloncesto",
       "tipo_contenido": "noticia",
-      "imagen": "https://www.relevo.com/wp-content/uploads/2026/12/garnacho-situacion-mercado-villa-chelsea.jpg"
+      "imagen": "https://www.relevo.com/wp-content/uploads/2026/12/garnacho-situacion-mercado-villa-chelsea.jpg",
+      "resumen_propio": "El extremo hispanoargentino, cedido por el Chelsea, busca un destino tras no convencer a Unai Emery en el Aston Villa y con el Fenerbahçe como posible solución, según confirmó el técnico."
     },
     {
       "titulo": "Los árbitros sufrieron 181 agresiones en 2026",
@@ -1017,16 +1158,6 @@
       "resumen_propio": "El Atlético de Madrid busca un lateral izquierdo para Grimaldo, con opciones como Cambiaso, Aït-Nouri y Cardona, aunque la Juventus no cede al italiano y Villarreal exige dinero por el español."
     },
     {
-      "titulo": "De la Víbora: “Me ha cambiado la vida”",
-      "medio": "AS",
-      "enlace": "https://as.com/futbol/internacional/de-la-vibora-lo-mejor-para-mi-salud-era-irme-del-madrid-f202612-n/",
-      "fecha": "2026-12-28T09:10:20+00:00",
-      "competicion": "internacional",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://img.asmedia.epimg.net/resizer/v2/UMFQIPKSGJA33DPUI6G4KMWBG4.jpg?auth=7ffb1e2fe094b5dd0d2589821a8ab7769de1d9796db5a72fccce77bb1fb8093a"
-    },
-    {
       "titulo": "El Athletic mejora en la Liga F y sigue igual en la Copa",
       "medio": "Mundo Deportivo",
       "enlace": "https://www.mundodeportivo.com/futbol/athletic-bilbao/20261228/1004267357/athletic-mejora-liga-f-sigue-igual-copa.html",
@@ -1047,16 +1178,6 @@
       "tipo_contenido": "mercado_fichajes",
       "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2026/12/28/6b32229694fe2.r_d.1509-1680-0.jpeg",
       "resumen_propio": "El Atlético de Madrid sigue de cerca a Gustavo Varela, pero la prensa portuguesa apunta a la operación de João Félix de 2019 como un factor de cautela. El club busca un atacante con proyección, pero la inversión de 127,2 millones por el portugués sigue pesando en la memoria."
-    },
-    {
-      "titulo": "El día que cambió la carrera de Raphinha",
-      "medio": "AS",
-      "enlace": "https://as.com/futbol/el-dia-que-cambio-la-carrera-de-raphinha-f202612-n/",
-      "fecha": "2026-12-28T08:46:38+00:00",
-      "competicion": "general",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://img.asmedia.epimg.net/resizer/v2/RGSLU6BS2VH7JB3EUKFCHBKLRA.JPG?auth=c7f3458320de9e9073415943cd44bc0fb35c984764de017d641b9a9744b7183f"
     },
     {
       "titulo": "Gabri Veiga, acierto pleno",
@@ -1102,39 +1223,6 @@
       "imagen": "https://www.relevo.com/wp-content/uploads/2026/12/entrevista-isabella-holmgren-rival-paula-blasi.jpg"
     },
     {
-      "titulo": "El anverso y el reverso del Atlético, de cara a 2027, en diez claves",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/atletico-madrid/20261228/1004267377/anverso-reverso-atletico-cara-2027-diez-claves.html",
-      "fecha": "2026-12-28T08:19:50+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2026/12/28/6b32184c5c6f9.r_d.467-421-0.jpeg",
-      "resumen_propio": "El Atlético de Madrid es más fiable fuera de casa y cuenta con Grimaldo y Baena como goleadores, pero su defensa es frágil y sus delanteros no aportan el nivel esperado."
-    },
-    {
-      "titulo": "Subidón en el valor de mercado del Barça en 2026",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261228/1004267376/barca-revalorizado-161-millones-2026.html",
-      "fecha": "2026-12-28T08:18:31+00:00",
-      "competicion": "fichajes",
-      "deporte": "futbol",
-      "tipo_contenido": "mercado_fichajes",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/28/6b321a2b36091.jpeg",
-      "resumen_propio": "Según Transfermarkt, el valor de la plantilla del Barça ha subido 161,3 millones de euros en 2026, impulsado por el ascenso de Lamine Yamal a la primera posición mundial."
-    },
-    {
-      "titulo": "El privilegio y la responsabilidad de formar parte de la familia Athletic",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/athletic-bilbao/20261228/1004267353/privilegio-responsabilidad-formar-parte-familia-athletic.html",
-      "fecha": "2026-12-28T08:15:00+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2024/06/21/6675f5e734174.r_d.865-726-0.jpeg",
-      "resumen_propio": "Iker Muniain, ex capitán del Athletic, subraya que la responsabilidad de vestir la camiseta exige poner los intereses del club por encima de los personales, tanto en el día a día como en las situaciones de baja."
-    },
-    {
       "titulo": "Baba Miller, el gigante español de 2,11 metros que empieza a ganar terreno en la NBA",
       "medio": "MARCA",
       "enlace": "https://www.marca.com/baloncesto/nba/2026/12/28/baba-miller-gigante-espanol-2-11-metros-empieza-ganar-terreno-nba.html",
@@ -1144,17 +1232,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/27/6b30c54b5f853.jpeg",
       "resumen_propio": "El ala-pívot mallorquín Baba Miller promedia 10 puntos y 7 rebotes en sus últimos cinco partidos y firmó su primer doble-doble en la NBA ante los Memphis Grizzlies."
-    },
-    {
-      "titulo": "El mercado de la UEFA no cierra hasta el 4 de febrero: los requisitos",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/fichajes/20261228/1004267375/mercado-uefa-no-cierra-4-febrero-requisitos.html",
-      "fecha": "2026-12-28T08:13:46+00:00",
-      "competicion": "fichajes",
-      "deporte": "futbol",
-      "tipo_contenido": "mercado_fichajes",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2026/10/02/6ac0192bec9ef.r_d.1560-926-0.jpeg",
-      "resumen_propio": "Los clubes pueden inscribir hasta tres nuevos jugadores en la lista de la UEFA hasta el 4 de febrero de 2027, respetando el límite de 25 y la cuota de ocho formados localmente."
     },
     {
       "titulo": "El secreto del debut más sorprendente de la Premier a los 27 años… tras 19 en el club: “No me acuerdo de la última vez que jugué”",
@@ -1188,49 +1265,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://www.relevo.com/wp-content/uploads/2026/12/trofeo-supercopa-espana-yeda-barcelona-real-madrid.jpg",
       "resumen_propio": "La Supercopa española ha pasado de ser un duelo entre campeones a un torneo de cuatro equipos que se disputa en invierno fuera del país, impulsado por el dinero y el formato de Final Four."
-    },
-    {
-      "titulo": "Los socios ven posible ganar otra Champions femenina",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261228/1004267280/socios-ven-factible-ganar-champions-femenina.html",
-      "fecha": "2026-12-28T08:00:00+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/05/23/6a11f33d1ce55.jpeg",
-      "resumen_propio": "Un 44,6% de los socios del Barça cree que el club conquistará su quinta Champions tras el sorteo que le empareja con el OL Lyonnes, a pesar de la derrota ante el Bayern Múnich."
-    },
-    {
-      "titulo": "Un tercio ve factible ganar los cuatro títulos en juego",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261228/1004267264/tercio-ve-factible-ganar-cuatro-titulos-juego.html",
-      "fecha": "2026-12-28T08:00:00+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/05/13/6a04d3d5b83e8.jpeg",
-      "resumen_propio": "Un 38% de los socios del Barça cree posible repetir la Liga, mientras que un 31,66% considera factible ganar los cuatro títulos en juego."
-    },
-    {
-      "titulo": "Así será el mercado de invierno en las grandes ligas: todas las fechas",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/fichajes/20261228/1004267372/asi-sera-mercado-invierno-grandes-ligas-todas-fechas.html",
-      "fecha": "2026-12-28T07:59:58+00:00",
-      "competicion": "fichajes",
-      "deporte": "futbol",
-      "tipo_contenido": "mercado_fichajes",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/07/09/6a4f2c29d8f42.jpeg",
-      "resumen_propio": "Inglaterra, Francia y Alemania abren su mercado el 1 de enero, mientras que España e Italia lo harán el 2 de enero. LaLiga finaliza la primera ventana el 2 de febrero."
-    },
-    {
-      "titulo": "Xabi Alonso, contundente: \"Tiene que pedir perdón\"",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/premier-league/20261228/1004267364/xabi-alonso-contundente-pedir-perdon.html",
-      "fecha": "2026-12-28T07:48:06+00:00",
-      "competicion": "premier",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/02/6b108dac90039.jpeg"
     },
     {
       "titulo": "Los Knicks ganan su decimosexto derbi de NY seguido",
@@ -1329,28 +1363,6 @@
       "resumen_propio": "Vinicius Jr. disfruta de sus vacaciones en Brasil con amigos y entrenamientos, mientras que Mbappé y Ester Expósito pasan el tiempo en las Maldivas. El Real Madrid retomará los entrenamientos el 30 de diciembre."
     },
     {
-      "titulo": "Atención, Boca: Palmeiras tiene cerrado un refuerzo millonario para la Recopa",
-      "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/boca-juniors/refuerzo-millonario-palmeiras-recopa-sudamericana-boca-2027_0_7v3kN2rh0k.html",
-      "fecha": "2026-12-27T23:57:58+00:00",
-      "competicion": "internacional",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/12/27/0nuUTSHi9_1200x630__1.jpg",
-      "resumen_propio": "Palmeiras cerrará la incorporación del delantero Lucas Barbosa por unos 7 millones de euros, según informa Globo Esporte. Abel Ferreira buscará reforzar su equipo con el brasileño y con otros nombres como Danilo."
-    },
-    {
-      "titulo": "El sorprendente registro de Almada en River que deja atrás su paso por Europa",
-      "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/river-plate/thiagoalmada-river-europa-olympiquedelyon-atleticodemadrid-atlantaunited-botafogo-velez_0_6KjVlpLWpY.html",
-      "fecha": "2026-12-27T23:50:57+00:00",
-      "competicion": "argentina",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/12/27/hJM5Mh_o2_1200x630__1.jpg",
-      "resumen_propio": "Thiago Almada ha marcado seis goles en sus primeros cuatro meses en River Plate, una cifra que supera a la anotada en un año y medio en Europa, según Olé."
-    },
-    {
       "titulo": "Sekulic tras la derrota en el Clásico: \"Nunca voy a permitir que nadie baje los brazos\"",
       "medio": "MARCA",
       "enlace": "https://www.marca.com/baloncesto/acb/2026/12/28/sekulic-derrota-clasico-nunca-permitir-nadie-baje-brazos.html",
@@ -1413,8 +1425,8 @@
       "competicion": "acb",
       "deporte": "baloncesto",
       "tipo_contenido": "noticia",
-      "resumen_propio": "El Real Madrid ha vencido al Barça en el Palau (89-107) y, con un balance de 14-0, se asegura matemáticamente el liderato de la primera vuelta de la Liga Endesa.",
-      "imagen": "https://acbcom-assets-prod.s3.amazonaws.com/mediacenter/940207-145757.jpeg"
+      "imagen": "https://acbcom-assets-prod.s3.amazonaws.com/mediacenter/940207-145757.jpeg",
+      "resumen_propio": "El Real Madrid ha vencido al Barça en el Palau (89-107) y, con un balance de 14-0, se asegura matemáticamente el liderato de la primera vuelta de la Liga Endesa."
     },
     {
       "titulo": "Omer Kutluay",
@@ -1467,8 +1479,8 @@
       "competicion": "acb",
       "deporte": "baloncesto",
       "tipo_contenido": "noticia",
-      "resumen_propio": "Omer Kutluay, de 17 años y 275 días, se convierte en el tercer madridista más joven en disputar un Clásico tras Ismaila Diagne y Luka Doncic.",
-      "imagen": "https://acbcom-assets-prod.s3.amazonaws.com/mediacenter/967129-149092.jpeg"
+      "imagen": "https://acbcom-assets-prod.s3.amazonaws.com/mediacenter/967129-149092.jpeg",
+      "resumen_propio": "Omer Kutluay, de 17 años y 275 días, se convierte en el tercer madridista más joven en disputar un Clásico tras Ismaila Diagne y Luka Doncic."
     },
     {
       "titulo": "El Obradoiro frena la dinámica positiva del UCAM y se postula para la Copa",
@@ -1615,8 +1627,8 @@
     {
       "titulo": "CAF Champions League",
       "medio": "BeSoccer ES",
-      "enlace": "https://es.besoccer.com/Competition/info/liga_campeones_caf/2009/grupo2",
-      "fecha": "2026-12-27T15:20:27+00:00",
+      "enlace": "https://es.besoccer.com/Competition/info/liga_campeones_caf/2008/grupo1",
+      "fecha": "2026-12-27T15:03:09+00:00",
       "competicion": "internacional",
       "deporte": "futbol",
       "tipo_contenido": "noticia"
@@ -1644,15 +1656,15 @@
       "resumen_propio": "El Kosner Baskonia venció al Río Breogán por 102-84 en el Buesa Arena, sellando su clasificación para la Copa del Rey y eliminando a los gallegos de la competición."
     },
     {
-      "titulo": "Laprovittola impulsa al Joventut en el derbi ante el Manresa",
-      "medio": "MARCA",
-      "enlace": "https://www.marca.com/baloncesto/acb/2026/12/27/laprovittola-impulsa-joventut-derbi-manresa.html",
-      "fecha": "2026-12-27T13:12:04+00:00",
-      "competicion": "acb",
+      "titulo": "Hezonja y Diallo ponen al mercado en alerta",
+      "medio": "Diario AS",
+      "enlace": "https://as.com/baloncesto/euroliga/hezonja-y-diallo-ponen-al-mercado-en-alerta-f202612-n/",
+      "fecha": "2026-12-27T12:56:49+00:00",
+      "competicion": "euroliga",
       "deporte": "baloncesto",
       "tipo_contenido": "noticia",
-      "resumen_propio": "El argentino Nico Laprovittola, con 22 puntos y cinco triples, lideró al Asisa Joventut en su victoria por 83-69 sobre el Kids&Us Manresa en el derbi navideño disputado en Badalona.",
-      "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/27/6b310aa319c8d.jpeg"
+      "resumen_propio": "Alpha Diallo y Mario Hezonja, tras fracasar en sus intentos de asentarse en la NBA, vuelven a ser objeto de interés de los grandes equipos de la Euroliga, según revelan los rumores de mercado.",
+      "imagen": "https://img.asmedia.epimg.net/resizer/v2/MXYR45UNSROBPBGQ73M5EOFJMA.jpg?auth=b78694920f4a9d1108bd1c6f788540f8d07631e05f2d7b0130026c008cbb5623&width=1472&height=828&focal=4195%2C1215"
     },
     {
       "titulo": "Benidorm, la rareza del ciclocross: miles de personas en enero",
@@ -1712,11 +1724,12 @@
     {
       "titulo": "El primer balance de la 26/27 de la Ligue 1, en datos",
       "medio": "OneFootball",
-      "enlace": "https://onefootball.com/es/video/el-primer-balance-de-la-2627-de-la-ligue-1-en-datos-44028572",
-      "fecha": "2026-12-26T22:19:46+00:00",
+      "enlace": "https://onefootball.com/es/noticias/el-primer-balance-de-la-2627-de-la-ligue-1-en-datos-44028572",
+      "fecha": "2026-12-26T22:39:40+00:00",
       "competicion": "ligue1",
       "deporte": "futbol",
-      "tipo_contenido": "video",
+      "tipo_contenido": "noticia",
+      "resumen_propio": "La Universidad Católica lidera la Ligue 1 tras vencer a Boca Juniors en la fase de grupos de la Libertadores. Florentino asegura que la relación con el Barça está rota.",
       "imagen": "https://photobooth-api.onefootball.com/api/screenshot/%2Fv2%2Fphotobooth%2Fcms%2Fes%2F44028572%3Fdate=2026-12-28"
     },
     {
@@ -1749,17 +1762,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://www.ellitoral.com/images/2026/12/26/gv5QbUSww_1300x655__1.jpg",
       "resumen_propio": "El Aston Villa ha renovado a Emiliano Buendía hasta 2029, garantizando su continuidad con Unai Emery y cerrando el rumor de su posible traspaso a River Plate."
-    },
-    {
-      "titulo": "Opta apunta a una final Barcelona-Real Madrid en la Champions",
-      "medio": "Flashscore.es",
-      "enlace": "https://www.flashscore.es/noticias/futbol-champions-league-campeon-predicciones-superordenador-opta/AkGs6hkJ/",
-      "fecha": "2026-12-26T11:29:51+00:00",
-      "competicion": "champions",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://livesport-ott-images.ssl.cdn.cra.cz/r1200xfq60/d53a8610-c377-44cb-aae8-3a29a2087d7a.jpeg",
-      "resumen_propio": "El superordenador Opta calcula que el Real Madrid y el Barcelona podrían disputar la final de la Champions League en el Metropolitano, con probabilidades de 16,31 % y 20,15 % respectivamente."
     }
   ]
 }
