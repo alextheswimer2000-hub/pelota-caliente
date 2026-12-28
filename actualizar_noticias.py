@@ -2859,11 +2859,18 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
     # Las apartadas solo por el tope por medio rellenan al
     # final si falta pool de otros medios: sin esto los
     # paneles quedaban cortos cuando un medio dominaba.
-    _pasada(apartadas_medio
-            + [n for n in apartadas_frescas
-               if _sin_calidad_posible(n)]
-            + apartadas_resto + resto_viejo,
-            forzar=True)
+    # Primero se fuerza respetando el tope con TODAS las
+    # candidatas restantes (sin calidad, resto y viejas):
+    # meter antes las apartadas por tope dejaba Mundo
+    # Deportivo en 34/100 en vivo el 2026-12-28 pese a
+    # haber pool de otros medios. Solo si aun asi falta
+    # pool se salta el tope para no dejar la portada corta.
+    _restantes = (apartadas_medio
+                  + [n for n in apartadas_frescas
+                     if _sin_calidad_posible(n)]
+                  + apartadas_resto)
+    _pasada(_restantes, forzar=True, respetar_medio=True)
+    _pasada(_restantes + resto_viejo, forzar=True)
     return [noticia for noticia in noticias
             if id(noticia) in seleccionadas][:limite]
 
