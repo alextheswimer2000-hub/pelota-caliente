@@ -1,11 +1,11 @@
-/* v162: Carrera resto pestañas scroll propio >=700px. v161: Quiz de fútbol nuevo (Fantasy sigue visible). v160: Modo Carrera overview tumbado con scroll propio del feed
+/* v163: Quiz dificultad progresiva + modo escudos. v162: Carrera resto pestañas scroll propio >=700px. v161: Quiz de fútbol nuevo (Fantasy sigue visible). v160: Modo Carrera overview tumbado con scroll propio del feed
    y once fijo (antes el final del feed quedaba recortado). v159: preconnect a hosts de imagen (foto destacada y escudos
    no-cors) en portada/marcadores/calendario. v158: noticias network-first. La app instalada servia noticias.json
    de hace 51 h (stale-while-revalidate pintaba la copia vieja y el
    refresco en segundo plano no se veia hasta la siguiente carga).
    Ahora Ultima hora pide red primero con respaldo en cache si tarda
    o falla; la sesion no se toca (vive fuera de Cache Storage). */
-const CACHE_NAME = "pelota-caliente-v162";
+const CACHE_NAME = "pelota-caliente-v163";
 /* Precache minimo: solo la portada y lo imprescindible para abrirla sin red.
    El resto de paginas se guarda en cache al visitarlas (navegacion network-first),
    para no descargar juegos enteros en la primera visita desde el movil. */
