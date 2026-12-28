@@ -2868,9 +2868,9 @@ def seleccionar_top_noticias(noticias, limite=100, cupo_baloncesto=6,
     _restantes = (apartadas_medio
                   + [n for n in apartadas_frescas
                      if _sin_calidad_posible(n)]
-                  + apartadas_resto + resto_viejo)
+                  + apartadas_resto)
     _pasada(_restantes, forzar=True, respetar_medio=True)
-    _pasada(_restantes, forzar=True)
+    _pasada(_restantes + resto_viejo, forzar=True)
     return [noticia for noticia in noticias
             if id(noticia) in seleccionadas][:limite]
 

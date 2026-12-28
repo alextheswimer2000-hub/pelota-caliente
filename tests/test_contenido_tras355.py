@@ -23,7 +23,7 @@ class ContenidoTras355(unittest.TestCase):
     def test_relleno_final_respeta_tope_si_hay_otros_medios(self):
         noticias = (
             [_n(i, "Mundo Deportivo", f"2026-12-28T03:{59-i:02d}:00+00:00") for i in range(40)]
-            + [_n(i, f"Medio {i % 8}", f"2026-12-25T10:{i % 60:02d}:00+00:00") for i in range(80)])
+            + [_n(i, f"Medio {i % 8}", f"2026-12-26T20:{i % 60:02d}:00+00:00") for i in range(80)])
         sel = self.r["seleccionar_top_noticias"](noticias, limite=100)
         self.assertEqual(len(sel), 100)
         self.assertLessEqual(sum(1 for n in sel if n["medio"] == "Mundo Deportivo"), 25)
