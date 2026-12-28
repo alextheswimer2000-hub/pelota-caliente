@@ -1,11 +1,6 @@
 {
   "resumenes": [
     {
-      "enlace": "https://www.ole.com.ar/river-plate/serrago-tiago-river-tigre-prestamo-volante_0_mfyYoKgHi0.html",
-      "resumen_propio": "El volante Tiago Serrago regresa a River tras su cesión en Tigre, donde marcó uno de los goles en la histórica goleada 4-1. Sin embargo, el entrenador Leonardo Ponzio no lo tiene en cuenta para el equipo y buscará otro destino para su continuidad.",
-      "fuente_texto": "articulo"
-    },
-    {
       "enlace": "https://www.ole.com.ar/futbol-internacional/benfica-echeverri-gol-rio-ave_0_0M42UY66jO.html",
       "resumen_propio": "El mediocampista argentino Claudio Echeverri marcó su cuarto gol de la temporada en la victoria 5-2 del Benfica sobre el Río Ave, mientras que Gianluca Prestianni fue titular y Enzo Barrenechea entró en el segundo tiempo.",
       "fuente_texto": "articulo"
@@ -7499,10 +7494,15 @@
       "enlace": "https://www.relevo.com/futbol/liga-portuguesa/samu-renacer-porto-goles.html",
       "resumen_propio": "Samu Aghehowa suma ocho goles en 15 partidos desde su regreso al FC Porto tras una grave lesión y, según Francesco Farioli, el técnico valora su nuevo juego de espaldas. El delantero, que ya tiene ofertas de clubes ingleses, negocia su renovación hasta 2029.",
       "fuente_texto": "articulo"
+    },
+    {
+      "enlace": "https://www.relevo.com/ciclismo/isabella-holmgren-entrevista-paula-blasi.html",
+      "resumen_propio": "La ciclista canadiense Isabella Holmgren admira a Paula Blasi y asegura que quiere ganarla, aunque no ve en ella una rivalidad especial.",
+      "fuente_texto": "articulo"
     }
   ],
   "progreso_revision": {
-    "ultima_url_revisada": "https://www.relevo.com/futbol/liga-portuguesa/samu-renacer-porto-goles.html",
+    "ultima_url_revisada": "https://palco23.mundodeportivo.com/media/cuatro-equipos-de-la-ligue-1-impugnan-el-acuerdo-con-bein-sports",
     "fallos": {
       "https://as.com/baloncesto/euroliga/martinez-el-dubai-juega-muy-fisico-f202612-n/": {
         "intentos": 1,
@@ -7522,25 +7522,79 @@
         "ultimo": "2026-12-28T17:18:03.401001+00:00",
         "motivo": "sin_texto",
         "via": 5
+      },
+      "https://as.com/futbol/primera/el-dia-que-borja-fernandez-hizo-saltar-por-los-aires-balaidos-f202612-n/": {
+        "intentos": 1,
+        "ultimo": "2026-12-28T17:22:42.758246+00:00",
+        "motivo": "http_fuente",
+        "via": 5,
+        "detalle": "HTTP 403"
+      },
+      "https://as.com/futbol/primera/jan-el-pichichi-de-la-futures-lleva-el-21-de-jarque-y-a-su-hermano-en-las-espinilleras-f202612-n/": {
+        "intentos": 1,
+        "ultimo": "2026-12-28T17:22:43.151377+00:00",
+        "motivo": "http_fuente",
+        "via": 5,
+        "detalle": "HTTP 403"
+      },
+      "https://es.besoccer.com/Competition/info/liga_campeones_caf/2009/grupo2": {
+        "intentos": 1,
+        "ultimo": "2026-12-28T17:22:59.203780+00:00",
+        "motivo": "http_fuente",
+        "via": 5,
+        "detalle": "HTTP 403"
+      },
+      "https://www.mundodeportivo.com/futbol/fc-barcelona/20261228/1004267529/barca-mejor-club-femenino-mundo.html": {
+        "intentos": 1,
+        "ultimo": "2026-12-28T17:23:04.835243+00:00",
+        "motivo": "validacion",
+        "via": 5
+      },
+      "https://www.mundodeportivo.com/futbol/fc-barcelona/20261228/1004267521/lamine-mejor-jugador-liga-2025-26.html": {
+        "intentos": 1,
+        "ultimo": "2026-12-28T17:23:07.169703+00:00",
+        "motivo": "validacion",
+        "via": 5
+      },
+      "https://www.mundodeportivo.com/futbol/fc-barcelona/20261228/1004267544/hansi-flick-repite-mejor-entrenador-liga-2025-26.html": {
+        "intentos": 1,
+        "ultimo": "2026-12-28T17:23:08.928162+00:00",
+        "motivo": "validacion",
+        "via": 5
+      },
+      "https://www.mundodeportivo.com/futbol/real-sociedad/20261228/1004267598/cerca-3-000-aficionados-llenan-gradas-arropar-real-sociedad-vuelta-trabajo.html": {
+        "intentos": 1,
+        "ultimo": "2026-12-28T17:23:11.097862+00:00",
+        "motivo": "validacion",
+        "via": 5
+      },
+      "https://palco23.mundodeportivo.com/media/cuatro-equipos-de-la-ligue-1-impugnan-el-acuerdo-con-bein-sports": {
+        "intentos": 1,
+        "ultimo": "2026-12-28T17:23:13.212373+00:00",
+        "motivo": "validacion",
+        "via": 5
       }
     },
     "ultima_ejecucion": {
-      "fecha": "2026-12-28T17:20:29.868952+00:00",
-      "revisados": 16,
-      "generados": 10,
-      "descartes": {},
+      "fecha": "2026-12-28T17:23:13.956219+00:00",
+      "revisados": 14,
+      "generados": 1,
+      "descartes": {
+        "http_fuente": 3,
+        "copia_literal": 5
+      },
       "en_espera_omitidos": 3,
       "segunda_pasada": {
-        "revisados": 0,
+        "revisados": 5,
         "generados": 0
       },
-      "aplazados_segunda_pasada": 6,
+      "aplazados_segunda_pasada": 0,
       "reintentos_espera": {
         "revisados": 0,
         "generados": 0
       },
-      "imagenes_nuevas": 4,
-      "imagenes_revisadas": 3
+      "imagenes_nuevas": 1,
+      "imagenes_revisadas": 1
     },
     "fallos_imagen": {
       "https://espndeportes.espn.com/basquetbol/nba/duelo/_/juegoId/401910195": {
