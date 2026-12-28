@@ -15,7 +15,7 @@ assert.ok(fix.includes("grid-template-columns:29px minmax(0,1fr)"), "Se adapta a
 const startHtml = html.indexOf('<div class="home-shortcuts"');
 const endHtml = html.indexOf("</div>", startHtml);
 const shortcuts = startHtml >= 0 && endHtml >= 0 ? html.slice(startHtml, endHtml) : "";
-assert.strictEqual((shortcuts.match(/<a /g) || []).length, 8, "Conserva los ocho accesos rápidos");
+assert.strictEqual((shortcuts.match(/<a /g) || []).length, 9, "Conserva los nueve accesos rápidos (con Quiz)");
 const cacheVersion = Number((sw.match(/CACHE_NAME = "pelota-caliente-v(\d+)"/) || [])[1]);
 assert.ok(cacheVersion >= 116, "La PWA renueva caché");
 console.log("portada-mobile-shortcuts.test.js OK");

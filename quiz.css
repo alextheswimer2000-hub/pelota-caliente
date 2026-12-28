@@ -1,0 +1,10 @@
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(900px 500px at 50% -10%,#3a1020,#101116 60%);color:#fff;min-height:100svh}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;max-width:760px;margin:auto}.brand{font-weight:1000;letter-spacing:1px}.brand b{color:#ff4d4d}.back{color:#ffd166;font-weight:900;text-decoration:none}
+main{max-width:760px;margin:auto;padding:8px 16px 110px}.hero{text-align:center;padding:18px 8px}.eyebrow{color:#19e3b1;font-weight:1000;letter-spacing:2px;font-size:12px}h1{font-size:clamp(34px,9vw,56px);margin:8px 0;line-height:1}.hero p{color:#cfd3dc}
+.card{background:linear-gradient(160deg,#1d1f2a,#14151d);border:1px solid #343746;border-radius:24px;padding:20px;box-shadow:0 18px 50px #0008}
+.hud{display:flex;justify-content:space-between;gap:8px;font-weight:1000;margin-bottom:12px}.hud span{background:#ffffff14;border-radius:999px;padding:7px 11px;font-size:13px}
+.bar{height:10px;background:#ffffff1c;border-radius:99px;overflow:hidden;margin:10px 0 18px}.bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#19e3b1,#ffd166,#ff4d4d);transition:width .25s linear}
+#pregunta{font-size:clamp(22px,6vw,32px);line-height:1.2;margin:6px 0 18px}.opts{display:grid;gap:11px}.opt{appearance:none;border:2px solid #3a3e52;background:#222433;color:#fff;border-radius:16px;padding:16px;text-align:left;font-size:17px;font-weight:800;cursor:pointer;min-height:58px}.opt:active{transform:scale(.99)}.opt.ok{background:#0d5c3f;border-color:#19e3b1}.opt.bad{background:#6d1420;border-color:#ff4d4d}.opt:disabled{opacity:.92}
+#feedback{min-height:28px;font-weight:900;margin:14px 2px}.action{width:100%;border:0;border-radius:16px;padding:16px;font-size:17px;font-weight:1000;background:linear-gradient(100deg,#ff4d4d,#ffb43f);color:#1a0d05;cursor:pointer}
+.result{text-align:center}.result .score{font-size:64px;font-weight:1000;color:#ffd166}.muted{color:#aeb4c2}footer{text-align:center;color:#8b91a1;padding:20px}
+@media(max-width:520px){.card{padding:16px}.hud{font-size:12px}}

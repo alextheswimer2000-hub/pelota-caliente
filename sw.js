@@ -1,11 +1,11 @@
-/* v160: Modo Carrera overview tumbado con scroll propio del feed
+/* v161: Quiz de fútbol nuevo (Fantasy sigue visible). v160: Modo Carrera overview tumbado con scroll propio del feed
    y once fijo (antes el final del feed quedaba recortado). v159: preconnect a hosts de imagen (foto destacada y escudos
    no-cors) en portada/marcadores/calendario. v158: noticias network-first. La app instalada servia noticias.json
    de hace 51 h (stale-while-revalidate pintaba la copia vieja y el
    refresco en segundo plano no se veia hasta la siguiente carga).
    Ahora Ultima hora pide red primero con respaldo en cache si tarda
    o falla; la sesion no se toca (vive fuera de Cache Storage). */
-const CACHE_NAME = "pelota-caliente-v160";
+const CACHE_NAME = "pelota-caliente-v161";
 /* Precache minimo: solo la portada y lo imprescindible para abrirla sin red.
    El resto de paginas se guarda en cache al visitarlas (navegacion network-first),
    para no descargar juegos enteros en la primera visita desde el movil. */
@@ -342,6 +342,7 @@ const PROTECTED_PATHS = new Set([
     "./modo-carrera-arranque.js",
     "./portada.css", "./portada.js", "./basket-arena.css",
     "./basket-arena.js", "./fantasy.css", "./fantasy.js",
+    "./quiz.html", "./quiz.css", "./quiz.js",
     "./equipo.css", "./equipo.js",
     "./jugador.css", "./jugador.js",
     /* Recompensas: fuera del precache (necesita Supabase), pero
