@@ -795,3 +795,23 @@ body.career-game-active #workspaceContent[data-tab="overview"] .pc-lineup-head .
   grid-area:streak;display:block!important;border-left:4px solid #ff3548;
  }
 }
+
+/* SM27-PC tras357: el overview tumbado/ordenador (min-width:700px)
+   tenia overflow:visible desde tras332 dentro del workspace fijo
+   (position:fixed, overflow:hidden, fila minmax(0,1fr)): el feed
+   de 13 filas supera el alto visible y su final (directiva, avisos,
+   plantilla, racha, premios) quedaba recortado sin forma de llegar,
+   y el once sticky no se fijaba porque no habia contenedor de
+   scroll. Feed con scroll propio y once fijo a la derecha, como la
+   disposicion de referencia, con colores Pelota Caliente. */
+@media(min-width:700px){
+ body.career-game-active #workspaceContent[data-tab="overview"]{
+  height:100%!important;max-height:100%!important;min-height:0!important;
+  overflow-y:auto!important;overflow-x:hidden!important;
+  overscroll-behavior:contain;scrollbar-width:thin;padding-right:4px;
+  align-content:start;
+ }
+ body.career-game-active #workspaceContent[data-tab="overview"]>.pc-lineup-pitch-panel{
+  top:0;max-height:calc(100dvh - 76px);
+ }
+}
