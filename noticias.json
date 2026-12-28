@@ -1,40 +1,43 @@
 {
-  "ultima_actualizacion": "2026-12-28T18:08:23.126599+00:00",
+  "ultima_actualizacion": "2026-12-28T18:55:52.773788+00:00",
   "total_noticias": 100,
-  "total_con_resumen_propio": 74,
-  "pendientes_de_resumen": 26,
-  "pendientes_resumibles_auto": 17,
+  "total_con_resumen_propio": 78,
+  "pendientes_de_resumen": 22,
+  "pendientes_resumibles_auto": 13,
   "diagnostico_resumenes": {
-    "actualizado": "2026-12-28T18:08:48.581977+00:00",
+    "actualizado": "2026-12-28T18:56:44.622148+00:00",
     "total": 100,
-    "con_resumen_propio": 74,
-    "pendientes_total": 26,
-    "pendientes_resumibles": 17,
+    "con_resumen_propio": 78,
+    "pendientes_total": 22,
+    "pendientes_resumibles": 13,
     "no_resumibles_auto": {
-      "directo_en_vivo": 2,
-      "enlace_indirecto": 4,
+      "directo_en_vivo": 3,
+      "enlace_indirecto": 3,
       "video_o_galeria": 2,
       "pagina_de_datos": 1
     },
     "no_resumibles_total": 9,
-    "cobertura_sobre_resumibles_pct": 81.3,
+    "cobertura_sobre_resumibles_pct": 85.7,
     "ultima_ejecucion": {
-      "fecha": "2026-12-28T18:08:48.570529+00:00",
-      "revisados": 12,
+      "fecha": "2026-12-28T18:56:44.612918+00:00",
+      "revisados": 16,
       "generados": 10,
-      "descartes": {},
-      "en_espera_omitidos": 8,
+      "descartes": {
+        "sin_texto": 2,
+        "error_ia": 1
+      },
+      "en_espera_omitidos": 0,
       "segunda_pasada": {
         "revisados": 0,
         "generados": 0
       },
-      "aplazados_segunda_pasada": 2,
+      "aplazados_segunda_pasada": 3,
       "reintentos_espera": {
         "revisados": 0,
         "generados": 0
       },
-      "imagenes_nuevas": 1,
-      "imagenes_revisadas": 0
+      "imagenes_nuevas": 0,
+      "imagenes_revisadas": 1
     },
     "baloncesto_por_competicion": {
       "nba": {
@@ -44,9 +47,9 @@
         "enlace_indirecto": 0
       },
       "acb": {
-        "total": 20,
-        "con_resumen_propio": 18,
-        "con_imagen": 20,
+        "total": 19,
+        "con_resumen_propio": 17,
+        "con_imagen": 19,
         "enlace_indirecto": 0
       },
       "euroliga": {
@@ -64,16 +67,16 @@
     }
   },
   "diagnostico_imagenes": {
-    "actualizado": "2026-12-28T18:08:48.582073+00:00",
+    "actualizado": "2026-12-28T18:56:44.622232+00:00",
     "total": 100,
-    "con_imagen": 94,
-    "sin_imagen": 6
+    "con_imagen": 95,
+    "sin_imagen": 5
   },
-  "duplicados_descartados": 22,
+  "duplicados_descartados": 23,
   "directos_duplicados_descartados": 0,
-  "casi_identicas_descartadas": 40,
+  "casi_identicas_descartadas": 41,
   "sin_fecha_descartadas": 0,
-  "caducadas_48h_descartadas": 455,
+  "caducadas_48h_descartadas": 451,
   "fuentes": [
     {
       "medio": "Marca",
@@ -127,7 +130,7 @@
     },
     {
       "medio": "Europa League · Actualidad internacional",
-      "noticias": 13,
+      "noticias": 14,
       "estado": "Correcto"
     },
     {
@@ -162,7 +165,7 @@
     },
     {
       "medio": "MLS · Actualidad internacional",
-      "noticias": 29,
+      "noticias": 28,
       "estado": "Correcto"
     },
     {
@@ -177,7 +180,7 @@
     },
     {
       "medio": "ESPN · Fútbol",
-      "noticias": 8,
+      "noticias": 9,
       "estado": "Correcto"
     },
     {
@@ -207,7 +210,7 @@
     },
     {
       "medio": "ACB · Liga Endesa",
-      "noticias": 18,
+      "noticias": 17,
       "estado": "Correcto"
     },
     {
@@ -277,8 +280,8 @@
     },
     {
       "medio": "Fabrizio Romano (YouTube)",
-      "noticias": 0,
-      "estado": "Sin titulares en español (fuente en inglés)"
+      "noticias": 1,
+      "estado": "Correcto"
     },
     {
       "medio": "Jijantes / Gerard Romero (YouTube)",
@@ -465,18 +468,6 @@
     }
   ],
   "enlaces_resueltos_google": {
-    "e7f44ff064a85ede": "https://www.mundodeportivo.com/baloncesto/acb/20261227/1004267278/96-85-morabanc-vuelve-ganar-nueve-derrotas-seguidas.html",
-    "18c035748f1730a4": "https://www.mundodeportivo.com/baloncesto/euroliga/20261227/1004266909/clasico-despedir-2026-palau.html",
-    "ba949ce867b5ca75": "https://m.dongqiudi.com/es/fixtures/2026-12-27",
-    "99ea345363e2995c": "https://www.footboom1.com/es/football/leagues/south-korea/k3-k4-league-cup",
-    "048d96a4ce6e016e": "https://www.beinsports.com/es-us/football/ligue-1/articles/las-cinco-grandes-decepciones-de-la-ligue-1-antes-del-par%C3%B3n-invernal-2026-12-24",
-    "c72ebd662264935b": "https://es.besoccer.com/Competition/info/liga_campeones_caf/2009/grupo2",
-    "657a5453fa264782": "https://www.dazn.com/es-ES/news/futbol/donde-ver-la-champions-league-en-directo-tv-en-espana-de-la-liga-de-campeones-de-la-uefa/1dny5iaeuipue14afavgw4ojci",
-    "01eaaae295da29d0": "https://www.dazn.com/es-ES/news/futbol/donde-ver-la-bundesliga-en-directo-tv-en-espana-de-la-liga-alemana/rngvi269h2yr13y2vfpzvn3xl",
-    "05904920ff28edee": "https://www.mundodeportivo.com/baloncesto/nba/20261228/1004267369/knicks-ganan-decimosexto-derbi-ny-seguido.html",
-    "ecedb09db520ca06": "https://www.mundodeportivo.com/baloncesto/nba/20261228/1004267365/reaves-doncic-sixers-lebron-rodilla-curry-da-susto.html",
-    "58361ebeeb1e28aa": "https://as.com/baloncesto/nba/desgracias-y-sustos-en-la-bahia-f202612-n/",
-    "13d801fc0d751dad": "https://www.mundodeportivo.com/baloncesto/nba/20261228/1004267352/mark-daigneault-entrenador-aday-mara-desayunando-me-dijo-tirar-triple-manana-tomo-tres-tendre-ponerle-poco-freno.html",
     "9df586594b6f56f7": "https://www.marca.com/baloncesto/acb/2026/12/27/laguna-cierra-grande-2026-pasando-encima-bilbao.html",
     "c5011e732ff736d6": "https://www.mundodeportivo.com/baloncesto/acb/20261227/1004267142/kierstan-bell-despide-spar-girona-mes-medio-llegada.html",
     "07a3430e367fefe1": "https://onefootball.com/es/noticias/el-primer-balance-de-la-2627-de-la-ligue-1-en-datos-44028572",
@@ -664,7 +655,19 @@
     "57604cbf85418aa1": "https://as.com/futbol/luis-enrique-no-me-importaria-enfrentarme-al-madrid-al-barca-no-lo-quiero-ni-en-pintura-f202612-n/",
     "f7cadcf4819585fa": "https://www.dazn.com/es-ES/news/futbol/donde-ver-la-serie-a-en-directo-tv-en-espana-de-la-liga-italiana/1848wuif9vf8a1rauvb7tuqpvk",
     "58ef6edec8ea31da": "https://www.dazn.com/es-ES/news/futbol/cuando-fue-la-ultima-vez-que-manchester-city-gano-champions-league/pygmeta7fo3b1gcdndf4w2ik8",
-    "64270b0bec7146e9": "https://fcbayern.com/es/noticias/2026/12/konrad-laimer-elegido-de-nuevo-como-futbolista-del-ano-en-austria"
+    "64270b0bec7146e9": "https://fcbayern.com/es/noticias/2026/12/konrad-laimer-elegido-de-nuevo-como-futbolista-del-ano-en-austria",
+    "744799debbc3efdc": "https://www.mundodeportivo.com/baloncesto/nba/20261228/1004267339/nikola-topic-grave-lesion-cancer-emergente-estrella-nba-nunca-dude-mi.html",
+    "f14a1558868bd96f": "https://www.marca.com/baloncesto/nba/2026/12/28/reaves-doncic-sixers-lebron-rodilla-curry-da-susto.html",
+    "7ffe8288cd46a112": "https://as.com/baloncesto/nba/la-noche-del-flu-game-de-austin-reaves-f202612-n/",
+    "6d491235633b458f": "https://www.marca.com/baloncesto/nba/2026/12/28/victoria-merito-thunder-shai-mara-brillando.html",
+    "9503f3a5f413ea0a": "https://acb.com/es/liga/noticias/el-real-madrid-arrolla-al-barca-en-el-palau-en-una-noche-historica-146785",
+    "418768dd27d76fbb": "https://as.com/baloncesto/acb/kendrick-perry-hace-sonar-al-unicaja-con-la-copa-f202612-n/",
+    "3bce828de073fa5b": "https://www.footboom1.com/es/football/live-zone/somaiya-bank-baroda-2026-12-30",
+    "aefe0f6a0f80221f": "https://m.dongqiudi.com/es/article/100109471",
+    "4dc3923c55a1a126": "https://sports.yahoo.com/soccer/articles/italy-legend-leonardo-bonucci-close-170900328.html",
+    "fb7fee95469548d7": "https://m.dongqiudi.com/es/news/500839",
+    "3b0bd5565d0d7628": "https://m.dongqiudi.com/es/news/504166",
+    "479ff593a6b8aa52": "https://www.dazn.com/es-ES/news/futbol/champions-league-equipos-clasificados-nuevo-formato-emparejamientos-playoff-liga-de-campeones/1evtdr2mo5y3z1ldgnoczkutfk"
   },
   "intentos_resolucion_google": {
     "bf67a4bcaaba59f6": "2026-12-20T00:02:17.917900+00:00",
@@ -683,6 +686,149 @@
   },
   "noticias": [
     {
+      "titulo": "Mercado de fichajes, en directo: rumores, altas y bajas de LaLiga, Premier, Serie A...",
+      "medio": "AS",
+      "enlace": "https://as.com/futbol/internacional/mercado-de-fichajes-en-directo-rumores-altas-y-bajas-de-laliga-premier-serie-a-f202612-d-28/",
+      "fecha": "2026-12-28T18:48:46+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://vdmedia.as.com/mcv/diarioas/multimedia/20261223/1252610_114819_still.0000001.jpg"
+    },
+    {
+      "titulo": "LALIGA FC FUTURES en DIRECTO: FC Barcelona - Paris Saint-Germain (Cuartos de Final)",
+      "medio": "SPORT",
+      "enlace": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOb2N6UFVySGJLeHRIbHBjemtTMzZhdHF0UkR1QXc4ZTNhV1FOUHhlVVE3RkdKVi1YVjhiT2tjbjVMdDhzNzFhaXNhR1htX1BUaGljc3A0cEUtZ3lOWVBvQ2QxYTBYNnFzeDlTVGttRzN6Z0k3X2RzYVV0S3U2LXZrcTVYQVA4QkZ3X1ZDWnhZeG52dEVSMHfSAZYBQVVfeXFMT3k5alFuenhVQ0FJVk9zWVB5TmFmVnZaX01EakRkOEJBUGQwUW44TVBwQjFLU0tJYXA2UnJSVVhPVEZvb3BuSUFvTkNwYTcyZVJVVVlVVzFQenFDUGNRWnhjclFoUTVwS2d4TWxtYnl4dFR2eDhOM1lVVTVSZEU0QmhZMzZ6VGxGd3NMbVpiZnY3VUJfMHB3?oc=5",
+      "fecha": "2026-12-28T18:46:54+00:00",
+      "competicion": "general",
+      "deporte": "futbol",
+      "tipo_contenido": "enlace_indirecto"
+    },
+    {
+      "titulo": "Lamine Yamal reina en Dubai y eclipsa a Mbappé y Cristiano",
+      "medio": "SPORT",
+      "enlace": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNN09SQkV3NnJtS0dvbmtRZXppYkVRb284TFRxZC01WGFkZWd2bEhmV3k5ZzdrZ2o1cmNtTGV5RlUyT20yNnZieTNtQzhZOWh4dS1RY0dmbGtId2MzS09pdWNWYUFZMndBWkVnREhxdktPZXVFT0Y5alNKeS1UNExFZjNRcmh0Nndv0gGIAUFVX3lxTE1UdldxLXN0TDFwRExEM0RSeUdGRGRPci02RUQ0cVFvRTRaYW83dEg5YVZRRzg5cGcta0x3NzlzMDcyWF84aUp5V1dVcHZibWh3ejVGUkY1OVkxd19BWkttcHJqLVNMQ3cyVTFLMEh4OVRYWWIwQXhBa1V0TjF2Z3FrNHIxNjlERmM?oc=5",
+      "fecha": "2026-12-28T18:46:45+00:00",
+      "competicion": "general",
+      "deporte": "futbol",
+      "tipo_contenido": "enlace_indirecto"
+    },
+    {
+      "titulo": "Globe Soccer Awards, en directo: gala y premiados en vivo",
+      "medio": "AS",
+      "enlace": "https://as.com/futbol/globe-soccer-awards-en-directo-gala-y-premiados-en-vivo-f202612-d/",
+      "fecha": "2026-12-28T18:35:13+00:00",
+      "competicion": "general",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://img.asmedia.epimg.net/resizer/v2/MZIHZZOEABD5HN3Z6S546RLMKA.jpg?auth=76ce95c9614724544053fe335c71a2a3895b4d3fa18bd12ae6db4d79a1fe0b77"
+    },
+    {
+      "titulo": "Tras el descenso, Botafogo sumó a un finalista de Libertadores con Estudiantes para volver a Primera",
+      "medio": "Olé",
+      "enlace": "https://www.ole.com.ar/futbol-internacional/america/botafogo-estudiantes-gaston-benedetti-refuerzo-brasileirao-descenso_0_KKRmV7sSed.html",
+      "fecha": "2026-12-28T18:35:12+00:00",
+      "competicion": "internacional",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.ole.com.ar/images/2026/12/28/bz_1KTL87_1200x630__1.jpg"
+    },
+    {
+      "titulo": "Globe Soccer Awards 2026: ganadores y premios de la gala de fútbol en Dubai",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261228/1004267281/globe-soccer-awards-2026-directo-sigue-gala-futbol-dubai.html",
+      "fecha": "2026-12-28T18:29:32+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/28/6b3289a788d8b.jpeg",
+      "resumen_propio": "Lamine Yamal y Pau Cubarsí, junto al Barça femenino, han cosechado múltiples galardones en la gala de los Globe Soccer celebrada en Dubái."
+    },
+    {
+      "titulo": "Somaiya vs Bank Baroda: en directo",
+      "medio": "Footboom",
+      "enlace": "https://www.footboom1.com/es/football/live-zone/somaiya-bank-baroda-2026-12-30",
+      "fecha": "2026-12-28T18:27:14+00:00",
+      "competicion": "europa-league",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia"
+    },
+    {
+      "titulo": "Independiente se metió en la pelea por Marchesin: qué dijeron en Estudiantes",
+      "medio": "Olé",
+      "enlace": "https://www.ole.com.ar/independiente/independiente-agustinmarchesin-estudiantes-boca_0_LwYtmgayeP.html",
+      "fecha": "2026-12-28T18:25:53+00:00",
+      "competicion": "argentina",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.ole.com.ar/images/2026/12/28/qQVy619Qi_1200x630__1.jpg",
+      "resumen_propio": "El director deportivo de Independiente, Damián Albil, reconoció que buscan reforzar la posición de arquero con experiencia, aunque el Pincha tiene la negociación avanzada con Agustín Marchesin."
+    },
+    {
+      "titulo": "Haaland y Donnarumma, candidatos al banquillo en el maratón del City",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/premier-league/20261228/1004267630/city-haaland.html",
+      "fecha": "2026-12-28T18:20:43+00:00",
+      "competicion": "premier",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/28/6b32a8298b9a9.jpeg",
+      "resumen_propio": "El entrenador del City, Enzo Maresca, ha admitido que debe descansar a jugadores como Haaland y Donnarumma debido a la carga de partidos, y ha avisado de que el Everton, en mala racha, será un rival complicado."
+    },
+    {
+      "titulo": "Los penaltis acaban con el sueño del Atlético de revalidar título",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/20261228/1004267639/penaltis-acaban-sueno-atletico-revalidar-titulo-laliga-fc-futures.html",
+      "fecha": "2026-12-28T18:17:40+00:00",
+      "competicion": "general",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/28/6b32a75a95a5a.jpeg",
+      "resumen_propio": "El Atlético de Madrid cayó en cuartos de final de LaLiga FC Futures tras perder la tanda de penaltis ante la Juventus, mientras que el Real Madrid superó al Villarreal para clasificarse a semifinales."
+    },
+    {
+      "titulo": "Mbappé, trofeo a mejor jugador del año en los Globe Soccer",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/real-madrid/20261228/1004267640/mbappe-trofeo-mejor-jugador-ano-globe-soccer.html",
+      "fecha": "2026-12-28T18:15:29+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/28/6b32a67a32f06.jpeg",
+      "resumen_propio": "Mbappé se ha adjudicado el Globe Soccer al mejor jugador de 2026 tras haber marcado 58 goles y 13 asistencias en la temporada 2025/2026, según recoge el medio. El galardonado ha asegurado que, al ser el Real Madrid, su objetivo es ganar la Champions."
+    },
+    {
+      "titulo": "28 December 2026",
+      "medio": "Fabrizio Romano (YouTube)",
+      "enlace": "https://www.youtube.com/shorts/-aEETpUA2KU",
+      "fecha": "2026-12-28T18:12:43+00:00",
+      "competicion": "fichajes",
+      "deporte": "futbol",
+      "tipo_contenido": "mercado_fichajes",
+      "imagen": "https://i2.ytimg.com/vi/-aEETpUA2KU/hqdefault.jpg"
+    },
+    {
+      "titulo": "Faravelli sobre su vuelta a Newell's: \"Es el desafío más importante de mi carrera\"",
+      "medio": "Olé",
+      "enlace": "https://www.ole.com.ar/newells-old-boys/lorenzo-faravelli-vuelta-newells-conferencia-prensa-berizzo_0_dyDqmy1sgV.html",
+      "fecha": "2026-12-28T18:04:45+00:00",
+      "competicion": "argentina",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.ole.com.ar/images/2026/12/28/D1JYoCLKM_1200x630__1.jpg",
+      "resumen_propio": "Lorenzo Faravelli, primer refuerzo de la era Berizzo en Newell's, aseguró que su vuelta a la Lepra es el \"desafío más importante de su carrera\" por mezclar lo profesional con lo sentimental."
+    },
+    {
+      "titulo": "Lamine recalcó \"el orgullo de jugar en el Barça\" y anunció su inminente reto",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261228/1004267637/lamine-recalco-orgullo-jugar-barca-anuncio-inminente-reto.html",
+      "fecha": "2026-12-28T18:02:45+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/28/6b32a2bedec0b.jpeg"
+    },
+    {
       "titulo": "El ambicioso mensaje de Ascacibar a los hinchas de Boca para el 2027",
       "medio": "Olé",
       "enlace": "https://www.ole.com.ar/boca-juniors/boca-mensaje-reflexion-ano-santiago-ruso-ascacibar-tricampeonato-goles_0_rqCpV4pwXA.html",
@@ -694,16 +840,6 @@
       "resumen_propio": "El volante central de Boca, Santiago Ascacibar, agradeció en redes sociales el tricampeonato logrado en 2026 y destacó los goles decisivos que marcó en la Copa Sudamericana y Copa Argentina."
     },
     {
-      "titulo": "Globe Soccer Awards, en directo: gala y premiados en vivo",
-      "medio": "AS",
-      "enlace": "https://as.com/futbol/globe-soccer-awards-en-directo-gala-y-premiados-en-vivo-f202612-d/",
-      "fecha": "2026-12-28T18:00:21+00:00",
-      "competicion": "general",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://img.asmedia.epimg.net/resizer/v2/MZIHZZOEABD5HN3Z6S546RLMKA.jpg?auth=76ce95c9614724544053fe335c71a2a3895b4d3fa18bd12ae6db4d79a1fe0b77"
-    },
-    {
       "titulo": "Central Córdoba metió un refuerzo campeón de la Sudamericana",
       "medio": "Olé",
       "enlace": "https://www.ole.com.ar/central-cordoba-santiago-del-estero/central-cordoba-metio-refuerzo-campeon-sudamericana-ramiro-carrera-nuevo-jugador-ferroviario_0_2l6oSo9wJ6.html",
@@ -713,24 +849,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://www.ole.com.ar/images/2026/12/28/RxxEnMcR-_1200x630__1.jpg",
       "resumen_propio": "Central Córdoba oficializó la contratación del mediocampista Ramiro Carrera, exlanuseño y campeón de la Sudamericana 2025, hasta diciembre de 2028, tras ganar la pulsa a Atlético Tucumán."
-    },
-    {
-      "titulo": "Miles de aficionados asisten al entrenamiento de la Real en Zubieta",
-      "medio": "SPORT",
-      "enlace": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOYy1URTVXWk1KcEJkSUlfV3RxOVhjaWlIR3V5UnF2eDZBTzBNcTE3amJBczc0LVF3X1FCVlBwTE52bUVvY2wxSlJ1Y1E1QlBDN2FZLU82dW1hdGtlWURfektSRlU3STJxbC02bGotLXVBSDUtM18xRTRFRE5CSU5LLWdmNGUzUHJ6a2VSNW1hMkFnM252UGljUExiMG82LXMtR2ZUb3hSV0ZtX3JKNHYtTUZ3RkTSAbQBQVVfeXFMTV81czZZSWhQaUpxSE5GMXRSV0czdW1aa1AwdEJGbnlwSUxOZlRmM1BsNDJkRVV1YURvdnpaWjNERXhrN25KazVnLUhZQW02UEZqWV9FM2JMaEtxYlp0VTRaV0FLenBIdVkyUUtNQnktampCMktDRW1LT1hEbUdMUlBIcE5WNFRTLXp3YldETWhlSGdHdXRUcXNzZEZJNHctbzhTeVlCOWk5LTlxMjcybFhmam5t?oc=5",
-      "fecha": "2026-12-28T17:58:24+00:00",
-      "competicion": "general",
-      "deporte": "futbol",
-      "tipo_contenido": "enlace_indirecto"
-    },
-    {
-      "titulo": "Messi ya tiene fecha de regreso: cuándo vuelve a entrenar con Inter Miami y su amistoso ante River Plate en el",
-      "medio": "Diario AS",
-      "enlace": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxPZWo5c01GWjA1RU91dGhlMlp3YzgwVVlaRGp0MktJRUs2TDdWeEdqM1FTenhXMUN5WFBVRjU3NVR6SnVTMjFrbHpjZ2tYQlNpbXFyaGVuYjFEX1JmWDNOaEJ2M2Nnc2NmNFhGVW1vaUFEQTRjbjduSDhMT3dVQzFEUW9CdzJSSmg5Vk02UnV6V0JuTDhXc242c19aSURZeFRCV1BxbWJwXzh2dGd5QTJ3ejhsUy11TGRJMm5seTg1MHFleHQ1X0xQVjdYZDBYb0lSVU1lU2VodWJ4U2lVbmRUMmpVVTVXeDlDMkRtRdIBgAJBVV95cUxQdkNvc0FEdGllN0VmZndCR2lrcVl5OEZCTHAzeDNwZkRwZEk3UV9nMDcwNlA0clpRNmZSckdXd3I2ZlVPc2ljTGZzNzV2c2gxNEN2akU3RHNsV25EWUJDZ0VCU25VcjNVSWxwZC1ENzN6SkZhTGFmRjlOVkt1MWs0R1Rjd1gxREhreHlxMDk4cTdPdFo2SFA0MnYxV0xoQmIwVHRwNzN4LTlqTlRpV0xweWcwMjRFek5OUkpzUGVVTlZTYUxUcUtEUURjSmRBOGNEb3Z6VG1oNjBJZ0E2QVdLbmp1Rm9nTDVhLWR1VUNkQVNIUWhCdXFtck00eWNpUmJH?oc=5",
-      "fecha": "2026-12-28T17:58:20+00:00",
-      "competicion": "argentina",
-      "deporte": "futbol",
-      "tipo_contenido": "enlace_indirecto"
     },
     {
       "titulo": "El mensaje de Tomás Palacios a los hinchas de Estudiantes tras la operación de rodilla",
@@ -755,15 +873,6 @@
       "resumen_propio": "Kang-in Lee protagonizó una parodia del videoclip de 'Haru Haru' de Big Bang en un paisaje nevado que desconcertó a sus compañeros de selección y al Atlético de Madrid, que se sumó a la broma con un mensaje de desconcierto."
     },
     {
-      "titulo": "El plan B de Luis Enrique para la delantera del PSG, en manos de Pochettino",
-      "medio": "SPORT",
-      "enlace": "https://news.google.com/rss/articles/CBMingFBVV95cUxNOE5aR2NhZkNFVHJLWTdRaEVFaW1xbXNQTGhmckF3UEstNUExR1JYMVhlVFFndVRLSk96SlZyTHc0SFpsWTUzNjcxMTJKblRvR2Y1VFk1elQ5M1ByanFfRVBqcWhCVEJ3b29UdDZFTk5SMVRuUk9FOTRyd2hOS2lhakpCSlZiM3JJTHdGVXdIQWhFOVRHd3FOam1ZNW5KZ9IBngFBVV95cUxOYmFLQ0lzbS1FRHhld0pQcW00amNMX2dVMlAtLVRMbEtsdHc2M19pSVd3VDFNVDJPQmtJWFNkMkhDdEx2c2Rfcllkb21OQ3VDb2h6TjkzTnBLMjlPandUWkFtWFBTSDBLQ3hsRlM1dnR1Q09sMG04aWZtTUZaY1VxSWFPRm4yalpNTFp3bUhGeS1TbnhmSVAxR3NUam5Odw?oc=5",
-      "fecha": "2026-12-28T17:52:02+00:00",
-      "competicion": "ligue1",
-      "deporte": "futbol",
-      "tipo_contenido": "enlace_indirecto"
-    },
-    {
       "titulo": "Con un regreso y la incorporación de tres juveniles, Estudiantes empezó con su pretemporada en City Bell",
       "medio": "Olé",
       "enlace": "https://www.ole.com.ar/estudiantes/estudiantes-plata-pretemporada-cacique-medina-eros-mancuso_0_6xHAgM4w6H.html",
@@ -773,15 +882,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://www.ole.com.ar/images/2026/12/28/W2GDluRXx_1200x630__1.jpg",
       "resumen_propio": "Estudiantes inició su pretemporada en City Bell con la vuelta de Juan Cruz Guasone y la incorporación de tres juveniles, mientras Eros Mancuso entrena aparte por la incertidumbre de su cesión."
-    },
-    {
-      "titulo": "Así queda la tabla de goleadores y los emparejamientos de cuartos de final de LaLiga FC Futures",
-      "medio": "SPORT",
-      "enlace": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNbERuVUJBWjZWUkVHbGQ2RmdDeVY3YVNjQ09MbGVYcGFVUDVqMExZY01ZZG92ODc0VUEwYWJ1Z05Tb0pnaExsSDVnckRTeVQ5bjJ4Tk9HejJoTFZkOGQxNjlFc2NSdmd6MEktdGRlVkE2Qk8tR0x1a3UxbGhLeG9FZHZOVkY0YmppMDYydW45QnBkWTE1c0FPeVAyZHXSAZwBQVVfeXFMTm9UZDktMXM2bUlXUDJoLWZsRTRVRE9aUm5fRm1ZLVlmZzc3WFVZUzc1REMyR3FSa042YW1fTlRTTjJ6Z3hnX21CWGlMQ28tb2FBNE9yakYydDBPaXNzbVZEWWgyQ0w3ajJaX0Zzb2FrWm9feEhXV3RISTZyM0sxYU81VzBycm0zT1ZxU3hIYng2a2NSTDhRbEtLdncz?oc=5",
-      "fecha": "2026-12-28T17:48:25+00:00",
-      "competicion": "general",
-      "deporte": "futbol",
-      "tipo_contenido": "enlace_indirecto"
     },
     {
       "titulo": "Al madridista se le va a poner la piel de gallina: el momentazo de Cristiano entregando el premio a Mbappé",
@@ -794,14 +894,14 @@
       "imagen": "https://img.asmedia.epimg.net/resizer/v2/ANISZCUZAFEWTL5CB6SFKTV7EE.png?auth=62b365105eef77d4c8a7570a213b5b6fdd73f574de1ca6c139580f248f7dac59"
     },
     {
-      "titulo": "De tenerlo de póster en su habitación a ser el ídolo de su hijo: el elogio de Cristiano Ronaldo a Mbappé",
+      "titulo": "De tenerlo en el póster de su habitación a ser el ídolo de su hijo: el elogio de Cristiano Ronaldo a Mbappé",
       "medio": "Olé",
       "enlace": "https://www.ole.com.ar/futbol-internacional/cristiano-ronaldo-kylian-mbappe-balon-oro-globe-soccer-awards_0_bO0QFXrIBB.html",
       "fecha": "2026-12-28T17:38:34+00:00",
       "competicion": "internacional",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2024/07/04/NhW2hYYfG_1200x630__1.jpg",
+      "imagen": "https://www.ole.com.ar/images/2026/12/28/N1A3xddar_1200x630__1.jpg",
       "resumen_propio": "Cristiano Ronaldo confesó en Dubái que su hijo Mateo prefiere a Mbappé y que él se habría inclinado por el francés para el Balón de Oro."
     },
     {
@@ -824,16 +924,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/28/6b329c936383d.jpeg",
       "resumen_propio": "David Raya, portero del Arsenal y ex del Brentford, ha sido galardonado como mejor guardameta del año en los Globe Soccer Awards, superando a Unai Simón, Joan García, Thibaut Courtois, Emiliano Martínez y Matvey Safonov."
-    },
-    {
-      "titulo": "Globe Soccer Awards 2026, en directo",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261228/1004267281/globe-soccer-awards-2026-directo-sigue-gala-futbol-dubai.html",
-      "fecha": "2026-12-28T17:25:39+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/28/6b3289a788d8b.jpeg"
     },
     {
       "titulo": "Luis Enrique, reconocido por delante de Luis De la Fuente",
@@ -864,7 +954,8 @@
       "competicion": "laliga",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "imagen": "https://img.asmedia.epimg.net/resizer/v2/WETK2APZLBNHRKAVFEIS4INATI.jpg?auth=db3fe1c164ad9f54158fca37b9f73aac67f32cce95e672f1e7f4360442272ebf"
+      "imagen": "https://img.asmedia.epimg.net/resizer/v2/WETK2APZLBNHRKAVFEIS4INATI.jpg?auth=db3fe1c164ad9f54158fca37b9f73aac67f32cce95e672f1e7f4360442272ebf",
+      "resumen_propio": "La Real Sociedad entrenó a puerta abierta tras el parón navideño con dos bajas, Carlos Soler y Job Ochieng, y con Jon Gorrotxategi usando máscara tras su fractura nasal."
     },
     {
       "titulo": "Cristiano afirma que su gol 1.000 será \"mejor\" que su primera Champions o Balón de Oro",
@@ -874,7 +965,8 @@
       "competicion": "laliga",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/17/6b23855e74665.jpeg"
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/17/6b23855e74665.jpeg",
+      "resumen_propio": "Cristiano Ronaldo asegura que su gol número 1.000 será \"mejor\" que su primera Champions o Balón de Oro, según declaró en la gala de los premios Globe Soccer celebrada en Dubái."
     },
     {
       "titulo": "Acuerdo para que la Liga F se vea en 66 países de cuatro continentes",
@@ -884,7 +976,8 @@
       "competicion": "femenino",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/10/04/6ac2ae1cbb932.jpeg"
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/10/04/6ac2ae1cbb932.jpeg",
+      "resumen_propio": "La Liga F ha firmado un acuerdo con cuatro operadores internacionales para que su competición se vea en 66 países durante la segunda vuelta de la temporada, según ha informado el organismo."
     },
     {
       "titulo": "Cubarsí se lleva su tercer premio en Dubai",
@@ -894,7 +987,8 @@
       "competicion": "laliga",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/19/6b26eb6bc93f6.jpeg"
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/19/6b26eb6bc93f6.jpeg",
+      "resumen_propio": "Pau Cubarsí ha recibido el premio al 'Jugador Emergente' en los World Soccer Awards de Dubai, superando a Yan Diomandé y Arda Güler."
     },
     {
       "titulo": "Los 12 momentos más insólitos del mundo del deporte en 2026",
@@ -970,17 +1064,6 @@
       "imagen": "https://img.asmedia.epimg.net/resizer/v2/GUK6ZJ6BNZF4RBLC2IKHFC6CYE.jpeg?auth=e67bb109dbcc6598408a620fea880608a274306bc22f83e58f1904f60e3a0d28"
     },
     {
-      "titulo": "Se recalienta el mercado de pases de Boca: refuerzos al caer, el caso Merentiel y los que no siguen",
-      "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/boca-juniors/recalienta-mercado-pases-boca-refuerzos-caer-caso-merentiel-siguen_0_dNv9GRQUJu.html",
-      "fecha": "2026-12-28T16:51:37+00:00",
-      "competicion": "argentina",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/12/28/X-E-p5gzo_1200x630__1.jpg",
-      "resumen_propio": "Boca prepara el plantel para 2027 con la renovación de Battaglia y García y la salida de Marchesín, Ramírez y Romero. El club negocia refuerzos como Álvarez y Palacios y rechaza la oferta de Tigres por Merentiel."
-    },
-    {
       "titulo": "Cristiano: “Si sigue así, Mbappé será Balón de Oro”",
       "medio": "AS",
       "enlace": "https://as.com/futbol/internacional/cristiano-si-sigue-asi-mbappe-sera-balon-de-oro-f202612-n/",
@@ -990,17 +1073,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://img.asmedia.epimg.net/resizer/v2/KQEYY7GCBBA2XDPLO6CIYCWWCI.jfif?auth=e86f57166cc5f951ce879009b7908dbce82c3e7b5319389cabd4500cf90ab6f6",
       "resumen_propio": "Cristiano Ronaldo elogió a Mbappé en los Globe Soccer Awards y auguró que el francés será Balón de Oro si sigue su nivel en el Madrid."
-    },
-    {
-      "titulo": "El jugador que está en conflicto y podría irse de Independiente",
-      "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/independiente/santiagoarias-independiente-damianalbil-gustavoalvarez_0_K9czcQ4dHT.html",
-      "fecha": "2026-12-28T16:48:15+00:00",
-      "competicion": "argentina",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/02/24/o2va9fBJO_1200x630__1.jpg",
-      "resumen_propio": "El lateral Santiago Arias no se presentó a la pretemporada por una deuda salarial y su continuidad en el club es incierta, según declaró el director deportivo Damián Albil."
     },
     {
       "titulo": "Tomas Satoransky se va del Hapoel Tel Aviv",
@@ -1023,16 +1095,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/28/6b3290aca1e7b.jpeg",
       "resumen_propio": "Joan Laporta recogió en Dubái los premios a mejor entrenador (Hansi Flick) y mejor parada (Joan García) del Barça, destacando el sentido común del técnico y la consecución de la Liga."
-    },
-    {
-      "titulo": "Globe Soccer Awards 2026: todos los ganadores, con Mbappé como futbolista del año y la distinción a Cristiano Ronaldo",
-      "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/futbol-internacional/globe-soccer-awards-vivo-ganadores-nominados-argentinos-boca-river-messi-dibu-paz_0_rYce69kbfG.html",
-      "fecha": "2026-12-28T16:38:14+00:00",
-      "competicion": "internacional",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/12/28/zwCC0uMxW_1200x630__1.jpg"
     },
     {
       "titulo": "El Barça, mejor club femenino del mundo",
@@ -1165,38 +1227,6 @@
       "resumen_propio": "El escolta del Leyma Coruña, Tomas Dimša, se perderá entre 8 y 10 semanas de competición debido a una rotura del gemelo izquierdo sufrida en el partido frente al Unicaja."
     },
     {
-      "titulo": "Lamine, Mejor Jugador de la Liga 2025-26, sucede a Raphinha",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261228/1004267521/lamine-mejor-jugador-liga-2025-26.html",
-      "fecha": "2026-12-28T15:49:12+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/28/6b328759a91bf.jpeg"
-    },
-    {
-      "titulo": "Gorrotxategi se entrena con máscara y sorprenden dos ausencias en Zubieta",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/real-sociedad/20261228/1004267582/gorrotxategi-entrena-mascara-sorprenden-dos-ausencias-zubieta.html",
-      "fecha": "2026-12-28T15:49:03+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/28/6b327dd41b4b3.jpeg",
-      "resumen_propio": "Gorrotxategi entrena con máscara tras recibir una fuerte patada en la cara en el último partido, mientras que Carlos Soler y Job Ochieng se ausentan por molestias físicas."
-    },
-    {
-      "titulo": "Barja: \"Parecía que con la vuelta de Jagoba todo iba a ser un camino de rosas y no es así\"",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/osasuna/20261228/1004267592/barja-parecia-vuelta-jagoba-iba-camino-rosas-no-asi.html",
-      "fecha": "2026-12-28T15:46:30+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/11/22/6b03587cb6f77.jpeg",
-      "resumen_propio": "Kike Barja lamentó que la vuelta de Jagoba Arrasate no haya solucionado los problemas del Osasuna, calificando la situación de difícil en Primera División. El capitán destacó la respuesta del equipo ante el cambio técnico y valoró positivamente la visita al hospital como un gesto de apoyo a los enfermos."
-    },
-    {
       "titulo": "Dorsey, Smith, Diarra y Satoransky, nombres para un cierre de mercado",
       "medio": "Diario AS",
       "enlace": "https://as.com/baloncesto/euroliga/dorsey-smith-diarra-y-satoransky-nombres-para-un-cierre-de-mercado-f202612-n/",
@@ -1206,17 +1236,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://img.asmedia.epimg.net/resizer/v2/OMG744EF75DRXBLQC4J5DYJDN4.jpg?auth=9571e6468cf9c96986a8f0c149c7d59770edbf31e83f4fb46eb6a9c344f05611&width=1472&height=828&focal=2650%2C1588",
       "resumen_propio": "El mercado de la Euroliga cierra este martes 29 y los equipos españoles como el Valencia Basket, Baskonia, el Barça y el Madrid buscan refuerzos urgentes, mientras que el Olympiacos podría ceder a Tyler Dorsey al Madrid y el Panathinaikos intenta fichar a Aliou Diarra."
-    },
-    {
-      "titulo": "El Arsenal dice 'no' a Vinicius en enero",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/real-madrid/20261228/1004267583/arsenal-dice-no-vinicius-enero.html",
-      "fecha": "2026-12-28T15:25:51+00:00",
-      "competicion": "premier",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/13/6b1f18a770b75.jpeg",
-      "resumen_propio": "El Arsenal desmiente cualquier interés en fichar a Vinicius en este mercado de invierno, según la SER, descartando así una posible salida del jugador en enero."
     },
     {
       "titulo": "Mike James reivindica su juego: «El mejor jugador que no está en la NBA»",
@@ -1652,17 +1671,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://imagenes2.mundodeportivo.com/files/image_1920_1080/uploads/2026/03/26/69c5a977095a7.jpeg",
       "resumen_propio": "El escolta estadounidense Jordan Loyd, tras renovar con el Anadolu Efes en verano de 2026, firma por el Olympiacos hasta 2028 para reforzar su juego exterior. El vigente campeón europeo, que lidera la clasificación de la Euroliga, busca paliar las bajas de Jean Montero y Tyler Dorsey."
-    },
-    {
-      "titulo": "El show de Perry aplaca el empuje coruñés (78-89)",
-      "medio": "ACB",
-      "enlace": "https://acb.com/es/liga/noticias/el-show-de-perry-aplaca-el-empuje-corunes-78-89-146775",
-      "fecha": "2026-12-27T17:39:34+00:00",
-      "competicion": "acb",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://acbcom-assets-prod.s3.amazonaws.com/mediacenter/966739-149053.jpeg",
-      "resumen_propio": "Kendrick Perry lideró al Unicaja con 23 puntos para doblegar al Leyma Coruña por 78-89 y sumar su séptima victoria en la Liga Endesa."
     },
     {
       "titulo": "La Laguna cierra a lo grande el 2026 pasando por encima del Bilbao",
