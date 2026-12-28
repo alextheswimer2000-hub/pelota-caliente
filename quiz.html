@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Quiz de fútbol | Pelota Caliente</title><meta name="description" content="Quiz de preguntas de fútbol de Pelota Caliente: 10 preguntas, contrarreloj y racha.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://pelotacaliente.es/quiz.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Pelota Caliente">
+<meta property="og:url" content="https://pelotacaliente.es/quiz.html">
+<meta property="og:title" content="Quiz de fútbol | Pelota Caliente">
+<meta property="og:description" content="Quiz de preguntas de fútbol de Pelota Caliente: 10 preguntas, contrarreloj y racha.">
+<meta property="og:image:type" content="image/svg+xml">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="Logo de Pelota Caliente">
+<meta name="twitter:title" content="Quiz de fútbol | Pelota Caliente">
+<meta name="twitter:description" content="Quiz de preguntas de fútbol de Pelota Caliente: 10 preguntas, contrarreloj y racha.">
+<meta name="twitter:image:alt" content="Logo de Pelota Caliente">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Pelota Caliente">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon.svg">
+<link rel="manifest" href="./manifest.json"><meta property="og:image" content="https://pelotacaliente.es/icon.svg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://pelotacaliente.es/icon.svg">
+<meta name="theme-color" content="#101116"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4"><link rel="preload" as="script" href="./supabase-guard.js"><link rel="preconnect" href="https://dhqyayfjthubyauxfndv.supabase.co" crossorigin><link rel="stylesheet" href="./quiz.css"><style id="pc-skip-link">.pc-skip{position:absolute;left:-9999px;top:0;z-index:2000;background:#19e3b1;color:#04120d;padding:12px 18px;font-weight:900;border-radius:0 0 12px 0}.pc-skip:focus{left:0}</style>
+<link rel="stylesheet" href="./navegacion.css"><link rel="stylesheet" href="./barra-inferior.css"><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "Quiz de fútbol | Pelota Caliente",
+      "description": "Juega a los minijuegos de Pelota Caliente y compite en las clasificaciones globales.",
+      "url": "https://pelotacaliente.es/quiz.html",
+      "inLanguage": "es-ES",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Pelota Caliente",
+        "url": "https://pelotacaliente.es/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Pelota Caliente",
+          "item": "https://pelotacaliente.es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Juegos",
+          "item": "https://pelotacaliente.es/quiz.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="./accesibilidad.css"></head><body><a class="pc-skip" href="#contenido">Saltar al contenido</a>
+<header><div class="top"><div class="brand">PELOTA <b>CALIENTE</b></div><span data-pc-identity data-pc-coins></span><a class="back" href="./index.html">← VOLVER A PORTADA</a></div></header>
+<main id="contenido" tabindex="-1"><section class="hero"><div class="eyebrow">❓ QUIZ DE FÚTBOL</div><h1>¿Cuánto sabes de fútbol?</h1><p>10 preguntas, 20 segundos por pregunta. Acierta rápido y encadena racha para sumar más.</p></section>
+<section class="card" id="inicio"><h2>🏆 A por el récord</h2><p class="muted">Preguntas de Mundiales, Champions, LaLiga y historia del fútbol. Sin registro: si ya tienes sesión en Pelota Caliente, tu nombre sale arriba como en el resto de la web.</p><p id="recordInicio" class="muted"></p><button type="button" class="action" id="empezar">EMPEZAR QUIZ ⚽</button></section>
+<section class="card" id="juego" hidden><div class="hud"><span id="hudPregunta"></span><span id="hudPuntos"></span><span id="hudRacha"></span><span id="hudTiempo"></span></div><div class="bar"><i id="barra"></i></div><h2 id="pregunta"></h2><div class="opts" id="opciones"></div><p id="feedback" aria-live="polite"></p></section>
+<section class="card result" id="final" hidden><div class="eyebrow">RESULTADO</div><div class="score" id="finalPuntos">0</div><p id="finalTexto"></p><button type="button" class="action" id="otra">JUGAR OTRA VEZ 🔁</button><p class="muted"><a href="./juegos.html" style="color:#ffd166;font-weight:900">← Volver a juegos</a></p></section>
+</main><footer>PELOTA CALIENTE · La pasión se juega también.</footer>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4"></script><script defer src="./supabase-guard.js"></script><script defer src="./quiz.js"></script><script defer src="./cookie-consent.js"></script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}))}</script>
+<nav id="pcSiteNav" aria-label="Navegación principal"><a href="./index.html" data-pc="index.html"><b>⌂</b>INICIO</a><a href="./marcadores.html" data-pc="marcadores.html"><b>⚽</b>MARCADORES</a><a href="./clasificaciones.html" data-pc="clasificaciones.html"><b>▤</b>LIGAS</a><a href="./juegos.html" data-pc="juegos.html"><b>🎮</b>JUEGOS</a><a href="./modo-carrera.html" data-pc="modo-carrera.html"><b>🏆</b>CARRERA</a></nav>
+
+
+<button id="pcDrawerBtn" aria-expanded="false" aria-controls="pcDrawer" type="button" aria-label="Abrir menú">☰</button>
+<div id="pcDrawerBackdrop"></div>
+<nav id="pcDrawer" inert aria-label="Menú Pelota Caliente">
+<h3>🔥 Pelota Caliente</h3>
+<a href="./index.html">Inicio <span>🏠</span></a>
+<a href="./modo-carrera.html">Modo Carrera <span>♟</span></a>
+<a href="./fantasy.html">Fantasy <span>⭐</span></a>
+<a href="./quiz.html">Quiz de fútbol <span>❓</span></a>
+<a href="./basket-arena.html">Basket Arena <span>🏀</span></a>
+<a href="./juegos.html">Juegos <span>🎮</span></a>
+<a href="./marcadores.html">Marcadores <span>⚽</span></a>
+<a href="./clasificaciones.html">Clasificaciones <span>🏆</span></a>
+</nav>
+<script defer src="./navegacion.js"></script>
+<script defer src="./cuenta.js"></script><footer class="pc-legal-footer" style="padding:24px;text-align:center;font-size:14px"><a href="aviso-legal.html">Aviso legal</a> · <a href="politica-privacidad.html">Política de privacidad</a> · <a href="politica-cookies.html">Política de cookies</a></footer><script defer src="./suscripcion-compartir.js"></script><script defer src="./pwa-instalar.js"></script></body></html>
