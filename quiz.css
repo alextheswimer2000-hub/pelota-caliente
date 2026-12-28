@@ -8,3 +8,13 @@ main{max-width:760px;margin:auto;padding:8px 16px 110px}.hero{text-align:center;
 #feedback{min-height:28px;font-weight:900;margin:14px 2px}.action{width:100%;border:0;border-radius:16px;padding:16px;font-size:17px;font-weight:1000;background:linear-gradient(100deg,#ff4d4d,#ffb43f);color:#1a0d05;cursor:pointer}
 .result{text-align:center}.result .score{font-size:64px;font-weight:1000;color:#ffd166}.muted{color:#aeb4c2}footer{text-align:center;color:#8b91a1;padding:20px}
 @media(max-width:520px){.card{padding:16px}.hud{font-size:12px}}
+
+.action.alt{margin-top:11px;background:#222433;color:#fff;border:2px solid #3a3e52}
+.hud{flex-wrap:wrap}
+.escudos{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px;margin:0 0 18px}
+.escudos .club{display:flex;flex-direction:column;align-items:center;gap:5px;width:74px;text-align:center}
+.escudos img{width:58px;height:58px;object-fit:contain;background:#ffffff10;border-radius:14px;padding:5px}
+.escudos .ini{width:58px;height:58px;display:grid;place-items:center;background:linear-gradient(150deg,#3a3e52,#222433);border:2px solid #ffd16666;border-radius:14px;font-weight:1000;font-size:19px;color:#ffd166}
+.escudos small{font-size:11px;line-height:1.15;color:#cfd3dc;font-weight:800}
+.escudos .flecha{align-self:center;color:#19e3b1;font-weight:1000;font-size:20px}
+@media(max-width:520px){.escudos .club{width:62px}.escudos img,.escudos .ini{width:50px;height:50px}.opt{min-height:56px}}
