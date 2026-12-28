@@ -1,41 +1,39 @@
 {
-  "ultima_actualizacion": "2026-12-28T02:20:52.676909+00:00",
+  "ultima_actualizacion": "2026-12-28T03:15:28.142720+00:00",
   "total_noticias": 100,
-  "total_con_resumen_propio": 87,
-  "pendientes_de_resumen": 13,
-  "pendientes_resumibles_auto": 9,
+  "total_con_resumen_propio": 90,
+  "pendientes_de_resumen": 10,
+  "pendientes_resumibles_auto": 7,
   "diagnostico_resumenes": {
-    "actualizado": "2026-12-28T02:21:09.342714+00:00",
+    "actualizado": "2026-12-28T03:15:36.173934+00:00",
     "total": 100,
-    "con_resumen_propio": 87,
-    "pendientes_total": 13,
-    "pendientes_resumibles": 9,
+    "con_resumen_propio": 90,
+    "pendientes_total": 10,
+    "pendientes_resumibles": 7,
     "no_resumibles_auto": {
       "directo_en_vivo": 1,
       "pagina_de_datos": 1,
-      "video_o_galeria": 1,
-      "enlace_indirecto": 1
+      "video_o_galeria": 1
     },
-    "no_resumibles_total": 4,
-    "cobertura_sobre_resumibles_pct": 90.6,
+    "no_resumibles_total": 3,
+    "cobertura_sobre_resumibles_pct": 92.8,
     "ultima_ejecucion": {
-      "fecha": "2026-12-28T02:21:09.334508+00:00",
-      "revisados": 12,
+      "fecha": "2026-12-28T03:15:36.165815+00:00",
+      "revisados": 7,
       "generados": 2,
       "descartes": {
-        "http_fuente": 3,
-        "sin_texto": 3,
-        "copia_literal": 2
+        "http_fuente": 1,
+        "sin_texto": 3
       },
-      "en_espera_omitidos": 4,
+      "en_espera_omitidos": 8,
       "segunda_pasada": {
-        "revisados": 2,
-        "generados": 0
+        "revisados": 1,
+        "generados": 1
       },
       "aplazados_segunda_pasada": 0,
       "reintentos_espera": {
-        "revisados": 3,
-        "generados": 0
+        "revisados": 5,
+        "generados": 2
       },
       "imagenes_nuevas": 2,
       "imagenes_revisadas": 2
@@ -49,7 +47,7 @@
       },
       "acb": {
         "total": 20,
-        "con_resumen_propio": 17,
+        "con_resumen_propio": 18,
         "con_imagen": 20,
         "enlace_indirecto": 0
       },
@@ -68,16 +66,16 @@
     }
   },
   "diagnostico_imagenes": {
-    "actualizado": "2026-12-28T02:21:09.342787+00:00",
+    "actualizado": "2026-12-28T03:15:36.174006+00:00",
     "total": 100,
     "con_imagen": 96,
     "sin_imagen": 4
   },
-  "duplicados_descartados": 16,
+  "duplicados_descartados": 17,
   "directos_duplicados_descartados": 0,
-  "casi_identicas_descartadas": 38,
+  "casi_identicas_descartadas": 35,
   "sin_fecha_descartadas": 0,
-  "caducadas_48h_descartadas": 465,
+  "caducadas_48h_descartadas": 453,
   "fuentes": [
     {
       "medio": "Marca",
@@ -126,12 +124,12 @@
     },
     {
       "medio": "Champions League · Actualidad internacional",
-      "noticias": 17,
+      "noticias": 19,
       "estado": "Correcto"
     },
     {
       "medio": "Europa League · Actualidad internacional",
-      "noticias": 16,
+      "noticias": 12,
       "estado": "Correcto"
     },
     {
@@ -146,7 +144,7 @@
     },
     {
       "medio": "Serie A · Actualidad internacional",
-      "noticias": 14,
+      "noticias": 15,
       "estado": "Correcto"
     },
     {
@@ -156,7 +154,7 @@
     },
     {
       "medio": "Ligue 1 · Actualidad internacional",
-      "noticias": 19,
+      "noticias": 22,
       "estado": "Correcto"
     },
     {
@@ -166,7 +164,7 @@
     },
     {
       "medio": "MLS · Actualidad internacional",
-      "noticias": 20,
+      "noticias": 19,
       "estado": "Correcto"
     },
     {
@@ -186,7 +184,7 @@
     },
     {
       "medio": "ESPN Deportes · NBA",
-      "noticias": 15,
+      "noticias": 18,
       "estado": "Correcto"
     },
     {
@@ -206,7 +204,7 @@
     },
     {
       "medio": "ESPN · NBA",
-      "noticias": 3,
+      "noticias": 1,
       "estado": "Correcto"
     },
     {
@@ -251,7 +249,7 @@
     },
     {
       "medio": "ESPN Deportes",
-      "noticias": 13,
+      "noticias": 12,
       "estado": "Correcto"
     },
     {
@@ -282,16 +280,43 @@
     {
       "medio": "Fabrizio Romano (YouTube)",
       "noticias": 0,
-      "estado": "Sin titulares en español (fuente en inglés)"
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
     },
     {
       "medio": "Jijantes / Gerard Romero (YouTube)",
-      "noticias": 15,
-      "estado": "Correcto"
+      "noticias": 0,
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
     }
   ],
-  "incidencias_activas": [],
+  "incidencias_activas": [
+    {
+      "medio": "Fabrizio Romano (YouTube)",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
+    },
+    {
+      "medio": "Jijantes / Gerard Romero (YouTube)",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
+    }
+  ],
   "historial_alertas": [
+    {
+      "fecha": "2026-12-28T03:15:27.609427+00:00",
+      "tipo": "incidencia",
+      "medio": "Fabrizio Romano (YouTube)",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
+    },
+    {
+      "fecha": "2026-12-28T03:15:27.609446+00:00",
+      "tipo": "incidencia",
+      "medio": "Jijantes / Gerard Romero (YouTube)",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
+    },
     {
       "fecha": "2026-12-27T08:23:06.092532+00:00",
       "tipo": "recuperacion",
@@ -452,35 +477,9 @@
       "medio": "Fabrizio Romano (YouTube)",
       "estado": "Error",
       "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
-    },
-    {
-      "fecha": "2026-12-25T03:17:55.685215+00:00",
-      "tipo": "incidencia",
-      "medio": "Jijantes / Gerard Romero (YouTube)",
-      "estado": "Error",
-      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
-    },
-    {
-      "fecha": "2026-12-24T08:29:02.186464+00:00",
-      "tipo": "recuperacion",
-      "medio": "Fabrizio Romano (YouTube)",
-      "estado": "Correcto",
-      "detalle": "La fuente vuelve a responder con noticias válidas."
     }
   ],
   "enlaces_resueltos_google": {
-    "45146abcdfd571b2": "https://www.mundodeportivo.com/baloncesto/euroliga/20261223/1004266165/dainja-no-anda-rodeos-he-venido-barca-ganar.html",
-    "9079610e385fe2f3": "https://www.marca.com/baloncesto/acb/2026/12/21/tavares-agranda-leyenda-blanca-extranjero-partidos-historia-real-madrid.html",
-    "b8c79391282a4dc6": "https://m.dongqiudi.com/es/news/489990",
-    "d9d0b000128f6be6": "https://m.dongqiudi.com/es/article/100102283",
-    "ce28d03dcb17ab87": "https://m.dongqiudi.com/es/article/100101709",
-    "66296487ba198a94": "https://www.beinsports.com/es-us/football/bundesliga/articles/el-bayern-a%C3%BAn-no-descarta-a-lewandowski-2026-12-21",
-    "234f4b4cb0f10995": "https://www.dazn.com/es-ES/home/1gy9yovd0g3wq1112b6gnr4556/6l2wrvhya9k53t8cbvmekb1t",
-    "e4d116c27c5f309a": "https://www.beinsports.com/es-us/football/premier-league/articles/todos-los-goles-coventry-vs-chelsea-premier-league-2026-12-27",
-    "f4759a4730db14dd": "https://as.com/baloncesto/acb/kuric-resucita-al-andorra-f202612-n/",
-    "de854551d91e7ee9": "https://www.marca.com/baloncesto/nba/2026/12/23/conexion-altos-vuelos-santi-aldama-cooper-flagg-video.html",
-    "ffe06e34eaef2319": "https://as.com/baloncesto/euroliga/otra-oportunidad-para-reivindicarse-f202612-n/",
-    "1ff614cdf61d4362": "https://as.com/baloncesto/nba/la-ruta-hacia-una-nba-diferente-f202612-n/",
     "97667d415b4cebbd": "https://www.mundodeportivo.com/baloncesto/nba/20261223/1004266230/bucks-despiden-director-general-multa-nba.html",
     "6e080a5b9a1f9211": "https://www.marca.com/baloncesto/euroliga/2026/12/23/pedro-martinez-quiero-excusa-expulsion-campazzo.html",
     "4dc3923c55a1a126": "https://sports.yahoo.com/soccer/articles/italy-legend-leonardo-bonucci-close-170900328.html",
@@ -668,7 +667,19 @@
     "e40ea2a934ad412e": "https://forzafootball.com/es/match/sporting-gagnoa-bouake-fc-860013848/videos",
     "7644a224958fe21a": "https://www.tufutbolero.com/novedades/lois-openda-de-baja-hasta-mediados-de-enero-con-el-lyon-f521cb",
     "8b3cdde6b10e0910": "https://www.365scores.com/es-mx/football/match/ligue-1-7700/casa-sport-essamaye-fc-18372-97231-7700",
-    "d75952a2307e4793": "https://www.sport.es/es/videos/futbol-internacional/bundesliga/20261226/primer-balance-26-27-bundesliga/137845812.shtml"
+    "d75952a2307e4793": "https://www.sport.es/es/videos/futbol-internacional/bundesliga/20261226/primer-balance-26-27-bundesliga/137845812.shtml",
+    "c1d9823333838ffc": "https://www.espn.com/nba/recap?gameId=401910202",
+    "cf421f4f68eab5f3": "https://www.espn.com/nba/recap?gameId=401910197",
+    "dbc39b25b5e2380a": "https://www.espn.com/nba/recap?gameId=401910199",
+    "f8e14394119c9e25": "https://www.marca.com/baloncesto/nba/clippers-76ers/2026/12/28/02_0202_20261228_7424_7417-directo.html",
+    "d7adcccf1e39c198": "https://www.marca.com/baloncesto/acb/2026/12/27/kuric-da-andorra-razones-creer.html",
+    "418768dd27d76fbb": "https://as.com/baloncesto/acb/kendrick-perry-hace-sonar-al-unicaja-con-la-copa-f202612-n/",
+    "3a7df33ec4d380f6": "https://www.beinsports.com/es-us/football/ligue-1/articles/florian-thauvin-el-rey-de-las-asistencias-de-la-ligue-1-en-2026-2026-12-24",
+    "8872f17fb0f23131": "https://m.dongqiudi.com/es/news/494123",
+    "87a6cf91295666c8": "https://www.tufutbolero.com/novedades/el-marsella-sin-publico-en-europa-hasta-el-final-de-la-tempo-51ce43",
+    "645f628d407f3aba": "https://m.dongqiudi.com/es/article/100104524",
+    "14d235ea768cf72e": "https://www.clubdeportivotenerife.es/noticias/christian-gomis-tannuestro",
+    "05013a0ef5b034c8": "https://m.dongqiudi.com/es/article/100103662"
   },
   "intentos_resolucion_google": {
     "bf67a4bcaaba59f6": "2026-12-20T00:02:17.917900+00:00",
@@ -729,6 +740,27 @@
       "resumen_propio": "La final de básquet femenino en Turquía se suspendió por graves incidentes entre hinchadas, incluidos bengalas y un incendio en el parqué. La Federación Turca ha decidido reanudar el partido este lunes a puertas cerradas en Estambul."
     },
     {
+      "titulo": "Aday Mara, triples y salvajada: milagro contra Kevin Durant y el nuevo Pau Gasol",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/baloncesto/nba/20261228/1004267335/aday-mara-triple-salvajada-milagro-kevin-durant-nuevo-pau-gasol.html",
+      "fecha": "2026-12-28T00:32:02+00:00",
+      "competicion": "nba",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "resumen_propio": "El pívot español Aday Mara, titular y con 13 puntos, 6 rebotes y 3 tapones, lideró al Oklahoma City Thunder, que afrontó el encuentro con solo nueve jugadores, hasta derrotar a los Rockets de Kevin Durant y Alperen Sengun por 102-119.",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/image_1920_1080/files/fp/uploads/2026/12/27/6b3195c09ea13.r_d.1563-1030-6400.jpeg"
+    },
+    {
+      "titulo": "Clippers - 76ers en directo | Última hora de NBA en vivo hoy",
+      "medio": "MARCA",
+      "enlace": "https://www.marca.com/baloncesto/nba/clippers-76ers/2026/12/28/02_0202_20261228_7424_7417-directo.html",
+      "fecha": "2026-12-28T00:30:00+00:00",
+      "competicion": "nba",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "imagen": "https://objetos.estaticos-marca.com/assets/amp/AMP-DIRECTO-baloncesto-es.png"
+    },
+    {
       "titulo": "De vuelo sobre Brasil a buceo con tiburones en las Maldivas: las excéntricas vacaciones de Vinicius y Mbappé",
       "medio": "Olé",
       "enlace": "https://www.ole.com.ar/futbol-internacional/espana/vuelo-avioneta-nordeste-brasil-buceo-tiburones-maldivas-excentricas-vacaciones-vinicius-mbappe-estrellas-real-madrid-amigospareja-ester-exposito-fotos-videos_0_aE9FLo5J8r.html",
@@ -738,16 +770,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://www.ole.com.ar/images/2026/12/28/Mh4at1-VL_1200x630__1.jpg",
       "resumen_propio": "Vinicius Jr. disfruta de sus vacaciones en Brasil con amigos y entrenamientos, mientras que Mbappé y Ester Expósito pasan el tiempo en las Maldivas. El Real Madrid retomará los entrenamientos el 30 de diciembre."
-    },
-    {
-      "titulo": "Warriors - Timberwolves en directo | Última hora de NBA en vivo hoy",
-      "medio": "MARCA",
-      "enlace": "https://www.marca.com/baloncesto/nba/warriors-timberwolves/2026/12/28/02_0202_20261228_7422_7426-directo.html",
-      "fecha": "2026-12-28T00:00:00+00:00",
-      "competicion": "nba",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://objetos.estaticos-marca.com/assets/amp/AMP-DIRECTO-baloncesto-es.png"
     },
     {
       "titulo": "Atención, Boca: Palmeiras tiene cerrado un refuerzo millonario para la Recopa",
@@ -794,17 +816,6 @@
       "resumen_propio": "El entrenador del Barça, Aleksander Sekulic, rechazó que el equipo baje los brazos tras la derrota en el Clásico y subrayó la necesidad de mantener el compromiso y el carácter para revertir la mala racha."
     },
     {
-      "titulo": "Victoria de mucho mérito de los Thunder sin Shai y con Mara brillando",
-      "medio": "MARCA",
-      "enlace": "https://www.marca.com/baloncesto/nba/2026/12/28/victoria-merito-thunder-shai-mara-brillando.html",
-      "fecha": "2026-12-27T23:34:00+00:00",
-      "competicion": "nba",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/28/6b319fdbcb26c.jpeg",
-      "resumen_propio": "Aday Mara brilló con 13 puntos, seis rebotes y tres tapones en la victoria del Oklahoma City Thunder sobre Houston, 102-119, sin Shai Gilgeous-Alexander."
-    },
-    {
       "titulo": "\"Súper amorosos\": vende chipá en Cariló y cumplió un sueño con dos campeones de River",
       "medio": "Olé",
       "enlace": "https://www.ole.com.ar/river-plate/beltran-maidana-carilo-chipa-playa-river-campeon_0_oqLcCVGXb4.html",
@@ -834,7 +845,8 @@
       "competicion": "premier",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/12/27/uMWNYZvac_1200x630__1.jpg"
+      "imagen": "https://www.ole.com.ar/images/2026/12/27/uMWNYZvac_1200x630__1.jpg",
+      "resumen_propio": "El Manchester City de Enzo Fernández visita al Everton este martes. El Chelsea de Emiliano Martínez y Lisandro Martínez recibe al Ipswich Town. El Benfica de Gianluca Prestianni y Claudio Echeverri enfrenta al Sporting en el Derbi de Lisboa."
     },
     {
       "titulo": "La solidaria respuesta de Messi a la carta de una nena afectada por las inundaciones en Corrientes",
@@ -942,7 +954,8 @@
       "competicion": "acb",
       "deporte": "baloncesto",
       "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/image_1920_1080/uploads/2026/12/27/6b3190a03d395.jpeg"
+      "imagen": "https://imagenes2.mundodeportivo.com/files/image_1920_1080/uploads/2026/12/27/6b3190a03d395.jpeg",
+      "resumen_propio": "El Real Madrid ha ganado claramente al Barça en el Palau Blaugrana, situándose líder invicto con un 14-0 y cuatro puntos de ventaja sobre sus inmediatos perseguidores. Por su parte, el conjunto azulgrana suma su segunda derrota consecutiva y se mantiene sexto en la clasificación."
     },
     {
       "titulo": "Maresca pierde la paciencia con Donnarumma",
@@ -1350,6 +1363,17 @@
       "resumen_propio": "El Manchester United venció al Nottingham Forest gracias a los goles de Tielemans y Rashford, lo que le permitió abandonar los puestos de descenso."
     },
     {
+      "titulo": "El Espanyol arranca la cuenta atrás para el derbi",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/rcd-espanyol/20261227/1004267266/espanyol-arranca-cuenta-derbi.html",
+      "fecha": "2026-12-27T18:28:55+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/27/6b315866e5678.jpeg",
+      "resumen_propio": "El Espanyol retoma los entrenamientos tras el parón navideño para preparar el derbi del sábado en el RCDE Stadium, donde Kike García podría ser convocado."
+    },
+    {
       "titulo": "El Casademont Zaragoza gana en Burgos y sigue pensando en la Copa",
       "medio": "MARCA",
       "enlace": "https://www.marca.com/baloncesto/acb/2026/12/27/casademont-zaragoza-gana-burgos-sigue-pensando-copa.html",
@@ -1727,16 +1751,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://livesport-ott-images.ssl.cdn.cra.cz/r1200xfq60/d53a8610-c377-44cb-aae8-3a29a2087d7a.jpeg",
       "resumen_propio": "El superordenador Opta calcula que el Real Madrid y el Barcelona podrían disputar la final de la Champions League en el Metropolitano, con probabilidades de 16,31 % y 20,15 % respectivamente."
-    },
-    {
-      "titulo": "CHARLAMOS CON PABLO HERNÁNDEZ, MÍSTER DEL CASTELLON. LÍDER DE LA HYPERMOTION.",
-      "medio": "Jijantes / Gerard Romero (YouTube)",
-      "enlace": "https://www.youtube.com/watch?v=jIuzBSrgiG8",
-      "fecha": "2026-12-26T11:00:23+00:00",
-      "competicion": "general",
-      "deporte": "futbol",
-      "tipo_contenido": "video",
-      "imagen": "https://i3.ytimg.com/vi/jIuzBSrgiG8/hqdefault.jpg"
     },
     {
       "titulo": "Globe Soccer Awards 2026: Todo lo que necesitas saber sobre el \"Dubai d’Or\"",
