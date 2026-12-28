@@ -815,3 +815,17 @@ body.career-game-active #workspaceContent[data-tab="overview"] .pc-lineup-head .
   top:0;max-height:calc(100dvh - 76px);
  }
 }
+
+/* SM27-PC tras359: el resto de pestañas solo tenia scroll propio en
+   tumbado bajo (max-height:560px); en ordenador y tumbado alto el
+   workspace fijo recortaba el final de plantilla/mercado/etc.
+   Scroll propio siempre desde 700px, barra compacta y colores PC. */
+@media(min-width:700px){
+ body.career-game-active #workspaceContent:not([data-tab="overview"]){
+  height:100%!important;max-height:100%!important;min-height:0!important;
+  overflow-y:auto!important;overflow-x:hidden!important;
+  overscroll-behavior:contain;scrollbar-width:thin;padding-right:4px;
+  align-content:start;
+ }
+ body.career-game-active .workspace-tabs button{min-height:44px}
+}
