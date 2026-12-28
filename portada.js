@@ -17,7 +17,7 @@ async function commonsMatchPhoto(match,card,info){const local=match.local||match
 let lastNewsSignature="";
 async function load(){
  try{
-  const [r,rf]=await Promise.all([fetch("./noticias.json").catch(()=>null),fetch("./datos_fichajes.json").catch(()=>null)]);
+  const [r,rf]=await Promise.all([fetch("./noticias.json",{cache:"no-cache"}).catch(()=>null),fetch("./datos_fichajes.json",{cache:"no-cache"}).catch(()=>null)]);
   let d=null,newsFromCache=false;
   if(r&&r.ok){d=await r.json();try{localStorage.setItem("pc_news_cache_v1",JSON.stringify({savedAt:Date.now(),data:d}));}catch{}}
   else{

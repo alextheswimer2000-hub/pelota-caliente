@@ -77,14 +77,14 @@ for (const name of fs.readdirSync(root).filter((n) => n.endsWith(".html"))) {
   assert.ok(!read(name).includes("font-family:Inter"), `${name} sin Inter fantasma`);
 }
 
-// JSON lentos sin no-cache/no-store (los sirve la caché HTTP + SW);
-// los de marcadores/próximos conservan frescura.
-assert.ok(!(read("index.html")+read("portada.css")+read("portada.js")).includes('fetch("./noticias.json",{cache:'));
+// Noticias con no-cache: la app instalada servia la copia de hace
+// 51 h; Ultima hora debe pedir red primero (SW network-first).
+assert.ok(read("portada.js").includes('fetch("./noticias.json",{cache:"no-cache"})'));
 assert.ok(!read("marcadores.html").includes('fetch("./noticias.json",{cache:'));
 assert.ok((read("index.html")+read("portada.css")+read("portada.js")).includes('fetch("./datos_proximos.json",{cache:"no-cache"'));
 
 // Service worker: precache mínimo sin duplicar portada, 404 precacheada,
-// noticias en stale-while-revalidate.
+// noticias network-first, fuera de stale-while-revalidate.
 const sw = read("sw.js");
 assert.ok(sw.includes('"./404.html"'));
 assert.ok(!sw.includes('"./index.html",\n "./manifest.json"'), "sin portada duplicada en precache");
