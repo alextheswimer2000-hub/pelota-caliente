@@ -1,10 +1,9 @@
-/* v157: Modo Carrera tras350: en vertical vuelven directiva, avisos,
-   estado de plantilla y racha al feed del hub SM27-PC, colores PC.
-   v156: rendimiento tras349: historial de versiones recortado (18 KB de
-   comentario que cada cliente descargaba en cada chequeo de actualizacion;
-   el detalle vive en el historial de PR del repo). Sin cambios de logica:
-   mismo precache, mismas estrategias, cache renovada a v157. */
-const CACHE_NAME = "pelota-caliente-v157";
+/* v158: noticias network-first. La app instalada servia noticias.json
+   de hace 51 h (stale-while-revalidate pintaba la copia vieja y el
+   refresco en segundo plano no se veia hasta la siguiente carga).
+   Ahora Ultima hora pide red primero con respaldo en cache si tarda
+   o falla; la sesion no se toca (vive fuera de Cache Storage). */
+const CACHE_NAME = "pelota-caliente-v158";
 /* Precache minimo: solo la portada y lo imprescindible para abrirla sin red.
    El resto de paginas se guarda en cache al visitarlas (navegacion network-first),
    para no descargar juegos enteros en la primera visita desde el movil. */
@@ -271,9 +270,7 @@ const isDataFile = (pathname) => DATA_FILES.has(pathname.split("/").pop());
    segundo plano (stale-while-revalidate). Marcadores y proximos partidos
    siguen network-first para no mostrar resultados viejos. */
 const STALE_WHILE_REVALIDATE = new Set([
-  "noticias.json",
   "resumenes_editoriales.json",
-  "datos_fichajes.json",
   "datos_clasificaciones.json",
   "cola_editorial.json"
 ]);
