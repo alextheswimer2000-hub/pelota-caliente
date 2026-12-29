@@ -171,3 +171,26 @@
 /* Distintivo de la campaña con mejor nota media */
 .season-history-card.best-season-card{border-color:#9b783e;background:linear-gradient(145deg,#2c261b,#17191f);box-shadow:inset 3px 0 #d9a94f}
 .best-season-tag{display:inline-block;margin-left:6px;padding:3px 5px;border-radius:4px;background:#d9a94f;color:#24190b;font-size:8px;font-style:normal;font-weight:950;letter-spacing:.5px;vertical-align:middle}
+
+
+/* Rendimiento de temporada compacto: las cuatro métricas ocupan una sola fila */
+.main-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;width:100%;margin-top:8px}
+.main-stats>div{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;min-width:0;min-height:76px;padding:9px 4px;border-radius:10px}
+.main-stats>div small{font-size:8px;line-height:1.15;letter-spacing:.55px;text-align:center;white-space:nowrap}
+.main-stats>div b{font-size:clamp(19px,3vw,25px);line-height:1;font-variant-numeric:tabular-nums}
+.main-stats .goal-stat b,.main-stats .assist-stat b{font-size:clamp(19px,3vw,25px)}
+.career-total{padding:10px 12px;gap:8px}
+.career-total-title{font-size:9px;margin-bottom:6px}
+.career-total-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:100%}
+.career-total-grid>div{min-width:0;padding:7px 4px;text-align:center}
+.career-total-grid b{font-size:18px}
+.career-total-grid small{font-size:8px}
+@media(max-width:520px){
+ .main-stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+ .main-stats>div{min-height:66px;padding:8px 2px;gap:4px}
+ .main-stats>div small{font-size:7px;letter-spacing:.25px}
+ .main-stats>div b,.main-stats .goal-stat b,.main-stats .assist-stat b{font-size:19px}
+ .career-total{align-items:stretch;flex-direction:column;gap:4px}
+ .career-total-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .career-total-grid b{font-size:17px}
+}
