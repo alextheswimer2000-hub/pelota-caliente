@@ -142,3 +142,10 @@
  .main-stats .goal-stat b,.main-stats .assist-stat b{font-size:36px}
  .main-stats .goal-stat small,.main-stats .assist-stat small{font-size:10px}
 }
+
+
+/* Evolución de valoración en el historial de temporadas */
+.season-history-stats{grid-template-columns:repeat(5,minmax(0,1fr))}
+.season-history-stats .history-rating{background:linear-gradient(145deg,#30233a,#19171f);border:1px solid #654b72}
+.season-history-stats .history-rating b{color:#d8a8ff}
+@media(max-width:520px){.season-history-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
