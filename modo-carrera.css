@@ -1258,3 +1258,15 @@ body.career-game-active #careerClubHeader{padding-left:max(8px,env(safe-area-ins
  body.career-game-active #workspaceContent .pc-lineup-player small{font-size:8px}
  body.career-game-active #workspaceContent .pc-lineup-ovr{font-size:15px}
 }
+
+
+/* Rendimiento móvil: aplaza el cálculo de secciones que empiezan fuera
+   de pantalla. No oculta contenido ni retrasa la interacción al acercarse. */
+@media (max-width: 760px) {
+  #mis-carreras,
+  #nueva-carrera,
+  #modulos {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 560px;
+  }
+}
