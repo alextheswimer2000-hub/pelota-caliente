@@ -48,3 +48,19 @@
 .player-top strong{font-size:42px;text-shadow:0 2px 12px #0008}
 .player-card .avatar{filter:drop-shadow(0 5px 8px #0008)}
 @media(max-width:650px){.main-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.main-stats div{min-height:92px;padding:12px}.season-strip{align-items:flex-start;flex-direction:column;gap:5px}.extra-stats-grid{grid-template-columns:1fr}.player-card{min-height:190px}.player-card:after{inset:6px}}
+
+/* Identidad de carta y estadísticas acumuladas de carrera */
+.player-top{position:relative;min-height:54px}
+.rating-label{margin-left:auto;margin-right:8px;color:#f2d69f;font-size:9px;font-weight:950;letter-spacing:1.5px}
+.player-top strong{min-width:52px;text-align:right;font-size:48px;line-height:1}
+.career-total{display:block;padding:13px 15px}
+.career-total-title{display:block;color:#e6d3ac;font-size:10px;font-weight:950;letter-spacing:1.4px;margin-bottom:10px}
+.career-total-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.career-total-grid>div{display:grid;gap:4px;padding:10px 8px;text-align:center;border:1px solid #45404a;border-radius:10px;background:#171820}
+.career-total-grid b{font-size:clamp(20px,3vw,27px);line-height:1.1;color:#fff;font-variant-numeric:tabular-nums}
+.career-total-grid small{font-size:9px;font-weight:900;letter-spacing:1px;color:var(--muted)}
+.career-total-grid .career-goals{border-color:#76512c;background:#2c2118}
+.career-total-grid .career-goals b{color:#ffca66}
+.career-total-grid .career-assists{border-color:#315b50;background:#1a2926}
+.career-total-grid .career-assists b{color:#7ee0b6}
+@media(max-width:650px){.player-top{min-height:48px}.player-top strong{font-size:42px}.career-total{padding:12px}.career-total-grid{gap:6px}.career-total-grid>div{padding:9px 3px}}
