@@ -5,7 +5,8 @@
    carrera-identidad.js, sin defer: el arranque no cambia. */
 const SUPABASE_URL="https://dhqyayfjthubyauxfndv.supabase.co";
 const SUPABASE_KEY="sb_publishable_s1ArZIg0iegOt8P9fMtosQ_6mXC48ls";
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+/* Cliente único compartido con portada, cuenta y el resto de juegos. Evita dos ciclos de refresh del mismo token en paralelo y conserva la sesión persistente. */
+const db=window.__pcSupabaseClient||(window.__pcSupabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storage:window.localStorage}}));
 const $=id=>document.getElementById(id);
 let session=null;
 // Tokens para descartar respuestas antiguas cuando se solapan cargas.
