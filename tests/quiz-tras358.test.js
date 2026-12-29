@@ -11,6 +11,6 @@ assert.ok(!quiz.includes("@") || !/correo|email/i.test(quiz.split("cuenta.js")[0
 const n = (js.match(/q:"/g) || []).length;
 assert.ok(n >= 15, "banco de preguntas >=15: " + n);
 assert.ok(js.includes("TOTAL = 10") && js.includes("pc-quiz-record"), "10 preguntas y récord");
-assert.ok(/pelota-caliente-v16[123]/.test(sw) && sw.includes("./quiz.html"), "SW v161 protege quiz");
+assert.ok(/pelota-caliente-v16[0-9]/.test(sw) && sw.includes("./quiz.html"), "SW v164 protege quiz");
 assert.ok(read("sitemap.xml").includes("quiz.html"), "quiz en sitemap");
 console.log("quiz-tras358 OK", n, "preguntas");

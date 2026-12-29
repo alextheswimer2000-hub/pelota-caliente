@@ -17,5 +17,5 @@ for (const n of [1, 2, 3, 4]) {
 assert.ok(js.includes("crests.football-data.org/") && js.includes("img.onerror") && js.includes("iniciales(club.nombre)"), "escudos + fallback");
 assert.ok(css.includes(".escudos") && css.includes(".ini"), "css escudos");
 // SW nuevo protege quiz
-assert.ok(sw.includes("pelota-caliente-v163") && sw.includes("./quiz.html"), "SW v163");
+assert.ok(sw.includes("pelota-caliente-v164") && sw.includes("./quiz.html"), "SW v164");
 console.log("quiz-progresivo-escudos OK");
