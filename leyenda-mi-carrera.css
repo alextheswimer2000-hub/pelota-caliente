@@ -91,3 +91,13 @@
 .season-history-card footer{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:10px;color:var(--muted);font-weight:850}
 .season-history-card footer strong{color:#e8d1a7;text-align:right}
 @media(max-width:520px){.season-history-card{padding:10px}.season-history-stats{gap:5px}.season-history-stats b{font-size:17px}.season-history-card header span{max-width:60%;overflow-wrap:anywhere}}
+
+/* Palmarés separado por títulos colectivos y premios personales */
+.honours-groups{display:grid;gap:18px;margin:16px 0 22px}
+.honours-group h3{margin:0 0 9px!important;color:#e8d4a9;font-size:12px;letter-spacing:.7px}
+.honours-group .trophy-grid{margin:0;grid-template-columns:repeat(4,minmax(0,1fr))}
+.honours-group.individual-trophies{grid-template-columns:repeat(3,minmax(0,1fr))}
+.individual-trophies div{background:linear-gradient(145deg,#29251e,#191b23);border-color:#5a4930}
+.individual-trophies b{color:#f4ce79}
+.team-trophies div{background:#171b22}
+@media(max-width:520px){.honours-group .trophy-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.individual-trophies div:last-child{grid-column:1/-1}}
