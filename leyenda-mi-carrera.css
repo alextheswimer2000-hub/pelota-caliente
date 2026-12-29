@@ -166,3 +166,8 @@
 .evolution-bar-item small{font-size:9px;color:var(--muted);white-space:nowrap}
 .career-evolution>p{margin:7px 0 0;color:var(--muted);font-size:10px;line-height:1.4}
 @media(max-width:520px){.career-evolution{padding:12px}.evolution-bars{gap:6px;min-height:136px}.evolution-bar-item{grid-template-rows:14px 96px 15px;flex-basis:28px}.evolution-bar-track{height:96px}}
+
+
+/* Distintivo de la campaña con mejor nota media */
+.season-history-card.best-season-card{border-color:#9b783e;background:linear-gradient(145deg,#2c261b,#17191f);box-shadow:inset 3px 0 #d9a94f}
+.best-season-tag{display:inline-block;margin-left:6px;padding:3px 5px;border-radius:4px;background:#d9a94f;color:#24190b;font-size:8px;font-style:normal;font-weight:950;letter-spacing:.5px;vertical-align:middle}
