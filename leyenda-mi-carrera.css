@@ -4,3 +4,5 @@
 
 .roleline{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-top:9px}.roleline span{font-size:10px;font-weight:800;color:#f0d7a8;background:#211e1a;border:1px solid #55432a;border-radius:20px;padding:5px 8px}
 @media(max-width:650px){.roleline{grid-column:2/4;justify-content:flex-start}}
+
+.transfer-row{display:grid;grid-template-columns:78px 95px minmax(0,1fr);gap:8px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:12px}.transfer-row b{color:var(--gold)}.transfer-row strong{overflow-wrap:anywhere}.transfer-row small{grid-column:3;color:var(--muted);font-size:10px}@media(max-width:650px){.transfer-row{grid-template-columns:66px 80px minmax(0,1fr);gap:6px;font-size:11px}.transfer-row small{grid-column:1/-1}}
