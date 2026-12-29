@@ -19,3 +19,32 @@
 .agent-panel{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:14px 0;padding:15px 18px;border:1px solid #55432a;border-radius:14px;background:linear-gradient(110deg,#29221b,#191b23)}.agent-panel h3{margin:3px 0 5px;color:#fff}.agent-panel p{margin:0;color:var(--muted);font-size:12px}.agent-panel p b,.agent-strategy b{color:var(--gold)}.agent-strategy{font-size:11px;color:#d8d2c8;background:#101219;border:1px solid var(--line);border-radius:20px;padding:8px 11px;white-space:nowrap}@media(max-width:650px){.agent-panel{align-items:flex-start;flex-direction:column}.agent-strategy{white-space:normal}}
 
 .negotiation-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}.negotiation-summary span{display:flex;flex-direction:column;gap:5px;padding:11px;border:1px solid var(--line);border-radius:11px;background:#11141c;color:var(--muted);font-size:11px}.negotiation-summary strong{color:var(--gold);font-size:14px}@media(max-width:520px){.negotiation-summary{grid-template-columns:1fr}.negotiation-summary span{flex-direction:row;justify-content:space-between;align-items:center}}
+
+/* Interfaz simplificada: primero la carta y las estadísticas que importan */
+.season-strip{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border:1px solid #55432a;border-radius:12px;background:#211e1a;color:#d9c7a6;font-size:10px;font-weight:900;letter-spacing:1px}
+.season-strip b{display:inline-block;margin-left:6px;color:var(--gold);font-size:15px;letter-spacing:0}
+.main-stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:10px}
+.main-stats div{min-height:112px;text-align:center;justify-items:center;gap:10px;background:linear-gradient(160deg,#20232d,#14161d)}
+.main-stats b{font-size:clamp(25px,4vw,34px);line-height:1;color:#fff}
+.main-stats .goal-stat{border-color:#76512c;background:linear-gradient(160deg,#35271b,#19171a)}
+.main-stats .goal-stat b{color:#ffca66}
+.main-stats .assist-stat{border-color:#315b50;background:linear-gradient(160deg,#1c302c,#171a20)}
+.main-stats .assist-stat b{color:#7ee0b6}
+.main-stats .average-stat{border-color:#654b72;background:linear-gradient(160deg,#30233a,#19171f)}
+.main-stats .average-stat b{color:#d8a8ff}
+.extra-stats,.management-details,.history-details{margin-top:12px;border:1px solid var(--line);border-radius:12px;background:#14161d;overflow:hidden}
+.extra-stats summary,.management-details summary,.history-details summary{cursor:pointer;list-style:none;padding:13px 15px;color:#e5d7bd;font-size:12px;font-weight:850;min-height:46px;display:flex;align-items:center;justify-content:space-between}
+.extra-stats summary::-webkit-details-marker,.management-details summary::-webkit-details-marker,.history-details summary::-webkit-details-marker{display:none}
+.extra-stats summary:after,.management-details summary:after,.history-details summary:after{content:"＋";color:var(--gold);font-size:17px}
+.extra-stats[open] summary:after,.management-details[open] summary:after,.history-details[open] summary:after{content:"−"}
+.extra-stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0 10px 10px}
+.extra-stats-grid>div{display:grid;gap:6px;padding:11px;background:#20232b;border-radius:9px}
+.extra-stats-grid small{font-size:9px;color:var(--muted);font-weight:850}
+.extra-stats-grid b{font-size:17px;color:var(--gold);overflow-wrap:anywhere}
+.management-details .agent-panel{margin:0;border:0;border-radius:0}
+.history-details .history{padding:0 14px 12px}
+.player-card{position:relative;overflow:hidden;background:radial-gradient(circle at 50% 25%,#66502d 0,#33291d 42%,#171920 100%);border:1px solid #a47b3c;box-shadow:inset 0 0 0 3px #ffffff08,0 12px 30px #0005}
+.player-card:after{content:"";position:absolute;inset:7px;border:1px solid #d5ad6544;border-radius:12px;pointer-events:none}
+.player-top strong{font-size:42px;text-shadow:0 2px 12px #0008}
+.player-card .avatar{filter:drop-shadow(0 5px 8px #0008)}
+@media(max-width:650px){.main-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.main-stats div{min-height:92px;padding:12px}.season-strip{align-items:flex-start;flex-direction:column;gap:5px}.extra-stats-grid{grid-template-columns:1fr}.player-card{min-height:190px}.player-card:after{inset:6px}}
