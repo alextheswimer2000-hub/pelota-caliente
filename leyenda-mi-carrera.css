@@ -76,3 +76,18 @@
 .decision-options button{width:100%;min-height:48px;margin:0;text-align:left;line-height:1.3}
 .decision-hints{margin:8px 0 0!important;font-size:11px!important;color:var(--muted)!important}
 @media(max-width:520px){.decision-options{grid-template-columns:1fr}.decision-groups summary{font-size:12px}.decision-options button{padding:12px;text-align:left}}
+
+/* Historial de temporadas: ficha compacta por campaña */
+.season-history-card{padding:13px;margin:10px 0;border:1px solid var(--line);border-radius:12px;background:linear-gradient(145deg,#20232b,#15171e)}
+.season-history-card header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:10px;border-bottom:1px solid #ffffff12}
+.season-history-card header b{font-size:14px;color:var(--gold)}
+.season-history-card header span{font-size:12px;font-weight:800;text-align:right}
+.season-history-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;padding:11px 0}
+.season-history-stats>div{display:grid;gap:4px;text-align:center;padding:9px 3px;border-radius:8px;background:#11141a}
+.season-history-stats b{font-size:19px;color:#fff;font-variant-numeric:tabular-nums}
+.season-history-stats small{font-size:8px;letter-spacing:.8px;font-weight:900;color:var(--muted)}
+.season-history-stats .history-goals b{color:#ffca66}
+.season-history-stats .history-assists b{color:#7ee0b6}
+.season-history-card footer{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:10px;color:var(--muted);font-weight:850}
+.season-history-card footer strong{color:#e8d1a7;text-align:right}
+@media(max-width:520px){.season-history-card{padding:10px}.season-history-stats{gap:5px}.season-history-stats b{font-size:17px}.season-history-card header span{max-width:60%;overflow-wrap:anywhere}}
