@@ -149,3 +149,20 @@
 .season-history-stats .history-rating{background:linear-gradient(145deg,#30233a,#19171f);border:1px solid #654b72}
 .season-history-stats .history-rating b{color:#d8a8ff}
 @media(max-width:520px){.season-history-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+
+/* Gráfico de progresión: una barra por temporada, sin dependencias externas */
+.career-evolution{margin:12px 0 16px;padding:14px;border:1px solid #55432a;border-radius:13px;background:linear-gradient(145deg,#242019,#15171e);overflow:hidden}
+.career-evolution-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.career-evolution-head>div{display:grid;gap:4px}
+.career-evolution-head small{font-size:9px;font-weight:950;letter-spacing:1.2px;color:var(--gold)}
+.career-evolution-head strong{font-size:13px;color:#f5eee2}
+.career-evolution-head>b{font-size:22px;color:var(--gold);white-space:nowrap;font-variant-numeric:tabular-nums}
+.evolution-bars{display:flex;align-items:flex-end;gap:8px;min-height:145px;margin:12px 0 4px;padding:8px 4px 0;overflow-x:auto;overscroll-behavior-x:contain}
+.evolution-bar-item{display:grid;grid-template-rows:16px 104px 16px;justify-items:center;align-items:end;gap:4px;flex:1 0 30px;max-width:64px;min-width:30px}
+.evolution-bar-item>b{font-size:10px;color:#e8d4a9;font-variant-numeric:tabular-nums}
+.evolution-bar-track{display:flex;align-items:flex-end;justify-content:center;width:100%;height:104px;border-bottom:1px solid #ffffff24;background:linear-gradient(to top,#ffffff08 1px,transparent 1px);background-size:100% 25%;border-radius:5px 5px 0 0}
+.evolution-bar-track i{display:block;width:min(70%,30px);min-height:3px;border-radius:5px 5px 0 0;background:linear-gradient(180deg,#ffcf75,#b77a2d);box-shadow:0 0 12px #ffbf4730}
+.evolution-bar-item small{font-size:9px;color:var(--muted);white-space:nowrap}
+.career-evolution>p{margin:7px 0 0;color:var(--muted);font-size:10px;line-height:1.4}
+@media(max-width:520px){.career-evolution{padding:12px}.evolution-bars{gap:6px;min-height:136px}.evolution-bar-item{grid-template-rows:14px 96px 15px;flex-basis:28px}.evolution-bar-track{height:96px}}
