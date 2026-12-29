@@ -64,3 +64,15 @@
 .career-total-grid .career-assists{border-color:#315b50;background:#1a2926}
 .career-total-grid .career-assists b{color:#7ee0b6}
 @media(max-width:650px){.player-top{min-height:48px}.player-top strong{font-size:42px}.career-total{padding:12px}.career-total-grid{gap:6px}.career-total-grid>div{padding:9px 3px}}
+
+/* Decisiones de carrera agrupadas para evitar una pantalla saturada */
+.decision-groups{display:grid;gap:9px;margin:14px 0}
+.decision-groups details{border:1px solid #49414a;border-radius:11px;background:#171820;overflow:hidden}
+.decision-groups summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;padding:12px 14px;cursor:pointer;list-style:none;color:#f2dfbd;font-size:13px;font-weight:900}
+.decision-groups summary::-webkit-details-marker{display:none}
+.decision-groups summary:after{content:"＋";color:var(--gold);font-size:17px}
+.decision-groups details[open] summary:after{content:"−"}
+.decision-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0 10px 10px}
+.decision-options button{width:100%;min-height:48px;margin:0;text-align:left;line-height:1.3}
+.decision-hints{margin:8px 0 0!important;font-size:11px!important;color:var(--muted)!important}
+@media(max-width:520px){.decision-options{grid-template-columns:1fr}.decision-groups summary{font-size:12px}.decision-options button{padding:12px;text-align:left}}
