@@ -130,7 +130,7 @@
       b.addEventListener("click", () => responder(b, op.ok, actual)); caja.appendChild(b);
     });
     pintarHud(); clearInterval(timer);
-    timer = setInterval(() => { queda--; pintarHud(); if (queda <= 0) responder(null, false, actual); }, 1000);
+    timer = setInterval(() => { if (document.hidden) return; queda--; pintarHud(); if (queda <= 0) responder(null, false, actual); }, 1000);
   }
   function responder(btn, ok, p) {
     if (bloqueado) return; bloqueado = true; clearInterval(timer);
@@ -149,7 +149,7 @@
       $("feedback").textContent = (btn ? "❌ No. " : "⏰ ¡Tiempo! ") + p.e + nota;
     }
     pintarHud();
-    setTimeout(() => { i++; if (i >= TOTAL) terminar(); else pregunta(); }, 2400);
+    (function avanzar(){ setTimeout(() => { if (document.hidden) { avanzar(); return; } i++; if (i >= TOTAL) terminar(); else pregunta(); }, 2400); })();
   }
   function terminar() {
     $("juego").hidden = true; $("final").hidden = false;
