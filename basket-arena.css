@@ -64,3 +64,13 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}button:not
 @media(hover:none) and (pointer:coarse){
  .mode:hover,.difficulty:hover:not(:disabled),.sound-toggle:hover{filter:none}
 }
+
+
+/* Rendimiento móvil: difiere el layout de tarjetas secundarias fuera de pantalla. */
+@media (max-width: 760px) {
+  .layout .left > .card:not(.arena),
+  .layout .right > .card {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 480px;
+  }
+}
