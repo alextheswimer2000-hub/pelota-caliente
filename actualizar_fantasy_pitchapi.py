@@ -342,10 +342,20 @@ def number(value: Any) -> float:
 
 
 def first_stat(stats: dict[str, Any], aliases: tuple[str, ...]) -> tuple[bool, float]:
+    # Algunos proveedores envían una clave normalizada a cero y otra alias
+    # con el dato real. Conserva la prioridad, pero no deja que ese cero
+    # tape una métrica positiva disponible en el mismo registro.
+    found = False
+    zero_value = 0.0
     for alias in aliases:
-        if alias in stats and stats[alias] is not None:
-            return True, number(stats[alias])
-    return False, 0.0
+        if alias not in stats or stats[alias] is None:
+            continue
+        value = number(stats[alias])
+        if value != 0:
+            return True, value
+        found = True
+        zero_value = value
+    return (True, zero_value) if found else (False, 0.0)
 
 
 def calculate_match_points(position: str | None, stats: dict[str, Any]) -> dict[str, Any] | None:
