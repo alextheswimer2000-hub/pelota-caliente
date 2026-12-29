@@ -375,3 +375,16 @@ button{touch-action:manipulation}
 .market-more{grid-column:1/-1;min-height:48px;border:1px solid #46536a;border-radius:11px;background:#1b2431;color:#e8edf5;font-weight:900;font-size:12px;cursor:pointer}
 .market-more:hover{border-color:var(--gold);color:var(--gold)}
 @media(max-width:820px){#market .player-card{content-visibility:auto;contain-intrinsic-size:auto 430px}}
+
+
+/* Rendimiento móvil: evita calcular paneles largos hasta que se acerquen a pantalla. */
+@media (max-width: 760px) {
+  #squadPanel,
+  #transferHistoryPanel,
+  #fantasyRoundPanel,
+  #leaguePanel,
+  #howToPlay {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 900px;
+  }
+}
