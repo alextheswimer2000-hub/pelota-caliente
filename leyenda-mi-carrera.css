@@ -194,3 +194,7 @@
  .career-total-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
  .career-total-grid b{font-size:17px}
 }
+
+/* Escudos y selector de clubes por competición en Leyenda */
+.fields label{min-width:0}.club-preview{display:flex;align-items:center;gap:8px;min-height:34px;margin-top:7px;color:#e8d4a9;font-size:11px;font-weight:800}.club-preview-crest{width:28px;height:28px;object-fit:contain}.club-crest{width:34px;height:34px;object-fit:contain;flex:0 0 34px}.club-crest-fallback{display:inline-grid;place-items:center;border-radius:50%;background:#29231b;border:1px solid #806137;color:#f4ce79;font-size:10px;font-weight:950}.player-identity-copy #clubLine{display:flex;align-items:center;gap:8px}.player-identity-copy #clubLine .club-crest{width:25px;height:25px;flex-basis:25px}.offer-club{display:flex;align-items:center;gap:10px;min-width:0}.offer-club strong{display:grid;gap:3px;color:var(--gold);font-size:14px}.offer-club strong small{color:var(--muted);font-size:10px;font-weight:700}.offer-card>strong{color:var(--gold)}
+@media(max-width:650px){.club-preview{font-size:10px}.offer-club{padding:3px 0}}
