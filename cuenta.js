@@ -30,6 +30,7 @@
 
   let client = null;
   let identity = null; // {id, username, avatar, points, coins}
+  let identityResolved = false; // no mostrar «Acceder» hasta comprobar la sesión persistida
   let identityToken = 0; // una carga vieja nunca pinta sobre una sesión nueva
   let identityLoadedAt = 0;
   let profileBusy = false;
@@ -117,7 +118,8 @@ header .brand,header.top .brand,.topbar .topbrand,main>.top .brand{flex:0 1 auto
         avatar.textContent = "👤";
         const link = document.createElement("a");
         link.href = "./index.html";
-        link.textContent = "Acceder";
+        link.textContent = identityResolved ? "Acceder" : "Comprobando sesión…";
+        link.setAttribute("aria-label", identityResolved ? "Iniciar sesión en Pelota Caliente" : "Comprobando tu sesión guardada");
         name.append(link);
         row.append(name);
         meta.append(row);
@@ -176,6 +178,7 @@ header .brand,header.top .brand,.topbar .topbrand,main>.top .brand{flex:0 1 auto
       return identity;
     const token = ++identityToken;
     if (!user) {
+      identityResolved = true;
       identityLoadedAt = 0;
       identity = null;
       paintIdentity();
@@ -227,6 +230,7 @@ header .brand,header.top .brand,.topbar .topbrand,main>.top .brand{flex:0 1 auto
     favoriteIds = [...new Set(favoriteIds.filter((x) => typeof x === "string"))].slice(0, 5);
     /* Pintar ya username/avatar/puntos sin esperar a los escudos. */
     identity = { id: user.id, username, avatar, points, coins, favoriteCrests };
+    identityResolved = true;
     identityLoadedAt = Date.now();
     paintIdentity();
     if (favoriteIds.length) {
