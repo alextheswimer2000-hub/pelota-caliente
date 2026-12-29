@@ -1,39 +1,39 @@
 <!doctype html>
-<html lang="es">
-<head>
+<html lang="es"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101116"><title>Leyenda: Mi Carrera | Pelota Caliente</title>
-<meta name="description" content="Construye tu leyenda como futbolista. Decide tu futuro, cambia de club y conquista títulos en temporadas rápidas.">
-<link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="manifest" href="./manifest.json">
-<link rel="canonical" href="https://pelotacaliente.es/leyenda-mi-carrera.html">
-<link rel="stylesheet" href="./leyenda-mi-carrera.css"><link rel="stylesheet" href="./navegacion.css"><link rel="stylesheet" href="./barra-inferior.css"><link rel="stylesheet" href="./accesibilidad.css">
-</head>
-<body>
+<meta name="description" content="Conviértete en una leyenda del fútbol. Decide tu futuro, cambia de club y conquista títulos en temporadas rápidas.">
+<link rel="canonical" href="https://pelotacaliente.es/leyenda-mi-carrera.html"><link rel="manifest" href="./manifest.json"><link rel="icon" href="./icon.svg">
+<link rel="preconnect" href="https://dhqyayfjthubyauxfndv.supabase.co" crossorigin>
+<link rel="stylesheet" href="./navegacion.css"><link rel="stylesheet" href="./barra-inferior.css"><link rel="stylesheet" href="./accesibilidad.css"><link rel="stylesheet" href="./leyenda-mi-carrera.css">
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4"></script><script defer src="./supabase-guard.js"></script><script defer src="./cuenta.js"></script><script defer src="./leyenda-mi-carrera.js"></script>
+</head><body>
 <header class="top"><a class="brand" href="./juegos.html">PELOTA <b>CALIENTE</b></a><span>JUEGOS · MODO JUGADOR</span><a href="./juegos.html">← Juegos</a></header>
 <main class="wrap">
-<section class="hero"><p class="eyebrow">TU HISTORIA · TU LEYENDA</p><h1>LEYENDA: <em>MI CARRERA</em></h1><p>Empieza desde abajo, toma decisiones, cambia de equipo y escribe una carrera irrepetible. Una temporada en segundos.</p></section>
+<section class="hero"><p class="eyebrow">TU HISTORIA · TU LEYENDA</p><h1>LEYENDA: <em>MI CARRERA</em></h1><p>Tu carrera como futbolista. Temporadas rápidas, decisiones que importan, fichajes, premios y una historia que no se repite.</p><div class="hero-tags"><span>⚡ TEMPORADAS RÁPIDAS</span><span>📨 MERCADO DE FICHAJES</span><span>🏆 PALMARÉS HISTÓRICO</span></div></section>
+<div class="cloudbar"><span id="cloudStatus" role="status">Comprobando cuenta y guardado…</span><button id="loadCloud" class="secondary" hidden>Cargar partida online</button></div>
 <section id="setup" class="panel setup">
-<h2>Empieza tu carrera</h2><p class="muted">Crea a tu futbolista y elige dónde empieza su historia.</p>
+<div class="section-head"><div><p class="eyebrow">NUEVO FUTBOLISTA</p><h2>Empieza tu leyenda</h2></div><span class="live">NUEVA PARTIDA</span></div>
+<p class="muted">Crea tu jugador y elige el primer vestuario. Podrás cambiar de club cuando quieras.</p>
 <div class="fields">
 <label>Nombre del jugador<input id="playerName" maxlength="24" placeholder="Ej. Alejandro" autocomplete="given-name"></label>
-<label>Nacionalidad<select id="nationality"><option>España</option><option>Argentina</option><option>Brasil</option><option>Francia</option><option>Inglaterra</option><option>Portugal</option><option>Alemania</option><option>Uruguay</option><option>Marruecos</option><option>Colombia</option></select></label>
+<label>Nacionalidad<select id="nationality"><option>España</option><option>Argentina</option><option>Brasil</option><option>Francia</option><option>Inglaterra</option><option>Portugal</option><option>Alemania</option><option>Uruguay</option><option>Marruecos</option><option>Colombia</option><option>Italia</option><option>Países Bajos</option></select></label>
 <label>Posición<select id="position"><option value="DC">Delantero centro</option><option value="EI">Extremo izquierdo</option><option value="ED">Extremo derecho</option><option value="MCO">Mediapunta</option><option value="MC">Centrocampista</option><option value="MCD">Pivote</option><option value="DFC">Defensa central</option><option value="LI">Lateral izquierdo</option><option value="LD">Lateral derecho</option><option value="POR">Portero</option></select></label>
-<label>Club de inicio<select id="club"><option value="Almendralejo FC|Primera RFEF|58">Almendralejo FC · Primera RFEF</option><option value="CD Badajoz|Primera RFEF|60">CD Badajoz · Primera RFEF</option><option value="Málaga CF|Segunda División|64">Málaga CF · Segunda</option><option value="Real Zaragoza|Segunda División|65">Real Zaragoza · Segunda</option><option value="Real Betis|LaLiga|70">Real Betis · LaLiga</option><option value="Sevilla FC|LaLiga|71">Sevilla FC · LaLiga</option><option value="Atlético de Madrid|LaLiga|78">Atlético de Madrid · LaLiga</option><option value="FC Barcelona|LaLiga|82">FC Barcelona · LaLiga</option><option value="Real Madrid|LaLiga|84">Real Madrid · LaLiga</option></select></label>
+<label>Primer club<select id="club">
+<option value="CD Badajoz|Primera RFEF|57">CD Badajoz · Primera RFEF</option><option value="Mérida AD|Primera RFEF|59">Mérida AD · Primera RFEF</option><option value="Málaga CF|Segunda División|64">Málaga CF · Segunda</option><option value="RC Deportivo|Segunda División|66">RC Deportivo · Segunda</option><option value="Real Zaragoza|Segunda División|65">Real Zaragoza · Segunda</option><option value="Granada CF|Segunda División|65">Granada CF · Segunda</option><option value="Real Betis|LaLiga|72">Real Betis · LaLiga</option><option value="Sevilla FC|LaLiga|73">Sevilla FC · LaLiga</option><option value="Villarreal CF|LaLiga|76">Villarreal CF · LaLiga</option><option value="Atlético de Madrid|LaLiga|81">Atlético de Madrid · LaLiga</option><option value="FC Barcelona|LaLiga|85">FC Barcelona · LaLiga</option><option value="Real Madrid|LaLiga|87">Real Madrid · LaLiga</option><option value="Arsenal|Premier League|83">Arsenal · Premier League</option><option value="Liverpool|Premier League|85">Liverpool · Premier League</option><option value="Manchester City|Premier League|88">Manchester City · Premier League</option><option value="Bayern Múnich|Bundesliga|84">Bayern Múnich · Bundesliga</option><option value="Inter|Serie A|82">Inter · Serie A</option><option value="PSG|Ligue 1|83">PSG · Ligue 1</option></select></label>
 </div><button id="startCareer" class="primary">⚽ EMPEZAR MI CARRERA</button>
 </section>
 <section id="career" hidden>
 <div class="dashboard">
-<article class="player-card"><div class="player-top"><span id="positionBadge">DC</span><strong id="rating">65</strong></div><div class="avatar">⚽</div><h2 id="displayName">Jugador</h2><p id="clubLine" class="muted"></p><div class="player-meta"><span id="age">17 años</span><span id="nationalityLine">España</span></div></article>
-<div class="stats-grid">
-<div><small>TEMPORADA</small><b id="season">2026/27</b></div><div><small>PARTIDOS</small><b id="apps">0</b></div><div><small>GOLES</small><b id="goals">0</b></div><div><small>ASISTENCIAS</small><b id="assists">0</b></div><div><small>TÍTULOS</small><b id="titles">0</b></div><div><small>BALONES DE ORO</small><b id="ballons">0</b></div>
-</div></div>
-<div class="panel"><div class="section-head"><div><p class="eyebrow">CENTRO DE NOTICIAS</p><h2>Tu carrera, al minuto</h2></div><span class="live">● EN DIRECTO</span></div><div id="feed" class="feed" aria-live="polite"><p>Tu historia está a punto de comenzar.</p></div><div id="decision" class="decision" hidden></div><button id="nextSeason" class="primary">▶ SIMULAR TEMPORADA</button></div>
-<div class="panel"><div class="section-head"><h2>Palmarés y trayectoria</h2><span class="muted">HISTORIAL</span></div><div class="trophy-grid"><div><b id="leagueTitles">0</b><small>Ligas</small></div><div><b id="champions">0</b><small>Champions</small></div><div><b id="cups">0</b><small>Copas</small></div><div><b id="goldenBoots">0</b><small>Botas de Oro</small></div><div><b id="bestPlayer">0</b><small>Mejor jugador</small></div></div><h3>Historial de temporadas</h3><div id="history" class="history"><p class="muted">Todavía no has disputado ninguna temporada.</p></div></div>
-<div class="actions"><button id="saveCareer" class="secondary">Guardar carrera</button><button id="newCareer" class="secondary">Nueva carrera</button></div>
+<article class="player-card"><div class="player-top"><span id="positionBadge">DC</span><strong id="rating">65</strong></div><div class="avatar" id="playerAvatar">⚽</div><h2 id="displayName">Jugador</h2><p id="clubLine" class="muted"></p><div class="player-meta"><span id="age">17 años</span><span id="nationalityLine">España</span><span id="contractLine">Contrato: 3 años</span></div><div class="potential">POTENCIAL <b id="potential">89</b></div></article>
+<div class="career-overview"><div class="stats-grid">
+<div><small>TEMPORADA</small><b id="season">2026/27</b></div><div><small>PARTIDOS</small><b id="apps">0</b></div><div><small>GOLES</small><b id="goals">0</b></div><div><small>ASISTENCIAS</small><b id="assists">0</b></div><div><small>NOTA MEDIA</small><b id="average">—</b></div><div><small>VALOR ESTIMADO</small><b id="value">—</b></div></div>
+<div class="career-total"><span>TOTALES DE TU CARRERA</span><b id="careerTotals">0 PJ · 0 G · 0 A</b></div></div></div>
+<div class="panel"><div class="section-head"><div><p class="eyebrow">CENTRO DE NOTICIAS</p><h2>Tu carrera, al minuto</h2></div><span class="live">● TU HISTORIA</span></div><div id="feed" class="feed" aria-live="polite"><p>Tu historia está a punto de comenzar.</p></div><div id="decision" class="decision" hidden></div><button id="nextSeason" class="primary">▶ SIMULAR TEMPORADA</button><p class="sim-note">Cada temporada resume liga, copas, rendimiento, premios y noticias. No hay entrenamientos ni descansos.</p></div>
+<div class="panel"><div class="section-head"><div><p class="eyebrow">TROFEOS Y PREMIOS</p><h2>Tu palmarés</h2></div><span class="muted">DEBUT A RETIRADA</span></div><div class="trophy-grid"><div><b id="leagueTitles">0</b><small>Ligas</small></div><div><b id="champions">0</b><small>Champions</small></div><div><b id="cups">0</b><small>Copas</small></div><div><b id="goldenBoots">0</b><small>Botas de Oro</small></div><div><b id="ballons">0</b><small>Balones de Oro</small></div><div><b id="bestPlayer">0</b><small>Mejor jugador</small></div><div><b id="nationalTitles">0</b><small>Selección</small></div></div><h3>Historial de temporadas</h3><div id="history" class="history"><p class="muted">Todavía no has disputado ninguna temporada.</p></div></div>
+<div class="actions"><button id="saveCareer" class="secondary">Guardar partida</button><button id="retireCareer" class="secondary">Retirarme</button><button id="newCareer" class="secondary">Nueva carrera</button></div>
 </section>
-<p class="footnote">Las carreras se guardan en este dispositivo. La sincronización entre dispositivos se añadirá cuando esté conectada al guardado de cuenta.</p>
+<p class="footnote">Las estadísticas y los resultados de esta modalidad son simulados dentro del juego. La partida se guarda en este dispositivo y, al iniciar sesión, también en tu cuenta de Pelota Caliente.</p>
 </main>
-<script defer src="./leyenda-mi-carrera.js"></script>
 <nav id="pcSiteNav" aria-label="Navegación principal"><a href="./index.html"><b>⌂</b>INICIO</a><a href="./marcadores.html"><b>⚽</b>MARCADORES</a><a href="./clasificaciones.html"><b>▤</b>LIGAS</a><a href="./juegos.html"><b>🎮</b>JUEGOS</a><a href="./leyenda-mi-carrera.html"><b>⭐</b>LEYENDA</a></nav>
-<script defer src="./navegacion.js"></script><script defer src="./cuenta.js"></script>
 </body></html>
