@@ -48,6 +48,10 @@ def test_keeper_evidence_and_scoring():
     scored = fp.calculate_match_points(
         "DEL", {"minutes_played": 90, "owngoal": 1, "missed_penalty": 1})
     assert scored["points"] == 3 - 2 - 2, scored
+    # Un alias vacío/cero no debe ocultar la estadística real del proveedor.
+    scored = fp.calculate_match_points(
+        "POR", {"minutes_played": 90, "saves": 0, "_ave_": 3})
+    assert scored["points"] == 4, scored
 
 
 def test_future_rounds_never_move_start_later():
