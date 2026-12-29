@@ -29,7 +29,7 @@ function showOffers(){
   const performanceBonus=clamp((lastAverage-6.5)*7,-8,12),reputationBonus=clamp((game.internationalApps||0)*.12+((game.trophies?.league||0)+(game.trophies?.champions||0)*2+(game.trophies?.cups||0))*.9,0,10),contractBonus=(game.contractYears||0)<=1?5:(game.contractYears||0)>=3?-2:0;const strategyInterest=agent.strategy==='ambitious'?(gap>=0?5:-3):agent.strategy==='loyal'?(gap<=0?5:-5):0;const agentBonus=Math.round((agent.trust-50)*.12+(agent.reputation-40)*.08);const interest=clamp(58-Math.max(0,gap)*6+Math.max(0,-gap)*1.4+ageBonus+ambitionBonus+performanceBonus+reputationBonus+contractBonus+strategyInterest+agentBonus,5,96);
   const role=rating-c[2]>=5?'starter':rating-c[2]>=-2?'rotation':'superSub';const contractYears=rand(3,5),weeklyWage=baseWage(rating,c[2],role);return {club:c,interest,role,distance:Math.abs(c[2]-rating),contractYears,weeklyWage};
  }).filter(x=>rand(1,100)<=x.interest).sort((x,y)=>x.distance-y.distance||y.interest-x.interest);
- const offers=pool.slice(0,4);
+ let offers=pool.slice(0,4);if(!offers.length){const fallback=clubs.filter(c=>c[0]!==game.club&&c[2]>=minReach&&c[2]<=maxReach).map(c=>{const gap=c[2]-rating,role=rating-c[2]>=5?'starter':rating-c[2]>=-2?'rotation':'superSub',interest=clamp(54-Math.max(0,gap)*5+Math.max(0,-gap)*1.2+(age<=23?7:0)+(lastAverage>=7.8?8:0),18,82);return{club:c,interest,role,distance:Math.abs(c[2]-rating),contractYears:rand(2,4),weeklyWage:baseWage(rating,c[2],role)};}).sort((x,y)=>x.distance-y.distance);offers=fallback.slice(0,Math.min(2,fallback.length));}
  const roleName={starter:'Titular',rotation:'Rotación',superSub:'Revulsivo'};
  const loanEligible=age<=24?offers.filter(x=>x.club[2]<=level-3&&x.club[2]>=Math.max(52,level-17)).slice(0,2):[];
  if(!offers.length){
