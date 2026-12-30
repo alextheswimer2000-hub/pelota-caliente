@@ -1,58 +1,61 @@
 {
-  "ultima_actualizacion": "2026-12-30T00:45:12.001540+00:00",
+  "ultima_actualizacion": "2026-12-30T01:47:14.367350+00:00",
   "total_noticias": 100,
   "total_con_resumen_propio": 88,
   "pendientes_de_resumen": 12,
-  "pendientes_resumibles_auto": 4,
+  "pendientes_resumibles_auto": 5,
   "diagnostico_resumenes": {
-    "actualizado": "2026-12-30T00:45:40.970968+00:00",
+    "actualizado": "2026-12-30T01:48:00.498854+00:00",
     "total": 100,
     "con_resumen_propio": 88,
     "pendientes_total": 12,
-    "pendientes_resumibles": 4,
+    "pendientes_resumibles": 5,
     "no_resumibles_auto": {
+      "directo_en_vivo": 1,
       "pagina_de_datos": 3,
       "video_o_galeria": 1,
-      "directo_en_vivo": 2,
       "enlace_indirecto": 2
     },
-    "no_resumibles_total": 8,
-    "cobertura_sobre_resumibles_pct": 95.7,
+    "no_resumibles_total": 7,
+    "cobertura_sobre_resumibles_pct": 94.6,
     "ultima_ejecucion": {
-      "fecha": "2026-12-30T00:45:40.964081+00:00",
-      "revisados": 13,
-      "generados": 10,
-      "descartes": {},
-      "en_espera_omitidos": 1,
+      "fecha": "2026-12-30T01:48:00.489090+00:00",
+      "revisados": 14,
+      "generados": 6,
+      "descartes": {
+        "sin_texto": 2,
+        "copia_literal": 3
+      },
+      "en_espera_omitidos": 0,
       "segunda_pasada": {
-        "revisados": 0,
+        "revisados": 3,
         "generados": 0
       },
-      "aplazados_segunda_pasada": 3,
+      "aplazados_segunda_pasada": 0,
       "reintentos_espera": {
         "revisados": 0,
         "generados": 0
       },
-      "imagenes_nuevas": 5,
-      "imagenes_revisadas": 3
+      "imagenes_nuevas": 3,
+      "imagenes_revisadas": 2
     },
     "baloncesto_por_competicion": {
       "nba": {
-        "total": 8,
-        "con_resumen_propio": 7,
-        "con_imagen": 8,
+        "total": 7,
+        "con_resumen_propio": 6,
+        "con_imagen": 7,
         "enlace_indirecto": 0
       },
       "acb": {
-        "total": 11,
-        "con_resumen_propio": 11,
-        "con_imagen": 11,
+        "total": 9,
+        "con_resumen_propio": 9,
+        "con_imagen": 9,
         "enlace_indirecto": 0
       },
       "euroliga": {
-        "total": 18,
-        "con_resumen_propio": 15,
-        "con_imagen": 18,
+        "total": 17,
+        "con_resumen_propio": 14,
+        "con_imagen": 17,
         "enlace_indirecto": 0
       },
       "baloncesto": {
@@ -64,16 +67,16 @@
     }
   },
   "diagnostico_imagenes": {
-    "actualizado": "2026-12-30T00:45:40.971028+00:00",
+    "actualizado": "2026-12-30T01:48:00.498939+00:00",
     "total": 100,
     "con_imagen": 100,
     "sin_imagen": 0
   },
-  "duplicados_descartados": 21,
+  "duplicados_descartados": 18,
   "directos_duplicados_descartados": 1,
-  "casi_identicas_descartadas": 20,
+  "casi_identicas_descartadas": 18,
   "sin_fecha_descartadas": 0,
-  "caducadas_48h_descartadas": 452,
+  "caducadas_48h_descartadas": 453,
   "fuentes": [
     {
       "medio": "Marca",
@@ -122,12 +125,12 @@
     },
     {
       "medio": "Champions League · Actualidad internacional",
-      "noticias": 11,
+      "noticias": 10,
       "estado": "Correcto"
     },
     {
       "medio": "Europa League · Actualidad internacional",
-      "noticias": 20,
+      "noticias": 21,
       "estado": "Correcto"
     },
     {
@@ -137,12 +140,12 @@
     },
     {
       "medio": "LaLiga · Actualidad internacional",
-      "noticias": 27,
+      "noticias": 28,
       "estado": "Correcto"
     },
     {
       "medio": "Serie A · Actualidad internacional",
-      "noticias": 14,
+      "noticias": 17,
       "estado": "Correcto"
     },
     {
@@ -162,7 +165,7 @@
     },
     {
       "medio": "MLS · Actualidad internacional",
-      "noticias": 26,
+      "noticias": 27,
       "estado": "Correcto"
     },
     {
@@ -177,12 +180,12 @@
     },
     {
       "medio": "ESPN · Fútbol",
-      "noticias": 14,
+      "noticias": 13,
       "estado": "Correcto"
     },
     {
       "medio": "ESPN Deportes · NBA",
-      "noticias": 21,
+      "noticias": 19,
       "estado": "Correcto"
     },
     {
@@ -202,12 +205,12 @@
     },
     {
       "medio": "ESPN · NBA",
-      "noticias": 2,
+      "noticias": 1,
       "estado": "Correcto"
     },
     {
       "medio": "ACB · Liga Endesa",
-      "noticias": 20,
+      "noticias": 21,
       "estado": "Correcto"
     },
     {
@@ -247,7 +250,7 @@
     },
     {
       "medio": "ESPN Deportes",
-      "noticias": 20,
+      "noticias": 22,
       "estado": "Correcto"
     },
     {
@@ -465,18 +468,6 @@
     }
   ],
   "enlaces_resueltos_google": {
-    "58361ebeeb1e28aa": "https://as.com/baloncesto/nba/desgracias-y-sustos-en-la-bahia-f202612-n/",
-    "a668f1c2c834e97d": "https://espndeportes.espn.com/basquetbol/nba/duelo/_/juegoId/401910195",
-    "c04e099d473a45a2": "https://www.infobae.com/colombia/deportes/2026/12/29/jhon-jader-duran-podria-jugar-el-clasico-de-lisboa-el-tecnico-marco-silva-confirmo-el-alta-medica-del-colombiano/",
-    "46fe9c1bd05e62ac": "https://m.dongqiudi.com/es/article/100105657",
-    "aefe0f6a0f80221f": "https://m.dongqiudi.com/es/article/100109471",
-    "d75952a2307e4793": "https://www.sport.es/es/videos/futbol-internacional/bundesliga/20261226/primer-balance-26-27-bundesliga/137845812.shtml",
-    "16d89ac0a568af89": "https://www.goal.com/es/noticias/bundesliga-o-espana-lo-importante-es-salir-marvin-ducksch-amigo-de-fuellkrug-ante-un-traspaso-invernal/blt0de30b17eb934700",
-    "73e8aa97bed1bfef": "https://m.dongqiudi.com/es/article/100106020",
-    "1d2322bc2a99f1fa": "https://as.com/baloncesto/euroliga/musa-el-madrid-me-ofrecio-seguir-cinco-anos-pero-no-estabamos-en-la-misma-pagina-f202612-n/",
-    "f8ad61aceeb8d88d": "https://acb.com/es/liga/noticias/novedades-y-parte-medico-de-la-jornada-15-146799",
-    "129545742a9f2809": "https://www.eurohoops.net/es/euroleague-es/2056968/shengelia-explica-su-salida-del-barca-fue-la-decision-mas-dificil-de-mi-carrera/",
-    "8a8c2dcab4ba979e": "https://as.com/baloncesto/nba/lebron-no-esta-acostumbrado-a-un-equipo-mas-grande-que-el-f202612-n/",
     "e4b45716e00f8cdb": "https://www.espn.com/nba/story/_/id/50902680/sources-nuggets-granting-veteran-demar-derozan-release",
     "13d801fc0d751dad": "https://www.mundodeportivo.com/baloncesto/nba/20261228/1004267352/mark-daigneault-entrenador-aday-mara-desayunando-me-dijo-tirar-triple-manana-tomo-tres-tendre-ponerle-poco-freno.html",
     "564ef3a82970ccaf": "https://www.beinsports.com/es-us/football/ligue-1/articles/esteban-lepaul-reina-entre-los-10-m%C3%A1ximos-goleadores-de-la-ligue-1-en-2026-2026-12-28",
@@ -664,7 +655,19 @@
     "25e82567340eb191": "https://m.dongqiudi.com/es/article/100110422",
     "f0abb429e6b8349e": "https://sports.yahoo.com/soccer/articles/inter-considering-summer-move-man-070000498.html",
     "ebc8ac82abc93daf": "https://m.dongqiudi.com/es/news/538339",
-    "be1b9a492d82fd51": "https://www.sopitas.com/deportes/champions-laliga-bundesliga-cuando-regresan-ligas-europeas-navidad-ano-nuevo/"
+    "be1b9a492d82fd51": "https://www.sopitas.com/deportes/champions-laliga-bundesliga-cuando-regresan-ligas-europeas-navidad-ano-nuevo/",
+    "a799de116abc8859": "https://www.marca.com/baloncesto/nba/blazers-nets/2026/12/30/02_0202_20261230_7428_7414-directo.html",
+    "c95449ff31067ab9": "https://as.com/baloncesto/euroliga/sekulic-tenemos-que-mejorar-en-la-identidad-que-queremos-tener-f202612-n/",
+    "f1c42c2e8dc809c3": "https://www.mundodeportivo.com/baloncesto/nba/20261229/1004267765/jugada-rara-dos-tapones-cuatro-jugadores-segundo.html",
+    "e3f2ec9e0023295b": "https://as.com/baloncesto/acb/homesley-deja-el-zaragoza-f202612-n/",
+    "176140f9629e276d": "https://as.com/baloncesto/euroliga/martinez-el-dubai-juega-muy-fisico-f202612-n/",
+    "9ae8a3a9ff75480a": "https://www.marca.com/baloncesto/nba/2026/12/28/increible-intrahistoria-detras-epica-victoria-thunder-houston.html",
+    "70dc6a2cb85e95f5": "https://m.dongqiudi.com/es/article/100110635",
+    "eb43ba3cdee96fa7": "https://m.dongqiudi.com/es/coppa-italia",
+    "814855aed76ba11e": "https://www.beinsports.com/es-us/football/serie-a/articles/kevin-de-bruyne-tiene-un-pie-fuera-de-napoli-y-psv-acelera-por-su-fichaje-2026-12-28",
+    "0b999d5b6f1e07d1": "https://www.ondavasca.com/la-bundesliga-el-titulo-mas-disputado-de-europa/",
+    "87412e633b177b74": "https://www.beinsports.com/es-us/football/serie-a/articles/nico-paz-ya-no-tiene-prisa-por-volver-al-real-madrid-2026-12-27",
+    "bee13fa911774c63": "https://m.dongqiudi.com/es/news/533482"
   },
   "intentos_resolucion_google": {
     "bf67a4bcaaba59f6": "2026-12-20T00:02:17.917900+00:00",
@@ -682,6 +685,27 @@
     "f0437862735b0e78": "2026-12-24T02:30:48.624546+00:00"
   },
   "noticias": [
+    {
+      "titulo": "Blazers - Nets en directo | Última hora de NBA en vivo hoy",
+      "medio": "MARCA",
+      "enlace": "https://www.marca.com/baloncesto/nba/blazers-nets/2026/12/30/02_0202_20261230_7428_7414-directo.html",
+      "fecha": "2026-12-30T01:30:00+00:00",
+      "competicion": "nba",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "imagen": "https://objetos.estaticos-marca.com/assets/amp/AMP-DIRECTO-baloncesto-es.png"
+    },
+    {
+      "titulo": "De descender con Aldosivi al fútbol mexicano: Martín García jugará en Necaxa",
+      "medio": "Olé",
+      "enlace": "https://www.ole.com.ar/futbol-internacional/america/aldosivi-necaxa-venta-martin-garcia-presentacion-oficial_0_EkfAUOOGC7.html",
+      "fecha": "2026-12-30T01:12:57+00:00",
+      "competicion": "internacional",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.ole.com.ar/images/2026/12/30/pLD7hX72a_1200x630__1.jpg",
+      "resumen_propio": "El volante Martín García, tras descender con Aldosivi, firma un contrato de cuatro años con Necaxa hasta 2030. El club mexicano lo presentó oficialmente tras su traspaso para reforzar su mediocampo."
+    },
     {
       "titulo": "Sigue un nuevo episodio de Euroleague & Friends con Marcelinho Huertas",
       "medio": "MARCA",
@@ -873,17 +897,8 @@
       "competicion": "laliga",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/29/6b34346c74f38.jpeg"
-    },
-    {
-      "titulo": "Pacers - Clippers en directo | Última hora de NBA en vivo hoy",
-      "medio": "MARCA",
-      "enlace": "https://www.marca.com/baloncesto/nba/pacers-clippers/2026/12/30/02_0202_20261230_7411_7424-directo.html",
-      "fecha": "2026-12-29T22:30:00+00:00",
-      "competicion": "nba",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://objetos.estaticos-marca.com/assets/amp/AMP-DIRECTO-baloncesto-es.png"
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/29/6b34346c74f38.jpeg",
+      "resumen_propio": "Más de mil aficionados acudieron al Martínez Valero para ver el primer entrenamiento a puertas abiertas de Eduardo Coudet, quien recibió aplausos de los seguidores. La jornada sirvió para recaudar alimentos y coincidir con el debut del técnico en el estadio tras su llegada."
     },
     {
       "titulo": "Video: el golazo de Taty Castellanos en el triunfo de West Ham ante Southampton",
@@ -917,17 +932,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://img.asmedia.epimg.net/resizer/v2/BXNJVP2USVAP7EVCTTNA2VWA4U.JPG?auth=cfcd988687ab1f42b83808288025c6ab3528dc99e3f227dd3c0f517eec66b0d0",
       "resumen_propio": "Mourinho ha autorizado la salida de Thiago al Racing porque considera que Trent Alexander-Arnold le \"convence\" como mediocentro y cubre la falta de efectivos en esa posición."
-    },
-    {
-      "titulo": "El puesto a reforzar que es prioridad en Independiente",
-      "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/independiente/gustavoalvarez-independiente-sergioaguero-lucianonakis_0_cN8W6TKfdM.html",
-      "fecha": "2026-12-29T22:22:33+00:00",
-      "competicion": "argentina",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/12/29/wfpGpjcS8_1200x630__1.jpg",
-      "resumen_propio": "El nuevo técnico de Independiente, Gustavo Álvarez, ha señalado como prioridad la contratación de un delantero para paliar la sequía goleadora del equipo."
     },
     {
       "titulo": "Musa: \"El Madrid me ofreció seguir cinco años, pero no estábamos en la misma página\"",
@@ -1073,16 +1077,6 @@
       "resumen_propio": "El entrenador de Brighton, Roberto De Zerbi, criticó al delantero Omar Marmoush por falta de intensidad, pero el egipcio marcó y el Tottenham empató 1-1."
     },
     {
-      "titulo": "Mercado de fichajes, en directo: rumores, altas y bajas de LaLiga, Premier, Serie A...",
-      "medio": "AS",
-      "enlace": "https://as.com/futbol/internacional/mercado-de-fichajes-en-directo-rumores-altas-y-bajas-de-laliga-premier-serie-a-f202612-d-29/",
-      "fecha": "2026-12-29T21:35:49+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://vdmedia.as.com/mcv/diarioas/multimedia/20261223/1252610_114819_still.0000001.jpg"
-    },
-    {
       "titulo": "1-1: El Tottenham pone contra las cuerdas al Brighton",
       "medio": "Mundo Deportivo",
       "enlace": "https://www.mundodeportivo.com/futbol/premier-league/20261229/1004268157/brighton-tottenham.html",
@@ -1157,6 +1151,17 @@
       "tipo_contenido": "noticia",
       "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/29/6b3418fdb67ed.jpeg",
       "resumen_propio": "Neymar ha sido padre por quinta vez tras el nacimiento de Mariah, su tercera hija con Bruna Biancardi, quien ha agradecido en redes sociales la vida de su hija."
+    },
+    {
+      "titulo": "Owen Elding, en la lista del Bolonia para reemplazar a Dovbyk",
+      "medio": "Tu Futbolero",
+      "enlace": "https://www.tufutbolero.com/novedades/owen-elding-en-la-lista-del-bolonia-para-reemplazar-a-dovbyk-3fa26f",
+      "fecha": "2026-12-29T20:32:15+00:00",
+      "competicion": "seriea",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "resumen_propio": "El Bolonia ha situado a Owen Elding como su primera opción para sustituir a Artem Dovbyk, según Football Italia. El delantero irlandés de 20 años, que suma nueve goles en el Hibernian, también es seguido por el Atalanta.",
+      "imagen": "https://www.tufutbolero.com/cabeceras/v4/owen-elding-en-la-lista-del-bolonia-para-reemplazar-a-dovbyk-3fa26f/es.jpg"
     },
     {
       "titulo": "PAU CUBARSÍ Y LAS TRADICIONES NAVIDEÑAS",
@@ -1256,6 +1261,16 @@
       "resumen_propio": "El Nápoles ha cerrado el fichaje del brasileño André, procedente del Corinthians, por cinco temporadas hasta 2032, para sustituir a Kevin de Bruyne. El traspaso, de bajo coste, se materializa tras semanas de negociación y con el jugador viajando a Roma para pasar reconocimiento médico."
     },
     {
+      "titulo": "Van Bommel impresionó a la expedición del Atleti",
+      "medio": "AS",
+      "enlace": "https://as.com/futbol/primera/van-bommel-impresiono-a-la-expedicion-del-atleti-f202612-n/",
+      "fecha": "2026-12-29T18:03:42+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://img.asmedia.epimg.net/resizer/v2/HLCPZSVNXVJKNKJJVTFLRVGZ4Y.jpg?auth=32c116a1ac74f81dbf64799e3836fe9755ee8ca5367bae13d3b8f5a38716c58f"
+    },
+    {
       "titulo": "Designaciones arbitrales de la Jornada 15 de la Liga Endesa 2026-27",
       "medio": "ACB",
       "enlace": "https://acb.com/es/liga/noticias/designaciones-arbitrales-de-la-jornada-15-de-la-liga-endesa-2026-27-146802",
@@ -1267,6 +1282,28 @@
       "resumen_propio": "La ACB ha publicado los árbitros de la jornada 15, que se disputará entre el 30 de diciembre y el 8 de enero. Además, se ha comunicado la fecha de la jornada 17, unificada para la Copa del Rey."
     },
     {
+      "titulo": "Konaté: “Todavía me preguntan, ‘¿Por qué te fuiste del Liverpool?’\"",
+      "medio": "AS",
+      "enlace": "https://as.com/futbol/internacional/konate-mi-salida-del-liverpool-no-es-lo-que-piensan-f202612-n/",
+      "fecha": "2026-12-29T17:47:08+00:00",
+      "competicion": "premier",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://img.asmedia.epimg.net/resizer/v2/T6FSGAKEBRCK5KDOKLICXLNLKY.JPG?auth=378d9f5d14efa1228a2382b3f0ca439a6cba97148521b17b5c57809f6d136de6",
+      "resumen_propio": "El central del Real Madrid, Ibrahima Konaté, asegura a la BBC que su salida del Liverpool no es lo que piensan los aficionados y confiesa que su objetivo es ser el mejor central del mundo."
+    },
+    {
+      "titulo": "El Depor pondrá autobuses gratuitos para sus aficionados en el derbi",
+      "medio": "AS",
+      "enlace": "https://as.com/futbol/primera/el-depor-pondra-autobuses-gratuitos-para-sus-aficionados-en-el-derbi-f202612-n/",
+      "fecha": "2026-12-29T17:46:28+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://img.asmedia.epimg.net/resizer/v2/BGYY6T52QBDCHIHJ7VR4NIEKXU.jpg?auth=12119aea28b306d86551329053c0e9f913293520f45eebb6a6d4205484bd3edb",
+      "resumen_propio": "El RC Deportivo fletará ocho autobuses gratuitos para trasladar a sus aficionados al derbi gallego, que fue declarado de alto riesgo. El club exige tener entrada nominativa para acceder al transporte."
+    },
+    {
       "titulo": "Horarios correspondientes a la jornada 17 de la Liga Endesa",
       "medio": "ACB",
       "enlace": "https://acb.com/es/liga/noticias/horarios-correspondientes-a-la-jornada-17-de-la-liga-endesa-146801",
@@ -1276,6 +1313,28 @@
       "tipo_contenido": "noticia",
       "imagen": "https://acbcom-assets-prod.s3.amazonaws.com/mediacenter/913098-149129.jpeg",
       "resumen_propio": "La ACB ha comunicado los horarios de la jornada 17 de la Liga Endesa, que se disputará el domingo 10 de enero. Algunos partidos se adelantarán a las 16:30 si los equipos ya están clasificados matemáticamente para la Copa del Rey."
+    },
+    {
+      "titulo": "Entrenamiento cargado de entusiasmo",
+      "medio": "AS",
+      "enlace": "https://as.com/futbol/segunda/entrenamiento-cargado-de-entusiasmo-f202612-n/",
+      "fecha": "2026-12-29T17:03:43+00:00",
+      "competicion": "laliga2",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://img.asmedia.epimg.net/resizer/v2/A6DMR2RNZVCETBWEEGTDOMNFD4.jpg?auth=2e839eacfc745221ec119907ff18d51d585e036b350282f3cd5d4b852ef32603",
+      "resumen_propio": "Más de mil aficionados acudieron al entrenamiento a puertas abiertas del Tenerife, donde los jugadores se acercaron a saludar tras la sesión. Álvaro Cervera y su cuerpo técnico dirigieron una actividad física breve tras la pausa navideña."
+    },
+    {
+      "titulo": "Brasil y Ancelotti, de gira europea",
+      "medio": "AS",
+      "enlace": "https://as.com/futbol/internacional/brasil-y-ancelotti-de-gira-europea-f202612-n/",
+      "fecha": "2026-12-29T16:42:05+00:00",
+      "competicion": "internacional",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://img.asmedia.epimg.net/resizer/v2/QP2S3YVSIVK5LPXH62G2XII5NU.jpg?auth=1aab06290fa1fb6679f389214b945eb2f1d1d7008ea8d734c76ac70594eb587a",
+      "resumen_propio": "La CBF ha confirmado que Brasil disputará dos amistosos en Europa en marzo de 2027 ante Polonia y Suecia, con el objetivo de seguir evolucionando como equipo. Carlo Ancelotti, que regresa a Europa tras el Mundial, ha declarado que estos rivales son importantes para cumplir con el plan de enfrentarse a diferentes escuelas de fútbol."
     },
     {
       "titulo": "Marcelinho: \"Hace ocho años que me preguntan a diario por mi retirada",
@@ -1541,15 +1600,14 @@
       "resumen_propio": "Los Boston Celtics sumaron su duodécimo triunfo consecutivo al imponerse al Cleveland Cavaliers por 134-120, con 28 puntos de Payton Pritchard y 16 del portugués Neemias Queta. El nuevo bloque, que ya posee la Copa NBA, firmó una racha que no alcanzó al equipo campeón de 2024."
     },
     {
-      "titulo": "Prensa italiana: Milan evalúa a Ganiou y sigue a Endrick; Rabiot y Gabbia entrenan aparte",
-      "medio": "AllFootball",
-      "enlace": "https://www.allfootballapp.com/es/stories/ar_i46lFhkrHj0C-prensa-italiana-milan-evalua-ganiou-y",
-      "fecha": "2026-12-29T05:08:16+00:00",
-      "competicion": "seriea",
+      "titulo": "Lewandowski y Neuer dan un nuevo título de Bundesliga al Bayern",
+      "medio": "TUDN",
+      "enlace": "https://www.tudn.com/embed/futbol/lewandowski-y-neuer-dan-un-nuevo-titulo-de-bundesliga-al-bayern-video",
+      "fecha": "2026-12-28T23:28:48+00:00",
+      "competicion": "bundesliga",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "resumen_propio": "Milan evalúa fichar a Pierre Ganiou y sigue a Endrick, aunque no hay negociaciones; Rabiot y Gabbia entrenan aparte.",
-      "imagen": "https://img1.qunliao.info/fastdfs7/M00/EB/2E/1200x675/crop/-/rBUC6GsX1ISAN4BJAAGBDDefn9E547.jpg"
+      "imagen": "https://www.tudn.com/api/image/og/us/futbol/lewandowski-y-neuer-dan-un-nuevo-titulo-de-bundesliga-al-bayern-video"
     },
     {
       "titulo": "Marcelinho Huertas: \"Aunque yo sea mayor que él, compararme con LeBron es una burrada\"",
@@ -1659,61 +1717,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://img.asmedia.epimg.net/resizer/v2/KQEYY7GCBBA2XDPLO6CIYCWWCI.jfif?auth=e86f57166cc5f951ce879009b7908dbce82c3e7b5319389cabd4500cf90ab6f6",
       "resumen_propio": "Cristiano Ronaldo elogió a Mbappé en los Globe Soccer Awards y auguró que el francés será Balón de Oro si sigue su nivel en el Madrid."
-    },
-    {
-      "titulo": "Tomas Satoransky se va del Hapoel Tel Aviv",
-      "medio": "Eurohoops",
-      "enlace": "https://www.eurohoops.net/es/euroleague-es/2056727/tomas-satoransky-se-va-del-hapoel-tel-aviv/",
-      "fecha": "2026-12-28T16:45:00+00:00",
-      "competicion": "euroliga",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://images.eurohoops.net/2026/10/ee10b2be-tomas-satoransky-dunks-hapoel-euroleague-600x314.jpg",
-      "resumen_propio": "El Hapoel Tel Aviv ha comunicado oficialmente el fin de su relación con Tomas Satoransky, quien disputó 18 partidos en la Euroliga. El club agradeció al base checo su profesionalidad y le deseó suerte en su futuro."
-    },
-    {
-      "titulo": "SuperManager 26-27: claves de la Jornada 14",
-      "medio": "ACB",
-      "enlace": "https://acb.com/es/liga/noticias/supermanager-26-27-claves-de-la-jornada-14-146793",
-      "fecha": "2026-12-28T16:14:21+00:00",
-      "competicion": "acb",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "resumen_propio": "Perry, Soriano y Verge lideraron la jornada tras superar los 20 puntos, mientras que el usuario Bron44 ganó con 231,4 puntos.",
-      "imagen": "https://acbcom-assets-prod.s3.amazonaws.com/mediacenter/966794-149115.jpeg"
-    },
-    {
-      "titulo": "Premier League sin mexicanos: después de casi 10 años la liga inglesa no tendrá jugadores nacionales",
-      "medio": "Infobae",
-      "enlace": "https://www.infobae.com/mexico/deportes/2026/12/28/premier-league-sin-mexicanos-despues-de-casi-10-anos-la-liga-inglesa-no-tendra-jugadores-nacionales/",
-      "fecha": "2026-12-28T16:14:00+00:00",
-      "competicion": "europa-league",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.infobae.com/resizer/v2/OIZHCACVSNBVJEXXMROA6KBVZI.png?auth=ca9a637dd579500cd43645e3de0d0201b07003ee107c8810389b62018afe023e&smart=true&width=1024&height=512&quality=85",
-      "resumen_propio": "La Premier League podría quedar sin mexicanos tras el descenso de Wolves y West Ham y la salida de Araujo a préstamo a Monterrey, cerrando una racha de nueve temporadas."
-    },
-    {
-      "titulo": "Tomas Dimsa, de 8 a 10 semanas de baja",
-      "medio": "ACB",
-      "enlace": "https://acb.com/es/liga/noticias/tomas-dimsa-de-8-a-10-semanas-de-baja-146795",
-      "fecha": "2026-12-28T15:52:31+00:00",
-      "competicion": "acb",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://acbcom-assets-prod.s3.amazonaws.com/mediacenter/957653-149118.jpeg",
-      "resumen_propio": "El escolta del Leyma Coruña, Tomas Dimša, se perderá entre 8 y 10 semanas de competición debido a una rotura del gemelo izquierdo sufrida en el partido frente al Unicaja."
-    },
-    {
-      "titulo": "Los Warriors, temblando por la lesión de Stephen Curry",
-      "medio": "MARCA",
-      "enlace": "https://www.marca.com/baloncesto/nba/2026/12/28/warriors-temblando-lesion-stephen-curry.html",
-      "fecha": "2026-12-28T13:24:43+00:00",
-      "competicion": "nba",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/28/6b32630b07eb4.jpeg",
-      "resumen_propio": "Los Warriors temen perder a Stephen Curry tras sufrir una hiperextensión de rodilla derecha ante los Timberwolves, por lo que el equipo espera los resultados de una resonancia magnética. Steve Kerr confesó que inicialmente no tenía intención de retirar al base del partido."
     },
     {
       "titulo": "La Bundesliga sin el Bayern como campeón de invierno: cuándo ocurrió por última vez",
