@@ -1,53 +1,54 @@
 {
-  "ultima_actualizacion": "2026-12-30T07:50:17.619207+00:00",
+  "ultima_actualizacion": "2026-12-30T08:43:38.236338+00:00",
   "total_noticias": 100,
-  "total_con_resumen_propio": 92,
-  "pendientes_de_resumen": 8,
-  "pendientes_resumibles_auto": 5,
+  "total_con_resumen_propio": 94,
+  "pendientes_de_resumen": 6,
+  "pendientes_resumibles_auto": 2,
   "diagnostico_resumenes": {
-    "actualizado": "2026-12-30T07:50:53.165935+00:00",
+    "actualizado": "2026-12-30T08:43:52.908642+00:00",
     "total": 100,
-    "con_resumen_propio": 92,
-    "pendientes_total": 8,
-    "pendientes_resumibles": 5,
+    "con_resumen_propio": 94,
+    "pendientes_total": 6,
+    "pendientes_resumibles": 2,
     "no_resumibles_auto": {
-      "video_o_galeria": 2,
+      "enlace_indirecto": 2,
+      "video_o_galeria": 1,
       "pagina_de_datos": 1
     },
-    "no_resumibles_total": 3,
-    "cobertura_sobre_resumibles_pct": 94.8,
+    "no_resumibles_total": 4,
+    "cobertura_sobre_resumibles_pct": 97.9,
     "ultima_ejecucion": {
-      "fecha": "2026-12-30T07:50:53.157903+00:00",
-      "revisados": 16,
-      "generados": 8,
+      "fecha": "2026-12-30T08:43:52.899149+00:00",
+      "revisados": 7,
+      "generados": 4,
       "descartes": {
-        "sin_texto": 2,
-        "copia_literal": 3
+        "sin_texto": 1,
+        "copia_literal": 1
       },
-      "en_espera_omitidos": 0,
+      "en_espera_omitidos": 3,
       "segunda_pasada": {
-        "revisados": 3,
+        "revisados": 1,
         "generados": 0
       },
       "aplazados_segunda_pasada": 0,
       "reintentos_espera": {
-        "revisados": 0,
-        "generados": 0
+        "revisados": 3,
+        "generados": 1
       },
-      "imagenes_nuevas": 4,
-      "imagenes_revisadas": 1
+      "imagenes_nuevas": 3,
+      "imagenes_revisadas": 3
     },
     "baloncesto_por_competicion": {
       "nba": {
-        "total": 11,
+        "total": 9,
         "con_resumen_propio": 8,
-        "con_imagen": 10,
+        "con_imagen": 8,
         "enlace_indirecto": 0
       },
       "acb": {
-        "total": 6,
-        "con_resumen_propio": 6,
-        "con_imagen": 6,
+        "total": 8,
+        "con_resumen_propio": 8,
+        "con_imagen": 8,
         "enlace_indirecto": 0
       },
       "euroliga": {
@@ -65,16 +66,16 @@
     }
   },
   "diagnostico_imagenes": {
-    "actualizado": "2026-12-30T07:50:53.166013+00:00",
+    "actualizado": "2026-12-30T08:43:52.908719+00:00",
     "total": 100,
     "con_imagen": 99,
     "sin_imagen": 1
   },
-  "duplicados_descartados": 25,
+  "duplicados_descartados": 27,
   "directos_duplicados_descartados": 0,
-  "casi_identicas_descartadas": 14,
+  "casi_identicas_descartadas": 12,
   "sin_fecha_descartadas": 0,
-  "caducadas_48h_descartadas": 443,
+  "caducadas_48h_descartadas": 453,
   "fuentes": [
     {
       "medio": "Marca",
@@ -93,7 +94,7 @@
     },
     {
       "medio": "Mundo Deportivo",
-      "noticias": 29,
+      "noticias": 27,
       "estado": "Correcto"
     },
     {
@@ -128,7 +129,7 @@
     },
     {
       "medio": "Europa League · Actualidad internacional",
-      "noticias": 21,
+      "noticias": 22,
       "estado": "Correcto"
     },
     {
@@ -178,12 +179,12 @@
     },
     {
       "medio": "ESPN · Fútbol",
-      "noticias": 15,
+      "noticias": 14,
       "estado": "Correcto"
     },
     {
       "medio": "ESPN Deportes · NBA",
-      "noticias": 29,
+      "noticias": 30,
       "estado": "Correcto"
     },
     {
@@ -203,12 +204,12 @@
     },
     {
       "medio": "ESPN · NBA",
-      "noticias": 3,
+      "noticias": 2,
       "estado": "Correcto"
     },
     {
       "medio": "ACB · Liga Endesa",
-      "noticias": 19,
+      "noticias": 18,
       "estado": "Correcto"
     },
     {
@@ -248,7 +249,7 @@
     },
     {
       "medio": "ESPN Deportes",
-      "noticias": 21,
+      "noticias": 19,
       "estado": "Correcto"
     },
     {
@@ -278,30 +279,31 @@
     },
     {
       "medio": "Fabrizio Romano (YouTube)",
-      "noticias": 0,
-      "estado": "Error",
-      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
+      "noticias": 1,
+      "estado": "Correcto"
     },
     {
       "medio": "Jijantes / Gerard Romero (YouTube)",
-      "noticias": 0,
-      "estado": "Error",
-      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
+      "noticias": 15,
+      "estado": "Correcto"
     }
   ],
-  "incidencias_activas": [
-    {
-      "medio": "Fabrizio Romano (YouTube)",
-      "estado": "Error",
-      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
-    },
-    {
-      "medio": "Jijantes / Gerard Romero (YouTube)",
-      "estado": "Error",
-      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
-    }
-  ],
+  "incidencias_activas": [],
   "historial_alertas": [
+    {
+      "fecha": "2026-12-30T08:43:37.033538+00:00",
+      "tipo": "recuperacion",
+      "medio": "Fabrizio Romano (YouTube)",
+      "estado": "Correcto",
+      "detalle": "La fuente vuelve a responder con noticias válidas."
+    },
+    {
+      "fecha": "2026-12-30T08:43:37.033560+00:00",
+      "tipo": "recuperacion",
+      "medio": "Jijantes / Gerard Romero (YouTube)",
+      "estado": "Correcto",
+      "detalle": "La fuente vuelve a responder con noticias válidas."
+    },
     {
       "fecha": "2026-12-30T07:50:16.686119+00:00",
       "tipo": "incidencia",
@@ -462,35 +464,9 @@
       "medio": "Fabrizio Romano (YouTube)",
       "estado": "Correcto",
       "detalle": "La fuente vuelve a responder con noticias válidas."
-    },
-    {
-      "fecha": "2026-12-26T07:46:07.791526+00:00",
-      "tipo": "recuperacion",
-      "medio": "Jijantes / Gerard Romero (YouTube)",
-      "estado": "Correcto",
-      "detalle": "La fuente vuelve a responder con noticias válidas."
-    },
-    {
-      "fecha": "2026-12-26T06:30:39.095119+00:00",
-      "tipo": "incidencia",
-      "medio": "Fabrizio Romano (YouTube)",
-      "estado": "Error",
-      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
     }
   ],
   "enlaces_resueltos_google": {
-    "531a17aaab87d0e3": "https://www.mundodeportivo.com/baloncesto/acb/20261227/1004267304/84-80-obradoiro-frena-dinamica-positiva-ucam-postula-copa.html",
-    "156fc62f2dceeae8": "https://as.com/baloncesto/acb/el-madrid-hace-sangrar-al-barca-f202612-n/",
-    "b286ac6a14414eba": "https://www.dazn.com/es-ES/news/futbol/europa-league-y-conference-league-equipos/xzj0v7zt89b51ad49d7yfjbjx",
-    "c4e6fbc71e4cd2fe": "https://www.beinsports.com/es-us/football/ligue-1/articles/el-sorprendente-caso-del-rennes-la-mejor-ofensiva-pero-la-peor-defensiva-2026-12-23",
-    "e91a025af9b8af39": "https://www.elobservador.com.uy/futbol/sorpresa-el-mercado-pases-nacional-renato-sanches-campeon-europa-portugal-2016-fue-ofrecido-al-tricolor-n6068082",
-    "bc8405cdebc67af9": "https://www.dazn.com/es-ES/news/futbol/psg-hoy-donde-ver-online-cuando-juega-hora-proximo-partido-ligue-1/ouyb9h9rbjxd1di2if1nilkyd",
-    "10b398b1b9ffdd0a": "https://www.dazn.com/es-ES/news/futbol/donde-ver-ligue1-directo-tv-espana-liga-francesa/i3xdu8e9ht371va7fxu318wdp",
-    "14d2937144246951": "https://m.dongqiudi.com/es/article/100110050",
-    "30051a361a9c0307": "https://as.com/baloncesto/euroliga/baskonia-valencia-basket-en-directo-euroliga-hoy-en-vivo-f202612-n/",
-    "7ef36cdfd0421605": "https://www.mundodeportivo.com/baloncesto/nba/20261229/1004268043/bombazo-nba-anthony-davis-traspasado-warriors.html",
-    "f8acd80935b25600": "https://www.marca.com/baloncesto/euroliga/kosner-baskonia-valencia-basket/2026/12/29/02_0203_20261229_6205_6206-directo.html",
-    "14cae784193397bf": "https://www.marca.com/baloncesto/nba/2026/12/29/bombazo-nba-warriors-fichan-anthony-davis-mandan-green-washington.html",
     "d568a3053353d917": "https://as.com/baloncesto/euroliga/el-mercado-de-la-euroliga-cierra-sin-grandes-movimientos-f202612-n/",
     "5c0754d022845629": "https://www.espn.com/nba/story/_/id/50911368/sources-anthony-davis-warriors-wiz-get-draymond-green",
     "509ce6461c51303e": "https://www.clarosports.com/us/julian-araujo-y-los-numeros-de-su-paso-por-el-futbol-de-europa/",
@@ -678,7 +654,19 @@
     "77424061db555ced": "https://www.clarosports.com/futbol/trabzonspor-reune-a-salah-y-richarlison-la-revolucion-del-futbol-turco-para-conquistar-europa/",
     "0964673b96a9fbac": "https://m.dongqiudi.com/es/news/500537",
     "b31766835fb18703": "https://karlobag.eu/es/deportes/noticias/entradas-para-stade-rennais-rc-lens-en-la-ligue-1-2027-utlh8/",
-    "95b92086fde7bc24": "https://www.si.com/es-us/los-5-mejores-momentos-de-diego-simeone-en-el-atletico-de-madrid"
+    "95b92086fde7bc24": "https://www.si.com/es-us/los-5-mejores-momentos-de-diego-simeone-en-el-atletico-de-madrid",
+    "4585f3baa8cfd8ce": "https://as.com/baloncesto/nba/oklahoma-abusa-del-peor-equipo-f202612-n/",
+    "9e25cac20ccdfdd8": "https://as.com/baloncesto/nba/baba-brilla-a-pesar-del-descalabro-f202612-n/",
+    "89ec9ce05637bdd7": "https://www.mundodeportivo.com/baloncesto/nba/20261230/1004268224/draymond-green-irse-sixers-lebron-desterrado-warriors.html",
+    "373311a2f2d0bba1": "https://www.espn.com/nba/story/_/id/50918248/lebron-draymond-green-asset-contender",
+    "bcafb3fd4757387c": "https://acb.com/es/liga/noticias/horarios-correspondientes-a-la-jornada-17-de-la-liga-endesa-146801",
+    "06d5517c2d768214": "https://acb.com/es/liga/noticias/asi-esta-la-carrera-por-el-mvp-de-diciembre-146796",
+    "87f4f4d3c1305263": "https://www.beinsports.com/es-us/football/ligue-1/articles/ligue-1-supera-a-la-premier-league-y-laliga-en-un-apartado-que-marca-la-diferencia-en-el-f%C3%BAtbol-europeo-2026-12-29",
+    "46fe9c1bd05e62ac": "https://m.dongqiudi.com/es/article/100105657",
+    "db50933a838447be": "https://www.si.com/es-us/los-5-mejores-momentos-de-diego-simeone-en-el-atletico-de-madrid/app/?utm_source=fotmob&v=1798041763",
+    "ffd870cfb8b1ac3e": "https://www.dazn.com/es-ES/news/futbol/que-es-uefa-conference-league-formato-liga-europa-conferencia-uefa/1tpfr1idjc4h414kxvn3nigltc",
+    "1352fa0fb90f24bf": "https://www.dazn.com/es-MX/news/f%C3%BAtbol/calendario-europa-league-202627-equipos-clasificados-partidos-eliminatorias/5mx0mlnucf471m5tuhk4jo4zz",
+    "49d3af2a39041bfd": "https://www.dazn.com/es-ES/news/futbol/quien-europa-si-campeon-copa-rey-ya-esta-clasificado-laliga/1bvs4iz71939d1wuga4im2aqbb"
   },
   "intentos_resolucion_google": {
     "bf67a4bcaaba59f6": "2026-12-20T00:02:17.917900+00:00",
@@ -697,14 +685,47 @@
   },
   "noticias": [
     {
-      "titulo": "LeBron logra el triple-doble más rápido de su carrera en la víspera de cumplir 42 años",
-      "medio": "MARCA",
-      "enlace": "https://www.marca.com/baloncesto/nba/2026/12/30/lebron-logra-triple-doble-rapido-carrera-vispera-cumplir-42-anos.html",
-      "fecha": "2026-12-30T07:35:04+00:00",
+      "titulo": "JIJANTES | ACTUALIDAD BARÇA. TERTULIA MARCET Y DONGOU. CARRASCAZOS, LOS ÚLTIMOS DEL 2026!",
+      "medio": "Jijantes / Gerard Romero (YouTube)",
+      "enlace": "https://www.youtube.com/watch?v=1ltOLI2Rs08",
+      "fecha": "2026-12-30T08:35:22+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "video",
+      "imagen": "https://i2.ytimg.com/vi/1ltOLI2Rs08/hqdefault.jpg"
+    },
+    {
+      "titulo": "Por qué una marca en la San Silvestre Vallecana no cuenta como récord: el desnivel del recorrido",
+      "medio": "Relevo",
+      "enlace": "https://www.relevo.com/atletismo/por-que-marca-san-silvestre-vallecana-no-cuenta-record-desnivel.html",
+      "fecha": "2026-12-30T08:30:20+00:00",
+      "competicion": "general",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.relevo.com/wp-content/uploads/2026/12/jacob-kiplimo-san-silvestre-vallecana-2018-meta-record-no-homologado.jpg",
+      "resumen_propio": "World Athletics no homologa marcas en la San Silvestre Vallecana por superar el desnivel máximo permitido de un metro por kilómetro, algo que impidió que Kipchoge o Kiplimo batieran el récord mundial en la prueba."
+    },
+    {
+      "titulo": "“El papel de María, la madre de los Williams, es clave”",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/athletic-bilbao/20261230/1004268201/papel-maria-madre-williams-clave.html",
+      "fecha": "2026-12-30T08:00:00+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/30/6b3447056985d.jpeg",
+      "resumen_propio": "La periodista Verónica Gómez Torres asegura que el papel de la madre de los hermanos Williams es clave para entender su historia, destacando el esfuerzo del Athletic por reunir a la familia."
+    },
+    {
+      "titulo": "Draymond Green podría irse a los Sixers con LeBron tras ser desterrado por los Warriors",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/baloncesto/nba/20261230/1004268224/draymond-green-irse-sixers-lebron-desterrado-warriors.html",
+      "fecha": "2026-12-30T07:59:47+00:00",
       "competicion": "nba",
       "deporte": "baloncesto",
       "tipo_contenido": "noticia",
-      "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/30/6b34b3bb043d1.jpeg"
+      "imagen": "https://imagenes2.mundodeportivo.com/files/article_main_microformat/uploads/2026/12/30/6b34b982449f6.jpeg",
+      "resumen_propio": "Draymond Green, traspasado a los Wizards, podría firmar un buyout para unirse a los Philadelphia 76ers de LeBron James, según Shams Charania."
     },
     {
       "titulo": "Los Hispanos que vienen: la generación que hereda el bronce de París",
@@ -736,7 +757,8 @@
       "competicion": "nba",
       "deporte": "baloncesto",
       "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/image_1920_1080/files/fp/uploads/2026/12/30/6b34b216db4f0.r_d.1464-958-6515.jpeg"
+      "imagen": "https://imagenes2.mundodeportivo.com/files/image_1920_1080/files/fp/uploads/2026/12/30/6b34b216db4f0.r_d.1464-958-6515.jpeg",
+      "resumen_propio": "LeBron James alcanzó su triple-doble número 127 en la paliza de los 76ers a los Kings, mientras que Luka Doncic regresó a los Lakers con 40 puntos tras perderse el de Navidad."
     },
     {
       "titulo": "Doncic: vuelve la bestia",
@@ -750,7 +772,7 @@
       "resumen_propio": "Doncic anotó 40 puntos y 10 asistencias en la victoria de los Lakers sobre los Rockets, recuperándose tras perderse dos partidos por lesión."
     },
     {
-      "titulo": "Tragedia en Brasil: Mensaje desesperado de Neymar",
+      "titulo": "Tragedia en Brasil: mensaje desesperado de Neymar",
       "medio": "Mundo Deportivo",
       "enlace": "https://www.mundodeportivo.com/futbol/internacional/20261230/1004268210/neymar.html",
       "fecha": "2026-12-30T07:06:21+00:00",
@@ -915,6 +937,15 @@
       "resumen_propio": "El pívot aragonés sumó 13 puntos y 11 rebotes en la victoria de los Oklahoma City Thunder ante los Milwaukee Bucks, a pesar de las faltas y dureza de sus rivales."
     },
     {
+      "titulo": "Highlights 76ers 128-85 Kings (29 de Dic., 2026)",
+      "medio": "ESPN Deportes",
+      "enlace": "https://espndeportes.espn.com/basquetbol/nba/video/_/juegoId/401910218",
+      "fecha": "2026-12-30T05:35:05+00:00",
+      "competicion": "nba",
+      "deporte": "baloncesto",
+      "tipo_contenido": "video"
+    },
+    {
       "titulo": "La única oferta seria por Balde para enero no fue del Liverpool",
       "medio": "Mundo Deportivo",
       "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261230/1004268181/unica-oferta-seria-balde-enero-no-liverpool.html",
@@ -924,15 +955,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/17/6b24583b6ec8e.jpeg",
       "resumen_propio": "La única oferta seria por Alejandro Balde en enero fue de la Roma, mientras que el Liverpool no ha movido ficha, según fuentes consultadas por Mundo Deportivo."
-    },
-    {
-      "titulo": "Highlights Bucks vs. Thunder (29 de Dic., 2026)",
-      "medio": "ESPN Deportes",
-      "enlace": "https://espndeportes.espn.com/basquetbol/nba/video/_/juegoId/401910216",
-      "fecha": "2026-12-30T02:39:44+00:00",
-      "competicion": "nba",
-      "deporte": "baloncesto",
-      "tipo_contenido": "video"
     },
     {
       "titulo": "La historia de Diógenes Vinícius, el arquero de Santos que sigue desaparecido por un accidente en lancha",
@@ -1099,16 +1121,6 @@
       "resumen_propio": "El Inter de Limeira ha firmado los documentos para convertirse en SAF, controlada por Ronaldo y Roberto Carlos, que aspiran a llegar a la élite en ocho años."
     },
     {
-      "titulo": "Resumen y goles del Everton vs Manchester City, jornada 18 de Premier League",
-      "medio": "AS",
-      "enlace": "https://as.com/futbol/videos/resumen-y-goles-del-everton-vs-manchester-city-jornada-18-de-premier-league-f202612-v/",
-      "fecha": "2026-12-29T22:47:42+00:00",
-      "competicion": "premier",
-      "deporte": "futbol",
-      "tipo_contenido": "video",
-      "imagen": "https://vdmedia.as.com/mcv/diarioas/multimedia/20261229/1254100_224015_still.0000001.jpg"
-    },
-    {
       "titulo": "Prestianni reina en Lisboa",
       "medio": "AS",
       "enlace": "https://as.com/futbol/internacional/prestianni-reina-en-lisboa-f202612-n/",
@@ -1186,17 +1198,6 @@
       "resumen_propio": "El Betis se proclamó campeón del torneo LaLiga FC Futures, galardonando a sus jugadores por su rendimiento en la competición."
     },
     {
-      "titulo": "0-0: El City, con Donnarumma suplente, tropieza y no logra situarse a un punto del Arsenal",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/premier-league/20261229/1004268168/manchester-city.html",
-      "fecha": "2026-12-29T22:10:43+00:00",
-      "competicion": "premier",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2026/12/29/6b342e904a569.r_d.1253-835-0.jpeg",
-      "resumen_propio": "El Manchester City empató 0-0 con el Everton y no pudo acercarse al Arsenal, que lidera la Premier. El portero Gerónimo Rulli debutó en la liga y el City disparó entre los tres palos hasta el minuto 65."
-    },
-    {
       "titulo": "El Madrid perpetra su peor partido de la temporada y es barrido por el Dubai",
       "medio": "MARCA",
       "enlace": "https://www.marca.com/baloncesto/euroliga/2026/12/29/madrid-perpetra-peor-partido-temporada-barrido-dubai.html",
@@ -1261,6 +1262,16 @@
       "tipo_contenido": "noticia",
       "imagen": "https://img.asmedia.epimg.net/resizer/v2/2Y5KZPZN3YU5XSFQLUTCW4XHJ4.jpg?auth=b5d7216c5ae37f2aba7384bea56ee2696fee42b075fe05d202595ead0b8a9b54",
       "resumen_propio": "El entrenador del Celta, Claudio Giráldez, ha reconocido que es \"muy difícil\" que Iago Aspas y Borja Iglesias estén en condiciones de jugar el derbi del domingo en Balaídos, ya que ambos figuran en el parte médico y sus lesiones no remiten."
+    },
+    {
+      "titulo": "PAU CUBARSÍ Y LAS TRADICIONES NAVIDEÑAS",
+      "medio": "Jijantes / Gerard Romero (YouTube)",
+      "enlace": "https://www.youtube.com/shorts/vLGHM3PJnyk",
+      "fecha": "2026-12-29T20:15:44+00:00",
+      "competicion": "general",
+      "deporte": "futbol",
+      "tipo_contenido": "video",
+      "imagen": "https://i3.ytimg.com/vi/vLGHM3PJnyk/hqdefault.jpg"
     },
     {
       "titulo": "El Betis logra la triple corona",
@@ -1351,6 +1362,17 @@
       "resumen_propio": "El RC Deportivo fletará ocho autobuses gratuitos para trasladar a sus aficionados al derbi gallego, que fue declarado de alto riesgo. El club exige tener entrada nominativa para acceder al transporte."
     },
     {
+      "titulo": "Horarios correspondientes a la jornada 17 de la Liga Endesa",
+      "medio": "ACB",
+      "enlace": "https://acb.com/es/liga/noticias/horarios-correspondientes-a-la-jornada-17-de-la-liga-endesa-146801",
+      "fecha": "2026-12-29T17:15:28+00:00",
+      "competicion": "acb",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "resumen_propio": "La ACB ha comunicado los horarios de la jornada 17 de la Liga Endesa, que se disputará el domingo 10 de enero. Algunos partidos se adelantarán a las 16:30 si los equipos ya están clasificados matemáticamente para la Copa del Rey.",
+      "imagen": "https://acbcom-assets-prod.s3.amazonaws.com/mediacenter/913098-149129.jpeg"
+    },
+    {
       "titulo": "Entrenamiento cargado de entusiasmo",
       "medio": "AS",
       "enlace": "https://as.com/futbol/segunda/entrenamiento-cargado-de-entusiasmo-f202612-n/",
@@ -1382,6 +1404,17 @@
       "tipo_contenido": "noticia",
       "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/29/iB24Y1hCr3Q1q_d_y.jpeg",
       "resumen_propio": "Marcelinho Huertas asegura que lleva ocho años recibiendo la misma pregunta sobre su retirada y este martes visitará al Real Madrid."
+    },
+    {
+      "titulo": "Así está la carrera por el MVP de diciembre",
+      "medio": "ACB",
+      "enlace": "https://acb.com/es/liga/noticias/asi-esta-la-carrera-por-el-mvp-de-diciembre-146796",
+      "fecha": "2026-12-29T16:23:44+00:00",
+      "competicion": "acb",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "resumen_propio": "Chris Duarte lidera la carrera con 24,8 de valoración tras un mes perfecto con Baskonia, aunque Perry y Hlinason pueden arrebatarle el trofeo si consiguen superar sus cifras en la jornada 15.",
+      "imagen": "https://acbcom-assets-prod.s3.amazonaws.com/mediacenter/957155-148957.jpeg"
     },
     {
       "titulo": "Nueva vida para Arbeloa",
@@ -1647,38 +1680,6 @@
       "resumen_propio": "El central alemán, que termina contrato en verano, quiere seguir en el Madrid pero escucha ofertas que le aseguren dos o tres años más, priorizando siempre al club blanco."
     },
     {
-      "titulo": "Los Denver Nuggets dicen adiós a DeMar DeRozan: “Es triste”",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/baloncesto/nba/20261229/1004267740/denver-nuggets-dicen-adios-demar-derozan-triste.html",
-      "fecha": "2026-12-29T06:22:34+00:00",
-      "competicion": "nba",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/image_1920_1080/uploads/2026/12/29/6b334fe9517fc.jpeg",
-      "resumen_propio": "Los Nuggets han cortado a DeMar DeRozan tras que el jugador no aceptara su rol de suplente y se marchara de un partido. Nikola Jokic lamentó la salida del escolta, que se convierte en agente libre."
-    },
-    {
-      "titulo": "Los Celtics no dejan de pisar el acelerador",
-      "medio": "MARCA",
-      "enlace": "https://www.marca.com/baloncesto/nba/2026/12/29/celtics-dejan-pisar-acelerador.html",
-      "fecha": "2026-12-29T05:45:30+00:00",
-      "competicion": "nba",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/29/6b3348c75e7b4.jpeg",
-      "resumen_propio": "Los Boston Celtics sumaron su duodécimo triunfo consecutivo al imponerse al Cleveland Cavaliers por 134-120, con 28 puntos de Payton Pritchard y 16 del portugués Neemias Queta. El nuevo bloque, que ya posee la Copa NBA, firmó una racha que no alcanzó al equipo campeón de 2024."
-    },
-    {
-      "titulo": "Lewandowski y Neuer dan un nuevo título de Bundesliga al Bayern",
-      "medio": "TUDN",
-      "enlace": "https://www.tudn.com/embed/futbol/lewandowski-y-neuer-dan-un-nuevo-titulo-de-bundesliga-al-bayern-video",
-      "fecha": "2026-12-28T23:28:48+00:00",
-      "competicion": "bundesliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.tudn.com/api/image/og/us/futbol/lewandowski-y-neuer-dan-un-nuevo-titulo-de-bundesliga-al-bayern-video"
-    },
-    {
       "titulo": "Ocho equipos españoles en Europa: no todos están igual",
       "medio": "Flashscore.es",
       "enlace": "https://www.flashscore.es/noticias/futbol-laliga-situacion-equipos-europa-que-aspiran-2027/GnuKCJo3/",
@@ -1775,17 +1776,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/26/6b2facee597c8.jpeg",
       "resumen_propio": "El mercado de fichajes de invierno de la Ligue 1 comenzará en enero de 2027 y recoge las novedades de los 18 equipos de la máxima categoría francesa."
-    },
-    {
-      "titulo": "Isabella Holmgren, la némesis de Paula Blasi en el pelotón femenino: «Es buenísima, la admiro y quiero ganarla»",
-      "medio": "Relevo",
-      "enlace": "https://www.relevo.com/ciclismo/isabella-holmgren-entrevista-paula-blasi.html",
-      "fecha": "2026-12-28T08:34:09+00:00",
-      "competicion": "ciclismo",
-      "deporte": "ciclismo",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.relevo.com/wp-content/uploads/2026/12/entrevista-isabella-holmgren-rival-paula-blasi.jpg",
-      "resumen_propio": "La ciclista canadiense Isabella Holmgren admira a Paula Blasi y asegura que quiere ganarla, aunque no ve en ella una rivalidad especial."
     }
   ]
 }
