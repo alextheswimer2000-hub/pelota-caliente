@@ -1,47 +1,46 @@
 {
-  "ultima_actualizacion": "2026-12-30T02:40:10.941138+00:00",
+  "ultima_actualizacion": "2026-12-30T03:33:33.538701+00:00",
   "total_noticias": 100,
-  "total_con_resumen_propio": 91,
-  "pendientes_de_resumen": 9,
-  "pendientes_resumibles_auto": 3,
+  "total_con_resumen_propio": 93,
+  "pendientes_de_resumen": 7,
+  "pendientes_resumibles_auto": 2,
   "diagnostico_resumenes": {
-    "actualizado": "2026-12-30T02:40:52.512352+00:00",
+    "actualizado": "2026-12-30T03:34:04.677490+00:00",
     "total": 100,
-    "con_resumen_propio": 91,
-    "pendientes_total": 9,
-    "pendientes_resumibles": 3,
+    "con_resumen_propio": 93,
+    "pendientes_total": 7,
+    "pendientes_resumibles": 2,
     "no_resumibles_auto": {
+      "video_o_galeria": 2,
       "directo_en_vivo": 1,
-      "pagina_de_datos": 2,
-      "video_o_galeria": 1,
-      "enlace_indirecto": 2
+      "pagina_de_datos": 2
     },
-    "no_resumibles_total": 6,
-    "cobertura_sobre_resumibles_pct": 96.8,
+    "no_resumibles_total": 5,
+    "cobertura_sobre_resumibles_pct": 97.9,
     "ultima_ejecucion": {
-      "fecha": "2026-12-30T02:40:52.506544+00:00",
-      "revisados": 14,
-      "generados": 10,
+      "fecha": "2026-12-30T03:34:04.667800+00:00",
+      "revisados": 6,
+      "generados": 3,
       "descartes": {
         "sin_texto": 1,
         "copia_literal": 1
       },
-      "en_espera_omitidos": 4,
+      "en_espera_omitidos": 2,
       "segunda_pasada": {
-        "revisados": 2,
-        "generados": 1
+        "revisados": 1,
+        "generados": 0
       },
       "aplazados_segunda_pasada": 0,
       "reintentos_espera": {
-        "revisados": 3,
-        "generados": 1
+        "revisados": 2,
+        "generados": 0
       },
-      "imagenes_nuevas": 2,
+      "imagenes_nuevas": 0,
       "imagenes_revisadas": 1
     },
     "baloncesto_por_competicion": {
       "nba": {
-        "total": 7,
+        "total": 8,
         "con_resumen_propio": 6,
         "con_imagen": 7,
         "enlace_indirecto": 0
@@ -67,16 +66,16 @@
     }
   },
   "diagnostico_imagenes": {
-    "actualizado": "2026-12-30T02:40:52.512414+00:00",
+    "actualizado": "2026-12-30T03:34:04.677585+00:00",
     "total": 100,
-    "con_imagen": 100,
-    "sin_imagen": 0
+    "con_imagen": 99,
+    "sin_imagen": 1
   },
-  "duplicados_descartados": 17,
+  "duplicados_descartados": 19,
   "directos_duplicados_descartados": 1,
-  "casi_identicas_descartadas": 17,
+  "casi_identicas_descartadas": 16,
   "sin_fecha_descartadas": 0,
-  "caducadas_48h_descartadas": 450,
+  "caducadas_48h_descartadas": 444,
   "fuentes": [
     {
       "medio": "Marca",
@@ -125,7 +124,7 @@
     },
     {
       "medio": "Champions League · Actualidad internacional",
-      "noticias": 11,
+      "noticias": 10,
       "estado": "Correcto"
     },
     {
@@ -155,7 +154,7 @@
     },
     {
       "medio": "Ligue 1 · Actualidad internacional",
-      "noticias": 22,
+      "noticias": 23,
       "estado": "Correcto"
     },
     {
@@ -185,7 +184,7 @@
     },
     {
       "medio": "ESPN Deportes · NBA",
-      "noticias": 20,
+      "noticias": 22,
       "estado": "Correcto"
     },
     {
@@ -205,12 +204,12 @@
     },
     {
       "medio": "ESPN · NBA",
-      "noticias": 1,
+      "noticias": 2,
       "estado": "Correcto"
     },
     {
       "medio": "ACB · Liga Endesa",
-      "noticias": 21,
+      "noticias": 20,
       "estado": "Correcto"
     },
     {
@@ -250,7 +249,7 @@
     },
     {
       "medio": "ESPN Deportes",
-      "noticias": 19,
+      "noticias": 18,
       "estado": "Correcto"
     },
     {
@@ -280,17 +279,44 @@
     },
     {
       "medio": "Fabrizio Romano (YouTube)",
-      "noticias": 1,
-      "estado": "Correcto"
+      "noticias": 0,
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
     },
     {
       "medio": "Jijantes / Gerard Romero (YouTube)",
-      "noticias": 15,
-      "estado": "Correcto"
+      "noticias": 0,
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
     }
   ],
-  "incidencias_activas": [],
+  "incidencias_activas": [
+    {
+      "medio": "Fabrizio Romano (YouTube)",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
+    },
+    {
+      "medio": "Jijantes / Gerard Romero (YouTube)",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
+    }
+  ],
   "historial_alertas": [
+    {
+      "fecha": "2026-12-30T03:33:32.418222+00:00",
+      "tipo": "incidencia",
+      "medio": "Fabrizio Romano (YouTube)",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
+    },
+    {
+      "fecha": "2026-12-30T03:33:32.418242+00:00",
+      "tipo": "incidencia",
+      "medio": "Jijantes / Gerard Romero (YouTube)",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
+    },
     {
       "fecha": "2026-12-29T07:56:24.334870+00:00",
       "tipo": "recuperacion",
@@ -451,35 +477,9 @@
       "medio": "Fabrizio Romano (YouTube)",
       "estado": "Error",
       "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
-    },
-    {
-      "fecha": "2026-12-26T04:26:24.139220+00:00",
-      "tipo": "incidencia",
-      "medio": "Jijantes / Gerard Romero (YouTube)",
-      "estado": "Error",
-      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
-    },
-    {
-      "fecha": "2026-12-26T03:32:19.410178+00:00",
-      "tipo": "recuperacion",
-      "medio": "Fabrizio Romano (YouTube)",
-      "estado": "Correcto",
-      "detalle": "La fuente vuelve a responder con noticias válidas."
     }
   ],
   "enlaces_resueltos_google": {
-    "b4484638f62ef9ab": "https://www.espn.com/nba/story/_/id/50898420/austin-reaves-sheds-fever-sparks-lakers-win-grizzlies",
-    "dabc6b1f0c92b6aa": "https://as.com/baloncesto/nba/antetokounmpo-tenemos-un-problema-f202612-n/",
-    "781d1d5b1f4ceb31": "https://www.beinsports.com/es-us/football/ligue-1/articles-video/psg-vuelve-a-arrasar-en-los-globe-soccer-awards-bicampe%C3%B3n-como-mejor-club-2026-12-28",
-    "cbec07647526404a": "https://www.flashscore.es/noticias/futbol-laliga-situacion-equipos-europa-que-aspiran-2027/GnuKCJo3/",
-    "0b9e1550c049cf7c": "https://onefootball.com/es/video/el-primer-balance-de-la-2627-de-la-ligue-1-en-datos-44028572",
-    "bf7d81481f6de550": "https://onefootball.com/es/video/el-primer-balance-de-la-2627-de-la-ligue-1-en-datos-3O1tpJ5CWGecH2wnOYKwa9VhGWk",
-    "2478db55e38733f8": "https://www.ellitoral.com/deportes/astonvilla-emilianobuendia-unaiemery-europaleague-birmingham-riverplate-seleccionargentina-norwichcity-friburgo_0_y23h5cA4Bz.html",
-    "3b17e9063a5a6a78": "https://www.flashscore.es/noticias/futbol-bundesliga-los-historicos-que-siguen-buscando-su-sitio-en-el-futbol-europeo/lf0v3cmd/",
-    "0e160bf871d33b5f": "https://www.mundodeportivo.com/baloncesto/acb/20261228/1004267441/madrid-hizo-debutar-palau-nueva-perla-17-anos-oemer-kutluay.html",
-    "c98b5b8543f0b981": "https://acb.com/es/liga/noticias/asomate-a-la-ventana-veras-a-simmons-en-el-top5-gwm-146788",
-    "f9c1ab81f51b5b93": "https://www.marca.com/baloncesto/acb/2026/12/28/126-clasicos-frase-define-compromiso-llull-necesites.html",
-    "58cd644234337b67": "https://as.com/baloncesto/nba/milagro-de-mara-y-sus-thunder-f202612-n/",
     "6d491235633b458f": "https://www.marca.com/baloncesto/nba/2026/12/28/victoria-merito-thunder-shai-mara-brillando.html",
     "15ead00b56b5da52": "https://espndeportes.espn.com/basquetbol/nba/cronica/_/juegoId/401910195",
     "847b55f82d033085": "https://www.beinsports.com/es-us/football/ligue-1/articles/lille-recupera-a-uno-de-sus-hist%C3%B3ricos-capitanes-tras-anunciar-cambios-en-su-cuerpo-t%C3%A9cnico-2026-12-29",
@@ -667,7 +667,19 @@
     "0f77c7c502ff28e6": "https://sports.yahoo.com/soccer/articles/milan-monitoring-rennes-central-defender-160200015.html",
     "73470cdaf60921ff": "https://m.dongqiudi.com/es/article/100107194",
     "3b9ae6fb19933b63": "https://onefootball.com/es/video/el-primer-balance-de-la-2627-de-la-bundesliga-en-datos-3O1tu4IpIybz4lhZyx70FJPD2LF",
-    "3cddb4dc4f608b6b": "https://onefootball.com/en/video/el-primer-balance-de-la-2627-de-la-bundesliga-en-datos-3O1tu4IpIybz4lhZyx70FJPD2LF"
+    "3cddb4dc4f608b6b": "https://onefootball.com/en/video/el-primer-balance-de-la-2627-de-la-bundesliga-en-datos-3O1tu4IpIybz4lhZyx70FJPD2LF",
+    "5ee86e5f38964a3c": "https://espndeportes.espn.com/basquetbol/nba/video/_/juegoId/401910216",
+    "29a0b25007c8beea": "https://www.eurohoops.net/es/euroleague-es/2057011/partizan-tony-parker-y-yannay-son-sancionados-por-la-euroliga/",
+    "0419d138738a3391": "https://www.mundodeportivo.com/baloncesto/euroliga/20261228/1004267681/kosner-baskonia-valencia-basket-cierran-2026-buesa-arena.html",
+    "accb24ef7a3aa5ba": "https://www.marca.com/baloncesto/euroliga/2026/12/28/hora-real-madrid-dubai-horario-canal-ver-hoy-tv-partido-euroliga.html",
+    "e4b45716e00f8cdb": "https://www.espn.com/nba/story/_/id/50902680/sources-nuggets-granting-veteran-demar-derozan-release",
+    "2aadef9372dd43e8": "https://www.eurohoops.net/es/euroleague-es/2056678/mike-james-reivindica-su-juego-el-mejor-jugador-que-no-esta-en-la-nba/",
+    "564ef3a82970ccaf": "https://www.beinsports.com/es-us/football/ligue-1/articles/esteban-lepaul-reina-entre-los-10-m%C3%A1ximos-goleadores-de-la-ligue-1-en-2026-2026-12-28",
+    "048d96a4ce6e016e": "https://www.beinsports.com/es-us/football/ligue-1/articles/las-cinco-grandes-decepciones-de-la-ligue-1-antes-del-par%C3%B3n-invernal-2026-12-24",
+    "3a7df33ec4d380f6": "https://www.beinsports.com/es-us/football/ligue-1/articles/florian-thauvin-el-rey-de-las-asistencias-de-la-ligue-1-en-2026-2026-12-24",
+    "a085ed45f11006cc": "https://www.beinsports.com/es-us/football/ligue-1/articles/el-d%C3%ADa-que-carlo-ancelotti-llev%C3%B3-su-%C3%A1rbol-de-navidad-al-psg-2026-12-23",
+    "ad880fca9bbf8b25": "https://m.dongqiudi.com/es/article/100109901",
+    "f0d0c74e6a3f0869": "https://sports.yahoo.com/soccer/articles/1-000-goals-top-winning-174348579.html"
   },
   "intentos_resolucion_google": {
     "bf67a4bcaaba59f6": "2026-12-20T00:02:17.917900+00:00",
@@ -685,6 +697,15 @@
     "f0437862735b0e78": "2026-12-24T02:30:48.624546+00:00"
   },
   "noticias": [
+    {
+      "titulo": "Highlights Bucks vs. Thunder (29 de Dic., 2026)",
+      "medio": "ESPN Deportes",
+      "enlace": "https://espndeportes.espn.com/basquetbol/nba/video/_/juegoId/401910216",
+      "fecha": "2026-12-30T02:39:44+00:00",
+      "competicion": "nba",
+      "deporte": "baloncesto",
+      "tipo_contenido": "video"
+    },
     {
       "titulo": "La historia de Diógenes Vinícius, el arquero de Santos que sigue desaparecido por un accidente en lancha",
       "medio": "Olé",
@@ -1176,16 +1197,6 @@
       "resumen_propio": "Neymar ha sido padre por quinta vez tras el nacimiento de Mariah, su tercera hija con Bruna Biancardi, quien ha agradecido en redes sociales la vida de su hija."
     },
     {
-      "titulo": "PAU CUBARSÍ Y LAS TRADICIONES NAVIDEÑAS",
-      "medio": "Jijantes / Gerard Romero (YouTube)",
-      "enlace": "https://www.youtube.com/shorts/vLGHM3PJnyk",
-      "fecha": "2026-12-29T20:15:44+00:00",
-      "competicion": "general",
-      "deporte": "futbol",
-      "tipo_contenido": "video",
-      "imagen": "https://i3.ytimg.com/vi/vLGHM3PJnyk/hqdefault.jpg"
-    },
-    {
       "titulo": "0-2: El Betis pasa por encima del Real Madrid y se proclama campeón de la Futures",
       "medio": "Mundo Deportivo",
       "enlace": "https://www.mundodeportivo.com/futbol/betis/20261229/1004268066/0-2-betis-pasa-encima-real-madrid-proclama-campeon-futures.html",
@@ -1195,16 +1206,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/29/6b34163ab51f0.jpeg",
       "resumen_propio": "El Betis venció al Real Madrid por 2-0 en la final de la Futures Internacional con goles de Jesús Heredia y Antonio, coronando una temporada exitosa para la generación."
-    },
-    {
-      "titulo": "CUBARSÍ Y EL DESEO DE LA CHAMPIONS",
-      "medio": "Jijantes / Gerard Romero (YouTube)",
-      "enlace": "https://www.youtube.com/shorts/ofw4Ho0rYss",
-      "fecha": "2026-12-29T20:08:24+00:00",
-      "competicion": "general",
-      "deporte": "futbol",
-      "tipo_contenido": "video",
-      "imagen": "https://i4.ytimg.com/vi/ofw4Ho0rYss/hqdefault.jpg"
     },
     {
       "titulo": "El Betis logra la triple corona",
@@ -1269,7 +1270,8 @@
       "competicion": "laliga",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "imagen": "https://img.asmedia.epimg.net/resizer/v2/HLCPZSVNXVJKNKJJVTFLRVGZ4Y.jpg?auth=32c116a1ac74f81dbf64799e3836fe9755ee8ca5367bae13d3b8f5a38716c58f"
+      "imagen": "https://img.asmedia.epimg.net/resizer/v2/HLCPZSVNXVJKNKJJVTFLRVGZ4Y.jpg?auth=32c116a1ac74f81dbf64799e3836fe9755ee8ca5367bae13d3b8f5a38716c58f",
+      "resumen_propio": "Rubén van Bommel impresionó al Atlético tras su actuación en el 1-1 en Eindhoven, según describió su rival Mario Llorente. El extremo del PSV, valorado internamente por el club, se mostró rápido y desafiante, aunque el Bayern y la Premier siguen siendo sus principales interesados."
     },
     {
       "titulo": "Designaciones arbitrales de la Jornada 15 de la Liga Endesa 2026-27",
@@ -1524,6 +1526,17 @@
       "resumen_propio": "El Arsenal vuelve a interesarse por Vinicius Júnior, quien avisó al club londinense de su renovación hasta 2032. Mikel Arteta podría usar al brasileño para cubrir la banda izquierda tras la salida de Martinelli."
     },
     {
+      "titulo": "Oficial: Thiago Pitarch, cedido al Racing",
+      "medio": "AS",
+      "enlace": "https://as.com/futbol/oficial-thiago-pitarch-cedido-al-racing-f202612-n/",
+      "fecha": "2026-12-29T09:59:34+00:00",
+      "competicion": "general",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://img.asmedia.epimg.net/resizer/v2/YGSUWZW2AVD77OPJRXV5VHXORI.JPG?auth=329372003d117bdf269e849bc57adbd3c324424b13289dda9f2c8e4a7df4f226",
+      "resumen_propio": "El centrocampista del Real Madrid, Thiago Pitarch, se marcha cedido al Racing de Santander hasta final de temporada tras el visto bueno de José Mourinho, quien había frenado su salida al principio de la campaña."
+    },
+    {
       "titulo": "Disney+ mantiene su oferta por la Ligue 1 pese a beIN",
       "medio": "jadwallive.com",
       "enlace": "https://jadwallive.com/es/news/22674",
@@ -1533,6 +1546,17 @@
       "tipo_contenido": "noticia",
       "imagen": "https://jadwallive.com/storage/uploads/webp-jadwal2026/12/camera-droits-tv-lfp-066484ddd5-og-v2.jpg",
       "resumen_propio": "Disney+ mantiene su interés en la Ligue 1 pese al acuerdo de la LFP con beIN, según confirmó su portavoz a RMC Sport."
+    },
+    {
+      "titulo": "Vota a los mejores de 2026 en AS: el mejor once, el mejor jugador, el mejor entrenador...",
+      "medio": "AS",
+      "enlace": "https://as.com/futbol/internacional/vota-a-los-mejores-del-2026-en-as-el-mejor-once-el-mejor-jugador-el-mejor-entrenador-f202612-n/",
+      "fecha": "2026-12-29T09:22:40+00:00",
+      "competicion": "internacional",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://img.asmedia.epimg.net/resizer/v2/ZVR76N3Z2RJR5OQMSICJX2FLUQ.jpg?auth=c5fa28349863b624c007fccc143739d71a912bd1fb260c9a8f4271817d10ef7a",
+      "resumen_propio": "AS invita a los lectores a votar por el mejor once, jugador y entrenador de 2026, un año en el que España conquistó el Mundial."
     },
     {
       "titulo": "Adrián Niño no quiere distracciones mientras el mercado sigue atento a su evolución",
@@ -1676,17 +1700,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://karlobag.eu/images/upload/rragk.jpg",
       "resumen_propio": "NK Celje visitará el Vazgen Sargsyan de Ereván el 21 de enero de 2027 para disputar la penúltima jornada de la Europa League, un partido que servirá a los anfitriones para revanchar su eliminación en la fase previa de la Champions League."
-    },
-    {
-      "titulo": "“Soy la flor del mal en una pradera de colores”",
-      "medio": "AS",
-      "enlace": "https://as.com/futbol/soy-la-flor-del-mal-en-una-pradera-de-colores-f202612-n/",
-      "fecha": "2026-12-28T22:00:23+00:00",
-      "competicion": "general",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://img.asmedia.epimg.net/resizer/v2/AO5LHXTM55DHPFEUQFGAIW4F6Q.jpg?auth=b6e0a121db65c57a2f8771a4d8927253e0240b0bb93792c630885ef384f9722f",
-      "resumen_propio": "Éric Cantona entrevista a AS para hablar de su documental 'La Retirada' y advierte de que el fascismo se nutre de la ignorancia."
     },
     {
       "titulo": "Disney+ insiste en la Ligue 1 y el OM pide revisar las ofertas",
