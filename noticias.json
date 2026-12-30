@@ -1,29 +1,31 @@
 {
-  "ultima_actualizacion": "2026-12-30T21:08:36.448944+00:00",
+  "ultima_actualizacion": "2026-12-30T21:46:09.358191+00:00",
   "total_noticias": 100,
-  "total_con_resumen_propio": 77,
-  "pendientes_de_resumen": 23,
-  "pendientes_resumibles_auto": 15,
+  "total_con_resumen_propio": 78,
+  "pendientes_de_resumen": 22,
+  "pendientes_resumibles_auto": 16,
   "diagnostico_resumenes": {
-    "actualizado": "2026-12-30T21:08:58.842681+00:00",
+    "actualizado": "2026-12-30T21:46:34.718730+00:00",
     "total": 100,
-    "con_resumen_propio": 77,
-    "pendientes_total": 23,
-    "pendientes_resumibles": 15,
+    "con_resumen_propio": 78,
+    "pendientes_total": 22,
+    "pendientes_resumibles": 16,
     "no_resumibles_auto": {
-      "directo_en_vivo": 3,
-      "video_o_galeria": 2,
+      "directo_en_vivo": 2,
+      "video_o_galeria": 1,
       "pagina_de_datos": 1,
       "enlace_indirecto": 2
     },
-    "no_resumibles_total": 8,
-    "cobertura_sobre_resumibles_pct": 83.7,
+    "no_resumibles_total": 6,
+    "cobertura_sobre_resumibles_pct": 83.0,
     "ultima_ejecucion": {
-      "fecha": "2026-12-30T21:08:58.832535+00:00",
-      "revisados": 13,
+      "fecha": "2026-12-30T21:46:34.710170+00:00",
+      "revisados": 14,
       "generados": 10,
-      "descartes": {},
-      "en_espera_omitidos": 1,
+      "descartes": {
+        "sin_texto": 1
+      },
+      "en_espera_omitidos": 0,
       "segunda_pasada": {
         "revisados": 0,
         "generados": 0
@@ -33,47 +35,47 @@
         "revisados": 0,
         "generados": 0
       },
-      "imagenes_nuevas": 5,
-      "imagenes_revisadas": 1
+      "imagenes_nuevas": 6,
+      "imagenes_revisadas": 2
     },
     "baloncesto_por_competicion": {
       "nba": {
         "total": 8,
         "con_resumen_propio": 6,
-        "con_imagen": 7,
+        "con_imagen": 8,
         "enlace_indirecto": 0
       },
       "acb": {
-        "total": 9,
-        "con_resumen_propio": 7,
-        "con_imagen": 9,
+        "total": 11,
+        "con_resumen_propio": 9,
+        "con_imagen": 11,
         "enlace_indirecto": 0
       },
       "euroliga": {
-        "total": 15,
+        "total": 14,
         "con_resumen_propio": 13,
-        "con_imagen": 15,
+        "con_imagen": 14,
         "enlace_indirecto": 0
       },
       "baloncesto": {
-        "total": 2,
-        "con_resumen_propio": 2,
-        "con_imagen": 2,
+        "total": 0,
+        "con_resumen_propio": 0,
+        "con_imagen": 0,
         "enlace_indirecto": 0
       }
     }
   },
   "diagnostico_imagenes": {
-    "actualizado": "2026-12-30T21:08:58.842788+00:00",
+    "actualizado": "2026-12-30T21:46:34.718804+00:00",
     "total": 100,
-    "con_imagen": 98,
-    "sin_imagen": 2
+    "con_imagen": 99,
+    "sin_imagen": 1
   },
-  "duplicados_descartados": 23,
+  "duplicados_descartados": 22,
   "directos_duplicados_descartados": 4,
   "casi_identicas_descartadas": 18,
   "sin_fecha_descartadas": 0,
-  "caducadas_48h_descartadas": 448,
+  "caducadas_48h_descartadas": 444,
   "fuentes": [
     {
       "medio": "Marca",
@@ -87,12 +89,12 @@
     },
     {
       "medio": "SPORT · Actualidad",
-      "noticias": 29,
+      "noticias": 30,
       "estado": "Correcto"
     },
     {
       "medio": "Mundo Deportivo",
-      "noticias": 28,
+      "noticias": 30,
       "estado": "Correcto"
     },
     {
@@ -122,7 +124,7 @@
     },
     {
       "medio": "Champions League · Actualidad internacional",
-      "noticias": 16,
+      "noticias": 17,
       "estado": "Correcto"
     },
     {
@@ -152,7 +154,7 @@
     },
     {
       "medio": "Ligue 1 · Actualidad internacional",
-      "noticias": 17,
+      "noticias": 16,
       "estado": "Correcto"
     },
     {
@@ -177,7 +179,7 @@
     },
     {
       "medio": "ESPN · Fútbol",
-      "noticias": 14,
+      "noticias": 15,
       "estado": "Correcto"
     },
     {
@@ -207,7 +209,7 @@
     },
     {
       "medio": "ACB · Liga Endesa",
-      "noticias": 10,
+      "noticias": 11,
       "estado": "Correcto"
     },
     {
@@ -247,7 +249,7 @@
     },
     {
       "medio": "ESPN Deportes",
-      "noticias": 18,
+      "noticias": 16,
       "estado": "Correcto"
     },
     {
@@ -465,18 +467,6 @@
     }
   ],
   "enlaces_resueltos_google": {
-    "9d94bcb76eecebee": "https://espndeportes.espn.com/basquetbol/nba/juego/_/juegoId/401910214/heat-mavericks",
-    "386dbf6c135335fa": "https://www.marca.com/baloncesto/euroliga/2026/12/29/marcelinho-ocho-anos-me-preguntan-diario-mi-retirada-video.html",
-    "c04e099d473a45a2": "https://www.infobae.com/colombia/deportes/2026/12/29/jhon-jader-duran-podria-jugar-el-clasico-de-lisboa-el-tecnico-marco-silva-confirmo-el-alta-medica-del-colombiano/",
-    "234724a58f1e6e51": "https://www.marca.com/futbol/liga-francesa/2026/12/28/mercado-fichajes-invierno-2027-ligue-1.html",
-    "430086c30223d5e6": "https://m.dongqiudi.com/es/live/4550976",
-    "a37c9c82d6321091": "https://m.dongqiudi.com/es/live/4553270",
-    "13d2d9d694444d76": "https://www.beinsports.com/es-us/football/ligue-1/articles/el-psg-busca-cerrar-un-a%C3%B1o-extraordinario-en-los-globe-soccer-awards-2026-12-24",
-    "1e453687a5416bd6": "https://www.beinsports.com/es-us/football/ligue-1/articles/los-mejores-fichajes-de-la-temporada-hasta-el-momento-en-la-ligue-1-2026-12-24",
-    "7e68bd5101207d6b": "https://as.com/baloncesto/nba/baba-miller-que-has-hecho-media-nba-enloquece-con-el-espanol-de-moda-la-jugada-es-espectacular-f202612-v/",
-    "ecb7b3aa712a3e40": "https://www.marca.com/baloncesto/nba/2026/12/30/lebron-logra-triple-doble-rapido-carrera-vispera-cumplir-42-anos.html",
-    "25655ee752706038": "https://www.mundodeportivo.com/baloncesto/nba/20261230/1004268215/wembanyama-regresa-grande-spurs-suman-sexta-victoria-consecutiva.html",
-    "f66df80578aa258c": "https://www.marca.com/baloncesto/nba/2026/12/30/doncic-vuelve-bestia.html",
     "1296b00c9620ed30": "https://www.mundodeportivo.com/baloncesto/euroliga/20261228/1004267686/madrid-inicia-dubai-segunda-vuelta-meta-alcanzar-playoff.html",
     "84c31404f9b4bd48": "https://acb.com/es/liga/noticias/designaciones-arbitrales-de-la-jornada-15-de-la-liga-endesa-2026-27-146802",
     "564f97bd3e94e55c": "https://m.dongqiudi.com/es/article/100111308",
@@ -664,7 +654,19 @@
     "781d1d5b1f4ceb31": "https://www.beinsports.com/es-us/football/ligue-1/articles-video/psg-vuelve-a-arrasar-en-los-globe-soccer-awards-bicampe%C3%B3n-como-mejor-club-2026-12-28",
     "cbec07647526404a": "https://www.flashscore.es/noticias/futbol-laliga-situacion-equipos-europa-que-aspiran-2027/GnuKCJo3/",
     "0b9e1550c049cf7c": "https://onefootball.com/es/video/el-primer-balance-de-la-2627-de-la-ligue-1-en-datos-44028572",
-    "bf7d81481f6de550": "https://onefootball.com/es/video/el-primer-balance-de-la-2627-de-la-ligue-1-en-datos-3O1tpJ5CWGecH2wnOYKwa9VhGWk"
+    "bf7d81481f6de550": "https://onefootball.com/es/video/el-primer-balance-de-la-2627-de-la-ligue-1-en-datos-3O1tpJ5CWGecH2wnOYKwa9VhGWk",
+    "0c7c8f22c9ce109d": "https://www.mundodeportivo.com/baloncesto/acb/20261230/1004268498/93-82-girona-da-nuevo-paso-copa-rey-costa-andorra.html",
+    "8c9c874937fc897d": "https://www.marca.com/baloncesto/acb/2026/12/30/paso-adelante-girona-copa-costa-colista.html",
+    "6458ba99318a7028": "https://as.com/baloncesto/acb/una-victoria-con-sabor-de-copa-f202612-n/",
+    "bda1e8dd1f884c53": "https://www.mundodeportivo.com/baloncesto/euroliga/20261231/1004268185/barca-reaccionar-anadolu-efes-ultimo-partido-ano.html",
+    "d6ab1681d38f8f22": "https://www.mundodeportivo.com/baloncesto/nba/20261230/1004268205/aday-mara-sufre-nino-barca-demuestra-pasta-hecho.html",
+    "27762304c4c80afa": "https://www.mundodeportivo.com/baloncesto/nba/20261230/1004268206/baba-miller-exhibicion-jugador-all-star-canterano-real-madrid.html",
+    "fcd1cd45c7a0f5c4": "https://m.dongqiudi.com/es/champions-league",
+    "c708d792aa05a232": "https://m.dongqiudi.com/es/article/100111075",
+    "847b55f82d033085": "https://www.beinsports.com/es-us/football/ligue-1/articles/lille-recupera-a-uno-de-sus-hist%C3%B3ricos-capitanes-tras-anunciar-cambios-en-su-cuerpo-t%C3%A9cnico-2026-12-29",
+    "eecfa56105edf421": "https://www.tufutbolero.com/novedades/disney-insiste-en-la-ligue-1-y-el-om-pide-revisar-las-oferta-e8053e",
+    "2478db55e38733f8": "https://www.ellitoral.com/deportes/astonvilla-emilianobuendia-unaiemery-europaleague-birmingham-riverplate-seleccionargentina-norwichcity-friburgo_0_y23h5cA4Bz.html",
+    "b9f0caf3af8c05a1": "https://m.dongqiudi.com/es/conference-league/final-day-live"
   },
   "intentos_resolucion_google": {
     "bf67a4bcaaba59f6": "2026-12-20T00:02:17.917900+00:00",
@@ -683,14 +685,143 @@
   },
   "noticias": [
     {
+      "titulo": "El ex Boca que fue presentado en dos clubes españoles a la vez",
+      "medio": "Olé",
+      "enlace": "https://www.ole.com.ar/boca-juniors/ezequielgonzalez-boca-burgoscf-candelaria-espana-recreativodehuelva-fernandogago-torneoproyeccion-antoniovidalgonzalez-atleticoonubense-jesusgalvan-europa-reserva-misiones_0_tNfplSlAmD.html",
+      "fecha": "2026-12-30T21:36:40+00:00",
+      "competicion": "argentina",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.ole.com.ar/images/2026/12/30/ZG4sSHO5N_1200x630__1.jpg",
+      "resumen_propio": "El extremo argentino Ezequiel González, de 19 años, abandona Boca Juniors para firmar en propiedad por el Burgos CF, club que lo cederá al Recreativo de Huelva hasta 2027."
+    },
+    {
+      "titulo": "¿Qué partidos hay para ver en Fin de Año y Año Nuevo?",
+      "medio": "Olé",
+      "enlace": "https://www.ole.com.ar/futbol-internacional/partidos-fin-ano-ano-nuevo_0_hHbamxlj6o.html",
+      "fecha": "2026-12-30T21:35:59+00:00",
+      "competicion": "internacional",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.ole.com.ar/images/2026/12/30/w7b94UvH9_1200x630__1.jpg",
+      "resumen_propio": "El 31 de diciembre se disputan partidos en Arabia Saudita, Australia y Gales, y el 1 de enero se enfrentan Leeds y Everton en la Premier League. También se jugará el clásico entre Al Nassr y Al Hilal en Arabia Saudita."
+    },
+    {
       "titulo": "Mercado de fichajes, en directo: rumores, altas y bajas de LaLiga, Premier, Serie A...",
       "medio": "AS",
       "enlace": "https://as.com/futbol/internacional/mercado-de-fichajes-en-directo-rumores-altas-y-bajas-de-laliga-premier-serie-a-f202612-d-30/",
-      "fecha": "2026-12-30T21:04:04+00:00",
+      "fecha": "2026-12-30T21:35:25+00:00",
       "competicion": "laliga",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
       "imagen": "https://vdmedia.as.com/mcv/diarioas/multimedia/20261223/1252610_114819_still.0000001.jpg"
+    },
+    {
+      "titulo": "Musetti le ganó una final electrizante a Djokovic y embolsó seis palos verdes en el Six Kings Slam",
+      "medio": "Olé",
+      "enlace": "https://www.ole.com.ar/tenis/musetti-gano-final-electrizante-djokovic-embolso-palos-verdes-six-kings-slam_0_tp20lGKbMN.html",
+      "fecha": "2026-12-30T21:31:37+00:00",
+      "competicion": "tenis",
+      "deporte": "tenis",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.ole.com.ar/images/2026/12/30/DMkMiZxbp_1200x630__1.jpg"
+    },
+    {
+      "titulo": "Catgas Energia - Barça, en directo | Liga Prime Futsal",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261230/1004267624/catgas-energia-barca-directo-liga-prime-futsal-torneo-apertura-futbol-sala.html",
+      "fecha": "2026-12-30T21:27:49+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/30/6b356f0f4bba8.jpeg"
+    },
+    {
+      "titulo": "Arteta, más líder y Arbeloa, más hundido",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/premier-league/20261230/1004268492/arsenal-fulham.html",
+      "fecha": "2026-12-30T21:25:53+00:00",
+      "competicion": "premier",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/30/6b35762d84206.jpeg",
+      "resumen_propio": "El Arsenal amplió su ventaja a seis puntos tras imponerse al Fulham, que lleva diez jornadas sin ganar. Mikel Arteta superó a Álvaro Arbeloa, cuyo futuro en el club está en entredicho."
+    },
+    {
+      "titulo": "2-0: Rashford pone la directa en el Manchester United",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/premier-league/20261230/1004268501/rashford-pone-directa-manchester-united.html",
+      "fecha": "2026-12-30T21:23:10+00:00",
+      "competicion": "premier",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/30/6b35759f7afb3.jpeg",
+      "resumen_propio": "El Manchester United venció 2-0 al Sunderland gracias a un gol y una asistencia de Marcus Rashford, quien devolvió la confianza a Mauricio Pochettino y consiguió la segunda victoria consecutiva del conjunto."
+    },
+    {
+      "titulo": "Video: Mac Allister pasó de cometer un penal a provocar la roja para el Aston Villa",
+      "medio": "Olé",
+      "enlace": "https://www.ole.com.ar/futbol-internacional/inglaterra/liverpool-alexis-mac-allister-penal-aston-villa-premier-league_0_tnZRWafRFD.html",
+      "fecha": "2026-12-30T21:18:13+00:00",
+      "competicion": "premier",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.ole.com.ar/images/2026/12/30/snHu8Eij1_1200x630__1.jpg",
+      "resumen_propio": "El mediocampista del Liverpool, Alexis Mac Allister, cometió un penalti dentro del área y fue expulsado tras una dura entrada de Tyrone Mings que revisó el VAR."
+    },
+    {
+      "titulo": "Con Dibu Martínez, el Chelsea le gana al último de la Premier: el particular doblete de Caicedo",
+      "medio": "Olé",
+      "enlace": "https://www.ole.com.ar/futbol-internacional/inglaterra/chelsea-ipswich-dibu-martinez-caicedo-premier-league-partido_0_UeYdM1Bff0.html",
+      "fecha": "2026-12-30T21:13:13+00:00",
+      "competicion": "premier",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.ole.com.ar/images/2026/12/30/pr69EDX4X_1200x630__1.jpg",
+      "resumen_propio": "El Chelsea venció al Ipswich Town en visita con un doblete de Moisés Caicedo, quien marcó con un cabezazo que rebotó en un defensor y una volea tras un centro de Palmer."
+    },
+    {
+      "titulo": "93-82: El Girona da un nuevo paso hacia la Copa del Rey a costa del Andorra",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/baloncesto/acb/20261230/1004268498/93-82-girona-da-nuevo-paso-copa-rey-costa-andorra.html",
+      "fecha": "2026-12-30T21:12:04+00:00",
+      "competicion": "acb",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/image_1920_1080/uploads/2026/12/30/6b35735fd6bce.jpeg",
+      "resumen_propio": "El FIATC Girona venció cómodamente por 93-82 al MoraBanc Andorra, colista de la Liga Endesa, en un encuentro disputado en Girona. David N'Guessan fue la figura local con 13 puntos y 10 rebotes, mientras que Ronaldo Segu anotó 18 puntos para el Andorra."
+    },
+    {
+      "titulo": "Tres años después, este es el gol de Pau Torres ante el Liverpool",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/premier-league/20261230/1004268495/tres-anos-medio-primer-gol-pau-torres-aston-villa.html",
+      "fecha": "2026-12-30T21:10:51+00:00",
+      "competicion": "premier",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2026/12/30/6b3572ca939d0.r_d.1193-669-0.jpeg",
+      "resumen_propio": "Pau Torres anotó su primer gol con el Aston Villa desde noviembre de 2023, marcando de cabeza tras un córner en el minuto 21 en la victoria por 2-1 sobre el Liverpool."
+    },
+    {
+      "titulo": "Paso adelante del Girona hacia la Copa a costa del colista",
+      "medio": "MARCA",
+      "enlace": "https://www.marca.com/baloncesto/acb/2026/12/30/paso-adelante-girona-copa-costa-colista.html",
+      "fecha": "2026-12-30T21:07:33+00:00",
+      "competicion": "acb",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/30/6b3571b530fee.jpeg",
+      "resumen_propio": "El FIATC Girona se impuso cómodamente por 93-82 al MoraBanc Andorra y se acerca a su primera Copa del Rey, mientras el conjunto de Paco Vázquez sigue en la última posición de la Liga."
+    },
+    {
+      "titulo": "River sueña con Mateo Retegui: el deseo del goleador de volver al país y la traba millonaria",
+      "medio": "Olé",
+      "enlace": "https://www.ole.com.ar/river-plate/mateo-retegui-river-mercado-pases_0_sxw7JARt0t.html",
+      "fecha": "2026-12-30T21:04:16+00:00",
+      "competicion": "argentina",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.ole.com.ar/images/2026/12/30/XlkQU130X_1200x630__1.jpg"
     },
     {
       "titulo": "Forbes pone cifras al impacto económico de Simeone en el Atlético",
@@ -713,16 +844,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://www.ole.com.ar/images/2026/12/30/i9LR2ZVbX_1200x630__1.jpg",
       "resumen_propio": "David Raya inició un contraataque con un saque con la mano tras el empate 1-1, y Christos Tzolis definió para el Arsenal en Craven Cottage."
-    },
-    {
-      "titulo": "Catgas Energia - Barça, en directo | Liga Prime Futsal",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261230/1004267624/catgas-energia-barca-directo-liga-prime-futsal-torneo-apertura-futbol-sala.html",
-      "fecha": "2026-12-30T20:52:39+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/30/6b356f0f4bba8.jpeg"
     },
     {
       "titulo": "Independiente avanzó por la llegada de Agustín Marchesin",
@@ -779,17 +900,6 @@
       "resumen_propio": "Tomás Aranda, Leonel Flores y Facundo Herrera, promocionados tras las lesiones de sus compañeros, se consolidaron como titulares en el primer equipo de Boca y celebraron el título de 2026 junto a otros juveniles del Predio."
     },
     {
-      "titulo": "El emotivo mensaje de Marcelo Barovero para despedir el año en River: \"Llega un 2027 lleno de ilusión\"",
-      "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/river-plate/river-marcelobarovero-trapito-leonardoponzio-santiagobeltran-marcelogallardo_0_VdmWMTQ2xI.html",
-      "fecha": "2026-12-30T20:24:02+00:00",
-      "competicion": "argentina",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/12/30/ipe3KfpJEC_1200x630__1.jpg",
-      "resumen_propio": "Marcelo Barovero, entrenador de arqueros de River, publicó un mensaje en redes para despedir el 2026 y expresó ilusión por el 2027, agradeciendo a los jugadores y a su maestro Tato Montes."
-    },
-    {
       "titulo": "El Bilbao sella su billete virtual para la Copa del Rey",
       "medio": "MARCA",
       "enlace": "https://www.marca.com/baloncesto/acb/2026/12/30/bilbao-sella-billete-virtual-copa-rey.html",
@@ -821,17 +931,6 @@
       "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/30/6b3565e109bce.jpeg"
     },
     {
-      "titulo": "El último quinteto ideal de 2026 en La Liga Nacional",
-      "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/basquet/quinteto-ideal-liga-nacional-basquet_0_KzUHTWIIRe.html",
-      "fecha": "2026-12-30T20:09:31+00:00",
-      "competicion": "baloncesto",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/12/30/VBb7O9C48_1200x630__1.jpg",
-      "resumen_propio": "El cierre de la Liga Nacional ha consagrado al escolta Emiliano Lezcano (Ferro) como el mejor de la semana, seguido por Pedro Barral y Manuel Rodríguez de Racing de Chivilcoy."
-    },
-    {
       "titulo": "El Leyma Coruña hace historia y gana su primer derbi gallego en la Liga Endesa",
       "medio": "MARCA",
       "enlace": "https://www.marca.com/baloncesto/acb/2026/12/30/leyma-coruna-historia-gana-primer-derbi-gallego-liga-endesa.html",
@@ -841,17 +940,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/30/6b356400787c0.jpeg",
       "resumen_propio": "El Leyma Coruña ha logrado su primer derbi gallego en la Liga Endesa tras vencer al Breogán por 102-95, cerrando una racha de cinco derrotas."
-    },
-    {
-      "titulo": "Oberá hundió un poco más a La Unión: sexta derrota consecutiva y último en la Liga Nacional",
-      "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/basquet/obera-hundio-union-sexta-derrota-consecutiva-ultimo-liga-nacional-basquet-lnb_0_zK3AXiXWb0.html",
-      "fecha": "2026-12-30T20:08:15+00:00",
-      "competicion": "baloncesto",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/12/30/qfTZmv25S_1200x630__1.jpg",
-      "resumen_propio": "Oberá cerró el 2026 con una victoria por 78-70 sobre La Unión, que sufrió su sexta derrota consecutiva y terminó último en la Liga Nacional."
     },
     {
       "titulo": "El Nápoles inicia la operación salida en el mercado invernal",
@@ -919,47 +1007,15 @@
       "resumen_propio": "El director deportivo del RB Leipzig, Marcel Schäfer, ha confirmado que mantendrán a Antonio Nusa más allá del mercado de invierno, rechazando cualquier rebaja en su precio de salida."
     },
     {
-      "titulo": "Ganó el TC Pista, le dijo no al TC y fichó por la agencia que llevó a Colapinto a la Fórmula 1",
-      "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/autos/campeon-tc-pista-europa-mano-representantes-colapinto-nuevo-desafio-damiani_0_h1quVKySsA.html",
-      "fecha": "2026-12-30T19:37:15+00:00",
-      "competicion": "formula1",
-      "deporte": "formula1",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/12/30/gx8OnXrmG_1200x630__1.jpg"
-    },
-    {
-      "titulo": "101-75: Vergonzosa derrota del Barça en Estambul y el futuro de Sekulic, en el aire",
+      "titulo": "El Barça desaprovecha la oportunidad: así queda la clasificación de la Euroliga tras una nueva derrota en Estambul",
       "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/baloncesto/euroliga/20261230/1004268446/cronica-anadolu-efes-barca.html",
-      "fecha": "2026-12-30T19:35:21+00:00",
+      "enlace": "https://www.mundodeportivo.com/baloncesto/euroliga/20261230/1004268479/barca-desaprovecha-oportunidad-asi-queda-clasificacion-euroliga-nueva-derrota-estambul.html",
+      "fecha": "2026-12-30T19:33:19+00:00",
       "competicion": "euroliga",
       "deporte": "baloncesto",
       "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/image_1920_1080/files/fp/uploads/2026/12/16/6b230fa80bb57.r_d.1484-931-6406.jpeg",
-      "resumen_propio": "El Barça sufrió una abultada derrota (101-75) ante el Anadolu Efes en Estambul, lo que suma su octava caída en los últimos nueve partidos de Euroliga. El técnico Aleksander Sekulic corre peligro de despido y el equipo mostró una imagen muy pobre."
-    },
-    {
-      "titulo": "Julián Fernández se despidió de Rosario Central: \"Elijo quedarme con todo lo lindo\"",
-      "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/rosario-central/jugador-pierde-central-2027-julian-fernandez-mls-new-york_0_ex08B1RrQC.html",
-      "fecha": "2026-12-30T19:33:50+00:00",
-      "competicion": "argentina",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/02/11/tYduPfePI_1200x630__1.jpg",
-      "resumen_propio": "El extremo Julián Fernández, tras no ejecutar la opción de compra, regresa a New York City tras su cesión en Rosario Central, donde marcó seis goles en 33 partidos. El jugador agradeció a la afición y cerró su etapa en el Canalla con un balance positivo."
-    },
-    {
-      "titulo": "Matías Pellegrini se despidió de Vélez: ¿se va al Atlas junto a Franco Ibarra?",
-      "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/futbol-primera/matias-pellegrini-despidio-velez-va-atlas-junto-franco-ibarra-rosario-central_0_N9yFZFvuKm.html",
-      "fecha": "2026-12-30T19:28:33+00:00",
-      "competicion": "argentina",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/12/30/JgyQs-UKT_1200x630__1.jpg",
-      "resumen_propio": "El extremo Matías Pellegrini se despidió de Vélez tras no renovar su contrato y podría fichar por el Atlas de México junto a Franco Ibarra."
+      "imagen": "https://imagenes2.mundodeportivo.com/files/image_1920_1080/files/fp/uploads/2026/12/07/6b16fc1c583f0.r_d.1556-985-0.jpeg",
+      "resumen_propio": "El FC Barcelona ha perdido en Estambul contra el Anadolu Efes (101-75) y se queda con un balance de 9-11, lo que le deja en la 14ª posición de la clasificación de la Euroliga."
     },
     {
       "titulo": "Mario Hermoso acaba el año firmando un nuevo contrato",
@@ -971,37 +1027,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2026/11/07/6aef99fc41472.r_d.1692-587-0.jpeg",
       "resumen_propio": "El defensa español Mario Hermoso, de 31 años, renueva su contrato con la Roma hasta 2028 con opción a una temporada más, según comunicó el club italiano."
-    },
-    {
-      "titulo": "Diógenes, de defensa a héroe en Morumbí",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/america/20261230/1004268475/diogenes-defensa-heroe-2-octubre-morumbi.html",
-      "fecha": "2026-12-30T19:26:15+00:00",
-      "competicion": "general",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/30/6b35578b8e892.jpeg",
-      "resumen_propio": "Diógenes Vinicius da Silva, portero del Santos y compañero de Neymar, falleció a los 25 años tras protagonizar una gran actuación en el clásico contra el Sao Paulo en Morumbí."
-    },
-    {
-      "titulo": "¡McGinn dobla la renta!",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/premier-league/20261230/1004268123/aston-villa-liverpool-directo-premier-league.html",
-      "fecha": "2026-12-30T19:15:00+00:00",
-      "competicion": "premier",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/14/6b201b42046d2.jpeg"
-    },
-    {
-      "titulo": "Ipswich Town - Chelsea, en directo",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/premier-league/20261230/1004268122/ipswich-town-chelsea-directo-premier-league.html",
-      "fecha": "2026-12-30T19:15:00+00:00",
-      "competicion": "premier",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/05/6b1422240e3fd.jpeg"
     },
     {
       "titulo": "Cherki rompe un récord de Griezmann pero su peso en el City baja con Maresca",
@@ -1023,17 +1048,6 @@
       "deporte": "baloncesto",
       "tipo_contenido": "noticia",
       "imagen": "https://acbcom-assets-prod.s3.amazonaws.com/mediacenter/967230_c46qz43.jpeg"
-    },
-    {
-      "titulo": "Corea del Sur pide a Kang-in Lee que lidere al Atlético en esta cuestión",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/atletico-madrid/20261230/1004268413/corea-sur-pide-kang-in-lee-lidere-atletico-cuestion.html",
-      "fecha": "2026-12-30T19:05:00+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2026/12/13/6b1eeee4ed2bb.r_d.461-702-0.jpeg",
-      "resumen_propio": "Los medios coreanos reclaman a Kang-in Lee que aumente su producción ofensiva para liderar al Atlético, que sufre por la falta de goles de sus delanteros."
     },
     {
       "titulo": "Mario Hermoso renueva con la AS Roma hasta 2028",
@@ -1378,6 +1392,16 @@
       "resumen_propio": "El Bayern quiere blindar a Michael Olise con un contrato multimillonario que lo sitúe casi al nivel de Harry Kane, según Lotthar Matthäus. El Real Madrid vigila la operación mientras el futbolista, que percibe 14 millones, no tiene prisa por renovar."
     },
     {
+      "titulo": "Los 'Mavs' derrotan a Miami con exhibición de Cooper Flagg y Santi Aldama",
+      "medio": "MARCA",
+      "enlace": "https://www.marca.com/baloncesto/nba/2026/12/30/mavs-derrotan-miami-exhibicion-cooper-flagg-santi-aldama-video.html",
+      "fecha": "2026-12-30T09:32:04+00:00",
+      "competicion": "nba",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/30/iDuf21hDCxvhdRKbW.jpeg"
+    },
+    {
       "titulo": "Enemigo Invisible con el Bàsquet Girona",
       "medio": "ACB",
       "enlace": "https://acb.com/es/liga/noticias/enemigo-invisible-con-el-basquet-girona-146805",
@@ -1496,15 +1520,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://imagenes2.mundodeportivo.com/files/image_1920_1080/files/fp/uploads/2026/12/30/6b349d1aae540.r_d.2091-675-10140.jpeg",
       "resumen_propio": "El alero mallorquín Baba Miller, canterano del Real Madrid, anotó 19 puntos en 19 minutos con un 7/9 en tiros de campo, estableciendo su mejor marca personal en la NBA con los Clippers."
-    },
-    {
-      "titulo": "Highlights 76ers 128-85 Kings (29 de Dic., 2026)",
-      "medio": "ESPN Deportes",
-      "enlace": "https://espndeportes.espn.com/basquetbol/nba/video/_/juegoId/401910218",
-      "fecha": "2026-12-30T05:35:05+00:00",
-      "competicion": "nba",
-      "deporte": "baloncesto",
-      "tipo_contenido": "video"
     },
     {
       "titulo": "Llull, crítico: \"Tenemos que salir con más actitud y con más carácter\"",
@@ -1639,15 +1654,15 @@
       "resumen_propio": "Los Warriors fichan a Anthony Davis y envían a Draymond Green a los Wizards, además de ceder a Kristaps Porzingis, Moses Moody y una primera ronda del Draft de 2032."
     },
     {
-      "titulo": "Brandon Childress pasará por el quirófano",
+      "titulo": "Designaciones arbitrales de la Jornada 15 de la Liga Endesa 2026-27",
       "medio": "ACB",
-      "enlace": "https://acb.com/es/liga/noticias/brandon-childress-pasara-por-el-quirofano-146800",
-      "fecha": "2026-12-29T17:23:41+00:00",
+      "enlace": "https://acb.com/es/liga/noticias/designaciones-arbitrales-de-la-jornada-15-de-la-liga-endesa-2026-27-146802",
+      "fecha": "2026-12-29T17:53:50+00:00",
       "competicion": "acb",
       "deporte": "baloncesto",
       "tipo_contenido": "noticia",
-      "imagen": "https://acbcom-assets-prod.s3.amazonaws.com/mediacenter/956388-149128.jpeg",
-      "resumen_propio": "El Monbus Obradoiro confirmó que Brandon Childress se operará de una lesión en el menisco externo de la rodilla izquierda en los próximos días."
+      "resumen_propio": "La ACB ha publicado los árbitros de la jornada 15, que se disputará entre el 30 de diciembre y el 8 de enero. Además, se ha comunicado la fecha de la jornada 17, unificada para la Copa del Rey.",
+      "imagen": "https://acbcom-assets-prod.s3.amazonaws.com/mediacenter/828195_LpVgIzG.jpeg"
     },
     {
       "titulo": "Horarios correspondientes a la jornada 17 de la Liga Endesa",
@@ -1705,27 +1720,6 @@
       "resumen_propio": "El técnico del Benfica, Marco Silva, ha confirmado que el delantero colombiano Jhon Jáder Durán está disponible para el clásico de Lisboa del 29 de diciembre."
     },
     {
-      "titulo": "Partizan, Tony Parker y Yannay son sancionados por la Euroliga",
-      "medio": "Eurohoops",
-      "enlace": "https://www.eurohoops.net/es/euroleague-es/2057011/partizan-tony-parker-y-yannay-son-sancionados-por-la-euroliga/",
-      "fecha": "2026-12-29T14:19:00+00:00",
-      "competicion": "euroliga",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://images.eurohoops.net/2026/10/0b8c4ce9-tony-parker-talks-players-asvel-at-panathinaikos-600x314.jpg"
-    },
-    {
-      "titulo": "Jobe, el tesoro a atrapar",
-      "medio": "AS",
-      "enlace": "https://as.com/futbol/internacional/jobe-el-tesoro-a-atrapar-f202612-n/",
-      "fecha": "2026-12-29T13:50:49+00:00",
-      "competicion": "internacional",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://img.asmedia.epimg.net/resizer/v2/57K4TIBP55GDTG5JDYUMYHYI6E.jpg?auth=ca06756fbd3d831c64e55e822cdfafbda16f4d847d6c9d59f352891e4e4f4692",
-      "resumen_propio": "El Dortmund valora a Jobe Bellingham como un jugador clave y los equipos de la Premier, que no quisieron repetir el error con Jude Bellingham, le siguen de cerca."
-    },
-    {
       "titulo": "La carrera por el 'cupo extra' para la Champions 2026-27: en manos de Atlético, Villarreal, Real Sociedad y Celta",
       "medio": "MARCA",
       "enlace": "https://www.marca.com/futbol/primera-division/2026/12/29/carrera-cupo-extra-champions-2026-27-manos-atletico-villarreal-real-sociedad-celta.html",
@@ -1743,8 +1737,8 @@
       "competicion": "nba",
       "deporte": "baloncesto",
       "tipo_contenido": "noticia",
-      "resumen_propio": "El ex del Real Madrid jugó cinco minutos ante los Cavaliers y falló su único triple, sumando dos puntos y un rebote en su sexto partido consecutivo sin minutos. Hugo González, estancado en la rotación de los Celtics, tiene un 27,7% en triples esta temporada y su entrenador, Joe Mazzulla, le penaliza cualquier error con la suplencia.",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/article_main_microformat/files/fp/uploads/2026/12/29/6b3346a9ba5be.r_d.654-409-9167.jpeg"
+      "imagen": "https://imagenes2.mundodeportivo.com/files/article_main_microformat/files/fp/uploads/2026/12/29/6b3346a9ba5be.r_d.654-409-9167.jpeg",
+      "resumen_propio": "El ex del Real Madrid jugó cinco minutos ante los Cavaliers y falló su único triple, sumando dos puntos y un rebote en su sexto partido consecutivo sin minutos. Hugo González, estancado en la rotación de los Celtics, tiene un 27,7% en triples esta temporada y su entrenador, Joe Mazzulla, le penaliza cualquier error con la suplencia."
     },
     {
       "titulo": "MotoGP 2027, el Mundial que puede cambiarlo todo: sin Marc Márquez y con una corona sin dueño",
@@ -1756,6 +1750,16 @@
       "tipo_contenido": "noticia",
       "imagen": "https://www.relevo.com/wp-content/uploads/2026/12/motogp-mundial-2027-abierto-ducati.jpg",
       "resumen_propio": "La categoría reina se prepara para una revolución técnica con motores de 850 cc y neumáticos Pirelli, además de un nuevo formato de clasificación, mientras la marcha de Marc Márquez deja la corona sin favorito claro."
+    },
+    {
+      "titulo": "Lewandowski y Neuer dan un nuevo título de Bundesliga al Bayern",
+      "medio": "TUDN",
+      "enlace": "https://www.tudn.com/embed/futbol/lewandowski-y-neuer-dan-un-nuevo-titulo-de-bundesliga-al-bayern-video",
+      "fecha": "2026-12-28T23:28:48+00:00",
+      "competicion": "bundesliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.tudn.com/api/image/og/us/futbol/lewandowski-y-neuer-dan-un-nuevo-titulo-de-bundesliga-al-bayern-video"
     }
   ]
 }
