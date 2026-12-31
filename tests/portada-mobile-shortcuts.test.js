@@ -1,21 +1,10 @@
-// Regresión de los accesos rápidos de portada en móvil.
+// Regresión: los accesos rápidos antiguos se retiraron de la portada.
 const assert = require("node:assert");
 const fs = require("node:fs");
 const path = require("node:path");
 const root = path.join(__dirname, "..");
 const css = fs.readFileSync(path.join(root, "portada-extra.css"), "utf8");
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
-const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
-const start = css.lastIndexOf("PORTADA MOVIL SHORTCUTS V116");
-assert.ok(start >= 0, "Existe el bloque responsive de accesos rápidos");
-const fix = css.slice(start);
-assert.ok(fix.includes(".home-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))"), "Dos columnas en móvil");
-assert.ok(fix.includes(".home-shortcuts small{display:block"), "Las descripciones vuelven a mostrarse");
-assert.ok(fix.includes("grid-template-columns:29px minmax(0,1fr)"), "Se adapta a móviles estrechos");
-const startHtml = html.indexOf('<div class="home-shortcuts"');
-const endHtml = html.indexOf("</div>", startHtml);
-const shortcuts = startHtml >= 0 && endHtml >= 0 ? html.slice(startHtml, endHtml) : "";
-assert.strictEqual((shortcuts.match(/<a /g) || []).length, 9, "Conserva los nueve accesos rápidos (con Quiz)");
-const cacheVersion = Number((sw.match(/CACHE_NAME = "pelota-caliente-v(\d+)"/) || [])[1]);
-assert.ok(cacheVersion >= 116, "La PWA renueva caché");
+assert.ok(!html.includes('class="home-shortcuts"'), "La portada no recupera el bloque de accesos rápidos retirado");
+assert.ok(!css.includes(".home-shortcuts"), "No quedan estilos activos del bloque retirado");
 console.log("portada-mobile-shortcuts.test.js OK");
