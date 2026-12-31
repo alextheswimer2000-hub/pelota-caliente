@@ -423,14 +423,3 @@ nav{overflow:visible}
 @supports (content-visibility:auto){
  #mercado,#futbol,.zona-baloncesto{content-visibility:auto;contain-intrinsic-size:auto 680px}
 }
-
-
-/* Centro deportivo compacto: las noticias quedan visibles al entrar. */
-.home-welcome{margin-bottom:14px}
-.home-welcome>.home-welcome-top{list-style:none;cursor:pointer;min-height:48px}
-.home-welcome>.home-welcome-top::-webkit-details-marker{display:none}
-.home-welcome>.home-welcome-top:after{content:"＋";margin-left:auto;color:#e8b65b;font-size:19px;font-weight:800;line-height:1}
-.home-welcome[open]>.home-welcome-top:after{content:"−"}
-.home-welcome:not([open])>.home-welcome-top{border-bottom:0}
-.home-welcome[open]>.home-welcome-top{border-bottom:1px solid #ffffff12}
-.home-welcome:not([open]){box-shadow:0 8px 24px #0003}
