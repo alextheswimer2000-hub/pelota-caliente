@@ -27,7 +27,7 @@ class PortadaResilienciaTests(unittest.TestCase):
     def test_marcadores_en_directo_tienen_timeout_y_fallback_independiente(self):
         self.assertIn('setTimeout(()=>{if(token===requestToken)liveRequestController?.abort()},12000)', self.js)
         self.assertIn('setTimeout(()=>fallbackController.abort(),10000)', self.js)
-        self.assertIn('finally{clearTimeout(requestTimer)}', self.js)
+        self.assertIn('finally{clearTimeout(requestTimer);if(token===requestToken)liveRequestInFlight=false}', self.js)
 
     def test_favoritos_autenticados_proceden_del_perfil(self):
         self.assertIn('let ids=[],authenticated=false', self.js)
