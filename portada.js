@@ -114,6 +114,8 @@ async function load(){
 const GLOBAL_SEARCH_URL="https://dhqyayfjthubyauxfndv.supabase.co";
 const GLOBAL_SEARCH_KEY="sb_publishable_s1ArZIg0iegOt8P9fMtosQ_6mXC48ls";
 let globalSearchTimer=null,globalSearchSequence=0,globalSearchController=null;
+const globalNewsSearchCache=new WeakMap();
+function getGlobalNewsSearchFields(n){let cached=globalNewsSearchCache.get(n);if(cached)return cached;cached={title:normalizeTeamText(n.titulo||""),body:normalizeTeamText([n.resumen_propio,n.medio,n.competicion].filter(Boolean).join(" "))};globalNewsSearchCache.set(n,cached);return cached}
 function globalSearchNode(tag,className,text){
  const node=document.createElement(tag);if(className)node.className=className;if(text!==undefined)node.textContent=text;return node;
 }
@@ -177,7 +179,7 @@ async function runGlobalSearch(){
   const tokens=normalized.split(" ").filter(Boolean),newsSource=window.__pelotaNoticias||[];
   const [catalog,news]=await Promise.all([
    searchGlobalCatalog(query,signal),
-   Promise.resolve(newsSource.map(n=>{const title=normalizeTeamText(n.titulo||""),body=normalizeTeamText([n.resumen_propio,n.medio,n.competicion].filter(Boolean).join(" "));const combined=title+" "+body;const hits=tokens.filter(token=>combined.includes(token)).length;const score=(tokens.length&&tokens.every(token=>title.includes(token))?8:0)+tokens.reduce((sum,token)=>sum+(title.includes(token)?3:body.includes(token)?1:0),0);return {n,hits,score}}).filter(x=>x.hits>0).sort((a,b)=>b.score-a.score||(Date.parse(b.n.fecha)||0)-(Date.parse(a.n.fecha)||0)).slice(0,8).map(({n})=>({title:n.titulo||"Noticia deportiva",detail:[n.medio,n.competicion,n.fecha?new Date(n.fecha).toLocaleDateString("es-ES"):""].filter(Boolean).join(" · "),href:safeLink(n.enlace),external:true})))
+   Promise.resolve(newsSource.map(n=>{const {title,body}=getGlobalNewsSearchFields(n);const combined=title+" "+body;const hits=tokens.filter(token=>combined.includes(token)).length;const score=(tokens.length&&tokens.every(token=>title.includes(token))?8:0)+tokens.reduce((sum,token)=>sum+(title.includes(token)?3:body.includes(token)?1:0),0);return {n,hits,score}}).filter(x=>x.hits>0).sort((a,b)=>b.score-a.score||(Date.parse(b.n.fecha)||0)-(Date.parse(a.n.fecha)||0)).slice(0,8).map(({n})=>({title:n.titulo||"Noticia deportiva",detail:[n.medio,n.competicion,n.fecha?new Date(n.fecha).toLocaleDateString("es-ES"):""].filter(Boolean).join(" · "),href:safeLink(n.enlace),external:true})))
   ]);
   if(sequence!==globalSearchSequence)return;
   const teamItems=catalog.teams.map(t=>({title:t.name,detail:[t.short_name,t.country_code].filter(Boolean).join(" · "),href:"./equipos.html?buscar="+encodeURIComponent(t.name)}));
