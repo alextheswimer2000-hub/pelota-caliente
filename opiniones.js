@@ -35,7 +35,7 @@
      const toggle=addText(copy,"button","pc-opinion-toggle","Leer crónica completa");
      toggle.type="button";toggle.setAttribute("aria-expanded","false");
      const body=document.createElement("div");body.className="pc-opinion-body";body.hidden=true;
-     item.contenido.trim().split(/\\n{2,}/).forEach(paragraph=>addText(body,"p","",paragraph));
+     item.contenido.trim().split(/\n\s*\n/).map(paragraph=>paragraph.trim()).filter(Boolean).forEach(paragraph=>addText(body,"p","",paragraph));
      toggle.addEventListener("click",()=>{const opening=body.hidden;body.hidden=!opening;toggle.setAttribute("aria-expanded",String(opening));toggle.textContent=opening?"Cerrar crónica":"Leer crónica completa"});
      copy.append(body);
     }
