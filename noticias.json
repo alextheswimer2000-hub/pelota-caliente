@@ -1,49 +1,44 @@
 {
-  "ultima_actualizacion": "2026-12-31T05:34:01.588984+00:00",
+  "ultima_actualizacion": "2026-12-31T06:35:34.204028+00:00",
   "total_noticias": 100,
-  "total_con_resumen_propio": 87,
-  "pendientes_de_resumen": 13,
+  "total_con_resumen_propio": 89,
+  "pendientes_de_resumen": 11,
   "pendientes_resumibles_auto": 7,
   "diagnostico_resumenes": {
-    "actualizado": "2026-12-31T05:35:13.898850+00:00",
+    "actualizado": "2026-12-31T06:37:34.695833+00:00",
     "total": 100,
-    "con_resumen_propio": 87,
-    "pendientes_total": 13,
+    "con_resumen_propio": 89,
+    "pendientes_total": 11,
     "pendientes_resumibles": 7,
     "no_resumibles_auto": {
       "video_o_galeria": 3,
-      "pagina_de_datos": 1,
-      "enlace_indirecto": 2
+      "pagina_de_datos": 1
     },
-    "no_resumibles_total": 6,
-    "cobertura_sobre_resumibles_pct": 92.6,
+    "no_resumibles_total": 4,
+    "cobertura_sobre_resumibles_pct": 92.7,
     "ultima_ejecucion": {
-      "fecha": "2026-12-31T05:35:13.889044+00:00",
+      "fecha": "2026-12-31T06:37:34.689132+00:00",
       "revisados": 11,
-      "generados": 3,
-      "descartes": {
-        "error_ia": 1,
-        "http_fuente": 3,
-        "sin_texto": 3
-      },
-      "en_espera_omitidos": 3,
+      "generados": 10,
+      "descartes": {},
+      "en_espera_omitidos": 1,
       "segunda_pasada": {
-        "revisados": 1,
-        "generados": 1
-      },
-      "aplazados_segunda_pasada": 0,
-      "reintentos_espera": {
-        "revisados": 3,
+        "revisados": 0,
         "generados": 0
       },
-      "imagenes_nuevas": 2,
-      "imagenes_revisadas": 1
+      "aplazados_segunda_pasada": 1,
+      "reintentos_espera": {
+        "revisados": 0,
+        "generados": 0
+      },
+      "imagenes_nuevas": 7,
+      "imagenes_revisadas": 6
     },
     "baloncesto_por_competicion": {
       "nba": {
-        "total": 8,
-        "con_resumen_propio": 6,
-        "con_imagen": 7,
+        "total": 9,
+        "con_resumen_propio": 8,
+        "con_imagen": 8,
         "enlace_indirecto": 0
       },
       "acb": {
@@ -54,7 +49,7 @@
       },
       "euroliga": {
         "total": 12,
-        "con_resumen_propio": 11,
+        "con_resumen_propio": 12,
         "con_imagen": 12,
         "enlace_indirecto": 0
       },
@@ -67,16 +62,16 @@
     }
   },
   "diagnostico_imagenes": {
-    "actualizado": "2026-12-31T05:35:13.898927+00:00",
+    "actualizado": "2026-12-31T06:37:34.695906+00:00",
     "total": 100,
     "con_imagen": 98,
     "sin_imagen": 2
   },
   "duplicados_descartados": 15,
-  "directos_duplicados_descartados": 3,
+  "directos_duplicados_descartados": 1,
   "casi_identicas_descartadas": 26,
   "sin_fecha_descartadas": 0,
-  "caducadas_48h_descartadas": 433,
+  "caducadas_48h_descartadas": 428,
   "fuentes": [
     {
       "medio": "Marca",
@@ -90,7 +85,7 @@
     },
     {
       "medio": "SPORT · Actualidad",
-      "noticias": 29,
+      "noticias": 30,
       "estado": "Correcto"
     },
     {
@@ -125,7 +120,7 @@
     },
     {
       "medio": "Champions League · Actualidad internacional",
-      "noticias": 12,
+      "noticias": 13,
       "estado": "Correcto"
     },
     {
@@ -145,7 +140,7 @@
     },
     {
       "medio": "Serie A · Actualidad internacional",
-      "noticias": 17,
+      "noticias": 18,
       "estado": "Correcto"
     },
     {
@@ -165,7 +160,7 @@
     },
     {
       "medio": "MLS · Actualidad internacional",
-      "noticias": 24,
+      "noticias": 25,
       "estado": "Correcto"
     },
     {
@@ -180,12 +175,12 @@
     },
     {
       "medio": "ESPN · Fútbol",
-      "noticias": 14,
+      "noticias": 12,
       "estado": "Correcto"
     },
     {
       "medio": "ESPN Deportes · NBA",
-      "noticias": 21,
+      "noticias": 24,
       "estado": "Correcto"
     },
     {
@@ -205,7 +200,7 @@
     },
     {
       "medio": "ESPN · NBA",
-      "noticias": 4,
+      "noticias": 5,
       "estado": "Correcto"
     },
     {
@@ -250,7 +245,7 @@
     },
     {
       "medio": "ESPN Deportes",
-      "noticias": 18,
+      "noticias": 17,
       "estado": "Correcto"
     },
     {
@@ -280,17 +275,44 @@
     },
     {
       "medio": "Fabrizio Romano (YouTube)",
-      "noticias": 1,
-      "estado": "Correcto"
+      "noticias": 0,
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
     },
     {
       "medio": "Jijantes / Gerard Romero (YouTube)",
-      "noticias": 15,
-      "estado": "Correcto"
+      "noticias": 0,
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
     }
   ],
-  "incidencias_activas": [],
+  "incidencias_activas": [
+    {
+      "medio": "Fabrizio Romano (YouTube)",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
+    },
+    {
+      "medio": "Jijantes / Gerard Romero (YouTube)",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
+    }
+  ],
   "historial_alertas": [
+    {
+      "fecha": "2026-12-31T06:35:33.463279+00:00",
+      "tipo": "incidencia",
+      "medio": "Fabrizio Romano (YouTube)",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
+    },
+    {
+      "fecha": "2026-12-31T06:35:33.463303+00:00",
+      "tipo": "incidencia",
+      "medio": "Jijantes / Gerard Romero (YouTube)",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
+    },
     {
       "fecha": "2026-12-31T05:34:00.459924+00:00",
       "tipo": "recuperacion",
@@ -451,35 +473,9 @@
       "medio": "Jijantes / Gerard Romero (YouTube)",
       "estado": "Correcto",
       "detalle": "La fuente vuelve a responder con noticias válidas."
-    },
-    {
-      "fecha": "2026-12-27T05:53:46.189502+00:00",
-      "tipo": "incidencia",
-      "medio": "Fabrizio Romano (YouTube)",
-      "estado": "Error",
-      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
-    },
-    {
-      "fecha": "2026-12-27T05:53:46.189530+00:00",
-      "tipo": "incidencia",
-      "medio": "Jijantes / Gerard Romero (YouTube)",
-      "estado": "Error",
-      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
     }
   ],
   "enlaces_resueltos_google": {
-    "2749094a9b1de9d5": "https://www.marca.com/baloncesto/euroliga/2026/12/30/sigue-nuevo-episodio-euroleague-friends-marcelinho-huertas.html",
-    "dd3c58f393b82fb8": "https://www.marca.com/baloncesto/euroliga/2026/12/30/hora-anadolu-efes-barcelona-horario-canal-ver-hoy-tv-partido-euroliga.html",
-    "0705e5d5b5302137": "https://www.beinsports.com/es-us/football/ligue-1/articles/luis-enrique-hace-historia-en-francia-con-un-psg-que-ya-est%C3%A1-a-la-altura-del-real-madrid-y-ac-milan-2026-12-30",
-    "40a3e1901e176b7e": "https://m.dongqiudi.com/es/live/lille-vs-lorient/50000740-50000752",
-    "a98bcdf67ff52c28": "https://www.tudn.com/embed/futbol/lille-deja-fuera-a-eugenio-pizzuto-de-la-europa-league-video",
-    "d926d447960e8477": "https://www.beinsports.com/es-us/football/ligue-1/articles/los-campeones-de-invierno-que-terminaron-perdiendo-la-ligue-1-2026-12-24",
-    "84ff967ebbeb9991": "https://www.allfootballapp.com/es/articles/6375504-medios-italianos-lazio-prioriza-la-compra",
-    "787f8892dcccc63f": "https://m.dongqiudi.com/es/news/555524",
-    "142453b60190115d": "https://www.mundodeportivo.com/baloncesto/euroliga/20261229/1004268171/93-105-valencia-basket-pone-fortin-buesa-despide-2026-top-4.html",
-    "252510f26ac7b7ac": "https://www.marca.com/baloncesto/euroliga/2026/12/29/primer-espectacular-le-basta-valencia-vitoria.html",
-    "45309153b73e88aa": "https://www.marca.com/baloncesto/euroliga.html",
-    "c95449ff31067ab9": "https://as.com/baloncesto/euroliga/sekulic-tenemos-que-mejorar-en-la-identidad-que-queremos-tener-f202612-n/",
     "1af0409decfd2436": "https://www.mundodeportivo.com/baloncesto/acb/20261229/1004267863/ponsarnau-ilusion-copa-te-pone-presion-cumplir-tus-suenos.html",
     "a495733940ae605d": "https://acb.com/es/liga/noticias/marco-spissu-conquista-el-top5-gwm-de-2026-con-la-canasta-del-ano-146797",
     "7964db03dd9c9a01": "https://www.directvsports.com/futbol/futbolista-venezolano-puede-cambiar-de-equipo-en-europa-su-club-pide-10-millones-20261229-0019.html",
@@ -667,7 +663,19 @@
     "ece4b527d2d26b64": "https://www.allfootballapp.com/es/articles/6374078-medios-turcos-si-y-ld-z",
     "1a9b82b909094f86": "https://www.allfootballapp.com/es/articles/6374309-oficial-del-bologna-orsolini-vuelve-los",
     "8df953bd7e223abb": "https://sports.yahoo.com/soccer/articles/juventus-kenan-yildiz-wants-bigger-072200776.html",
-    "5ec7367dd306f1f6": "https://www.clarosports.com/us/cuanto-cuesta-ver-futbol-internacional-desde-ee-uu-en-espanol/"
+    "5ec7367dd306f1f6": "https://www.clarosports.com/us/cuanto-cuesta-ver-futbol-internacional-desde-ee-uu-en-espanol/",
+    "308e8e3c81dfbec8": "https://as.com/baloncesto/nba/mes-perfecto-para-los-celtics-f202612-n/",
+    "f8a6f1525160eea6": "https://www.mundodeportivo.com/baloncesto/nba/20261231/1004268542/hugo-gonzalez-sale-pone-patas-le-mandan-banquillo.html",
+    "734b14b6e60f9126": "https://www.espn.com/nba/recap?gameId=401910223",
+    "9ac907936ad8740e": "https://espndeportes.espn.com/basquetbol/nba/juego/_/juegoId/401910224/knicks-jazz",
+    "e696c7ba06328903": "https://www.mundodeportivo.com/baloncesto/euroliga/20261229/1004268172/problemas-real-madrid-valencia-tiro-cambios-clasificacion-euroliga.html",
+    "d9e9e95d5f72a889": "https://www.marca.com/baloncesto/euroliga/2026/12/29/madrid-perpetra-peor-partido-temporada-barrido-dubai.html",
+    "d7a41fa24e3cce63": "https://m.dongqiudi.com/es/article/100108241",
+    "1e453687a5416bd6": "https://www.beinsports.com/es-us/football/ligue-1/articles/los-mejores-fichajes-de-la-temporada-hasta-el-momento-en-la-ligue-1-2026-12-24",
+    "25915d00a32e05ff": "https://onefootball.com/es/video/a-festa-do-psg-campeao-da-champions-league-nas-ruas-de-paris-44049912",
+    "f1434c4a8cbb95c5": "https://www.allfootballapp.com/es/articles/6374133-fares-ghedjemis-delantero-del-frosinone-estuve",
+    "88962d6ecc153adb": "https://www.allfootballapp.com/es/articles/6374545-las-aficiones-organizadas-de-lazio-e",
+    "7d7a35ee80ca8f44": "https://www.tudn.com/embed/futbol/lewandowski-y-neuer-dan-un-nuevo-titulo-de-bundesliga-al-bayern-video"
   },
   "intentos_resolucion_google": {
     "bf67a4bcaaba59f6": "2026-12-20T00:02:17.917900+00:00",
@@ -686,47 +694,144 @@
   },
   "noticias": [
     {
-      "titulo": "Hansi Flick y Eder Sarabia, una foto con química en la previa del derbi",
+      "titulo": "Eder García se define como futbolista",
       "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261231/1004268471/flick-sarabia.html",
-      "fecha": "2026-12-31T05:30:00+00:00",
+      "enlace": "https://www.mundodeportivo.com/futbol/athletic-bilbao/20261231/1004268459/eder-garcia-define-futbolista.html",
+      "fecha": "2026-12-31T06:30:00+00:00",
       "competicion": "laliga",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2025/11/03/6908b4354fcf8.r_d.939-674-0.jpeg",
-      "resumen_propio": "Hansi Flick y Eder Sarabia mantienen una buena relación tras el encuentro del pasado curso, cuando el técnico azulgrana acogió al vasco tras un incidente con el vuelo de su equipo."
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/30/6b354806b1705.jpeg",
+      "resumen_propio": "El centrocampista se define como un jugador físico, intenso y con llegada, perfil que encaja con el Athletic. Eder García destaca a Iñigo Ruiz de Galarreta como su referente y asegura que ha sido bien acogido por el vestuario."
     },
     {
-      "titulo": "Álex Remiro encara sus últimos meses de contrato con el futuro en duda",
+      "titulo": "Unai Emery conquista su quinta Europa League y agranda su leyenda",
       "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/real-sociedad/20261231/1004267888/alex-remiro-encara-ultimos-meses-contrato-futuro-duda.html",
-      "fecha": "2026-12-31T05:30:00+00:00",
+      "enlace": "https://www.mundodeportivo.com/futbol/internacional/20261231/1004266640/unai-emery-conquista-quinta-europa-league-agranda-leyenda.html",
+      "fecha": "2026-12-31T06:30:00+00:00",
+      "competicion": "europa-league",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2026/05/21/6a0e4099c97be.r_d.1500-1000-0.jpeg",
+      "resumen_propio": "Unai Emery logra su quinta Europa League al dirigir al Aston Villa en la final de Estambul, que venció al Friburgo por 0-3. El técnico vasco se convierte así en el primer entrenador en ganar el torneo con tres clubes distintos."
+    },
+    {
+      "titulo": "El Rayo Vallecano firma un temporadón pese a quedarse sin la Conference",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/rayo-vallecano/20261231/1004266627/rayo-vallecano-firma-temporadon-pese-quedarse-conference.html",
+      "fecha": "2026-12-31T06:30:00+00:00",
       "competicion": "laliga",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/02/6b1063c368f22.jpeg",
-      "resumen_propio": "El portero de la Real Sociedad, Álex Remiro, afronta sus últimos meses de contrato hasta junio de 2027, con su futuro en duda tras una temporada irregular."
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/05/29/6a19754a4a41b.jpeg",
+      "resumen_propio": "El Rayo Vallecano cerró una temporada histórica al ser finalista de la Conference League y octavo en LaLiga, aunque perdió la final ante el Crystal Palace por 1-0."
     },
     {
-      "titulo": "El Barça lo crió, apunta a número 1 de draft y tiene a América loca con sus 2,18: “Lo que vi esta noche es único”",
+      "titulo": "Marchesín deja tirado a Estudiantes",
       "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/baloncesto/nba/20261231/1004268541/barca-crio-apunta-numero-1-draft-america-loca-2-18-vi-noche-unico.html",
-      "fecha": "2026-12-31T05:11:31+00:00",
-      "competicion": "nba",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/article_main_microformat/uploads/2026/08/20/6a8773b13897f.jpeg"
-    },
-    {
-      "titulo": "Atlante cumple el deseo del ‘Piojo’ Herrera: ficha a dos delanteros para el Clausura 2027",
-      "medio": "AS",
-      "enlace": "https://mexico.as.com/futbol/atlante-cumple-el-deseo-del-piojo-herrera-ficha-a-dos-delanteros-para-el-clausura-2027-f202612-n/",
-      "fecha": "2026-12-31T03:13:23+00:00",
+      "enlace": "https://www.mundodeportivo.com/futbol/america/20261231/1004268545/marchesin-deja-tirado-estudiantes.html",
+      "fecha": "2026-12-31T06:24:02+00:00",
       "competicion": "general",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "imagen": "https://img.asmedia.epimg.net/resizer/v2/3HQJMPRN2BAQRCOTZCEGC4LGYU.jpg?auth=d35f7e4c97d0e2e3e9e013772f5b10487c62cbdbd7d400eb9858f335cd8bae32",
-      "resumen_propio": "El Atlante ha fichado a dos delanteros, el argentino Nicolás Johansen y el mexicano Luis Lara, para cumplir el deseo de Miguel Herrera de reforzar el ataque para el Clausura 2027."
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/31/6b35f444a8e92.jpeg"
+    },
+    {
+      "titulo": "Este parón nos priva de sorpresas, patriotas y glotones",
+      "medio": "AS",
+      "enlace": "https://as.com/futbol/este-paron-nos-priva-de-sorpresas-patriotas-y-glotones-f202612-n/",
+      "fecha": "2026-12-31T06:17:29+00:00",
+      "competicion": "general",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://img.asmedia.epimg.net/resizer/v2/UUPQXPEOORIX7PTYN2WCNM67TY.jpg?auth=343fbc4820b5e95e6f110e439e1306c8818baf0cffd1e723eb4290465753e912",
+      "resumen_propio": "España perdió sus tradicionales partidos de Navidad tras el convenio entre la patronal y la AFE, que vetó los encuentros por prescripción médica."
+    },
+    {
+      "titulo": "Carles Martínez, entrenador del líder de la Bundesliga: \"Hubo contactos, no puedo engañar\"",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/rayo-vallecano/20261231/1004268543/carles-martinez-entrenador-bayer-leverkusen-hubo-contactos-no-enganar.html",
+      "fecha": "2026-12-31T06:08:41+00:00",
+      "competicion": "bundesliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/31/6b35f14e246fa.jpeg",
+      "resumen_propio": "El entrenador del Bayer Leverkusen, Carles Martínez, ha reconocido en 'El Partidazo' que mantuvo conversaciones con el Rayo Vallecano antes de firmar por el equipo alemán."
+    },
+    {
+      "titulo": "A festa do PSG campeão da Champions League nas ruas de Paris",
+      "medio": "OneFootball",
+      "enlace": "https://onefootball.com/es/video/a-festa-do-psg-campeao-da-champions-league-nas-ruas-de-paris-44049912",
+      "fecha": "2026-12-31T06:05:48+00:00",
+      "competicion": "champions",
+      "deporte": "futbol",
+      "tipo_contenido": "video",
+      "imagen": "https://photobooth-api.onefootball.com/api/screenshot/%2Fv2%2Fphotobooth%2Fcms%2Fes%2F44049912%3Fdate=2026-12-31"
+    },
+    {
+      "titulo": "Dos renovaciones para el inicio de año culé",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261231/1004268499/dos-renovaciones-inicio-ano-cule.html",
+      "fecha": "2026-12-31T06:00:00+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/29/6b33d11a4bc74.jpeg",
+      "resumen_propio": "El club barcelonista quiere cerrar las renovaciones de Gerard Martín y Brian Fariñas durante 2027 para asegurar su continuidad, según ha confirmado Deco."
+    },
+    {
+      "titulo": "Los otros 'Negreiras'",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261231/1004268483/otros-negreiras.html",
+      "fecha": "2026-12-31T06:00:00+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/author_twitter_meta/uploads/2021/08/20/611fd0e0109fb.jpeg",
+      "resumen_propio": "El artículo sostiene que el Real Madrid no necesita pagar informes arbitrales porque goza de un entorno institucional favorable, citando decisiones urbanísticas y administrativas como posibles beneficios."
+    },
+    {
+      "titulo": "Los 10 grandes retos del Barça en 2027",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261231/1004268480/10-grandes-retos-barca-2027.html",
+      "fecha": "2026-12-31T06:00:00+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/30/6b355f1b5ffb8.jpeg",
+      "resumen_propio": "El Barça de Hansi Flick aspira a los cuatro títulos, liderando la Liga y buscando la Champions, la Copa y la Supercopa, además de que Raphinha y Lamine Yamal compiten por el Balón de Oro."
+    },
+    {
+      "titulo": "2012, 2026 y el 2027",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261231/1004268469/2012-2026-2027.html",
+      "fecha": "2026-12-31T06:00:00+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/author_twitter_meta/uploads/2021/08/19/611e16d35c445.jpeg",
+      "resumen_propio": "El texto menciona 2012, 2026 y 2027, pero no detalla hechos concretos sobre el año 2027 ni menciona eventos deportivos específicos de esa fecha. Por lo tanto, NO_PUBLICABLE."
+    },
+    {
+      "titulo": "El 2026 de la Real Sociedad: una noche mágica en La Cartuja y el summum de la felicidad",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/real-sociedad/20261231/1004268424/2026-real-sociedad-noche-magica-cartuja-summum-felicidad.html",
+      "fecha": "2026-12-31T06:00:00+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/04/19/69e46da073db7.jpeg",
+      "resumen_propio": "La Real Sociedad cerró 2026 levantando la Copa del Rey tras vencer al Atlético en La Cartuja en una tanda de penaltis, un título que eclipsó un cierre de liga irregular."
+    },
+    {
+      "titulo": "Víctor Muñoz y Pichi Alonso analizan el derbi: \"El Barça está siendo ahora mismo imbatible\"",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261231/1004268409/victor-munoz-pichi-alonso-analizan-derbi-barca-siendo-imbatible.html",
+      "fecha": "2026-12-31T06:00:00+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2020/04/07/60e7b710752f7.jpeg"
     },
     {
       "titulo": "Estos fueron los colombianos más valiosos al cierre de la temporada 2026: Luis Díaz sigue al frente de la lista",
@@ -880,16 +985,6 @@
       "resumen_propio": "Fernando Cavenaghi ha anunciado su renuncia como presidente y director deportivo de Racing Club de Montevideo, tras seis años al frente del club."
     },
     {
-      "titulo": "Resumen y goles del Coventry vs Brentford, jornada 18 de Premier League",
-      "medio": "AS",
-      "enlace": "https://as.com/futbol/videos/resumen-y-goles-del-coventry-vs-brentford-jornada-18-de-premier-league-f202612-v/",
-      "fecha": "2026-12-30T23:16:53+00:00",
-      "competicion": "premier",
-      "deporte": "futbol",
-      "tipo_contenido": "video",
-      "imagen": "https://vdmedia.as.com/mcv/diarioas/multimedia/20261230/1254405_231454_still.0000001.jpg"
-    },
-    {
       "titulo": "Nedovic da las campanadas por adelantado en el Carpena",
       "medio": "MARCA",
       "enlace": "https://www.marca.com/baloncesto/acb/2026/12/30/nedovic-da-campanadas-adelantado-carpena.html",
@@ -1022,28 +1117,6 @@
       "resumen_propio": "El Newcastle llegó a ganar por 2-0, pero el Nottingham Forest empató el encuentro y el Newcastle acabó con diez tras la expulsión de Dan Burn."
     },
     {
-      "titulo": "El Brentford se acerca a Europa a costa del Coventry",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/premier-league/20261230/1004268508/brentford-acerca-europa-costa-coventry.html",
-      "fecha": "2026-12-30T21:51:41+00:00",
-      "competicion": "premier",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/30/6b357c894e76b.jpeg",
-      "resumen_propio": "El Brentford venció al Coventry por 1-3 gracias a los goles de Jaidon Anthony, Igor Thiago y Fabio Carvalho, cerrando una racha de cinco jornadas sin victorias en la Premier League."
-    },
-    {
-      "titulo": "1-5: Pito regala el derbi al Barça",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261230/1004268505/1-5-pito-regala-derbi-barca.html",
-      "fecha": "2026-12-30T21:42:48+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/30/6b357934b3e64.jpeg",
-      "resumen_propio": "El FC Barcelona cerró el Apertura de la Prime Futsal con una goleada (1-5) en el derbi ante el Catgas Energia, pero su registro de 38 puntos es insuficiente para superar al Palma, que se proclama campeón."
-    },
-    {
       "titulo": "Adiós 2026, ¿adiós Arbeloa?",
       "medio": "AS",
       "enlace": "https://as.com/futbol/internacional/adios-2026-adios-arbeloa-f202612-n/",
@@ -1055,17 +1128,6 @@
       "resumen_propio": "El Arsenal remonta en Craven Cottage y deja al técnico español del Fulham, Álvaro Arbeloa, en una posición insostenible tras la derrota que encadena diez sin ganar."
     },
     {
-      "titulo": "Catgas Energia - Barça: resultado, resumen y goles | Liga Prime Futsal: Torneo Apertura de fútbol sala",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261230/1004267624/catgas-energia-barca-directo-liga-prime-futsal-torneo-apertura-futbol-sala.html",
-      "fecha": "2026-12-30T21:27:49+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/30/6b356f0f4bba8.jpeg",
-      "resumen_propio": "El Fútbol Club Barcelona venció al Catgas Energia por 5-1 en la Liga Prime Futsal. El gol de honor lo marcó Eric Pérez, mientras que Catela, Adolfo, Martel y Antonio anotaron para el conjunto culé."
-    },
-    {
       "titulo": "Otro Rashford, otro United",
       "medio": "AS",
       "enlace": "https://as.com/futbol/internacional/otro-rashford-otro-united-f202612-n/",
@@ -1075,28 +1137,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://vdmedia.as.com/mcv/diarioas/multimedia/20261230/1254401_230610_still.0000001.jpg",
       "resumen_propio": "El inglés marcó en el inicio y Fernandes sentenció en el segundo tiempo para que el Manchester United gane su segundo partido consecutivo y se aleje de la zona de descenso."
-    },
-    {
-      "titulo": "1-2: Arteta, más líder y Arbeloa, más hundido",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/premier-league/20261230/1004268492/arsenal-fulham.html",
-      "fecha": "2026-12-30T21:25:53+00:00",
-      "competicion": "premier",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/30/6b35762d84206.jpeg",
-      "resumen_propio": "El Arsenal amplió su ventaja a seis puntos tras imponerse al Fulham, que lleva diez jornadas sin ganar. Mikel Arteta superó a Álvaro Arbeloa, cuyo futuro en el club está en entredicho."
-    },
-    {
-      "titulo": "2-0: Rashford pone la directa en el Manchester United",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/premier-league/20261230/1004268501/rashford-pone-directa-manchester-united.html",
-      "fecha": "2026-12-30T21:23:10+00:00",
-      "competicion": "premier",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/30/6b35759f7afb3.jpeg",
-      "resumen_propio": "El Manchester United venció 2-0 al Sunderland gracias a un gol y una asistencia de Marcus Rashford, quien devolvió la confianza a Mauricio Pochettino y consiguió la segunda victoria consecutiva del conjunto."
     },
     {
       "titulo": "Récord de lesiones en LaLiga",
@@ -1118,39 +1158,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://imagenes2.mundodeportivo.com/files/image_1920_1080/uploads/2026/12/30/6b35735fd6bce.jpeg",
       "resumen_propio": "El FIATC Girona venció cómodamente por 93-82 al MoraBanc Andorra, colista de la Liga Endesa, en un encuentro disputado en Girona. David N'Guessan fue la figura local con 13 puntos y 10 rebotes, mientras que Ronaldo Segu anotó 18 puntos para el Andorra."
-    },
-    {
-      "titulo": "Tres años después, este es el gol de Pau Torres ante el Liverpool",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/premier-league/20261230/1004268495/tres-anos-medio-primer-gol-pau-torres-aston-villa.html",
-      "fecha": "2026-12-30T21:10:51+00:00",
-      "competicion": "premier",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2026/12/30/6b3572ca939d0.r_d.1193-669-0.jpeg",
-      "resumen_propio": "Pau Torres anotó su primer gol con el Aston Villa desde noviembre de 2023, marcando de cabeza tras un córner en el minuto 21 en la victoria por 2-1 sobre el Liverpool."
-    },
-    {
-      "titulo": "Forbes pone cifras al impacto económico de Simeone en el Atlético",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/atletico-madrid/20261230/1004268464/forbes-pone-cifras-impacto-economico-simeone-atletico.html",
-      "fecha": "2026-12-30T21:00:00+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2026/08/24/6a8c047853a38.r_d.1522-1002-0.jpeg",
-      "resumen_propio": "Forbes destaca cómo la gestión de Simeone multiplicó por más de cuatro la facturación del Atlético, que pasó de 107,9 a 489 millones de euros, aunque el club cerró el último ejercicio con un déficit de 41 millones."
-    },
-    {
-      "titulo": "Raya fabrica este gol del Arsenal con un impresionante saque de puerta",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/premier-league/20261230/1004268489/raya.html",
-      "fecha": "2026-12-30T20:28:34+00:00",
-      "competicion": "premier",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/30/6b356863b9570.jpeg",
-      "resumen_propio": "David Raya lanzó el balón con gran potencia tras hacerse con la posesión en su área, lo que propició una rápida contra que culminó Christos Tzolis."
     },
     {
       "titulo": "Entradas para RC Lens - Stade Brestois 29 en el estadio Bollaert-Delelis, guía de Ligue 1 y consejos para aficionados",
@@ -1458,26 +1465,6 @@
       "resumen_propio": "El podcast analiza si el Barça domina LaLiga y el Madrid la Champions, mientras critican el plan de Mourinho con Vinicius."
     },
     {
-      "titulo": "LAS OPCIONES EN EL LATERAL POR LA BAJA DE GERARD MARTÍN.",
-      "medio": "Jijantes / Gerard Romero (YouTube)",
-      "enlace": "https://www.youtube.com/watch?v=MErROxNfOxs",
-      "fecha": "2026-12-30T14:24:00+00:00",
-      "competicion": "general",
-      "deporte": "futbol",
-      "tipo_contenido": "video",
-      "imagen": "https://i2.ytimg.com/vi/MErROxNfOxs/hqdefault.jpg"
-    },
-    {
-      "titulo": "CARRASCAZO! LA CONTINUIDAD DE BALDE",
-      "medio": "Jijantes / Gerard Romero (YouTube)",
-      "enlace": "https://www.youtube.com/shorts/87-wZN01Oec",
-      "fecha": "2026-12-30T14:03:54+00:00",
-      "competicion": "general",
-      "deporte": "futbol",
-      "tipo_contenido": "video",
-      "imagen": "https://i1.ytimg.com/vi/87-wZN01Oec/hqdefault.jpg"
-    },
-    {
       "titulo": "Futbolista venezolano puede cambiar de equipo en Europa: su club pide 10 millones",
       "medio": "DSports",
       "enlace": "https://www.directvsports.com/futbol/futbolista-venezolano-puede-cambiar-de-equipo-en-europa-su-club-pide-10-millones-20261229-0019.html",
@@ -1496,6 +1483,16 @@
       "tipo_contenido": "noticia",
       "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/30/6b3502b1d1707.jpeg",
       "resumen_propio": "El Real Madrid sufrió una derrota en casa ante el Dubái, situándose en el último puesto del play-in de la Euroliga. Pedro Martínez lamentó que el equipo esté \"cerca de sus máximos\" y advirtió a la directiva de la sección."
+    },
+    {
+      "titulo": "“Courtois está a años luz de todos”",
+      "medio": "AS",
+      "enlace": "https://as.com/futbol/primera/courtois-esta-a-anos-luz-de-todos-f202612-n/",
+      "fecha": "2026-12-30T12:08:45+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://vdmedia.as.com/mcv/diarioas/multimedia/20261229/1254057_191630_still.0000001.jpg"
     },
     {
       "titulo": "La predicción de Lothar Matthäus sobre quién ganará la Champions League",
@@ -1597,17 +1594,6 @@
       "resumen_propio": "El líder del año en las cinco grandes ligas europeas ha sido campeón en el 80% de las últimas temporadas, según un estudio que analiza desde 2021 hasta 2026. En el cierre de 2026, el Arsenal lidera la Premier League y se proclama campeón de invierno."
     },
     {
-      "titulo": "Doncic regresa tras su baja navideña en otra gran noche de LeBron James",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/baloncesto/nba/20261230/1004268215/wembanyama-regresa-grande-spurs-suman-sexta-victoria-consecutiva.html",
-      "fecha": "2026-12-30T08:05:30+00:00",
-      "competicion": "nba",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/image_1920_1080/files/fp/uploads/2026/12/30/6b34b216db4f0.r_d.1464-958-6515.jpeg",
-      "resumen_propio": "LeBron James alcanzó su triple-doble número 127 en la paliza de los 76ers a los Kings, mientras que Luka Doncic regresó a los Lakers con 40 puntos tras perderse el de Navidad."
-    },
-    {
       "titulo": "Draymond Green podría irse a los Sixers con LeBron tras ser desterrado por los Warriors",
       "medio": "Mundo Deportivo",
       "enlace": "https://www.mundodeportivo.com/baloncesto/nba/20261230/1004268224/draymond-green-irse-sixers-lebron-desterrado-warriors.html",
@@ -1619,6 +1605,28 @@
       "resumen_propio": "Draymond Green, traspasado a los Wizards, podría firmar un buyout para unirse a los Philadelphia 76ers de LeBron James, según Shams Charania."
     },
     {
+      "titulo": "Aday Mara sufre ante el niño del Barça pero demuestra de qué pasta está hecho",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/baloncesto/nba/20261230/1004268205/aday-mara-sufre-nino-barca-demuestra-pasta-hecho.html",
+      "fecha": "2026-12-30T07:59:26+00:00",
+      "competicion": "nba",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "resumen_propio": "El pívot aragonés sumó 13 puntos y 11 rebotes en la victoria de los Oklahoma City Thunder ante los Milwaukee Bucks, a pesar de las faltas y dureza de sus rivales.",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/image_1920_1080/files/fp/uploads/2026/12/30/6b349151c3b10.r_d.1393-806-7370.jpeg"
+    },
+    {
+      "titulo": "LeBron logra el triple-doble más rápido de su carrera en la víspera de cumplir 42 años",
+      "medio": "MARCA",
+      "enlace": "https://www.marca.com/baloncesto/nba/2026/12/30/lebron-logra-triple-doble-rapido-carrera-vispera-cumplir-42-anos.html",
+      "fecha": "2026-12-30T07:35:04+00:00",
+      "competicion": "nba",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "resumen_propio": "LeBron James, en su partido de cumpleaños, alcanzó un triple-doble en 22 minutos y 30 segundos con 16 puntos, 10 rebotes y 11 asistencias para los Philadelphia 76ers.",
+      "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/30/6b34b3bb043d1.jpeg"
+    },
+    {
       "titulo": "Los Hispanos que vienen: la generación que hereda el bronce de París",
       "medio": "Relevo",
       "enlace": "https://www.relevo.com/balonmano/hispanos-nueva-generacion-balonmano-mundial-2027.html",
@@ -1628,6 +1636,17 @@
       "tipo_contenido": "noticia",
       "imagen": "https://www.relevo.com/wp-content/uploads/2026/12/seleccion-espanola-balonmano-bronce-paris-2024-lille-celebracion.jpg",
       "resumen_propio": "Jordi Ribera renueva la selección con jóvenes como Marcos Fis, Petar Cikusa o Víctor Romero para el Mundial de Alemania."
+    },
+    {
+      "titulo": "Doncic: vuelve la bestia",
+      "medio": "MARCA",
+      "enlace": "https://www.marca.com/baloncesto/nba/2026/12/30/doncic-vuelve-bestia.html",
+      "fecha": "2026-12-30T07:28:02+00:00",
+      "competicion": "nba",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "resumen_propio": "Doncic anotó 40 puntos y 10 asistencias en la victoria de los Lakers sobre los Rockets, recuperándose tras perderse dos partidos por lesión.",
+      "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/30/iDvCw1hDD0KgjiKYN.jpeg"
     },
     {
       "titulo": "Bellingham, seis años más",
@@ -1674,6 +1693,17 @@
       "resumen_propio": "Sergio Llull critica la actitud de su equipo tras perder en casa y advierte que \"no estamos para regalar partidos\" en la Euroliga."
     },
     {
+      "titulo": "El Madrid perpetra su peor partido de la temporada y es barrido por el Dubai",
+      "medio": "MARCA",
+      "enlace": "https://www.marca.com/baloncesto/euroliga/2026/12/29/madrid-perpetra-peor-partido-temporada-barrido-dubai.html",
+      "fecha": "2026-12-29T22:09:00+00:00",
+      "competicion": "euroliga",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "resumen_propio": "El Real Madrid sufrió una paliza en el Movistar Arena al caer derrotado por el Dubai Basketball, un encuentro que se definió por un segundo cuarto nefasto en el que el conjunto blanco apenas anotó canastas.",
+      "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/30/g1hDDxUlJi9Ff.jpeg"
+    },
+    {
       "titulo": "Un primer tiempo espectacular le basta al Valencia en Vitoria",
       "medio": "MARCA",
       "enlace": "https://www.marca.com/baloncesto/euroliga/2026/12/29/primer-espectacular-le-basta-valencia-vitoria.html",
@@ -1696,16 +1726,6 @@
       "resumen_propio": "Valencia Basket venció con claridad al Baskonia en el Buesa Arena por 105-93, situándose en la cima de la clasificación tras una victoria incontestable."
     },
     {
-      "titulo": "Lille deja fuera a Eugenio Pizzuto de la Europa League",
-      "medio": "TUDN",
-      "enlace": "https://www.tudn.com/embed/futbol/lille-deja-fuera-a-eugenio-pizzuto-de-la-europa-league-video",
-      "fecha": "2026-12-29T18:13:10+00:00",
-      "competicion": "europa-league",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.tudn.com/api/image/og/us/futbol/lille-deja-fuera-a-eugenio-pizzuto-de-la-europa-league-video"
-    },
-    {
       "titulo": "Cuánto cuesta ver fútbol internacional desde EE.UU., en español",
       "medio": "Claro Sports",
       "enlace": "https://www.clarosports.com/us/cuanto-cuesta-ver-futbol-internacional-desde-ee-uu-en-espanol/",
@@ -1713,8 +1733,8 @@
       "competicion": "bundesliga",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "resumen_propio": "Ver fútbol internacional en español desde Estados Unidos exige combinar varias plataformas y asumir costes elevados, ya que las competiciones se distribuyen entre servicios como Peacock, ESPN Select, ViX y Paramount+.",
-      "imagen": "https://cdn.amxinfra.com/clarosports/images/2026/12/ligas-de-futbol-internacional-101904.png"
+      "imagen": "https://cdn.amxinfra.com/clarosports/images/2026/12/ligas-de-futbol-internacional-101904.png",
+      "resumen_propio": "Ver fútbol internacional en español desde Estados Unidos exige combinar varias plataformas y asumir costes elevados, ya que las competiciones se distribuyen entre servicios como Peacock, ESPN Select, ViX y Paramount+."
     },
     {
       "titulo": "Jhon Jáder Durán podría jugar el clásico de Lisboa: el técnico Marco Silva confirmó el alta médica del colombiano",
@@ -1726,16 +1746,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://www.infobae.com/resizer/v2/XPODKKPYSJGOPBR4DQQQNXQ2ZE.jpg?auth=2fd10e74db6e68cf5bdbfdbd37f539d5aad3233ea79225e383c9d52740e0be33&smart=true&width=1024&height=512&quality=85",
       "resumen_propio": "El técnico del Benfica, Marco Silva, ha confirmado que el delantero colombiano Jhon Jáder Durán está disponible para el clásico de Lisboa del 29 de diciembre."
-    },
-    {
-      "titulo": "Partizan, Tony Parker y Yannay son sancionados por la Euroliga",
-      "medio": "Eurohoops",
-      "enlace": "https://www.eurohoops.net/es/euroleague-es/2057011/partizan-tony-parker-y-yannay-son-sancionados-por-la-euroliga/",
-      "fecha": "2026-12-29T14:19:00+00:00",
-      "competicion": "euroliga",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://images.eurohoops.net/2026/10/0b8c4ce9-tony-parker-talks-players-asvel-at-panathinaikos-600x314.jpg"
     },
     {
       "titulo": "La carrera por el 'cupo extra' para la Champions 2026-27: en manos de Atlético, Villarreal, Real Sociedad y Celta",
