@@ -389,36 +389,6 @@ nav{overflow:visible}
 .news-retry:hover{background:#3a3020;border-color:#ffbf47}
 .news-retry:focus-visible{outline:2px solid #ffbf47;outline-offset:3px}
 
-/* Nuestra opinión: espacio editorial propio, separado de las noticias automáticas. */
-.pc-opinion-zone{margin:0 0 30px;padding:20px;border:1px solid #55432c;border-radius:16px;background:linear-gradient(115deg,#211d19 0%,#171a22 72%);box-shadow:0 12px 30px #0002}
-.pc-opinion-heading{display:flex;align-items:center;justify-content:space-between;gap:14px}
-.pc-opinion-kicker{color:#e8b85b;font-size:9px;font-weight:1000;letter-spacing:1.6px}
-.pc-opinion-heading h2{margin:7px 0 5px;color:#fff;font-size:clamp(22px,3vw,30px);line-height:1.1}
-.pc-opinion-heading p{margin:0;color:var(--muted);font-size:12px;line-height:1.55}
-.pc-opinion-mark{flex:0 0 48px;width:48px;height:48px;display:grid;place-items:center;border:1px solid #8e6d35;border-radius:14px;color:#ffca68;font-size:17px;font-weight:1000;letter-spacing:-1px}
-.pc-opinion-empty{display:flex;align-items:flex-start;gap:12px;margin-top:17px;padding:14px;border:1px solid #ffffff12;border-radius:11px;background:#ffffff06}
-.pc-opinion-empty>span{color:#ffca68;font-size:19px;line-height:1}
-.pc-opinion-empty strong{display:block;color:#f4ead8;font-size:13px}
-.pc-opinion-empty p{margin:5px 0 0;color:#aeb5c2;font-size:11px;line-height:1.55}
-@media(max-width:600px){.pc-opinion-zone{padding:16px;margin-bottom:24px}.pc-opinion-mark{width:42px;height:42px;flex-basis:42px}}
-.pc-opinion-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
-.pc-opinion-card{min-width:0;overflow:hidden;border:1px solid #ffffff16;border-radius:12px;background:#11141c}
-.pc-opinion-card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#202632}
-.pc-opinion-card-copy{padding:13px}
-.pc-opinion-date{color:#e8b85b;font-size:9px;font-weight:900;letter-spacing:1px;text-transform:uppercase}
-.pc-opinion-card h3{margin:7px 0;color:#fff;font-size:15px;line-height:1.35}
-.pc-opinion-author{margin:0 0 7px;color:#c5a66c;font-size:10px;font-weight:700}
-.pc-opinion-summary{margin:0;color:#aeb5c2;font-size:11px;line-height:1.55}
-.pc-opinion-link{display:inline-block;margin-top:11px;color:#f2c56d;font-size:11px;font-weight:900;text-decoration:none}
-.pc-opinion-link:hover{text-decoration:underline}
-@media(max-width:700px){.pc-opinion-list{grid-template-columns:1fr}.pc-opinion-card{display:grid;grid-template-columns:112px minmax(0,1fr)}.pc-opinion-card img{height:100%;min-height:120px;aspect-ratio:auto}.pc-opinion-card-copy{padding:11px}.pc-opinion-card h3{font-size:13px}}
-
-.pc-opinion-toggle{display:inline-block;margin-top:11px;padding:8px 11px;border:1px solid #8e6d35;border-radius:8px;background:#282116;color:#f2c56d;font-size:11px;font-weight:900;cursor:pointer}
-.pc-opinion-toggle:hover{background:#392d1a}
-.pc-opinion-body{margin-top:12px;padding-top:10px;border-top:1px solid #ffffff18}
-.pc-opinion-body p{margin:0 0 10px;color:#c5cbd5;font-size:12px;line-height:1.7;white-space:pre-wrap}
-.pc-opinion-body[hidden]{display:none}
-
 /* Rendimiento: aplaza el renderizado de secciones que están fuera de pantalla. */
 @supports (content-visibility:auto){
  #mercado,#futbol,.zona-baloncesto{content-visibility:auto;contain-intrinsic-size:auto 680px}
