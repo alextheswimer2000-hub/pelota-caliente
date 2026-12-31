@@ -412,3 +412,8 @@ nav{overflow:visible}
  .competition-panel{content-visibility:auto;contain-intrinsic-size:auto 640px}
  .grid .card,.editorial-item{content-visibility:auto;contain-intrinsic-size:auto 420px}
 }
+
+/* Reintento visible cuando la carga de noticias falla o agota el tiempo. */
+.news-retry{display:inline-flex;align-items:center;justify-content:center;margin:8px 0 8px 10px;padding:8px 13px;border:1px solid #a9853e;border-radius:8px;background:#282219;color:#ffda8b;font-size:11px;font-weight:900;cursor:pointer}
+.news-retry:hover{background:#3a3020;border-color:#ffbf47}
+.news-retry:focus-visible{outline:2px solid #ffbf47;outline-offset:3px}
