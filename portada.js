@@ -15,9 +15,15 @@ async function commonsMatchPhoto(match,card,info){const local=match.local||match
  appendNext();if(visible<items.length)root.after(more);
 }
 let lastNewsSignature="";
+let newsLoadController=null;
 async function load(){
+ if(newsLoadController)newsLoadController.abort();
+ const controller=new AbortController();
+ newsLoadController=controller;
+ const timer=setTimeout(()=>controller.abort(),12000);
+ statusBox.textContent="Conectando con las noticias…";
  try{
-  const [r,rf]=await Promise.all([fetch("./noticias.json",{cache:"no-cache"}).catch(()=>null),fetch("./datos_fichajes.json",{cache:"no-cache"}).catch(()=>null)]);
+  const [r,rf]=await Promise.all([fetch("./noticias.json",{cache:"no-cache",signal:controller.signal}).catch(()=>null),fetch("./datos_fichajes.json",{cache:"no-cache",signal:controller.signal}).catch(()=>null)]);
   let d=null,newsFromCache=false;
   if(r&&r.ok){d=await r.json();try{localStorage.setItem("pc_news_cache_v1",JSON.stringify({savedAt:Date.now(),data:d}));}catch{}}
   else{
@@ -89,7 +95,19 @@ async function load(){
   window.__pelotaNoticias=all;
   lastNewsSignature=signature;
   renderFavoriteTeamOnHome();
- }catch(e){statusBox.textContent="No se han podido cargar las noticias. Comprueba tu conexión e inténtalo de nuevo; la portada sigue disponible.";console.warn("Noticias no disponibles y sin caché válida",e);}
+ }catch(e){
+  statusBox.replaceChildren();
+  const message=document.createElement("span");
+  message.textContent=e.name==="AbortError"?"La conexión está tardando demasiado.":"No se han podido cargar las noticias. Comprueba tu conexión.";
+  const retry=document.createElement("button");
+  retry.type="button";retry.className="news-retry";retry.textContent="Reintentar";
+  retry.addEventListener("click",()=>load());
+  statusBox.append(message,retry);
+  console.warn("Noticias no disponibles y sin caché válida",e);
+ }finally{
+  clearTimeout(timer);
+  if(newsLoadController===controller)newsLoadController=null;
+ }
 }
 
 
