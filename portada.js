@@ -217,6 +217,8 @@ const FAVORITE_TEAM_SUPABASE_URL="https://dhqyayfjthubyauxfndv.supabase.co";
 const FAVORITE_TEAM_SUPABASE_KEY="sb_publishable_s1ArZIg0iegOt8P9fMtosQ_6mXC48ls";
 let favoriteTeamsOnHome=[];
 let favoriteTeamAliasCache=[];
+const favoriteNewsTextCache=new WeakMap();
+function favoriteNewsSearchText(n){let cached=favoriteNewsTextCache.get(n);if(cached!==undefined)return cached;cached=normalizeTeamText([n.titulo,n.resumen_propio,n.competicion].filter(Boolean).join(" "));favoriteNewsTextCache.set(n,cached);return cached}
 function refreshFavoriteTeamAliasCache(){favoriteTeamAliasCache=favoriteTeamsOnHome.map(team=>teamAliases(team)).filter(aliases=>aliases.length)}
 function normalizeTeamText(value){return (value||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLocaleLowerCase("es").replace(/[^a-z0-9]+/g," ").trim()}
 function teamAliases(team){
@@ -239,13 +241,13 @@ function renderFavoriteTeamOnHome(){
  status.textContent="Noticias recientes de todos tus equipos favoritos. Puedes seguir varios clubes a la vez.";
  const teams=favoriteTeamsOnHome.map(team=>({team,aliases:teamAliases(team)}));
  const all=window.__pelotaNoticias||[];
- const related=all.filter(n=>{const text=normalizeTeamText([n.titulo,n.resumen_propio,n.competicion].filter(Boolean).join(" "));return teams.some(x=>x.aliases.some(alias=>text.includes(alias)))}).slice(0,8);
+ const related=all.filter(n=>{const text=favoriteNewsSearchText(n);return teams.some(x=>x.aliases.some(alias=>text.includes(alias)))}).slice(0,8);
  if(!related.length){const empty=document.createElement("div");empty.className="favorite-team-empty";empty.textContent="Todavía no hay noticias recientes que mencionen expresamente a tus clubes. La sección se actualizará cuando lleguen nuevas noticias.";root.append(empty);return}
  const fragment=document.createDocumentFragment();related.slice(0,6).forEach(n=>fragment.append(card(n)));root.append(fragment);
 }
 function favoriteNewsScore(n){
  if(!favoriteTeamAliasCache.length)return 0;
- const text=normalizeTeamText([n.titulo,n.resumen,n.competicion].filter(Boolean).join(" "));
+ const text=favoriteNewsSearchText(n);
  let score=0;for(const aliases of favoriteTeamAliasCache)if(aliases.some(alias=>text.includes(alias)))score++;
  return score;
 }
