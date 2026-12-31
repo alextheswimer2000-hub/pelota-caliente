@@ -442,10 +442,10 @@ window.addEventListener("pelota:supabase-ready",connectLiveChat);if(accountClien
   }finally{clearTimeout(fallbackTimer)}
  }
  async function loadScores(force=false){
-  if(!box||liveProviderUnavailable||liveRequestInFlight||(!force&&Date.now()<nextLiveRetryAt))return;
-  liveRequestInFlight=true;
+  if(!box||liveProviderUnavailable||(!force&&(liveRequestInFlight||Date.now()<nextLiveRetryAt)))return;
   const token=++requestToken,requestedDate=selectedDate;
   if(liveRequestController)liveRequestController.abort();
+  liveRequestInFlight=true;
   liveRequestController=new AbortController();
   const signal=liveRequestController.signal;
   const requestTimer=setTimeout(()=>{if(token===requestToken)liveRequestController?.abort()},12000);
@@ -474,7 +474,7 @@ window.addEventListener("pelota:supabase-ready",connectLiveChat);if(accountClien
    console.warn("Marcadores en directo:",e);
    nextLiveRetryAt=Date.now()+15*1000;
    if(!hasRenderedScores)await showScheduleFallback("No se pudo conectar con SportAPI.",token);scheduleScores(15000);
-  }finally{clearTimeout(requestTimer);liveRequestInFlight=false}
+  }finally{clearTimeout(requestTimer);if(token===requestToken)liveRequestInFlight=false}
  }
  dayNav?.addEventListener("click",e=>{
   const shift=e.target.closest("[data-day-shift]");
