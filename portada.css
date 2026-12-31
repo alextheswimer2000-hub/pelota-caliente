@@ -447,3 +447,8 @@ nav{overflow:visible}
 .pc-opinion-body{margin-top:12px;padding-top:10px;border-top:1px solid #ffffff18}
 .pc-opinion-body p{margin:0 0 10px;color:#c5cbd5;font-size:12px;line-height:1.7;white-space:pre-wrap}
 .pc-opinion-body[hidden]{display:none}
+
+/* Rendimiento: aplaza el renderizado de secciones que están fuera de pantalla. */
+@supports (content-visibility:auto){
+ #mercado,#futbol,.zona-baloncesto{content-visibility:auto;contain-intrinsic-size:auto 680px}
+}
