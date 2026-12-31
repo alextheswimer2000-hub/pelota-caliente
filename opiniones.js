@@ -12,8 +12,10 @@
   const el=document.createElement(tag);if(className)el.className=className;el.textContent=String(value||"");parent.append(el);return el;
  };
  async function loadOpinions(){
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),10000);
   try{
-   const response=await fetch(endpoint,{cache:"no-cache"});
+   const response=await fetch(endpoint,{cache:"no-cache",signal:controller.signal});
    if(!response.ok)throw new Error("No se pudo consultar el archivo editorial");
    const payload=await response.json();
    const entries=(Array.isArray(payload)?payload:(payload.opiniones||[]))
@@ -46,7 +48,16 @@
    const empty=root.querySelector(".pc-opinion-empty");if(empty)empty.remove();
    const old=root.querySelector(".pc-opinion-list");if(old)old.remove();
    root.append(list);
-  }catch(error){console.warn("Nuestra opinión:",error)}
+  }catch(error){
+   console.warn("Nuestra opinión:",error);
+   const old=root.querySelector(".pc-opinion-empty");if(old)old.remove();
+   const notice=document.createElement("div");notice.className="pc-opinion-empty";
+   const copy=document.createElement("div");
+   addText(copy,"strong","","No se han podido cargar las opiniones.");
+   addText(copy,"p","","Comprueba la conexión e inténtalo de nuevo.");
+   const retry=addText(copy,"button","pc-opinion-toggle","Reintentar");retry.type="button";retry.addEventListener("click",loadOpinions);
+   notice.append(copy);root.append(notice);
+  }finally{clearTimeout(timeout)}
  }
  loadOpinions();
 })();
