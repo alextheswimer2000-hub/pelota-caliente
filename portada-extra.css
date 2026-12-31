@@ -6,7 +6,7 @@ body.vista-baloncesto .home-welcome{display:block!important}
 body.vista-baloncesto .zona-baloncesto{display:block!important}
 body.vista-baloncesto .zona-baloncesto .grid{display:grid!important}
 body.vista-baloncesto .zona-baloncesto{scroll-margin-top:18px}
-@media(max-width:620px){.home-welcome{margin-bottom:16px}.home-welcome-top{padding:10px 14px}.home-edition{display:none}.home-welcome-main{min-height:0;padding:20px 18px 16px}.home-brand-art{display:none}.home-welcome h1{font-size:36px;letter-spacing:-1.6px}.home-intro{font-size:13px}.home-shortcuts{grid-template-columns:repeat(4,minmax(0,1fr))}.home-shortcuts a{grid-template-columns:1fr;grid-template-rows:auto auto;justify-items:center;text-align:center;min-height:58px;padding:9px 4px;row-gap:5px}.home-shortcuts a>span{grid-row:auto;width:30px;height:30px;font-size:15px}.home-shortcuts small{display:none}.home-shortcuts b{font-size:10px}.editorial-zone,.favorite-team-section,.global-search{margin-bottom:20px}.section{margin-bottom:26px}}
+@media(max-width:620px){.home-welcome{margin-bottom:16px}.home-welcome-top{padding:10px 14px}.home-edition{display:none}.home-welcome-main{min-height:0;padding:20px 18px 16px}.home-brand-art{display:none}.home-welcome h1{font-size:36px;letter-spacing:-1.6px}.home-intro{font-size:13px}.editorial-zone,.favorite-team-section,.global-search{margin-bottom:20px}.section{margin-bottom:26px}}
 /* Portada: la cabecera no tapa logo ni hero (captura de Alejandro).
    - El boton de menu (#pcDrawerBtn, fijo arriba a la izquierda en
      navegacion.css) caia sobre el logo PELOTA CALIENTE: en ordenador
@@ -48,17 +48,8 @@ html{scroll-padding-top:136px}
    En cuatro columnas los títulos quedaban comprimidos y las descripciones
    desaparecían; dos columnas conservan icono, nombre y contexto. */
 @media(max-width:620px){
- .home-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;overflow:visible;scroll-snap-type:none}
- .home-shortcuts a{display:grid;grid-template-columns:34px minmax(0,1fr);grid-template-rows:auto auto;align-content:center;align-items:center;justify-items:stretch;column-gap:9px;row-gap:3px;min-width:0;min-height:70px;padding:10px 11px;text-align:left}
- .home-shortcuts a>span{grid-column:1;grid-row:1/3;width:32px;height:32px;font-size:17px}
- .home-shortcuts b{grid-column:2;grid-row:1;min-width:0;font-size:11px;line-height:1.25;overflow-wrap:anywhere}
- .home-shortcuts small{display:block;grid-column:2;grid-row:2;min-width:0;margin-top:0;font-size:9px;line-height:1.3;color:#9aa8bb;overflow-wrap:anywhere}
 }
 @media(max-width:360px){
- .home-shortcuts a{grid-template-columns:29px minmax(0,1fr);column-gap:7px;min-height:66px;padding:9px 8px}
- .home-shortcuts a>span{width:28px;height:28px;font-size:15px}
- .home-shortcuts b{font-size:10px}
- .home-shortcuts small{font-size:8px}
 }
 
 /* PORTADA NOTICIAS MOVIL V117: tarjetas mas limpias y faciles de leer.
