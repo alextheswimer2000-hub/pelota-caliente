@@ -339,3 +339,30 @@ html{scroll-padding-top:136px}
 @media(prefers-reduced-motion:reduce){
  #portada-editorial .editorial-item{transition:none}
 }
+/* ULTIMA HORA V122: tarjetas alineadas, lectura clara y controles accesibles. */
+#ultimas>.sectionhead{position:relative;padding-left:13px;border-bottom-color:#354052}
+#ultimas>.sectionhead:before{content:"";position:absolute;left:0;top:2px;bottom:13px;width:3px;border-radius:3px;background:linear-gradient(180deg,var(--red),var(--gold))}
+#ultimas>.sectionhead h2{letter-spacing:-.55px}
+#ultimas>.sectionhead>span{display:inline-flex;align-items:center;gap:7px;color:#f0c66f;font-size:9px}
+#ultimas>.sectionhead>span:before{content:"";width:6px;height:6px;border-radius:50%;background:#ef4c58;box-shadow:0 0 0 4px #ef4c5820}
+#ultimas #noticias{align-items:stretch}
+#ultimas #noticias>.card{display:flex;flex-direction:column;min-width:0;background:linear-gradient(155deg,#192231 0%,#111722 72%);border-color:#303c50;box-shadow:0 9px 24px #0002}
+#ultimas #noticias>.card .news-image{width:100%;aspect-ratio:16/9;height:auto;object-fit:cover;border-radius:8px;background:#202632}
+#ultimas #noticias>.card h3{font-size:clamp(15px,1.25vw,17px);line-height:1.35;text-wrap:balance}
+#ultimas #noticias>.card .summary{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;font-size:12px;line-height:1.6}
+#ultimas #noticias>.card .meta{margin-top:auto;padding-top:12px}
+#ultimas #noticias>.card .read-more{align-self:flex-start;margin-top:10px}
+#ultimas #noticias>.card:focus-within{border-color:#bd914b;box-shadow:0 0 0 2px #e8b65b20,0 12px 28px #0003}
+#ultimas .searchbar{border-color:#354258;background:linear-gradient(110deg,#171f2c,#111722);transition:border-color .18s ease,box-shadow .18s ease}
+#ultimas .searchbar:focus-within{border-color:#c49a52;box-shadow:0 0 0 3px #e8b65b1c}
+#ultimas .searchbar button{min-height:38px}
+#ultimas .searchbar button:focus-visible,#ultimas .news-more:focus-visible,#ultimas .read-more:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(max-width:720px){
+ #ultimas>.sectionhead{padding-left:11px}
+ #ultimas>.sectionhead>span{max-width:48%;font-size:8px}
+ #ultimas #noticias>.card{padding:14px}
+ #ultimas #noticias>.card h3{font-size:17px;line-height:1.32}
+ #ultimas #noticias>.card .summary{-webkit-line-clamp:3;font-size:12px}
+ #ultimas #noticias>.card .meta{padding-top:8px}
+}
+@media(prefers-reduced-motion:reduce){#ultimas .searchbar{transition:none}}
