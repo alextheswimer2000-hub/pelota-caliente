@@ -13,7 +13,7 @@ function renderMatches(data,errorMessage=""){const root=document.getElementById(
  const root=document.getElementById("noticias");if(!root)return;
  document.querySelectorAll(".news-more").forEach(button=>button.remove());
  const pageSize=12;let visible=0;
- const appendNext=()=>{const fragment=document.createDocumentFragment();items.slice(visible,visible+pageSize).forEach(n=>fragment.append(card(n)));root.append(fragment);visible=Math.min(items.length,visible+pageSize);if(visible>=items.length)more.remove()};
+ const appendNext=()=>{const fragment=document.createDocumentFragment();const end=Math.min(items.length,visible+pageSize);for(let i=visible;i<end;i++)fragment.append(card(items[i]));root.append(fragment);visible=end;if(visible>=items.length)more.remove()};
  root.replaceChildren();
  const more=document.createElement("button");more.type="button";more.className="news-more";more.textContent="CARGAR MÁS NOTICIAS";more.addEventListener("click",appendNext);
  appendNext();if(visible<items.length)root.after(more);
