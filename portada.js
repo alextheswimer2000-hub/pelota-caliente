@@ -25,7 +25,7 @@ async function load(){
  try{
   const [r,rf]=await Promise.all([fetch("./noticias.json",{cache:"no-cache",signal:controller.signal}).catch(()=>null),fetch("./datos_fichajes.json",{cache:"no-cache",signal:controller.signal}).catch(()=>null)]);
   let d=null,newsFromCache=false;
-  if(r&&r.ok){d=await r.json();try{localStorage.setItem("pc_news_cache_v1",JSON.stringify({savedAt:Date.now(),data:d}));}catch{}}
+  if(r&&r.ok){d=await r.json();const cacheSnapshot=d;const saveNewsCache=()=>{try{localStorage.setItem("pc_news_cache_v1",JSON.stringify({savedAt:Date.now(),data:cacheSnapshot}));}catch{}};if("requestIdleCallback" in window)requestIdleCallback(saveNewsCache,{timeout:3000});else setTimeout(saveNewsCache,1800);}
   else{
    try{const cached=JSON.parse(localStorage.getItem("pc_news_cache_v1")||"null");if(cached&&cached.data&&Date.now()-cached.savedAt<7*24*60*60*1000){d=cached.data;newsFromCache=true;}}catch{}
    if(!d)throw Error("RSS sin conexión y sin respaldo local válido");
