@@ -96,8 +96,21 @@ jobs:
             ['FCP', val('first-contentful-paint')],
             ['Speed Index', val('speed-index')]
           ];
-          let out = '### ' + process.env.PAGE + ' · ' + process.env.DEVICE + '\n\n| Métrica | Resultado |\n|---|---:|\n';
-          for (const [k,v] of rows) out += '| ' + k + ' | ' + v + ' |\n';
+          let out = '### ' + process.env.PAGE + ' · ' + process.env.DEVICE + '\\n\\n| Métrica | Resultado |\\n|---|---:|\\n';
+          for (const [k,v] of rows) out += '| ' + k + ' | ' + v + ' |\\n';
+          const diagnosticIds = ['largest-contentful-paint-element','layout-shift-elements','long-tasks','render-blocking-resources'];
+          const compact = value => String(value ?? '').replace(/\\s+/g,' ').slice(0,240);
+          for (const id of diagnosticIds) {
+            const items = a[id]?.details?.items || [];
+            if (!items.length) continue;
+            out += '\\n**' + id + '**\\n';
+            for (const item of items.slice(0,5)) {
+              const node = item.node || item;
+              const target = compact(node.selector || node.snippet || node.nodeLabel || item.url || item.name || '');
+              const timing = item.duration != null ? ' · ' + Math.round(item.duration) + ' ms' : '';
+              if (target) out += '- ' + target + timing + '\\n';
+            }
+          }
           fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, out);
           NODE
       - name: Guardar informe Lighthouse
