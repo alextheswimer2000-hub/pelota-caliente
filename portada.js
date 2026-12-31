@@ -359,7 +359,7 @@ window.addEventListener("pelota:supabase-ready",connectLiveChat);if(accountClien
  const dayNav=document.querySelector(".live-day-nav");
  const base="https://dhqyayfjthubyauxfndv.supabase.co/functions/v1/live-scores";
  const key="sb_publishable_s1ArZIg0iegOt8P9fMtosQ_6mXC48ls";
- let liveProviderUnavailable=false,nextLiveRetryAt=0,requestToken=0,liveRequestController=null,hasRenderedScores=false,liveSoon=false,scoresTimer=null;
+ let liveProviderUnavailable=false,nextLiveRetryAt=0,requestToken=0,liveRequestController=null,hasRenderedScores=false,liveSoon=false,scoresTimer=null,liveRequestInFlight=false;
  const esc=s=>String(s??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
  const retryControl='<button type="button" class="live-score-retry" style="margin:12px 0;padding:9px 13px;border:1px solid var(--line);border-radius:8px;background:#ffffff10;color:inherit;font-weight:800">REINTENTAR MARCADORES</button>';
  const liveStates=["LIVE","1H","2H","HT","ET","PEN","PENS","INPLAY","IN_PLAY","PAUSED"];
@@ -442,7 +442,8 @@ window.addEventListener("pelota:supabase-ready",connectLiveChat);if(accountClien
   }finally{clearTimeout(fallbackTimer)}
  }
  async function loadScores(force=false){
-  if(!box||liveProviderUnavailable||(!force&&Date.now()<nextLiveRetryAt))return;
+  if(!box||liveProviderUnavailable||liveRequestInFlight||(!force&&Date.now()<nextLiveRetryAt))return;
+  liveRequestInFlight=true;
   const token=++requestToken,requestedDate=selectedDate;
   if(liveRequestController)liveRequestController.abort();
   liveRequestController=new AbortController();
@@ -473,7 +474,7 @@ window.addEventListener("pelota:supabase-ready",connectLiveChat);if(accountClien
    console.warn("Marcadores en directo:",e);
    nextLiveRetryAt=Date.now()+15*1000;
    if(!hasRenderedScores)await showScheduleFallback("No se pudo conectar con SportAPI.",token);scheduleScores(15000);
-  }finally{clearTimeout(requestTimer)}
+  }finally{clearTimeout(requestTimer);liveRequestInFlight=false}
  }
  dayNav?.addEventListener("click",e=>{
   const shift=e.target.closest("[data-day-shift]");
