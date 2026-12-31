@@ -43,7 +43,7 @@ async function load(){
   const edadNoticiasMin=d.ultima_actualizacion?Math.max(0,Math.round((ahora-Date.parse(d.ultima_actualizacion))/60000)):null;
   statusBox.textContent=(newsFromCache?"⚠ Noticias guardadas · puede que no estén actualizadas · ":"Actualizado automáticamente · ")+(d.ultima_actualizacion?new Date(d.ultima_actualizacion).toLocaleString("es-ES",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Madrid"})+" (hora peninsular)":"última actualización")+(edadNoticiasMin!==null&&edadNoticiasMin>45?" · ⚠ sin actualizar desde hace "+(edadNoticiasMin>=120?Math.round(edadNoticiasMin/60)+" h":edadNoticiasMin+" min")+": puede no estar al día":" · fuentes revisadas cada 15 minutos");
 
-  const editorial=all.map((n,index)=>({n,index,score:editorialScore(n)+favoriteNewsScore(n)*7})).filter(item=>safeLink(item.n.imagen)).sort((a,b)=>b.score-a.score||a.index-b.index).slice(0,4).map(item=>item.n);
+  const editorial=all.map((n,index)=>({n,index,score:editorialScore(n)+favoriteNewsScore(n)*7})).filter(item=>safeLink(item.n.imagen)&&safeLink(item.n.enlace)&&String(item.n.titulo||"").trim()).sort((a,b)=>b.score-a.score||a.index-b.index).filter((item,index,items)=>items.findIndex(other=>(other.n.enlace||other.n.titulo)===(item.n.enlace||item.n.titulo))===index).slice(0,4).map(item=>item.n);
   renderEditorial(editorial);
   const usados=new Set(editorial.map(n=>n.enlace||n.titulo));
   const tomarUnicos=(lista,limite)=>{const salida=[];for(const n of lista){if(salida.length>=limite)break;const key=n.enlace||n.titulo;if(!key||usados.has(key))continue;usados.add(key);salida.push(n)}return salida};
