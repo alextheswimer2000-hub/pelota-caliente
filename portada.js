@@ -216,6 +216,8 @@ const FAVORITE_TEAMS_KEY="pelota-caliente-favorite-teams";
 const FAVORITE_TEAM_SUPABASE_URL="https://dhqyayfjthubyauxfndv.supabase.co";
 const FAVORITE_TEAM_SUPABASE_KEY="sb_publishable_s1ArZIg0iegOt8P9fMtosQ_6mXC48ls";
 let favoriteTeamsOnHome=[];
+let favoriteTeamAliasCache=[];
+function refreshFavoriteTeamAliasCache(){favoriteTeamAliasCache=favoriteTeamsOnHome.map(team=>teamAliases(team)).filter(aliases=>aliases.length)}
 function normalizeTeamText(value){return (value||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLocaleLowerCase("es").replace(/[^a-z0-9]+/g," ").trim()}
 function teamAliases(team){
  const raw=[team.name,team.short_name].filter(Boolean),aliases=[];
@@ -242,8 +244,10 @@ function renderFavoriteTeamOnHome(){
  const fragment=document.createDocumentFragment();related.slice(0,6).forEach(n=>fragment.append(card(n)));root.append(fragment);
 }
 function favoriteNewsScore(n){
+ if(!favoriteTeamAliasCache.length)return 0;
  const text=normalizeTeamText([n.titulo,n.resumen,n.competicion].filter(Boolean).join(" "));
- return favoriteTeamsOnHome.reduce((score,team)=>score+(teamAliases(team).some(alias=>text.includes(alias))?1:0),0);
+ let score=0;for(const aliases of favoriteTeamAliasCache)if(aliases.some(alias=>text.includes(alias)))score++;
+ return score;
 }
 function personalizeNews(items){
  return items.map((n,index)=>({n,index,score:favoriteNewsScore(n),date:Date.parse(n.fecha)||0})).sort((a,b)=>b.score-a.score||b.date-a.date||a.index-b.index).map(item=>item.n);
@@ -271,12 +275,12 @@ async function loadFavoriteTeamOnHome(){
    if(!Array.isArray(ids)||!ids.length){const legacy=localStorage.getItem(FAVORITE_TEAM_KEY);if(legacy)ids=[legacy]}
   }
   ids=[...new Set(ids.filter(x=>typeof x==="string"))];
-  if(!ids.length){favoriteTeamsOnHome=[];renderFavoriteTeamOnHome();return}
+  if(!ids.length){favoriteTeamsOnHome=[];refreshFavoriteTeamAliasCache();renderFavoriteTeamOnHome();return}
   const filter=ids.map(id=>'"'+id+'"').join(",");
   const url=FAVORITE_TEAM_SUPABASE_URL+"/rest/v1/career_clubs?id=in.("+encodeURIComponent(filter)+")&select=id,name,short_name,country_code,logo_url&active=eq.true&limit=20";
   const response=await fetch(url,{headers:{apikey:FAVORITE_TEAM_SUPABASE_KEY,Authorization:"Bearer "+FAVORITE_TEAM_SUPABASE_KEY}});
   if(!response.ok)throw new Error("No se pudieron consultar los equipos guardados.");
-  favoriteTeamsOnHome=await response.json();renderFavoriteTeamOnHome();
+  favoriteTeamsOnHome=await response.json();refreshFavoriteTeamAliasCache();renderFavoriteTeamOnHome();
  }catch(error){const status=document.getElementById("favorite-team-status");if(status)status.textContent="No se han podido sincronizar tus equipos favoritos. Puedes volver a seleccionarlos.";console.warn("Equipos favoritos no disponibles en portada",error)}
 }
 
