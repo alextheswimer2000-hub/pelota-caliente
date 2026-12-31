@@ -70,3 +70,38 @@ html.pc-drawer-open{overflow:hidden}
 #pcDrawer .pc-drawer-close{justify-content:flex-end;gap:8px;
   padding:12px 22px;color:#ffbf47;font-size:15px;min-height:48px}
 #pcDrawer .pc-drawer-close:hover{background:none;color:#ffda8b}
+
+
+/* Menú superior móvil: una sola fila horizontal deslizable.
+   Se limita al nav principal de la portada para no alterar menús internos. */
+@media(max-width:820px){
+  header>nav{
+    display:block;
+    width:100%;
+    overflow-x:auto;
+    overflow-y:hidden;
+    overscroll-behavior-x:contain;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+    touch-action:pan-x pan-y;
+  }
+  header>nav::-webkit-scrollbar{display:none}
+  header>nav>.nav{
+    display:flex;
+    flex-wrap:nowrap;
+    justify-content:flex-start;
+    align-items:center;
+    width:max-content;
+    min-width:100%;
+    max-width:none;
+    gap:14px;
+    padding:6px 14px;
+    white-space:nowrap;
+  }
+  header>nav>.nav>a,
+  header>nav>.nav>.nav-games{
+    flex:0 0 auto;
+    white-space:nowrap;
+  }
+  header>nav>.nav .nav-games summary{white-space:nowrap}
+}
