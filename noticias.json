@@ -1,49 +1,49 @@
 {
-  "ultima_actualizacion": "2026-12-31T02:56:31.012995+00:00",
+  "ultima_actualizacion": "2026-12-31T03:41:59.402020+00:00",
   "total_noticias": 100,
   "total_con_resumen_propio": 88,
   "pendientes_de_resumen": 12,
   "pendientes_resumibles_auto": 6,
   "diagnostico_resumenes": {
-    "actualizado": "2026-12-31T02:56:52.230406+00:00",
+    "actualizado": "2026-12-31T03:42:20.415842+00:00",
     "total": 100,
     "con_resumen_propio": 88,
     "pendientes_total": 12,
     "pendientes_resumibles": 6,
     "no_resumibles_auto": {
-      "video_o_galeria": 2,
-      "directo_en_vivo": 1,
+      "video_o_galeria": 3,
       "pagina_de_datos": 1,
       "enlace_indirecto": 2
     },
     "no_resumibles_total": 6,
     "cobertura_sobre_resumibles_pct": 93.6,
     "ultima_ejecucion": {
-      "fecha": "2026-12-31T02:56:52.220134+00:00",
+      "fecha": "2026-12-31T03:42:20.410003+00:00",
       "revisados": 10,
-      "generados": 5,
+      "generados": 3,
       "descartes": {
-        "sin_texto": 3,
-        "copia_literal": 1
+        "http_fuente": 1,
+        "copia_literal": 1,
+        "sin_texto": 3
       },
-      "en_espera_omitidos": 6,
+      "en_espera_omitidos": 5,
       "segunda_pasada": {
-        "revisados": 1,
-        "generados": 0
+        "revisados": 2,
+        "generados": 1
       },
       "aplazados_segunda_pasada": 0,
       "reintentos_espera": {
         "revisados": 4,
-        "generados": 0
+        "generados": 1
       },
-      "imagenes_nuevas": 4,
-      "imagenes_revisadas": 2
+      "imagenes_nuevas": 0,
+      "imagenes_revisadas": 0
     },
     "baloncesto_por_competicion": {
       "nba": {
-        "total": 9,
-        "con_resumen_propio": 6,
-        "con_imagen": 8,
+        "total": 8,
+        "con_resumen_propio": 7,
+        "con_imagen": 7,
         "enlace_indirecto": 0
       },
       "acb": {
@@ -67,16 +67,16 @@
     }
   },
   "diagnostico_imagenes": {
-    "actualizado": "2026-12-31T02:56:52.230495+00:00",
+    "actualizado": "2026-12-31T03:42:20.415900+00:00",
     "total": 100,
     "con_imagen": 98,
     "sin_imagen": 2
   },
-  "duplicados_descartados": 15,
+  "duplicados_descartados": 17,
   "directos_duplicados_descartados": 5,
-  "casi_identicas_descartadas": 24,
+  "casi_identicas_descartadas": 25,
   "sin_fecha_descartadas": 0,
-  "caducadas_48h_descartadas": 435,
+  "caducadas_48h_descartadas": 434,
   "fuentes": [
     {
       "medio": "Marca",
@@ -140,7 +140,7 @@
     },
     {
       "medio": "LaLiga · Actualidad internacional",
-      "noticias": 29,
+      "noticias": 28,
       "estado": "Correcto"
     },
     {
@@ -180,12 +180,12 @@
     },
     {
       "medio": "ESPN · Fútbol",
-      "noticias": 15,
+      "noticias": 14,
       "estado": "Correcto"
     },
     {
       "medio": "ESPN Deportes · NBA",
-      "noticias": 19,
+      "noticias": 20,
       "estado": "Correcto"
     },
     {
@@ -205,17 +205,17 @@
     },
     {
       "medio": "ESPN · NBA",
-      "noticias": 7,
+      "noticias": 6,
       "estado": "Correcto"
     },
     {
       "medio": "ACB · Liga Endesa",
-      "noticias": 11,
+      "noticias": 10,
       "estado": "Correcto"
     },
     {
       "medio": "MARCA · ACB",
-      "noticias": 29,
+      "noticias": 30,
       "estado": "Correcto"
     },
     {
@@ -250,7 +250,7 @@
     },
     {
       "medio": "ESPN Deportes",
-      "noticias": 19,
+      "noticias": 16,
       "estado": "Correcto"
     },
     {
@@ -280,8 +280,9 @@
     },
     {
       "medio": "Fabrizio Romano (YouTube)",
-      "noticias": 1,
-      "estado": "Correcto"
+      "noticias": 0,
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
     },
     {
       "medio": "Jijantes / Gerard Romero (YouTube)",
@@ -289,8 +290,21 @@
       "estado": "Correcto"
     }
   ],
-  "incidencias_activas": [],
+  "incidencias_activas": [
+    {
+      "medio": "Fabrizio Romano (YouTube)",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
+    }
+  ],
   "historial_alertas": [
+    {
+      "fecha": "2026-12-31T03:41:58.784950+00:00",
+      "tipo": "incidencia",
+      "medio": "Fabrizio Romano (YouTube)",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
+    },
     {
       "fecha": "2026-12-30T08:43:37.033538+00:00",
       "tipo": "recuperacion",
@@ -458,28 +472,9 @@
       "medio": "Jijantes / Gerard Romero (YouTube)",
       "estado": "Error",
       "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
-    },
-    {
-      "fecha": "2026-12-26T08:22:29.440564+00:00",
-      "tipo": "recuperacion",
-      "medio": "Fabrizio Romano (YouTube)",
-      "estado": "Correcto",
-      "detalle": "La fuente vuelve a responder con noticias válidas."
     }
   ],
   "enlaces_resueltos_google": {
-    "60a83ce27fc86036": "https://as.com/baloncesto/nba/doncic-era-duda-doncic-la-clava-f202612-n/",
-    "893c2d015c00a62d": "https://as.com/baloncesto/euroliga/dubai-asalta-madrid-f202612-n/",
-    "92c6245b7d25ba1e": "https://m.dongqiudi.com/es/live/4682657",
-    "2d65ea13033d0b73": "https://sports.yahoo.com/soccer/articles/nec-nijmegen-swap-dick-schreuder-161824628.html",
-    "9729bf7eb4276b77": "https://www.sport.es/es/noticias/futbol-internacional/nace-icons-football-league-torneo-leyendas-2027-137895708",
-    "65dee4e6c6a1b3bb": "https://www.infobae.com/mexico/deportes/2026/12/28/premier-league-sin-mexicanos-despues-de-casi-10-anos-la-liga-inglesa-no-tendra-jugadores-nacionales/",
-    "a2a1f2c83ec9d6b6": "https://www.clarosports.com/futbol/premier-league/premier-league-se-queda-sin-mexicanos-una-racha-de-diez-anos-llega-a-su-fin/",
-    "57da5b911f0d0890": "https://www.tycsports.com/futbol-internacional/el-ranking-de-los-10-jugadores-argentinos-que-fueron-revelacion-en-europa-durante-2026-id776421.html",
-    "2beca6c52265d73e": "https://as.com/baloncesto/nba/nadie-duda-de-que-stephen-curry-pueda-ganar-otro-anillo-con-davis-en-los-warriors-f202612-n/",
-    "9697467fc905d81b": "https://amp.marca.com/baloncesto/nba/thunder-bucks/2026/12/30/02_0202_20261230_8960_7413-directo.html",
-    "e696c7ba06328903": "https://www.mundodeportivo.com/baloncesto/euroliga/20261229/1004268172/problemas-real-madrid-valencia-tiro-cambios-clasificacion-euroliga.html",
-    "d9e9e95d5f72a889": "https://www.marca.com/baloncesto/euroliga/2026/12/29/madrid-perpetra-peor-partido-temporada-barrido-dubai.html",
     "8ee5d163bda3f18b": "https://www.espn.com/nba/story/_/id/50913274/sixers-jaylen-brown-hamstring-management-vs-kings",
     "c44185fec07e83ef": "https://www.eurohoops.net/es/euroleague-es/2057145/dubai-saca-los-colores-al-madrid/",
     "b09380ac03bacb66": "https://m.dongqiudi.com/es/news/546482",
@@ -667,7 +662,19 @@
     "74e041ac546497e5": "https://www.infobae.com/colombia/deportes/2026/12/31/estos-fueron-los-colombianos-mas-valiosos-al-cierre-de-la-temporada-2026-luis-diaz-sigue-al-frente-de-la-lista/",
     "c379754f5cfd7a7f": "https://www.tudn.com/futbol/armando-leon-interesa-en-la-bundesliga-tras-su-racha-de-goles-en-croacia",
     "b9088182863c6616": "https://www.beinsports.com/es-us/football/articles-video/cristiano-ronaldo-confiesa-qu%C3%A9-logro-podr%C3%ADa-superar-a-su-primera-champions-league-y-bal%C3%B3n-de-oro-2026-12-28",
-    "c5d0c314ee9b6a36": "https://bolavip.com/mx/futbol-internacional/cristiano-ronaldo-pondria-los-1000-goles-por-encima-de-su-primer-balon-de-oro-y-su-primera-champions-league"
+    "c5d0c314ee9b6a36": "https://bolavip.com/mx/futbol-internacional/cristiano-ronaldo-pondria-los-1000-goles-por-encima-de-su-primer-balon-de-oro-y-su-primera-champions-league",
+    "345e50b9ad028016": "https://www.espn.com/nba/recap?gameId=401910220",
+    "f3168545f59da0fb": "https://as.com/baloncesto/euroliga/un-real-madrid-en-horas-muy-bajas-f202612-n/",
+    "c2f8e06d1da8e3ef": "https://www.espn.com/nba/story/_/id/50910184/nba-2026-2027-season-storylines-awards-standings",
+    "3ee90097f7b95397": "https://www.marca.com/baloncesto/nba/2026/12/30/mavs-derrotan-miami-exhibicion-cooper-flagg-santi-aldama-video.html",
+    "50627f5eb9baf779": "https://www.espn.com/nba/recap?gameId=401910215",
+    "495215241a50d50a": "https://www.mundodeportivo.com/baloncesto/euroliga/20261229/1004268171/93-105-valencia-basket-pone-fortin-buesa-despide-2026-top-4.html",
+    "62046a6b6c5a32eb": "https://www.tufutbolero.com/novedades/martin-terrier-con-un-club-de-la-ligue-1-interesado-en-enero-56ee62",
+    "28e57047c766fffa": "https://m.dongqiudi.com/es/news/545218",
+    "368f0438e541c824": "https://m.dongqiudi.com/es/news/543864",
+    "bea2da05d7a2e528": "https://www.tufutbolero.com/novedades/rio-mavuba-nuevo-segundo-de-davide-ancelotti-en-el-lille-896759",
+    "60fb0bd19822f56b": "https://m.dongqiudi.com/es/article/100106340",
+    "d28b1edda05a219a": "https://www.infobae.com/colombia/deportes/2026/12/31/estos-fueron-los-colombianos-mas-valiosos-al-cierre-de-la-temporada-2026-luis-diaz-sigue-al-frente-de-la-lista/"
   },
   "intentos_resolucion_google": {
     "bf67a4bcaaba59f6": "2026-12-20T00:02:17.917900+00:00",
@@ -685,6 +692,17 @@
     "f0437862735b0e78": "2026-12-24T02:30:48.624546+00:00"
   },
   "noticias": [
+    {
+      "titulo": "Atlante cumple el deseo del ‘Piojo’ Herrera: ficha a dos delanteros para el Clausura 2027",
+      "medio": "AS",
+      "enlace": "https://mexico.as.com/futbol/atlante-cumple-el-deseo-del-piojo-herrera-ficha-a-dos-delanteros-para-el-clausura-2027-f202612-n/",
+      "fecha": "2026-12-31T03:13:23+00:00",
+      "competicion": "general",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://img.asmedia.epimg.net/resizer/v2/3HQJMPRN2BAQRCOTZCEGC4LGYU.jpg?auth=d35f7e4c97d0e2e3e9e013772f5b10487c62cbdbd7d400eb9858f335cd8bae32",
+      "resumen_propio": "El Atlante ha fichado a dos delanteros, el argentino Nicolás Johansen y el mexicano Luis Lara, para cumplir el deseo de Miguel Herrera de reforzar el ataque para el Clausura 2027."
+    },
     {
       "titulo": "Estos fueron los colombianos más valiosos al cierre de la temporada 2026: Luis Díaz sigue al frente de la lista",
       "medio": "Infobae",
@@ -704,8 +722,8 @@
       "competicion": "bundesliga",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "resumen_propio": "El delantero mexicano Armando León, con ocho goles en 17 partidos, ha despertado el interés de equipos de Alemania, Portugal y Chequia. El Freiburg, segundo en la tabla croata, es uno de los clubes de la Bundesliga que le sigue la pista.",
-      "imagen": "https://www.tudn.com/api/image/og/us/futbol/armando-leon-interesa-en-la-bundesliga-tras-su-racha-de-goles-en-croacia"
+      "imagen": "https://www.tudn.com/api/image/og/us/futbol/armando-leon-interesa-en-la-bundesliga-tras-su-racha-de-goles-en-croacia",
+      "resumen_propio": "El delantero mexicano Armando León, con ocho goles en 17 partidos, ha despertado el interés de equipos de Alemania, Portugal y Chequia. El Freiburg, segundo en la tabla croata, es uno de los clubes de la Bundesliga que le sigue la pista."
     },
     {
       "titulo": "Highlights Pelicans vs. Pistons (30 de Dic., 2026)",
@@ -715,16 +733,6 @@
       "competicion": "nba",
       "deporte": "baloncesto",
       "tipo_contenido": "video"
-    },
-    {
-      "titulo": "Warriors - Rockets en directo | Última hora de NBA en vivo hoy",
-      "medio": "MARCA",
-      "enlace": "https://www.marca.com/baloncesto/nba/warriors-rockets/2026/12/31/02_0202_20261231_7422_7423-directo.html",
-      "fecha": "2026-12-31T01:30:00+00:00",
-      "competicion": "nba",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://objetos.estaticos-marca.com/assets/amp/AMP-DIRECTO-baloncesto-es.png"
     },
     {
       "titulo": "El uno por uno del mercado de pases de River en las últimas horas de 2026",
@@ -768,17 +776,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://www.ole.com.ar/images/2026/12/30/rgm5U_c0b_1200x630__1.jpg",
       "resumen_propio": "Santos ofreció su estadio para el velatorio de Diógenes, pero la burocracia y las normas sanitarias por ahogamiento han obligado a cambiar el lugar a un cementerio y a celebrar la ceremonia de forma privada."
-    },
-    {
-      "titulo": "Ambiente festivo en Mareo para cerrar el año con la afición",
-      "medio": "AS",
-      "enlace": "https://as.com/futbol/ambiente-festivo-en-mareo-para-cerrar-el-ano-con-la-aficion-f202612-n/",
-      "fecha": "2026-12-31T00:25:33+00:00",
-      "competicion": "general",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://img.asmedia.epimg.net/resizer/v2/FCQ7WXS4LVBHDOEI3BVM2NXGWE.jpg?auth=37ad6e2d93f3439cb804d041531e23c957d47c36f699448a6c0a5812b238ac3d",
-      "resumen_propio": "El Sporting de Gijón cerró el año en Mareo con un entrenamiento abierto a casi un millar de aficionados, entre ellos muchos niños, que disfrutaron de la presencia de jugadores como Redondo y Joaquín."
     },
     {
       "titulo": "Sigue el goleador: Suárez renovaría su vínculo con el Inter Miami",
@@ -1043,6 +1040,17 @@
       "resumen_propio": "El Fútbol Club Barcelona venció al Catgas Energia por 5-1 en la Liga Prime Futsal. El gol de honor lo marcó Eric Pérez, mientras que Catela, Adolfo, Martel y Antonio anotaron para el conjunto culé."
     },
     {
+      "titulo": "Otro Rashford, otro United",
+      "medio": "AS",
+      "enlace": "https://as.com/futbol/internacional/otro-rashford-otro-united-f202612-n/",
+      "fecha": "2026-12-30T21:27:31+00:00",
+      "competicion": "internacional",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://vdmedia.as.com/mcv/diarioas/multimedia/20261230/1254401_230610_still.0000001.jpg",
+      "resumen_propio": "El inglés marcó en el inicio y Fernandes sentenció en el segundo tiempo para que el Manchester United gane su segundo partido consecutivo y se aleje de la zona de descenso."
+    },
+    {
       "titulo": "1-2: Arteta, más líder y Arbeloa, más hundido",
       "medio": "Mundo Deportivo",
       "enlace": "https://www.mundodeportivo.com/futbol/premier-league/20261230/1004268492/arsenal-fulham.html",
@@ -1063,6 +1071,16 @@
       "tipo_contenido": "noticia",
       "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/30/6b35759f7afb3.jpeg",
       "resumen_propio": "El Manchester United venció 2-0 al Sunderland gracias a un gol y una asistencia de Marcus Rashford, quien devolvió la confianza a Mauricio Pochettino y consiguió la segunda victoria consecutiva del conjunto."
+    },
+    {
+      "titulo": "Récord de lesiones en LaLiga",
+      "medio": "AS",
+      "enlace": "https://as.com/futbol/primera/record-de-lesiones-en-laliga-f202612-n/",
+      "fecha": "2026-12-30T21:22:55+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://img.asmedia.epimg.net/resizer/v2/HDRXAJVUOYDG4EVZXXISDCGVNI.jpg?auth=8286a2de0442c61a8a03314e829e6719c61194496027e41729498c9e9bd5f259"
     },
     {
       "titulo": "93-82: El Girona da un nuevo paso hacia la Copa del Rey a costa del Andorra",
@@ -1216,6 +1234,16 @@
       "tipo_contenido": "noticia",
       "imagen": "https://acbcom-assets-prod.s3.amazonaws.com/mediacenter/967230_c46qz43.jpeg",
       "resumen_propio": "El Surne Bilbao iguala su mejor primera vuelta en una década con un balance de 10-5 tras ganar al iLERNA Lleida, y podría superar el 10-7 de la temporada 2019-20."
+    },
+    {
+      "titulo": "Deportistas extranjeros que murieron de forma trágica",
+      "medio": "AS",
+      "enlace": "https://as.com/masdeporte/fotorrelato/deportistas-extranjeros-que-murieron-de-forma-tragica-f202612-f/",
+      "fecha": "2026-12-30T18:14:05+00:00",
+      "competicion": "general",
+      "deporte": "futbol",
+      "tipo_contenido": "galeria",
+      "imagen": "https://img.asmedia.epimg.net/resizer/v2/KT2P4KO5ZJOYVGJ5652UGNCHUE.jpg?auth=52d2ffc3dfa792a441050b0d153e78bad4ef774d51ec761f5220317f77dcdb5b"
     },
     {
       "titulo": "Mario Hermoso renueva con la AS Roma hasta 2028",
@@ -1478,17 +1506,6 @@
       "resumen_propio": "El Bayern quiere blindar a Michael Olise con un contrato multimillonario que lo sitúe casi al nivel de Harry Kane, según Lotthar Matthäus. El Real Madrid vigila la operación mientras el futbolista, que percibe 14 millones, no tiene prisa por renovar."
     },
     {
-      "titulo": "Zakharyan sigue sin hueco en la Real Sociedad",
-      "medio": "Diario AS",
-      "enlace": "https://as.com/futbol/primera/zakharyan-sigue-sin-hueco-en-la-real-sociedad-f202612-n/",
-      "fecha": "2026-12-30T09:15:34+00:00",
-      "competicion": "europa-league",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://img.asmedia.epimg.net/resizer/v2/WLQWEYML45J2DOD6S7X5GZ7JEU.jpg?auth=d08ea612b3560628e73d0e19561ae2df20127cb7f4def693e65be6b5e5227b30&width=1472&height=828&focal=1274%2C348",
-      "resumen_propio": "Arsen Zakharyan, con 167 minutos en Liga, sigue sin justificar los 12 millones que pagó la Real Sociedad, que ya intentó buscarle salida el pasado verano."
-    },
-    {
       "titulo": "Enemigo Invisible con el Bàsquet Girona",
       "medio": "ACB",
       "enlace": "https://acb.com/es/liga/noticias/enemigo-invisible-con-el-basquet-girona-146805",
@@ -1562,7 +1579,8 @@
       "competicion": "nba",
       "deporte": "baloncesto",
       "tipo_contenido": "noticia",
-      "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/30/6b34b3bb043d1.jpeg"
+      "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/30/6b34b3bb043d1.jpeg",
+      "resumen_propio": "LeBron James, en su partido de cumpleaños, alcanzó un triple-doble en 22 minutos y 30 segundos con 16 puntos, 10 rebotes y 11 asistencias para los Philadelphia 76ers."
     },
     {
       "titulo": "Los Hispanos que vienen: la generación que hereda el bronce de París",
@@ -1748,17 +1766,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://imagenes2.mundodeportivo.com/files/article_main_microformat/files/fp/uploads/2026/12/29/6b3346a9ba5be.r_d.654-409-9167.jpeg",
       "resumen_propio": "El ex del Real Madrid jugó cinco minutos ante los Cavaliers y falló su único triple, sumando dos puntos y un rebote en su sexto partido consecutivo sin minutos. Hugo González, estancado en la rotación de los Celtics, tiene un 27,7% en triples esta temporada y su entrenador, Joe Mazzulla, le penaliza cualquier error con la suplencia."
-    },
-    {
-      "titulo": "Eder García, el indiscutible para Iván Ania que refuerza al Athletic",
-      "medio": "Relevo",
-      "enlace": "https://www.relevo.com/futbol/liga-segunda/eder-garcia-athletic-cordoba-cesion.html",
-      "fecha": "2026-12-29T10:26:44+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.relevo.com/wp-content/uploads/2026/12/eder-garcia-cordoba-repesca-athletic-club.jpg",
-      "resumen_propio": "El Athletic activó la cláusula de recuperación de Eder García tras su cesión en el Córdoba, donde marcó cinco goles y tres asistencias."
     },
     {
       "titulo": "MotoGP 2027, el Mundial que puede cambiarlo todo: sin Marc Márquez y con una corona sin dueño",
