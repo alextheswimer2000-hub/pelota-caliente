@@ -2,11 +2,10 @@
 body.vista-baloncesto main>.section:not(.zona-baloncesto),
 body.vista-baloncesto main>.pc-ad-slot{display:none!important}
 body.vista-baloncesto #portada-editorial{display:block!important}
-body.vista-baloncesto .home-welcome{display:block!important}
 body.vista-baloncesto .zona-baloncesto{display:block!important}
 body.vista-baloncesto .zona-baloncesto .grid{display:grid!important}
 body.vista-baloncesto .zona-baloncesto{scroll-margin-top:18px}
-@media(max-width:620px){.home-welcome{margin-bottom:16px}.home-welcome-top{padding:10px 14px}.home-edition{display:none}.home-welcome-main{min-height:0;padding:20px 18px 16px}.home-brand-art{display:none}.home-welcome h1{font-size:36px;letter-spacing:-1.6px}.home-intro{font-size:13px}.editorial-zone,.favorite-team-section,.global-search{margin-bottom:20px}.section{margin-bottom:26px}}
+@media(max-width:620px){.home-edition{display:none}.home-brand-art{display:none}.home-intro{font-size:13px}.editorial-zone,.favorite-team-section,.global-search{margin-bottom:20px}.section{margin-bottom:26px}}
 /* Portada: la cabecera no tapa logo ni hero (captura de Alejandro).
    - El boton de menu (#pcDrawerBtn, fijo arriba a la izquierda en
      navegacion.css) caia sobre el logo PELOTA CALIENTE: en ordenador
