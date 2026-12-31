@@ -220,8 +220,9 @@ const FAVORITE_TEAM_SUPABASE_KEY="sb_publishable_s1ArZIg0iegOt8P9fMtosQ_6mXC48ls
 let favoriteTeamsOnHome=[];
 let favoriteTeamAliasCache=[];
 const favoriteNewsTextCache=new WeakMap();
+let favoriteNewsScoreCache=new WeakMap();
 function favoriteNewsSearchText(n){let cached=favoriteNewsTextCache.get(n);if(cached!==undefined)return cached;cached=normalizeTeamText([n.titulo,n.resumen_propio,n.competicion].filter(Boolean).join(" "));favoriteNewsTextCache.set(n,cached);return cached}
-function refreshFavoriteTeamAliasCache(){favoriteTeamAliasCache=favoriteTeamsOnHome.map(team=>teamAliases(team)).filter(aliases=>aliases.length)}
+function refreshFavoriteTeamAliasCache(){favoriteTeamAliasCache=favoriteTeamsOnHome.map(team=>teamAliases(team)).filter(aliases=>aliases.length);favoriteNewsScoreCache=new WeakMap()}
 function normalizeTeamText(value){return (value||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLocaleLowerCase("es").replace(/[^a-z0-9]+/g," ").trim()}
 function teamAliases(team){
  const raw=[team.name,team.short_name].filter(Boolean),aliases=[];
@@ -247,10 +248,11 @@ function renderFavoriteTeamOnHome(){
  const fragment=document.createDocumentFragment();related.slice(0,6).forEach(n=>fragment.append(card(n)));root.append(fragment);
 }
 function favoriteNewsScore(n){
+ const cached=favoriteNewsScoreCache.get(n);if(cached!==undefined)return cached;
  if(!favoriteTeamAliasCache.length)return 0;
  const text=favoriteNewsSearchText(n);
  let score=0;for(const aliases of favoriteTeamAliasCache)if(aliases.some(alias=>text.includes(alias)))score++;
- return score;
+ favoriteNewsScoreCache.set(n,score);return score;
 }
 function personalizeNews(items){
  return items.map((n,index)=>({n,index,score:favoriteNewsScore(n),date:Date.parse(n.fecha)||0})).sort((a,b)=>b.score-a.score||b.date-a.date||a.index-b.index).map(item=>item.n);
