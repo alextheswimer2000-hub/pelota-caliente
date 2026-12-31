@@ -239,9 +239,8 @@ function renderFavoriteTeamOnHome(){
  if(!favoriteTeamsOnHome.length){title.textContent="Tus equipos favoritos, en primer plano";status.textContent="Elige varios clubes para reunir aquí sus noticias.";const empty=document.createElement("div");empty.className="favorite-team-empty";empty.textContent="Todavía no has seleccionado equipos. Puedes elegir, por ejemplo, Real Madrid y Girona.";root.append(empty);return}
  title.textContent=favoriteTeamsOnHome.map(t=>t.name).join(" · ");
  status.textContent="Noticias recientes de todos tus equipos favoritos. Puedes seguir varios clubes a la vez.";
- const teams=favoriteTeamsOnHome.map(team=>({team,aliases:teamAliases(team)}));
  const all=window.__pelotaNoticias||[];
- const related=all.filter(n=>{const text=favoriteNewsSearchText(n);return teams.some(x=>x.aliases.some(alias=>text.includes(alias)))}).slice(0,8);
+ const related=all.filter(n=>{const text=favoriteNewsSearchText(n);return favoriteTeamAliasCache.some(aliases=>aliases.some(alias=>text.includes(alias)))}).slice(0,8);
  if(!related.length){const empty=document.createElement("div");empty.className="favorite-team-empty";empty.textContent="Todavía no hay noticias recientes que mencionen expresamente a tus clubes. La sección se actualizará cuando lleguen nuevas noticias.";root.append(empty);return}
  const fragment=document.createDocumentFragment();related.slice(0,6).forEach(n=>fragment.append(card(n)));root.append(fragment);
 }
