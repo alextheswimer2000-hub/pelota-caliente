@@ -31,6 +31,14 @@
     addText(copy,"h3","",item.titulo.trim());
     if(item.autor)addText(copy,"p","pc-opinion-author","Por "+item.autor);
     if(item.resumen)addText(copy,"p","pc-opinion-summary",item.resumen);
+    if(typeof item.contenido==="string"&&item.contenido.trim()){
+     const toggle=addText(copy,"button","pc-opinion-toggle","Leer crónica completa");
+     toggle.type="button";toggle.setAttribute("aria-expanded","false");
+     const body=document.createElement("div");body.className="pc-opinion-body";body.hidden=true;
+     item.contenido.trim().split(/\\n{2,}/).forEach(paragraph=>addText(body,"p","",paragraph));
+     toggle.addEventListener("click",()=>{const opening=body.hidden;body.hidden=!opening;toggle.setAttribute("aria-expanded",String(opening));toggle.textContent=opening?"Cerrar crónica":"Leer crónica completa"});
+     copy.append(body);
+    }
     const href=safeUrl(item.enlace);
     if(href){const link=addText(copy,"a","pc-opinion-link","Leer análisis ↗");link.href=href;link.target="_blank";link.rel="noopener noreferrer"}
     article.append(copy);list.append(article);
