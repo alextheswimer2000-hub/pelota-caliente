@@ -430,3 +430,14 @@ nav{overflow:visible}
 .pc-opinion-empty strong{display:block;color:#f4ead8;font-size:13px}
 .pc-opinion-empty p{margin:5px 0 0;color:#aeb5c2;font-size:11px;line-height:1.55}
 @media(max-width:600px){.pc-opinion-zone{padding:16px;margin-bottom:24px}.pc-opinion-mark{width:42px;height:42px;flex-basis:42px}}
+.pc-opinion-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.pc-opinion-card{min-width:0;overflow:hidden;border:1px solid #ffffff16;border-radius:12px;background:#11141c}
+.pc-opinion-card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#202632}
+.pc-opinion-card-copy{padding:13px}
+.pc-opinion-date{color:#e8b85b;font-size:9px;font-weight:900;letter-spacing:1px;text-transform:uppercase}
+.pc-opinion-card h3{margin:7px 0;color:#fff;font-size:15px;line-height:1.35}
+.pc-opinion-author{margin:0 0 7px;color:#c5a66c;font-size:10px;font-weight:700}
+.pc-opinion-summary{margin:0;color:#aeb5c2;font-size:11px;line-height:1.55}
+.pc-opinion-link{display:inline-block;margin-top:11px;color:#f2c56d;font-size:11px;font-weight:900;text-decoration:none}
+.pc-opinion-link:hover{text-decoration:underline}
+@media(max-width:700px){.pc-opinion-list{grid-template-columns:1fr}.pc-opinion-card{display:grid;grid-template-columns:112px minmax(0,1fr)}.pc-opinion-card img{height:100%;min-height:120px;aspect-ratio:auto}.pc-opinion-card-copy{padding:11px}.pc-opinion-card h3{font-size:13px}}
