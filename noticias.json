@@ -1,59 +1,61 @@
 {
-  "ultima_actualizacion": "2026-12-31T04:37:08.838472+00:00",
+  "ultima_actualizacion": "2026-12-31T05:34:01.588984+00:00",
   "total_noticias": 100,
-  "total_con_resumen_propio": 91,
-  "pendientes_de_resumen": 9,
-  "pendientes_resumibles_auto": 5,
+  "total_con_resumen_propio": 87,
+  "pendientes_de_resumen": 13,
+  "pendientes_resumibles_auto": 7,
   "diagnostico_resumenes": {
-    "actualizado": "2026-12-31T04:37:36.304535+00:00",
+    "actualizado": "2026-12-31T05:35:13.898850+00:00",
     "total": 100,
-    "con_resumen_propio": 91,
-    "pendientes_total": 9,
-    "pendientes_resumibles": 5,
+    "con_resumen_propio": 87,
+    "pendientes_total": 13,
+    "pendientes_resumibles": 7,
     "no_resumibles_auto": {
       "video_o_galeria": 3,
-      "pagina_de_datos": 1
+      "pagina_de_datos": 1,
+      "enlace_indirecto": 2
     },
-    "no_resumibles_total": 4,
-    "cobertura_sobre_resumibles_pct": 94.8,
+    "no_resumibles_total": 6,
+    "cobertura_sobre_resumibles_pct": 92.6,
     "ultima_ejecucion": {
-      "fecha": "2026-12-31T04:37:36.298928+00:00",
-      "revisados": 9,
+      "fecha": "2026-12-31T05:35:13.889044+00:00",
+      "revisados": 11,
       "generados": 3,
       "descartes": {
-        "sin_texto": 3,
-        "no_publicable": 1
+        "error_ia": 1,
+        "http_fuente": 3,
+        "sin_texto": 3
       },
-      "en_espera_omitidos": 6,
+      "en_espera_omitidos": 3,
       "segunda_pasada": {
-        "revisados": 2,
+        "revisados": 1,
         "generados": 1
       },
       "aplazados_segunda_pasada": 0,
       "reintentos_espera": {
-        "revisados": 5,
-        "generados": 1
+        "revisados": 3,
+        "generados": 0
       },
-      "imagenes_nuevas": 0,
-      "imagenes_revisadas": 0
+      "imagenes_nuevas": 2,
+      "imagenes_revisadas": 1
     },
     "baloncesto_por_competicion": {
       "nba": {
-        "total": 7,
+        "total": 8,
         "con_resumen_propio": 6,
-        "con_imagen": 6,
+        "con_imagen": 7,
         "enlace_indirecto": 0
       },
       "acb": {
-        "total": 10,
-        "con_resumen_propio": 10,
-        "con_imagen": 10,
+        "total": 8,
+        "con_resumen_propio": 8,
+        "con_imagen": 8,
         "enlace_indirecto": 0
       },
       "euroliga": {
-        "total": 14,
-        "con_resumen_propio": 13,
-        "con_imagen": 14,
+        "total": 12,
+        "con_resumen_propio": 11,
+        "con_imagen": 12,
         "enlace_indirecto": 0
       },
       "baloncesto": {
@@ -65,16 +67,16 @@
     }
   },
   "diagnostico_imagenes": {
-    "actualizado": "2026-12-31T04:37:36.304580+00:00",
+    "actualizado": "2026-12-31T05:35:13.898927+00:00",
     "total": 100,
     "con_imagen": 98,
     "sin_imagen": 2
   },
   "duplicados_descartados": 15,
-  "directos_duplicados_descartados": 4,
+  "directos_duplicados_descartados": 3,
   "casi_identicas_descartadas": 26,
   "sin_fecha_descartadas": 0,
-  "caducadas_48h_descartadas": 423,
+  "caducadas_48h_descartadas": 433,
   "fuentes": [
     {
       "medio": "Marca",
@@ -123,7 +125,7 @@
     },
     {
       "medio": "Champions League · Actualidad internacional",
-      "noticias": 13,
+      "noticias": 12,
       "estado": "Correcto"
     },
     {
@@ -143,7 +145,7 @@
     },
     {
       "medio": "Serie A · Actualidad internacional",
-      "noticias": 18,
+      "noticias": 17,
       "estado": "Correcto"
     },
     {
@@ -178,12 +180,12 @@
     },
     {
       "medio": "ESPN · Fútbol",
-      "noticias": 13,
+      "noticias": 14,
       "estado": "Correcto"
     },
     {
       "medio": "ESPN Deportes · NBA",
-      "noticias": 20,
+      "noticias": 21,
       "estado": "Correcto"
     },
     {
@@ -193,7 +195,7 @@
     },
     {
       "medio": "MARCA · NBA",
-      "noticias": 29,
+      "noticias": 30,
       "estado": "Correcto"
     },
     {
@@ -248,7 +250,7 @@
     },
     {
       "medio": "ESPN Deportes",
-      "noticias": 17,
+      "noticias": 18,
       "estado": "Correcto"
     },
     {
@@ -278,30 +280,31 @@
     },
     {
       "medio": "Fabrizio Romano (YouTube)",
-      "noticias": 0,
-      "estado": "Error",
-      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
+      "noticias": 1,
+      "estado": "Correcto"
     },
     {
       "medio": "Jijantes / Gerard Romero (YouTube)",
-      "noticias": 0,
-      "estado": "Error",
-      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
+      "noticias": 15,
+      "estado": "Correcto"
     }
   ],
-  "incidencias_activas": [
-    {
-      "medio": "Fabrizio Romano (YouTube)",
-      "estado": "Error",
-      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
-    },
-    {
-      "medio": "Jijantes / Gerard Romero (YouTube)",
-      "estado": "Error",
-      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
-    }
-  ],
+  "incidencias_activas": [],
   "historial_alertas": [
+    {
+      "fecha": "2026-12-31T05:34:00.459924+00:00",
+      "tipo": "recuperacion",
+      "medio": "Fabrizio Romano (YouTube)",
+      "estado": "Correcto",
+      "detalle": "La fuente vuelve a responder con noticias válidas."
+    },
+    {
+      "fecha": "2026-12-31T05:34:00.459940+00:00",
+      "tipo": "recuperacion",
+      "medio": "Jijantes / Gerard Romero (YouTube)",
+      "estado": "Correcto",
+      "detalle": "La fuente vuelve a responder con noticias válidas."
+    },
     {
       "fecha": "2026-12-31T04:37:08.240997+00:00",
       "tipo": "incidencia",
@@ -462,35 +465,9 @@
       "medio": "Jijantes / Gerard Romero (YouTube)",
       "estado": "Error",
       "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
-    },
-    {
-      "fecha": "2026-12-27T05:14:25.964046+00:00",
-      "tipo": "recuperacion",
-      "medio": "Jijantes / Gerard Romero (YouTube)",
-      "estado": "Correcto",
-      "detalle": "La fuente vuelve a responder con noticias válidas."
-    },
-    {
-      "fecha": "2026-12-27T04:21:55.556953+00:00",
-      "tipo": "incidencia",
-      "medio": "Fabrizio Romano (YouTube)",
-      "estado": "Error",
-      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
     }
   ],
   "enlaces_resueltos_google": {
-    "6b4038a54915ed93": "https://acb.com/es/liga/noticias/los-consejos-de-luisheel-para-la-jornada-15-146798",
-    "951373a960b465c9": "https://www.mundodeportivo.com/baloncesto/acb/20261229/1004267388/mi-objetivo-nunca-sido-llegar-liga-endesa-mejor-jugador-posible.html",
-    "d7a41fa24e3cce63": "https://m.dongqiudi.com/es/article/100108241",
-    "2f7c3cbb06f42579": "https://m.dongqiudi.com/es/article/100107688",
-    "1ab4a1d464f5d32c": "https://m.dongqiudi.com/es/news/527507",
-    "ca850dbb2abcd9c4": "https://www.tufutbolero.com/novedades/ismaelo-ganiou-interesa-al-milan-y-a-ingleses-hasta-45-millo-19086b",
-    "f1434c4a8cbb95c5": "https://www.allfootballapp.com/es/articles/6374133-fares-ghedjemis-delantero-del-frosinone-estuve",
-    "88962d6ecc153adb": "https://www.allfootballapp.com/es/articles/6374545-las-aficiones-organizadas-de-lazio-e",
-    "ce4d559e86ebd760": "https://www.marca.com/baloncesto/euroliga/anadolu-efes-barcelona/2026/12/30/02_0203_20261230_6387_6216-directo.html",
-    "192a7af9260e79bf": "https://www.espn.com/nba/story/_/id/50920333/malik-beasley-sued-17-million-unpaid-debt",
-    "dc33dd821ff66e9a": "https://www.espn.com/nba/scoreboard/_/date/20261225",
-    "0857ef247818eb48": "https://www.mundodeportivo.com/baloncesto/nba/20261230/1004268215/wembanyama-regresa-grande-spurs-suman-sexta-victoria-consecutiva.html",
     "2749094a9b1de9d5": "https://www.marca.com/baloncesto/euroliga/2026/12/30/sigue-nuevo-episodio-euroleague-friends-marcelinho-huertas.html",
     "dd3c58f393b82fb8": "https://www.marca.com/baloncesto/euroliga/2026/12/30/hora-anadolu-efes-barcelona-horario-canal-ver-hoy-tv-partido-euroliga.html",
     "0705e5d5b5302137": "https://www.beinsports.com/es-us/football/ligue-1/articles/luis-enrique-hace-historia-en-francia-con-un-psg-que-ya-est%C3%A1-a-la-altura-del-real-madrid-y-ac-milan-2026-12-30",
@@ -678,7 +655,19 @@
     "9729bf7eb4276b77": "https://www.sport.es/es/noticias/futbol-internacional/nace-icons-football-league-torneo-leyendas-2027-137895708",
     "65dee4e6c6a1b3bb": "https://www.infobae.com/mexico/deportes/2026/12/28/premier-league-sin-mexicanos-despues-de-casi-10-anos-la-liga-inglesa-no-tendra-jugadores-nacionales/",
     "a2a1f2c83ec9d6b6": "https://www.clarosports.com/futbol/premier-league/premier-league-se-queda-sin-mexicanos-una-racha-de-diez-anos-llega-a-su-fin/",
-    "57da5b911f0d0890": "https://www.tycsports.com/futbol-internacional/el-ranking-de-los-10-jugadores-argentinos-que-fueron-revelacion-en-europa-durante-2026-id776421.html"
+    "57da5b911f0d0890": "https://www.tycsports.com/futbol-internacional/el-ranking-de-los-10-jugadores-argentinos-que-fueron-revelacion-en-europa-durante-2026-id776421.html",
+    "ca25aff6bcf54385": "https://www.mundodeportivo.com/baloncesto/nba/20261231/1004268541/barca-crio-apunta-numero-1-draft-america-loca-2-18-vi-noche-unico.html",
+    "b1236759856f8718": "https://www.espn.com/nba/odds/_/gameId/401910223",
+    "073933ca179fc02f": "https://www.espn.com/nba/odds/_/gameId/401910222",
+    "5382dacd35c80b6c": "https://espndeportes.espn.com/basquetbol/nba/juego/_/juegoId/401910221/wizards-raptors",
+    "0a02e7df38e1d18a": "https://www.marca.com/baloncesto/euroliga/opinion/2026/12/30/cruda-realidad-visita-madrid-pedro-martinez.html",
+    "321ad48f0f9648df": "https://www.marca.com/baloncesto/euroliga/2026/12/30/llull-critico-salir-actitud-caracter.html",
+    "6ee8ceee4752f160": "https://m.dongqiudi.com/es/news/524767",
+    "a9cde0bed90a2496": "https://www.beinsports.com/es-us/football/ligue-1/articles/ferran-torres-despide-2026-como-protagonista-del-f%C3%BAtbol-internacional-2026-12-24",
+    "ece4b527d2d26b64": "https://www.allfootballapp.com/es/articles/6374078-medios-turcos-si-y-ld-z",
+    "1a9b82b909094f86": "https://www.allfootballapp.com/es/articles/6374309-oficial-del-bologna-orsolini-vuelve-los",
+    "8df953bd7e223abb": "https://sports.yahoo.com/soccer/articles/juventus-kenan-yildiz-wants-bigger-072200776.html",
+    "5ec7367dd306f1f6": "https://www.clarosports.com/us/cuanto-cuesta-ver-futbol-internacional-desde-ee-uu-en-espanol/"
   },
   "intentos_resolucion_google": {
     "bf67a4bcaaba59f6": "2026-12-20T00:02:17.917900+00:00",
@@ -696,6 +685,38 @@
     "f0437862735b0e78": "2026-12-24T02:30:48.624546+00:00"
   },
   "noticias": [
+    {
+      "titulo": "Hansi Flick y Eder Sarabia, una foto con química en la previa del derbi",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261231/1004268471/flick-sarabia.html",
+      "fecha": "2026-12-31T05:30:00+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2025/11/03/6908b4354fcf8.r_d.939-674-0.jpeg",
+      "resumen_propio": "Hansi Flick y Eder Sarabia mantienen una buena relación tras el encuentro del pasado curso, cuando el técnico azulgrana acogió al vasco tras un incidente con el vuelo de su equipo."
+    },
+    {
+      "titulo": "Álex Remiro encara sus últimos meses de contrato con el futuro en duda",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/real-sociedad/20261231/1004267888/alex-remiro-encara-ultimos-meses-contrato-futuro-duda.html",
+      "fecha": "2026-12-31T05:30:00+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/02/6b1063c368f22.jpeg",
+      "resumen_propio": "El portero de la Real Sociedad, Álex Remiro, afronta sus últimos meses de contrato hasta junio de 2027, con su futuro en duda tras una temporada irregular."
+    },
+    {
+      "titulo": "El Barça lo crió, apunta a número 1 de draft y tiene a América loca con sus 2,18: “Lo que vi esta noche es único”",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/baloncesto/nba/20261231/1004268541/barca-crio-apunta-numero-1-draft-america-loca-2-18-vi-noche-unico.html",
+      "fecha": "2026-12-31T05:11:31+00:00",
+      "competicion": "nba",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/article_main_microformat/uploads/2026/08/20/6a8773b13897f.jpeg"
+    },
     {
       "titulo": "Atlante cumple el deseo del ‘Piojo’ Herrera: ficha a dos delanteros para el Clausura 2027",
       "medio": "AS",
@@ -1154,16 +1175,6 @@
       "resumen_propio": "El Surne Bilbao se aseguró virtualmente su plaza en la Copa del Rey tras remontar al iLERNA Lleida (89-79) en el Bilbao Arena, con un gran tercer cuarto liderado por Darrun Hilliard."
     },
     {
-      "titulo": "Fulham 1 - 2 Arsenal: resultado, resumen y goles | Premier League",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/premier-league/20261230/1004268119/fulham-arsenal-directo-premier-league.html",
-      "fecha": "2026-12-30T20:16:41+00:00",
-      "competicion": "premier",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/30/6b3565e109bce.jpeg"
-    },
-    {
       "titulo": "El Leyma Coruña hace historia y gana su primer derbi gallego en la Liga Endesa",
       "medio": "MARCA",
       "enlace": "https://www.marca.com/baloncesto/acb/2026/12/30/leyma-coruna-historia-gana-primer-derbi-gallego-liga-endesa.html",
@@ -1173,28 +1184,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/30/6b356400787c0.jpeg",
       "resumen_propio": "El Leyma Coruña ha logrado su primer derbi gallego en la Liga Endesa tras vencer al Breogán por 102-95, cerrando una racha de cinco derrotas."
-    },
-    {
-      "titulo": "El Nápoles inicia la operación salida en el mercado invernal",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/fichajes/oficial/20261230/1004268485/lucca.html",
-      "fecha": "2026-12-30T20:05:50+00:00",
-      "competicion": "fichajes",
-      "deporte": "futbol",
-      "tipo_contenido": "mercado_fichajes",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/30/6b356324565c5.jpeg",
-      "resumen_propio": "Lorenzo Lucca, tras no cumplir las expectativas en el Napoli, ha sido cedido al Genoa hasta final de temporada con opción de compra, según ha confirmado el club napolitano."
-    },
-    {
-      "titulo": "Los siete nombres del mapa contractual del Atlético en 2027",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/atletico-madrid/20261230/1004268404/siete-nombres-mapa-contractual-atletico-2027-acaban-contrato-entran-ultimo-ano.html",
-      "fecha": "2026-12-30T20:00:00+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2026/12/30/6b352cffb27e7.r_d.362-284-0.jpeg",
-      "resumen_propio": "El Atlético debe decidir sobre la continuidad de Koke y Llorente, cuyos contratos terminan en 2027, y gestionará la salida de Thomas Lemar, así como la compra de Jonathan David."
     },
     {
       "titulo": "El Barça firma un esperpento y sigue sin tocar fondo",
@@ -1284,6 +1273,16 @@
       "resumen_propio": "El central español Mario Hermoso ha renovado su contrato con la AS Roma hasta 2028, con opción a una temporada más, según ha informado el club italiano."
     },
     {
+      "titulo": "Arribas lo cambia todo",
+      "medio": "AS",
+      "enlace": "https://as.com/futbol/segunda/arribas-lo-cambia-todo-f202612-n/",
+      "fecha": "2026-12-30T17:33:46+00:00",
+      "competicion": "laliga2",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://img.asmedia.epimg.net/resizer/v2/5TOWJD46ZZAGRAWMNEF5D2VKDM.jpg?auth=e4ecc3d43529e21e93639c13b9e5158d4941ee710f78bbc2872b4565c7337f4b"
+    },
+    {
       "titulo": "La foto de Olise con Courtois y Cesc Fàbregas que se ha hecho viral",
       "medio": "Mundo Deportivo",
       "enlace": "https://www.mundodeportivo.com/futbol/bundesliga/20261230/1004268417/foto-olise-courtois-cesc-fabregas-hecho-viral.html",
@@ -1293,6 +1292,27 @@
       "tipo_contenido": "noticia",
       "imagen": "https://imagenes2.mundodeportivo.com/files/image_1920_1080/files/fp/uploads/2026/10/12/6accd32beb319.r_d.2363-933-0.jpeg",
       "resumen_propio": "Una foto de 2014 del Chelsea con Olise, Courtois y Cesc Fàbregas se ha vuelto viral al recordar que el club prescindió del jugador, que hoy es estrella del Bayern."
+    },
+    {
+      "titulo": "Buitrago: “Los jugadores que hemos fichado no son tontos ni cojos”",
+      "medio": "AS",
+      "enlace": "https://as.com/futbol/primera/buitrago-los-jugadores-que-hemos-fichado-no-son-tontos-ni-cojos-f202612-n/",
+      "fecha": "2026-12-30T17:21:29+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://img.asmedia.epimg.net/resizer/v2/5JA6L5HM3FDHLJQK7QXYA7J3ZA.jpeg?auth=66649d142343a552c81daf217fd53b47de3b6cc96b6fe91a8715f5b428c47a6a"
+    },
+    {
+      "titulo": "Roberto, 100% del Espanyol",
+      "medio": "AS",
+      "enlace": "https://as.com/futbol/primera/roberto-100-del-espanyol-f202612-n/",
+      "fecha": "2026-12-30T17:00:58+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://img.asmedia.epimg.net/resizer/v2/7DKPCSVSFBPTJPORZIKDLFRUQE.jpg?auth=79137f2b467b6673836d3a25a03b4735aa4efb0dbb34c99accb969d0681f9753",
+      "resumen_propio": "El Espanyol ha completado la compra del 37,5% de los derechos económicos del ariete Roberto, que procedía del Sporting de Braga, cerrando el traspaso para su salida inmediata o para el verano."
     },
     {
       "titulo": "El Barça, a reaccionar ante el Anadolu Efes en su último partido del año",
@@ -1436,6 +1456,26 @@
       "tipo_contenido": "noticia",
       "imagen": "https://www.relevo.com/wp-content/uploads/2026/12/El-Relevo-16-diciembre-2-Debateigaming.00_00_54_02.Imagen-fija002.bmp",
       "resumen_propio": "El podcast analiza si el Barça domina LaLiga y el Madrid la Champions, mientras critican el plan de Mourinho con Vinicius."
+    },
+    {
+      "titulo": "LAS OPCIONES EN EL LATERAL POR LA BAJA DE GERARD MARTÍN.",
+      "medio": "Jijantes / Gerard Romero (YouTube)",
+      "enlace": "https://www.youtube.com/watch?v=MErROxNfOxs",
+      "fecha": "2026-12-30T14:24:00+00:00",
+      "competicion": "general",
+      "deporte": "futbol",
+      "tipo_contenido": "video",
+      "imagen": "https://i2.ytimg.com/vi/MErROxNfOxs/hqdefault.jpg"
+    },
+    {
+      "titulo": "CARRASCAZO! LA CONTINUIDAD DE BALDE",
+      "medio": "Jijantes / Gerard Romero (YouTube)",
+      "enlace": "https://www.youtube.com/shorts/87-wZN01Oec",
+      "fecha": "2026-12-30T14:03:54+00:00",
+      "competicion": "general",
+      "deporte": "futbol",
+      "tipo_contenido": "video",
+      "imagen": "https://i1.ytimg.com/vi/87-wZN01Oec/hqdefault.jpg"
     },
     {
       "titulo": "Futbolista venezolano puede cambiar de equipo en Europa: su club pide 10 millones",
@@ -1634,17 +1674,6 @@
       "resumen_propio": "Sergio Llull critica la actitud de su equipo tras perder en casa y advierte que \"no estamos para regalar partidos\" en la Euroliga."
     },
     {
-      "titulo": "Dubái saca los colores al Madrid",
-      "medio": "Eurohoops",
-      "enlace": "https://www.eurohoops.net/es/euroleague-es/2057145/dubai-saca-los-colores-al-madrid/",
-      "fecha": "2026-12-29T21:54:00+00:00",
-      "competicion": "euroliga",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://images.eurohoops.net/2026/12/e826c5cc-real-madrid-vs-dubai-600x314.jpg",
-      "resumen_propio": "Dubái venció al Real Madrid por 102-88 en el Movistar Arena, una derrota que deja a los blancos con un balance de 10-10 en la clasificación. El equipo de Pedro Martínez fue dominado por Shengelia y Bacon, mientras que Llull fue la única referencia ofensiva."
-    },
-    {
       "titulo": "Un primer tiempo espectacular le basta al Valencia en Vitoria",
       "medio": "MARCA",
       "enlace": "https://www.marca.com/baloncesto/euroliga/2026/12/29/primer-espectacular-le-basta-valencia-vitoria.html",
@@ -1677,6 +1706,17 @@
       "imagen": "https://www.tudn.com/api/image/og/us/futbol/lille-deja-fuera-a-eugenio-pizzuto-de-la-europa-league-video"
     },
     {
+      "titulo": "Cuánto cuesta ver fútbol internacional desde EE.UU., en español",
+      "medio": "Claro Sports",
+      "enlace": "https://www.clarosports.com/us/cuanto-cuesta-ver-futbol-internacional-desde-ee-uu-en-espanol/",
+      "fecha": "2026-12-29T17:00:22+00:00",
+      "competicion": "bundesliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "resumen_propio": "Ver fútbol internacional en español desde Estados Unidos exige combinar varias plataformas y asumir costes elevados, ya que las competiciones se distribuyen entre servicios como Peacock, ESPN Select, ViX y Paramount+.",
+      "imagen": "https://cdn.amxinfra.com/clarosports/images/2026/12/ligas-de-futbol-internacional-101904.png"
+    },
+    {
       "titulo": "Jhon Jáder Durán podría jugar el clásico de Lisboa: el técnico Marco Silva confirmó el alta médica del colombiano",
       "medio": "Infobae",
       "enlace": "https://www.infobae.com/colombia/deportes/2026/12/29/jhon-jader-duran-podria-jugar-el-clasico-de-lisboa-el-tecnico-marco-silva-confirmo-el-alta-medica-del-colombiano/",
@@ -1698,28 +1738,6 @@
       "imagen": "https://images.eurohoops.net/2026/10/0b8c4ce9-tony-parker-talks-players-asvel-at-panathinaikos-600x314.jpg"
     },
     {
-      "titulo": "Novedades y parte médico de la Jornada 15",
-      "medio": "ACB",
-      "enlace": "https://acb.com/es/liga/noticias/novedades-y-parte-medico-de-la-jornada-15-146799",
-      "fecha": "2026-12-29T13:30:14+00:00",
-      "competicion": "acb",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://acbcom-assets-prod.s3.amazonaws.com/mediacenter/948317-149124_OSntTcH.jpeg",
-      "resumen_propio": "La Jornada 15 de la Liga Endesa se disputará este miércoles con cinco partidos y varias bajas confirmadas, como la de Brandon Childress en Monbus Obradoiro o la de Tomas Dimsa en Leyma Coruña."
-    },
-    {
-      "titulo": "Shengelia explica su salida del Barça: \"Fue la decisión más difícil de mi carrera\"",
-      "medio": "Eurohoops",
-      "enlace": "https://www.eurohoops.net/es/euroleague-es/2056968/shengelia-explica-su-salida-del-barca-fue-la-decision-mas-dificil-de-mi-carrera/",
-      "fecha": "2026-12-29T12:56:00+00:00",
-      "competicion": "euroliga",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://images.eurohoops.net/2026/09/cafdd5c3-shengelia-pascual-600x314.jpg",
-      "resumen_propio": "Shengelia asegura que abandonar el Barça fue la decisión más difícil de su carrera, a pesar de haber comprado una casa en la ciudad y renovar su contrato, y lamenta que la afición desconozca los hechos internos que motivaron su marcha."
-    },
-    {
       "titulo": "La carrera por el 'cupo extra' para la Champions 2026-27: en manos de Atlético, Villarreal, Real Sociedad y Celta",
       "medio": "MARCA",
       "enlace": "https://www.marca.com/futbol/primera-division/2026/12/29/carrera-cupo-extra-champions-2026-27-manos-atletico-villarreal-real-sociedad-celta.html",
@@ -1731,17 +1749,6 @@
       "resumen_propio": "El Getafe salvó la plaza extra de LaLiga para la Champions 2026-27, pero el cupo depende de que Atlético, Villarreal, Real Sociedad y Celta consigan 10 puntos en sus últimas jornadas."
     },
     {
-      "titulo": "Los Consejos de Luisheel para la Jornada 15",
-      "medio": "ACB",
-      "enlace": "https://acb.com/es/liga/noticias/los-consejos-de-luisheel-para-la-jornada-15-146798",
-      "fecha": "2026-12-29T11:09:16+00:00",
-      "competicion": "acb",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://acbcom-assets-prod.s3.amazonaws.com/mediacenter/967166.jpeg",
-      "resumen_propio": "Luisheel recomienda a Kendrick Perry como prioridad en bases por su buena racha en Unicaja, aunque sugiere valorar a Alonzo Verge Jr. o Ricky Rubio por la escasez de banderitas. En exteriores, apuesta por Jassel Pérez y Dylan Ennis en casa."
-    },
-    {
       "titulo": "Hugo González, malas noticias",
       "medio": "Mundo Deportivo",
       "enlace": "https://www.mundodeportivo.com/baloncesto/nba/20261229/1004267736/hugo-gonzalez-malas-noticias.html",
@@ -1751,28 +1758,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://imagenes2.mundodeportivo.com/files/article_main_microformat/files/fp/uploads/2026/12/29/6b3346a9ba5be.r_d.654-409-9167.jpeg",
       "resumen_propio": "El ex del Real Madrid jugó cinco minutos ante los Cavaliers y falló su único triple, sumando dos puntos y un rebote en su sexto partido consecutivo sin minutos. Hugo González, estancado en la rotación de los Celtics, tiene un 27,7% en triples esta temporada y su entrenador, Joe Mazzulla, le penaliza cualquier error con la suplencia."
-    },
-    {
-      "titulo": "Eder García, el indiscutible para Iván Ania que refuerza al Athletic",
-      "medio": "Relevo",
-      "enlace": "https://www.relevo.com/futbol/liga-segunda/eder-garcia-athletic-cordoba-cesion.html",
-      "fecha": "2026-12-29T10:26:44+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.relevo.com/wp-content/uploads/2026/12/eder-garcia-cordoba-repesca-athletic-club.jpg",
-      "resumen_propio": "El Athletic activó la cláusula de recuperación de Eder García tras su cesión en el Córdoba, donde marcó cinco goles y tres asistencias."
-    },
-    {
-      "titulo": "Marc Bernal renueva hasta 2031, pero Rodri le cierra el paso",
-      "medio": "Relevo",
-      "enlace": "https://www.relevo.com/futbol/liga-primera/bernal-barcelona-rodri-oportunidades.html",
-      "fecha": "2026-12-29T10:15:55+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.relevo.com/wp-content/uploads/2026/12/bernal-barcelona-copa-del-rey-zaragoza.jpg",
-      "resumen_propio": "El centrocampista del Barça, Marc Bernal, ha renovado su contrato hasta 2031, pero su participación como titular se ve limitada por la competencia de Rodri y la incertidumbre sobre su mejor posición en el campo."
     },
     {
       "titulo": "MotoGP 2027, el Mundial que puede cambiarlo todo: sin Marc Márquez y con una corona sin dueño",
