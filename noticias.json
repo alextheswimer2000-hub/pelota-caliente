@@ -1,39 +1,37 @@
 {
-  "ultima_actualizacion": "2026-12-31T03:41:59.402020+00:00",
+  "ultima_actualizacion": "2026-12-31T04:37:08.838472+00:00",
   "total_noticias": 100,
-  "total_con_resumen_propio": 88,
-  "pendientes_de_resumen": 12,
-  "pendientes_resumibles_auto": 6,
+  "total_con_resumen_propio": 91,
+  "pendientes_de_resumen": 9,
+  "pendientes_resumibles_auto": 5,
   "diagnostico_resumenes": {
-    "actualizado": "2026-12-31T03:42:20.415842+00:00",
+    "actualizado": "2026-12-31T04:37:36.304535+00:00",
     "total": 100,
-    "con_resumen_propio": 88,
-    "pendientes_total": 12,
-    "pendientes_resumibles": 6,
+    "con_resumen_propio": 91,
+    "pendientes_total": 9,
+    "pendientes_resumibles": 5,
     "no_resumibles_auto": {
       "video_o_galeria": 3,
-      "pagina_de_datos": 1,
-      "enlace_indirecto": 2
+      "pagina_de_datos": 1
     },
-    "no_resumibles_total": 6,
-    "cobertura_sobre_resumibles_pct": 93.6,
+    "no_resumibles_total": 4,
+    "cobertura_sobre_resumibles_pct": 94.8,
     "ultima_ejecucion": {
-      "fecha": "2026-12-31T03:42:20.410003+00:00",
-      "revisados": 10,
+      "fecha": "2026-12-31T04:37:36.298928+00:00",
+      "revisados": 9,
       "generados": 3,
       "descartes": {
-        "http_fuente": 1,
-        "copia_literal": 1,
-        "sin_texto": 3
+        "sin_texto": 3,
+        "no_publicable": 1
       },
-      "en_espera_omitidos": 5,
+      "en_espera_omitidos": 6,
       "segunda_pasada": {
         "revisados": 2,
         "generados": 1
       },
       "aplazados_segunda_pasada": 0,
       "reintentos_espera": {
-        "revisados": 4,
+        "revisados": 5,
         "generados": 1
       },
       "imagenes_nuevas": 0,
@@ -41,9 +39,9 @@
     },
     "baloncesto_por_competicion": {
       "nba": {
-        "total": 8,
-        "con_resumen_propio": 7,
-        "con_imagen": 7,
+        "total": 7,
+        "con_resumen_propio": 6,
+        "con_imagen": 6,
         "enlace_indirecto": 0
       },
       "acb": {
@@ -53,9 +51,9 @@
         "enlace_indirecto": 0
       },
       "euroliga": {
-        "total": 15,
-        "con_resumen_propio": 14,
-        "con_imagen": 15,
+        "total": 14,
+        "con_resumen_propio": 13,
+        "con_imagen": 14,
         "enlace_indirecto": 0
       },
       "baloncesto": {
@@ -67,16 +65,16 @@
     }
   },
   "diagnostico_imagenes": {
-    "actualizado": "2026-12-31T03:42:20.415900+00:00",
+    "actualizado": "2026-12-31T04:37:36.304580+00:00",
     "total": 100,
     "con_imagen": 98,
     "sin_imagen": 2
   },
-  "duplicados_descartados": 17,
-  "directos_duplicados_descartados": 5,
-  "casi_identicas_descartadas": 25,
+  "duplicados_descartados": 15,
+  "directos_duplicados_descartados": 4,
+  "casi_identicas_descartadas": 26,
   "sin_fecha_descartadas": 0,
-  "caducadas_48h_descartadas": 434,
+  "caducadas_48h_descartadas": 423,
   "fuentes": [
     {
       "medio": "Marca",
@@ -130,7 +128,7 @@
     },
     {
       "medio": "Europa League · Actualidad internacional",
-      "noticias": 20,
+      "noticias": 19,
       "estado": "Correcto"
     },
     {
@@ -140,7 +138,7 @@
     },
     {
       "medio": "LaLiga · Actualidad internacional",
-      "noticias": 28,
+      "noticias": 29,
       "estado": "Correcto"
     },
     {
@@ -155,7 +153,7 @@
     },
     {
       "medio": "Ligue 1 · Actualidad internacional",
-      "noticias": 17,
+      "noticias": 18,
       "estado": "Correcto"
     },
     {
@@ -165,7 +163,7 @@
     },
     {
       "medio": "MLS · Actualidad internacional",
-      "noticias": 25,
+      "noticias": 24,
       "estado": "Correcto"
     },
     {
@@ -180,7 +178,7 @@
     },
     {
       "medio": "ESPN · Fútbol",
-      "noticias": 14,
+      "noticias": 13,
       "estado": "Correcto"
     },
     {
@@ -205,7 +203,7 @@
     },
     {
       "medio": "ESPN · NBA",
-      "noticias": 6,
+      "noticias": 4,
       "estado": "Correcto"
     },
     {
@@ -250,7 +248,7 @@
     },
     {
       "medio": "ESPN Deportes",
-      "noticias": 16,
+      "noticias": 17,
       "estado": "Correcto"
     },
     {
@@ -286,8 +284,9 @@
     },
     {
       "medio": "Jijantes / Gerard Romero (YouTube)",
-      "noticias": 15,
-      "estado": "Correcto"
+      "noticias": 0,
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
     }
   ],
   "incidencias_activas": [
@@ -295,9 +294,21 @@
       "medio": "Fabrizio Romano (YouTube)",
       "estado": "Error",
       "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
+    },
+    {
+      "medio": "Jijantes / Gerard Romero (YouTube)",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
     }
   ],
   "historial_alertas": [
+    {
+      "fecha": "2026-12-31T04:37:08.240997+00:00",
+      "tipo": "incidencia",
+      "medio": "Jijantes / Gerard Romero (YouTube)",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
+    },
     {
       "fecha": "2026-12-31T03:41:58.784950+00:00",
       "tipo": "incidencia",
@@ -465,28 +476,9 @@
       "medio": "Fabrizio Romano (YouTube)",
       "estado": "Error",
       "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
-    },
-    {
-      "fecha": "2026-12-27T04:21:55.556974+00:00",
-      "tipo": "incidencia",
-      "medio": "Jijantes / Gerard Romero (YouTube)",
-      "estado": "Error",
-      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
     }
   ],
   "enlaces_resueltos_google": {
-    "8ee5d163bda3f18b": "https://www.espn.com/nba/story/_/id/50913274/sixers-jaylen-brown-hamstring-management-vs-kings",
-    "c44185fec07e83ef": "https://www.eurohoops.net/es/euroleague-es/2057145/dubai-saca-los-colores-al-madrid/",
-    "b09380ac03bacb66": "https://m.dongqiudi.com/es/news/546482",
-    "dbf66481f476699a": "https://m.dongqiudi.com/es/news/532474",
-    "6ee8ceee4752f160": "https://m.dongqiudi.com/es/news/524767",
-    "a9cde0bed90a2496": "https://www.beinsports.com/es-us/football/ligue-1/articles/ferran-torres-despide-2026-como-protagonista-del-f%C3%BAtbol-internacional-2026-12-24",
-    "ece4b527d2d26b64": "https://www.allfootballapp.com/es/articles/6374078-medios-turcos-si-y-ld-z",
-    "1a9b82b909094f86": "https://www.allfootballapp.com/es/articles/6374309-oficial-del-bologna-orsolini-vuelve-los",
-    "0a02e7df38e1d18a": "https://www.marca.com/baloncesto/euroliga/opinion/2026/12/30/cruda-realidad-visita-madrid-pedro-martinez.html",
-    "7a4fa899ad233bc4": "https://as.com/baloncesto/euroliga/llull-muy-critico-tras-el-desastre-si-no-preparas-bien-los-partidos-f202612-n/",
-    "653a382e8c83b3c7": "https://www.mundodeportivo.com/baloncesto/euroliga/20261231/1004268185/barca-reaccionar-anadolu-efes-ultimo-partido-ano.html",
-    "321ad48f0f9648df": "https://www.marca.com/baloncesto/euroliga/2026/12/30/llull-critico-salir-actitud-caracter.html",
     "6b4038a54915ed93": "https://acb.com/es/liga/noticias/los-consejos-de-luisheel-para-la-jornada-15-146798",
     "951373a960b465c9": "https://www.mundodeportivo.com/baloncesto/acb/20261229/1004267388/mi-objetivo-nunca-sido-llegar-liga-endesa-mejor-jugador-posible.html",
     "d7a41fa24e3cce63": "https://m.dongqiudi.com/es/article/100108241",
@@ -674,7 +666,19 @@
     "368f0438e541c824": "https://m.dongqiudi.com/es/news/543864",
     "bea2da05d7a2e528": "https://www.tufutbolero.com/novedades/rio-mavuba-nuevo-segundo-de-davide-ancelotti-en-el-lille-896759",
     "60fb0bd19822f56b": "https://m.dongqiudi.com/es/article/100106340",
-    "d28b1edda05a219a": "https://www.infobae.com/colombia/deportes/2026/12/31/estos-fueron-los-colombianos-mas-valiosos-al-cierre-de-la-temporada-2026-luis-diaz-sigue-al-frente-de-la-lista/"
+    "d28b1edda05a219a": "https://www.infobae.com/colombia/deportes/2026/12/31/estos-fueron-los-colombianos-mas-valiosos-al-cierre-de-la-temporada-2026-luis-diaz-sigue-al-frente-de-la-lista/",
+    "28dd7da635b4fd5a": "https://www.espn.com/nba/recap?gameId=401910221",
+    "56b049bdc02ba377": "https://espndeportes.espn.com/basquetbol/nba/juego/_/juegoId/401910221",
+    "2beca6c52265d73e": "https://as.com/baloncesto/nba/nadie-duda-de-que-stephen-curry-pueda-ganar-otro-anillo-con-davis-en-los-warriors-f202612-n/",
+    "c86c4a87460aa5ed": "https://www.espn.com/nba/recap?gameId=401910211",
+    "120ca69ff51eabee": "https://www.mundodeportivo.com/baloncesto/euroliga/20261229/1004268164/88-102-paliza-xavi-pascual-dubai-real-madrid.html",
+    "893c2d015c00a62d": "https://as.com/baloncesto/euroliga/dubai-asalta-madrid-f202612-n/",
+    "92c6245b7d25ba1e": "https://m.dongqiudi.com/es/live/4682657",
+    "2d65ea13033d0b73": "https://sports.yahoo.com/soccer/articles/nec-nijmegen-swap-dick-schreuder-161824628.html",
+    "9729bf7eb4276b77": "https://www.sport.es/es/noticias/futbol-internacional/nace-icons-football-league-torneo-leyendas-2027-137895708",
+    "65dee4e6c6a1b3bb": "https://www.infobae.com/mexico/deportes/2026/12/28/premier-league-sin-mexicanos-despues-de-casi-10-anos-la-liga-inglesa-no-tendra-jugadores-nacionales/",
+    "a2a1f2c83ec9d6b6": "https://www.clarosports.com/futbol/premier-league/premier-league-se-queda-sin-mexicanos-una-racha-de-diez-anos-llega-a-su-fin/",
+    "57da5b911f0d0890": "https://www.tycsports.com/futbol-internacional/el-ranking-de-los-10-jugadores-argentinos-que-fueron-revelacion-en-europa-durante-2026-id776421.html"
   },
   "intentos_resolucion_google": {
     "bf67a4bcaaba59f6": "2026-12-20T00:02:17.917900+00:00",
@@ -1026,7 +1030,8 @@
       "competicion": "internacional",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "imagen": "https://vdmedia.as.com/mcv/diarioas/multimedia/20261230/1254402_230655_still.0000001.jpg"
+      "imagen": "https://vdmedia.as.com/mcv/diarioas/multimedia/20261230/1254402_230655_still.0000001.jpg",
+      "resumen_propio": "El Arsenal remonta en Craven Cottage y deja al técnico español del Fulham, Álvaro Arbeloa, en una posición insostenible tras la derrota que encadena diez sin ganar."
     },
     {
       "titulo": "Catgas Energia - Barça: resultado, resumen y goles | Liga Prime Futsal: Torneo Apertura de fútbol sala",
@@ -1246,6 +1251,28 @@
       "imagen": "https://img.asmedia.epimg.net/resizer/v2/KT2P4KO5ZJOYVGJ5652UGNCHUE.jpg?auth=52d2ffc3dfa792a441050b0d153e78bad4ef774d51ec761f5220317f77dcdb5b"
     },
     {
+      "titulo": "Mourinho vuelve sin treguas",
+      "medio": "AS",
+      "enlace": "https://as.com/futbol/primera/mourinho-vuelve-sin-treguas-f202612-n/",
+      "fecha": "2026-12-30T17:47:45+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://img.asmedia.epimg.net/resizer/v2/AZRV5ESFLNALVILUXB3V5NKULY.png?auth=1406e9ca19f2566ff4b55496f93200908ffc07c65ccb55d6955baf241f55dca8",
+      "resumen_propio": "Mourinho impone un ritmo de trabajo intenso tras las vacaciones y descarta treguas hasta Semana Santa. El entrenador se refiere a Courtois como \"a años luz\" de sus compañeros."
+    },
+    {
+      "titulo": "Paco Díez: “¿La concesión de Vallecas? Estamos dispuestos a asumir el reto, que no es fácil”",
+      "medio": "AS",
+      "enlace": "https://as.com/futbol/primera/paco-diez-la-concesion-de-vallecas-estamos-dispuestos-a-asumir-el-reto-que-no-es-facil-f202612-n/",
+      "fecha": "2026-12-30T17:46:03+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://img.asmedia.epimg.net/resizer/v2/CRD5RPNPBFGDDHFPMLFJFGGSYQ.jpg?auth=3128398faa56635fe03bcbebdc19f17702ddae9e38e29b23dbbeb334f0b29fa1",
+      "resumen_propio": "El presidente de la RFFM, Paco Díez, asegura que su entidad está dispuesta a asumir el reto de gestionar el estadio de Vallecas, una obra que podría costar entre 50 y 60 millones de euros."
+    },
+    {
       "titulo": "Mario Hermoso renueva con la AS Roma hasta 2028",
       "medio": "Notimérica",
       "enlace": "https://www.notimerica.com/deportes/noticia-mario-hermoso-renueva-as-roma-2028-20261230184122.html",
@@ -1411,26 +1438,6 @@
       "resumen_propio": "El podcast analiza si el Barça domina LaLiga y el Madrid la Champions, mientras critican el plan de Mourinho con Vinicius."
     },
     {
-      "titulo": "LAS OPCIONES EN EL LATERAL POR LA BAJA DE GERARD MARTÍN.",
-      "medio": "Jijantes / Gerard Romero (YouTube)",
-      "enlace": "https://www.youtube.com/watch?v=MErROxNfOxs",
-      "fecha": "2026-12-30T14:24:00+00:00",
-      "competicion": "general",
-      "deporte": "futbol",
-      "tipo_contenido": "video",
-      "imagen": "https://i2.ytimg.com/vi/MErROxNfOxs/hqdefault.jpg"
-    },
-    {
-      "titulo": "CARRASCAZO! LA CONTINUIDAD DE BALDE",
-      "medio": "Jijantes / Gerard Romero (YouTube)",
-      "enlace": "https://www.youtube.com/shorts/87-wZN01Oec",
-      "fecha": "2026-12-30T14:03:54+00:00",
-      "competicion": "general",
-      "deporte": "futbol",
-      "tipo_contenido": "video",
-      "imagen": "https://i1.ytimg.com/vi/87-wZN01Oec/hqdefault.jpg"
-    },
-    {
       "titulo": "Futbolista venezolano puede cambiar de equipo en Europa: su club pide 10 millones",
       "medio": "DSports",
       "enlace": "https://www.directvsports.com/futbol/futbolista-venezolano-puede-cambiar-de-equipo-en-europa-su-club-pide-10-millones-20261229-0019.html",
@@ -1572,17 +1579,6 @@
       "resumen_propio": "Draymond Green, traspasado a los Wizards, podría firmar un buyout para unirse a los Philadelphia 76ers de LeBron James, según Shams Charania."
     },
     {
-      "titulo": "LeBron logra el triple-doble más rápido de su carrera en la víspera de cumplir 42 años",
-      "medio": "MARCA",
-      "enlace": "https://www.marca.com/baloncesto/nba/2026/12/30/lebron-logra-triple-doble-rapido-carrera-vispera-cumplir-42-anos.html",
-      "fecha": "2026-12-30T07:35:04+00:00",
-      "competicion": "nba",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/30/6b34b3bb043d1.jpeg",
-      "resumen_propio": "LeBron James, en su partido de cumpleaños, alcanzó un triple-doble en 22 minutos y 30 segundos con 16 puntos, 10 rebotes y 11 asistencias para los Philadelphia 76ers."
-    },
-    {
       "titulo": "Los Hispanos que vienen: la generación que hereda el bronce de París",
       "medio": "Relevo",
       "enlace": "https://www.relevo.com/balonmano/hispanos-nueva-generacion-balonmano-mundial-2027.html",
@@ -1636,17 +1632,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/30/6b344258c3c1f.jpeg",
       "resumen_propio": "Sergio Llull critica la actitud de su equipo tras perder en casa y advierte que \"no estamos para regalar partidos\" en la Euroliga."
-    },
-    {
-      "titulo": "El Madrid perpetra su peor partido de la temporada y es barrido por el Dubai",
-      "medio": "MARCA",
-      "enlace": "https://www.marca.com/baloncesto/euroliga/2026/12/29/madrid-perpetra-peor-partido-temporada-barrido-dubai.html",
-      "fecha": "2026-12-29T22:09:00+00:00",
-      "competicion": "euroliga",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/30/g1hDDxUlJi9Ff.jpeg",
-      "resumen_propio": "El Real Madrid sufrió una paliza en el Movistar Arena al caer derrotado por el Dubai Basketball, un encuentro que se definió por un segundo cuarto nefasto en el que el conjunto blanco apenas anotó canastas."
     },
     {
       "titulo": "Dubái saca los colores al Madrid",
@@ -1766,6 +1751,28 @@
       "tipo_contenido": "noticia",
       "imagen": "https://imagenes2.mundodeportivo.com/files/article_main_microformat/files/fp/uploads/2026/12/29/6b3346a9ba5be.r_d.654-409-9167.jpeg",
       "resumen_propio": "El ex del Real Madrid jugó cinco minutos ante los Cavaliers y falló su único triple, sumando dos puntos y un rebote en su sexto partido consecutivo sin minutos. Hugo González, estancado en la rotación de los Celtics, tiene un 27,7% en triples esta temporada y su entrenador, Joe Mazzulla, le penaliza cualquier error con la suplencia."
+    },
+    {
+      "titulo": "Eder García, el indiscutible para Iván Ania que refuerza al Athletic",
+      "medio": "Relevo",
+      "enlace": "https://www.relevo.com/futbol/liga-segunda/eder-garcia-athletic-cordoba-cesion.html",
+      "fecha": "2026-12-29T10:26:44+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.relevo.com/wp-content/uploads/2026/12/eder-garcia-cordoba-repesca-athletic-club.jpg",
+      "resumen_propio": "El Athletic activó la cláusula de recuperación de Eder García tras su cesión en el Córdoba, donde marcó cinco goles y tres asistencias."
+    },
+    {
+      "titulo": "Marc Bernal renueva hasta 2031, pero Rodri le cierra el paso",
+      "medio": "Relevo",
+      "enlace": "https://www.relevo.com/futbol/liga-primera/bernal-barcelona-rodri-oportunidades.html",
+      "fecha": "2026-12-29T10:15:55+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.relevo.com/wp-content/uploads/2026/12/bernal-barcelona-copa-del-rey-zaragoza.jpg",
+      "resumen_propio": "El centrocampista del Barça, Marc Bernal, ha renovado su contrato hasta 2031, pero su participación como titular se ve limitada por la competencia de Rodri y la incertidumbre sobre su mejor posición en el campo."
     },
     {
       "titulo": "MotoGP 2027, el Mundial que puede cambiarlo todo: sin Marc Márquez y con una corona sin dueño",
