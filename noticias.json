@@ -1,27 +1,28 @@
 {
-  "ultima_actualizacion": "2027-01-01T11:14:13.538187+00:00",
+  "ultima_actualizacion": "2027-01-01T11:51:56.149457+00:00",
   "total_noticias": 100,
   "total_con_resumen_propio": 91,
   "pendientes_de_resumen": 9,
-  "pendientes_resumibles_auto": 4,
+  "pendientes_resumibles_auto": 3,
   "diagnostico_resumenes": {
-    "actualizado": "2027-01-01T11:14:40.115479+00:00",
+    "actualizado": "2027-01-01T11:52:16.009163+00:00",
     "total": 100,
     "con_resumen_propio": 91,
     "pendientes_total": 9,
-    "pendientes_resumibles": 4,
+    "pendientes_resumibles": 3,
     "no_resumibles_auto": {
+      "video_o_galeria": 3,
       "directo_en_vivo": 1,
-      "video_o_galeria": 2,
       "enlace_indirecto": 2
     },
-    "no_resumibles_total": 5,
-    "cobertura_sobre_resumibles_pct": 95.8,
+    "no_resumibles_total": 6,
+    "cobertura_sobre_resumibles_pct": 96.8,
     "ultima_ejecucion": {
-      "fecha": "2027-01-01T11:14:40.105724+00:00",
+      "fecha": "2027-01-01T11:52:15.999590+00:00",
       "revisados": 12,
       "generados": 10,
       "descartes": {
+        "sin_texto": 1,
         "http_fuente": 1
       },
       "en_espera_omitidos": 1,
@@ -29,25 +30,25 @@
         "revisados": 0,
         "generados": 0
       },
-      "aplazados_segunda_pasada": 1,
+      "aplazados_segunda_pasada": 0,
       "reintentos_espera": {
         "revisados": 0,
         "generados": 0
       },
-      "imagenes_nuevas": 6,
-      "imagenes_revisadas": 4
+      "imagenes_nuevas": 2,
+      "imagenes_revisadas": 2
     },
     "baloncesto_por_competicion": {
       "nba": {
-        "total": 9,
-        "con_resumen_propio": 9,
-        "con_imagen": 9,
+        "total": 8,
+        "con_resumen_propio": 7,
+        "con_imagen": 7,
         "enlace_indirecto": 0
       },
       "acb": {
-        "total": 12,
-        "con_resumen_propio": 12,
-        "con_imagen": 12,
+        "total": 10,
+        "con_resumen_propio": 10,
+        "con_imagen": 10,
         "enlace_indirecto": 0
       },
       "euroliga": {
@@ -65,16 +66,16 @@
     }
   },
   "diagnostico_imagenes": {
-    "actualizado": "2027-01-01T11:14:40.115583+00:00",
+    "actualizado": "2027-01-01T11:52:16.009238+00:00",
     "total": 100,
-    "con_imagen": 100,
-    "sin_imagen": 0
+    "con_imagen": 99,
+    "sin_imagen": 1
   },
-  "duplicados_descartados": 11,
-  "directos_duplicados_descartados": 0,
-  "casi_identicas_descartadas": 28,
+  "duplicados_descartados": 16,
+  "directos_duplicados_descartados": 1,
+  "casi_identicas_descartadas": 31,
   "sin_fecha_descartadas": 0,
-  "caducadas_48h_descartadas": 436,
+  "caducadas_48h_descartadas": 443,
   "fuentes": [
     {
       "medio": "Marca",
@@ -123,7 +124,7 @@
     },
     {
       "medio": "Champions League · Actualidad internacional",
-      "noticias": 13,
+      "noticias": 14,
       "estado": "Correcto"
     },
     {
@@ -148,8 +149,8 @@
     },
     {
       "medio": "Bundesliga · Actualidad internacional",
-      "noticias": 0,
-      "estado": "Sin noticias o RSS no disponible"
+      "noticias": 22,
+      "estado": "Correcto"
     },
     {
       "medio": "Ligue 1 · Actualidad internacional",
@@ -178,12 +179,12 @@
     },
     {
       "medio": "ESPN · Fútbol",
-      "noticias": 14,
+      "noticias": 15,
       "estado": "Correcto"
     },
     {
       "medio": "ESPN Deportes · NBA",
-      "noticias": 21,
+      "noticias": 20,
       "estado": "Correcto"
     },
     {
@@ -203,12 +204,12 @@
     },
     {
       "medio": "ESPN · NBA",
-      "noticias": 6,
+      "noticias": 7,
       "estado": "Correcto"
     },
     {
       "medio": "ACB · Liga Endesa",
-      "noticias": 12,
+      "noticias": 13,
       "estado": "Correcto"
     },
     {
@@ -248,7 +249,7 @@
     },
     {
       "medio": "ESPN Deportes",
-      "noticias": 14,
+      "noticias": 12,
       "estado": "Correcto"
     },
     {
@@ -287,14 +288,15 @@
       "estado": "Correcto"
     }
   ],
-  "incidencias_activas": [
-    {
-      "medio": "Bundesliga · Actualidad internacional",
-      "estado": "Sin noticias o RSS no disponible",
-      "detalle": ""
-    }
-  ],
+  "incidencias_activas": [],
   "historial_alertas": [
+    {
+      "fecha": "2027-01-01T11:51:55.007385+00:00",
+      "tipo": "recuperacion",
+      "medio": "Bundesliga · Actualidad internacional",
+      "estado": "Correcto",
+      "detalle": "La fuente vuelve a responder con noticias válidas."
+    },
     {
       "fecha": "2027-01-01T11:14:12.478391+00:00",
       "tipo": "incidencia",
@@ -462,28 +464,9 @@
       "medio": "Fabrizio Romano (YouTube)",
       "estado": "Error",
       "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
-    },
-    {
-      "fecha": "2026-12-29T05:04:39.619519+00:00",
-      "tipo": "incidencia",
-      "medio": "Jijantes / Gerard Romero (YouTube)",
-      "estado": "Error",
-      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
     }
   ],
   "enlaces_resueltos_google": {
-    "4585f3baa8cfd8ce": "https://as.com/baloncesto/nba/oklahoma-abusa-del-peor-equipo-f202612-n/",
-    "c126732114b88513": "https://www.mundodeportivo.com/baloncesto/euroliga/20261229/1004267834/musa-madrid-me-ofrecio-seguir-cinco-anos-no-estabamos-pagina.html",
-    "d4d7a7d2116e25d5": "https://m.dongqiudi.com/es/article/100113991",
-    "9d54b031f341fdd5": "https://m.dongqiudi.com/es/article/100113995",
-    "2dd284328f97e4a8": "https://m.dongqiudi.com/es/news/566052",
-    "62046a6b6c5a32eb": "https://www.tufutbolero.com/novedades/martin-terrier-con-un-club-de-la-ligue-1-interesado-en-enero-56ee62",
-    "368f0438e541c824": "https://m.dongqiudi.com/es/news/543864",
-    "60fb0bd19822f56b": "https://m.dongqiudi.com/es/article/100106340",
-    "ca25aff6bcf54385": "https://www.mundodeportivo.com/baloncesto/nba/20261231/1004268541/barca-crio-apunta-numero-1-draft-america-loca-2-18-vi-noche-unico.html",
-    "073933ca179fc02f": "https://www.espn.com/nba/odds/_/gameId/401910222",
-    "9e25cac20ccdfdd8": "https://as.com/baloncesto/nba/baba-brilla-a-pesar-del-descalabro-f202612-n/",
-    "0857ef247818eb48": "https://www.mundodeportivo.com/baloncesto/nba/20261230/1004268215/wembanyama-regresa-grande-spurs-suman-sexta-victoria-consecutiva.html",
     "495215241a50d50a": "https://www.mundodeportivo.com/baloncesto/euroliga/20261229/1004268171/93-105-valencia-basket-pone-fortin-buesa-despide-2026-top-4.html",
     "120ca69ff51eabee": "https://www.mundodeportivo.com/baloncesto/euroliga/20261229/1004268164/88-102-paliza-xavi-pascual-dubai-real-madrid.html",
     "92c6245b7d25ba1e": "https://m.dongqiudi.com/es/live/4682657",
@@ -671,7 +654,19 @@
     "cd690c5e8931e419": "https://palco23.mundodeportivo.com/media/cuatro-equipos-de-la-ligue-1-impugnan-el-acuerdo-con-bein-sports",
     "3707efd4c2ca19ec": "https://www.marca.com/futbol/premier-league/2026/12/28/mercado-fichajes-invierno-2027-premier-league.html",
     "a16567136bb339f3": "https://m.dongqiudi.com/es/article/100113119",
-    "d19a3da94e48629e": "https://m.dongqiudi.com/es/news/567714"
+    "d19a3da94e48629e": "https://m.dongqiudi.com/es/news/567714",
+    "1334eb86091109e6": "https://acb.com/es/liga/noticias/aleksander-sekulic-deja-de-ser-entrenador-del-barca-146820",
+    "a841c792f94ef87f": "https://www.mundodeportivo.com/baloncesto/acb/20270101/1004268857/oficial-barca-destituye-aleksander-sekulic.html",
+    "93c4fb529dd8d2c9": "https://www.eurohoops.net/es/euroleague-es/2058158/el-barca-anuncia-oficialmente-la-salida-de-aleksander-sekulic/",
+    "5240dad6d282bad7": "https://espndeportes.espn.com/basquetbol/nba/cronica/_/juegoId/401910232",
+    "dd8e3a701db94c0b": "https://www.espn.com/nba/story/_/id/50931878/sixers-tyrese-maxey-defends-response-devin-booker-foul",
+    "7a1a9625b08b5567": "https://espndeportes.espn.com/basquetbol/nba/ficha/_/juegoId/401910229",
+    "546b424228fe7ee3": "https://www.365scores.com/es/football/team/psg-480",
+    "5b4ad0796aa8b04a": "https://www.beinsports.com/es-us/football/ligue-1/articles/los-t%C3%A9cnicos-que-marcaron-el-rumbo-de-la-ligue-1-en-2026-2026-12-31",
+    "626ca893c68f7c52": "https://m.dongqiudi.com/es/news/569348",
+    "dcfb7cf5efbec654": "https://fcbayern.com/es/noticias/2027/01/citas-destacadas-finales-y-fechas-lo-que-espera-a-los-aficionados-del-fc-bayern-en-2027",
+    "d23bec4544a654f8": "https://www.allfootballapp.com/es/articles/6398507-fabrizio-romano-y-moretto-milan-retomara",
+    "c75e109ad3d3d61c": "https://m.dongqiudi.com/es/article/100114102"
   },
   "intentos_resolucion_google": {
     "bf67a4bcaaba59f6": "2026-12-20T00:02:17.917900+00:00",
@@ -690,14 +685,99 @@
   },
   "noticias": [
     {
+      "titulo": "España VS Marruecos: momento clave",
+      "medio": "AS",
+      "enlace": "https://as.com/futbol/internacional/espana-vs-marruecos-momento-clave-f202701-n/",
+      "fecha": "2027-01-01T11:43:02+00:00",
+      "competicion": "internacional",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://img.asmedia.epimg.net/resizer/v2/255ZJ2SGTFDF3DJSXC74ZLOLS4.jpg?auth=c0870036b023e015bba125cec996462a784754ae1e9d099fa77eb844b12bae8f",
+      "resumen_propio": "España y Marruecos se disputarán el Mundial 2030, cuya organización se decidirá en los próximos meses junto a la elección del nuevo presidente de la FIFA."
+    },
+    {
+      "titulo": "Así celebraron los deportistas la Nochevieja",
+      "medio": "AS",
+      "enlace": "https://as.com/futbol/fotorrelato/asi-celebraron-los-deportistas-la-nochevieja-f202701-f/",
+      "fecha": "2027-01-01T11:35:22+00:00",
+      "competicion": "general",
+      "deporte": "futbol",
+      "tipo_contenido": "galeria",
+      "imagen": "https://img.asmedia.epimg.net/resizer/v2/OY77MA45L5EKJH7X5HORAI6NGE.png?auth=e353fa7e1983a0504e8b47adf317b352b3f6baaebdb3134336374ed5ecd6839e"
+    },
+    {
+      "titulo": "Nico Williams no se entrena con sus compañeros a dos días de visitar al Racing",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/athletic-bilbao/20270101/1004268855/nico-williams-no-entrena-companeros-dos-dias-visitar-racing.html",
+      "fecha": "2027-01-01T11:28:43+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/21/6b299de2e6544.jpeg",
+      "resumen_propio": "El Athletic entrena en Lezama sin Nico Williams, que se mantiene en el interior para gestionar las cargas, mientras Yeray, Laporte y Gere siguen sin entrenar con el grupo."
+    },
+    {
+      "titulo": "El guiño de Dovbyk al Valencia: “Ciao 2026, Hola 2027″",
+      "medio": "AS",
+      "enlace": "https://as.com/futbol/el-guino-de-dovbyk-al-valencia-ciao-2026-hola-2027-f202701-n/",
+      "fecha": "2027-01-01T11:25:14+00:00",
+      "competicion": "general",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://img.asmedia.epimg.net/resizer/v2/L24DY4IFOFCPXNS72QYFZHQL6U.jpg?auth=9cecdd618c52eeeadaa9a9d6fad26071102ecf8679573002e889e9f2d8c33a8f"
+    },
+    {
       "titulo": "Mercado de fichajes, en directo: rumores, altas y bajas de LaLiga, Premier, Serie A...",
       "medio": "AS",
       "enlace": "https://as.com/futbol/internacional/mercado-de-fichajes-en-directo-rumores-altas-y-bajas-de-laliga-premier-serie-a-f202701-d/",
-      "fecha": "2027-01-01T11:06:07+00:00",
+      "fecha": "2027-01-01T11:22:28+00:00",
       "competicion": "laliga",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
       "imagen": "https://vdmedia.as.com/mcv/diarioas/multimedia/20261223/1252610_114819_still.0000001.jpg"
+    },
+    {
+      "titulo": "Movimiento sorpresa de Kroos en Alemania",
+      "medio": "AS",
+      "enlace": "https://as.com/futbol/movimiento-sorpresa-de-kroos-en-alemania-f202701-n/",
+      "fecha": "2027-01-01T11:20:48+00:00",
+      "competicion": "general",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://img.asmedia.epimg.net/resizer/v2/BL5DUZKLNJGRFIAXE64CZLSLKI.jpg?auth=08501405ead5becf2e80dc734cb232748cb978200fa296b44ce350b8416a09ae"
+    },
+    {
+      "titulo": "Año nuevo, vecinos de siempre: Primera y Segunda vuelven con diez derbis",
+      "medio": "Relevo",
+      "enlace": "https://www.relevo.com/futbol/ano-nuevo-vecinos-de-siempre-primera-y-segunda-vuelven-con-diez-derbis.html",
+      "fecha": "2027-01-01T11:14:22+00:00",
+      "competicion": "general",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.relevo.com/wp-content/uploads/2027/01/balon-laliga-derbis-primera-segunda-enero-2027.jpg",
+      "resumen_propio": "El fútbol regresa tras Navidad con diez derbis repartidos entre Primera y Segunda, que se disputarán del 2 al 3 de enero. El Espanyol y el Barcelona se enfrentarán el sábado a las 21:00 horas, coincidiendo con el cumpleaños 44 de Dani Jarque."
+    },
+    {
+      "titulo": "El Ceuta pretende cuatro refuerzos en el mercado invernal",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/ceuta/20270101/1004268850/ceuta-pretende-cuatro-refuerzos-mercado-invernal.html",
+      "fecha": "2027-01-01T11:14:14+00:00",
+      "competicion": "fichajes",
+      "deporte": "futbol",
+      "tipo_contenido": "mercado_fichajes",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2027/01/01/6b378a69a74d0.jpeg",
+      "resumen_propio": "El Ceuta, colista de la Liga Hypermotion con siete puntos, busca al menos cuatro refuerzos para intentar salvarse en la segunda vuelta, priorizando la defensa y la delantera. El club trabará en cesiones de jugadores como el defensa Aisar Ahmed y el delantero Efe Aghama para mejorar el presupuesto."
+    },
+    {
+      "titulo": "Hoeness, sobre Musiala: \"Estoy más preocupado por él de lo que la gente piensa\"",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/20270101/1004268847/hoeness-sobre-musiala-preocupado-gente-piensa.html",
+      "fecha": "2027-01-01T11:05:03+00:00",
+      "competicion": "general",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/17/6b23e7cfb5d48.jpeg",
+      "resumen_propio": "El presidente del Bayern, Uli Hoeness, ha aclarado que el club apoya a Jamal Musiala y que \"nadie fue atacado\", aunque reconoce que su preocupación es mayor de lo que se cree y que la situación es única."
     },
     {
       "titulo": "El propósito de Bellingham para 2027 que ha sorprendido a propios y extraños",
@@ -754,16 +834,6 @@
       "resumen_propio": "Los futbolistas con sueldos inferiores a 150.000 euros se quedarán con el 5 % del traspaso, mientras que quien abandone las instalaciones para forzar su salida podría perder hasta seis meses de salario."
     },
     {
-      "titulo": "Movimiento sorpresa de Kroos en Alemania",
-      "medio": "AS",
-      "enlace": "https://as.com/futbol/movimiento-sorpresa-de-kroos-en-alemania-f202701-n/",
-      "fecha": "2027-01-01T10:53:51+00:00",
-      "competicion": "general",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://img.asmedia.epimg.net/resizer/v2/47YLP654ZFJJDEGG5K6LFVBHMY.jpg?auth=d223d08ccff1af6905e0e3cae4d6949b0786c04fd72ff5592467048a0cce4f1f"
-    },
-    {
       "titulo": "Aday Mara cierra el año como titular y con victoria",
       "medio": "MARCA",
       "enlace": "https://www.marca.com/baloncesto/nba/2027/01/01/aday-mara-cierra-ano-titular-victoria.html",
@@ -773,16 +843,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2027/01/01/6b3782033d7f0.jpeg",
       "resumen_propio": "El pívot zaragozano Aday Mara cerró 2026 como titular con seis puntos y siete rebotes en la victoria del Oklahoma City Thunder ante Miami."
-    },
-    {
-      "titulo": "De Pelé a Puado: el negocio detrás de la fiebre documental",
-      "medio": "AS",
-      "enlace": "https://as.com/futbol/primera/de-pele-a-puado-el-negocio-detras-de-la-fiebre-documental-f202701-n/",
-      "fecha": "2027-01-01T10:38:43+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://img.asmedia.epimg.net/resizer/v2/Y3XXW3BDJVBPVEL364VUW4HNZM.png?auth=cfecf6e97f3244230bb94ebb328ce5b4c4ebfdc8c171d247f3da3bd23e04245e"
     },
     {
       "titulo": "Independiente cumplió 122 años: cinco proezas, ídolos, desafíos y todos sus títulos",
@@ -858,7 +918,8 @@
       "competicion": "laliga",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/01/04/695a4f3a444d0.jpeg"
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/01/04/695a4f3a444d0.jpeg",
+      "resumen_propio": "Dani Olmo inició su etapa en el Barça con un golazo al Espanyol en 2024 y este año ha disputado 53 partidos, siendo el segundo jugador con más minutos tras el portero Joan Garcia."
     },
     {
       "titulo": "🚨💣 NICO PAZ, BRUNO, OLISE, HAALAND, JULIÁN, NUSA, VINI JR, PRESTIANNI, ENDRICK, CHERKI: 2027 BOMBAS!",
@@ -889,7 +950,19 @@
       "competicion": "premier",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "imagen": "https://www.relevo.com/wp-content/uploads/2026/12/mavropanos-central-goleador-west-ham-wenger.jpg"
+      "imagen": "https://www.relevo.com/wp-content/uploads/2026/12/mavropanos-central-goleador-west-ham-wenger.jpg",
+      "resumen_propio": "El central del West Ham, Konstantinos Mavropanos, ha marcado ocho goles en la Championship, más que ningún otro defensa de la liga, y sus entrenadores rivales no saben cómo pararlo. Scott Parker, su técnico, destacó que trabajan mucho las jugadas a balón parado para aprovechar su altura."
+    },
+    {
+      "titulo": "El Real Madrid ficha a JJ Gabriel, un talento generacional, y cierra 2026 con dos lesionados",
+      "medio": "Relevo",
+      "enlace": "https://www.relevo.com/futbol/el-real-madrid-ficha-a-jj-gabriel-un-talento-generacional-y-cierra-2026-con-dos-lesionados.html",
+      "fecha": "2027-01-01T09:28:23+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.relevo.com/wp-content/uploads/2027/01/jj-gabriel-fichaje-real-madrid-manchester-united.jpg",
+      "resumen_propio": "El Real Madrid ficha al delantero JJ Gabriel, de 16 años y nacionalidad irlandesa, procedente del Manchester United, y cierra el año con las lesiones de Courtois y Endrick."
     },
     {
       "titulo": "La indiscreción de la pareja de Galbiati: confirma el acuerdo con el Barça",
@@ -991,6 +1064,17 @@
       "resumen_propio": "El Girona ha cerrado el fichaje de Adrián Marín, un lateral zurdo de 29 años que llega libre tras su paso por el Orlando City para reforzar el lateral izquierdo y ayudar al técnico Quique Álvarez en el ascenso."
     },
     {
+      "titulo": "Manu Lama, de sexto central a capitán imprescindible del Granada",
+      "medio": "Relevo",
+      "enlace": "https://www.relevo.com/futbol/liga-segunda/manu-lama-capitan-granada-renovacion.html",
+      "fecha": "2027-01-01T08:43:51+00:00",
+      "competicion": "general",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.relevo.com/wp-content/uploads/2026/12/manu-lama-lider-defensa-granada.jpg",
+      "resumen_propio": "El central madrileño, Manuel Lama, ha pasado de ser una promesa sin minutos a ser capitán del Granada y, tras su lesión, es libre de negociar con cualquier club desde el 1 de enero."
+    },
+    {
       "titulo": "Aday Mara saca su carácter y para a un MVP y al hombre de los 83 puntos: Antetokounmpo y Adebayo",
       "medio": "Mundo Deportivo",
       "enlace": "https://www.mundodeportivo.com/baloncesto/nba/20270101/1004268806/aday-mara-saca-caracter-mvp-hombre-83-puntos-antetokounmpo-adebayo.html",
@@ -1090,28 +1174,6 @@
       "resumen_propio": "Según Globo Esporte, el mercado de invierno de 2027 se abrirá el 1 de enero en Alemania, Francia, Países Bajos e Inglaterra, mientras que Italia lo hizo el 28 de diciembre. Las cinco grandes ligas cierran sus ventanas el 1 de febrero."
     },
     {
-      "titulo": "Rodrygo termina su calvario con una promesa",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/real-madrid/20270101/1004268709/rodrygo-termina-calvario-promesa.html",
-      "fecha": "2027-01-01T07:00:00+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/09/28/6abad9a52879e.jpeg",
-      "resumen_propio": "Rodrygo podría volver a la convocatoria ante el Getafe tras nueve meses de baja por rotura de ligamento cruzado, el mismo rival que le provocó la lesión. El brasileño, que prometió recuperar su mejor versión, podría aprovechar la baja de Endrick para su regreso."
-    },
-    {
-      "titulo": "Clara Serrajordi y un 2027 para dar el salto definitivo",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20270101/1004268349/clara-serrajordi-2027-dar-salto-definitivo.html",
-      "fecha": "2027-01-01T07:00:00+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/30/6b351f1f4e9bd.jpeg",
-      "resumen_propio": "La centrocampista del Barça, Clara Serrajordi, busca consolidarse como jugadora de élite mundial en 2027 tras su irrupción la temporada pasada, en la que fue titular en la final de la Champions y ganó la Nations League con España."
-    },
-    {
       "titulo": "Wie Bayern München die Champions League gewinnt",
       "medio": "OneFootball",
       "enlace": "https://onefootball.com/es/video/wie-bayern-muenchen-die-champions-league-gewinnt-44054275",
@@ -1175,6 +1237,17 @@
       "tipo_contenido": "noticia",
       "imagen": "https://img.allfootballapp.com/www1/M00/19/C5/rBAAN2s2-TCAUV3gAATafopQ_yA440.jpg",
       "resumen_propio": "El periodista Schira informa de que la Roma negocia con el Fenerbahçe el préstamo del lateral izquierdo Jayden Oosterwolde, quien ya ha aceptado un contrato hasta 2031."
+    },
+    {
+      "titulo": "Fabrizio Romano y Moretto: Milan retomará el fichaje de Endrick en junio",
+      "medio": "AllFootball",
+      "enlace": "https://www.allfootballapp.com/es/articles/6398507-fabrizio-romano-y-moretto-milan-retomara",
+      "fecha": "2027-01-01T02:34:28+00:00",
+      "competicion": "seriea",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://img.allfootballapp.com/www1/M00/19/C5/rBAAN2s25OmAOiIpAANyGFJZJCQ805.jpg",
+      "resumen_propio": "El Milan retomará el fichaje de Endrick en junio tras que el Real Madrid descartara su salida en enero por una lesión que le obligará a estar de baja hasta el sprint final de la temporada."
     },
     {
       "titulo": "Medios italianos: Internazionale encaja 12 goles en 5 partidos de la Serie A, Cristian Chivu necesita mejorar la defensa",
@@ -1297,6 +1370,15 @@
       "resumen_propio": "Boca y River se repartieron los títulos de Liga en 2026, mientras que la Selección Argentina fue subcampeona del mundo y Messi cerró su ciclo con 208 partidos. Además, Belgrano conquistó el Apertura y Lanús la Recopa."
     },
     {
+      "titulo": "Box Score Magic 135-110 Pacers (31 de Dic., 2026)",
+      "medio": "ESPN Deportes",
+      "enlace": "https://espndeportes.espn.com/basquetbol/nba/ficha/_/juegoId/401910229",
+      "fecha": "2026-12-31T20:28:25+00:00",
+      "competicion": "nba",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia"
+    },
+    {
       "titulo": "Paolo Galbiati será el nuevo entrenador del Barça",
       "medio": "Eurohoops",
       "enlace": "https://www.eurohoops.net/es/euroleague-es/2058069/paolo-galbiati-sera-el-nuevo-entrenador-del-barca/",
@@ -1374,39 +1456,6 @@
       "resumen_propio": "El Espanyol finaliza el 2026 como penúltimo clasificado, tras mejorar su rendimiento con Sarabia y Monchi, y espera lograr la salvación ante el Barça."
     },
     {
-      "titulo": "“Pasé 13 años con el mejor presidente de todos los tiempos”",
-      "medio": "AS",
-      "enlace": "https://as.com/futbol/internacional/pase-13-anos-con-el-mejor-presidente-de-todos-los-tiempos-f202612-n/",
-      "fecha": "2026-12-31T16:43:08+00:00",
-      "competicion": "internacional",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://img.asmedia.epimg.net/resizer/v2/M67RRPEJDNNYHN6VC2ULVFHGTQ.jpg?auth=d21d6f4f7255f971b9c3299e8fd6eb40b7396279ef9bc2e27edba7da6281d653",
-      "resumen_propio": "Luka Modric, en una entrevista con Sky Sport, asegura que Florentino Pérez es el mejor presidente de la historia y recuerda que pasó 13 años con él en el Real Madrid."
-    },
-    {
-      "titulo": "Rodri, ‘the Boss’",
-      "medio": "AS",
-      "enlace": "https://as.com/futbol/rodri-the-boss-f202612-n/",
-      "fecha": "2026-12-31T16:33:03+00:00",
-      "competicion": "general",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://img.asmedia.epimg.net/resizer/v2/LHH5D6XDBFPEPBRAY4GAYRP5MQ.jpg?auth=f46b0bf43b85293aa4d1949677b47e6ee73f29b1b5272fdac8e032cc0bdddbe3",
-      "resumen_propio": "Rodri, fichaje sorpresa del Barça, se ha convertido en uno de los líderes del vestuario en apenas cuatro meses según su propio entrenador, Hansi Flick."
-    },
-    {
-      "titulo": "Alexis García ficha hasta 2029",
-      "medio": "AS",
-      "enlace": "https://as.com/futbol/alexis-garcia-ficha-hasta-2029-f202612-n/",
-      "fecha": "2026-12-31T16:32:31+00:00",
-      "competicion": "general",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://img.asmedia.epimg.net/resizer/v2/3FEUDYTWGBE4DBPEIELGLIETLE.jpg?auth=7c577b7c9d3754b913bc657e3dc56b12e40f7ef30bdd062a9c3ed92edb08111f",
-      "resumen_propio": "El Eldense ha abonado la cláusula de rescisión del Sant Andreu y se ha hecho oficial el fichaje de Alexis García hasta junio de 2029, según han confirmado ambos clubes."
-    },
-    {
       "titulo": "El sanedrín que decide lo que dice tu equipo",
       "medio": "AS",
       "enlace": "https://as.com/futbol/primera/el-sanedrin-que-decide-lo-que-dice-tu-equipo-f202612-n/",
@@ -1440,17 +1489,6 @@
       "resumen_propio": "El pívot de La Masia, Joaquim Boumtje Boumtje, asombró en la NCAA con 28 puntos y 9 rebotes ante Georgia Tech, dejando anonadado a su entrenador, Jon Scheyer, que calificó su actuación de única."
     },
     {
-      "titulo": "El claro y conciso mensaje de Álvaro Arbeloa",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/premier-league/20261231/1004268727/claro-conciso-mensaje-alvaro-arbeloa.html",
-      "fecha": "2026-12-31T15:59:03+00:00",
-      "competicion": "premier",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/10/28/6ae277f2246d5.jpeg",
-      "resumen_propio": "El técnico del Fulham, Álvaro Arbeloa, se ha comprometido a seguir en el banquillo pese a la mala racha de su equipo, que lleva once partidos sin ganar."
-    },
-    {
       "titulo": "Sekulic está sentenciado en el Barça, que ya negocia con Galbiati",
       "medio": "MARCA",
       "enlace": "https://www.marca.com/baloncesto/acb/2026/12/31/sekulic-sentenciado-barca-negocia-galbiati.html",
@@ -1482,17 +1520,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://imagenes2.mundodeportivo.com/files/article_main_microformat/uploads/2026/12/31/6b3670f27a046.png",
       "resumen_propio": "El presidente del Girona, Marc Gasol, prioriza la sostenibilidad económica y el crecimiento continuo por encima de las clasificaciones deportivas, vinculando el futuro del club a la concesión del pabellón Fontajau."
-    },
-    {
-      "titulo": "El Real Madrid se fija en Johnny Davis como posible recambio de Nick Smith Jr.",
-      "medio": "MARCA",
-      "enlace": "https://www.marca.com/baloncesto/acb/2026/12/31/real-madrid-fija-johnny-davis-posible-recambio-nick-smith-jr.html",
-      "fecha": "2026-12-31T14:59:33+00:00",
-      "competicion": "acb",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/files/fp/uploads/2026/12/31/6b366d75c4d3b.r_d.843-195-0.jpeg",
-      "resumen_propio": "El Real Madrid sigue al escolta estadounidense Johnny Davis, de 24 años, del Korfez Basket turco, que firma 17 puntos y 5,8 rebotes, como posible recambio de Nick Smith Jr."
     },
     {
       "titulo": "Fabio Capello: Solo las lesiones pueden detener a Lazio, ojo con los equipos italianos en las copas, tienen sueños",
@@ -1671,39 +1698,6 @@
       "resumen_propio": "El once ideal de 2026 incluye a David Raya, Daniel Muñoz, Jan Paul van Hecke, Nico Schlotterbeck, Alejandro Grimaldo, Rodri, Nico Paz, Leo Messi, Harry Kane y Raphinha."
     },
     {
-      "titulo": "Doce uvas, nueve partidos de NBA y un cuñado: adivina qué sobra en Nochevieja",
-      "medio": "Relevo",
-      "enlace": "https://www.relevo.com/baloncesto/doce-uvas-nueve-partidos-de-nba-y-un-cunado-adivina-que-sobra-en-nochevieja.html",
-      "fecha": "2026-12-31T10:12:45+00:00",
-      "competicion": "nba",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.relevo.com/wp-content/uploads/2026/12/partidos-nba-nochevieja-31-diciembre-2026.jpg",
-      "resumen_propio": "La NBA ofrece nueve partidos en horario peninsular durante Nochevieja, desde las 19:00 horas hasta las 03:00, y se emiten en Prime Video y NBA League Pass."
-    },
-    {
-      "titulo": "Michael Forrest se corona como máximo triplista del 2026 en Liga Endesa",
-      "medio": "ACB",
-      "enlace": "https://acb.com/es/liga/noticias/michael-forrest-se-corona-como-maximo-triplista-del-2026-en-liga-endesa-146808",
-      "fecha": "2026-12-31T09:58:15+00:00",
-      "competicion": "acb",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "resumen_propio": "Michael Forrest se convierte en el máximo triplista de la Liga Endesa en 2026 tras superar a Álex Reyes en el último momento del encuentro entre UCAM Murcia y Joventut, finalizando la temporada con 98 aciertos.",
-      "imagen": "https://acbcom-assets-prod.s3.amazonaws.com/mediacenter/967467-149190_7kQQnNe.jpeg"
-    },
-    {
-      "titulo": "Arana y Sato ya son oficiales en un mercado de Segunda que mira a Manu Lama y Owen Emeka",
-      "medio": "Relevo",
-      "enlace": "https://www.relevo.com/futbol/arana-y-sato-ya-son-oficiales-en-un-mercado-de-segunda-que-mira-a-manu-lama-y-owen-emeka.html",
-      "fecha": "2026-12-31T09:54:09+00:00",
-      "competicion": "fichajes",
-      "deporte": "futbol",
-      "tipo_contenido": "mercado_fichajes",
-      "imagen": "https://www.relevo.com/wp-content/uploads/2026/12/owen-emeka-granada-arsenal-milan-bayer-leverkusen.jpg",
-      "resumen_propio": "El Real Oviedo ha oficializado a Juan Carlos Arana y el Eldense a Ryunosuke Sato, mientras el Mallorca negocia por Omar Ouhdadi y el Almería persigue a Nahuel Herrera."
-    },
-    {
       "titulo": "Los ‘mirlos blancos’ del mercado",
       "medio": "Diario AS",
       "enlace": "https://as.com/futbol/internacional/los-mirlos-blancos-del-mercado-f202612-n/",
@@ -1715,15 +1709,15 @@
       "resumen_propio": "Los grandes clubes europeos buscan con voracidad a jóvenes promesas como Lamine Yamal o Diomande para ficharlas a golpe de talonario."
     },
     {
-      "titulo": "Una nueva era para los Warriors, que ya esperan a Anthony Davis",
-      "medio": "MARCA",
-      "enlace": "https://www.marca.com/baloncesto/nba/2026/12/31/nueva-warriors-esperan-anthony-davis.html",
-      "fecha": "2026-12-31T09:16:39+00:00",
-      "competicion": "nba",
-      "deporte": "baloncesto",
+      "titulo": "Estos fueron los colombianos más valiosos al cierre de la temporada 2026: Luis Díaz sigue al frente de la lista",
+      "medio": "Infobae",
+      "enlace": "https://www.infobae.com/colombia/deportes/2026/12/31/estos-fueron-los-colombianos-mas-valiosos-al-cierre-de-la-temporada-2026-luis-diaz-sigue-al-frente-de-la-lista/",
+      "fecha": "2026-12-31T02:47:00+00:00",
+      "competicion": "bundesliga",
+      "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "resumen_propio": "Golden State venció tras el traspaso de Draymond Green, mientras que Anthony Davis, recién llegado, aún no ha sido aprobado por la NBA.",
-      "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/31/iFu1Q1hDYFLw7PO44.jpeg"
+      "resumen_propio": "Luis Díaz encabeza la lista de los colombianos más valiosos con 65 millones de euros, seguido de Luis Javier Suárez con 32 millones, según la actualización de Transfermarkt.",
+      "imagen": "https://www.infobae.com/resizer/v2/ODO43RZVUZCQTAGLEARHJ6CZMI.JPG?auth=1dcde63a0fe726df4887b58a02a549373255af10f70461096b41613ea0e9f286&smart=true&width=1024&height=512&quality=85"
     },
     {
       "titulo": "Deportivo Cali a un paso de fichar al reemplazante de Gallese: jugó en PSG y fue campeón de la Europa League",
@@ -1733,8 +1727,8 @@
       "competicion": "europa-league",
       "deporte": "futbol",
       "tipo_contenido": "noticia",
-      "resumen_propio": "Deportivo Cali negocia con el arquero español Sergio Rico para sustituir a Pedro Gallese, quien no continuará en el club. El portero, campeón de la Europa League con el Sevilla y de la Ligue 1 con el PSG, se acerca a firmar por la temporada 2027.",
-      "imagen": "https://depor.com/resizer/v2/7JG2OW5QEBGPTPYZARCWVMR33E.png?auth=9f1ab0242ce0f096779465bda8d424a3712ce955fa1261decb79356a2fccffe4&width=980&height=528&quality=75&smart=true"
+      "imagen": "https://depor.com/resizer/v2/7JG2OW5QEBGPTPYZARCWVMR33E.png?auth=9f1ab0242ce0f096779465bda8d424a3712ce955fa1261decb79356a2fccffe4&width=980&height=528&quality=75&smart=true",
+      "resumen_propio": "Deportivo Cali negocia con el arquero español Sergio Rico para sustituir a Pedro Gallese, quien no continuará en el club. El portero, campeón de la Europa League con el Sevilla y de la Ligue 1 con el PSG, se acerca a firmar por la temporada 2027."
     },
     {
       "titulo": "UEFA Europa League: FC Barcelona yatomboye Manchester United mu gushaka itike ya ⅛",
@@ -1766,8 +1760,8 @@
       "competicion": "euroliga",
       "deporte": "baloncesto",
       "tipo_contenido": "noticia",
-      "resumen_propio": "Valencia Basket es el único equipo español que gana en la segunda vuelta de la Euroliga, mientras que el Real Madrid cae al octavo puesto y el Barça al decimocuarto.",
-      "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/31/6b35905490c60.jpeg"
+      "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/31/6b35905490c60.jpeg",
+      "resumen_propio": "Valencia Basket es el único equipo español que gana en la segunda vuelta de la Euroliga, mientras que el Real Madrid cae al octavo puesto y el Barça al decimocuarto."
     },
     {
       "titulo": "La cruda realidad visita al Madrid de Pedro Martínez",
