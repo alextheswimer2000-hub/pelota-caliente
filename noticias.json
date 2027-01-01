@@ -1,58 +1,61 @@
 {
-  "ultima_actualizacion": "2027-01-01T22:58:39.522839+00:00",
+  "ultima_actualizacion": "2027-01-01T23:27:24.958977+00:00",
   "total_noticias": 100,
-  "total_con_resumen_propio": 92,
-  "pendientes_de_resumen": 8,
-  "pendientes_resumibles_auto": 3,
+  "total_con_resumen_propio": 90,
+  "pendientes_de_resumen": 10,
+  "pendientes_resumibles_auto": 4,
   "diagnostico_resumenes": {
-    "actualizado": "2027-01-01T22:58:52.549679+00:00",
+    "actualizado": "2027-01-01T23:28:02.478332+00:00",
     "total": 100,
-    "con_resumen_propio": 92,
-    "pendientes_total": 8,
-    "pendientes_resumibles": 3,
+    "con_resumen_propio": 90,
+    "pendientes_total": 10,
+    "pendientes_resumibles": 4,
     "no_resumibles_auto": {
+      "directo_en_vivo": 2,
       "pagina_de_datos": 1,
-      "directo_en_vivo": 1,
       "video_o_galeria": 1,
       "enlace_indirecto": 2
     },
-    "no_resumibles_total": 5,
-    "cobertura_sobre_resumibles_pct": 96.8,
+    "no_resumibles_total": 6,
+    "cobertura_sobre_resumibles_pct": 95.7,
     "ultima_ejecucion": {
-      "fecha": "2027-01-01T22:58:52.541729+00:00",
-      "revisados": 9,
-      "generados": 9,
-      "descartes": {},
-      "en_espera_omitidos": 3,
+      "fecha": "2027-01-01T23:28:02.468742+00:00",
+      "revisados": 10,
+      "generados": 4,
+      "descartes": {
+        "http_fuente": 2,
+        "copia_literal": 2
+      },
+      "en_espera_omitidos": 1,
       "segunda_pasada": {
-        "revisados": 0,
+        "revisados": 2,
         "generados": 0
       },
       "aplazados_segunda_pasada": 0,
       "reintentos_espera": {
-        "revisados": 0,
+        "revisados": 1,
         "generados": 0
       },
       "imagenes_nuevas": 3,
-      "imagenes_revisadas": 0
+      "imagenes_revisadas": 3
     },
     "baloncesto_por_competicion": {
       "nba": {
-        "total": 6,
+        "total": 7,
         "con_resumen_propio": 6,
-        "con_imagen": 6,
+        "con_imagen": 7,
         "enlace_indirecto": 0
       },
       "acb": {
-        "total": 8,
-        "con_resumen_propio": 8,
-        "con_imagen": 8,
+        "total": 7,
+        "con_resumen_propio": 7,
+        "con_imagen": 7,
         "enlace_indirecto": 0
       },
       "euroliga": {
-        "total": 6,
-        "con_resumen_propio": 6,
-        "con_imagen": 6,
+        "total": 5,
+        "con_resumen_propio": 5,
+        "con_imagen": 5,
         "enlace_indirecto": 0
       },
       "baloncesto": {
@@ -64,16 +67,16 @@
     }
   },
   "diagnostico_imagenes": {
-    "actualizado": "2027-01-01T22:58:52.549750+00:00",
+    "actualizado": "2027-01-01T23:28:02.478407+00:00",
     "total": 100,
     "con_imagen": 99,
     "sin_imagen": 1
   },
-  "duplicados_descartados": 10,
-  "directos_duplicados_descartados": 1,
+  "duplicados_descartados": 11,
+  "directos_duplicados_descartados": 2,
   "casi_identicas_descartadas": 25,
   "sin_fecha_descartadas": 0,
-  "caducadas_48h_descartadas": 469,
+  "caducadas_48h_descartadas": 462,
   "fuentes": [
     {
       "medio": "Marca",
@@ -92,7 +95,7 @@
     },
     {
       "medio": "Mundo Deportivo",
-      "noticias": 30,
+      "noticias": 29,
       "estado": "Correcto"
     },
     {
@@ -127,7 +130,7 @@
     },
     {
       "medio": "Europa League · Actualidad internacional",
-      "noticias": 11,
+      "noticias": 10,
       "estado": "Correcto"
     },
     {
@@ -162,7 +165,7 @@
     },
     {
       "medio": "MLS · Actualidad internacional",
-      "noticias": 28,
+      "noticias": 26,
       "estado": "Correcto"
     },
     {
@@ -182,7 +185,7 @@
     },
     {
       "medio": "ESPN Deportes · NBA",
-      "noticias": 13,
+      "noticias": 14,
       "estado": "Correcto"
     },
     {
@@ -222,7 +225,7 @@
     },
     {
       "medio": "Mundo Deportivo · ACB",
-      "noticias": 30,
+      "noticias": 29,
       "estado": "Correcto"
     },
     {
@@ -247,7 +250,7 @@
     },
     {
       "medio": "ESPN Deportes",
-      "noticias": 12,
+      "noticias": 13,
       "estado": "Correcto"
     },
     {
@@ -465,18 +468,6 @@
     }
   ],
   "enlaces_resueltos_google": {
-    "522b95113de90d93": "https://www.marca.com/baloncesto/nba/2027/01/01/wembayama-historia-knicks-caen-phoenix-doncic-brinda-2027-recital.html",
-    "fdc62350e33ea935": "https://www.mundodeportivo.com/baloncesto/acb/20261230/1004268520/83-78-ucam-murcia-24-puntos-ennis-forrest-vence-pelea-copero.html",
-    "5b38a46cb568a274": "https://www.marca.com/baloncesto/acb/2026/12/30/joventut-ganar-fuera-badalona-liga-endesa.html",
-    "98463be8da106ff7": "https://www.goal.com/es/noticias/ver-transmision-en-vivo-psg/bltede74bab42eeb93a",
-    "46ff56c4fcf112e1": "https://karlobag.eu/es/deportes/noticias/ararat-armenia-nk-celje-entradas-de-europa-league-ojiwq/",
-    "cd690c5e8931e419": "https://palco23.mundodeportivo.com/media/cuatro-equipos-de-la-ligue-1-impugnan-el-acuerdo-con-bein-sports",
-    "3707efd4c2ca19ec": "https://www.marca.com/futbol/premier-league/2026/12/28/mercado-fichajes-invierno-2027-premier-league.html",
-    "a16567136bb339f3": "https://m.dongqiudi.com/es/article/100113119",
-    "d19a3da94e48629e": "https://m.dongqiudi.com/es/news/567714",
-    "1334eb86091109e6": "https://acb.com/es/liga/noticias/aleksander-sekulic-deja-de-ser-entrenador-del-barca-146820",
-    "a841c792f94ef87f": "https://www.mundodeportivo.com/baloncesto/acb/20270101/1004268857/oficial-barca-destituye-aleksander-sekulic.html",
-    "93c4fb529dd8d2c9": "https://www.eurohoops.net/es/euroleague-es/2058158/el-barca-anuncia-oficialmente-la-salida-de-aleksander-sekulic/",
     "5240dad6d282bad7": "https://espndeportes.espn.com/basquetbol/nba/cronica/_/juegoId/401910232",
     "dd8e3a701db94c0b": "https://www.espn.com/nba/story/_/id/50931878/sixers-tyrese-maxey-defends-response-devin-booker-foul",
     "7a1a9625b08b5567": "https://espndeportes.espn.com/basquetbol/nba/ficha/_/juegoId/401910229",
@@ -664,7 +655,19 @@
     "850814ca1935754d": "https://depor.com/futbol-internacional/pedro-gallese-deportivo-cali-a-un-paso-de-fichar-a-sergio-rico-jugo-en-psg-y-fue-campeon-de-la-europa-league-noticia/",
     "8b1c1b34e3e48de3": "https://m.dongqiudi.com/es/news/573288",
     "7f5d61835145109a": "https://www.allfootballapp.com/es/articles/6397339-amorim-milan-anota-8-goles-en",
-    "3eb78574e77ed993": "https://www.allfootballapp.com/es/articles/6397324-comentarista-italiano-juventus-no-escuchara-ofertas"
+    "3eb78574e77ed993": "https://www.allfootballapp.com/es/articles/6397324-comentarista-italiano-juventus-no-escuchara-ofertas",
+    "5f3b28a1338f1d17": "https://www.marca.com/baloncesto/nba/pistons-magic/2027/01/02/02_0202_20270102_7410_7416-directo.html",
+    "1c7e28bc2e77d4c8": "https://www.mundodeportivo.com/baloncesto/acb/20270101/1004268745/real-madrid-atento-mercado-fija-johnny-davis-sono-barca.html",
+    "8333b4c3054cda9c": "https://www.marca.com/baloncesto/nba/2027/01/01/aday-mara-cierra-ano-titular-victoria.html",
+    "5348fdfaa1a854ff": "https://as.com/baloncesto/acb/galbiati-sera-el-nuevo-entrenador-del-barca-f202701-n/",
+    "7f8f0c8870e2c735": "https://www.mundodeportivo.com/baloncesto/nba/20261231/1004268548/celtics-encadenan-13-victorias-warriors-sobreviven-curry.html",
+    "1e6f190abd6070fa": "https://www.mundodeportivo.com/baloncesto/nba/20261231/1004268540/aday-ven-10-relajate-tienes-tiros-libres.html",
+    "1d79ef1f3e4314d0": "https://m.dongqiudi.com/es/team/50001426/2010-11",
+    "de6fea845847152a": "https://m.dongqiudi.com/es/news/569008",
+    "ce01f3b32bb2bbdc": "https://www.beinsports.com/es-us/football/ligue-1/articles-video/los-acontecimientos-que-marcaron-el-2026-de-la-ligue-1-de-francia-2026-12-31",
+    "c5bffc351ac3d447": "https://m.dongqiudi.com/es/article/100113642",
+    "49ca378c600772ef": "https://www.goal.com/es-mx/noticias/donde-ver-mexico-transmision-en-vivo-futbol-ligue-1/bltf59309c88f742802",
+    "04d1a5a54ae30f3a": "https://www.allfootballapp.com/es/articles/6399444-ventana-de-invierno-europea-de-2027"
   },
   "intentos_resolucion_google": {
     "bf67a4bcaaba59f6": "2026-12-20T00:02:17.917900+00:00",
@@ -683,6 +686,70 @@
     "a936ad2ba463d4ba": "2027-01-01T18:01:05.812561+00:00"
   },
   "noticias": [
+    {
+      "titulo": "Video: el primer blooper de 2027 ocurrió en la Championship",
+      "medio": "Olé",
+      "enlace": "https://www.ole.com.ar/futbol-internacional/inglaterra/video-blooper-2027-championship-norwich-lincoln-city_0_y8fUeaHqYa.html",
+      "fecha": "2027-01-01T23:08:24+00:00",
+      "competicion": "internacional",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.ole.com.ar/images/2027/01/01/ZBZXgXmJX_1200x630__1.jpg",
+      "resumen_propio": "El primer gol en contra de 2027 en la Championship se produjo en el encuentro entre Lincoln City y Norwich, cuando el balón resbaló del portero y rozó el pie del propio jugador Rob Street, quien marcó para su rival."
+    },
+    {
+      "titulo": "Arambarri, a un paso de dejar River: se reactivó lo del Osasuna",
+      "medio": "Olé",
+      "enlace": "https://www.ole.com.ar/river-plate/river-mauroarambarri-osasuna-mercadodepases-leonardoponzio_0_RQnh7d4g62.html",
+      "fecha": "2027-01-01T23:07:55+00:00",
+      "competicion": "argentina",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.ole.com.ar/images/2027/01/01/NrtNsUk6F_1200x630__1.jpg"
+    },
+    {
+      "titulo": "Detalles exclusivos: así será la vuelta de Boca al trabajo para buscar seguir ganando en el 2027",
+      "medio": "Olé",
+      "enlace": "https://www.ole.com.ar/boca-juniors/rodolfoarruabarrena-boca-bocapredio-pretemporada-franciscoalvarez-tiagopalacios-mateodelblanco-vasco-facundoherrera-mercadodepases_0_pen3bDEPMr.html",
+      "fecha": "2027-01-01T23:07:38+00:00",
+      "competicion": "argentina",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.ole.com.ar/images/2026/07/05/rszJN0OxC_1200x630__1.jpg",
+      "resumen_propio": "Rodolfo Arruabarrena inicia la pretemporada con el plantel completo en Boca Predio, buscando mejorar tras ganar tres títulos el pasado semestre. El entrenador prioriza la llegada de Francisco Álvarez, Mateo Del Blanco y Tiago Palacios."
+    },
+    {
+      "titulo": "El equipazo que sueña River para 2027 con la Libertadores como meta",
+      "medio": "Olé",
+      "enlace": "https://www.ole.com.ar/river-plate/river-alvaromontoro-botafogo-leoponzio-mateoretegui-libertadores-trofeodecampeones-nicolastagliafico-flamengo-alexarce-independienterivadavia-monumental_0_5NRUikB3W4.html",
+      "fecha": "2027-01-01T23:07:15+00:00",
+      "competicion": "internacional",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.ole.com.ar/images/2027/01/01/wq3RIan8s_1200x630__1.jpg",
+      "resumen_propio": "River Plate acelera el fichaje de Álvaro Montoro para 2027, mientras negocia con Independiente Rivadavia por el ariete Álex Arce y analiza la cesión de Mateo Retegui."
+    },
+    {
+      "titulo": "Pistons - Magic en directo | Última hora de NBA en vivo hoy",
+      "medio": "MARCA",
+      "enlace": "https://www.marca.com/baloncesto/nba/pistons-magic/2027/01/02/02_0202_20270102_7410_7416-directo.html",
+      "fecha": "2027-01-01T23:00:00+00:00",
+      "competicion": "nba",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "imagen": "https://objetos.estaticos-marca.com/assets/amp/AMP-DIRECTO-baloncesto-es.png"
+    },
+    {
+      "titulo": "Deseos de un fútbol argentino transparente",
+      "medio": "Olé",
+      "enlace": "https://www.ole.com.ar/opinion/opinion-francotirador-fin-ano-deseos-futbol-argentino-transparente_0_En9UDBcTH9.html",
+      "fecha": "2027-01-01T22:59:17+00:00",
+      "competicion": "argentina",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.ole.com.ar/images/2027/01/01/kxvCvbKas_1200x630__1.jpg",
+      "resumen_propio": "Los hinchas reclaman un fútbol argentino más transparente y libre de suspicacias, especialmente hacia el arbitraje. El autor pide recuperar la confianza en las instituciones, como la AFA y el Colegio de Árbitros, tras un 2026 marcado por polémicas."
+    },
     {
       "titulo": "Quique Álvarez: roscón de nata o carbón",
       "medio": "AS",
@@ -815,17 +882,6 @@
       "resumen_propio": "El brasileño, bicentenario del club, buscará marcar en Cornellà-El Prat para igualar a Evaristo y Neymar, aunque nunca ha anotado en este feudo."
     },
     {
-      "titulo": "La dura situación de San Lorenzo en su vuelta: sin refuerzos, inhibido y con muchas bajas",
-      "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/san-lorenzo/sanlorenzo-rubendarioinsua-pretemporada-marceloculotta-copasudamericana_0_SgBCOr2gNu.html",
-      "fecha": "2027-01-01T21:19:04+00:00",
-      "competicion": "argentina",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/09/10/u9m6YAmhq_1200x630__1.jpg",
-      "resumen_propio": "Rubén Darío Insua iniciará la pretemporada de San Lorenzo este sábado con un plantel desmantelado, tras un 2026 desastroso y sin refuerzos debido a inhibiciones y bajas masivas."
-    },
-    {
       "titulo": "Di Marzio: Parma está a punto de fichar a Joël Zwarts, el jugador pasará mañana el reconocimiento médico",
       "medio": "AllFootball",
       "enlace": "https://www.allfootballapp.com/es/articles/6401034-di-marzio-parma-esta-punto-de",
@@ -857,17 +913,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2027/01/01/6b3800044d259.jpeg",
       "resumen_propio": "El Atlético de Madrid entrenó con solo dos bajas, las de Baena y Hjulmand, para el partido del sábado en Vallecas. Sorloth y Lookman no están descartados para el Racing, mientras que Baena ya ha retomado los entrenamientos."
-    },
-    {
-      "titulo": "La tajante decisión de Arruabarrena con los jugadores que deben volver a Boca",
-      "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/boca-juniors/fuerte-decision-arruabarrena-jugadores-vuelven-prestamo_0_6BxeIlbFQI.html",
-      "fecha": "2027-01-01T21:03:39+00:00",
-      "competicion": "argentina",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/12/02/GuU6OPdv6_1200x630__1.jpg",
-      "resumen_propio": "El entrenador de Boca, Rodolfo Arruabarrena, ha decidido que los futbolistas que regresan de sus préstamos no entrenarán con el primer equipo hasta el 9 de enero, fecha en la que deberán buscar nuevo destino."
     },
     {
       "titulo": "Amorim: Milan anota 8 goles en los primeros 15 minutos y 11 goles entre los minutos 61 y 75, ambos récords",
@@ -914,28 +959,6 @@
       "resumen_propio": "El RCD Espanyol ha difundido un vídeo previo al derbi que recuerda la historia del encuentro y asegura que \"nuestras páginas están limpias\"."
     },
     {
-      "titulo": "El ídolo que regresó a Palmeiras antes de enfrentar a Boca en la Recopa Sudamericana",
-      "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/futbol-internacional/america/palmeiras-boca-veiga-regreso-recopa-sudamericana_0_6kqgds2oL0.html",
-      "fecha": "2027-01-01T20:48:54+00:00",
-      "competicion": "internacional",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/01/21/coZMn-DPX_1200x630__1.jpg",
-      "resumen_propio": "El máximo goleador de Palmeiras en el siglo XXI, Raphael Veiga, regresó al club para disputar la Recopa Sudamericana ante Boca, donde ya conquistó dos Libertadores."
-    },
-    {
-      "titulo": "Gasly reivindicó su 2026 en la Fórmula 1: “Cuando había un resultado grande, yo estaba ahí”",
-      "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/autos/pierre-gasly-reinvindica-2026-temporada-formula-1-resultado-grande-ahi_0_kvNNFJBIU3.html",
-      "fecha": "2027-01-01T20:47:14+00:00",
-      "competicion": "formula1",
-      "deporte": "formula1",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2026/11/29/N0XdYIx83_1200x630__1.jpg",
-      "resumen_propio": "Gasly asegura que su trabajo en Alpine consistió en aprovechar las oportunidades para conseguir resultados grandes, como su tercer puesto en Mónaco y su pole en Monza. El piloto francés, satisfecho con el crecimiento de la escudería, confiesa tener más hambre que nunca para el 2027."
-    },
-    {
       "titulo": "Mercado de fichajes, en directo: rumores, altas y bajas de LaLiga, Premier, Serie A...",
       "medio": "AS",
       "enlace": "https://as.com/futbol/internacional/mercado-de-fichajes-en-directo-rumores-altas-y-bajas-de-laliga-premier-serie-a-f202701-d/",
@@ -966,17 +989,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/31/6b36480b64908.jpeg",
       "resumen_propio": "Giovani Lo Celso ha intensificado su trabajo tras las lesiones de rodilla en el primer entrenamiento del Betis de este 1 de enero, que prepara el partido del lunes ante el Alavés."
-    },
-    {
-      "titulo": "Los partidos que puede jugar San Lorenzo en 2027: 31 si pierde siempre, 45 como máximo",
-      "medio": "Olé",
-      "enlace": "https://www.ole.com.ar/san-lorenzo/san-lorenzo-partidos-2027-fecha-dia-horario-rivales-competencias-agenda_0_q5xLRmdVkI.html",
-      "fecha": "2027-01-01T20:38:03+00:00",
-      "competicion": "argentina",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.ole.com.ar/images/2027/01/01/NF0T7fNxp_1200x630__1.jpg",
-      "resumen_propio": "San Lorenzo tiene asegurados 31 partidos en 2027, 15 de local y 16 de visitante, según el calendario publicado por Olé."
     },
     {
       "titulo": "El gesto de Cristiano al ser sustituido con su equipo perdiendo que aplauden las redes",
@@ -1164,6 +1176,39 @@
       "resumen_propio": "La ACB publica las designaciones arbitrales de la jornada 16 de la Liga Endesa, que se disputará el próximo fin de semana."
     },
     {
+      "titulo": "El Atlético estrena 2027 preparando la visita a Vallecas",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/atletico-madrid/20270101/1004268954/atletico-estrena-2027-preparando-visita-vallecas.html",
+      "fecha": "2027-01-01T18:51:41+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2027/01/01/6b37fff33f410.jpeg",
+      "resumen_propio": "El Atlético entrena en Majadahonda antes de visitar al Rayo en Vallecas para abrir LaLiga, con Diego Simeone sin Baena ni Hjulmand."
+    },
+    {
+      "titulo": "El Sanse, con varias bajas, visita en Ipurua a una de sus bestias negras para empezar 2027",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/real-sociedad/20270101/1004268647/sanse-bajas-visita-ipurua-bestias-negras-empezar-2027.html",
+      "fecha": "2027-01-01T18:38:31+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2026/07/29/6a6a4c7d6b061.r_d.841-510-0.jpeg",
+      "resumen_propio": "El Sanse visita el Ipurua sin Fraga, Lebarbier ni los convocados Díaz, Carrera y Aguirre, mientras que el Eibar se queda sin Adu Ares."
+    },
+    {
+      "titulo": "El elogio a Cubarsí de un defensa que estuvo cerca del Barça",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20270101/1004268948/tah-haciendo-cubarsi-excepcional.html",
+      "fecha": "2027-01-01T18:23:16+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/24/6b2cdca581eb1.jpeg",
+      "resumen_propio": "Jonathan Tah, que rechazó una oferta del Barça en 2024, elogió a Pau Cubarsí calificándolo de \"verdaderamente excepcional\" en una entrevista."
+    },
+    {
       "titulo": "Pochettino explica los planes del Manchester United en el mercado de fichajes",
       "medio": "Mundo Deportivo",
       "enlace": "https://www.mundodeportivo.com/futbol/premier-league/20270101/1004268944/pochettino-confirma-planes-manchester-united-mercado-fichajes.html",
@@ -1262,17 +1307,6 @@
       "resumen_propio": "El Mamelodi Sundowns ha comunicado la muerte del delantero brasileño Arthur Sales a los 24 años tras una intervención quirúrgica urgente por una lesión en la cabeza sufrida en un entrenamiento. El futbolista disputó su último partido en la final de la Copa Intercontinental frente al PSG."
     },
     {
-      "titulo": "En Turquía dan por hecho un nuevo fichaje para el Real Madrid",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/baloncesto/acb/20270101/1004268745/real-madrid-atento-mercado-fija-johnny-davis-sono-barca.html",
-      "fecha": "2027-01-01T16:21:34+00:00",
-      "competicion": "acb",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/image_1920_1080/files/fp/uploads/2023/10/31/6540b6d706691.r_d.2770-2046-9082.jpeg",
-      "resumen_propio": "El Real Madrid busca un sustituto para Nick Smith Jr. y tiene en el radar a Johnny Davis, escolta de 24 años del Korfez Basket que promedia 17 puntos."
-    },
-    {
       "titulo": "Gorosabel, Luis García, Guridi y Sevilla: un destino por escribir",
       "medio": "AS",
       "enlace": "https://as.com/futbol/gorosabel-luis-garcia-guridi-y-sevilla-un-destino-por-escribir-f202701-n/",
@@ -1337,17 +1371,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://acbcom-assets-prod.s3.amazonaws.com/mediacenter/951614-149201.jpeg",
       "resumen_propio": "La Jornada 16 de la Liga Endesa se disputa con bajas destacadas como las de Isaiah Mobley en Manresa o Facundo Campazzo en el Real Madrid, además de dudas por lesiones en equipos como el Barça o el Recoletas Salud San Pablo Burgos."
-    },
-    {
-      "titulo": "Xabi Alonso saca la cara por su pupilo tras sonrojar a toda la afición: \"La disculpa fue necesaria\"",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/premier-league/20270101/1004268895/xabi-alonso-saca-cara-pupilo-sonrojar-toda-aficion-disculpa-necesaria.html",
-      "fecha": "2027-01-01T14:48:53+00:00",
-      "competicion": "premier",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2026/12/01/6b0e94463ab98.r_d.1684-735-0.jpeg",
-      "resumen_propio": "El entrenador del Chelsea, Xabi Alonso, ha defendido a Wesley Fofana tras sus declaraciones polémicas, afirmando que la disculpa fue necesaria y que el defensa sigue siendo pieza clave para el equipo."
     },
     {
       "titulo": "Broncos-Patriots, la revancha de la final de la AFC en la penúltima semana de la NFL",
@@ -1610,6 +1633,17 @@
       "resumen_propio": "Wembanyama batió el récord histórico de los Spurs con 31 puntos, 13 rebotes y cuatro tapones, mientras que Doncic lideró a los Lakers con 36 puntos y 11 asistencias."
     },
     {
+      "titulo": "Ventana de invierno europea de 2027: la Serie A ya ha abierto, las cinco grandes ligas cierran el 1 de febrero",
+      "medio": "AllFootball",
+      "enlace": "https://www.allfootballapp.com/es/articles/6399444-ventana-de-invierno-europea-de-2027",
+      "fecha": "2027-01-01T07:12:04+00:00",
+      "competicion": "seriea",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "resumen_propio": "Según Globo Esporte, el mercado de invierno de 2027 se abrirá el 1 de enero en Alemania, Francia, Países Bajos e Inglaterra, mientras que Italia lo hizo el 28 de diciembre. Las cinco grandes ligas cierran sus ventanas el 1 de febrero.",
+      "imagen": "https://img.allfootballapp.com/www1/M00/19/C6/rBARMGs3NamANl51AAOwEb4ikhI057.jpg"
+    },
+    {
       "titulo": "Skira: Camara (Atalanta) cedido a la Sampdoria",
       "medio": "AllFootball",
       "enlace": "https://www.allfootballapp.com/es/articles/6398835-skira-camara-atalanta-cedido-la-sampdoria",
@@ -1654,28 +1688,6 @@
       "resumen_propio": "El periodista Peppe Di Stefano asegura que Amorim ha mostrado humildad y ha logrado empatía con los jugadores, quienes llegan a la base a las 8 de la mañana."
     },
     {
-      "titulo": "Medios italianos: Internazionale encaja 12 goles en 5 partidos de la Serie A, Cristian Chivu necesita mejorar la defensa",
-      "medio": "AllFootball",
-      "enlace": "https://www.allfootballapp.com/es/articles/6398070-medios-italianos-internazionale-encaja-12-goles",
-      "fecha": "2027-01-01T00:11:50+00:00",
-      "competicion": "seriea",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://img.allfootballapp.com/www1/M00/19/C5/rBARMGs2zmiAKJLzAAKYc34-Ers224.jpg",
-      "resumen_propio": "El Inter de Milán acumula 12 goles encajados en cinco partidos, situándose en la tercera peor defensa de la liga, según Inter News."
-    },
-    {
-      "titulo": "Medios italianos: Samuele Ricci, cedido por el Milan, nunca ha jugado un partido completo esta temporada en el Como",
-      "medio": "AllFootball",
-      "enlace": "https://www.allfootballapp.com/es/articles/6397729-medios-italianos-samuele-ricci-cedido-por",
-      "fecha": "2026-12-31T22:09:24+00:00",
-      "competicion": "seriea",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://img.allfootballapp.com/www1/M00/19/C5/rBAAN2s2v6WAXkNIAAG_jNV3Ygw716.jpg",
-      "resumen_propio": "Según Milan News, la cesión de Samuele Ricci al Como ha sido insatisfactoria; el centrocampista, cedido por el Milan, apenas ha jugado titularidades y nunca ha completado los 90 minutos esta temporada."
-    },
-    {
       "titulo": "Paolo Galbiati será el nuevo entrenador del Barça",
       "medio": "Eurohoops",
       "enlace": "https://www.eurohoops.net/es/euroleague-es/2058069/paolo-galbiati-sera-el-nuevo-entrenador-del-barca/",
@@ -1707,6 +1719,17 @@
       "tipo_contenido": "noticia",
       "imagen": "https://www.tufutbolero.com/cabeceras/v4/lo-que-cobraria-cada-club-de-ligue-1-por-derechos-tv-en-2026-54571d/es.jpg",
       "resumen_propio": "La Ligue 1 destinaría 184,1 millones de euros a sus clubes tras descontar gastos y ayudas, según una simulación de Sportune. El campeón podría recibir hasta 11,7 millones, mientras que el último clasificado percibiría 3,6 millones."
+    },
+    {
+      "titulo": "El Real Madrid sigue de cerca a Johnny Davis",
+      "medio": "Eurohoops",
+      "enlace": "https://www.eurohoops.net/es/euroleague-es/2058026/el-real-madrid-sigue-de-cerca-a-johnny-davis/",
+      "fecha": "2026-12-31T13:39:00+00:00",
+      "competicion": "euroliga",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "resumen_propio": "El Real Madrid sigue de cerca a Johnny Davis, escolta de 24 años del Korfez Basket turco, tras su paso por la NBA. El ex número 10 del Draft 2022 promedia 17 puntos y 5,8 rebotes en la BSL y es una opción para reforzar la rotación.",
+      "imagen": "https://images.eurohoops.net/2026/09/f3b5d443-johnny-davis-biotekno-korfez-basket-600x314.jpg"
     },
     {
       "titulo": "Los ‘mirlos blancos’ del mercado",
@@ -1751,28 +1774,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://spipimg.igihe.com/logo/fc_barcelona_na_manchester_united_zahuriye_mu_mikino_ya_nyuma_ya_europa_league.jpg",
       "resumen_propio": "Barcelona y Manchester United se enfrentan en los octavos de final de la Europa League tras quedar en el primer puesto de sus grupos, mientras que el resto de equipos que avanzaron son Arsenal, Betis, Fenerbahçe, Feyenoord, Real Sociedad y Union Saint-Gilloise."
-    },
-    {
-      "titulo": "101-75: Vergonzosa derrota del Barça en Estambul y el futuro de Sekulic, en el aire",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/baloncesto/euroliga/20261230/1004268446/cronica-anadolu-efes-barca.html",
-      "fecha": "2026-12-30T23:26:00+00:00",
-      "competicion": "euroliga",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/image_1920_1080/files/fp/uploads/2026/12/16/6b230fa80bb57.r_d.1484-931-6406.jpeg",
-      "resumen_propio": "El Barça sufrió una abultada derrota (101-75) ante el Anadolu Efes en Estambul, lo que suma su octava caída en los últimos nueve partidos de Euroliga. El técnico Aleksander Sekulic corre peligro de despido y el equipo mostró una imagen muy pobre."
-    },
-    {
-      "titulo": "Así queda la Euroliga tras las derrotas del Barça y el Real Madrid",
-      "medio": "MARCA",
-      "enlace": "https://www.marca.com/baloncesto/euroliga/2026/12/31/asi-queda-euroliga-derrotas-barca-real-madrid.html",
-      "fecha": "2026-12-30T23:16:00+00:00",
-      "competicion": "euroliga",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/31/6b35905490c60.jpeg",
-      "resumen_propio": "Valencia Basket es el único equipo español que gana en la segunda vuelta de la Euroliga, mientras que el Real Madrid cae al octavo puesto y el Barça al decimocuarto."
     }
   ]
 }
