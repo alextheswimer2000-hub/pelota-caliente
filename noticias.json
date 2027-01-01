@@ -1,41 +1,40 @@
 {
-  "ultima_actualizacion": "2027-01-01T03:35:25.996537+00:00",
+  "ultima_actualizacion": "2027-01-01T04:39:17.280060+00:00",
   "total_noticias": 100,
-  "total_con_resumen_propio": 93,
-  "pendientes_de_resumen": 7,
-  "pendientes_resumibles_auto": 3,
+  "total_con_resumen_propio": 96,
+  "pendientes_de_resumen": 4,
+  "pendientes_resumibles_auto": 2,
   "diagnostico_resumenes": {
-    "actualizado": "2027-01-01T03:35:37.317719+00:00",
+    "actualizado": "2027-01-01T04:39:26.346742+00:00",
     "total": 100,
-    "con_resumen_propio": 93,
-    "pendientes_total": 7,
-    "pendientes_resumibles": 3,
+    "con_resumen_propio": 96,
+    "pendientes_total": 4,
+    "pendientes_resumibles": 2,
     "no_resumibles_auto": {
-      "enlace_indirecto": 2,
       "video_o_galeria": 2
     },
-    "no_resumibles_total": 4,
-    "cobertura_sobre_resumibles_pct": 96.9,
+    "no_resumibles_total": 2,
+    "cobertura_sobre_resumibles_pct": 98.0,
     "ultima_ejecucion": {
-      "fecha": "2027-01-01T03:35:37.311049+00:00",
-      "revisados": 7,
+      "fecha": "2027-01-01T04:39:26.337644+00:00",
+      "revisados": 6,
       "generados": 3,
       "descartes": {
-        "sin_texto": 2,
+        "sin_texto": 1,
         "copia_literal": 1
       },
-      "en_espera_omitidos": 2,
+      "en_espera_omitidos": 1,
       "segunda_pasada": {
         "revisados": 1,
         "generados": 0
       },
       "aplazados_segunda_pasada": 0,
       "reintentos_espera": {
-        "revisados": 2,
+        "revisados": 1,
         "generados": 0
       },
-      "imagenes_nuevas": 4,
-      "imagenes_revisadas": 0
+      "imagenes_nuevas": 2,
+      "imagenes_revisadas": 1
     },
     "baloncesto_por_competicion": {
       "nba": {
@@ -65,16 +64,16 @@
     }
   },
   "diagnostico_imagenes": {
-    "actualizado": "2027-01-01T03:35:37.317794+00:00",
+    "actualizado": "2027-01-01T04:39:26.346862+00:00",
     "total": 100,
     "con_imagen": 100,
     "sin_imagen": 0
   },
-  "duplicados_descartados": 17,
-  "directos_duplicados_descartados": 2,
-  "casi_identicas_descartadas": 21,
+  "duplicados_descartados": 19,
+  "directos_duplicados_descartados": 1,
+  "casi_identicas_descartadas": 22,
   "sin_fecha_descartadas": 0,
-  "caducadas_48h_descartadas": 432,
+  "caducadas_48h_descartadas": 427,
   "fuentes": [
     {
       "medio": "Marca",
@@ -163,7 +162,7 @@
     },
     {
       "medio": "MLS · Actualidad internacional",
-      "noticias": 26,
+      "noticias": 25,
       "estado": "Correcto"
     },
     {
@@ -183,7 +182,7 @@
     },
     {
       "medio": "ESPN Deportes · NBA",
-      "noticias": 18,
+      "noticias": 19,
       "estado": "Correcto"
     },
     {
@@ -248,7 +247,7 @@
     },
     {
       "medio": "ESPN Deportes",
-      "noticias": 11,
+      "noticias": 12,
       "estado": "Correcto"
     },
     {
@@ -278,17 +277,44 @@
     },
     {
       "medio": "Fabrizio Romano (YouTube)",
-      "noticias": 2,
-      "estado": "Correcto"
+      "noticias": 0,
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
     },
     {
       "medio": "Jijantes / Gerard Romero (YouTube)",
-      "noticias": 15,
-      "estado": "Correcto"
+      "noticias": 0,
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
     }
   ],
-  "incidencias_activas": [],
+  "incidencias_activas": [
+    {
+      "medio": "Fabrizio Romano (YouTube)",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
+    },
+    {
+      "medio": "Jijantes / Gerard Romero (YouTube)",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
+    }
+  ],
   "historial_alertas": [
+    {
+      "fecha": "2027-01-01T04:39:16.210237+00:00",
+      "tipo": "incidencia",
+      "medio": "Fabrizio Romano (YouTube)",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
+    },
+    {
+      "fecha": "2027-01-01T04:39:16.210255+00:00",
+      "tipo": "incidencia",
+      "medio": "Jijantes / Gerard Romero (YouTube)",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
+    },
     {
       "fecha": "2026-12-31T08:42:35.207893+00:00",
       "tipo": "recuperacion",
@@ -449,35 +475,9 @@
       "medio": "Jijantes / Gerard Romero (YouTube)",
       "estado": "Error",
       "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
-    },
-    {
-      "fecha": "2026-12-28T04:12:30.433431+00:00",
-      "tipo": "recuperacion",
-      "medio": "Jijantes / Gerard Romero (YouTube)",
-      "estado": "Correcto",
-      "detalle": "La fuente vuelve a responder con noticias válidas."
-    },
-    {
-      "fecha": "2026-12-28T03:15:27.609427+00:00",
-      "tipo": "incidencia",
-      "medio": "Fabrizio Romano (YouTube)",
-      "estado": "Error",
-      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
     }
   ],
   "enlaces_resueltos_google": {
-    "078a842053b2737f": "https://acb.com/es/liga/noticias/nedovic-y-knox-acaban-con-la-resistencia-obradoirista-90-83-146813",
-    "686893b628671c56": "https://as.com/baloncesto/euroliga/sekulic-se-quema-en-el-bosforo-f202612-n/",
-    "fcd1cd45c7a0f5c4": "https://m.dongqiudi.com/es/champions-league",
-    "847b55f82d033085": "https://www.beinsports.com/es-us/football/ligue-1/articles/lille-recupera-a-uno-de-sus-hist%C3%B3ricos-capitanes-tras-anunciar-cambios-en-su-cuerpo-t%C3%A9cnico-2026-12-29",
-    "eecfa56105edf421": "https://www.tufutbolero.com/novedades/disney-insiste-en-la-ligue-1-y-el-om-pide-revisar-las-oferta-e8053e",
-    "bf7d81481f6de550": "https://onefootball.com/es/video/el-primer-balance-de-la-2627-de-la-ligue-1-en-datos-3O1tpJ5CWGecH2wnOYKwa9VhGWk",
-    "2478db55e38733f8": "https://www.ellitoral.com/deportes/astonvilla-emilianobuendia-unaiemery-europaleague-birmingham-riverplate-seleccionargentina-norwichcity-friburgo_0_y23h5cA4Bz.html",
-    "b9f0caf3af8c05a1": "https://m.dongqiudi.com/es/conference-league/final-day-live",
-    "9b81235288d27d39": "https://www.marca.com/baloncesto/nba/2026/12/31/resurreccion-alma-atormentada-nba-negocio-via-dm-delonte-west-video.html",
-    "5537ede2d83fbc50": "https://www.marca.com/baloncesto/nba/2026/12/31/resurreccion-alma-atormentada-nba-negocio-via-dm-delonte-west.html",
-    "183a74c1514c096c": "https://acb.com/es/liga/noticias/asi-fue-nuestro-2026-146817",
-    "5a37ef0dee8259c8": "https://acb.com/es/liga/noticias/george-conditt-duda-para-el-domingo-en-badalona-146819",
     "1f6f2aa062db0e86": "https://acb.com/es/liga/noticias/los-consejos-de-luisheel-para-la-jornada-16-146818",
     "4446d2ee10f767b9": "https://www.espn.com/nba/recap?gameId=401910222",
     "c04e099d473a45a2": "https://www.infobae.com/colombia/deportes/2026/12/29/jhon-jader-duran-podria-jugar-el-clasico-de-lisboa-el-tecnico-marco-silva-confirmo-el-alta-medica-del-colombiano/",
@@ -665,7 +665,19 @@
     "564ef3a82970ccaf": "https://www.beinsports.com/es-us/football/ligue-1/articles/esteban-lepaul-reina-entre-los-10-m%C3%A1ximos-goleadores-de-la-ligue-1-en-2026-2026-12-28",
     "8714bbef1530b3c2": "https://www.allfootballapp.com/es/articles/6398835-skira-camara-atalanta-cedido-la-sampdoria",
     "deae1d4ef01b961e": "https://www.allfootballapp.com/es/articles/6398870-periodista-italiano-amorim-se-ha-integrado",
-    "88704f15e46b3755": "https://www.allfootballapp.com/es/articles/6398640-periodista-italiano-amorim-es-humilde-en"
+    "88704f15e46b3755": "https://www.allfootballapp.com/es/articles/6398640-periodista-italiano-amorim-es-humilde-en",
+    "cc9e924b273f8859": "https://www.mundodeportivo.com/baloncesto/acb/20261231/1004268642/madrid-pedro-martinez-reune-fans-sigue-lejos-llenar-movistar-arena.html",
+    "0a4ac0fe2bb561cb": "https://as.com/baloncesto/nba/hasta-que-quiera-stephen-curry-f202612-n/",
+    "d8136f47764052ac": "https://www.mundodeportivo.com/baloncesto/acb/20261231/1004268643/dominicano-chris-duarte-baskonia-mejor-jugador-diciembre.html",
+    "8df35227fccd3865": "https://www.eurohoops.net/es/euroleague-es/2057820/el-futuro-de-sekulic-se-decidira-en-las-proximas-horas/",
+    "8c9c874937fc897d": "https://www.marca.com/baloncesto/acb/2026/12/30/paso-adelante-girona-copa-costa-colista.html",
+    "6458ba99318a7028": "https://as.com/baloncesto/acb/una-victoria-con-sabor-de-copa-f202612-n/",
+    "43c45716a3f96092": "https://m.dongqiudi.com/es/article/100114177",
+    "e787f4508948054f": "https://as.com/futbol/internacional/los-mirlos-blancos-del-mercado-f202612-n/",
+    "7e5b54b0efe343b0": "https://igihe.com/football/article/uefa-europa-league-fc-barcelona-yatomboye-manchester-united-mu-gushaka-itike-ya",
+    "781d1d5b1f4ceb31": "https://www.beinsports.com/es-us/football/ligue-1/articles-video/psg-vuelve-a-arrasar-en-los-globe-soccer-awards-bicampe%C3%B3n-como-mejor-club-2026-12-28",
+    "cbec07647526404a": "https://www.flashscore.es/noticias/futbol-laliga-situacion-equipos-europa-que-aspiran-2027/GnuKCJo3/",
+    "79d78bc6f5b6db62": "https://www.allfootballapp.com/es/articles/6398754-skira-la-roma-negocia-el-prestamo"
   },
   "intentos_resolucion_google": {
     "bf67a4bcaaba59f6": "2026-12-20T00:02:17.917900+00:00",
@@ -683,6 +695,28 @@
     "f0437862735b0e78": "2026-12-24T02:30:48.624546+00:00"
   },
   "noticias": [
+    {
+      "titulo": "La mentalidad competitiva que catapultó a Jordi Pesquer",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20270101/1004268606/partidas-ping-pong-tennis-labraron-competitivdad-jordi-pesquer.html",
+      "fecha": "2027-01-01T04:30:00+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/31/6b3621535af6a.jpeg",
+      "resumen_propio": "Jordi Pesquer forjó su mentalidad competitiva jugando al ping-pong y al tenis desde pequeño antes de llegar a La Masia, donde actualmente es una de las grandes promesas del Barça."
+    },
+    {
+      "titulo": "Lluís Pujol cerró su cuenta un 31 de diciembre",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/barca-goles/20270101/1004268700/lluis-pujol-cerro-cuenta-31-diciembre.html",
+      "fecha": "2027-01-01T04:00:00+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2020/11/21/60e7e5d4e7b1e.jpeg",
+      "resumen_propio": "Lluís Pujol cerró su cuenta como goleador del Barça el 31 de diciembre de 1972, marcando el primero de los tres goles que dieron la victoria al equipo en el Camp Nou ante el Granada."
+    },
     {
       "titulo": "Skira: Camara (Atalanta) cedido a la Sampdoria",
       "medio": "AllFootball",
@@ -728,6 +762,17 @@
       "resumen_propio": "El periodista Peppe Di Stefano asegura que Amorim ha mostrado humildad y ha logrado empatía con los jugadores, quienes llegan a la base a las 8 de la mañana."
     },
     {
+      "titulo": "Skira: La Roma negocia el préstamo de Jayden Oosterwolde con opción de compra",
+      "medio": "AllFootball",
+      "enlace": "https://www.allfootballapp.com/es/articles/6398754-skira-la-roma-negocia-el-prestamo",
+      "fecha": "2027-01-01T02:34:30+00:00",
+      "competicion": "seriea",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://img.allfootballapp.com/www1/M00/19/C5/rBAAN2s2-TCAUV3gAATafopQ_yA440.jpg",
+      "resumen_propio": "El periodista Schira informa de que la Roma negocia con el Fenerbahçe el préstamo del lateral izquierdo Jayden Oosterwolde, quien ya ha aceptado un contrato hasta 2031."
+    },
+    {
       "titulo": "Medios italianos: Internazionale encaja 12 goles en 5 partidos de la Serie A, Cristian Chivu necesita mejorar la defensa",
       "medio": "AllFootball",
       "enlace": "https://www.allfootballapp.com/es/articles/6398070-medios-italianos-internazionale-encaja-12-goles",
@@ -737,16 +782,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://img.allfootballapp.com/www1/M00/19/C5/rBARMGs2zmiAKJLzAAKYc34-Ers224.jpg",
       "resumen_propio": "El Inter de Milán acumula 12 goles encajados en cinco partidos, situándose en la tercera peor defensa de la liga, según Inter News."
-    },
-    {
-      "titulo": "🚨💣 2027 FREE AGENTS BOMBAS! CRISTIANO, MAN UTD 3 CASES, BASSEY, VAN DIJK, JOÃO FÉLIX, RAUM, MATETA..",
-      "medio": "Fabrizio Romano (YouTube)",
-      "enlace": "https://www.youtube.com/watch?v=r7O5lPMsSlc",
-      "fecha": "2026-12-31T23:00:27+00:00",
-      "competicion": "fichajes",
-      "deporte": "futbol",
-      "tipo_contenido": "mercado_fichajes",
-      "imagen": "https://i3.ytimg.com/vi/r7O5lPMsSlc/hqdefault.jpg"
     },
     {
       "titulo": "Relevo traumático: el Barça sigue estudiando la destitución de Sekulic",
@@ -923,16 +958,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://img.asmedia.epimg.net/resizer/v2/ZO3BSX6ASZCGXCXDB64OZTAPFA.jpg?auth=2882d84bbfca0dfe349b19e52c174911b1a41ca358ded741da1cc8c286e8d88a",
       "resumen_propio": "El seleccionador De la Fuente, galardonado con el Premio AS del Deporte, advierte que \"lo mejor está por llegar\" tras un año histórico."
-    },
-    {
-      "titulo": "CHARLAMOS CON MARC MÁRQUEZ, EL CAMPEÓN DE MOTO GP",
-      "medio": "Jijantes / Gerard Romero (YouTube)",
-      "enlace": "https://www.youtube.com/watch?v=G5BUP-g43aY",
-      "fecha": "2026-12-31T19:16:26+00:00",
-      "competicion": "motor",
-      "deporte": "motor",
-      "tipo_contenido": "video",
-      "imagen": "https://i4.ytimg.com/vi/G5BUP-g43aY/hqdefault.jpg"
     },
     {
       "titulo": "El Sevilla recupera a una de las revelaciones de LaLiga",
@@ -1338,28 +1363,6 @@
       "resumen_propio": "Spencer Dinwiddie recordó en un podcast su conflicto con Kyle Kuzma en Washington, acusándolo de intentar venderse para conseguir un contrato lucrativo. El exjugador del Bayern añadió que Kuzma solo juega para ganar dinero, tras ganar 100 millones de dólares."
     },
     {
-      "titulo": "Los otros derbis de los debutantes culés",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261231/1004268698/otros-derbis-debutantes-cules.html",
-      "fecha": "2026-12-31T14:14:01+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/31/6b3661b2aedf9.jpeg",
-      "resumen_propio": "Gabriel Jesus, Rodri y Anthony Gordon disputarán su primer Espanyol-Barça tras su llegada desde la Premier League. El brasileño acumula experiencia en derbis londinenses, mientras que Gordon llega con cuentas pendientes tras no ganar ningún derbi de Merseyside en su etapa en el Everton."
-    },
-    {
-      "titulo": "El Real Madrid celebra su tradicional entrenamiento navideño, marcado por las malas noticias",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/real-madrid/20261231/1004268697/real-madrid-celebra-tradicional-entrenamiento-navideno-marcado-malas-noticias.html",
-      "fecha": "2026-12-31T14:12:34+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/31/6b36622c35952.jpeg",
-      "resumen_propio": "El Real Madrid celebró un entrenamiento navideño con más de 4.000 aficionados, aunque la sesión se vio marcada por la baja del portero belga, que estará tres semanas fuera."
-    },
-    {
       "titulo": "El fútbol español en los Mundiales antes de 2010: la eterna decepción",
       "medio": "Relevo",
       "enlace": "https://www.relevo.com/futbol/mundial-masculino/espana-mundiales-antes-2010-decepcion.html",
@@ -1391,16 +1394,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://img.asmedia.epimg.net/resizer/v2/H4XIJMZFIBCGVE2XKBEGZJHRF4.jpg?auth=97526f799169d2fa9f90ffdb9fcc972219021c7bc9e2a9c325c3f768768c54bc",
       "resumen_propio": "Mbappé ha sido nombrado mejor jugador del año por los lectores de AS, superando ampliamente a Raphinha en la encuesta. El delantero del Real Madrid se consolida como el rey indiscutible del fútbol español."
-    },
-    {
-      "titulo": "Resultados de Chelsea vs Arsenal, historial de enfrentamientos (H2H) | Fútbol",
-      "medio": "Flashscore.es",
-      "enlace": "https://www.flashscore.es/partido/futbol/arsenal-hA1Zm19f/chelsea-4fGZN2oK/",
-      "fecha": "2026-12-31T13:50:20+00:00",
-      "competicion": "europa-league",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://static.flashscore.com/res/image/data/GMmvDEdM-YTvereum-vcRg8e0j.png"
     },
     {
       "titulo": "Beñat San José: “El Atlético es un equipo muy versátil”",
@@ -1623,6 +1616,17 @@
       "resumen_propio": "Michael Forrest se convierte en el máximo triplista de la Liga Endesa en 2026 tras superar a Álex Reyes en el último momento del encuentro entre UCAM Murcia y Joventut, finalizando la temporada con 98 aciertos."
     },
     {
+      "titulo": "Arana y Sato ya son oficiales en un mercado de Segunda que mira a Manu Lama y Owen Emeka",
+      "medio": "Relevo",
+      "enlace": "https://www.relevo.com/futbol/arana-y-sato-ya-son-oficiales-en-un-mercado-de-segunda-que-mira-a-manu-lama-y-owen-emeka.html",
+      "fecha": "2026-12-31T09:54:09+00:00",
+      "competicion": "fichajes",
+      "deporte": "futbol",
+      "tipo_contenido": "mercado_fichajes",
+      "imagen": "https://www.relevo.com/wp-content/uploads/2026/12/owen-emeka-granada-arsenal-milan-bayer-leverkusen.jpg",
+      "resumen_propio": "El Real Oviedo ha oficializado a Juan Carlos Arana y el Eldense a Ryunosuke Sato, mientras el Mallorca negocia por Omar Ouhdadi y el Almería persigue a Nahuel Herrera."
+    },
+    {
       "titulo": "Top 10 de jóvenes tenistas a tener en cuenta en 2027: las promesas del circuito WTA",
       "medio": "Relevo",
       "enlace": "https://www.relevo.com/tenis/wta/promesas-tenis-femenino-2027.html",
@@ -1698,6 +1702,17 @@
       "tipo_contenido": "noticia",
       "imagen": "https://www.tudn.com/api/image/og/us/futbol/armando-leon-interesa-en-la-bundesliga-tras-su-racha-de-goles-en-croacia",
       "resumen_propio": "El delantero mexicano Armando León, con ocho goles en 17 partidos, ha despertado el interés de equipos de Alemania, Portugal y Chequia. El Freiburg, segundo en la tabla croata, es uno de los clubes de la Bundesliga que le sigue la pista."
+    },
+    {
+      "titulo": "Deportivo Cali a un paso de fichar al reemplazante de Gallese: jugó en PSG y fue campeón de la Europa League",
+      "medio": "Depor",
+      "enlace": "https://depor.com/futbol-internacional/pedro-gallese-deportivo-cali-a-un-paso-de-fichar-a-sergio-rico-jugo-en-psg-y-fue-campeon-de-la-europa-league-noticia/",
+      "fecha": "2026-12-31T01:24:29+00:00",
+      "competicion": "europa-league",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "resumen_propio": "Deportivo Cali negocia con el arquero español Sergio Rico para sustituir a Pedro Gallese, quien no continuará en el club. El portero, campeón de la Europa League con el Sevilla y de la Ligue 1 con el PSG, se acerca a firmar por la temporada 2027.",
+      "imagen": "https://depor.com/resizer/v2/7JG2OW5QEBGPTPYZARCWVMR33E.png?auth=9f1ab0242ce0f096779465bda8d424a3712ce955fa1261decb79356a2fccffe4&width=980&height=528&quality=75&smart=true"
     },
     {
       "titulo": "UEFA Europa League: FC Barcelona yatomboye Manchester United mu gushaka itike ya ⅛",
