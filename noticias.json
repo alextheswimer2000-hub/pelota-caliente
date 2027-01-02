@@ -1,45 +1,48 @@
 {
-  "ultima_actualizacion": "2027-01-02T05:24:30.421812+00:00",
+  "ultima_actualizacion": "2027-01-02T06:04:20.201463+00:00",
   "total_noticias": 100,
-  "total_con_resumen_propio": 95,
-  "pendientes_de_resumen": 5,
-  "pendientes_resumibles_auto": 3,
+  "total_con_resumen_propio": 91,
+  "pendientes_de_resumen": 9,
+  "pendientes_resumibles_auto": 7,
   "diagnostico_resumenes": {
-    "actualizado": "2027-01-02T05:24:40.539824+00:00",
+    "actualizado": "2027-01-02T06:05:10.661485+00:00",
     "total": 100,
-    "con_resumen_propio": 95,
-    "pendientes_total": 5,
-    "pendientes_resumibles": 3,
+    "con_resumen_propio": 91,
+    "pendientes_total": 9,
+    "pendientes_resumibles": 7,
     "no_resumibles_auto": {
-      "video_o_galeria": 2
+      "video_o_galeria": 1,
+      "enlace_indirecto": 1
     },
     "no_resumibles_total": 2,
-    "cobertura_sobre_resumibles_pct": 96.9,
+    "cobertura_sobre_resumibles_pct": 92.9,
     "ultima_ejecucion": {
-      "fecha": "2027-01-02T05:24:40.530411+00:00",
-      "revisados": 4,
-      "generados": 0,
+      "fecha": "2027-01-02T06:05:10.651645+00:00",
+      "revisados": 18,
+      "generados": 10,
       "descartes": {
-        "copia_literal": 2
+        "sin_texto": 1,
+        "http_fuente": 1,
+        "copia_literal": 1
       },
-      "en_espera_omitidos": 3,
+      "en_espera_omitidos": 2,
       "segunda_pasada": {
-        "revisados": 2,
-        "generados": 0
+        "revisados": 3,
+        "generados": 2
       },
-      "aplazados_segunda_pasada": 0,
+      "aplazados_segunda_pasada": 2,
       "reintentos_espera": {
-        "revisados": 2,
+        "revisados": 0,
         "generados": 0
       },
-      "imagenes_nuevas": 0,
-      "imagenes_revisadas": 0
+      "imagenes_nuevas": 3,
+      "imagenes_revisadas": 1
     },
     "baloncesto_por_competicion": {
       "nba": {
-        "total": 7,
+        "total": 8,
         "con_resumen_propio": 6,
-        "con_imagen": 6,
+        "con_imagen": 7,
         "enlace_indirecto": 0
       },
       "acb": {
@@ -49,9 +52,9 @@
         "enlace_indirecto": 0
       },
       "euroliga": {
-        "total": 4,
-        "con_resumen_propio": 4,
-        "con_imagen": 4,
+        "total": 3,
+        "con_resumen_propio": 3,
+        "con_imagen": 3,
         "enlace_indirecto": 0
       },
       "baloncesto": {
@@ -63,16 +66,16 @@
     }
   },
   "diagnostico_imagenes": {
-    "actualizado": "2027-01-02T05:24:40.539884+00:00",
+    "actualizado": "2027-01-02T06:05:10.661567+00:00",
     "total": 100,
     "con_imagen": 98,
     "sin_imagen": 2
   },
-  "duplicados_descartados": 11,
+  "duplicados_descartados": 12,
   "directos_duplicados_descartados": 0,
-  "casi_identicas_descartadas": 25,
+  "casi_identicas_descartadas": 22,
   "sin_fecha_descartadas": 0,
-  "caducadas_48h_descartadas": 451,
+  "caducadas_48h_descartadas": 465,
   "fuentes": [
     {
       "medio": "Marca",
@@ -91,7 +94,7 @@
     },
     {
       "medio": "Mundo Deportivo",
-      "noticias": 28,
+      "noticias": 27,
       "estado": "Correcto"
     },
     {
@@ -126,7 +129,7 @@
     },
     {
       "medio": "Europa League · Actualidad internacional",
-      "noticias": 10,
+      "noticias": 9,
       "estado": "Correcto"
     },
     {
@@ -146,7 +149,7 @@
     },
     {
       "medio": "Bundesliga · Actualidad internacional",
-      "noticias": 24,
+      "noticias": 23,
       "estado": "Correcto"
     },
     {
@@ -161,7 +164,7 @@
     },
     {
       "medio": "MLS · Actualidad internacional",
-      "noticias": 25,
+      "noticias": 26,
       "estado": "Correcto"
     },
     {
@@ -176,7 +179,7 @@
     },
     {
       "medio": "ESPN · Fútbol",
-      "noticias": 14,
+      "noticias": 13,
       "estado": "Correcto"
     },
     {
@@ -201,7 +204,7 @@
     },
     {
       "medio": "ESPN · NBA",
-      "noticias": 4,
+      "noticias": 3,
       "estado": "Correcto"
     },
     {
@@ -282,9 +285,8 @@
     },
     {
       "medio": "Jijantes / Gerard Romero (YouTube)",
-      "noticias": 0,
-      "estado": "Error",
-      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
+      "noticias": 15,
+      "estado": "Correcto"
     }
   ],
   "incidencias_activas": [
@@ -292,14 +294,16 @@
       "medio": "Fabrizio Romano (YouTube)",
       "estado": "Error",
       "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
-    },
-    {
-      "medio": "Jijantes / Gerard Romero (YouTube)",
-      "estado": "Error",
-      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
     }
   ],
   "historial_alertas": [
+    {
+      "fecha": "2027-01-02T06:04:19.115200+00:00",
+      "tipo": "recuperacion",
+      "medio": "Jijantes / Gerard Romero (YouTube)",
+      "estado": "Correcto",
+      "detalle": "La fuente vuelve a responder con noticias válidas."
+    },
     {
       "fecha": "2027-01-02T05:24:29.734956+00:00",
       "tipo": "incidencia",
@@ -467,28 +471,9 @@
       "medio": "Jijantes / Gerard Romero (YouTube)",
       "estado": "Correcto",
       "detalle": "La fuente vuelve a responder con noticias válidas."
-    },
-    {
-      "fecha": "2026-12-30T03:33:32.418222+00:00",
-      "tipo": "incidencia",
-      "medio": "Fabrizio Romano (YouTube)",
-      "estado": "Error",
-      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
     }
   ],
   "enlaces_resueltos_google": {
-    "1b5d2b5931b4f92b": "https://as.com/baloncesto/nba/el-entorno-de-lebron-sobre-el-final-en-los-lakers-no-volvia-ni-por-todo-el-dinero-f202612-n/",
-    "16b856824cc8da2d": "https://www.espn.com/nba/story/_/id/50927537/celtics-cap-perfect-december-victory-bulls",
-    "c3533a71a9f269a3": "https://espndeportes.espn.com/basquetbol/nba/cronica/_/juegoId/401910225",
-    "fd5a4f27f6c6b75d": "https://www.beinsports.com/es-us/football/ligue-1/articles/c%C3%B3mo-y-d%C3%B3nde-ver-as-monaco-vs-nice-en-vivo-por-bein-sports-2027-01-01",
-    "8791d67e2d496d23": "https://m.dongqiudi.com/es/article/100111405",
-    "1c2b08f3052e5024": "https://m.dongqiudi.com/es/qa/champions-league",
-    "f77f90bc4cbedb32": "https://www.allfootballapp.com/es/articles/6402156-amorim-en-2027-necesitamos-ganar-un",
-    "af0258d81e3a89f7": "https://www.allfootballapp.com/es/articles/6398567-nkunku-ya-ha-marcado-9-goles",
-    "cc9e924b273f8859": "https://www.mundodeportivo.com/baloncesto/acb/20261231/1004268642/madrid-pedro-martinez-reune-fans-sigue-lejos-llenar-movistar-arena.html",
-    "0a4ac0fe2bb561cb": "https://as.com/baloncesto/nba/hasta-que-quiera-stephen-curry-f202612-n/",
-    "d8136f47764052ac": "https://www.mundodeportivo.com/baloncesto/acb/20261231/1004268643/dominicano-chris-duarte-baskonia-mejor-jugador-diciembre.html",
-    "a8469adf79d9c881": "https://www.mundodeportivo.com/baloncesto/euroliga/20261230/1004268446/cronica-anadolu-efes-barca.html",
     "0c7c8f22c9ce109d": "https://www.mundodeportivo.com/baloncesto/acb/20261230/1004268498/93-82-girona-da-nuevo-paso-copa-rey-costa-andorra.html",
     "526cab7944744035": "https://www.mundodeportivo.com/baloncesto/euroliga/20261230/1004268488/1x1-barca-anadolu-efes.html",
     "a3a165b9107db1e6": "https://m.dongqiudi.com/es/top-scorers/16786",
@@ -676,7 +661,19 @@
     "787039423598d456": "https://www.allfootballapp.com/es/articles/6398070-medios-italianos-internazionale-encaja-12-goles",
     "1d66e7d4caa6c50e": "https://www.allfootballapp.com/es/articles/6397729-medios-italianos-samuele-ricci-cedido-por",
     "6bc766c1b261e5b1": "https://m.dongqiudi.com/es/article/100113973",
-    "3b6afa05778895cc": "https://m.dongqiudi.com/es/news/565277"
+    "3b6afa05778895cc": "https://m.dongqiudi.com/es/news/565277",
+    "9fc067f5390ade51": "https://www.mundodeportivo.com/baloncesto/nba/20270102/1004269035/paolo-galbiati-aprendiz-mejores-entrenadores-historia-nba-barca.html",
+    "4e6c83985b607632": "https://as.com/baloncesto/nba/el-viejo-rey-vuelve-a-hacer-historia-f202701-n/",
+    "8a4874cdadf023af": "https://espndeportes.espn.com/basquetbol/nba/duelo/_/juegoId/401910239",
+    "e3de0ffaec88da28": "https://as.com/baloncesto/acb/el-madrid-ronda-a-johnny-davis-f202701-n/",
+    "a374c11ddf2c0ffc": "https://www.espn.com/nba/recap?gameId=401910226",
+    "d8d2baa8fc143741": "https://www.mundodeportivo.com/baloncesto/acb/20261231/1004268635/seis-ultimos-siete-entrenadores-barca-no-acabaron-contrato.html",
+    "b034cc4f5bac9049": "https://m.dongqiudi.com/es/news/571368",
+    "f68be09c66136c3b": "https://m.dongqiudi.com/es/news/571345",
+    "a936ad2ba463d4ba": "https://m.dongqiudi.com/es/news/561026",
+    "151d5cef21428fc1": "https://www.beinsports.com/es-us/football/ligue-1/articles/lille-recupera-a-uno-de-sus-hist%C3%B3ricos-capitanes-tras-anunciar-cambios-en-su-cuerpo-t%C3%A9cnico-2026-12-29?platform=mobile_ios&videopage=true",
+    "91b7fee93a3b1cdb": "https://m.dongqiudi.com/es/news/570389",
+    "1714f5301faa0c9e": "https://m.dongqiudi.com/es/article/100114460"
   },
   "intentos_resolucion_google": {
     "bf67a4bcaaba59f6": "2026-12-20T00:02:17.917900+00:00",
@@ -695,6 +692,135 @@
     "a936ad2ba463d4ba": "2027-01-01T18:01:05.812561+00:00"
   },
   "noticias": [
+    {
+      "titulo": "Rayo y Atlético abren LaLiga en 2027",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/atletico-madrid/20270102/1004268984/rayo-atletico-abren-laliga-2027.html",
+      "fecha": "2027-01-02T06:00:00+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/06/6b15dd56b1bff.jpeg",
+      "resumen_propio": "El Atlético de Madrid y el Rayo inauguran LaLiga 2027 en Vallecas con Julián Alvarez de vuelta, mientras que el conjunto colchonero debe seguir vigente para afrontar la Champions."
+    },
+    {
+      "titulo": "Un derbi valenciano de máxima necesidad",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/laliga/20270102/1004268977/derbi-valenciano-maxima-necesidad.html",
+      "fecha": "2027-01-02T06:00:00+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/11/27/6b09fff62a7c0.jpeg",
+      "resumen_propio": "El Valencia y el Levante se enfrentan en el Ciutat de València en un duelo directo por la permanencia, donde los valencianistas lideran la tabla con cuatro puntos de ventaja sobre sus vecinos, que se encuentran en zona de descenso y llevan ocho jornadas sin ganar."
+    },
+    {
+      "titulo": "El probable once del Espanyol ante el Barça: 6 canteranos y la duda del anti-Lamine",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/rcd-espanyol/20270102/1004268975/probable-once-espanyol-barca-6-canteranos-duda-anti-lamine.html",
+      "fecha": "2027-01-02T06:00:00+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2027/01/01/6b38163bc7105.jpeg",
+      "resumen_propio": "Fortuño, Omar El Hilali, Pol Lozano, Roger Hinojo, Javi Hernández y Bryan Zaragoza son los titulares esperados del Espanyol en el derbi, mientras que Bauza o Alejandro Santiago completarán la alineación dependiendo de la posición de Hinojo."
+    },
+    {
+      "titulo": "\"Creemos que podemos ganar al Barça\"",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/rcd-espanyol/20270102/1004268950/creemos-ganar-barca.html",
+      "fecha": "2027-01-02T06:00:00+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2027/01/01/6b37eeda0e0d5.jpeg",
+      "resumen_propio": "Eder Sarabia, entrenador del Espanyol, advirtió que van a ser valientes ante el Barça y confió en que su portero, Roberto Fernández, quiere quedarse en el club."
+    },
+    {
+      "titulo": "El 2027 del Barça empieza con plato fuerte ante el Espanyol",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20270102/1004268747/2027-barca-empieza-plato-fuerte-espanyol.html",
+      "fecha": "2027-01-02T06:00:00+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/29/6b33d0e5a39ec.jpeg",
+      "resumen_propio": "El Barcelona inicia en Cornellà una fase maratoniana de la temporada con Joan García y Lamine Yamal como titulares, buscando mantener la dinámica tras las vacaciones navideñas."
+    },
+    {
+      "titulo": "Nuevos retos con el cambio de año",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/athletic-bilbao/20270102/1004268738/nuevos-retos-cambio-ano.html",
+      "fecha": "2027-01-02T06:00:00+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/author_twitter_meta/uploads/2021/07/30/6103bf075e854.jpeg",
+      "resumen_propio": "El Athletic celebró un entrenamiento a puerta abierto con cerca de 20.000 espectadores, reflejando el buen momento del equipo. Sin embargo, el club afronta un enero exigente marcado por la lesión muscular de Berenguer y la ausencia de otros jugadores clave."
+    },
+    {
+      "titulo": "El Athletic se prepara para una exigente entrada de 2027",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/athletic-bilbao/20270102/1004268735/athletic-prepara-exigente-entrada-2027.html",
+      "fecha": "2027-01-02T06:00:00+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/31/6b3680d8cb336.jpeg"
+    },
+    {
+      "titulo": "El Castilla se mide al Europa en un 'ensayo' de la Copa del Rey",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/real-madrid/20270102/1004268580/castilla-mide-europa-ensayo-copa-rey.html",
+      "fecha": "2027-01-02T06:00:00+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/20/6b280dd1607a6.jpeg"
+    },
+    {
+      "titulo": "El Girona se juega mucho más que tres puntos ante el Sabadell",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/girona-fc/20270102/1004267534/girona-juega-tres-puntos-sabadell.html",
+      "fecha": "2027-01-02T06:00:00+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/28/6b3260c4a64a4.jpeg",
+      "resumen_propio": "El Girona necesita una victoria para recuperar sensaciones y salir de los puestos de promoción, mientras que el Sabadell encadena cinco jornadas sin perder y busca seguir sumando tras cerrar el año con una victoria."
+    },
+    {
+      "titulo": "2027 empieza para la Real con un bonito y duro derbi ante Osasuna en Anoeta",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/real-sociedad/20270102/1004268985/2027-empieza-real-bonito-duro-derbi-osasuna-anoeta.html",
+      "fecha": "2027-01-02T05:55:00+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/03/15/69b728c57f56a.jpeg",
+      "resumen_propio": "La Real inicia 2027 con un derbi ante Osasuna en Anoeta, un partido clave para recuperar la plaza europea tras perderla en 2026."
+    },
+    {
+      "titulo": "Paolo Galbiati, un aprendiz de uno de los mejores entrenadores de la historia de la NBA para el Barça",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/baloncesto/nba/20270102/1004269035/paolo-galbiati-aprendiz-mejores-entrenadores-historia-nba-barca.html",
+      "fecha": "2027-01-02T05:39:43+00:00",
+      "competicion": "nba",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/article_main_microformat/uploads/2027/01/02/6b388d0065bb8.jpeg"
+    },
+    {
+      "titulo": "Flick respeta a los rebeldes de Eder",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20270102/1004268955/flick-respeta-rebeldes-eder.html",
+      "fecha": "2027-01-02T05:30:00+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/author_twitter_meta/uploads/2021/07/30/6103c2a9ea4b6.jpeg",
+      "resumen_propio": "El técnico del Barça, Hansi Flick, respeta los valores del compañerismo y la lealtad, mientras que Eder Sarabia, entrenador del Espanyol, ha sumado 10 puntos tras la destitución de Manolo García."
+    },
     {
       "titulo": "El probable once del Barça ante el Espanyol con la vuelta de Lamine un mes después",
       "medio": "Mundo Deportivo",
@@ -762,13 +888,13 @@
       "resumen_propio": "Según MilanNews, Christian Pulisic es el único futbolista del Milan que ha marcado al AC Monza, logro que consiguió en la victoria de 2-4 en Brianza en febrero de 2024."
     },
     {
-      "titulo": "Highlights Magic vs. Pistons (1 de Ene., 2027)",
+      "titulo": "Estadísticas del partido Mavericks 114-104 Rockets (1 de Ene., 2027)",
       "medio": "ESPN Deportes",
-      "enlace": "https://espndeportes.espn.com/basquetbol/nba/video/_/juegoId/401910236",
-      "fecha": "2027-01-02T02:34:22+00:00",
+      "enlace": "https://espndeportes.espn.com/basquetbol/nba/duelo/_/juegoId/401910239",
+      "fecha": "2027-01-02T02:48:24+00:00",
       "competicion": "nba",
       "deporte": "baloncesto",
-      "tipo_contenido": "video"
+      "tipo_contenido": "noticia"
     },
     {
       "titulo": "Periodista italiano: El Milan tuvo luchas internas el año pasado, ahora ya no hay interferencias",
@@ -1079,17 +1205,6 @@
       "resumen_propio": "El Barça cerró 2026 con ilusiones a ocho puntos del Madrid y a punto de clasificarse para octavos de Champions. Los jugadores destacaron como mejor recuerdo la rúa, la Liga o los títulos, según declaraciones recogidas en un vídeo."
     },
     {
-      "titulo": "Sorloth y Lookman acarician el regreso; Baena acelera para lograrlo",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/atletico-madrid/20270101/1004268980/sorloth-lookman-acarician-regreso-baena-acelera-lograrlo.html",
-      "fecha": "2027-01-01T21:13:26+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2027/01/01/6b3800044d259.jpeg",
-      "resumen_propio": "El Atlético de Madrid entrenó con solo dos bajas, las de Baena y Hjulmand, para el partido del sábado en Vallecas. Sorloth y Lookman no están descartados para el Racing, mientras que Baena ya ha retomado los entrenamientos."
-    },
-    {
       "titulo": "Amorim: Milan anota 8 goles en los primeros 15 minutos y 11 goles entre los minutos 61 y 75, ambos récords",
       "medio": "AllFootball",
       "enlace": "https://www.allfootballapp.com/es/articles/6397339-amorim-milan-anota-8-goles-en",
@@ -1123,17 +1238,6 @@
       "resumen_propio": "Paolo Galbiati dirigió este viernes su primer entrenamiento con el Barça en el Palau Blaugrana, a excepción de los lesionados Minaya, Nebo y Makoundou. El técnico italiano firmó hasta 2029 y su debut oficial será este domingo ante el Baskonia."
     },
     {
-      "titulo": "El Espanyol ya juega el derbi: \"Nuestras páginas están limpias\"",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/rcd-espanyol/20270101/1004268973/espanyol-juega-derbi-paginas-limpias.html",
-      "fecha": "2027-01-01T20:53:50+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2027/01/01/6b381251c2243.jpeg",
-      "resumen_propio": "El RCD Espanyol ha difundido un vídeo previo al derbi que recuerda la historia del encuentro y asegura que \"nuestras páginas están limpias\"."
-    },
-    {
       "titulo": "Un enero de locura",
       "medio": "AS",
       "enlace": "https://as.com/futbol/primera/un-enero-de-locura-f202701-n/",
@@ -1145,17 +1249,6 @@
       "resumen_propio": "El 2027 arranca con un calendario de fútbol intenso, marcado por derbis y partidos de Copa y Champions en un mes clave para los títulos."
     },
     {
-      "titulo": "Lo Celso aumenta las cargas de trabajo en el primer entrenamiento del año del Betis",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/betis/20270101/1004268971/celso-aumenta-cargas-trabajo-primer-entrenamiento-ano-betis.html",
-      "fecha": "2027-01-01T20:40:04+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/31/6b36480b64908.jpeg",
-      "resumen_propio": "Giovani Lo Celso ha intensificado su trabajo tras las lesiones de rodilla en el primer entrenamiento del Betis de este 1 de enero, que prepara el partido del lunes ante el Alavés."
-    },
-    {
       "titulo": "El gesto de Cristiano al ser sustituido con su equipo perdiendo que aplauden las redes",
       "medio": "AS",
       "enlace": "https://as.com/futbol/videos/la-aplaudida-reaccion-de-cristiano-tras-ser-sustituido-con-su-equipo-perdiendo-f202701-v/",
@@ -1164,17 +1257,6 @@
       "deporte": "futbol",
       "tipo_contenido": "video",
       "imagen": "https://vdmedia.as.com/mcv/diarioas/multimedia/20270101/1254724_202913_still.0000001.jpg"
-    },
-    {
-      "titulo": "El Barça, con un ojo puesto en los agentes libres de 2027",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20270101/1004268951/barca-ojo-puesto-agentes-libres-2027.html",
-      "fecha": "2027-01-01T20:15:00+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/04/19/69e4f0849f0d8.jpeg",
-      "resumen_propio": "El FC Barcelona vigila a los futbolistas que quedarán libres en 2027 para reforzarse, entre ellos el defensa Virgil van Dijk y el mediocentro Moisés Caicedo."
     },
     {
       "titulo": "En 2027, Julián vuelve a la convocatoria del Atlético",
@@ -1199,17 +1281,6 @@
       "resumen_propio": "El ASISA Joventut ha fichado al pívot nigeriano Kaodirichi Akobundu-Ehiogu en cesión desde el Zalgiris Kaunas hasta final de la temporada 2026-27 para reforzar el juego interior."
     },
     {
-      "titulo": "El Betis, tranquilo ante el ruido sobre el futuro de Antony",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/betis/20270101/1004268965/betis-tranquilo-ruido-sobre-futuro-antony.html",
-      "fecha": "2027-01-01T19:51:42+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/11/21/6b01f63ee1e6d.jpeg",
-      "resumen_propio": "El Betis asegura no tener constancia del interés del Al-Ittihad por fichar a Antony, quien se recupera de una lesión muscular."
-    },
-    {
       "titulo": "Relevo traumático: el Barça sigue estudiando la destitución de Sekulic",
       "medio": "Mundo Deportivo",
       "enlace": "https://www.mundodeportivo.com/baloncesto/acb/20261231/1004268730/relevo-traumatico-barca-sigue-estudiando-destitucion-sekulic.html",
@@ -1219,17 +1290,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://imagenes2.mundodeportivo.com/files/image_1920_1080/uploads/2026/12/27/6b3193ac5dbad.jpeg",
       "resumen_propio": "El Barça estudia la destitución de Sekulic tras las derrotas ante Madrid y Efes, con Galbiati y Sfairopoulos como candidatos."
-    },
-    {
-      "titulo": "Luis Enrique: \"El que se queja porque no juega es un egoísta\"",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/internacional/20270101/1004268961/luis-enrique-queja-no-juega-egoista.html",
-      "fecha": "2027-01-01T19:43:13+00:00",
-      "competicion": "internacional",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/11/26/6b076a7ec9f91.jpeg",
-      "resumen_propio": "El entrenador del PSG, Luis Enrique, califica de egoístas a los jugadores que se quejan por no jugar y defiende que el talento es fundamental para desarrollar su idea de juego."
     },
     {
       "titulo": "La Penya trae de vuelta los muelles de Kao Akobundu a la Liga Endesa",
@@ -1254,6 +1314,16 @@
       "resumen_propio": "Cristiano Ronaldo no marcó ni terminó el partido de Al Nassr contra Al Hilal por decisión técnica, lo que deja a su equipo a seis puntos del líder."
     },
     {
+      "titulo": "ERIC GARCIA DUDA EN EL 11. LA PREVIA DEL DERBI CON FLICK Y SARABIA.",
+      "medio": "Jijantes / Gerard Romero (YouTube)",
+      "enlace": "https://www.youtube.com/watch?v=nYKI3zf4XLk",
+      "fecha": "2027-01-01T19:30:57+00:00",
+      "competicion": "general",
+      "deporte": "futbol",
+      "tipo_contenido": "video",
+      "imagen": "https://i3.ytimg.com/vi/nYKI3zf4XLk/hqdefault.jpg"
+    },
+    {
       "titulo": "Modric: Milanello es más viejo que la base del Real Madrid, pero ambos son muy similares",
       "medio": "AllFootball",
       "enlace": "https://www.allfootballapp.com/es/articles/6394242-modric-milanello-es-mas-viejo-que",
@@ -1263,17 +1333,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://img.allfootballapp.com/www1/M00/19/C3/rBARMGs2fNqANkVMAALqPbMtWGo299.jpg",
       "resumen_propio": "El centrocampista del Milan, Luka Modric, asegura que sus campos de entrenamiento, Valdebebas y Milanello, son muy similares, aunque el primero es más grande y nuevo."
-    },
-    {
-      "titulo": "Julián Alvarez vuelve a la convocatoria del Atlético para iniciar 2027",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/atletico-madrid/20270101/1004268957/julian-alvarez-vuelve-convocatoria-atletico-iniciar-2027.html",
-      "fecha": "2027-01-01T19:21:15+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2027/01/01/6b37fffc1a857.jpeg",
-      "resumen_propio": "Julián Alvarez, que llevaba tres partidos de baja por lesión, regresa a la convocatoria del Atlético para el partido ante el Rayo Vallecano."
     },
     {
       "titulo": "Nuevo fichaje del Nápoles, Ramalho: Muy feliz de estar aquí, espero dejar un buen legado",
@@ -1329,28 +1388,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://acbcom-assets-prod.s3.amazonaws.com/mediacenter/828195_LpVgIzG.jpeg",
       "resumen_propio": "La ACB publica las designaciones arbitrales de la jornada 16 de la Liga Endesa, que se disputará el próximo fin de semana."
-    },
-    {
-      "titulo": "El Atlético estrena 2027 preparando la visita a Vallecas",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/atletico-madrid/20270101/1004268954/atletico-estrena-2027-preparando-visita-vallecas.html",
-      "fecha": "2027-01-01T18:51:41+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2027/01/01/6b37fff33f410.jpeg",
-      "resumen_propio": "El Atlético entrena en Majadahonda antes de visitar al Rayo en Vallecas para abrir LaLiga, con Diego Simeone sin Baena ni Hjulmand."
-    },
-    {
-      "titulo": "Pochettino explica los planes del Manchester United en el mercado de fichajes",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/premier-league/20270101/1004268944/pochettino-confirma-planes-manchester-united-mercado-fichajes.html",
-      "fecha": "2027-01-01T17:44:29+00:00",
-      "competicion": "premier",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/29/6b33f38e9b0aa.jpeg",
-      "resumen_propio": "El entrenador del Manchester United, Mauricio Pochettino, descarta fichajes de urgencia y busca jugadores que encajen a largo plazo, además de agradecer el apoyo de Paul Pogba."
     },
     {
       "titulo": "Amorim: En 2027 necesitamos ganar un trofeo, preferiblemente la Serie A",
@@ -1429,17 +1466,6 @@
       "resumen_propio": "El pívot español Aday Mara, con 6 puntos y 7 rebotes, ayudó a los Oklahoma City Thunder a vencer a los Miami Heat (114-109) limitando a Bam Adebayo, quien acabó con 18 puntos."
     },
     {
-      "titulo": "Tragedia en el fútbol: muere Arthur Sales a los 24 años, cuyo último partido fue ante el PSG",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/internacional/20270101/1004268925/tragedia-futbol-muere-arthur-sales-24-anos-cuyo-ultimo-partido-psg.html",
-      "fecha": "2027-01-01T16:28:03+00:00",
-      "competicion": "ligue1",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2027/01/01/6b37d3f54a326.jpeg",
-      "resumen_propio": "El Mamelodi Sundowns ha comunicado la muerte del delantero brasileño Arthur Sales a los 24 años tras una intervención quirúrgica urgente por una lesión en la cabeza sufrida en un entrenamiento. El futbolista disputó su último partido en la final de la Copa Intercontinental frente al PSG."
-    },
-    {
       "titulo": "Gorosabel, Luis García, Guridi y Sevilla: un destino por escribir",
       "medio": "AS",
       "enlace": "https://as.com/futbol/gorosabel-luis-garcia-guridi-y-sevilla-un-destino-por-escribir-f202701-n/",
@@ -1462,17 +1488,6 @@
       "resumen_propio": "La NBA ha aprobado el traspaso de Anthony Davis a los Warriors a cambio de Draymond Green, Moses Moody y Kristaps Porzingis, según ha informado el medio."
     },
     {
-      "titulo": "Arbeloa, tras 10 jornadas sin ganar: \"En el fútbol todo puede cambiar\"",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/premier-league/20270101/1004268919/arbeloa-10-jornadas-ganar-futbol-cambiar.html",
-      "fecha": "2027-01-01T16:13:37+00:00",
-      "competicion": "premier",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/06/6b15b72d0ed96.jpeg",
-      "resumen_propio": "El entrenador del Fulham, Álvaro Arbeloa, asegura que su equipo merece más puntos de los que tiene y confía en revertir la mala racha de diez jornadas sin ganar antes de visitar al Nottingham Forest."
-    },
-    {
       "titulo": "Donato: “Cristiano quería retirarse con 32-33 años y le dije que siguiera”",
       "medio": "AS",
       "enlace": "https://as.com/futbol/primera/donato-cristiano-queria-retirarse-con-32-33-anos-y-le-dije-que-siguiera-f202701-n/",
@@ -1493,6 +1508,17 @@
       "tipo_contenido": "noticia",
       "imagen": "https://imagenes2.mundodeportivo.com/files/image_1920_1080/files/fp/uploads/2027/01/01/6b37c1b14b58b.r_d.1741-743-11249.jpeg",
       "resumen_propio": "Los Golden State Warriors han oficializado el traspaso de Anthony Davis a cambio de Draymond Green, Kristaps Porzingis y Moses Moody. Además, el equipo ha comunicado la lesión de distensión muscular en el oblicuo de Brandin Podziemski, que le hará perderse al menos dos semanas."
+    },
+    {
+      "titulo": "Eder Sarabia: “Roberto quiere quedarse; es feliz y no tiene prisa”",
+      "medio": "AS",
+      "enlace": "https://as.com/futbol/eder-sarabia-roberto-quiere-quedarse-es-feliz-y-no-tiene-prisa-f202701-n/",
+      "fecha": "2027-01-01T15:35:21+00:00",
+      "competicion": "general",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://img.asmedia.epimg.net/resizer/v2/FFDWVGTHE5CLXJDEEDN34LN764.jpeg?auth=fe26447849b8ac113f44108130c70c93191824d62899b1a3a7bd2c4c06ce2ff5",
+      "resumen_propio": "El entrenador del Espanyol, Eder Sarabia, ha asegurado que Roberto Fernández quiere quedarse en el club porque es feliz y no tiene prisa, aunque el técnico ha advertido que buscarán soluciones si hace falta."
     },
     {
       "titulo": "Novedades y parte médico de la Jornada 16 de la Liga Endesa 2026-27",
@@ -1701,28 +1727,6 @@
       "resumen_propio": "El mercado de invierno de 2027 obliga a los grandes europeos a resolver necesidades urgentes, aunque no todos podrán cerrar fichajes a tiempo."
     },
     {
-      "titulo": "Marta García, reina de Vallecas por tercer año seguido en la San Silvestre más especial",
-      "medio": "Relevo",
-      "enlace": "https://www.relevo.com/atletismo/marta-garcia-reina-de-vallecas-por-tercer-ano-seguido-en-la-san-silvestre-mas-especial.html",
-      "fecha": "2027-01-01T09:13:23+00:00",
-      "competicion": "general",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.relevo.com/wp-content/uploads/2027/01/imago0891956639h.jpg",
-      "resumen_propio": "Marta García ha ganado su tercera San Silvestre Vallecana consecutiva con un tiempo de 31:23, mientras que Jimmy Gressier, campeón mundial de 10.000 metros, se impuso en la prueba masculina con 27:04."
-    },
-    {
-      "titulo": "Ferran zanja el debate",
-      "medio": "AS",
-      "enlace": "https://as.com/futbol/internacional/ferran-zanja-el-debate-f202701-n/",
-      "fecha": "2027-01-01T08:56:58+00:00",
-      "competicion": "internacional",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://vdmedia.as.com/mcv/diarioas/multimedia/20261216/1250374_175440_still.0000001.jpg",
-      "resumen_propio": "Ferran Torres cerró un año 2026 histórico tras ganar la Copa Intercontinental con el PSG y marcar en la final contra el Mamelodi Sundowns. El exbarcelonista, que ya había anotado en la final del Mundial, busca afianzarse como titular en el conjunto parisino."
-    },
-    {
       "titulo": "Wembanyama le quita un récord a George Gervin y Mitchell cierra 2026 con 42 puntos",
       "medio": "Relevo",
       "enlace": "https://www.relevo.com/baloncesto/wembanyama-le-quita-un-record-a-george-gervin-y-mitchell-cierra-2026-con-42-puntos.html",
@@ -1776,17 +1780,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://img.asmedia.epimg.net/resizer/v2/NO25GZCVJRIH5HPFNTNRRGNI6U.jpg?auth=99609234ff132fede63e52ee0e594b4ba50eb63ce737acf8e8b3518e290925eb&width=1472&height=828&focal=1725%2C894",
       "resumen_propio": "Los grandes clubes europeos buscan con voracidad a jóvenes promesas como Lamine Yamal o Diomande para ficharlas a golpe de talonario."
-    },
-    {
-      "titulo": "El Barça, a reaccionar ante el Anadolu Efes en su último partido del año",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/baloncesto/euroliga/20261231/1004268185/barca-reaccionar-anadolu-efes-ultimo-partido-ano.html",
-      "fecha": "2026-12-31T06:00:00+00:00",
-      "competicion": "euroliga",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/image_1920_1080/files/fp/uploads/2026/12/27/6b31939aa5b07.r_d.1409-1026-6809.jpeg",
-      "resumen_propio": "El Barça, que viene de perder el Clásico, visita al Anadolu Efes para cerrar el año en la Euroliga; un triunfo le acercaría a los 'play-in' y tranquilizaría a Aleksander Sekulic, cuyo futuro se cuestiona tras una mala racha."
     }
   ]
 }
