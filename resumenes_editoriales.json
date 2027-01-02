@@ -1,21 +1,6 @@
 {
   "resumenes": [
     {
-      "enlace": "https://www.marca.com/baloncesto/acb/2026/12/26/llull-casa-clasico-equipos-resetean.html",
-      "resumen_propio": "El capitán del Madrid advierte de que el Barça saldrá herido por la derrota del 3 de diciembre y asegura que en un Clásico los equipos se resetean y empiezan todo de cero.",
-      "fuente_texto": "articulo"
-    },
-    {
-      "enlace": "https://as.com/baloncesto/acb/llull-ante-su-clasico-126-es-como-jugar-el-primero-f202612-n/",
-      "resumen_propio": "El capitán del Real Madrid, Sergio Llull, asegura que cada Clásico es una historia distinta y que, como él mismo ha indicado, \"es como jugar el primero\", ya que los equipos se reinician antes de cada encuentro.",
-      "fuente_texto": "articulo"
-    },
-    {
-      "enlace": "https://as.com/futbol/una-carrera-de-leyenda-y-una-vitrina-vacia-f202612-n/",
-      "resumen_propio": "Iago Aspas, considerado la leyenda del Celta, colgará las botas tras una carrera de 241 goles sin títulos, mientras Harry Kane levantó su primer trofeo en 2025 marchándose del Tottenham al Bayern.",
-      "fuente_texto": "articulo"
-    },
-    {
       "enlace": "https://as.com/futbol/segunda/el-eldense-traspasa-fronteras-f202612-n/",
       "resumen_propio": "El exjugador del Atlético Lucas Torreira posa con la camiseta del Eldense en redes sociales, un guiño al club tras su celebración navideña.",
       "fuente_texto": "rss"
@@ -7499,14 +7484,29 @@
       "enlace": "https://www.allfootballapp.com/es/articles/6409472-periodista-italiano-el-milan-tuvo-luchas",
       "resumen_propio": "El periodista Michele Cuomo asegura que el Milan ya no sufre interferencias ni conflictos internos tras el cambio de propietario.",
       "fuente_texto": "articulo"
+    },
+    {
+      "enlace": "https://www.allfootballapp.com/es/articles/6398353-exjugador-del-torino-el-equipo-puede",
+      "resumen_propio": "El exjugador Migjen Basha asegura que el Torino puede complicar a la Juventus y que quizás ganen por balón parado.",
+      "fuente_texto": "articulo"
+    },
+    {
+      "enlace": "https://www.allfootballapp.com/es/articles/6398426-medios-italianos-youssouf-fofana-en-sevilla",
+      "resumen_propio": "Según MilanNews, Youssouf Fofana se ha consolidado como titular en el Sevilla tras 15 partidos, en los que ha marcado tres goles y repartido tres asistencias.",
+      "fuente_texto": "articulo"
+    },
+    {
+      "enlace": "https://www.ole.com.ar/river-plate/river-mauroarambarri-osasuna-mercadodepases-leonardoponzio_0_RQnh7d4g62.html",
+      "resumen_propio": "River está a un paso de ceder a Mauro Arambarri al Osasuna por seis meses con opción de compra si el club navarro termina en los doce primeros de La Liga.",
+      "fuente_texto": "articulo"
     }
   ],
   "progreso_revision": {
-    "ultima_url_revisada": "https://www.allfootballapp.com/es/articles/6409472-periodista-italiano-el-milan-tuvo-luchas",
+    "ultima_url_revisada": "https://www.relevo.com/mas-deportes/kranjska-gora-2027-copa-del-mundo-esqui-alpino-gigante-eslalon.html",
     "fallos": {
       "https://www.relevo.com/mas-deportes/kranjska-gora-2027-copa-del-mundo-esqui-alpino-gigante-eslalon.html": {
-        "intentos": 8,
-        "ultimo": "2027-01-02T01:42:40.207111+00:00",
+        "intentos": 9,
+        "ultimo": "2027-01-02T03:11:38.720400+00:00",
         "motivo": "validacion",
         "via": 5
       },
@@ -7517,31 +7517,46 @@
         "via": 5,
         "detalle": "HTTP 403"
       },
-      "https://www.ole.com.ar/river-plate/river-mauroarambarri-osasuna-mercadodepases-leonardoponzio_0_RQnh7d4g62.html": {
-        "intentos": 3,
-        "ultimo": "2027-01-02T01:42:24.990111+00:00",
-        "motivo": "validacion",
-        "via": 5
+      "https://www.levante-emv.com/deportes/2027/01/01/artem-dovbyk-celebra-ano-nuevo-guino-valenciacf-137973372.html": {
+        "intentos": 1,
+        "ultimo": "2027-01-02T03:11:31.925412+00:00",
+        "motivo": "http_fuente",
+        "via": 5,
+        "detalle": "HTTP 403"
       }
     },
     "ultima_ejecucion": {
-      "fecha": "2027-01-02T02:26:10.226493+00:00",
-      "revisados": 1,
-      "generados": 1,
-      "descartes": {},
+      "fecha": "2027-01-02T03:11:39.634525+00:00",
+      "revisados": 6,
+      "generados": 3,
+      "descartes": {
+        "http_fuente": 1,
+        "copia_literal": 1
+      },
       "en_espera_omitidos": 3,
       "segunda_pasada": {
-        "revisados": 0,
+        "revisados": 1,
         "generados": 0
       },
       "aplazados_segunda_pasada": 0,
       "reintentos_espera": {
-        "revisados": 0,
-        "generados": 0
+        "revisados": 2,
+        "generados": 1
       },
-      "imagenes_nuevas": 1,
-      "imagenes_revisadas": 0
+      "imagenes_nuevas": 4,
+      "imagenes_revisadas": 4
     },
-    "fallos_imagen": {}
+    "fallos_imagen": {
+      "https://espndeportes.espn.com/basquetbol/nba/video/_/juegoId/401910236": {
+        "intentos": 1,
+        "ultimo": "2027-01-02T03:11:38.920735+00:00",
+        "via": 5
+      },
+      "https://www.levante-emv.com/deportes/2027/01/01/artem-dovbyk-celebra-ano-nuevo-guino-valenciacf-137973372.html": {
+        "intentos": 1,
+        "ultimo": "2027-01-02T03:11:39.634458+00:00",
+        "via": 5
+      }
+    }
   }
 }
