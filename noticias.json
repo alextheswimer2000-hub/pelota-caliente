@@ -1,48 +1,46 @@
 {
-  "ultima_actualizacion": "2027-01-02T03:11:28.061022+00:00",
+  "ultima_actualizacion": "2027-01-02T03:53:21.966232+00:00",
   "total_noticias": 100,
-  "total_con_resumen_propio": 90,
-  "pendientes_de_resumen": 10,
+  "total_con_resumen_propio": 94,
+  "pendientes_de_resumen": 6,
   "pendientes_resumibles_auto": 3,
   "diagnostico_resumenes": {
-    "actualizado": "2027-01-02T03:11:39.642535+00:00",
+    "actualizado": "2027-01-02T03:53:32.974124+00:00",
     "total": 100,
-    "con_resumen_propio": 90,
-    "pendientes_total": 10,
+    "con_resumen_propio": 94,
+    "pendientes_total": 6,
     "pendientes_resumibles": 3,
     "no_resumibles_auto": {
-      "video_o_galeria": 3,
-      "directo_en_vivo": 2,
-      "enlace_indirecto": 2
+      "video_o_galeria": 2,
+      "enlace_indirecto": 1
     },
-    "no_resumibles_total": 7,
-    "cobertura_sobre_resumibles_pct": 96.8,
+    "no_resumibles_total": 3,
+    "cobertura_sobre_resumibles_pct": 96.9,
     "ultima_ejecucion": {
-      "fecha": "2027-01-02T03:11:39.634525+00:00",
-      "revisados": 6,
-      "generados": 3,
+      "fecha": "2027-01-02T03:53:32.967148+00:00",
+      "revisados": 3,
+      "generados": 1,
       "descartes": {
-        "http_fuente": 1,
         "copia_literal": 1
       },
-      "en_espera_omitidos": 3,
+      "en_espera_omitidos": 2,
       "segunda_pasada": {
         "revisados": 1,
         "generados": 0
       },
       "aplazados_segunda_pasada": 0,
       "reintentos_espera": {
-        "revisados": 2,
-        "generados": 1
+        "revisados": 0,
+        "generados": 0
       },
-      "imagenes_nuevas": 4,
-      "imagenes_revisadas": 4
+      "imagenes_nuevas": 1,
+      "imagenes_revisadas": 0
     },
     "baloncesto_por_competicion": {
       "nba": {
-        "total": 9,
+        "total": 7,
         "con_resumen_propio": 6,
-        "con_imagen": 8,
+        "con_imagen": 6,
         "enlace_indirecto": 0
       },
       "acb": {
@@ -66,16 +64,16 @@
     }
   },
   "diagnostico_imagenes": {
-    "actualizado": "2027-01-02T03:11:39.642609+00:00",
+    "actualizado": "2027-01-02T03:53:32.974187+00:00",
     "total": 100,
     "con_imagen": 98,
     "sin_imagen": 2
   },
   "duplicados_descartados": 12,
   "directos_duplicados_descartados": 1,
-  "casi_identicas_descartadas": 26,
+  "casi_identicas_descartadas": 27,
   "sin_fecha_descartadas": 0,
-  "caducadas_48h_descartadas": 466,
+  "caducadas_48h_descartadas": 455,
   "fuentes": [
     {
       "medio": "Marca",
@@ -124,7 +122,7 @@
     },
     {
       "medio": "Champions League · Actualidad internacional",
-      "noticias": 16,
+      "noticias": 14,
       "estado": "Correcto"
     },
     {
@@ -134,7 +132,7 @@
     },
     {
       "medio": "Premier League · Actualidad internacional",
-      "noticias": 21,
+      "noticias": 22,
       "estado": "Correcto"
     },
     {
@@ -144,7 +142,7 @@
     },
     {
       "medio": "Serie A · Actualidad internacional",
-      "noticias": 27,
+      "noticias": 28,
       "estado": "Correcto"
     },
     {
@@ -154,7 +152,7 @@
     },
     {
       "medio": "Ligue 1 · Actualidad internacional",
-      "noticias": 21,
+      "noticias": 20,
       "estado": "Correcto"
     },
     {
@@ -184,7 +182,7 @@
     },
     {
       "medio": "ESPN Deportes · NBA",
-      "noticias": 14,
+      "noticias": 15,
       "estado": "Correcto"
     },
     {
@@ -204,7 +202,7 @@
     },
     {
       "medio": "ESPN · NBA",
-      "noticias": 8,
+      "noticias": 7,
       "estado": "Correcto"
     },
     {
@@ -284,12 +282,26 @@
     },
     {
       "medio": "Jijantes / Gerard Romero (YouTube)",
-      "noticias": 15,
-      "estado": "Correcto"
+      "noticias": 0,
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
     }
   ],
-  "incidencias_activas": [],
+  "incidencias_activas": [
+    {
+      "medio": "Jijantes / Gerard Romero (YouTube)",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
+    }
+  ],
   "historial_alertas": [
+    {
+      "fecha": "2027-01-02T03:53:21.214554+00:00",
+      "tipo": "incidencia",
+      "medio": "Jijantes / Gerard Romero (YouTube)",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
+    },
     {
       "fecha": "2027-01-01T11:51:55.007385+00:00",
       "tipo": "recuperacion",
@@ -457,28 +469,9 @@
       "medio": "Jijantes / Gerard Romero (YouTube)",
       "estado": "Correcto",
       "detalle": "La fuente vuelve a responder con noticias válidas."
-    },
-    {
-      "fecha": "2026-12-29T05:04:39.619494+00:00",
-      "tipo": "incidencia",
-      "medio": "Fabrizio Romano (YouTube)",
-      "estado": "Error",
-      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
     }
   ],
   "enlaces_resueltos_google": {
-    "55c7b8bc399cbd45": "https://www.espn.com/nba/story/_/id/50933236/warriors-plan-retire-draymond-green-no-23-jersey",
-    "6f6d496abcad48a0": "https://www.espn.com/nba/recap?gameId=401910227",
-    "bf6cdc8e870cd98d": "https://www.marca.com/baloncesto/acb/2026/12/30/leyma-coruna-historia-gana-primer-derbi-gallego-liga-endesa.html",
-    "40a3e1901e176b7e": "https://m.dongqiudi.com/es/live/lille-vs-lorient/50000740-50000752",
-    "4ead1ba6ee797501": "https://www.beinsports.com/es-us/football/ligue-1/articles-video/el-a%C3%B1o-nuevo-que-sacudi%C3%B3-al-psg-y-puso-a-prueba-su-dominio-en-la-ligue-1-2026-12-31",
-    "0705e5d5b5302137": "https://www.beinsports.com/es-us/football/ligue-1/articles/luis-enrique-hace-historia-en-francia-con-un-psg-que-ya-est%C3%A1-a-la-altura-del-real-madrid-y-ac-milan-2026-12-30",
-    "fc62151ed193bb8c": "https://m.dongqiudi.com/es/news/566838",
-    "98ed256ba4156e1d": "https://www.allfootballapp.com/es/articles/6390977-fiorentina-sufre-protestas-de-aficionados-lanzan",
-    "cfe347f74f475db1": "https://www.allfootballapp.com/es/articles/6390836-massimo-bonini-leyenda-de-la-juventus",
-    "241cfa55e8548dd0": "https://www.marca.com/baloncesto/nba/2027/01/01/nba-aprueba-traspaso-anthony-davis-warriors.html",
-    "c901dd489ea18e42": "https://espndeportes.espn.com/basquetbol/nba/cronica/_/juegoId/401910226",
-    "5226232aa7b93d77": "https://acb.com/es/liga/noticias/las-opciones-para-la-copa-del-rey-en-la-jornada-16-146816",
     "d4c87a0866f6c13e": "https://www.mundodeportivo.com/baloncesto/nba/20261231/1004268547/traspaso-draymond-green-wizards-no-cerrado.html",
     "734b14b6e60f9126": "https://www.espn.com/nba/recap?gameId=401910223",
     "e214a8baaf19a8d3": "https://www.marca.com/baloncesto/euroliga/2026/12/30/barca-firma-esperpento-sigue-tocar-fondo.html",
@@ -666,7 +659,19 @@
     "638a45fc510985e4": "https://m.dongqiudi.com/es/news/574000",
     "471a34a4200457e9": "https://www.allfootballapp.com/es/articles/6398353-exjugador-del-torino-el-equipo-puede",
     "bf63e0b8f365621c": "https://www.allfootballapp.com/es/articles/6398426-medios-italianos-youssouf-fofana-en-sevilla",
-    "a4c311a522539bbd": "https://www.levante-emv.com/deportes/2027/01/01/artem-dovbyk-celebra-ano-nuevo-guino-valenciacf-137973372.html"
+    "a4c311a522539bbd": "https://www.levante-emv.com/deportes/2027/01/01/artem-dovbyk-celebra-ano-nuevo-guino-valenciacf-137973372.html",
+    "c53a4830b11dc5ef": "https://www.espn.com/nba/recap?gameId=401910237",
+    "084bddf284a0b5ba": "https://www.mundodeportivo.com/baloncesto/nba/20270101/1004268910/warriors-confirman-debut-anthony-davis-nueva-lesion.html",
+    "aa16d53d871b61ff": "https://acb.com/es/liga/noticias/novedades-y-parte-medico-de-la-jornada-16-de-la-liga-endesa-2026-27-146821",
+    "8b756f51c749469c": "https://www.espn.com/nba/recap?gameId=401910228",
+    "6d430a118991df9e": "https://acb.com/es/liga/noticias/michael-forrest-se-corona-como-maximo-triplista-del-2026-en-liga-endesa-146808",
+    "b5d73edafa5eca97": "https://www.marca.com/baloncesto/nba/2026/12/31/lebron-le-abre-puerta-draymond-green.html",
+    "5ce1ecff064c54a8": "https://www.beinsports.com/es-us/football/ligue-1/articles/c%C3%B3mo-y-d%C3%B3nde-ver-toulouse-vs-angers-en-vivo-por-bein-sports-2027-01-01?videopage=true",
+    "d0bbf3f1ad8c5362": "https://www.beinsports.com/es-us/football/ligue-1/articles/el-exigente-enero-del-psg-siete-partidos-en-28-d%C3%ADas-y-tres-competiciones-2026-12-31",
+    "978eb2a29455035c": "https://www.allfootballapp.com/es/articles/6408675-medios-italianos-pulisic-es-el-unico",
+    "6f0fed449a675fe2": "https://m.dongqiudi.com/es/news/567798",
+    "d19a3da94e48629e": "https://m.dongqiudi.com/es/news/567714",
+    "be1b9a492d82fd51": "https://www.sopitas.com/deportes/champions-laliga-bundesliga-cuando-regresan-ligas-europeas-navidad-ano-nuevo/"
   },
   "intentos_resolucion_google": {
     "bf67a4bcaaba59f6": "2026-12-20T00:02:17.917900+00:00",
@@ -685,6 +690,17 @@
     "a936ad2ba463d4ba": "2027-01-01T18:01:05.812561+00:00"
   },
   "noticias": [
+    {
+      "titulo": "Medios italianos: Pulisic es el único jugador actual de Milan que ha marcado contra AC Monza",
+      "medio": "AllFootball",
+      "enlace": "https://www.allfootballapp.com/es/articles/6408675-medios-italianos-pulisic-es-el-unico",
+      "fecha": "2027-01-02T03:15:32+00:00",
+      "competicion": "seriea",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://img.allfootballapp.com/www1/M00/19/CA/rBAAN2s4Hc6AHIhyAAEGH4bHas4905.jpg",
+      "resumen_propio": "Según MilanNews, Christian Pulisic es el único futbolista del Milan que ha marcado al AC Monza, logro que consiguió en la victoria de 2-4 en Brianza en febrero de 2024."
+    },
     {
       "titulo": "Highlights Magic vs. Pistons (1 de Ene., 2027)",
       "medio": "ESPN Deportes",
@@ -726,16 +742,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://img.allfootballapp.com/www1/M00/19/CA/rBARMGs4FVyAKqb_AAGkElBpZ4E679.jpg",
       "resumen_propio": "Luca Massimi, exárbitro de la Serie A y ahora VAR, aconseja a sus colegas no mirar hacia arriba en San Siro para no perder la perspectiva."
-    },
-    {
-      "titulo": "Jazz - Celtics en directo | Última hora de NBA en vivo hoy",
-      "medio": "MARCA",
-      "enlace": "https://www.marca.com/baloncesto/nba/jazz-celtics/2027/01/02/02_0202_20270102_7432_7406-directo.html",
-      "fecha": "2027-01-02T01:00:00+00:00",
-      "competicion": "nba",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://objetos.estaticos-marca.com/assets/amp/AMP-DIRECTO-baloncesto-es.png"
     },
     {
       "titulo": "Las cifras que explican la decadencia del Barça que hereda Galbiati",
@@ -813,16 +819,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://www.ole.com.ar/images/2024/12/16/dx_wZAJ5h_1200x630__1.jpg",
       "resumen_propio": "El productor musical y hincha de Vélez, Bizarrap, ha dedicado un video a los socios del club para desearles un gran comienzo de año y muchas alegrías en 2027."
-    },
-    {
-      "titulo": "Rockets - Mavericks en directo | Última hora de NBA en vivo hoy",
-      "medio": "MARCA",
-      "enlace": "https://amp.marca.com/baloncesto/nba/rockets-mavericks/2027/01/02/02_0202_20270102_7423_7420-directo.html",
-      "fecha": "2027-01-02T00:00:00+00:00",
-      "competicion": "nba",
-      "deporte": "baloncesto",
-      "tipo_contenido": "noticia",
-      "imagen": "https://e01-marca.uecdn.es/assets/amp/AMP-DIRECTO-baloncesto-es.png"
     },
     {
       "titulo": "¿Doncic y Jokic juntos en los Lakers? Shaq suelta la bomba: \"He oído rumores\"",
@@ -1207,16 +1203,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://vdmedia.as.com/mcv/diarioas/multimedia/20270101/1254716_185250_still.0000001.jpg",
       "resumen_propio": "Cristiano Ronaldo no marcó ni terminó el partido de Al Nassr contra Al Hilal por decisión técnica, lo que deja a su equipo a seis puntos del líder."
-    },
-    {
-      "titulo": "ERIC GARCIA DUDA EN EL 11. LA PREVIA DEL DERBI CON FLICK Y SARABIA.",
-      "medio": "Jijantes / Gerard Romero (YouTube)",
-      "enlace": "https://www.youtube.com/watch?v=nYKI3zf4XLk",
-      "fecha": "2027-01-01T19:30:57+00:00",
-      "competicion": "general",
-      "deporte": "futbol",
-      "tipo_contenido": "video",
-      "imagen": "https://i3.ytimg.com/vi/nYKI3zf4XLk/hqdefault.jpg"
     },
     {
       "titulo": "Modric: Milanello es más viejo que la base del Real Madrid, pero ambos son muy similares",
@@ -1698,6 +1684,39 @@
       "resumen_propio": "El central del West Ham, Konstantinos Mavropanos, ha marcado ocho goles en la Championship, más que ningún otro defensa de la liga, y sus entrenadores rivales no saben cómo pararlo. Scott Parker, su técnico, destacó que trabajan mucho las jugadas a balón parado para aprovechar su altura."
     },
     {
+      "titulo": "El Real Madrid ficha a JJ Gabriel, un talento generacional, y cierra 2026 con dos lesionados",
+      "medio": "Relevo",
+      "enlace": "https://www.relevo.com/futbol/el-real-madrid-ficha-a-jj-gabriel-un-talento-generacional-y-cierra-2026-con-dos-lesionados.html",
+      "fecha": "2027-01-01T09:28:23+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.relevo.com/wp-content/uploads/2027/01/jj-gabriel-fichaje-real-madrid-manchester-united.jpg",
+      "resumen_propio": "El Real Madrid ficha al delantero JJ Gabriel, de 16 años y nacionalidad irlandesa, procedente del Manchester United, y cierra el año con las lesiones de Courtois y Endrick."
+    },
+    {
+      "titulo": "Los deberes de los grandes de Europa en el mercado de enero",
+      "medio": "Relevo",
+      "enlace": "https://www.relevo.com/futbol/mercado-fichajes/mercado-invierno-2027-grandes-europa.html",
+      "fecha": "2027-01-01T09:14:35+00:00",
+      "competicion": "fichajes",
+      "deporte": "futbol",
+      "tipo_contenido": "mercado_fichajes",
+      "imagen": "https://www.relevo.com/wp-content/uploads/2027/01/deberes-grandes-champions-mercado-invierno.jpg",
+      "resumen_propio": "El mercado de invierno de 2027 obliga a los grandes europeos a resolver necesidades urgentes, aunque no todos podrán cerrar fichajes a tiempo."
+    },
+    {
+      "titulo": "Marta García, reina de Vallecas por tercer año seguido en la San Silvestre más especial",
+      "medio": "Relevo",
+      "enlace": "https://www.relevo.com/atletismo/marta-garcia-reina-de-vallecas-por-tercer-ano-seguido-en-la-san-silvestre-mas-especial.html",
+      "fecha": "2027-01-01T09:13:23+00:00",
+      "competicion": "general",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.relevo.com/wp-content/uploads/2027/01/imago0891956639h.jpg",
+      "resumen_propio": "Marta García ha ganado su tercera San Silvestre Vallecana consecutiva con un tiempo de 31:23, mientras que Jimmy Gressier, campeón mundial de 10.000 metros, se impuso en la prueba masculina con 27:04."
+    },
+    {
       "titulo": "Wembanyama le quita un récord a George Gervin y Mitchell cierra 2026 con 42 puntos",
       "medio": "Relevo",
       "enlace": "https://www.relevo.com/baloncesto/wembanyama-le-quita-un-record-a-george-gervin-y-mitchell-cierra-2026-con-42-puntos.html",
@@ -1707,16 +1726,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://www.relevo.com/wp-content/uploads/2027/01/victor-wembanyama-celebra-aficionados-spurs-hornets-charlotte.jpg",
       "resumen_propio": "Wembanyama superó a Gervin con 19 partidos consecutivos de 25 puntos o más, mientras Mitchell cerró el año con 42 puntos."
-    },
-    {
-      "titulo": "Wie Bayern München die Champions League gewinnt",
-      "medio": "OneFootball",
-      "enlace": "https://onefootball.com/es/video/wie-bayern-muenchen-die-champions-league-gewinnt-44054275",
-      "fecha": "2027-01-01T06:01:53+00:00",
-      "competicion": "champions",
-      "deporte": "futbol",
-      "tipo_contenido": "video",
-      "imagen": "https://photobooth-api.onefootball.com/api/screenshot/%2Fv2%2Fphotobooth%2Fcms%2Fes%2F44054275%3Fdate=2027-01-01"
     },
     {
       "titulo": "Este jueves, reunión por Sekulic, cuyo futuro como entrenador del Barça pinta mal",
