@@ -1,26 +1,27 @@
 {
-  "ultima_actualizacion": "2027-01-02T03:53:21.966232+00:00",
+  "ultima_actualizacion": "2027-01-02T04:36:03.694274+00:00",
   "total_noticias": 100,
-  "total_con_resumen_propio": 94,
-  "pendientes_de_resumen": 6,
+  "total_con_resumen_propio": 93,
+  "pendientes_de_resumen": 7,
   "pendientes_resumibles_auto": 3,
   "diagnostico_resumenes": {
-    "actualizado": "2027-01-02T03:53:32.974124+00:00",
+    "actualizado": "2027-01-02T04:36:46.006503+00:00",
     "total": 100,
-    "con_resumen_propio": 94,
-    "pendientes_total": 6,
+    "con_resumen_propio": 93,
+    "pendientes_total": 7,
     "pendientes_resumibles": 3,
     "no_resumibles_auto": {
       "video_o_galeria": 2,
-      "enlace_indirecto": 1
+      "enlace_indirecto": 2
     },
-    "no_resumibles_total": 3,
+    "no_resumibles_total": 4,
     "cobertura_sobre_resumibles_pct": 96.9,
     "ultima_ejecucion": {
-      "fecha": "2027-01-02T03:53:32.967148+00:00",
-      "revisados": 3,
-      "generados": 1,
+      "fecha": "2027-01-02T04:36:45.998444+00:00",
+      "revisados": 8,
+      "generados": 5,
       "descartes": {
+        "http_fuente": 1,
         "copia_literal": 1
       },
       "en_espera_omitidos": 2,
@@ -30,7 +31,7 @@
       },
       "aplazados_segunda_pasada": 0,
       "reintentos_espera": {
-        "revisados": 0,
+        "revisados": 1,
         "generados": 0
       },
       "imagenes_nuevas": 1,
@@ -64,16 +65,16 @@
     }
   },
   "diagnostico_imagenes": {
-    "actualizado": "2027-01-02T03:53:32.974187+00:00",
+    "actualizado": "2027-01-02T04:36:46.006578+00:00",
     "total": 100,
     "con_imagen": 98,
     "sin_imagen": 2
   },
   "duplicados_descartados": 12,
-  "directos_duplicados_descartados": 1,
+  "directos_duplicados_descartados": 0,
   "casi_identicas_descartadas": 27,
   "sin_fecha_descartadas": 0,
-  "caducadas_48h_descartadas": 455,
+  "caducadas_48h_descartadas": 462,
   "fuentes": [
     {
       "medio": "Marca",
@@ -127,12 +128,12 @@
     },
     {
       "medio": "Europa League · Actualidad internacional",
-      "noticias": 10,
+      "noticias": 9,
       "estado": "Correcto"
     },
     {
       "medio": "Premier League · Actualidad internacional",
-      "noticias": 22,
+      "noticias": 23,
       "estado": "Correcto"
     },
     {
@@ -182,7 +183,7 @@
     },
     {
       "medio": "ESPN Deportes · NBA",
-      "noticias": 15,
+      "noticias": 16,
       "estado": "Correcto"
     },
     {
@@ -222,7 +223,7 @@
     },
     {
       "medio": "Mundo Deportivo · ACB",
-      "noticias": 30,
+      "noticias": 29,
       "estado": "Correcto"
     },
     {
@@ -282,19 +283,19 @@
     },
     {
       "medio": "Jijantes / Gerard Romero (YouTube)",
-      "noticias": 0,
-      "estado": "Error",
-      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
+      "noticias": 15,
+      "estado": "Correcto"
     }
   ],
-  "incidencias_activas": [
-    {
-      "medio": "Jijantes / Gerard Romero (YouTube)",
-      "estado": "Error",
-      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
-    }
-  ],
+  "incidencias_activas": [],
   "historial_alertas": [
+    {
+      "fecha": "2027-01-02T04:36:02.801323+00:00",
+      "tipo": "recuperacion",
+      "medio": "Jijantes / Gerard Romero (YouTube)",
+      "estado": "Correcto",
+      "detalle": "La fuente vuelve a responder con noticias válidas."
+    },
     {
       "fecha": "2027-01-02T03:53:21.214554+00:00",
       "tipo": "incidencia",
@@ -462,28 +463,9 @@
       "medio": "Fabrizio Romano (YouTube)",
       "estado": "Correcto",
       "detalle": "La fuente vuelve a responder con noticias válidas."
-    },
-    {
-      "fecha": "2026-12-29T06:33:01.205728+00:00",
-      "tipo": "recuperacion",
-      "medio": "Jijantes / Gerard Romero (YouTube)",
-      "estado": "Correcto",
-      "detalle": "La fuente vuelve a responder con noticias válidas."
     }
   ],
   "enlaces_resueltos_google": {
-    "d4c87a0866f6c13e": "https://www.mundodeportivo.com/baloncesto/nba/20261231/1004268547/traspaso-draymond-green-wizards-no-cerrado.html",
-    "734b14b6e60f9126": "https://www.espn.com/nba/recap?gameId=401910223",
-    "e214a8baaf19a8d3": "https://www.marca.com/baloncesto/euroliga/2026/12/30/barca-firma-esperpento-sigue-tocar-fondo.html",
-    "7964db03dd9c9a01": "https://www.directvsports.com/futbol/futbolista-venezolano-puede-cambiar-de-equipo-en-europa-su-club-pide-10-millones-20261229-0019.html",
-    "5c2521be7a26d8f6": "https://m.dongqiudi.com/es/competition/264",
-    "46ca5671bb06d105": "https://m.dongqiudi.com/es/article/100114054",
-    "787039423598d456": "https://www.allfootballapp.com/es/articles/6398070-medios-italianos-internazionale-encaja-12-goles",
-    "3b6afa05778895cc": "https://m.dongqiudi.com/es/news/565277",
-    "3de2e902bd5abdd6": "https://m.dongqiudi.com/es/news/564643",
-    "f2c9d908cbe7fb31": "https://www.mundodeportivo.com/baloncesto/acb/20261231/1004268618/cuatro-equipos-asegurar-copa-jornada-ninguno-barca.html",
-    "f21ee1cfa15ba030": "https://acb.com/es/liga/noticias/chris-duarte-mvp-del-mes-de-diciembre-146815",
-    "28517d6e9b56f4a3": "https://www.mundodeportivo.com/baloncesto/acb/20261231/1004268624/kaodirichi-opcion-refuerzo-asisa-joventut.html",
     "9a6a169d7ce412cf": "https://www.marca.com/baloncesto/nba/2026/12/31/nueva-warriors-esperan-anthony-davis.html",
     "bda1e8dd1f884c53": "https://www.mundodeportivo.com/baloncesto/euroliga/20261231/1004268185/barca-reaccionar-anadolu-efes-ultimo-partido-ano.html",
     "f206ca6a0bdb325e": "https://www.marca.com/baloncesto/acb/2026/12/30/bilbao-sella-billete-virtual-copa-rey.html",
@@ -671,7 +653,19 @@
     "978eb2a29455035c": "https://www.allfootballapp.com/es/articles/6408675-medios-italianos-pulisic-es-el-unico",
     "6f0fed449a675fe2": "https://m.dongqiudi.com/es/news/567798",
     "d19a3da94e48629e": "https://m.dongqiudi.com/es/news/567714",
-    "be1b9a492d82fd51": "https://www.sopitas.com/deportes/champions-laliga-bundesliga-cuando-regresan-ligas-europeas-navidad-ano-nuevo/"
+    "be1b9a492d82fd51": "https://www.sopitas.com/deportes/champions-laliga-bundesliga-cuando-regresan-ligas-europeas-navidad-ano-nuevo/",
+    "d9fe94bae41dfb26": "https://www.espn.com/nba/recap?gameId=401910239",
+    "0c7864e411a20cec": "https://www.espn.com/nba/recap?gameId=401910236",
+    "18d52d178c6b1935": "https://espndeportes.espn.com/basquetbol/nba/jugadas/_/juegoId/401910236",
+    "241cfa55e8548dd0": "https://www.marca.com/baloncesto/nba/2027/01/01/nba-aprueba-traspaso-anthony-davis-warriors.html",
+    "5226232aa7b93d77": "https://acb.com/es/liga/noticias/las-opciones-para-la-copa-del-rey-en-la-jornada-16-146816",
+    "b63f5e7188151d3f": "https://www.marca.com/baloncesto/acb/2026/12/30/nedovic-da-campanadas-adelantado-carpena.html",
+    "68b9b1ea2dec1116": "https://m.dongqiudi.com/es/news/574413",
+    "24ee212fa14ae891": "https://www.beinsports.com/es-us/football/ligue-1/articles/c%C3%B3mo-y-d%C3%B3nde-ver-toulouse-vs-angers-en-vivo-por-bein-sports-2027-01-01",
+    "40a3e1901e176b7e": "https://m.dongqiudi.com/es/live/lille-vs-lorient/50000740-50000752",
+    "4ead1ba6ee797501": "https://www.beinsports.com/es-us/football/ligue-1/articles-video/el-a%C3%B1o-nuevo-que-sacudi%C3%B3-al-psg-y-puso-a-prueba-su-dominio-en-la-ligue-1-2026-12-31",
+    "0705e5d5b5302137": "https://www.beinsports.com/es-us/football/ligue-1/articles/luis-enrique-hace-historia-en-francia-con-un-psg-que-ya-est%C3%A1-a-la-altura-del-real-madrid-y-ac-milan-2026-12-30",
+    "fc62151ed193bb8c": "https://m.dongqiudi.com/es/news/566838"
   },
   "intentos_resolucion_google": {
     "bf67a4bcaaba59f6": "2026-12-20T00:02:17.917900+00:00",
@@ -690,6 +684,61 @@
     "a936ad2ba463d4ba": "2027-01-01T18:01:05.812561+00:00"
   },
   "noticias": [
+    {
+      "titulo": "El probable once del Barça ante el Espanyol con la vuelta de Lamine un mes después",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20270102/1004268875/probable-once-barca-espanyol.html",
+      "fecha": "2027-01-02T04:30:00+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2027/01/01/6b37a264485ce.jpeg",
+      "resumen_propio": "Joan García jugará con máscara y Eric García recuperado tras un virus, mientras Flick deberá decidir entre Espart y Cancelo para el lateral izquierdo."
+    },
+    {
+      "titulo": "A por la Champions",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20270102/1004268734/champions.html",
+      "fecha": "2027-01-02T04:20:00+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/author_twitter_meta/uploads/2021/08/19/611e32ab41657.jpeg",
+      "resumen_propio": "El entrenador pide la Champions y cree que el equipo está preparado para lograrla, aunque falta consistencia y veteranía. Vaticina una victoria por 1-2 en el derbi."
+    },
+    {
+      "titulo": "Lluís Pujol cerró su cuenta un 31 de diciembre",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/barca-goles/20270102/1004268700/lluis-pujol-cerro-cuenta-31-diciembre.html",
+      "fecha": "2027-01-02T04:00:00+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2020/11/21/60e7e5d4e7b1e.jpeg",
+      "resumen_propio": "Lluís Pujol cerró su cuenta como goleador del Barça el 31 de diciembre de 1972, marcando de cabeza tras un córner de Rexach en el Camp Nou ante el Granada. Fue su último tanto en 24 goles oficiales con el primer equipo, que le valieron el liderato de la Liga."
+    },
+    {
+      "titulo": "Las claves del Espanyol-Barça, por Lobo Carrasco",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20270102/1004268825/claves-espanyol-barca-lobo-carrasco.html",
+      "fecha": "2027-01-02T03:45:00+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/01/03/69597e5334a0f.jpeg",
+      "resumen_propio": "Lobo Carrasco destaca la posesión de Eder Sarabia y la defensa de Roberto en el RCDE Stadium como claves del Espanyol, que llega al derbi sin perder desde el cambio de técnico."
+    },
+    {
+      "titulo": "El bicentenario Raphinha quiere estrenarse en Cornellà-El Prat",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20270102/1004268582/bicentenario-raphinha-quiere-estrenarse-cornella-prat.html",
+      "fecha": "2027-01-02T03:45:00+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/31/6b3646970f07e.jpeg",
+      "resumen_propio": "El brasileño Raphinha, que celebra su bicentenario con el Barça, jugará su 200º partido este domingo ante el Espanyol, un equipo al que solo ha marcado una vez en su historia."
+    },
     {
       "titulo": "Medios italianos: Pulisic es el único jugador actual de Milan que ha marcado contra AC Monza",
       "medio": "AllFootball",
@@ -997,17 +1046,6 @@
       "resumen_propio": "El agente de Bonucci asegura que el jugador le confesó en Año Nuevo su deseo de volver a la Juventus, tras admitir que cometió un error al marcharse al Milan."
     },
     {
-      "titulo": "El bicentenario Raphinha quiere estrenarse en Cornellà-El Prat",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20270101/1004268582/bicentenario-raphinha-quiere-estrenarse-cornella-prat.html",
-      "fecha": "2027-01-01T21:22:09+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/31/6b3646970f07e.jpeg",
-      "resumen_propio": "El brasileño, bicentenario del club, buscará marcar en Cornellà-El Prat para igualar a Evaristo y Neymar, aunque nunca ha anotado en este feudo."
-    },
-    {
       "titulo": "Di Marzio: Parma está a punto de fichar a Joël Zwarts, el jugador pasará mañana el reconocimiento médico",
       "medio": "AllFootball",
       "enlace": "https://www.allfootballapp.com/es/articles/6401034-di-marzio-parma-esta-punto-de",
@@ -1205,6 +1243,16 @@
       "resumen_propio": "Cristiano Ronaldo no marcó ni terminó el partido de Al Nassr contra Al Hilal por decisión técnica, lo que deja a su equipo a seis puntos del líder."
     },
     {
+      "titulo": "ERIC GARCIA DUDA EN EL 11. LA PREVIA DEL DERBI CON FLICK Y SARABIA.",
+      "medio": "Jijantes / Gerard Romero (YouTube)",
+      "enlace": "https://www.youtube.com/watch?v=nYKI3zf4XLk",
+      "fecha": "2027-01-01T19:30:57+00:00",
+      "competicion": "general",
+      "deporte": "futbol",
+      "tipo_contenido": "video",
+      "imagen": "https://i3.ytimg.com/vi/nYKI3zf4XLk/hqdefault.jpg"
+    },
+    {
       "titulo": "Modric: Milanello es más viejo que la base del Real Madrid, pero ambos son muy similares",
       "medio": "AllFootball",
       "enlace": "https://www.allfootballapp.com/es/articles/6394242-modric-milanello-es-mas-viejo-que",
@@ -1293,39 +1341,6 @@
       "resumen_propio": "El Atlético entrena en Majadahonda antes de visitar al Rayo en Vallecas para abrir LaLiga, con Diego Simeone sin Baena ni Hjulmand."
     },
     {
-      "titulo": "El Sanse, con varias bajas, visita en Ipurua a una de sus bestias negras para empezar 2027",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/real-sociedad/20270101/1004268647/sanse-bajas-visita-ipurua-bestias-negras-empezar-2027.html",
-      "fecha": "2027-01-01T18:38:31+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2026/07/29/6a6a4c7d6b061.r_d.841-510-0.jpeg",
-      "resumen_propio": "El Sanse visita el Ipurua sin Fraga, Lebarbier ni los convocados Díaz, Carrera y Aguirre, mientras que el Eibar se queda sin Adu Ares."
-    },
-    {
-      "titulo": "El elogio a Cubarsí de un defensa que estuvo cerca del Barça",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20270101/1004268948/tah-haciendo-cubarsi-excepcional.html",
-      "fecha": "2027-01-01T18:23:16+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/24/6b2cdca581eb1.jpeg",
-      "resumen_propio": "Jonathan Tah, que rechazó una oferta del Barça en 2024, elogió a Pau Cubarsí calificándolo de \"verdaderamente excepcional\" en una entrevista."
-    },
-    {
-      "titulo": "El Barça, a alargar la racha invicta como visitante en los derbis",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20270101/1004268936/barca-alargar-racha-invicta-visitante-derbis.html",
-      "fecha": "2027-01-01T17:53:32+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2025/05/16/682671ac278bb.r_d.517-394-0.jpeg",
-      "resumen_propio": "El Barça suma 17 partidos consecutivos sin perder a domicilio ante el Espanyol, una racha que podría igualar si gana este sábado en el RCDE Stadium."
-    },
-    {
       "titulo": "Pochettino explica los planes del Manchester United en el mercado de fichajes",
       "medio": "Mundo Deportivo",
       "enlace": "https://www.mundodeportivo.com/futbol/premier-league/20270101/1004268944/pochettino-confirma-planes-manchester-united-mercado-fichajes.html",
@@ -1335,17 +1350,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/29/6b33f38e9b0aa.jpeg",
       "resumen_propio": "El entrenador del Manchester United, Mauricio Pochettino, descarta fichajes de urgencia y busca jugadores que encajen a largo plazo, además de agradecer el apoyo de Paul Pogba."
-    },
-    {
-      "titulo": "\"Si lo que viene es para que no sea importante, no nos conviene a ninguno”",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/atletico-madrid/20270101/1004268942/viene-no-sea-importante-equipo-no-conviene-ninguno.html",
-      "fecha": "2027-01-01T17:44:06+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/19/6b2675e88bee0.jpeg",
-      "resumen_propio": "El entrenador del Atlético, Diego Simeone, ha afirmado que el club no reforzará si la operación no beneficia al equipo, y ha descartado hablar de su futuro hasta finalizar la temporada."
     },
     {
       "titulo": "Amorim: En 2027 necesitamos ganar un trofeo, preferiblemente la Serie A",
@@ -1704,17 +1708,6 @@
       "tipo_contenido": "mercado_fichajes",
       "imagen": "https://www.relevo.com/wp-content/uploads/2027/01/deberes-grandes-champions-mercado-invierno.jpg",
       "resumen_propio": "El mercado de invierno de 2027 obliga a los grandes europeos a resolver necesidades urgentes, aunque no todos podrán cerrar fichajes a tiempo."
-    },
-    {
-      "titulo": "Marta García, reina de Vallecas por tercer año seguido en la San Silvestre más especial",
-      "medio": "Relevo",
-      "enlace": "https://www.relevo.com/atletismo/marta-garcia-reina-de-vallecas-por-tercer-ano-seguido-en-la-san-silvestre-mas-especial.html",
-      "fecha": "2027-01-01T09:13:23+00:00",
-      "competicion": "general",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://www.relevo.com/wp-content/uploads/2027/01/imago0891956639h.jpg",
-      "resumen_propio": "Marta García ha ganado su tercera San Silvestre Vallecana consecutiva con un tiempo de 31:23, mientras que Jimmy Gressier, campeón mundial de 10.000 metros, se impuso en la prueba masculina con 27:04."
     },
     {
       "titulo": "Wembanyama le quita un récord a George Gervin y Mitchell cierra 2026 con 42 puntos",
