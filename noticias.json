@@ -1,40 +1,38 @@
 {
-  "ultima_actualizacion": "2027-01-02T04:36:03.694274+00:00",
+  "ultima_actualizacion": "2027-01-02T05:24:30.421812+00:00",
   "total_noticias": 100,
-  "total_con_resumen_propio": 93,
-  "pendientes_de_resumen": 7,
+  "total_con_resumen_propio": 95,
+  "pendientes_de_resumen": 5,
   "pendientes_resumibles_auto": 3,
   "diagnostico_resumenes": {
-    "actualizado": "2027-01-02T04:36:46.006503+00:00",
+    "actualizado": "2027-01-02T05:24:40.539824+00:00",
     "total": 100,
-    "con_resumen_propio": 93,
-    "pendientes_total": 7,
+    "con_resumen_propio": 95,
+    "pendientes_total": 5,
     "pendientes_resumibles": 3,
     "no_resumibles_auto": {
-      "video_o_galeria": 2,
-      "enlace_indirecto": 2
+      "video_o_galeria": 2
     },
-    "no_resumibles_total": 4,
+    "no_resumibles_total": 2,
     "cobertura_sobre_resumibles_pct": 96.9,
     "ultima_ejecucion": {
-      "fecha": "2027-01-02T04:36:45.998444+00:00",
-      "revisados": 8,
-      "generados": 5,
+      "fecha": "2027-01-02T05:24:40.530411+00:00",
+      "revisados": 4,
+      "generados": 0,
       "descartes": {
-        "http_fuente": 1,
-        "copia_literal": 1
+        "copia_literal": 2
       },
-      "en_espera_omitidos": 2,
+      "en_espera_omitidos": 3,
       "segunda_pasada": {
-        "revisados": 1,
+        "revisados": 2,
         "generados": 0
       },
       "aplazados_segunda_pasada": 0,
       "reintentos_espera": {
-        "revisados": 1,
+        "revisados": 2,
         "generados": 0
       },
-      "imagenes_nuevas": 1,
+      "imagenes_nuevas": 0,
       "imagenes_revisadas": 0
     },
     "baloncesto_por_competicion": {
@@ -65,16 +63,16 @@
     }
   },
   "diagnostico_imagenes": {
-    "actualizado": "2027-01-02T04:36:46.006578+00:00",
+    "actualizado": "2027-01-02T05:24:40.539884+00:00",
     "total": 100,
     "con_imagen": 98,
     "sin_imagen": 2
   },
-  "duplicados_descartados": 12,
+  "duplicados_descartados": 11,
   "directos_duplicados_descartados": 0,
-  "casi_identicas_descartadas": 27,
+  "casi_identicas_descartadas": 25,
   "sin_fecha_descartadas": 0,
-  "caducadas_48h_descartadas": 462,
+  "caducadas_48h_descartadas": 451,
   "fuentes": [
     {
       "medio": "Marca",
@@ -123,17 +121,17 @@
     },
     {
       "medio": "Champions League · Actualidad internacional",
-      "noticias": 14,
+      "noticias": 16,
       "estado": "Correcto"
     },
     {
       "medio": "Europa League · Actualidad internacional",
-      "noticias": 9,
+      "noticias": 10,
       "estado": "Correcto"
     },
     {
       "medio": "Premier League · Actualidad internacional",
-      "noticias": 23,
+      "noticias": 22,
       "estado": "Correcto"
     },
     {
@@ -143,7 +141,7 @@
     },
     {
       "medio": "Serie A · Actualidad internacional",
-      "noticias": 28,
+      "noticias": 27,
       "estado": "Correcto"
     },
     {
@@ -163,7 +161,7 @@
     },
     {
       "medio": "MLS · Actualidad internacional",
-      "noticias": 26,
+      "noticias": 25,
       "estado": "Correcto"
     },
     {
@@ -203,7 +201,7 @@
     },
     {
       "medio": "ESPN · NBA",
-      "noticias": 7,
+      "noticias": 4,
       "estado": "Correcto"
     },
     {
@@ -278,17 +276,44 @@
     },
     {
       "medio": "Fabrizio Romano (YouTube)",
-      "noticias": 3,
-      "estado": "Correcto"
+      "noticias": 0,
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
     },
     {
       "medio": "Jijantes / Gerard Romero (YouTube)",
-      "noticias": 15,
-      "estado": "Correcto"
+      "noticias": 0,
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
     }
   ],
-  "incidencias_activas": [],
+  "incidencias_activas": [
+    {
+      "medio": "Fabrizio Romano (YouTube)",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
+    },
+    {
+      "medio": "Jijantes / Gerard Romero (YouTube)",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
+    }
+  ],
   "historial_alertas": [
+    {
+      "fecha": "2027-01-02T05:24:29.734956+00:00",
+      "tipo": "incidencia",
+      "medio": "Fabrizio Romano (YouTube)",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
+    },
+    {
+      "fecha": "2027-01-02T05:24:29.734981+00:00",
+      "tipo": "incidencia",
+      "medio": "Jijantes / Gerard Romero (YouTube)",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
+    },
     {
       "fecha": "2027-01-02T04:36:02.801323+00:00",
       "tipo": "recuperacion",
@@ -449,35 +474,9 @@
       "medio": "Fabrizio Romano (YouTube)",
       "estado": "Error",
       "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
-    },
-    {
-      "fecha": "2026-12-30T03:33:32.418242+00:00",
-      "tipo": "incidencia",
-      "medio": "Jijantes / Gerard Romero (YouTube)",
-      "estado": "Error",
-      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
-    },
-    {
-      "fecha": "2026-12-29T07:56:24.334870+00:00",
-      "tipo": "recuperacion",
-      "medio": "Fabrizio Romano (YouTube)",
-      "estado": "Correcto",
-      "detalle": "La fuente vuelve a responder con noticias válidas."
     }
   ],
   "enlaces_resueltos_google": {
-    "9a6a169d7ce412cf": "https://www.marca.com/baloncesto/nba/2026/12/31/nueva-warriors-esperan-anthony-davis.html",
-    "bda1e8dd1f884c53": "https://www.mundodeportivo.com/baloncesto/euroliga/20261231/1004268185/barca-reaccionar-anadolu-efes-ultimo-partido-ano.html",
-    "f206ca6a0bdb325e": "https://www.marca.com/baloncesto/acb/2026/12/30/bilbao-sella-billete-virtual-copa-rey.html",
-    "b034cc4f5bac9049": "https://m.dongqiudi.com/es/news/571368",
-    "f68be09c66136c3b": "https://m.dongqiudi.com/es/news/571345",
-    "151d5cef21428fc1": "https://www.beinsports.com/es-us/football/ligue-1/articles/lille-recupera-a-uno-de-sus-hist%C3%B3ricos-capitanes-tras-anunciar-cambios-en-su-cuerpo-t%C3%A9cnico-2026-12-29?platform=mobile_ios&videopage=true",
-    "71c432469e3b59d3": "https://onefootball.com/en/video/el-primer-balance-de-la-2627-de-la-ligue-1-en-datos-44028572",
-    "91b7fee93a3b1cdb": "https://m.dongqiudi.com/es/news/570389",
-    "090fe33300c75641": "https://www.allfootballapp.com/es/articles/6389123-corriere-dello-sport-solo-el-12",
-    "e3de0ffaec88da28": "https://as.com/baloncesto/acb/el-madrid-ronda-a-johnny-davis-f202701-n/",
-    "d8d2baa8fc143741": "https://www.mundodeportivo.com/baloncesto/acb/20261231/1004268635/seis-ultimos-siete-entrenadores-barca-no-acabaron-contrato.html",
-    "9492224fc95dba73": "https://www.marca.com/baloncesto/nba/2026/12/31/falta-sucia-peligrosa-temporada-nba-video.html",
     "1b5d2b5931b4f92b": "https://as.com/baloncesto/nba/el-entorno-de-lebron-sobre-el-final-en-los-lakers-no-volvia-ni-por-todo-el-dinero-f202612-n/",
     "16b856824cc8da2d": "https://www.espn.com/nba/story/_/id/50927537/celtics-cap-perfect-december-victory-bulls",
     "c3533a71a9f269a3": "https://espndeportes.espn.com/basquetbol/nba/cronica/_/juegoId/401910225",
@@ -665,7 +664,19 @@
     "40a3e1901e176b7e": "https://m.dongqiudi.com/es/live/lille-vs-lorient/50000740-50000752",
     "4ead1ba6ee797501": "https://www.beinsports.com/es-us/football/ligue-1/articles-video/el-a%C3%B1o-nuevo-que-sacudi%C3%B3-al-psg-y-puso-a-prueba-su-dominio-en-la-ligue-1-2026-12-31",
     "0705e5d5b5302137": "https://www.beinsports.com/es-us/football/ligue-1/articles/luis-enrique-hace-historia-en-francia-con-un-psg-que-ya-est%C3%A1-a-la-altura-del-real-madrid-y-ac-milan-2026-12-30",
-    "fc62151ed193bb8c": "https://m.dongqiudi.com/es/news/566838"
+    "fc62151ed193bb8c": "https://m.dongqiudi.com/es/news/566838",
+    "1172bc6fc3f6d9cd": "https://www.espn.com/nba/odds/_/gameId/401910235",
+    "55c7b8bc399cbd45": "https://www.espn.com/nba/story/_/id/50933236/warriors-plan-retire-draymond-green-no-23-jersey",
+    "6f6d496abcad48a0": "https://www.espn.com/nba/recap?gameId=401910227",
+    "c901dd489ea18e42": "https://espndeportes.espn.com/basquetbol/nba/cronica/_/juegoId/401910226",
+    "f21ee1cfa15ba030": "https://acb.com/es/liga/noticias/chris-duarte-mvp-del-mes-de-diciembre-146815",
+    "28517d6e9b56f4a3": "https://www.mundodeportivo.com/baloncesto/acb/20261231/1004268624/kaodirichi-opcion-refuerzo-asisa-joventut.html",
+    "b602857fdd95cdc5": "https://m.dongqiudi.com/es/team/50001760/2021-22",
+    "5c2521be7a26d8f6": "https://m.dongqiudi.com/es/competition/264",
+    "787039423598d456": "https://www.allfootballapp.com/es/articles/6398070-medios-italianos-internazionale-encaja-12-goles",
+    "1d66e7d4caa6c50e": "https://www.allfootballapp.com/es/articles/6397729-medios-italianos-samuele-ricci-cedido-por",
+    "6bc766c1b261e5b1": "https://m.dongqiudi.com/es/article/100113973",
+    "3b6afa05778895cc": "https://m.dongqiudi.com/es/news/565277"
   },
   "intentos_resolucion_google": {
     "bf67a4bcaaba59f6": "2026-12-20T00:02:17.917900+00:00",
@@ -1243,16 +1254,6 @@
       "resumen_propio": "Cristiano Ronaldo no marcó ni terminó el partido de Al Nassr contra Al Hilal por decisión técnica, lo que deja a su equipo a seis puntos del líder."
     },
     {
-      "titulo": "ERIC GARCIA DUDA EN EL 11. LA PREVIA DEL DERBI CON FLICK Y SARABIA.",
-      "medio": "Jijantes / Gerard Romero (YouTube)",
-      "enlace": "https://www.youtube.com/watch?v=nYKI3zf4XLk",
-      "fecha": "2027-01-01T19:30:57+00:00",
-      "competicion": "general",
-      "deporte": "futbol",
-      "tipo_contenido": "video",
-      "imagen": "https://i3.ytimg.com/vi/nYKI3zf4XLk/hqdefault.jpg"
-    },
-    {
       "titulo": "Modric: Milanello es más viejo que la base del Real Madrid, pero ambos son muy similares",
       "medio": "AllFootball",
       "enlace": "https://www.allfootballapp.com/es/articles/6394242-modric-milanello-es-mas-viejo-que",
@@ -1667,16 +1668,6 @@
       "resumen_propio": "El nuevo Código Mundial Antidopaje entra en vigor hoy y permite llamar por teléfono a los deportistas vigilados. También rebaja los castigos por accidentes y modifica las sanciones por consumo de cocaína."
     },
     {
-      "titulo": "🚨💣 NICO PAZ, BRUNO, OLISE, HAALAND, JULIÁN, NUSA, VINI JR, PRESTIANNI, ENDRICK, CHERKI: 2027 BOMBAS!",
-      "medio": "Fabrizio Romano (YouTube)",
-      "enlace": "https://www.youtube.com/watch?v=aBfAcJUKfME",
-      "fecha": "2027-01-01T09:45:23+00:00",
-      "competicion": "fichajes",
-      "deporte": "futbol",
-      "tipo_contenido": "mercado_fichajes",
-      "imagen": "https://i2.ytimg.com/vi/aBfAcJUKfME/hqdefault.jpg"
-    },
-    {
       "titulo": "El central que sorprendió a Wenger ha roto los códigos de la liga como goleador: «Es una bestia»",
       "medio": "Relevo",
       "enlace": "https://www.relevo.com/futbol/premier-league/mavropanos-central-goleador-west-ham.html",
@@ -1708,6 +1699,28 @@
       "tipo_contenido": "mercado_fichajes",
       "imagen": "https://www.relevo.com/wp-content/uploads/2027/01/deberes-grandes-champions-mercado-invierno.jpg",
       "resumen_propio": "El mercado de invierno de 2027 obliga a los grandes europeos a resolver necesidades urgentes, aunque no todos podrán cerrar fichajes a tiempo."
+    },
+    {
+      "titulo": "Marta García, reina de Vallecas por tercer año seguido en la San Silvestre más especial",
+      "medio": "Relevo",
+      "enlace": "https://www.relevo.com/atletismo/marta-garcia-reina-de-vallecas-por-tercer-ano-seguido-en-la-san-silvestre-mas-especial.html",
+      "fecha": "2027-01-01T09:13:23+00:00",
+      "competicion": "general",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://www.relevo.com/wp-content/uploads/2027/01/imago0891956639h.jpg",
+      "resumen_propio": "Marta García ha ganado su tercera San Silvestre Vallecana consecutiva con un tiempo de 31:23, mientras que Jimmy Gressier, campeón mundial de 10.000 metros, se impuso en la prueba masculina con 27:04."
+    },
+    {
+      "titulo": "Ferran zanja el debate",
+      "medio": "AS",
+      "enlace": "https://as.com/futbol/internacional/ferran-zanja-el-debate-f202701-n/",
+      "fecha": "2027-01-01T08:56:58+00:00",
+      "competicion": "internacional",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://vdmedia.as.com/mcv/diarioas/multimedia/20261216/1250374_175440_still.0000001.jpg",
+      "resumen_propio": "Ferran Torres cerró un año 2026 histórico tras ganar la Copa Intercontinental con el PSG y marcar en la final contra el Mamelodi Sundowns. El exbarcelonista, que ya había anotado en la final del Mundial, busca afianzarse como titular en el conjunto parisino."
     },
     {
       "titulo": "Wembanyama le quita un récord a George Gervin y Mitchell cierra 2026 con 42 puntos",
