@@ -1,48 +1,47 @@
 {
-  "ultima_actualizacion": "2027-01-02T06:04:20.201463+00:00",
+  "ultima_actualizacion": "2027-01-02T06:59:18.862909+00:00",
   "total_noticias": 100,
-  "total_con_resumen_propio": 91,
-  "pendientes_de_resumen": 9,
+  "total_con_resumen_propio": 92,
+  "pendientes_de_resumen": 8,
   "pendientes_resumibles_auto": 7,
   "diagnostico_resumenes": {
-    "actualizado": "2027-01-02T06:05:10.661485+00:00",
+    "actualizado": "2027-01-02T06:59:39.598751+00:00",
     "total": 100,
-    "con_resumen_propio": 91,
-    "pendientes_total": 9,
+    "con_resumen_propio": 92,
+    "pendientes_total": 8,
     "pendientes_resumibles": 7,
     "no_resumibles_auto": {
-      "video_o_galeria": 1,
-      "enlace_indirecto": 1
+      "video_o_galeria": 1
     },
-    "no_resumibles_total": 2,
+    "no_resumibles_total": 1,
     "cobertura_sobre_resumibles_pct": 92.9,
     "ultima_ejecucion": {
-      "fecha": "2027-01-02T06:05:10.651645+00:00",
-      "revisados": 18,
-      "generados": 10,
+      "fecha": "2027-01-02T06:59:39.588920+00:00",
+      "revisados": 13,
+      "generados": 3,
       "descartes": {
+        "copia_literal": 4,
         "sin_texto": 1,
-        "http_fuente": 1,
-        "copia_literal": 1
+        "http_fuente": 1
       },
-      "en_espera_omitidos": 2,
+      "en_espera_omitidos": 5,
       "segunda_pasada": {
-        "revisados": 3,
-        "generados": 2
-      },
-      "aplazados_segunda_pasada": 2,
-      "reintentos_espera": {
-        "revisados": 0,
+        "revisados": 4,
         "generados": 0
       },
-      "imagenes_nuevas": 3,
-      "imagenes_revisadas": 1
+      "aplazados_segunda_pasada": 0,
+      "reintentos_espera": {
+        "revisados": 4,
+        "generados": 1
+      },
+      "imagenes_nuevas": 2,
+      "imagenes_revisadas": 0
     },
     "baloncesto_por_competicion": {
       "nba": {
-        "total": 8,
-        "con_resumen_propio": 6,
-        "con_imagen": 7,
+        "total": 10,
+        "con_resumen_propio": 8,
+        "con_imagen": 9,
         "enlace_indirecto": 0
       },
       "acb": {
@@ -66,16 +65,16 @@
     }
   },
   "diagnostico_imagenes": {
-    "actualizado": "2027-01-02T06:05:10.661567+00:00",
+    "actualizado": "2027-01-02T06:59:39.598849+00:00",
     "total": 100,
     "con_imagen": 98,
     "sin_imagen": 2
   },
-  "duplicados_descartados": 12,
+  "duplicados_descartados": 13,
   "directos_duplicados_descartados": 0,
-  "casi_identicas_descartadas": 22,
+  "casi_identicas_descartadas": 23,
   "sin_fecha_descartadas": 0,
-  "caducadas_48h_descartadas": 465,
+  "caducadas_48h_descartadas": 454,
   "fuentes": [
     {
       "medio": "Marca",
@@ -124,12 +123,12 @@
     },
     {
       "medio": "Champions League · Actualidad internacional",
-      "noticias": 16,
+      "noticias": 14,
       "estado": "Correcto"
     },
     {
       "medio": "Europa League · Actualidad internacional",
-      "noticias": 9,
+      "noticias": 8,
       "estado": "Correcto"
     },
     {
@@ -184,7 +183,7 @@
     },
     {
       "medio": "ESPN Deportes · NBA",
-      "noticias": 16,
+      "noticias": 19,
       "estado": "Correcto"
     },
     {
@@ -285,8 +284,9 @@
     },
     {
       "medio": "Jijantes / Gerard Romero (YouTube)",
-      "noticias": 15,
-      "estado": "Correcto"
+      "noticias": 0,
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
     }
   ],
   "incidencias_activas": [
@@ -294,9 +294,21 @@
       "medio": "Fabrizio Romano (YouTube)",
       "estado": "Error",
       "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UCX1em-uaFMS02Rrk_Bowyng (Caused by ResponseError('too many 503 error responses'))"
+    },
+    {
+      "medio": "Jijantes / Gerard Romero (YouTube)",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
     }
   ],
   "historial_alertas": [
+    {
+      "fecha": "2027-01-02T06:59:17.767328+00:00",
+      "tipo": "incidencia",
+      "medio": "Jijantes / Gerard Romero (YouTube)",
+      "estado": "Error",
+      "detalle": "HTTPSConnectionPool(host='www.youtube.com', port=443): Max retries exceeded with url: /feeds/videos.xml?channel_id=UC0Cbaofl1u2ZSCUjZ9yy-wg (Caused by ResponseError('too many 503 error responses'))"
+    },
     {
       "fecha": "2027-01-02T06:04:19.115200+00:00",
       "tipo": "recuperacion",
@@ -464,28 +476,9 @@
       "medio": "Fabrizio Romano (YouTube)",
       "estado": "Correcto",
       "detalle": "La fuente vuelve a responder con noticias válidas."
-    },
-    {
-      "fecha": "2026-12-30T06:31:28.853070+00:00",
-      "tipo": "recuperacion",
-      "medio": "Jijantes / Gerard Romero (YouTube)",
-      "estado": "Correcto",
-      "detalle": "La fuente vuelve a responder con noticias válidas."
     }
   ],
   "enlaces_resueltos_google": {
-    "0c7c8f22c9ce109d": "https://www.mundodeportivo.com/baloncesto/acb/20261230/1004268498/93-82-girona-da-nuevo-paso-copa-rey-costa-andorra.html",
-    "526cab7944744035": "https://www.mundodeportivo.com/baloncesto/euroliga/20261230/1004268488/1x1-barca-anadolu-efes.html",
-    "a3a165b9107db1e6": "https://m.dongqiudi.com/es/top-scorers/16786",
-    "564ef3a82970ccaf": "https://www.beinsports.com/es-us/football/ligue-1/articles/esteban-lepaul-reina-entre-los-10-m%C3%A1ximos-goleadores-de-la-ligue-1-en-2026-2026-12-28",
-    "94db63d6060ea9d6": "https://m.dongqiudi.com/es/news/571357",
-    "8714bbef1530b3c2": "https://www.allfootballapp.com/es/articles/6398835-skira-camara-atalanta-cedido-la-sampdoria",
-    "deae1d4ef01b961e": "https://www.allfootballapp.com/es/articles/6398870-periodista-italiano-amorim-se-ha-integrado",
-    "88704f15e46b3755": "https://www.allfootballapp.com/es/articles/6398640-periodista-italiano-amorim-es-humilde-en",
-    "e2a63c3be6eacec6": "https://www.eurohoops.net/es/euroleague-es/2058247/nadir-hifi-se-que-soy-mejor-que-muchos-jugadores-de-la-nba/",
-    "7a8d1e1a8b72729c": "https://www.eurohoops.net/es/euroleague-es/2058246/johnny-davis-anuncia-su-fichaje-por-el-real-madrid/",
-    "b96dfb466a700347": "https://acb.com/es/liga/noticias/designaciones-arbitrales-de-la-jornada-16-de-la-liga-endesa-2026-27-146823",
-    "c22ea1ded6d86d55": "https://www.marca.com/baloncesto/acb/2027/01/01/johnny-davis-confirma-fichaje-real-madrid.html",
     "65b163a3a6c5e3bc": "https://www.espn.com/nba/recap?gameId=401910233",
     "ba5f23ed6a31d31d": "https://www.espn.com/nba/recap?gameId=401910230",
     "90a30e92678f3118": "https://www.beinsports.com/es-us/football/ligue-1/articles/los-r%C3%A9cords-hist%C3%B3ricos-que-el-paris-saint-germain-podr%C3%ADa-conquistar-en-2027-2027-01-01",
@@ -673,7 +666,19 @@
     "a936ad2ba463d4ba": "https://m.dongqiudi.com/es/news/561026",
     "151d5cef21428fc1": "https://www.beinsports.com/es-us/football/ligue-1/articles/lille-recupera-a-uno-de-sus-hist%C3%B3ricos-capitanes-tras-anunciar-cambios-en-su-cuerpo-t%C3%A9cnico-2026-12-29?platform=mobile_ios&videopage=true",
     "91b7fee93a3b1cdb": "https://m.dongqiudi.com/es/news/570389",
-    "1714f5301faa0c9e": "https://m.dongqiudi.com/es/article/100114460"
+    "1714f5301faa0c9e": "https://m.dongqiudi.com/es/article/100114460",
+    "4870d08219ae8e50": "https://www.marca.com/baloncesto/nba/2027/01/02/lebron-james-firma-42-anos-triple-doble-historico-nba.html",
+    "aab7bd6907ae11be": "https://www.mundodeportivo.com/baloncesto/nba/20270102/1004269038/santi-aldama-sale-houston.html",
+    "eb03752eaeef0f6f": "https://www.espn.com/nba/story/_/id/50943121/george-scores-33-points-boston-celtics-win-14th-straight",
+    "62c5396208d3ce8c": "https://www.espn.com/nba/recap?gameId=401910240",
+    "cc9e924b273f8859": "https://www.mundodeportivo.com/baloncesto/acb/20261231/1004268642/madrid-pedro-martinez-reune-fans-sigue-lejos-llenar-movistar-arena.html",
+    "d8136f47764052ac": "https://www.mundodeportivo.com/baloncesto/acb/20261231/1004268643/dominicano-chris-duarte-baskonia-mejor-jugador-diciembre.html",
+    "45641fd23700981c": "https://m.dongqiudi.com/es/news/568635",
+    "fd5a4f27f6c6b75d": "https://www.beinsports.com/es-us/football/ligue-1/articles/c%C3%B3mo-y-d%C3%B3nde-ver-as-monaco-vs-nice-en-vivo-por-bein-sports-2027-01-01",
+    "8791d67e2d496d23": "https://m.dongqiudi.com/es/article/100111405",
+    "f77f90bc4cbedb32": "https://www.allfootballapp.com/es/articles/6402156-amorim-en-2027-necesitamos-ganar-un",
+    "d19f73416cb88955": "https://m.dongqiudi.com/es/news/566053",
+    "1bb6dfc06ad1796c": "https://www.allfootballapp.com/es/articles/6394305-corriere-dello-sport-no-solo-milik"
   },
   "intentos_resolucion_google": {
     "bf67a4bcaaba59f6": "2026-12-20T00:02:17.917900+00:00",
@@ -692,6 +697,38 @@
     "a936ad2ba463d4ba": "2027-01-01T18:01:05.812561+00:00"
   },
   "noticias": [
+    {
+      "titulo": "LeBron James firma a los 42 años un triple doble histórico en la NBA: \"Siempre quise ser multidimensional\"",
+      "medio": "MARCA",
+      "enlace": "https://www.marca.com/baloncesto/nba/2027/01/02/lebron-james-firma-42-anos-triple-doble-historico-nba.html",
+      "fecha": "2027-01-02T06:53:14+00:00",
+      "competicion": "nba",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "imagen": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2027/01/02/6b389e38ce688.jpeg"
+    },
+    {
+      "titulo": "Santi Aldama se sale en Houston",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/baloncesto/nba/20270102/1004269038/santi-aldama-sale-houston.html",
+      "fecha": "2027-01-02T06:45:24+00:00",
+      "competicion": "nba",
+      "deporte": "baloncesto",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/image_1920_1080/files/fp/uploads/2027/01/02/6b389aa7e0130.r_d.1500-1000-7093.jpeg",
+      "resumen_propio": "Santi Aldama lideró al banquillo de Dallas con 23 puntos y 9 rebotes para derrotar a Houston, mientras los Pistons ganan en el Este sin Cunningham."
+    },
+    {
+      "titulo": "El diciembre con dos 'hat-tricks' de Arda Turan",
+      "medio": "Mundo Deportivo",
+      "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/barca-goles/20270102/1004268696/diciembre-dos-hat-tricks-arda-turan.html",
+      "fecha": "2027-01-02T06:30:00+00:00",
+      "competicion": "laliga",
+      "deporte": "futbol",
+      "tipo_contenido": "noticia",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2016/12/30/60e7a64f7b359.jpeg",
+      "resumen_propio": "Arda Turan marcó dos hat-tricks en diciembre de 2016, ambos en el Camp Nou, uno frente al Borussia Mönchengladbach y otro al Hércules, en una racha de seis goles en cinco partidos."
+    },
     {
       "titulo": "Rayo y Atlético abren LaLiga en 2027",
       "medio": "Mundo Deportivo",
@@ -715,7 +752,7 @@
       "resumen_propio": "El Valencia y el Levante se enfrentan en el Ciutat de València en un duelo directo por la permanencia, donde los valencianistas lideran la tabla con cuatro puntos de ventaja sobre sus vecinos, que se encuentran en zona de descenso y llevan ocho jornadas sin ganar."
     },
     {
-      "titulo": "El probable once del Espanyol ante el Barça: 6 canteranos y la duda del anti-Lamine",
+      "titulo": "El probable once del Espanyol: 6 canteranos y la duda del anti-Lamine",
       "medio": "Mundo Deportivo",
       "enlace": "https://www.mundodeportivo.com/futbol/rcd-espanyol/20270102/1004268975/probable-once-espanyol-barca-6-canteranos-duda-anti-lamine.html",
       "fecha": "2027-01-02T06:00:00+00:00",
@@ -808,7 +845,8 @@
       "competicion": "nba",
       "deporte": "baloncesto",
       "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/article_main_microformat/uploads/2027/01/02/6b388d0065bb8.jpeg"
+      "imagen": "https://imagenes2.mundodeportivo.com/files/article_main_microformat/uploads/2027/01/02/6b388d0065bb8.jpeg",
+      "resumen_propio": "El nuevo entrenador del Barça, Paolo Galbiati, fue asistente de Larry Brown en el Auxilium Torino durante la temporada 2018-2019, antes de asumir el cargo tras la destitución del estadounidense."
     },
     {
       "titulo": "Flick respeta a los rebeldes de Eder",
@@ -1150,17 +1188,6 @@
       "resumen_propio": "El Leeds United venció 3-1 al Everton en su campo y se situó en puestos de Champions, mientras que los de Moyes mostraron dificultades para elaborar juego y buscaron al delantero del Espanyol, Roberto Fernández."
     },
     {
-      "titulo": "Van de Ven, en el radar del Barça",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20270101/1004268969/ven-radar-barca.html",
-      "fecha": "2027-01-01T22:00:00+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2025/11/05/690b14a013ad3.jpeg",
-      "resumen_propio": "TEAMtalk informa de que el Barcelona habría mostrado interés en el defensa de 25 años del Tottenham, tasado en 55 millones de euros, para reforzar la zaga."
-    },
-    {
       "titulo": "Los partidos que puede jugar Boca en 2027: 45 si pierde siempre, 69 como máximo",
       "medio": "Olé",
       "enlace": "https://www.ole.com.ar/boca-juniors/partidos-boca-2027-fecha-dia-horario-rivales-competencias-agenda_0_O5MkTgbYKB.html",
@@ -1192,17 +1219,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://img.allfootballapp.com/www1/M00/19/C6/rBAAN2s3mZ-AVYJ7AAoE-4Cn9gg287.jpg",
       "resumen_propio": "Di Marzio confirma que el Parma está a punto de cerrar la fichaje de Joël Zwarts, quien pasará el reconocimiento médico mañana."
-    },
-    {
-      "titulo": "El mejor momento del 2026 para los jugadores del Barça",
-      "medio": "Mundo Deportivo",
-      "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20270101/1004268958/mejor-momento-2026-jugadores-barca.html",
-      "fecha": "2027-01-01T21:15:00+00:00",
-      "competicion": "laliga",
-      "deporte": "futbol",
-      "tipo_contenido": "noticia",
-      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/05/13/6a04d3b22118a.jpeg",
-      "resumen_propio": "El Barça cerró 2026 con ilusiones a ocho puntos del Madrid y a punto de clasificarse para octavos de Champions. Los jugadores destacaron como mejor recuerdo la rúa, la Liga o los títulos, según declaraciones recogidas en un vídeo."
     },
     {
       "titulo": "Amorim: Milan anota 8 goles en los primeros 15 minutos y 11 goles entre los minutos 61 y 75, ambos récords",
@@ -1312,16 +1328,6 @@
       "tipo_contenido": "noticia",
       "imagen": "https://vdmedia.as.com/mcv/diarioas/multimedia/20270101/1254716_185250_still.0000001.jpg",
       "resumen_propio": "Cristiano Ronaldo no marcó ni terminó el partido de Al Nassr contra Al Hilal por decisión técnica, lo que deja a su equipo a seis puntos del líder."
-    },
-    {
-      "titulo": "ERIC GARCIA DUDA EN EL 11. LA PREVIA DEL DERBI CON FLICK Y SARABIA.",
-      "medio": "Jijantes / Gerard Romero (YouTube)",
-      "enlace": "https://www.youtube.com/watch?v=nYKI3zf4XLk",
-      "fecha": "2027-01-01T19:30:57+00:00",
-      "competicion": "general",
-      "deporte": "futbol",
-      "tipo_contenido": "video",
-      "imagen": "https://i3.ytimg.com/vi/nYKI3zf4XLk/hqdefault.jpg"
     },
     {
       "titulo": "Modric: Milanello es más viejo que la base del Real Madrid, pero ambos son muy similares",
