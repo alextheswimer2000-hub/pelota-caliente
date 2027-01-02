@@ -5,7 +5,7 @@
    refresco en segundo plano no se veia hasta la siguiente carga).
    Ahora Ultima hora pide red primero con respaldo en cache si tarda
    o falla; la sesion no se toca (vive fuera de Cache Storage). */
-const CACHE_NAME = "pelota-caliente-v164";
+const CACHE_NAME = "pelota-caliente-v165";
 /* Precache minimo: solo la portada y lo imprescindible para abrirla sin red.
    El resto de paginas se guarda en cache al visitarlas (navegacion network-first),
    para no descargar juegos enteros en la primera visita desde el movil. */
@@ -343,6 +343,8 @@ const PROTECTED_PATHS = new Set([
     "./portada.css", "./portada.js", "./basket-arena.css",
     "./basket-arena.js", "./fantasy.css", "./fantasy.js",
     "./quiz.html", "./quiz.css", "./quiz.js",
+    "./leyenda-mi-carrera.html", "./leyenda-mi-carrera.css",
+    "./leyenda-mi-carrera.js",
     "./equipo.css", "./equipo.js",
     "./jugador.css", "./jugador.js",
     /* Recompensas: fuera del precache (necesita Supabase), pero
